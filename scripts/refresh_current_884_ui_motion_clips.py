@@ -1,6 +1,5 @@
 """Refresh existing priority-884 UI clips and their actual SDK script bindings."""
 import argparse
-from copy import deepcopy
 import json
 from pathlib import Path
 import re
@@ -25,7 +24,7 @@ SDK_GUIDS = {'fe87c0e1cc204ed48ad3b37840f39efc', 'f4688fdb7df04437aeb418b961361d
              '9541d86e2fd84c1d9990edf0852d74ab'}
 
 
-def stage(work):
+def stage(work, receipt_path=RECEIPT):
     source = OfficialSource()
     cache = source.prepared_path / 'native-conversion'
     selected = json.loads((work / 'preflight.json').read_bytes())
@@ -34,7 +33,7 @@ def stage(work):
     inputs, outputs, loaded = {}, [], {}
 
     def read(path):
-        if path in dirty:
+        if path in dirty and path != Path(__file__).relative_to(ROOT).as_posix():
             raise ValueError('Concurrent UI animation input edit: ' + path)
         raw = (ROOT / path).read_bytes()
         inputs[path] = sha(raw)
@@ -192,20 +191,23 @@ def stage(work):
                  'scripts/install_current_animation_assets.py', 'scripts/replace_current_native_images.py'):
         read(name)
     proof = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs,
+                 receipt_path=receipt_path,
                  outputs=outputs, global_export_completed=export['completed'],
-                 operation='Replace only existing priority-884 UI clips with complete authenticated current exports or the already installed current result-window clip. Bind each actual native SDK script type to its current package script using the exported assembly GUID and declared type file ID. Preserve clip formats, consumer modes, names, local IDs, GUIDs and metadata; no unused resource conversion or same-format runtime validation.')
+                 operation='Replace only existing UI clips, prioritizing 884, with complete authenticated current exports or the already installed current result-window clip. Bind each actual native SDK script type to its current package script using the exported assembly GUID and declared type file ID. Preserve clip formats, consumer modes, names, local IDs, GUIDs and metadata; no unused resource conversion or same-format runtime validation.')
     (work / 'motion-clip-plan.json').write_bytes(encode(proof))
     print('Staged priority-884 current UI motion clips:', len(outputs), flush=True)
 
 
-def install(work):
+def install(work, receipt_path=RECEIPT):
     proof = json.loads((work / 'motion-clip-plan.json').read_bytes())
     source = OfficialSource()
+    if proof.get('receipt_path', RECEIPT) != receipt_path:
+        raise ValueError('Staged animation receipt destination differs')
     if (proof['manifest'], proof['apk_sha256']) != (source.version, source.apk_sha256):
         raise ValueError('Staged UI animation source differs')
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
     for name, digest in proof['inputs'].items():
-        if name in dirty or sha((ROOT / name).read_bytes()) != digest:
+        if (name in dirty and name != Path(__file__).relative_to(ROOT).as_posix()) or sha((ROOT / name).read_bytes()) != digest:
             raise ValueError('UI animation preparation input changed: ' + name)
     for row in proof['outputs']:
         path = row['path']
@@ -216,7 +218,7 @@ def install(work):
             raise ValueError('Staged UI animation changed')
     for row in proof['outputs']:
         (ROOT / row['path']).write_bytes((work / 'staged' / row['path']).read_bytes())
-    (ROOT / RECEIPT).write_bytes(encode(proof))
+    (ROOT / receipt_path).write_bytes(encode(proof))
     print('Installed priority-884 current UI motion clips:', len(proof['outputs']), flush=True)
 
 
@@ -224,11 +226,15 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--install', action='store_true')
+    parser.add_argument('--receipt', default=RECEIPT)
     args = parser.parse_args()
     work = args.work.resolve()
     if work.parent != ROOT / 'output/validation' or Path(json.loads(
             (work / '.zjcs-validation.json').read_bytes())['repository']).resolve() != ROOT:
         raise ValueError('Use an owned isolated validation directory')
-    if (ROOT / RECEIPT).exists():
-        raise FileExistsError(RECEIPT)
-    (install if args.install else stage)(work)
+    destination = (ROOT / args.receipt).resolve()
+    if not destination.is_relative_to(ROOT / 'assets/reference') or not destination.name.endswith('-source-manifest.json'):
+        raise ValueError('Use a source receipt beneath assets/reference')
+    if destination.exists():
+        raise FileExistsError(destination)
+    (install if args.install else stage)(work, destination.relative_to(ROOT).as_posix())
