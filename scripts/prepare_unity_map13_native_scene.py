@@ -78,8 +78,19 @@ def native_texture(template, texture, rgba):
         "image data": len(rgba), "_typelessdata": rgba.hex()}
     if texture.m_MipsStripped or texture.m_ImageCount != 1 or texture.m_TextureDimension != 2:
         raise ValueError("Recheck original native texture topology")
+    settings = {"m_FilterMode", "m_Aniso", "m_MipBias", "m_WrapU", "m_WrapV", "m_WrapW"}
     for key, value in values.items():
         text, count = re.subn(r"(?m)^(\s*" + re.escape(key) + r":)[^\n]*", lambda m: m[1] + " " + str(value), text)
+        if key in settings:
+            inline = list(re.finditer(r"(?m)^([ \t]*m_TextureSettings:[ \t]*\{)([^\n{}]*)(\}[ \t]*)$", text))
+            if len(inline) > 1:
+                raise ValueError("Native texture settings are not unique")
+            if inline:
+                match = inline[0]
+                body, inline_count = re.subn(r"(?<![A-Za-z0-9_])(" + re.escape(key) + r":[ \t]*)[^,}]*",
+                    lambda m: m[1] + str(value), match[2])
+                text = text[:match.start(2)] + body + text[match.end(2):]
+                count += inline_count
         if count != 1: raise ValueError("Native texture reference field is not unique: " + key)
     return text.encode()
 
