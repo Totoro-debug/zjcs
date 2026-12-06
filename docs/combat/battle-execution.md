@@ -88,7 +88,7 @@
 - 剧情战斗通过调用方的节点管理器注册原始面板上的剧情目标，随面板启用与关闭注册、注销；开战引导指向实际准备界面的按钮，全局剧情遮罩在地图窗口暂时隐藏期间继续保留。[当前节点绑定来源](../../assets/reference/battle-hud/current-story-nodes-source-manifest.json)
 - 首领只显示顶部血条及其头像，保留单位状态图标。分层持久护盾读取实际状态。行动动画先显示本次行动时间，切换后显示下次时间。
 - 倍速档位、提示及可用条件沿官方玩法规则。成功切换时保存已点击及历史最高实际倍率，解锁更高倍率重新提示。[倍速来源](../../assets/reference/battle-hud/current-speed-settings-source-manifest.json)
-- 普通存档按普通位面处理。洛天依主题继续沿原类型筛选与概率，既有提示文本取固定来源的官方简中条目。[主题 NPC 原生实现](../../assets/reference/battle-animation/theme-ui-runtime-source-manifest.json) · [提示文本来源](../../assets/reference/battle-animation/current-theme-npc-texts-source-manifest.json)
+- 普通存档按普通位面处理。洛天依主题继续沿原类型筛选与概率，既有提示文本取固定来源的官方简中条目。[主题 NPC 原生实现](../../assets/reference/battle-animation/theme-ui-runtime-source-manifest.json) · [当前角色预制体](../../assets/reference/current-theme-npc-prefab-source-manifest.json) · [提示文本来源](../../assets/reference/battle-animation/current-theme-npc-texts-source-manifest.json)
 - 位移保留原生路径、逐段计时、碰撞和恢复，由同一演出时钟驱动。EC 视图承接当前原生配置的技能、命中、伤害和状态演出。
 - 已安装的移动特效图按[当前移动特效来源](../../assets/reference/battle-animation/current-movement-effects-source-manifest.json)同步十个已有技能与行动图及实际材质、纹理、着色器依赖，保留原嵌套序列和资源身份；未使用的技能图不随本批转换。
 - 既有地面烟尘与波纹图按[当前地面特效来源](../../assets/reference/battle-animation/current-ground-effects-source-manifest.json)维护完整原生图和实际依赖，按官方地址及对象编号区分同名根节点；复用已安装当前纹理和对应 Windows 着色器，保留目录、GUID 与格式，触发规则分别维护来源。
