@@ -20,12 +20,12 @@ ORIGINAL = 'unity/Assets/Official/World/Map/11/UI/source-manifest.json'
 RECEIPT = 'assets/reference/official-map/current-map11-ui-native-graphs-source-manifest.json'
 
 
-def bind(work):
+def bind(work, receipt_path=RECEIPT):
     if work.parent != ROOT / 'output/validation' or Path(json.loads(
             (work / '.zjcs-validation.json').read_bytes())['repository']).resolve() != ROOT:
         raise ValueError('Use an owned isolated validation directory')
-    if (ROOT / RECEIPT).exists():
-        raise FileExistsError(RECEIPT)
+    if (ROOT / receipt_path).exists():
+        raise FileExistsError(receipt_path)
     selection = json.loads((work / 'comparison.json').read_bytes())['selected']
     source = OfficialSource()
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
@@ -33,7 +33,7 @@ def bind(work):
     inputs, outputs, old_bundles = {}, [], {}
 
     def read(path):
-        if path in dirty:
+        if path in dirty and path != Path(__file__).relative_to(ROOT).as_posix():
             raise ValueError('Concurrent Map11 UI input edit: ' + path)
         raw = (ROOT / path).read_bytes()
         inputs[path] = sha(raw)
@@ -148,11 +148,16 @@ def bind(work):
                  scope='Existing Map11 UI prefab hierarchy and component projection only. Runtime adapters and external fonts, sprites, materials, animation and other resource contents retain their individual provenance.',
                  operation='Authenticate original official bundle hashes and installed historical projection hashes. Compare every current hierarchy GameObject and component, fully decode managed fields, and restore exact historical bytes through typed external table indices only. Preserve prefab payloads, metadata, GUIDs and local IDs where the complete native graph is unchanged. No unused conversion or same-format runtime validation.')
     (work / 'map11-ui-graph-proof.json').write_bytes(encode(proof))
-    (ROOT / RECEIPT).write_bytes(encode(proof))
+    (ROOT / receipt_path).write_bytes(encode(proof))
     print('Bound existing current Map11 UI prefabs:', len(outputs), flush=True)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, required=True)
-    bind(parser.parse_args().work.resolve())
+    parser.add_argument('--receipt', default=RECEIPT)
+    args = parser.parse_args()
+    destination = (ROOT / args.receipt).resolve()
+    if not destination.is_relative_to(ROOT / 'assets/reference') or not destination.name.endswith('-source-manifest.json'):
+        raise ValueError('Use a source receipt beneath assets/reference')
+    bind(args.work.resolve(), destination.relative_to(ROOT).as_posix())
