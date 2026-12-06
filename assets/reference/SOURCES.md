@@ -120,6 +120,8 @@
 
 主城任务奖励的[图片](current-home-task-reward-images-source-manifest.json)与[附属图片](current-home-task-reward-attachments-source-manifest.json)，以及[战斗关卡状态图片](battle-hud/current-stage-status-images-source-manifest.json)，仅绑定既有图片与实际引用的图集依赖；保持原有序列化格式和加载身份，其他资源仍保留各自来源凭据。
 
+[战斗状态条预制体](battle-hud/current-stage-status-prefab-source-manifest.json)核对原生对象与精灵实际引用，保留一致的本地投影及 GUID。
+
 [相同载荷的当前来源绑定](current-identical-native-assets-source-manifest.json)及其[补充绑定](current-identical-native-assets-additional-source-manifest.json)仅覆盖完整官方 bundle 的 MD5、SHA-256 以及现有转换输出、元数据均保持一致的资源；这些载荷无需重复复制。变化的输入和已修改输出另行迁移，不能据此认定整个模块完成。
 
 [独立原生对象的当前绑定](current-inline-native-objects-source-manifest.json)覆盖完整对象字节相同、无非空对象引用及外部流载荷的既有网格和着色器；保留原转换文件、GUID 和元数据。带依赖或内容变化的对象不纳入该绑定。
