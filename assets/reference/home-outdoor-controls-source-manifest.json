@@ -1,0 +1,31 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/LightSettingOverride.cs": "ba8d83d5e6d4a1d9c91d9f2949a269414591555aa1ce58d96ee19ee7490d0292",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "scripts/prepare_home_outdoor_controls.py": "b4ec511f73734ce0ae0949271a39eaa0a768867608d4002947728aa8c99780e2",
+    "scripts/templates/home_outdoor_controls/HomeRendererLightingSettings.cs": "a288fc224c4ebdda04c5267c5503358b0bd35fc3295d500427a5889f2074df16",
+    "scripts/prepare_home_entity_bindings.py": "8cf6ace0460596bb91fd78648238ddc942fde3e5b12e220738c4c207b4021ba0"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/HomeLightSettingOverride.cs": "06568531d573e41fdd6c53bf6562a6c83b459f2a322ff0667b52a9c8673e5a4f",
+    "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/HomeLightSettingOverride.cs.meta": "74dc5152ea051d186b7fc5a9a8fcc9eb3bcad3d5864c892e99ad043aba3eae65"
+  },
+  "validation_inputs": {
+    "scripts/fixtures/home_outdoor_controls_validation.cs": "9211a94cfe9172b78021b4932b64fe9b67458102605f6a7b2b70bd3bdc945d23",
+    "scripts/test_home_outdoor_controls.ps1": "b7ef6786cb925b6ed846983021ef6e3b55dcb045458de19290a4d2cd04c5baed",
+    "scripts/unity_isolated_desktop.ps1": "43a8a9abf5a410344064f3a83300f609c456f22f5c46cf0fe15ca2fcd005d4f2",
+    "scripts/validation_workspace.ps1": "9e6bbe59f06dc23128371969bd310b09e50b14a4589211419d25efdb85b4e480",
+    "scripts/unity_internal_display.ps1": "220fba8bcbb802d63e891aec7059729562a904af060c714846f69f0e6fe92887",
+    "scripts/assert_home_validation_project.ps1": "1175535815ba89694d21b864344177d564c03e6cbeee67a3372e0f8e3854171c",
+    "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/Zjcs.Official.HomeSceneUiControls.asmdef": "84a30a9ed49b9533c0d969c74f0897c09552ce2d012aea00acff6bf9a8d5d3ac"
+  },
+  "adaptations": [
+    "Original optional-feature detection and enable/disable capture/restore order are retained.",
+    "The optional URP static member crosses an explicit local settings interface; unsupported pipelines retain the original inactive branch.",
+    "Only original logging and decompiler syntax are removed."
+  ],
+  "scope": "Original optional light override component; complete native outdoor resource binding and formal scene verification remain separate."
+}
