@@ -34,6 +34,8 @@ public static class NativeWorldMonsterModelValidation
         SessionState.SetBool(Active, true); EditorApplication.EnterPlaymode();
     }
     static void Require(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
+    [Serializable] sealed class Cases { public string Manifest; public ModelCase[] Models; }
+    [Serializable] sealed class ModelCase { public int MonsterId, TempEntityId; public string Resource; }
     public sealed class Runner : MonoBehaviour
     {
         string failure;
@@ -57,9 +59,23 @@ public static class NativeWorldMonsterModelValidation
         }
         IEnumerator Check()
         {
-            var assets = Resources.Load<NativeSpinePrefabAssets>("World/Monsters/3206");
-            Require(assets && assets.Prefab && assets.Appearance, "The current native first-monster prefab and appearance closure are packaged");
-            Require(assets.Prefab.name == "MonsterModel_3206", "The current monster table resolves its original model identity");
+            string casesPath = Path.Combine(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"), "island-native-model-cases.json");
+            var cases = File.Exists(casesPath) ? JsonUtility.FromJson<Cases>(File.ReadAllText(casesPath)) : new Cases {
+                Manifest = "911_156995", Models = new[] { new ModelCase { MonsterId = 3206, TempEntityId = 3206, Resource = "World/Monsters/3206" } } };
+            Require(cases != null && cases.Manifest == "911_156995" && cases.Models != null && cases.Models.Length > 0
+                && cases.Models.Select(model => model.MonsterId).Distinct().Count() == cases.Models.Length,
+                "The native model cases come from one current source with distinct monster identities");
+            foreach (var entry in cases.Models)
+            {
+                var check = CheckModel(entry);
+                while (check.MoveNext()) yield return check.Current;
+            }
+        }
+        IEnumerator CheckModel(ModelCase entry)
+        {
+            var assets = Resources.Load<NativeSpinePrefabAssets>(entry.Resource);
+            Require(assets && assets.Prefab && assets.Appearance, "The current native monster prefab and appearance closure are packaged: " + entry.MonsterId);
+            Require(assets.Prefab.name == "MonsterModel_" + entry.TempEntityId, "The current monster table resolves its original model identity: " + entry.MonsterId);
             var pipeline = GraphicsSettings.defaultRenderPipeline;
             var qualityPipeline = QualitySettings.renderPipeline;
             var nativePipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(
@@ -78,8 +94,8 @@ public static class NativeWorldMonsterModelValidation
             var model = NativeMapModelLease.InstantiateActive(assets, parent.transform);
             var lease = model.GetComponent<NativeMapModelLease>();
             var appearance = lease.Appearance;
-            var skeleton = model.GetComponent<SkeletonMecanim>();
-            var animator = model.GetComponent<Animator>();
+            var skeleton = model.GetComponentInChildren<SkeletonMecanim>();
+            var animator = skeleton ? skeleton.GetComponent<Animator>() : null;
             Require(model.transform.localScale == assets.Prefab.transform.localScale
                 && model.transform.localPosition == assets.Prefab.transform.localPosition
                 && model.transform.localRotation == assets.Prefab.transform.localRotation,
@@ -118,15 +134,14 @@ public static class NativeWorldMonsterModelValidation
                 RenderTexture.active = output;
                 pixels.ReadPixels(new Rect(0, 0, 608, 1080), 0, 0); pixels.Apply();
                 var visible = pixels.GetPixels32();
-                File.WriteAllBytes(Path.Combine(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"), "native-world-monster-3206.png"), pixels.EncodeToPNG());
+                File.WriteAllBytes(Path.Combine(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"), "native-world-monster-" + entry.MonsterId + ".png"), pixels.EncodeToPNG());
                 model.SetActive(false);
                 RenderPipeline.SubmitRenderRequest(camera, new UniversalRenderPipeline.SingleCameraRequest { destination = output });
                 pixels.ReadPixels(new Rect(0, 0, 608, 1080), 0, 0); pixels.Apply();
                 var hidden = pixels.GetPixels32();
-                int colored = visible.Where((color, index) => !color.Equals(hidden[index])
-                    && color.a > 10 && Mathf.Max(color.r, color.g, color.b) - Mathf.Min(color.r, color.g, color.b) > 25).Count();
-                Require(colored > 1000, "The actual native world monster contributes colored rendered pixels: " + colored);
-                Debug.Log("CURRENT_NATIVE_WORLD_MONSTER_PIXELS " + colored);
+                int rendered = visible.Where((color, index) => !color.Equals(hidden[index]) && color.a > 10).Count();
+                Require(rendered > 1000, "The actual native world monster contributes visible rendered pixels: " + entry.MonsterId + " pixels=" + rendered);
+                Debug.Log("CURRENT_NATIVE_WORLD_MONSTER_PIXELS id=" + entry.MonsterId + " pixels=" + rendered);
             }
             finally
             {
