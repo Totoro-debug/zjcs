@@ -17,7 +17,6 @@ GameObject:
   - component: {fileID: 225007513189690300}
   - component: {fileID: 222690175861776792}
   - component: {fileID: 95969505138979683}
-  - component: {fileID: 114190181876552715}
   - component: {fileID: 114240571728440943}
   m_Layer: 5
   m_Name: GameEndPanelArena
@@ -620,7 +619,6 @@ GameObject:
   - component: {fileID: 114133854062310043}
   - component: {fileID: 114947810564538834}
   - component: {fileID: 114729821067651183}
-  - component: {fileID: 114041320612064254}
   - component: {fileID: 114228214996573471}
   - component: {fileID: 114641204913154593}
   - component: {fileID: 114521597976012101}
@@ -896,7 +894,6 @@ GameObject:
   - component: {fileID: 114766709239876273}
   - component: {fileID: 114260713349338959}
   - component: {fileID: 114349979204078785}
-  - component: {fileID: 114559203567323380}
   - component: {fileID: 114580109562975512}
   - component: {fileID: 114173334745350128}
   - component: {fileID: 114364392939154294}
@@ -956,7 +953,6 @@ GameObject:
   - component: {fileID: 114413603344295461}
   - component: {fileID: 114825818419884204}
   - component: {fileID: 114403529848822963}
-  - component: {fileID: 114507522976744791}
   - component: {fileID: 114951712121405908}
   m_Layer: 0
   m_Name: Spine
@@ -2299,22 +2295,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &114190181876552715
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1709254077376921}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fb27b7f468f97a461e99ee6fa0af5ba, type: 3}
-  m_Name: ''
-  m_EditorClassIdentifier: null
-  Masks:
-  - {fileID: 114528911807818478}
-  IsOverrideMask: 1
-  OccluderCount: 0
 --- !u!114 &114240571728440943
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4487,22 +4467,6 @@ MonoBehaviour:
   mSkeletonGraphic: {fileID: 114450889307774998}
   mSlot: {fileID: 224989434536655964}
   IgnoreEffectTypes: []
---- !u!114 &114041320612064254
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1587397909062814}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6cc6fafded6e0f85d885e5ac0773403b, type: 3}
-  m_Name: ''
-  m_EditorClassIdentifier: null
-  mOrder: 0
-  mElementOrder: {fileID: 0}
-  AppearanceUI: {fileID: 114007271993718322}
-  PlayerWeapon: {fileID: 0}
 --- !u!114 &114228214996573471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5561,22 +5525,6 @@ MonoBehaviour:
   mSkeletonGraphic: {fileID: 114463579974499585}
   mSlot: {fileID: 224696792502030561}
   IgnoreEffectTypes: []
---- !u!114 &114559203567323380
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1220653531496868}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6cc6fafded6e0f85d885e5ac0773403b, type: 3}
-  m_Name: ''
-  m_EditorClassIdentifier: null
-  mOrder: 0
-  mElementOrder: {fileID: 0}
-  AppearanceUI: {fileID: 114387228018655110}
-  PlayerWeapon: {fileID: 0}
 --- !u!114 &114580109562975512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5815,21 +5763,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: null
   SkeletonGraphic: {fileID: 114413603344295461}
   LevelOfResolution: 2
---- !u!114 &114507522976744791
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1291844617409189}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1b844bad3f66334aa49030dab6d5f22, type: 3}
-  m_Name: ''
-  m_EditorClassIdentifier: null
-  mOrder: 0
-  mElementOrder: {fileID: 0}
-  SkeletonGraphic: {fileID: 114413603344295461}
 --- !u!114 &114951712121405908
 MonoBehaviour:
   m_ObjectHideFlags: 0
