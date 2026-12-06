@@ -61,6 +61,7 @@ public class OutputAdditionDetailButton : UIBase
 		mDisposableBag?.Dispose();
 		mDisposableBag = new HomeWindowResourceBag();
 		mDisposableBag.Add(Services.SubscribeNewDay(OnNewDay));
+		Services.Player.OnAddOutputAdditionData -= OnNewDay;
 		Services.Player.OnAddOutputAdditionData += OnNewDay;
 		InitContent();
 	}

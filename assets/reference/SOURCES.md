@@ -32,6 +32,8 @@
 
 [伙伴冒险条件提示窗](current-partner-adventure-tip-prefab-source-manifest.json)按当前原生组件列表移除已退役的泛光组件，保留既有层级、资源标识和绑定；格式变化经原生交互及实际渲染核验。
 
+[床铺收益窗口](current-home-bed-window-prefab-source-manifest.json)按当前组件结构更新，保留原生资源标识与绑定；格式变化经领取、展开、确认和生命周期核验。
+
 [快速挂机窗口](current-home-fast-hangup-window-prefab-source-manifest.json)、[数量条目](current-home-fast-hangup-item-prefab-source-manifest.json)及[进度窗口](current-home-fast-hangup-progress-prefab-source-manifest.json)按当前原生组件和字段更新既有层级，保留资源标识及绑定；格式变化经数量、预览、确认及男女角色演出核验。
 
 [当前导出载荷完全相同的既有资源](current-identical-native-payloads-source-manifest.json)按完整文件字节关联当前已认证导出；Unity YAML 仅允许换行差异，保留已有 GUID 和导入设置。此类相同格式载荷直接复用，外部依赖与所属模块的其他内容分别维护来源。
