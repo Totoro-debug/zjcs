@@ -1,0 +1,158 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/ConditionNotice.cs": "62a87dfbcc55df85f743be0b6420195d0ddd15840cbea8982672f535ae6adcdb",
+    ".tools/source-packages/current/official-code/client-source/ConditionNoticeFactory.cs": "173179b220d302317465bdfec59e0eda183f584fed4c0140551724f25a0efe50",
+    ".tools/source-packages/current/official-code/client-source/CompositeAndNotice.cs": "49c97d70e016c90bde1333e297a79cc80cf22bf66bd2c37d903e36dd1fdc2603",
+    ".tools/source-packages/current/official-code/client-source/CompositeOrNotice.cs": "89f808c8dd0aa79c2f93d6250df9139db7dbe3c6c042b7d161e84234a3ad2a5e",
+    ".tools/source-packages/current/official-code/client-source/RegisterDaysNotice.cs": "b6a21e3de4f9e4de6d8183eedff7eb292c6f952dce40911f6bf4393e34319e36",
+    ".tools/source-packages/current/official-code/client-source/SubRankNotice.cs": "a4c55418dae89e7240d6c11d57a69e9a558c3e313b2960c3a6d54187e0b13215",
+    ".tools/source-packages/current/official-code/client-source/MaxProfessionRankNotice.cs": "ef67a047ae548c95dbcce69919bc873f4d390a7dcba8fc115bd4570cda8b0b2b",
+    ".tools/source-packages/current/official-code/client-source/HasItemTypeNotice.cs": "4c96ab33910aba1f0227109c835f46a76d1e83d9052254601abe4cd6a409c89c",
+    ".tools/source-packages/current/official-code/client-source/PlayerRankConditionNotice.cs": "35ffb871378a00715c678b48f216bac24486fcc305efbbb279d2e407a1ab3623",
+    ".tools/source-packages/current/official-code/client-source/PlayerRankAtServerRankNotice.cs": "52d5cc7700301bae6c3687454356b7a17afb5edc8723b42ea8e39cb5eb488a5c",
+    ".tools/source-packages/current/official-code/client-source/HomeNoticeSortHelper.cs": "62739b39a9e5ee1e01a00615aa7c72540286c1558fd659c86db37612205d3d98",
+    ".tools/source-packages/current/official-code/client-source/IConditionNotice.cs": "62b6ab3a5caf617740384d476e475983ed45ced9f2b7ab81b194bb43c076d4bd",
+    ".tools/source-packages/current/official-code/common-source/HomeSettings.cs": "a7ca11abbeb3034cc79d9f5b0df2967c1b52a074c085f04be2ea87078b9f5a04",
+    ".tools/source-packages/current/official-code/common-source/Common/ConditionInfoParser.cs": "cf18d8edf13f447e44ac51f7c28bc266e6e03478be35ae6e5ceee2025b10f15b",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeAndCondition.cs": "1a7d5ccf8f1dcf8401e1a46aeb4596bd464f5c8774edc50adcdb4d55b111571c",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeOrCondition.cs": "b4d4f14990bcc59bb196a4bfcc360df4d38f1142e040ec9015c14211b6530aca",
+    ".tools/source-packages/current/official-code/common-source/Common/LevelCondition.cs": "99f8200bc30dcb941fadd301f0d192ef8417955f9db82db309be9542372ca5cf",
+    ".tools/source-packages/current/official-code/common-source/Common/LanguageUtils.cs": "9247a48d4b6bc6616ca676576ffdc7898e4c74b44aace89fb36f000a910d24b3",
+    ".tools/source-packages/current/official-code/common-source/Common/Rank.cs": "1a91cda306404d54e85e4c2731748da101aca3cf14e9ade5871dffb5e83ce3b6",
+    ".tools/source-packages/current/official-code/common-source/Common/SubRank.cs": "a4ed6930d7473456d13f7f102a708aa88510e52cda6521a034dc625cda40406e",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemType.cs": "8a1a33483ed28de00b9bc37dd60899ae0cb2fa7d7bd821b42f6e43cdcb3dbcaf",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "scripts/prepare_home_condition_notices.py": "33615ffbe6d9bb7440bc25ff03d71663f67b139c5a1b66da7400e98765814a55",
+    "scripts/templates/home_condition_notices/HomeNoticeServices.cs": "002c8a21d7eb000f4efc74e305b43c6487c93689b35bf1c8ad760465464d9340",
+    "unity/Assets/Official/Home/home-rules-current.json": "75263bf1eaa4a98deb923ce306c757b842be24df806cd9b4099e727bb285ca0c"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices.meta": "5c6e100d5dbad21447bb14c6286c211dc149fecc0e33d73361bed2ee0f13a18f",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/ConditionNotice.cs": "5c3a0ade35759d2e255b88cd05ff50c90acb64fd16b544208775198da61879e3",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/ConditionNotice.cs.meta": "af8838940302dce45027cd1219b823d09712a8cf6b6b330d7a5648644055eb17",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/ConditionNoticeFactory.cs": "29b90b640bfb3969ac98958eccc593bac076caa67ee070b16704d35222c45e8d",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/ConditionNoticeFactory.cs.meta": "a09af37a36c782a17848d257765d54d5a06859cb4e5ad75a06e838eb60dca97a",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/CompositeAndNotice.cs": "8dbe4619a07b111b4988bac6e6595ffe5f73a2587e4e2903cd117608c4d5623d",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/CompositeAndNotice.cs.meta": "fea020cf082babadae3e28b5d732cca52e9301dfeb69c8ade052e14feaa00ca5",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/CompositeOrNotice.cs": "58b8db36fc0d8dccff2ed9f4d871508acb1dbba8e5c34c94d3f8e801ae2714da",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/CompositeOrNotice.cs.meta": "ae253abd2db68e675c29ed479d4e15b01a389e6db8baaa9a2450611a83a0108d",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/RegisterDaysNotice.cs": "f985835168f0efdcaf725356fd261846edf8f592953360147450342db2cc4aa9",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/RegisterDaysNotice.cs.meta": "c3856c8d3e746f85d5cadfabb2d6833e4da2453d782f2a549adc9be8f9d078d4",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/SubRankNotice.cs": "a2d0d3f0c9f871b8ad79db4b4438893bf068b0e301119ee636275ae9f72aa35d",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/SubRankNotice.cs.meta": "4f28c76910ff952a0f3874715f3a5f81a873c4a1c77bdb935fde4c06d284a42d",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/MaxProfessionRankNotice.cs": "dae9123944cc193c25eaa28037987c3e8960b167b8828d77c25bc45f8a820d65",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/MaxProfessionRankNotice.cs.meta": "1e95770fbc97fc28fab246d3ffd9cf58cfab852681ef51d26b1e362d43d18828",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/HasItemTypeNotice.cs": "4d08d012dbbea6a901e8aa73b078cc3c28480f400af45cf2d99c21fdc08f8224",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/HasItemTypeNotice.cs.meta": "82798d5ec6eb6790a5243bf0d68c1f536b6c71ac03e316373a055fe2e5d23720",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/PlayerRankConditionNotice.cs": "3a33b6a03db42b82fdc6be02aa14cb0d9b6783ec17c028c19204b61f94446d9b",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/PlayerRankConditionNotice.cs.meta": "e25fcea7d418869e2f5c7a9361c4db749d7f97336a0a6e5069b08f0a0b1517ec",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/PlayerRankAtServerRankNotice.cs": "3263ea7d506f2eaa601abc7041d5b5097267484d36eb43740d750d7f82b48c12",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/PlayerRankAtServerRankNotice.cs.meta": "134d56aec5a671b7221dce24e9e56fedc517013ff4ecdb8b6bec5e2c10e84755",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/HomeNoticeSortHelper.cs": "da158562660679f760a309330823f08335e6ec84838f913bb3c2f13a1eab3843",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/HomeNoticeSortHelper.cs.meta": "16d96429c23c23c7e442308c6e06c75e83382e2db8027807fba3058b0ef94702",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/HomeNoticeConditionParser.cs": "dce195ae630cbdba9e74fe86ab69ec8f829071edd4a5b169dff59fd0713cad74",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/HomeNoticeConditionParser.cs.meta": "12006fc5bee182f623abc104f7699c3e3f7df89c7817f63f5f74fdf190849335",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/HomeNoticeSettings.cs": "be0ed0bfe82031fa95f6c59d506084b2fc6479e38c52cc4e14754b75505c72aa",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/HomeNoticeSettings.cs.meta": "a1afbc7f78445ce0a4853252f45a4c04a1c7846da87f657f3dbdbdf536982359",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/HomeNoticeServices.cs": "002c8a21d7eb000f4efc74e305b43c6487c93689b35bf1c8ad760465464d9340",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/HomeNoticeServices.cs.meta": "ee7158b02d4fbd63c347b8c4630ca010e3e45096aef474450daafe03734cf7d6",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/Zjcs.Official.HomeConditionNotices.asmdef": "2a058306e5d7cc1b84ee15a6c21c5e597708a4075a388f0bff0fc492f5201263",
+    "unity/Assets/Game/Runtime/Official/HomeConditionNotices/Zjcs.Official.HomeConditionNotices.asmdef.meta": "7aaabb31dd881a322626f07b896cad4650e5ac59588881be23085f3e3e9b33d0",
+    "unity/Assets/Game/Resources/Home/home-condition-notices.json": "17812ccb57bc9512146f2dd00d8e923653dba8bc6d4934bfcce94e588cbad3cd",
+    "unity/Assets/Game/Resources/Home/home-condition-notices.json.meta": "54f63339d8337fadce0d7de89c9c05ff663f013104090a44c06c794f2485abd8"
+  },
+  "native_settings": {
+    "source": {
+      "bundle": "defaultpackage_assets_scriptableconfig_modules_home.bundle",
+      "bundle_hash": "c240e1d1765498178678731287af2860",
+      "path_id": "6995884856671275369",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/c240e1d1765498178678731287af2860.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 8492,
+      "bundle_sha256": "4d595fc4f522bfddd31c19444b8a35c78d80a17213352818dec0b9dc031e5c95"
+    },
+    "object_sha256": "9788d42d11b84d1d51488dca19eb68f32f3b34a41e11d34f33b1be5657c6d150",
+    "sort_order": [
+      11,
+      13,
+      16,
+      28,
+      7
+    ]
+  },
+  "language": {
+    "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "source": {
+        "origin": "apk_zip",
+        "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "raw_size": 5556,
+        "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+      },
+      "payload_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+    },
+    "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "source": {
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+        "manifest": "911_156995",
+        "size": 5862572,
+        "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+      },
+      "payload_sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+    }
+  },
+  "runtime_bindings": {
+    "unity/Assets/Game/Runtime/Offline/HomeUI/OfflineHomeNoticeFactory.cs": "32dd28c3212d3450fd66be4a2366391122168df47191b1e639b40c9b4dce5501",
+    "unity/Assets/Game/Runtime/Offline/HomeUI/OfflineHomeNoticeFactory.cs.meta": "56ebad644eaf705b2bbfaa581ac760b38c335ea91b130b86d6dcac7ac39bccb1",
+    "unity/Assets/Game/Runtime/Offline/HomeUI/Zjcs.Offline.HomeUI.asmdef": "cb2925363532080248f9e04222bc6c8c664d5633da91d456385cc7cc1220f15d",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.cs": "2ab1688212102ff4193de7cb345c6353820d67e3c5bb2d5297e1fc2244bbe651",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.Cart.cs": "3bf6c35a23a804aaa457f606b5fffc72e189bef2f58e4ddffb70e920358bb6e1",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.NativeStorage.cs": "ee2f4a5ec51bb64bce25160a0417ebdc0275cef4bc5812d38cb612bedc24f32d",
+    "unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeCartServices.cs": "72a8681655d52791e60a69d17e789a1ccd2aa55f7a68292b5baa5d7abceee423",
+    "unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeCartWindows.cs": "b88b459fdd45217b3fb3de10ab4094f77659b46212a77ee78c6d7f11e5f5a886",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineUiFontInstance.cs": "912b584165682f9152c5b2a8c6fbd1bfca849cc2f6fde1b7e743862f35a255a3",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/FontAssetFontService.cs": "d5e7a642533dda1d2f59132379ab69f8dc9d4b868a44575821dd430f0cc1377b",
+    "unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeHudAssets.cs": "95f9864840b166478494b906febd880e60222d27d4a4861718f5876aed600e48"
+  },
+  "validation_inputs": {
+    "scripts/test_home_condition_notices.ps1": "b8fa0520f198e1cb2af1a74ee230b459c6d324f9321cb7d122d2c93ec3111afe",
+    "scripts/fixtures/home_condition_notices_validation.cs": "23575ff03349289fada92a9dde8ef2375efe2ad2825fee7c15da5d3563d470f5",
+    "scripts/unity_isolated_desktop.ps1": "43a8a9abf5a410344064f3a83300f609c456f22f5c46cf0fe15ca2fcd005d4f2",
+    "scripts/unity_internal_display.ps1": "220fba8bcbb802d63e891aec7059729562a904af060c714846f69f0e6fe92887",
+    "scripts/validation_workspace.ps1": "9e6bbe59f06dc23128371969bd310b09e50b14a4589211419d25efdb85b4e480",
+    "scripts/assert_home_validation_project.ps1": "1175535815ba89694d21b864344177d564c03e6cbeee67a3372e0f8e3854171c",
+    "assets/reference/home-bed-native-source-manifest.json": "8c2d3ea99ad7e652c1f9a50e810f87293e9de95683c151c5516c18218e3610df",
+    "assets/reference/home-condition-source-manifest.json": "e8e12c8971ab93e8c40d564de435a55812beb0829e33178ae9ff4b9e6e978a87",
+    "assets/reference/partner-condition-source-manifest.json": "9dd094f28086e298b2787254637fb5ffe5244eb0db9c64ca29f2135396962ddb",
+    "assets/reference/current-existing-ttf-fonts-source-manifest.json": "a0b78aa3b4fd7ce87bc5542fb05c4c91a0d547b6147970ccdbcc62d08ebc8c92",
+    "assets/reference/current-retained-font-material-source-manifest.json": "2acb94cef3bb5665d3b277eb8cecf94535149f43eb75afd75db1abc8819dedd4",
+    "assets/reference/home-hud-native-source-manifest.json": "5d36c663f48bf234c89eec121d11e1303f257c60473cdfff159dad7a3a34ba0b"
+  },
+  "borrowed_runtime_resources": {
+    "unity/Assets/Game/Resources/Home/OfflineHomeHudAssets.asset": "01fdd6a11f432bff6accab09ca17a7a67f503de5eb6f373b122e650ea30e58f7",
+    "unity/Assets/Official/Partners/UI/Card/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset": "8371c8c321efb85060bcc96875419a2125babcbeb7c15f34a4dfd2526c3caab2",
+    "unity/Assets/Official/Partners/UI/Card/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_2.mat": "361207bd73188c9fa55778c632ae3ed8459a8eb4f1b81ac88346bcac134464e2",
+    "unity/Assets/Official/Partners/UI/Card/Converted/f2e1ff40e17239bc.shader": "6175d73864092e26c113b2a49d5379d8b72dd5f0e5e413765530ff0b1f1268dd",
+    "unity/Assets/Official/Commerce/Art/fonts/FZY4K.ttf": "90023872dffe6a58503de655bd0631bf3334ce3b6b72cc75a6625b685c94c386",
+    "unity/Assets/Official/Partners/UI/Card/Converted/ac573a40fda4c096.asset": "18236cd63a0467cd69207b4b1af9423abd66445ab7ebad16aec238e5ac7c401e"
+  },
+  "borrowed_resource_revisions": {
+    "unity/Assets/Official/Partners/UI/Card/Converted/ac573a40fda4c096.asset": "781edd5059844dc7dc87fce5f16321d3a08e6437"
+  },
+  "adaptations": [
+    "Original notice bodies keep branch, refresh, timer, sort and callback order. Explicit services replace client singletons and logging.",
+    "Composite expansion and first-type deduplication use the original parser; condition types and rank/item enums reuse the shared original condition module.",
+    "Current native HomeSettings sort order and selected Chinese keys remain separate from local condition/player ownership.",
+    "Native notice text reuses the formal home regional font, its original material and the shared raw-font service. The existing owned-font module isolates mutable glyph/atlas state and releases it after native instances."
+  ],
+  "scope": "Shared original condition notices, current sort/text configuration and production furniture/cart bindings. Isolated original native notice rendering and transitions; complete building flows and Windows Player remain separate."
+}

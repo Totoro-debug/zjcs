@@ -11,6 +11,7 @@ using UnityEngine.Playables;
 using Zjcs.Offline.Home;
 using Zjcs.Offline.HomeExperienceUI;
 using Zjcs.Offline.HomeHangUpUI;
+using Zjcs.Offline.HomeHudUI;
 using Zjcs.Offline.HomeNativeAssets;
 using Zjcs.Offline.HomeNativeTime;
 using Zjcs.Offline.NativeSpine;
@@ -162,6 +163,9 @@ namespace Zjcs.Presentation.Home
 
             private readonly HomeFeatureRuntime home;
             private readonly HomeNativePrefabLoader loader = new HomeNativePrefabLoader();
+            private FontAssetFontService noticeFonts;
+            private OfflineUiFontInstance noticeFontInstance;
+            private TMPro.TMP_FontAsset noticeFont;
             private OfflineHomePetTreeTips petTreeTips;
             private readonly StoryNodeRegisterMgr storyNodes = new StoryNodeRegisterMgr();
             private readonly GAction changed = new GAction();
@@ -261,6 +265,11 @@ namespace Zjcs.Presentation.Home
 
             internal void Open()
             {
+                var noticeAssets = OfflineHomeHudAssets.LoadDefault();
+                noticeFonts = noticeAssets.CreateFontService();
+                noticeFonts.Initialize();
+                noticeFontInstance = new OfflineUiFontInstance(noticeAssets.defaultFont);
+                noticeFont = noticeFontInstance.Font;
                 var assets = Resources.Load<HomeNativeStorageAssets>("Home/NativeStorageAssets");
                 if (!assets || !assets.WeaponAppearance)
                     throw new InvalidOperationException("The original Home weapon appearance catalog is missing.");
@@ -559,7 +568,11 @@ namespace Zjcs.Presentation.Home
                     bubble.AnimationBindings = this;
                 }
                 foreach (var notice in root.GetComponentsInChildren<HomeNotice>(true))
+                {
                     notice.Services = this;
+                    foreach (var text in notice.GetComponentsInChildren<WorldMultiLanguageText>(true))
+                        text.FontProvider = () => noticeFont;
+                }
                 foreach (var dayNight in root.GetComponentsInChildren<HomeDayNight>(true))
                     dayNight.Bind(home.environment);
                 foreach (var rack in root.GetComponentsInChildren<HomeWeaponRack>(true))
@@ -604,6 +617,7 @@ namespace Zjcs.Presentation.Home
             private string LocalizeUiText(string key)
             {
                 if (string.IsNullOrEmpty(key)) return string.Empty;
+                if (home.TryFurnitureNoticeText(key, out string noticeText)) return noticeText;
                 if (WorldMultiLanguageText.Localize != null)
                 {
                     string localized = WorldMultiLanguageText.Localize(key);
@@ -710,6 +724,11 @@ namespace Zjcs.Presentation.Home
                 { materials?.Update(); await UniTask.NextFrame(); }
                 nativeTime?.Dispose();
                 nativeTime = null;
+                noticeFonts?.Dispose();
+                noticeFonts = null;
+                noticeFontInstance?.Dispose();
+                noticeFontInstance = null;
+                noticeFont = null;
                 factory?.Dispose();
                 rackServices?.Dispose();
                 textures?.Dispose();
@@ -912,10 +931,7 @@ namespace Zjcs.Presentation.Home
             }
 
             public IHomeFurnitureConditionNotice CreateConditionNotice(IHomeFurnitureCondition condition)
-                => new HomeFurnitureConditionNotice(() =>
-                    condition is HomeConditionAdapter adapter && adapter.Node != null
-                        && TryFindLevelTarget(home.rules, adapter.Node, out int level) ? (int?)level : null,
-                    key => LocalizeUiText(key));
+                => condition is HomeConditionAdapter adapter ? home.furnitureNotices.Create(adapter.Node) : null;
 
             public IHomeFurnitureStoryContext CreateStoryContext(string owner)
                 => new StoryContextToken { Owner = owner };

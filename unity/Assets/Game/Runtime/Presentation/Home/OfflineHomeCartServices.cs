@@ -108,10 +108,7 @@ namespace Zjcs.Presentation.Home
             public IDisposable SubscribeCondition(IHomeFurnitureCondition condition, Action action) => owner.SubscribeCondition(condition, action);
 
             public IHomeFurnitureConditionNotice CreateConditionNotice(IHomeFurnitureCondition condition)
-                => new HomeFurnitureConditionNotice(() =>
-                    condition is CartConditionAdapter adapter && adapter.Node != null
-                        && HomeFeatureRuntime.TryFindLevelTarget(owner.home.Rules, adapter.Node, out int level) ? (int?)level : null,
-                    key => owner.home.Catalog.LocalizedText(key, key));
+                => condition is CartConditionAdapter adapter ? owner.home.CreateFurnitureConditionNotice(adapter.Node) : null;
 
             public IHomeFurnitureStoryContext CreateStoryContext(string ownerName) => null;
             public void PlayStory(IHomeFurnitureStoryContext context, string name) { }

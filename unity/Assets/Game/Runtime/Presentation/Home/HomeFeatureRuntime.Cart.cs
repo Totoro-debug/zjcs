@@ -15,29 +15,10 @@ namespace Zjcs.Presentation.Home
         internal LanguageGroupConfig NativeLanguageGroupConfig => storage?.NativeLanguageGroupConfig;
         internal ILanguageTypeService NativeLanguageTypeService => storage?.NativeLanguageTypeService;
 
-        internal static bool TryFindLevelTarget(OfficialHomeRules rules, HomeConditionNode node, out int level)
-        {
-            level = 0;
-            if (node == null) return false;
-            if (node._type == "LevelCondition" && node.Level > 0)
-            {
-                level = node.Level;
-                return true;
-            }
-            if ((node._type == "CompositeOrCondition" || node._type == "CompositeAndCondition") && node.Ids != null)
-            {
-                Dictionary<int, HomeConditionNode> lookup = rules?.Data?.conditions?
-                    .Where(row => row != null && row.node != null)
-                    .ToDictionary(row => row.classId, row => row.node);
-                if (lookup != null)
-                {
-                    foreach (int id in node.Ids)
-                        if (lookup.TryGetValue(id, out HomeConditionNode child) && TryFindLevelTarget(rules, child, out level))
-                            return true;
-                }
-            }
-            return false;
-        }
+        internal Zjcs.Official.HomeFurniture.IHomeFurnitureConditionNotice CreateFurnitureConditionNotice(HomeConditionNode condition)
+            => furnitureNotices.Create(condition);
+
+        internal bool TryFurnitureNoticeText(string key, out string text) => furnitureNotices.TryText(key, out text);
 
         private OfficialHomeCartWindowAssetCatalog cartAssets;
 

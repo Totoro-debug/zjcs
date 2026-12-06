@@ -210,7 +210,8 @@ namespace Zjcs.Presentation.Home
                 }
             }
             foreach (var text in root.GetComponentsInChildren<WorldMultiLanguageText>(true))
-                text.Localizer = OutputDetails != null ? OutputDetails.Text : cartServices.Text;
+                text.Localizer = key => home.TryFurnitureNoticeText(key, out string noticeText) ? noticeText
+                    : OutputDetails != null ? OutputDetails.Text(key) : cartServices.Text(key);
             foreach (var area in root.GetComponentsInChildren<SafeArea>(true))
                 area.ScreenAdaptService = screen;
             foreach (var button in root.GetComponentsInChildren<WorldButtonSound>(true))

@@ -13,7 +13,7 @@
 ## 当前完成详情
 
 - 建筑状态以官方资格和本地所有权计算，修复和升级执行费用检查。产出解锁、等级与装潢选择按角色保存。[配置来源](../../../assets/reference/home-rules-current-source-manifest.json) · [条件来源](../../../assets/reference/home-condition-source-manifest.json)
-- 床与小推车共用等级解锁预告，原生文字组件接收官方中文键及等级参数，点击反馈沿用官方原文。[等级预告来源](../../../assets/reference/home-level-notice-source-manifest.json)；复合条件的完整预告选择仍待迁移，不由此标记建筑完成。
+- **条件预告公共模块：已完成迁移与隔离 Unity 验证。** 建筑与小推车共用官方选择器，保留复合条件的展开、去重、排序与刷新顺序，原生文字和点击反馈使用官方中文及参数。已核验当前建筑条件、原生提示渲染、资格变化与订阅释放；提示复用正式主城的区域字体和原材质，运行字形缓存按实例隔离。各建筑连续流程与 Windows Player 仍按所属页单独核验，不由此标记建筑整体完成。[预告来源](../../../assets/reference/home-condition-notices-source-manifest.json)
 - 原生修复窗口及特效沿预制体时序切换模型，保留剧情上下文。存档变化刷新条件、收益和外观，切换家园使用对应通知。
 - 既有修复窗口家具图标采用[当前原生来源](../../../assets/reference/current-home-furniture-icon-prefabs-source-manifest.json)，保留原对象引用、脚本绑定及是否需要的状态切换配置；纹理、材质和骨骼复用已绑定的当前资源，不扩展未使用家具。
 - 修复窗口、成功提示及其收益行采用[当前窗口原生来源](../../../assets/reference/current-home-repair-window-prefabs-source-manifest.json)，按新版组件列表移除旧泛光组件，保留已有音效适配、原生动画及关闭交互；文案读取器的版本检查与固定来源一致。

@@ -88,6 +88,7 @@ namespace Zjcs.Presentation.Home
         private bool equipmentPropertiesLoaded;
         private OfficialHomeRules rules;
         private OfflineHomeConditionPlayer furnitureConditionPlayer;
+        private OfflineHomeNoticeFactory furnitureNotices;
         private HomeTutorialCatalog tutorials;
         private OfflineHomeProgression homeProgression;
         private WishRuntimeCatalog tutorialRewardCatalog;
@@ -713,6 +714,10 @@ namespace Zjcs.Presentation.Home
                 () => profile.Save, type => session != null && session.OwnsFurniture(type));
             new OfflineCurrentHomeFurniture(selectedHomeRules, partnerCatalog.Conditions, () => furnitureConditionPlayer).Bind(rules);
             new OfflineCurrentHomeIncome(selectedHomeRules, partnerCatalog.Conditions, () => furnitureConditionPlayer).Bind(rules);
+            furnitureNotices = new OfflineHomeNoticeFactory(selectedHomeRules, partnerCatalog.Conditions,
+                () => furnitureConditionPlayer, Resources.Load<TextAsset>("Home/home-condition-notices").text,
+                () => DateTimeOffset.FromUnixTimeSeconds(profile.Save.CreatedAtUnixSeconds).UtcDateTime.AddHours(8),
+                () => DateTime.UtcNow.AddHours(8));
             RegisterCartExtensions();
             tutorials = HomeTutorialCatalog.LoadDefault();
             homeProgression = new OfflineHomeProgression(rules);
