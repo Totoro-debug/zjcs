@@ -38,7 +38,6 @@ GameObject:
   - component: {fileID: 114275549183895104}
   - component: {fileID: 114528911807818478}
   - component: {fileID: 114187454977326620}
-  - component: {fileID: 114091882994760266}
   - component: {fileID: 225232094423628703}
   m_Layer: 5
   m_Name: BgDialog1
@@ -2733,22 +2732,6 @@ MonoBehaviour:
   m_FlexibleWidth: -1.0
   m_FlexibleHeight: -1.0
   m_LayoutPriority: 1
---- !u!114 &114091882994760266
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1730242686860875}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fb27b7f468f97a461e99ee6fa0af5ba, type: 3}
-  m_Name: ''
-  m_EditorClassIdentifier: null
-  Masks:
-  - {fileID: 114570723408815475}
-  IsOverrideMask: 1
-  OccluderCount: 0
 --- !u!225 &225232094423628703
 CanvasGroup:
   m_ObjectHideFlags: 0

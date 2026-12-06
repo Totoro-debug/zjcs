@@ -30,6 +30,8 @@
 
 [伙伴通话窗口](current-partner-dialogue-panel-prefab-source-manifest.json)按当前组件结构更新既有原生面板，保留动画引用与资源标识；格式变化经选项输入、失败回滚及隔离存档恢复核验。
 
+[魔王结算道具详情窗口](current-demon-result-item-detail-prefab-source-manifest.json)按当前组件结构更新；原生道具、图标、说明和遮罩关闭经隔离运行核验。
+
 [战场状态窗口](battle-hud/current-stage-status-dialog-prefab-source-manifest.json)按当前组件结构更新，配置版本检查同步当前文本；原生列表、滚动与遮罩关闭经隔离运行核验。
 
 [功能菜单窗口](current-home-function-menu-window-prefab-source-manifest.json)同步更新原始及 SafeArea 绑定副本，保留各自的资源标识；格式变化经菜单宿主交互和生命周期核验。
