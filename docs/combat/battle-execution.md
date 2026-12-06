@@ -12,7 +12,7 @@
 
 战场状态的文本、缩放状态编号及弹窗设置按[当前复合界面配置来源](../../assets/reference/current-compound-ui-text-catalogs-source-manifest.json)同步；[状态条原生预制体](../../assets/reference/battle-hud/current-stage-status-prefab-source-manifest.json)的实际引用对象与字段一致，[状态窗口](../../assets/reference/battle-hud/current-stage-status-dialog-prefab-source-manifest.json)更新组件结构并读取当前配置版本；共享遮罩的加载地址、目标路径和 UV 按当前原生节点核对，遮罩素材本身继续按所属来源维护。
 
-技能内嵌和结算界面复用的怪物骨骼包按[当前完整数据来源](../../assets/reference/battle-animation/current-remaining-monster-packets-source-manifest.json)维护，核对全部骨骼、动画、图集区域和缩放，保留相同载荷、消费者编号及读取兼容标签；动画控制器、材质、纹理和适配资产分别迁移。
+技能内嵌和结算界面复用的怪物骨骼包按[当前完整数据来源](../../assets/reference/battle-animation/current-remaining-monster-packets-source-manifest.json)维护，核对全部骨骼、动画、图集区域和缩放，保留相同载荷、消费者编号及读取兼容标签；动画控制器、材质、纹理和适配资产分别迁移。怪物原生资源及着色器从所选官方来源对应的缓存读取并核验；纹理序列化模板替换后同时核验历史绑定和[当前纹理来源](../../assets/reference/current-recovered-native-textures-source-manifest.json)。
 
 职业效果见[技能目录](../character/skills.md)。
 

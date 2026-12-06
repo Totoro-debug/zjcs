@@ -127,7 +127,7 @@ def build(*, destination=None, resource_path="Combat/NativeMonsters/catalog", re
                       sha256=sha(shader_asset.read_bytes()), meta_sha256=sha(shader_meta.read_bytes()))
     else:
         cache = (Path(shader_cache) if shader_cache is not None else
-                 ROOT / ".tools/source-packages/current" / apk.version / "native-conversion/all-assets/windows-shaders")
+                 apk.source.prepared_path / "native-conversion/all-assets/windows-shaders")
         shader_proof = cache / "source-manifest.json"
         shader_rows = json.loads(shader_proof.read_bytes())["shaders"]
         shader, = [row for row in shader_rows if row["source"]["name"] == "Universal Render Pipeline/Spine/SkeletonEffect-2D"]

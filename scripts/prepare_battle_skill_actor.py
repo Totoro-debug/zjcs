@@ -20,6 +20,34 @@ from current_component_schemas import CurrentSchemas
 from verify_current_summon_properties import verify as verify_summon_properties
 
 
+def verified_texture_template(source, historical_receipt):
+    historical = json.loads(historical_receipt.read_bytes())
+    record = historical['serializer_template_source']
+    template = ROOT / record['path']
+    if identity(template)['sha256'] == record['sha256']:
+        return template, None
+
+    receipt_path = ROOT / 'assets/reference/current-recovered-native-textures-source-manifest.json'
+    receipt = json.loads(receipt_path.read_bytes())
+    matches = [row for row in receipt['outputs'] if row['path'] == record['path']]
+    if len(matches) != 1:
+        raise ValueError('Verified current monster texture serializer template is missing or ambiguous')
+    row = matches[0]
+    old_path = historical_receipt.relative_to(ROOT).as_posix()
+    old_pointer = '/outputs/' + record['path'].replace('~', '~0').replace('/', '~1')
+    old_sources = [item for item in row['historical'] if item['receipt'] == old_path
+                   and item['pointer'] == old_pointer and item['sha256'] == record['sha256']]
+    if (receipt['manifest'] != source.version or receipt['apk_sha256'] != source.apk_sha256
+            or receipt['inputs'].get(old_path) != identity(historical_receipt)['sha256']
+            or len(old_sources) != 1 or row['previous_sha256'] != record['sha256']
+            or row['source']['manifest'] != source.version
+            or row['source']['type'] != 'Texture2D'
+            or row['sha256'] != identity(template)['sha256']
+            or row['meta_sha256'] != identity(Path(str(template) + '.meta'))['sha256']):
+        raise ValueError('Verified current monster texture serializer template differs')
+    return template, identity(receipt_path)
+
+
 def build(entity, *, cache, destination, resource_root, receipt_prefix, generator,
           lifecycle_names=None, combat_tables=None, verify_inherited_properties=True,
           reuse_verified_shader=True, reuse_verified_playable_shader=True, entity_paths=None,
@@ -35,10 +63,7 @@ def build(entity, *, cache, destination, resource_root, receipt_prefix, generato
         return receipts / (receipt_prefix + '-current-' + kind + '-source-manifest.json')
 
     summon_properties = verify_summon_properties([entity], rule_pack=inheritance_rule_pack) if verify_inherited_properties else None
-    template_record = json.loads((receipts / 'live-monsters-source-manifest.json').read_bytes())['serializer_template_source']
-    template = ROOT / template_record['path']
-    if identity(template)['sha256'] != template_record['sha256']:
-        raise ValueError('Verified monster texture serializer template differs')
+    template, template_receipt = verified_texture_template(source, receipts / 'live-monsters-source-manifest.json')
     raw = template.read_text(encoding='utf-8')
     if raw.count('--- !u!28 &2800000\n') != 1 or '  m_TextureFormat: 4\n' not in raw:
         raise ValueError('Bind the original monster RGBA texture serializer')
@@ -118,6 +143,7 @@ def build(entity, *, cache, destination, resource_root, receipt_prefix, generato
         outputs[row['path']] = row
     role_proof.update(outputs=list(outputs.values()), native_actor_receipts=[identity(path) for path in additional],
         native_actor_installer=identity(generator), common_actor_installer=identity(Path(__file__)),
-        summon_properties=summon_properties, combat_table_sources=combat_tables or [])
+        summon_properties=summon_properties, combat_table_sources=combat_tables or [],
+        texture_template_current_receipt=template_receipt)
     write_changed(role_receipt, json.dumps(role_proof, ensure_ascii=False, indent=2) + '\n')
     return role_receipt

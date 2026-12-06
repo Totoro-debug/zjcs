@@ -73,7 +73,7 @@ def build(roles, pet_roles=(), rt_roles=(), *, conversion_cache=None):
     table = apk.source.manifest_bytes("DefaultPackage", apk.archive)
     locations = read_asset_manifest(table)
     by_guid = {row["guid"]: row for row in locations if row["guid"]}
-    cache_root = ROOT / ".tools/source-packages/current" / apk.version
+    cache_root = apk.source.prepared_path
     if conversion_cache is None:
         cache = cache_root / "native-conversion"
         conversion_path = cache / "native-export-all-source-manifest.json"
