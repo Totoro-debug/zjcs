@@ -7,6 +7,7 @@ using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using System.Linq;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 using Zjcs.Offline.Progression;
 using Zjcs.Offline.Skills;
@@ -113,6 +114,7 @@ namespace Zjcs.Editor.Skills
         {
             public string manifest;
             public PetSkillReceiptLink reference_receipt;
+            public PetSkillReceiptLink current_png_receipt;
             public SourceFile[] files;
         }
 
@@ -129,6 +131,23 @@ namespace Zjcs.Editor.Skills
             public string manifest;
             public SourceFile[] outputs;
         }
+
+        [Serializable]
+        private sealed class CurrentPngReceipt
+        {
+            public string manifest, apk_sha256;
+            public CurrentPngOutput[] outputs;
+        }
+
+        [Serializable]
+        private sealed class CurrentPngOutput
+        {
+            public string path, previous_sha256, sha256, meta_sha256, historical_receipt;
+            public CurrentPngSource source;
+        }
+
+        [Serializable]
+        private sealed class CurrentPngSource { public string manifest; }
 
         [MenuItem("Zjcs/Validate/Official Skills Assets")]
         public static void Validate()
@@ -313,8 +332,6 @@ namespace Zjcs.Editor.Skills
                 || manifest.files == null || string.IsNullOrEmpty(manifest.reference_receipt.path)
                 || string.IsNullOrEmpty(manifest.reference_receipt.sha256))
                 throw new BuildFailedException("Pet skill UI source manifest is not pinned to 884_156692.");
-            ValidateSourceFiles(manifest.files, "Pet skill UI");
-
             string repository = Environment.GetEnvironmentVariable("ZJCS_REPOSITORY_ROOT");
             if (string.IsNullOrWhiteSpace(repository) || !Path.IsPathRooted(repository))
             {
@@ -334,9 +351,42 @@ namespace Zjcs.Editor.Skills
             if (receipt == null || receipt.manifest != manifest.manifest || receipt.outputs == null
                 || !SameOutputFiles(manifest.files, receipt.outputs))
                 throw new BuildFailedException("Pet skill UI payload files differ from the official source receipt.");
+            var currentPngs = new Dictionary<string, CurrentPngOutput>(StringComparer.Ordinal);
+            if (manifest.current_png_receipt != null)
+            {
+                string currentPath = Path.GetFullPath(Path.Combine(repository, manifest.current_png_receipt.path ?? string.Empty));
+                if (!currentPath.StartsWith(repository.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar,
+                        StringComparison.OrdinalIgnoreCase) || !File.Exists(currentPath))
+                    throw new BuildFailedException("Current pet skill image receipt is absent from the repository.");
+                byte[] currentBytes = File.ReadAllBytes(currentPath);
+                if (!string.Equals(Hash(currentBytes), manifest.current_png_receipt.sha256, StringComparison.OrdinalIgnoreCase))
+                    throw new BuildFailedException("Current pet skill image receipt hash differs.");
+                var current = JsonUtility.FromJson<CurrentPngReceipt>(Encoding.UTF8.GetString(currentBytes));
+                var config = JObject.Parse(File.ReadAllText(Path.Combine(repository, "official-source.json")));
+                string active = (string)config["active"];
+                string apkHash = string.IsNullOrEmpty(active) ? null : (string)config["profiles"]?[active]?["apk"]?["sha256"];
+                if (current == null || current.outputs == null || string.IsNullOrEmpty(active)
+                    || current.manifest != active || string.IsNullOrEmpty(apkHash)
+                    || !string.Equals(current.apk_sha256, apkHash, StringComparison.OrdinalIgnoreCase))
+                    throw new BuildFailedException("Current pet skill image receipt differs from the selected official source.");
+                foreach (var output in current.outputs.Where(value => value != null
+                    && value.path != null && value.path.StartsWith("unity/" + PetPayloadRoot, StringComparison.Ordinal)))
+                {
+                    string path = output.path.Substring("unity/".Length);
+                    if (!path.EndsWith(".png", StringComparison.OrdinalIgnoreCase)
+                        || output.source == null || output.source.manifest != active
+                        || output.historical_receipt != manifest.reference_receipt.path
+                        || string.IsNullOrEmpty(output.previous_sha256) || string.IsNullOrEmpty(output.sha256)
+                        || string.IsNullOrEmpty(output.meta_sha256) || currentPngs.ContainsKey(path))
+                        throw new BuildFailedException("Current pet skill image source binding is invalid: " + path);
+                    currentPngs.Add(path, output);
+                }
+            }
+            ValidateSourceFiles(manifest.files, "Pet skill UI", currentPngs);
         }
 
-        private static void ValidateSourceFiles(SourceFile[] files, string label)
+        private static void ValidateSourceFiles(SourceFile[] files, string label,
+            Dictionary<string, CurrentPngOutput> currentPngs = null)
         {
             if (files == null) throw new BuildFailedException(label + " source file list is absent.");
             string assetsRoot = Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar)
@@ -346,9 +396,16 @@ namespace Zjcs.Editor.Skills
                 if (file == null || string.IsNullOrEmpty(file.path) || !file.path.StartsWith("Assets/", StringComparison.Ordinal))
                     throw new BuildFailedException(label + " source file path is invalid.");
                 string absolute = Path.GetFullPath(Path.Combine(Application.dataPath, file.path.Substring("Assets/".Length)));
-                if (!absolute.StartsWith(assetsRoot, StringComparison.OrdinalIgnoreCase)
-                    || !File.Exists(absolute) || new FileInfo(absolute).Length != file.bytes
-                    || !string.Equals(Hash(File.ReadAllBytes(absolute)), file.sha256, StringComparison.OrdinalIgnoreCase))
+                if (!absolute.StartsWith(assetsRoot, StringComparison.OrdinalIgnoreCase) || !File.Exists(absolute))
+                    throw new BuildFailedException(label + " payload differs from its source manifest: " + file.path);
+                string actualHash = Hash(File.ReadAllBytes(absolute));
+                if (new FileInfo(absolute).Length == file.bytes
+                    && string.Equals(actualHash, file.sha256, StringComparison.OrdinalIgnoreCase)) continue;
+                if (currentPngs == null || !currentPngs.TryGetValue(file.path, out var current)
+                    || !string.Equals(current.previous_sha256, file.sha256, StringComparison.OrdinalIgnoreCase)
+                    || !string.Equals(current.sha256, actualHash, StringComparison.OrdinalIgnoreCase)
+                    || !File.Exists(absolute + ".meta")
+                    || !string.Equals(current.meta_sha256, Hash(File.ReadAllBytes(absolute + ".meta")), StringComparison.OrdinalIgnoreCase))
                     throw new BuildFailedException(label + " payload differs from its source manifest: " + file.path);
             }
         }

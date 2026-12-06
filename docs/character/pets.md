@@ -10,7 +10,7 @@
 
 各幻兽的名称、品质、类型、援护／实体化／战斗技能、获取方式及逐只迁移详情见[幻兽资料](pet-catalog.md)；技能引用的共用解释见[特殊词条](../skills/skills-glossary.md)。
 
-已接入的幻兽技能界面 PNG 精灵采用当前官方来源，保留原有尺寸、颜色通道、GUID 和导入设置；具体范围见[PNG 精灵绑定](../../assets/reference/current-png-sprites-source-manifest.json)的幻兽技能界面输出，不代表其他界面资源与控制逻辑已全部迁移。
+已接入的幻兽技能界面 PNG 精灵采用当前官方来源，保留原有尺寸、颜色通道、GUID 和导入设置；具体范围见[PNG 精灵绑定](../../assets/reference/current-png-sprites-source-manifest.json)的幻兽技能界面输出。资源校验同时核对历史清单与当前图片凭据，其余界面资源与控制逻辑分别维护来源。
 
 既有幻兽跟随演出图及其实际依赖按[当前跟随图来源](../../assets/reference/battle-animation/current-pet-follower-graphs-source-manifest.json)维护，保留原加载路径、GUID、序列及格式；幻兽视图和随行规则分别维护来源，不扩展未使用图。
 
