@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import sys
 import uuid
+from UnityPy.classes.PPtr import PPtr
 
 from home_native_assets import install_staged_assets, write_staged_assets
 from native_spine_assets import NativeSpineBinding, guid, script_id, sha
@@ -40,9 +41,11 @@ class HomeNativeFurnitureBinding(NativeSpineBinding):
 
     def __init__(self, work: Path, *, recovery: PartnerNativeRecovery, guid_prefix: str,
                  audio_cache_name: str = 'home-storage-audio',
+                 audio_packages: tuple[str, ...] = ('wwisebnk_assets_wwisedata_android_minimum_pck.rawfile',),
                  extra_scripts: dict[str, Path] | None = None):
         self.guid_prefix = guid_prefix
         self.audio_cache_name = audio_cache_name
+        self.audio_packages = audio_packages
         self.extra_scripts = dict(extra_scripts or {})
         self.user_script_guids: set[str] = set()
         self.namespaced_tokens: set[str] = set()
@@ -104,7 +107,7 @@ class HomeNativeFurnitureBinding(NativeSpineBinding):
         if not hasattr(self, 'audio_cache'):
             self.audio_cache = prepare_audio(
                 self.cache.parent / self.audio_cache_name,
-                ['wwisebnk_assets_wwisedata_android_minimum_pck.rawfile'],
+                self.audio_packages,
             )
             receipt = self.audio_cache / 'raw-resources-source-manifest.json'
             self.inputs[receipt.relative_to(ROOT).as_posix()] = sha(receipt.read_bytes())
@@ -187,6 +190,11 @@ class HomeNativeFurnitureBinding(NativeSpineBinding):
         return result
 
     def replace(self, value):
+        if isinstance(value, dict) and value.get('fileID') and value.get('guid') in getattr(self, 'prefab_component_pointers', {}):
+            pointers = self.prefab_component_pointers[value['guid']]
+            if value['fileID'] not in pointers:
+                raise ValueError('Recover the original referenced prefab component: ' + repr(value))
+            return pointers[value['fileID']]
         if isinstance(value, dict) and set(value) == {'class', 'ns', 'asm'}:
             if value['class'] in BAG_NODES:
                 return dict(value, ns='Zjcs.Official.BagTipDots', asm='Zjcs.Official.BagTipDots')
@@ -205,11 +213,22 @@ class HomeNativeFurnitureBinding(NativeSpineBinding):
             for path, pointer in self.recovery.apk.container(bundle)
             if pointer.deref().type.name == 'GameObject'
         }
-        roots = []
-        for relative in prefab_relatives:
-            root = by_path[('Assets/' + relative).casefold()]
+        roots, root_aliases = [], {}
+        known_roots = set()
+
+        def recover_root(relative, root):
+            key = identity(root)
+            if key in known_roots:
+                return
             name = root.read().m_Name
-            native = documents((self.native / relative).read_text('utf8'))
+            if any(existing_name == name for _, existing_name, _ in roots):
+                raise ValueError('Disambiguate native prefab output names: ' + name)
+            path = self.native / relative
+            raw = path.read_bytes()
+            receipt_key = path.relative_to(self.cache / self.recovery.export_name).as_posix()
+            if sha(raw) != self.checked[receipt_key]:
+                raise ValueError('Native prefab payload changed: ' + relative)
+            native = documents(raw.decode('utf8'))
             native_root, = [
                 key for key, value in native.items()
                 if value.get('GameObject', {}).get('m_Name') == name
@@ -221,6 +240,45 @@ class HomeNativeFurnitureBinding(NativeSpineBinding):
                 source_root=root, native_root_id=native_root,
             )
             roots.append((relative, name, root))
+            known_roots.add(key)
+
+        for relative in prefab_relatives:
+            recover_root(relative, by_path[('Assets/' + relative).casefold()])
+        # ItemPrefabDict and similar original fields can reference complete,
+        # non-addressable prefabs. Recover their actual controllers/hierarchy
+        # before replacing pointers, using the same binder as the scene root.
+        index = 0
+        while index < len(self.recovery.outputs):
+            panel = self.recovery.outputs[index][2]
+            for key, pointer in panel['external'].items():
+                original = self.original(key)
+                if original.type.name not in ('GameObject', 'MonoBehaviour', 'Transform', 'RectTransform'):
+                    continue
+                path = self.native_path(pointer['guid'], original)
+                if path.suffix != '.prefab':
+                    continue
+                source_root = original
+                if original.type.name != 'GameObject':
+                    owner = self.recovery.fields(original).get('m_GameObject')
+                    if not owner or not owner['m_PathID']:
+                        raise ValueError('Referenced prefab component has no original owner: ' + key)
+                    source_root = PPtr(**owner, assetsfile=original.assets_file).deref()
+                while True:
+                    transform = source_root.read().m_Component[0].component.deref().read()
+                    if not transform.m_Father.path_id:
+                        break
+                    source_root = transform.m_Father.deref().read().m_GameObject.deref()
+                meta = Path(str(path) + '.meta')
+                receipt_key = path.relative_to(self.cache / self.recovery.export_name).as_posix()
+                if (sha(meta.read_bytes()) != self.checked[receipt_key + '.meta']
+                        or guid(meta) != pointer['guid']):
+                    raise ValueError('Referenced native prefab identity changed: ' + key)
+                recover_root(path.relative_to(self.native).as_posix(), source_root)
+                aliases = root_aliases.setdefault(pointer['guid'], dict(root=identity(source_root), objects={}))
+                if aliases['root'] != identity(source_root):
+                    raise ValueError('A native prefab GUID refers to different original roots')
+                aliases['objects'][pointer['fileID']] = key
+            index += 1
         self.recovery.finalize()
 
         for (_, name, _), (_, _, panel, _) in zip(roots, self.recovery.outputs):
@@ -233,6 +291,19 @@ class HomeNativeFurnitureBinding(NativeSpineBinding):
                 self.learn(self.recovery.fields(owner), next(iter(panel['documents'][file_id].values())), owner)
 
         prefab_queue, prefabs, selections = [], [], {}
+        prefab_pointers = {identity(root): dict(fileID=panel['root'],
+            guid=hashlib.md5((self.guid_prefix + 'prefab:' + identity(root)).encode()).hexdigest(), type=3)
+            for (_, _, root), (_, _, panel, _) in zip(roots, self.recovery.outputs)}
+        for pointer in prefab_pointers.values():
+            self.script_guids.add(pointer['guid'])
+            self.user_script_guids.add(pointer['guid'])
+        root_panels = {identity(root): panel for (_, _, root), (_, _, panel, _) in zip(roots, self.recovery.outputs)}
+        self.prefab_component_pointers = {}
+        for alias, row in root_aliases.items():
+            pointer = prefab_pointers[row['root']]
+            self.redirects[alias] = pointer
+            self.prefab_component_pointers[alias] = {file_id: dict(pointer,
+                fileID=root_panels[row['root']]['objectMap'][key]) for file_id, key in row['objects'].items()}
         bridge_script = self.scripts['Zjcs.Offline.NativeSpine.NativeSpineAppearanceAdapter']
         for (relative, name, root), (_, _, panel, _) in zip(roots, self.recovery.outputs):
             docs = panel['documents']
@@ -283,8 +354,7 @@ class HomeNativeFurnitureBinding(NativeSpineBinding):
                     fields['mSkeletonRenderer'] = dict(fileID=renderers[original_renderer])
 
             resolved = self.replace(docs)
-            prefab_guid = hashlib.md5((self.guid_prefix + 'prefab:' + identity(root)).encode()).hexdigest()
-            pointer = dict(fileID=panel['root'], guid=prefab_guid, type=3)
+            pointer = prefab_pointers[identity(root)]
             self.script_guids.add(pointer['guid'])
             self.user_script_guids.add(pointer['guid'])
             prefab_queue.append((Path(name + '.prefab'), pointer['guid'], resolved))
