@@ -10,7 +10,7 @@
 
 既有周常关卡战斗数据按[当前来源](../../assets/reference/weekly-challenges/current-battle-stages-source-manifest.json)维护，保留原有关卡选择和格式。
 
-魔王结算使用的[道具详情窗口](../../assets/reference/current-demon-result-item-detail-prefab-source-manifest.json)按当前组件结构更新，保留原生物品绑定及资源标识。
+魔王结算使用的[主窗口](../../assets/reference/current-demon-result-panel-prefab-source-manifest.json)和[道具详情窗口](../../assets/reference/current-demon-result-item-detail-prefab-source-manifest.json)按当前组件结构更新，保留原生奖励、物品绑定及资源标识。
 
 魔王挑战奖励的已有配置按[当前奖励来源](../../assets/reference/battle-rules/current-demon-challenge-award-source-manifest.json)维护，核对当前官方资格次数与固定单物品奖励规则，保留原字段、数据格式和资源身份；加载版本门禁与配置同步，结算及存档规则沿下述单机约定。
 
