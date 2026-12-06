@@ -38,12 +38,14 @@ using Object = UnityEngine.Object;
 #if UNITY_EDITOR
 [InitializeOnLoad]
 #endif
-public static class HomeBedRuntimeValidation
+public static partial class HomeBedRuntimeValidation
 {
     private const string Active = "Zjcs.HomeBedRuntimeValidation.Active";
     private static int errors;
     private static HomeFeatureRuntime home;
     private static bool RoomThemesOnly => Environment.GetEnvironmentVariable("ZJCS_HOME_ROOM_THEMES_ONLY") == "1";
+    private static bool OutsideThemesOnly => Environment.GetEnvironmentVariable("ZJCS_HOME_OUTSIDE_THEMES_ONLY") == "1";
+    private static bool OutsideViewsOnly => Environment.GetEnvironmentVariable("ZJCS_HOME_OUTSIDE_VIEWS_ONLY") == "1";
     private static int[] RoomThemeIds
     {
         get {
@@ -89,6 +91,7 @@ public static class HomeBedRuntimeValidation
         ValidateOwnedProject();
         AssetDatabase.Refresh();
         ValidateNativeBedFields();
+        if (OutsideThemesOnly) ValidateNativeOutsideFields();
         Debug.Log("HOME_BED_IMPORT_PASSED");
     }
 
@@ -218,7 +221,10 @@ public static class HomeBedRuntimeValidation
         Application.logMessageReceived -= OnLog;
         if (error == null)
         {
-            Debug.Log("HOME_BED_RUNTIME_PASSED: RepairNotice Lv1, CanRepair Lv3, HomeBed TipDots [2]/[6], native repair + effect + cold persistence, TipLevels -1/0/1, ExpForLevelUpPercentTip, QuickReceive ON/OFF + persistence, free/item fast-forward, all 7 skins, and HomeMutex verified.");
+            Debug.Log(OutsideViewsOnly ? "HOME_OUTSIDE_VIEWS_PASSED: all native exterior/weather variants rendered at the original category focus."
+                : OutsideThemesOnly ? "HOME_OUTSIDE_RUNTIME_PASSED: native theme/weather cards, unowned previews, lifecycle and cold persistence verified."
+                : RoomThemesOnly ? "HOME_ROOM_RUNTIME_PASSED: selected native rooms, furniture rebinding, actual bed input and cold persistence verified."
+                : "HOME_BED_RUNTIME_PASSED: RepairNotice Lv1, CanRepair Lv3, HomeBed TipDots [2]/[6], native repair + effect + cold persistence, TipLevels -1/0/1, ExpForLevelUpPercentTip, QuickReceive ON/OFF + persistence, free/item fast-forward, all 7 skins, and HomeMutex verified.");
         }
         else
         {
@@ -554,13 +560,23 @@ public static class HomeBedRuntimeValidation
         var expCatalog = OfficialCharacterAssetCatalog.LoadDefault().Load();
         Require(profile.ApplyCharacterMutation(p =>
         {
-            p.Level = RoomThemesOnly ? 30 : 1;
+            p.Level = RoomThemesOnly || OutsideThemesOnly ? 30 : 1;
             p.SubRank = 1;
             p.Rank = 1;
             p.Experience = expCatalog.CumulativeLevelExperience[p.Level];
         }, "bed-test:fixture-level").Status != ProgressionResultStatus.InvalidState, "Set isolated fixture level");
 
         var pointer = new NativePointer();
+
+        if (OutsideThemesOnly) {
+            home = OpenHome(slot, saveRoot, pointer);
+            yield return WaitFrames(6);
+            if (OutsideViewsOnly) yield return CheckNativeOutsideViews();
+            else yield return CheckNativeOutsideThemes(slot, saveRoot, pointer);
+            home.Close(); home = null;
+            yield return WaitFrames(3);
+            yield break;
+        }
 
         if (RoomThemesOnly) {
             home = OpenHome(slot, saveRoot, pointer);

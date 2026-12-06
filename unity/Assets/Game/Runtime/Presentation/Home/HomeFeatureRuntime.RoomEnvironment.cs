@@ -1,5 +1,8 @@
 using System;
 using UnityEngine;
+using System.Collections.Generic;
+using Zjcs.Official.HomeEntityCreation;
+using Zjcs.Official.HomeSceneUiControls;
 using Zjcs.Official.HomeModelEnvironment;
 using Zjcs.Official.HomeEnvironmentTime;
 
@@ -8,6 +11,7 @@ namespace Zjcs.Presentation.Home
     public sealed partial class HomeFeatureRuntime
     {
         public GameObject NativeHouseInstance => storage?.NativeHouse;
+        public GameObject NativeHouseOutsideInstance => storage?.NativeHouseOutside;
 
         internal sealed partial class NativeFurniture : IHomeModelEnvironmentServices
         {
@@ -15,9 +19,32 @@ namespace Zjcs.Presentation.Home
             string currentPlayerBehaviour = string.Empty;
             Action<PlayerBehaviourNotifyData> playerBehaviourEvents;
             internal GameObject NativeHouse => room?.House;
+            internal GameObject NativeHouseOutside { get; private set; }
+            ThemeEntityCreator outdoorThemes;
+            Transform houseOutsideSlot;
+
+            void OpenOutdoorThemes(HomeNativeSceneSlots slots)
+            {
+                houseOutsideSlot = slots.Find("HouseOutsideSlot");
+                outdoorThemes = new ThemeEntityCreator(new Dictionary<HomeThemeType, Transform> {
+                    { HomeThemeType.HouseOutside, houseOutsideSlot }
+                });
+                if (!outdoorThemes.GetOrCreate(HomeThemeType.HouseOutside, this))
+                    throw new InvalidOperationException("The original native house exterior is missing.");
+            }
+
+            bool IsHouseOutside(GameObject root) => root && houseOutsideSlot && root.transform.parent == houseOutsideSlot;
+
+            void BindNativeOutside(GameObject root)
+            {
+                NativeHouseOutside = root;
+                home.scene.BindNativeTheme((int)HomeThemeType.HouseOutside, root);
+            }
 
             void InstallRoomEnvironment(GameObject root)
             {
+                foreach (var follower in root.GetComponentsInChildren<HomeCameraFollower>(true))
+                    if (!follower.Target) follower.Target = home.scene.Camera.transform;
                 foreach (var light in root.GetComponentsInChildren<HomeLightController>(true)) {
                     light.Services = this;
                     light.HomeEntityManager = entityRegistry;

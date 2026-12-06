@@ -5,10 +5,15 @@ param(
     [string]$Editor = 'D:/Tool/Unity/Editor/Unity.exe',
     [ValidateRange(1,180)][int]$TimeoutMinutes = 30,
     [switch]$RoomThemesOnly,
+    [switch]$OutsideThemesOnly,
+    [switch]$OutsideViewsOnly,
     [ValidateSet(4700,4701,4702,4703,4704,4705)][int[]]$HouseItemIds = @(4701,4702,4703,4704,4705,4700),
     [switch]$KeepOutput
 )
 $ErrorActionPreference = 'Stop'
+if (($RoomThemesOnly -and ($OutsideThemesOnly -or $OutsideViewsOnly)) -or ($OutsideThemesOnly -and $OutsideViewsOnly)) {
+    throw 'Select one focused Home validation mode.'
+}
 if ($HouseItemIds.Count -eq 0 -or @($HouseItemIds | Select-Object -Unique).Count -ne $HouseItemIds.Count) {
     throw 'Select distinct original house themes.'
 }
@@ -39,7 +44,7 @@ if ($memory.FreePhysicalMemory -lt 4MB -or $memory.FreeVirtualMemory -lt 8MB) {
     throw 'Not enough available memory to start Unity verification.'
 }
 $names = @('ZJCS_BED_PROJECT','ZJCS_VALIDATION_DIR','ZJCS_REPOSITORY_ROOT','ZJCS_BATTLE_INPUT_AUTOMATION','ZJCS_HOME_BED_TIMEOUT_SECONDS',
-    'ZJCS_HOME_ROOM_THEMES_ONLY','ZJCS_HOME_ROOM_THEME_IDS')
+    'ZJCS_HOME_ROOM_THEMES_ONLY','ZJCS_HOME_ROOM_THEME_IDS','ZJCS_HOME_OUTSIDE_THEMES_ONLY','ZJCS_HOME_OUTSIDE_VIEWS_ONLY')
 $previous = @{}
 foreach ($name in $names) { $previous[$name] = [Environment]::GetEnvironmentVariable($name) }
 
@@ -50,8 +55,10 @@ try {
     $env:ZJCS_BATTLE_INPUT_AUTOMATION = '1'
     $env:ZJCS_HOME_BED_TIMEOUT_SECONDS = [string]($TimeoutMinutes * 60)
     $env:ZJCS_HOME_ROOM_THEMES_ONLY = if ($RoomThemesOnly) { '1' } else { '0' }
+    $env:ZJCS_HOME_OUTSIDE_THEMES_ONLY = if ($OutsideThemesOnly -or $OutsideViewsOnly) { '1' } else { '0' }
+    $env:ZJCS_HOME_OUTSIDE_VIEWS_ONLY = if ($OutsideViewsOnly) { '1' } else { '0' }
     $env:ZJCS_HOME_ROOM_THEME_IDS = $HouseItemIds -join ','
-    if ($PSCmdlet.ParameterSetName -eq 'Editor') {
+    if ($PSCmdlet.ParameterSetName -eq 'Editor' -and -not $OutsideViewsOnly) {
         $importLog = Join-Path $work 'import.log'
         $launch = Start-UnityOnIsolatedDesktop -Workspace $work -Editor $executable -ArgumentList @(
             '-batchmode','-nographics','-quit','-muteAudio','-job-worker-count','2','-gc-helper-count','2',
@@ -79,7 +86,7 @@ try {
     $result = Get-Content -LiteralPath $resultPath -Raw | ConvertFrom-Json
     if ($runtimeState.ExitCode -ne 0 -or -not $result.passed) { throw "Bed verification failed: $($result.error) ($work)" }
     $frames = @()
-    if (-not $RoomThemesOnly) {
+    if (-not $RoomThemesOnly -and -not $OutsideThemesOnly -and -not $OutsideViewsOnly) {
         $frames = @('01-bed-repair-notice.png','02-bed-can-repair.png','03-bed-repair-dialog.png',
         '03b-bed-repair-effect.png','04-bed-repaired.png','05-bed-dialog-open.png',
         '06-bed-tip-level-0.png','07-bed-tip-level-1.png','08-bed-quick-receive-award.png',
@@ -93,14 +100,24 @@ try {
     foreach ($frame in $frames) {
         if (-not (Test-Path -LiteralPath (Join-Path $work $frame))) { throw "Missing rendered bed frame: $frame" }
     }
-    foreach ($id in $HouseItemIds) {
-        $houseFrames = @("house-$id.png", "restored-house-$id.png")
-        if ($id -ne 4700) { $houseFrames += "house-preview-$id.png", "house-preview-restored-$id.png" }
-        foreach ($frame in $houseFrames) {
-            if (-not (Test-Path -LiteralPath (Join-Path $work $frame))) { throw "Missing rendered native room frame: $frame" }
+    if ($OutsideThemesOnly -or $OutsideViewsOnly) {
+        $suffixes = if ($OutsideViewsOnly) { @('', '-snow') } else { @('', '-snow', '-restored') }
+        foreach ($id in 4601,4602,4603,4604,4600) {
+            foreach ($suffix in $suffixes) {
+                if (-not (Test-Path -LiteralPath (Join-Path $work "outside-$id$suffix.png"))) { throw "Missing exterior frame: $id$suffix" }
+            }
+        }
+    } else {
+        foreach ($id in $HouseItemIds) {
+            $houseFrames = @("house-$id.png", "restored-house-$id.png")
+            if ($id -ne 4700) { $houseFrames += "house-preview-$id.png", "house-preview-restored-$id.png" }
+            foreach ($frame in $houseFrames) {
+                if (-not (Test-Path -LiteralPath (Join-Path $work $frame))) { throw "Missing rendered native room frame: $frame" }
+            }
         }
     }
-    Write-Output "HOME_BED_RUNTIME_PASSED: $($result.checks) checks; $work"
+    $passedLabel = if ($OutsideViewsOnly) { 'HOME_OUTSIDE_VIEWS_PASSED' } elseif ($OutsideThemesOnly) { 'HOME_OUTSIDE_RUNTIME_PASSED' } else { 'HOME_BED_RUNTIME_PASSED' }
+    Write-Output "${passedLabel}: $($result.checks) checks; $work"
 } finally {
     foreach ($name in $names) { [Environment]::SetEnvironmentVariable($name, $previous[$name]) }
     # Retain rendered frames for inspection; cleanup is restricted to the owning session.

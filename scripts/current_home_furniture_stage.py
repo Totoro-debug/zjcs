@@ -14,7 +14,7 @@ def sha(raw):
 
 def stage_furniture(work, *, cache_name, bundle, prefabs, destination, previous_receipt,
                     guid_prefix, receipt_name, generator, binding_factory=HomeNativeFurnitureBinding,
-                    binding_inputs=()):
+                    binding_inputs=(), prepare_cache=False):
     work = work.absolute()
     root = (ROOT / 'output/validation').resolve()
     if work.parent != root or work.is_symlink() or work.is_junction():
@@ -26,11 +26,14 @@ def stage_furniture(work, *, cache_name, bundle, prefabs, destination, previous_
         raise ValueError('Staged receipt must stay in the validation workspace')
     source = OfficialSource()
     cache = source.prepared_path / cache_name
+    if prepare_cache and not (cache / 'native-export-source-manifest.json').exists():
+        from home_native_furniture_builder import prepare_native_cache
+        prepare_native_cache(cache, [bundle])
     exported = json.loads((cache / 'native-export-source-manifest.json').read_bytes())
     if exported['manifest'] != source.version or not exported['completed']:
         raise ValueError('Complete the selected building native conversion first')
-    previous_raw = previous_receipt.read_bytes()
-    previous = json.loads(previous_raw)
+    previous_raw = previous_receipt.read_bytes() if previous_receipt is not None else None
+    previous = json.loads(previous_raw) if previous_raw is not None else None
     recovery = PartnerNativeRecovery(native_cache=cache, export_name='native-export', bundle=bundle)
     try:
         binding = binding_factory(work, recovery=recovery, guid_prefix=guid_prefix)
@@ -42,8 +45,8 @@ def stage_furniture(work, *, cache_name, bundle, prefabs, destination, previous_
             binding.inputs[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
         result = dict(manifest=source.version, apk_sha256=source.apk_sha256,
             generator_sha256=sha(generator.read_bytes()),
-            previous_receipt=dict(path=previous_receipt.relative_to(ROOT).as_posix(),
-                sha256=sha(previous_raw), manifest=previous['manifest']),
+            previous_receipt=(dict(path=previous_receipt.relative_to(ROOT).as_posix(),
+                sha256=sha(previous_raw), manifest=previous['manifest']) if previous is not None else None),
             inputs=binding.inputs, recovery=recovery.proof, native_scripts=binding.script_sources,
             resources=binding.proof, audio=getattr(binding, 'audio_proof', {}),
             staged_folder=folder.relative_to(ROOT).as_posix(), outputs=outputs,

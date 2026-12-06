@@ -103,11 +103,13 @@ namespace Zjcs.Presentation.Home
             {
                 if (type == HomeThemeType.Ground) snowEffects?.Preview(itemId);
                 if (type == HomeThemeType.House) room.ChangeHouse(itemId);
+                if (type == HomeThemeType.HouseOutside) outdoorThemes.OnSkinChanged(type, itemId, this, out _);
             }
             internal void PreviewDecorationWeather(int previewId)
             {
                 decorationPreviewWeatherId = previewId;
                 room.RefreshWeather();
+                outdoorThemes.ReCreateAll(this);
                 RefreshNativeFruitTree();
                 snowEffects?.Refresh();
             }

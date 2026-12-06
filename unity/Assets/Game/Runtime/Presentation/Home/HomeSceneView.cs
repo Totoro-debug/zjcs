@@ -38,6 +38,8 @@ namespace Zjcs.Presentation.Home
         private readonly Dictionary<int, HomeFurnitureState> pendingRepairStates = new Dictionary<int, HomeFurnitureState>();
         private readonly HashSet<int> replacedFurniture = new HashSet<int>();
         private bool replacedHouse;
+        private readonly HashSet<int> replacedThemes = new HashSet<int>();
+        private readonly Dictionary<int, GameObject> nativeThemes = new Dictionary<int, GameObject>();
         private GameObject nativeHouse;
         private readonly Dictionary<int, GameObject> nativeFurniture = new Dictionary<int, GameObject>();
         private readonly Dictionary<int, List<GameObject>> furnitureBaseObjects = new Dictionary<int, List<GameObject>>();
@@ -655,6 +657,7 @@ namespace Zjcs.Presentation.Home
             ClearSkinObjects(themeSkinObjects);
             replacedFurniture.Clear();
             replacedHouse = false;
+            replacedThemes.Clear();
 
             int environmentId = SelectedSkin(selections, 2, 1,
                 rules.Data.environmentSkins.First(value => value.environmentType == 1 && value.isDefault).skinItemId);
@@ -683,24 +686,32 @@ namespace Zjcs.Presentation.Home
                     ?? FindSkinEntity(data, skinId, 0);
                 bool replaceBase = entity != null && (skinId != defaultSkin.skinItemId || environmentVariant != 0);
                 if (group.Key == 1 && replaceBase) replacedHouse = true;
+                if (replaceBase) replacedThemes.Add(group.Key);
                 SetObjectsActive(themeBaseObjects, group.Key, !replaceBase);
                 if (replaceBase) CreateThemeSkin(entity, group.Key);
             }
             foreach (var pair in nativeFurniture) ApplyNativeFurnitureVisibility(pair.Key, pair.Value);
-            ApplyNativeHouseVisibility();
+            foreach (var pair in nativeThemes) ApplyNativeThemeVisibility(pair.Key, pair.Value);
         }
 
         internal void BindNativeHouse(GameObject instance)
         {
             nativeHouse = instance;
-            ApplyNativeHouseVisibility();
+            BindNativeTheme(1, instance);
             foreach (var pair in nativeFurniture) ApplyNativeFurnitureVisibility(pair.Key, pair.Value);
         }
 
-        void ApplyNativeHouseVisibility()
+        internal void BindNativeTheme(int type, GameObject instance)
         {
-            SetObjectsActive(themeBaseObjects, 1, !nativeHouse && !replacedHouse);
-            SetObjectsActive(themeSkinObjects, 1, !nativeHouse && replacedHouse);
+            nativeThemes[type] = instance;
+            ApplyNativeThemeVisibility(type, instance);
+        }
+
+        void ApplyNativeThemeVisibility(int type, GameObject instance)
+        {
+            bool replaced = replacedThemes.Contains(type);
+            SetObjectsActive(themeBaseObjects, type, !instance && !replaced);
+            SetObjectsActive(themeSkinObjects, type, !instance && replaced);
         }
 
         internal void BindNativeFurniture(int type, GameObject instance)
@@ -915,7 +926,8 @@ namespace Zjcs.Presentation.Home
             {
                 if (pair.Value == null || pair.Key.IndexOf(pathFragment, StringComparison.Ordinal) < 0) continue;
                 string group = RootGroup(pair.Key);
-                bool replaced = group == "House" && (nativeHouse || replacedHouse)
+                bool replaced = ThemeRoots.TryGetValue(group, out int themeType)
+                        && (replacedThemes.Contains(themeType) || nativeThemes.TryGetValue(themeType, out var theme) && theme)
                     || FurnitureRoots.TryGetValue(group, out int type)
                         && (HasActiveNativeFurniture(type) || replacedFurniture.Contains(type));
                 pair.Value.SetActive(visible && !replaced);

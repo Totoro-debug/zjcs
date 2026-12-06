@@ -116,6 +116,7 @@ namespace Zjcs.Presentation.Home
             private sealed class EntityState
             {
                 public EFurniture Type;
+                public bool IsTheme;
                 public GameObject Instance;
                 public int CreatedFrame;
                 public readonly List<AnimationClipPlayable> Clips = new List<AnimationClipPlayable>();
@@ -303,7 +304,8 @@ namespace Zjcs.Presentation.Home
                 }
                 languageGroupConfig = OfflineHomeNativeLanguage.CreateGroups();
                 entityRegistry = new HomeNativeEntityRegistry(GetInstance,
-                    type => type == HomeThemeType.House ? room?.House : null);
+                    type => type == HomeThemeType.House ? room?.House
+                        : type == HomeThemeType.HouseOutside ? NativeHouseOutside : null);
                 modelEnvironment = Zjcs.Official.HomeModelEnvironment.HomeModelEnvironmentCatalog.Load();
                 factory = new HomeNativePrefabFactory(Install);
                 tables = HomeEntityCreationCatalog.Load();
@@ -342,6 +344,7 @@ namespace Zjcs.Presentation.Home
                     if (!room.GetFurniture(type))
                         throw new InvalidOperationException("The original native furniture prefab is missing: " + type);
                 }
+                OpenOutdoorThemes(themeSlots);
                 OpenNativeFruitTree();
                 snowEffects = new HomeNativeSnowEffectView(home.scene.Root.transform, this, home.environment, this);
                 nativeTime.Enable();
@@ -363,6 +366,7 @@ namespace Zjcs.Presentation.Home
             {
                 if (disposed || room == null) return;
                 room.ChangeHouse(GetThemeSkinId(HomeThemeType.House));
+                outdoorThemes.OnSkinChanged(HomeThemeType.HouseOutside, GetThemeSkinId(HomeThemeType.HouseOutside), this, out _);
                 foreach (EFurniture type in SupportedFurniture)
                 {
                     if (entities.ContainsKey(type))
@@ -681,6 +685,7 @@ namespace Zjcs.Presentation.Home
                 snowEffects?.Dispose();
                 snowEffects = null;
                 room?.Dispose();
+                outdoorThemes?.ReleaseAll(this);
                 entityRegistry?.Dispose();
                 foreach (EntityState state in instances.Values)
                 {
@@ -731,25 +736,27 @@ namespace Zjcs.Presentation.Home
                 entityRegistry?.Remove(go);
                 bool isHouse = go && go.GetComponent<HomeSlotEntityData>();
                 if (isHouse) home.scene.BindNativeHouse(null);
+                if (IsHouseOutside(go)) BindNativeOutside(null);
                 if (!go || !instances.TryGetValue(go, out EntityState state)) return;
-                if (!isHouse) home.scene.UnbindNativeFurniture((int)state.Type, go);
+                if (!state.IsTheme) home.scene.UnbindNativeFurniture((int)state.Type, go);
                 foreach (var dayNight in go.GetComponentsInChildren<HomeDayNight>(true))
                     dayNight.Bind(null);
                 if (state.Timeline.IsValid()) state.Timeline.Destroy();
                 state.Clips.Clear();
                 instances.Remove(go);
-                if (!isHouse && entities.TryGetValue(state.Type, out EntityState current) && current == state)
+                if (!state.IsTheme && entities.TryGetValue(state.Type, out EntityState current) && current == state)
                     entities.Remove(state.Type);
             }
 
             public void OnEntityCreated(GameObject go)
             {
                 entityRegistry.Add(go);
-                if (go.GetComponent<HomeSlotEntityData>()) {
-                    var houseState = new EntityState { Instance = go, CreatedFrame = Time.frameCount };
+                if (go.GetComponent<HomeSlotEntityData>() || IsHouseOutside(go)) {
+                    var houseState = new EntityState { Instance = go, IsTheme = true, CreatedFrame = Time.frameCount };
                     instances[go] = houseState;
                     SetupTimeline(houseState);
-                    home.scene.BindNativeHouse(go);
+                    if (IsHouseOutside(go)) BindNativeOutside(go);
+                    else home.scene.BindNativeHouse(go);
                     return;
                 }
                 FurnitureBase furniture = go.GetComponent<FurnitureBase>();
