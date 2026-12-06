@@ -176,3 +176,54 @@ try {
     $workerId = [Zjcs.ValidationDesktop]::Start($desktop, $workerPath, $configPath, $statusPath)
     [pscustomobject]@{ WorkerId = $workerId; Desktop = $desktop; StatusPath = $statusPath }
 }
+
+function Wait-UnityOnIsolatedDesktop($Launch, [string]$Log, [int]$TimeoutMinutes = 30) {
+    $timer = [Diagnostics.Stopwatch]::StartNew()
+    $prioritized = $false
+    $lastLogCheck = -10.0
+    $lastWorkerSeen = 0.0
+    try {
+        while ($true) {
+            $state = $null
+            try { $state = [IO.File]::ReadAllText($Launch.StatusPath) | ConvertFrom-Json } catch { }
+            if ($state) {
+                if ($state.Phase -eq 'failed') { throw $state.Error }
+                if ($state.WorkerId -ne $Launch.WorkerId -or $state.CurrentDesktop -ne $Launch.Desktop -or
+                    $state.CurrentDesktop -eq $state.InputDesktop) { throw 'Unity validation desktop identity changed.' }
+                if ($state.Phase -eq 'completed') { return $state }
+                if ($state.UnityId -and -not $prioritized) {
+                    $native = Get-Process -Id $state.UnityId -ErrorAction SilentlyContinue
+                    if ($native) {
+                        try { $native.PriorityClass = 'BelowNormal' }
+                        catch { if (-not $native.HasExited) { throw } }
+                        $prioritized = $true
+                    }
+                }
+            }
+            $worker = Get-Process -Id $Launch.WorkerId -ErrorAction SilentlyContinue
+            if ($worker) { $lastWorkerSeen = $timer.Elapsed.TotalSeconds }
+            elseif ($timer.Elapsed.TotalSeconds - $lastWorkerSeen -gt 2) { throw 'Unity validation worker exited without a terminal result.' }
+            $compilerFailed = $false
+            if ($timer.Elapsed.TotalSeconds - $lastLogCheck -ge 10) {
+                $lastLogCheck = $timer.Elapsed.TotalSeconds
+                $compilerFailed = (Test-Path -LiteralPath $Log) -and
+                    (Select-String -LiteralPath $Log -Pattern 'error CS\d+|Scripts have compiler errors' -Quiet)
+            }
+            if ($timer.Elapsed.TotalMinutes -gt $TimeoutMinutes -or $compilerFailed) {
+                throw "Unity validation stopped after timeout or compiler failure: $Log"
+            }
+            Start-Sleep -Milliseconds 500
+        }
+    } catch {
+        $logKey = $Log.Replace('\','/')
+        Get-CimInstance Win32_Process -Filter "ParentProcessId=$($Launch.WorkerId)" -ErrorAction SilentlyContinue |
+            Where-Object { $_.CommandLine -and $_.CommandLine.Replace('\','/').Contains($logKey) } |
+            ForEach-Object { Stop-Process -Id $_.ProcessId -ErrorAction SilentlyContinue }
+        $configPath = $Launch.StatusPath.Replace('-status.json','.json')
+        $worker = Get-CimInstance Win32_Process -Filter "ProcessId=$($Launch.WorkerId)" -ErrorAction SilentlyContinue
+        if ($worker -and $worker.CommandLine -and $worker.CommandLine.Contains($configPath)) {
+            Stop-Process -Id $Launch.WorkerId -ErrorAction SilentlyContinue
+        }
+        throw
+    }
+}
