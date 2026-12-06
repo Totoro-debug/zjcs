@@ -16,7 +16,7 @@
 
 快速挂机窗口及[数量条目](../../../assets/reference/current-home-fast-hangup-item-prefab-source-manifest.json)使用[当前原生预制体](../../../assets/reference/current-home-fast-hangup-window-prefab-source-manifest.json)，保留原有数量控件和奖励预览；新版组件与字段已在独立 Unity 工程中验证。
 
-快速挂机进度窗口的既有气泡骨骼按[当前界面骨骼来源](../../../assets/reference/current-existing-ui-skeleton-packets-source-manifest.json)维护完整骨骼、动画、图集区域及缩放；内容与格式相同时保留原载荷、GUID 和读取兼容标签，实际官方来源单独记录。
+快速挂机[进度窗口](../../../assets/reference/current-home-fast-hangup-progress-prefab-source-manifest.json)按当前组件结构更新，并验证男女角色睡眠演出与奖励图标。其既有气泡骨骼按[当前界面骨骼来源](../../../assets/reference/current-existing-ui-skeleton-packets-source-manifest.json)维护完整骨骼、动画、图集区域及缩放；内容与格式相同时保留原载荷、GUID 和读取兼容标签，实际官方来源单独记录。
 
 奖励队列的既有经验物品、文案和颜色配置按[当前奖励队列来源](../../../assets/reference/current-home-award-queue-data-source-manifest.json)维护；采用新版完整颜色字段，[当前原生面板](../../../assets/reference/current-home-award-queue-panel-prefab-source-manifest.json)及[已有条目](../../../assets/reference/current-home-award-queue-items-source-manifest.json)复用奖励合并、额外收益着色和队列生命周期。
 
