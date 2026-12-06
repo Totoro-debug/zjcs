@@ -333,6 +333,8 @@
 
 [家园奖励既有预制体](home-award-queue-current-prefabs-source-manifest.json)核对历史和当前完整原生层级，对外部引用表变化的对象逐项解析并排除实际引用，沿用内容相同的既有预制体和 GUID；[奖励队列面板](current-home-award-queue-panel-prefab-source-manifest.json)按当前组件结构更新并验证原生显示与交互；[普通及节庆奖励条目](current-home-award-queue-items-source-manifest.json)的原生字段与实际引用对象一致，保留已有投影，贴图与材质分别维护来源。
 
+[活动入口、底栏及伙伴属性既有预制体](current-884-index-shifted-ui-prefabs-source-manifest.json)解析当前引用表重排，核对完整原生字段与实际引用对象后保留原有投影和资源标识。
+
 [结算、家园和伙伴既有预制体](current-884-shared-ui-prefabs-source-manifest.json)核对历史和当前完整原生层级，并逐项解析变化的外部引用，沿用内容相同的预制体投影与 GUID；其引用的资源各自维护来源。
 
 [家园货币界面的既有预制体](home-currency-current-prefabs-source-manifest.json)核对历史和当前完整原生层级，排除对变化的外部引用的实际使用，保留既有本地别名和 GUID；货币配置及资源依赖分别维护来源。

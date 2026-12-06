@@ -16,6 +16,7 @@
 - NPC 模型初始动画已按[当前官方配置](../../../assets/reference/current-npc-initial-animations-source-manifest.json)接入共用查询与播放模块，正式详情与[委托详情](../../maps/tasks.md)复用同一模型服务；受影响模型的原生动画及资源释放已通过运行检查。
 - 原生 UI 动画的轨道、序列、完成事件及恢复逻辑已提取为共用模块，伙伴接口继续复用，角色和武器预览分别保留正式模块的零混合边界与物理解算。已通过真实骨骼的逐帧姿态、混合打断、事件及物理时钟对照；各建筑的完整界面与功能仍按所属页面验收。
 - 既有伙伴名册条目的入场片段按[当前曲线来源](../../../assets/reference/current-existing-ui-clip-weights-source-manifest.json)维护完整原生权重，保持既有动画格式、轨道与资源身份。
+- 伙伴详情与好感界面的既有属性条目按[当前原生引用来源](../../../assets/reference/current-884-index-shifted-ui-prefabs-source-manifest.json)维护；完整字段与引用对象一致，保留已有资源标识。
 - 详情的[区域立绘配置](../../../assets/reference/current-partner-region-images-source-manifest.json)与伙伴表统一使用固定来源，保留原资源引用与区域选择顺序，避免配置来源版本不一致导致初始化失败。
 - 既有名册、档案、通话、好感及送礼界面使用[当前官方中文目录](../../../assets/reference/current-partner-text-catalogs-source-manifest.json)，保留已有文本键与读取格式；通话读取器的来源检查与目录版本同步。
 - 伙伴界面已使用的共用红点图按[当前原生配置](../../../assets/reference/current-partner-tipdot-graphs-source-manifest.json)维护；完整节点内容与图内引用均一致时保留本地载荷、类型映射和资源身份，节点的运行规则仍归相应功能模块。
