@@ -32,7 +32,7 @@
 
 [伙伴冒险条件提示窗](current-partner-adventure-tip-prefab-source-manifest.json)按当前原生组件列表移除已退役的泛光组件，保留既有层级、资源标识和绑定；格式变化经原生交互及实际渲染核验。
 
-[床铺收益窗口](current-home-bed-window-prefab-source-manifest.json)按当前组件结构更新，保留原生资源标识与绑定；格式变化经领取、展开、确认和生命周期核验。
+[床铺收益窗口](current-home-bed-window-prefab-source-manifest.json)及[赐福等级规则窗口](current-home-blessing-rule-window-prefab-source-manifest.json)按当前组件结构更新，保留原生资源标识与绑定；格式变化分别经领取、展开、确认和生命周期，以及等级列表、条目回收和遮罩关闭核验。
 
 [快速挂机窗口](current-home-fast-hangup-window-prefab-source-manifest.json)、[数量条目](current-home-fast-hangup-item-prefab-source-manifest.json)及[进度窗口](current-home-fast-hangup-progress-prefab-source-manifest.json)按当前原生组件和字段更新既有层级，保留资源标识及绑定；格式变化经数量、预览、确认及男女角色演出核验。
 
