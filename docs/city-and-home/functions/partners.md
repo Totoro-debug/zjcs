@@ -39,7 +39,7 @@
 
 ## 好感送礼与加成
 
-好感预览使用[当前原生窗口](../../../assets/reference/current-partner-friendship-window-prefab-source-manifest.json)，保留既有资源标识和动画绑定；新版组件结构已通过显示、滚动与关闭流程验证。
+好感预览的[原生窗口](../../../assets/reference/current-partner-friendship-window-prefab-source-manifest.json)及[面板副本](../../../assets/reference/current-partner-friendship-dialog-prefab-source-manifest.json)保留各自资源标识和动画绑定；新版组件结构已通过显示、滚动与关闭流程验证。
 
 - 送礼经验使用礼物基础经验与伙伴偏好倍率，默认倍率为 1。超过全局最高好感时，经原确认后保留溢出经验。
 - 送礼界面既有文案取[当前官方中文](../../../assets/reference/current-partner-gift-texts-source-manifest.json)，保持已有文本键、JSON 格式和资源身份。

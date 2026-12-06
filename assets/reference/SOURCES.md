@@ -26,7 +26,7 @@
 
 [玩家信息的父级布局](current-home-player-parent-context-source-manifest.json)核对原生父级链的完整对象及布局字段；当前对象一致时保留既有投影中的本地编号和资源标识。
 
-[伙伴好感预览窗口](current-partner-friendship-window-prefab-source-manifest.json)按当前组件结构更新既有原生面板，保留实际动画引用与资源标识；格式变化经显示、滚动和关闭流程核验。
+[伙伴好感预览窗口](current-partner-friendship-window-prefab-source-manifest.json)及[面板副本](current-partner-friendship-dialog-prefab-source-manifest.json)按当前组件结构更新既有原生面板，保留各自动画引用与资源标识；格式变化经显示、滚动和关闭流程核验。
 
 [伙伴通话窗口](current-partner-dialogue-panel-prefab-source-manifest.json)按当前组件结构更新既有原生面板，保留动画引用与资源标识；格式变化经选项输入、失败回滚及隔离存档恢复核验。
 
