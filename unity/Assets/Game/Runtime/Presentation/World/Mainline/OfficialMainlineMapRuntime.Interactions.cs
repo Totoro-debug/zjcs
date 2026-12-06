@@ -165,7 +165,9 @@ namespace Zjcs.Presentation.World
             protected override bool TryBeforeCommonInteraction(Map10RuntimeEntity entity)
             {
                 if (Host.TryInteractRoadblock(entity)) return true;
-                return Host.TryInteractMap11Gate(entity);
+                return Host.TryInteractMap11Gate(entity)
+                    || Host.TryInteractMap11Wheel(entity)
+                    || Host.TryInteractMap11Stele(entity);
             }
         }
 

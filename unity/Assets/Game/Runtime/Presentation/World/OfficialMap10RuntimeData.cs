@@ -717,6 +717,31 @@ namespace Zjcs.Presentation.World
         public string gridVisibility;
         public int[] exploredEntityPlacements = Array.Empty<int>();
         public Zjcs.Offline.World.Map13WaterState[] map13WaterStates = Array.Empty<Zjcs.Offline.World.Map13WaterState>();
+        public Map11WheelSaveEntry[] map11WheelStates = Array.Empty<Map11WheelSaveEntry>();
+        public bool map11WheelSkipAnimation;
+        public Map11SteleChoiceEntry[] map11SteleChoices = Array.Empty<Map11SteleChoiceEntry>();
+    }
+
+    [Serializable]
+    internal sealed class Map11WheelSaveEntry
+    {
+        public int placementId;
+        public bool firstSpun;
+        public int[] drawnIndices = Array.Empty<int>();
+    }
+
+    [Serializable]
+    internal sealed class Map11SteleChoiceNode
+    {
+        public int storyId;
+        public int optionIndex;
+    }
+
+    [Serializable]
+    internal sealed class Map11SteleChoiceEntry
+    {
+        public int storyKey;
+        public Map11SteleChoiceNode[] nodes = Array.Empty<Map11SteleChoiceNode>();
     }
 
     [Serializable]

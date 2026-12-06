@@ -1,0 +1,908 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de114c4d45af29a4aa740064ee7754a2, type: 3}
+  m_Name: wheel-stele-display-catalog
+  m_EditorClassIdentifier: 
+  manifest: 911_156995
+  wheelGachaPanelPrefab: {fileID: 1818582459441748548, guid: 7f0494ad631cf6f4095356c271954319, type: 3}
+  stageEndTipPrefab: {fileID: 694483262611526371, guid: d9db1dadc7800fc41a6d4be889ee47ab, type: 3}
+  optionStoryDialogPrefab: {fileID: 2400520663988925964, guid: 89df65cb495df9e4b9f83d73a6710035, type: 3}
+  optionStoryAwardPreviewPrefab: {fileID: 7094935982488702758, guid: 52cd78453d7009445b098fdee8cab4b1, type: 3}
+  optionStoryItemPrefab: {fileID: 4932429689550456832, guid: 6fd3f246fef12744a819a69a33e46d89, type: 3}
+  optionStoryHighlightItemPrefab: {fileID: 1959135898486989863, guid: 00b862d793db5584fbe33440ee3ff121, type: 3}
+  optionStoryRecordItemPrefab: {fileID: 3896561516215862224, guid: 7057d0e35ad92d541ae8481699293998, type: 3}
+  optionStoryRecordNormalItemPrefab: {fileID: 9090381610800281366, guid: a009b59c06be5b64e8a216a372c90495, type: 3}
+  dialogIcons:
+  - entityClassId: 6560
+    dialogIcon: {fileID: 6287496523463401695, guid: 4ded7ef9630c5c34f949d60a6537cf85, type: 3}
+  - entityClassId: 6563
+    dialogIcon: {fileID: 5838690009370822696, guid: 7a6748dd446aa724a91b7dedf13ee7a0, type: 3}
+  - entityClassId: 6564
+    dialogIcon: {fileID: 7809125511292059814, guid: c4763205f46b2ac41804282a7ff70fb7, type: 3}
+  itemSprites:
+  - itemId: 1
+    sprite: {fileID: 21300000, guid: b26880272e67ff319704147147dabbce, type: 3}
+  - itemId: 2
+    sprite: {fileID: 21300000, guid: d087a82af57c3001e89e9671f54cd4a6, type: 3}
+  - itemId: 4
+    sprite: {fileID: 21300000, guid: a1d041180a7b51b10173478ad41b6894, type: 3}
+  - itemId: 57
+    sprite: {fileID: 21300000, guid: d4f4ab5027e3f8740e074a28fc824aaa, type: 3}
+  - itemId: 100
+    sprite: {fileID: 21300000, guid: 037795a4a66a4e621900edc84dcc5039, type: 3}
+  - itemId: 101
+    sprite: {fileID: 21300000, guid: 1f0baf2d928fb38067a71067758b1e9e, type: 3}
+  - itemId: 102
+    sprite: {fileID: 21300000, guid: 27605d94b2c85c23723036b7e1424069, type: 3}
+  - itemId: 110
+    sprite: {fileID: 21300000, guid: 8a9eb1a968da8360cccf8a970b7c75f5, type: 3}
+  - itemId: 112
+    sprite: {fileID: 21300000, guid: df1f3fc6751ba3cc93a61128cc9e530c, type: 3}
+  - itemId: 115
+    sprite: {fileID: 21300000, guid: 17dc77be80c5c6468cc551dc1438948c, type: 3}
+  - itemId: 301
+    sprite: {fileID: 21300000, guid: bc87be24ab06be43ae3cc8d62f531f72, type: 3}
+  - itemId: 302
+    sprite: {fileID: 21300000, guid: d44ecf068e01890ac6736eca40e9492a, type: 3}
+  - itemId: 303
+    sprite: {fileID: 21300000, guid: 6d14d2e9df98cd3d3c522a7f921ab8ff, type: 3}
+  - itemId: 304
+    sprite: {fileID: 21300000, guid: 0536d150305c4a5e32c2a29925179089, type: 3}
+  - itemId: 311
+    sprite: {fileID: 21300000, guid: d9b7733da0d45b9129664514f0609e75, type: 3}
+  - itemId: 320
+    sprite: {fileID: 21300000, guid: 4e1061c015c49e99212d876a39087e6f, type: 3}
+  - itemId: 742
+    sprite: {fileID: 21300000, guid: 2973c6914b78052b181ffed6e6bdedfb, type: 3}
+  - itemId: 41400
+    sprite: {fileID: 21300000, guid: 9a8262d14629eaba596d73be3026ab6f, type: 3}
+  qualitySprites:
+  - {fileID: 21300000, guid: 3a24c7174d9689dbcdf08a5b6605b082, type: 3}
+  - {fileID: 21300000, guid: db00edc9408f46c3fae9db122c1ce4a6, type: 3}
+  - {fileID: 21300000, guid: 01b9daf12f56f50b368f2f54385a0208, type: 3}
+  - {fileID: 21300000, guid: 28f4e71163afbe6d76a25b44d72b71a3, type: 3}
+  - {fileID: 21300000, guid: 0b362150100c31b7a0eb38606fc847b9, type: 3}
+  - {fileID: 21300000, guid: d77bd8ea6fb97c62051481c5d04f89c7, type: 3}
+  - {fileID: 21300000, guid: 24658bdb08af1aa196ecbaacf7786a6a, type: 3}
+  steleSprites:
+  - imagePath: UI/StoryBook/ImgStele1
+    sprite: {fileID: 21300000, guid: d3f456688a1299048c2c68f672b18f74, type: 3}
+  - imagePath: UI/StoryBook/ImgStele4
+    sprite: {fileID: 21300000, guid: 3d261a194e3714a7cda598612346ad2c, type: 3}
+  - imagePath: UI/StoryBook/ImgStele5
+    sprite: {fileID: 21300000, guid: 16c270bd0d01849f3ad3652a42a48b6d, type: 3}
+  wheels:
+  - placementId: 801
+    wheelId: 11
+    firstRewardIndexs: 0c000000
+    consumeItemId: 112
+    consumeCount: 1
+    slots:
+    - index: 0
+      rewardRuleId: 1900
+      itemId: 2
+      count: 198
+      quality: 3
+      weight: 1000
+    - index: 1
+      rewardRuleId: 1901
+      itemId: 110
+      count: 5
+      quality: 4
+      weight: 1000
+    - index: 2
+      rewardRuleId: 1902
+      itemId: 57
+      count: 30
+      quality: 2
+      weight: 1000
+    - index: 3
+      rewardRuleId: 1903
+      itemId: 100
+      count: 10
+      quality: 2
+      weight: 1000
+    - index: 4
+      rewardRuleId: 1904
+      itemId: 4
+      count: 1
+      quality: 4
+      weight: 1000
+    - index: 5
+      rewardRuleId: 1905
+      itemId: 301
+      count: 30
+      quality: 2
+      weight: 1000
+    - index: 6
+      rewardRuleId: 1906
+      itemId: 110
+      count: 3
+      quality: 4
+      weight: 1000
+    - index: 7
+      rewardRuleId: 1907
+      itemId: 112
+      count: 2
+      quality: 4
+      weight: 1000
+    - index: 8
+      rewardRuleId: 1908
+      itemId: 115
+      count: 10
+      quality: 3
+      weight: 1000
+    - index: 9
+      rewardRuleId: 1909
+      itemId: 110
+      count: 10
+      quality: 4
+      weight: 1000
+    - index: 10
+      rewardRuleId: 1910
+      itemId: 2
+      count: 298
+      quality: 3
+      weight: 1000
+    - index: 11
+      rewardRuleId: 1911
+      itemId: 4
+      count: 1
+      quality: 4
+      weight: 1000
+    - index: 12
+      rewardRuleId: 1912
+      itemId: 110
+      count: 5
+      quality: 4
+      weight: 1000
+    - index: 13
+      rewardRuleId: 1913
+      itemId: 57
+      count: 60
+      quality: 2
+      weight: 1000
+    - index: 14
+      rewardRuleId: 1914
+      itemId: 301
+      count: 20
+      quality: 2
+      weight: 1000
+    - index: 15
+      rewardRuleId: 1915
+      itemId: 101
+      count: 10
+      quality: 2
+      weight: 1000
+    - index: 16
+      rewardRuleId: 1916
+      itemId: 57
+      count: 30
+      quality: 2
+      weight: 1000
+    - index: 17
+      rewardRuleId: 1917
+      itemId: 320
+      count: 1
+      quality: 4
+      weight: 1000
+    - index: 18
+      rewardRuleId: 1918
+      itemId: 2
+      count: 198
+      quality: 3
+      weight: 1000
+    - index: 19
+      rewardRuleId: 1919
+      itemId: 115
+      count: 3
+      quality: 3
+      weight: 1000
+    - index: 20
+      rewardRuleId: 1920
+      itemId: 301
+      count: 30
+      quality: 2
+      weight: 1000
+    - index: 21
+      rewardRuleId: 1921
+      itemId: 2
+      count: 398
+      quality: 3
+      weight: 1000
+    - index: 22
+      rewardRuleId: 1922
+      itemId: 110
+      count: 3
+      quality: 4
+      weight: 1000
+    - index: 23
+      rewardRuleId: 1923
+      itemId: 115
+      count: 5
+      quality: 3
+      weight: 1000
+    - index: 24
+      rewardRuleId: 1924
+      itemId: 57
+      count: 90
+      quality: 2
+      weight: 1000
+    - index: 25
+      rewardRuleId: 1925
+      itemId: 102
+      count: 10
+      quality: 2
+      weight: 1000
+    - index: 26
+      rewardRuleId: 1926
+      itemId: 4
+      count: 1
+      quality: 4
+      weight: 1000
+    - index: 27
+      rewardRuleId: 1927
+      itemId: 301
+      count: 20
+      quality: 2
+      weight: 1000
+  - placementId: 5901
+    wheelId: 12
+    firstRewardIndexs: 
+    consumeItemId: 112
+    consumeCount: 1
+    slots:
+    - index: 0
+      rewardRuleId: 1930
+      itemId: 110
+      count: 10
+      quality: 4
+      weight: 1000
+    - index: 1
+      rewardRuleId: 1931
+      itemId: 742
+      count: 10
+      quality: 4
+      weight: 1000
+    - index: 2
+      rewardRuleId: 1932
+      itemId: 302
+      count: 20
+      quality: 3
+      weight: 1000
+    - index: 3
+      rewardRuleId: 1933
+      itemId: 742
+      count: 10
+      quality: 4
+      weight: 1000
+    - index: 4
+      rewardRuleId: 1934
+      itemId: 110
+      count: 3
+      quality: 4
+      weight: 1000
+    - index: 5
+      rewardRuleId: 1935
+      itemId: 311
+      count: 10
+      quality: 4
+      weight: 1000
+    - index: 6
+      rewardRuleId: 1936
+      itemId: 742
+      count: 10
+      quality: 4
+      weight: 1000
+    - index: 7
+      rewardRuleId: 1937
+      itemId: 301
+      count: 25
+      quality: 2
+      weight: 1000
+    - index: 8
+      rewardRuleId: 1938
+      itemId: 110
+      count: 5
+      quality: 4
+      weight: 1000
+    - index: 9
+      rewardRuleId: 1939
+      itemId: 112
+      count: 2
+      quality: 4
+      weight: 1000
+    - index: 10
+      rewardRuleId: 1940
+      itemId: 303
+      count: 10
+      quality: 4
+      weight: 1000
+    - index: 11
+      rewardRuleId: 1941
+      itemId: 742
+      count: 10
+      quality: 4
+      weight: 1000
+    - index: 12
+      rewardRuleId: 1942
+      itemId: 301
+      count: 30
+      quality: 2
+      weight: 1000
+    - index: 13
+      rewardRuleId: 1943
+      itemId: 304
+      count: 10
+      quality: 5
+      weight: 1000
+    - index: 14
+      rewardRuleId: 1944
+      itemId: 110
+      count: 10
+      quality: 4
+      weight: 1000
+    - index: 15
+      rewardRuleId: 1945
+      itemId: 742
+      count: 10
+      quality: 4
+      weight: 1000
+    - index: 16
+      rewardRuleId: 1946
+      itemId: 302
+      count: 20
+      quality: 3
+      weight: 1000
+    - index: 17
+      rewardRuleId: 1947
+      itemId: 301
+      count: 25
+      quality: 2
+      weight: 1000
+    - index: 18
+      rewardRuleId: 1948
+      itemId: 110
+      count: 3
+      quality: 4
+      weight: 1000
+    - index: 19
+      rewardRuleId: 1949
+      itemId: 311
+      count: 10
+      quality: 4
+      weight: 1000
+    - index: 20
+      rewardRuleId: 1950
+      itemId: 742
+      count: 10
+      quality: 4
+      weight: 1000
+    - index: 21
+      rewardRuleId: 1951
+      itemId: 301
+      count: 25
+      quality: 2
+      weight: 1000
+    - index: 22
+      rewardRuleId: 1952
+      itemId: 320
+      count: 1
+      quality: 4
+      weight: 1000
+    - index: 23
+      rewardRuleId: 1953
+      itemId: 110
+      count: 5
+      quality: 4
+      weight: 1000
+    - index: 24
+      rewardRuleId: 1954
+      itemId: 303
+      count: 10
+      quality: 4
+      weight: 1000
+    - index: 25
+      rewardRuleId: 1955
+      itemId: 742
+      count: 10
+      quality: 4
+      weight: 1000
+    - index: 26
+      rewardRuleId: 1956
+      itemId: 301
+      count: 30
+      quality: 2
+      weight: 1000
+    - index: 27
+      rewardRuleId: 1957
+      itemId: 742
+      count: 10
+      quality: 4
+      weight: 1000
+  storyNodes:
+  - id: 201
+    nodeType: 2
+    nodeParam: 0
+    imagePath: UI/StoryBook/ImgStele4
+    imageSprite: {fileID: 21300000, guid: 3d261a194e3714a7cda598612346ad2c, type: 3}
+    titleKey: story_book_201_title
+    contentKey: story_book_201_content
+    optionTitleKey: story_book_201_option_title
+    options:
+    - optionId: 102
+      storyName: Default
+      textKey: story_Default_102_option
+      resultType: 2
+      param: 0
+    - optionId: 103
+      storyName: Default
+      textKey: story_Default_103_option
+      resultType: 2
+      param: 0
+    - optionId: 101
+      storyName: Default
+      textKey: story_Default_101_option
+      resultType: 0
+      param: 202
+  - id: 202
+    nodeType: 2
+    nodeParam: 0
+    imagePath: UI/StoryBook/ImgStele4
+    imageSprite: {fileID: 21300000, guid: 3d261a194e3714a7cda598612346ad2c, type: 3}
+    titleKey: story_book_202_title
+    contentKey: story_book_202_content
+    optionTitleKey: story_book_202_option_title
+    options:
+    - optionId: 104
+      storyName: Default
+      textKey: story_Default_104_option
+      resultType: 2
+      param: 0
+    - optionId: 105
+      storyName: Default
+      textKey: story_Default_105_option
+      resultType: 2
+      param: 0
+    - optionId: 106
+      storyName: Default
+      textKey: story_Default_106_option
+      resultType: 2
+      param: 0
+    - optionId: 101
+      storyName: Default
+      textKey: story_Default_101_option
+      resultType: 0
+      param: 205
+  - id: 205
+    nodeType: 1
+    nodeParam: 0
+    imagePath: UI/StoryBook/ImgStele4
+    imageSprite: {fileID: 21300000, guid: 3d261a194e3714a7cda598612346ad2c, type: 3}
+    titleKey: story_book_205_title
+    contentKey: story_book_205_content
+    optionTitleKey: story_book_205_option_title
+    options:
+    - optionId: 100
+      storyName: Default
+      textKey: story_Default_100_option
+      resultType: 3
+      param: 0
+  - id: 211
+    nodeType: 2
+    nodeParam: 0
+    imagePath: UI/StoryBook/ImgStele5
+    imageSprite: {fileID: 21300000, guid: 16c270bd0d01849f3ad3652a42a48b6d, type: 3}
+    titleKey: story_book_211_title
+    contentKey: story_book_211_content
+    optionTitleKey: story_book_211_option_title
+    options:
+    - optionId: 126
+      storyName: Default
+      textKey: story_Default_126_option
+      resultType: 2
+      param: 0
+    - optionId: 127
+      storyName: Default
+      textKey: story_Default_127_option
+      resultType: 2
+      param: 0
+    - optionId: 128
+      storyName: Default
+      textKey: story_Default_128_option
+      resultType: 2
+      param: 0
+    - optionId: 101
+      storyName: Default
+      textKey: story_Default_101_option
+      resultType: 0
+      param: 215
+  - id: 215
+    nodeType: 1
+    nodeParam: 0
+    imagePath: UI/StoryBook/ImgStele5
+    imageSprite: {fileID: 21300000, guid: 16c270bd0d01849f3ad3652a42a48b6d, type: 3}
+    titleKey: story_book_215_title
+    contentKey: story_book_215_content
+    optionTitleKey: story_book_215_option_title
+    options:
+    - optionId: 100
+      storyName: Default
+      textKey: story_Default_100_option
+      resultType: 3
+      param: 0
+  - id: 221
+    nodeType: 2
+    nodeParam: 0
+    imagePath: UI/StoryBook/ImgStele1
+    imageSprite: {fileID: 21300000, guid: d3f456688a1299048c2c68f672b18f74, type: 3}
+    titleKey: story_book_221_title
+    contentKey: story_book_221_content
+    optionTitleKey: story_book_221_option_title
+    options:
+    - optionId: 134
+      storyName: Default
+      textKey: story_Default_134_option
+      resultType: 2
+      param: 0
+    - optionId: 135
+      storyName: Default
+      textKey: story_Default_135_option
+      resultType: 2
+      param: 0
+    - optionId: 136
+      storyName: Default
+      textKey: story_Default_136_option
+      resultType: 2
+      param: 0
+    - optionId: 101
+      storyName: Default
+      textKey: story_Default_101_option
+      resultType: 0
+      param: 225
+  - id: 225
+    nodeType: 1
+    nodeParam: 0
+    imagePath: UI/StoryBook/ImgStele1
+    imageSprite: {fileID: 21300000, guid: d3f456688a1299048c2c68f672b18f74, type: 3}
+    titleKey: story_book_225_title
+    contentKey: story_book_225_content
+    optionTitleKey: story_book_225_option_title
+    options:
+    - optionId: 100
+      storyName: Default
+      textKey: story_Default_100_option
+      resultType: 3
+      param: 0
+  - id: 276
+    nodeType: 2
+    nodeParam: 0
+    imagePath: UI/StoryBook/ImgStele1
+    imageSprite: {fileID: 21300000, guid: d3f456688a1299048c2c68f672b18f74, type: 3}
+    titleKey: story_book_276_title
+    contentKey: story_book_276_content
+    optionTitleKey: story_book_276_option_title
+    options:
+    - optionId: 139
+      storyName: Default
+      textKey: story_Default_139_option
+      resultType: 2
+      param: 0
+    - optionId: 140
+      storyName: Default
+      textKey: story_Default_140_option
+      resultType: 2
+      param: 0
+    - optionId: 141
+      storyName: Default
+      textKey: story_Default_141_option
+      resultType: 2
+      param: 0
+    - optionId: 101
+      storyName: Default
+      textKey: story_Default_101_option
+      resultType: 0
+      param: 280
+  - id: 280
+    nodeType: 1
+    nodeParam: 0
+    imagePath: UI/StoryBook/ImgStele1
+    imageSprite: {fileID: 21300000, guid: d3f456688a1299048c2c68f672b18f74, type: 3}
+    titleKey: story_book_280_title
+    contentKey: story_book_280_content
+    optionTitleKey: story_book_280_option_title
+    options:
+    - optionId: 100
+      storyName: Default
+      textKey: story_Default_100_option
+      resultType: 3
+      param: 0
+  steles:
+  - placementId: 3802
+    entityClassId: 6560
+    storyKey: 221
+    rewards:
+    - rewardRuleId: 1840
+      itemId: 2
+      baseCount: 120
+      subRankCountId: 0
+      quality: 3
+    - rewardRuleId: 1841
+      itemId: 57
+      baseCount: 30
+      subRankCountId: 0
+      quality: 2
+  - placementId: 6602
+    entityClassId: 6560
+    storyKey: 276
+    rewards:
+    - rewardRuleId: 1840
+      itemId: 2
+      baseCount: 120
+      subRankCountId: 0
+      quality: 3
+    - rewardRuleId: 1841
+      itemId: 57
+      baseCount: 30
+      subRankCountId: 0
+      quality: 2
+  - placementId: 4003
+    entityClassId: 6563
+    storyKey: 201
+    rewards:
+    - rewardRuleId: 1840
+      itemId: 2
+      baseCount: 120
+      subRankCountId: 0
+      quality: 3
+    - rewardRuleId: 1844
+      itemId: 1
+      baseCount: 6000
+      subRankCountId: 6
+      quality: 1
+  - placementId: 5104
+    entityClassId: 6564
+    storyKey: 211
+    rewards:
+    - rewardRuleId: 1840
+      itemId: 2
+      baseCount: 120
+      subRankCountId: 0
+      quality: 3
+    - rewardRuleId: 1845
+      itemId: 41400
+      baseCount: 500
+      subRankCountId: 6
+      quality: 1
+  subRankScales:
+  - 1
+  - 1
+  - 1.6
+  - 2.1
+  - 2.65
+  - 3.35
+  - 4.15
+  - 4.95
+  - 5.75
+  - 6.65
+  - 7.7
+  - 10
+  - 10.8
+  - 11.8
+  - 19
+  - 19.5
+  - 20
+  - 40
+  - 42.5
+  - 45
+  - 70
+  - 75
+  - 80
+  - 100
+  - 110
+  - 120
+  - 160
+  - 170
+  - 180
+  texts:
+  - key: WORLD_WHEEL_GACHA_CONSUME_ITEM_NO_ENOUGH
+    value: "\u5E78\u8FD0\u5956\u5238\u6570\u91CF\u4E0D\u8DB3"
+  - key: common_format_args1
+    value: '{0}'
+  - key: entity_6019_desc
+    value: entity_6019_desc
+  - key: entity_6019_end_tip
+    value: "\u80FD\u6E90\u8017\u5C3D\uFF0C\u8BE5\u533A\u57DF\u8F6C\u5316\u4E3A\u8D50\u798F\u4E4B\u5730\u540E\u53EF\u7EE7\u7EED\u4F7F\u7528"
+  - key: entity_6019_funcdesc
+    value: entity_6019_funcdesc
+  - key: entity_6019_group
+    value: entity_6019_group
+  - key: entity_6019_name
+    value: "\u5E78\u8FD0\u8F6C\u76D8"
+  - key: entity_6560_desc
+    value: "\u666E\u901A\u7684\u624B\u6BB5\u7B97\u4E0D\u4E0A\u667A\u6167\uFF0C\u8BA1\u8C0B\u603B\u5F97\u8BA9\u4ED6\u4EBA\u610F\u60F3\u4E0D\u5230\u3002"
+  - key: entity_6560_end_tip
+    value: entity_6560_end_tip
+  - key: entity_6560_funcdesc
+    value: entity_6560_funcdesc
+  - key: entity_6560_group
+    value: "\u4E2A\u6027\u77F3\u7891"
+  - key: entity_6560_name
+    value: "\u667A\u6167\u77F3\u7891"
+  - key: entity_6563_desc
+    value: "\u6709\u65F6\u5019\uFF0C\u80C6\u602F\u53EA\u4F1A\u4E00\u65E0\u6240\u6709\uFF0C\u8D2A\u5A6A\u624D\u80FD\u5E94\u6709\u5C3D\u6709\u3002"
+  - key: entity_6563_end_tip
+    value: entity_6563_end_tip
+  - key: entity_6563_funcdesc
+    value: entity_6563_funcdesc
+  - key: entity_6563_group
+    value: "\u4E2A\u6027\u77F3\u7891"
+  - key: entity_6563_name
+    value: "\u8D2A\u5A6A\u77F3\u7891"
+  - key: entity_6564_desc
+    value: "\u5B88\u62A4\u7684\u65B9\u6CD5\u6709\u8BB8\u591A\uFF0C\u4E0D\u4E00\u5B9A\u975E\u5F97\u91C7\u53D6\u5F3A\u786C\u624B\u6BB5\u3002"
+  - key: entity_6564_end_tip
+    value: entity_6564_end_tip
+  - key: entity_6564_funcdesc
+    value: entity_6564_funcdesc
+  - key: entity_6564_group
+    value: "\u4E2A\u6027\u77F3\u7891"
+  - key: entity_6564_name
+    value: "\u5B88\u62A4\u77F3\u7891"
+  - key: item_100_name
+    value: "\u94C1\u77FF\u9524"
+  - key: item_101_name
+    value: "\u91D1\u77FF\u9550"
+  - key: item_102_name
+    value: "\u9648\u65E7\u62F3\u5957"
+  - key: item_110_name
+    value: "\u661F\u4E4B\u613F"
+  - key: item_112_name
+    value: "\u5E78\u8FD0\u5956\u5238"
+  - key: item_115_name
+    value: "\u547D\u8FD0\u679C\u5B9E"
+  - key: item_1_name
+    value: "\u7F57\u62C9"
+  - key: item_2_name
+    value: "\u6668\u661F"
+  - key: item_301_name
+    value: "\u7A00\u6709\u5973\u795E\u724C"
+  - key: item_302_name
+    value: "\u53F2\u8BD7\u5973\u795E\u724C"
+  - key: item_303_name
+    value: "\u4F20\u8BF4\u5973\u795E\u724C"
+  - key: item_304_name
+    value: "\u5947\u8FF9\u5973\u795E\u724C"
+  - key: item_311_name
+    value: "\u5973\u795E\u5143\u7D20\u724C"
+  - key: item_320_name
+    value: "\u901A\u5173\u5BC6\u94A5"
+  - key: item_41400_name
+    value: "\u65F6\u4E4B\u7802"
+  - key: item_4_name
+    value: "\u6280\u80FD\u788E\u7247\u5151\u6362\u5238"
+  - key: item_57_name
+    value: "\u4F53\u529B"
+  - key: item_742_name
+    value: "\u968F\u673A\u4F20\u8BF4\u6280\u80FD\u788E\u7247"
+  - key: option_stroy_record_title
+    value: "\u6574\u4E2A\u574E\u65AF\u6C40\u7684\u9009\u62E9"
+  - key: story_Default_100_option
+    value: "\u9886\u53D6\u5956\u52B1"
+  - key: story_Default_101_option
+    value: "\u4E0B\u4E00\u9875"
+  - key: story_Default_102_option
+    value: "\u56DE\u53BB\u627E\u627E\u5176\u4ED6\u51FA\u8DEF\u5427\u2026\u2026"
+  - key: story_Default_103_option
+    value: "\u5BCC\u8D35\u9669\u4E2D\u6C42\uFF01"
+  - key: story_Default_104_option
+    value: "\u5E26\u8D70\u5B9D\u7269\uFF01"
+  - key: story_Default_105_option
+    value: "\u5E26\u8D70\u53F2\u83B1\u59C6\u5A18\uFF01"
+  - key: story_Default_106_option
+    value: "\u6015\u4EC0\u4E48\uFF0C\u6211\u5168\u90FD\u8981\uFF01"
+  - key: story_Default_126_option
+    value: "\u4E00\u5207\u6218\u672F\u7684\u5C3D\u5934\u662F\u6362\u5BB6\uFF01"
+  - key: story_Default_127_option
+    value: "\u7559\u5F97\u9752\u5C71\u5728\uFF0C\u4E0B\u6B21\u518D\u6765\uFF01"
+  - key: story_Default_128_option
+    value: "\u654C\u4EBA\u5206\u5175\uFF0C\u6211\u4EEC\u4E5F\u5206\u5175\uFF01"
+  - key: story_Default_134_option
+    value: "\u7237\u6709\u94B1\uFF0C\u76F4\u63A5\u4E70\uFF01"
+  - key: story_Default_135_option
+    value: "\u5BB6\u91CC\u5F00\u5757\u5730\u81EA\u5DF1\u79CD\uFF01"
+  - key: story_Default_136_option
+    value: "\u4E0D\u5403\u4E86\u4E0D\u5403\u4E86\uFF01"
+  - key: story_Default_139_option
+    value: "\u98DF\u7269\u7BA1\u591F\uFF0C\u591A\u8BD5\u8BD5\u5176\u4ED6\u65B9\u6848\u3002"
+  - key: story_Default_140_option
+    value: "\u627E\u5973\u795E\u50CF\u591A\u5F04\u70B9\u6280\u80FD\u3002"
+  - key: story_Default_141_option
+    value: "\u56DE\u5BB6\u7761\u4E00\u89C9\uFF01"
+  - key: story_book_201_content
+    value: "        \u7A77\u9014\u672B\u8DEF\u7684\u5192\u9669\u8005\u54C8\u514B\u5DF2\u7ECF\u8EAB\u65E0\u5206\u6587\uFF0C\u552F\u4E00\u7684\u9009\u62E9\u4FBF\u662F\u5192\u9669\u8FDB\u5165\u5730\u5BAB\u5BFB\u627E\u5B9D\u85CF\uFF0C\u5426\u5219\u5C31\u8FDE\u5403\u996D\u7684\u94B1\u90FD\u6CA1\u6709\u4E86\u2026\u2026\n       
+      \u7136\u800C\u5730\u5BAB\u4E2D\u5371\u673A\u56DB\u4F0F\uFF0C\u867D\u7136\u4E0D\u8FDC\u5904\u5C31\u6709\u95EA\u95EA\u53D1\u5149\u7684\u5B9D\u7269\uFF0C\u4F46\u9644\u8FD1\u5230\u5904\u90FD\u662F\u5DE1\u903B\u7684\u5F3A\u5927\u9B54\u7269\u3002"
+  - key: story_book_201_option_title
+    value: "\u54C8\u514B\u60F3\u4E86\u60F3\u2014\u2014"
+  - key: story_book_201_title
+    value: "\u8D2A\u5A6A\u77F3\u7891"
+  - key: story_book_202_content
+    value: "        \u77ED\u6682\u7684\u601D\u8003\u548C\u8D70\u795E\u8BA9\u9644\u8FD1\u7684\u9B54\u7269\u6CE8\u610F\u5230\u4E86\u54C8\u514B\uFF0C\u5B83\u4EEC\u5F00\u59CB\u8FC5\u901F\u5411\u8FD9\u8FB9\u9760\u8FD1\u3002\n       
+      \u540C\u65F6\u4E00\u56E2\u53F2\u83B1\u59C6\u7A81\u7136\u4ECE\u65C1\u8FB9\u5192\u4E86\u51FA\u6765\uFF0C\u5E76\u9010\u6E10\u5316\u4E3A\u4EBA\u5F62\u2026\u2026\u662F\u7A00\u6709\u7684\u53F2\u83B1\u59C6\u5A18\uFF01\u8FD8\u662F\u80FD\u8F7B\u677E\u6293\u8D70\u7684\u90A3\u79CD\uFF01\n       
+      \u9965\u80A0\u8F98\u8F98\u7684\u54C8\u514B\u6CA1\u5269\u591A\u5C11\u4F53\u529B\u3002\n       
+      \u5B9D\u7269\u548C\u53F2\u83B1\u59C6\u5A18\uFF0C\u4ED6\u53EA\u80FD\u5B89\u5168\u5E26\u8D70\u4E00\u4E2A\uFF0C\u5982\u679C\u4E24\u4E2A\u90FD\u8981\u7684\u8BDD\u4F1A\u975E\u5E38\u5371\u9669\u3002"
+  - key: story_book_202_option_title
+    value: "\u54C8\u514B\u60F3\u4E86\u60F3\u2014\u2014"
+  - key: story_book_202_title
+    value: "\u8D2A\u5A6A\u77F3\u7891"
+  - key: story_book_205_content
+    value: "        \u636E\u8BF4\u54C8\u514B\u6210\u529F\u79BB\u5F00\u5730\u5BAB\u540E\u501F\u52A9\u8FD9\u6B21\u7684\u6536\u83B7\u91CD\u632F\u65D7\u9F13\uFF0C\u4E4B\u540E\u6210\u4E3A\u4E86\u8457\u540D\u7684\u7A00\u6709\u9B54\u7269\u6536\u85CF\u5BB6\u3002"
+  - key: story_book_205_option_title
+    value: "\u77F3\u7891\u7684\u9988\u8D60"
+  - key: story_book_205_title
+    value: "\u8D2A\u5A6A\u77F3\u7891"
+  - key: story_book_211_content
+    value: "        \u68EE\u4E4B\u56FD\u81EA\u4ECE\u53D7\u6DF7\u6C8C\u5165\u4FB5\u540E\uFF0C\u8FC1\u5F99\u65B0\u5EFA\u7684\u6751\u5E84\u8BBE\u65BD\u7B80\u964B\uFF0C\u56E0\u6B64\u7ECF\u5E38\u4F1A\u906D\u5230\u8C7A\u72FC\u4EBA\u7684\u9A9A\u6270\u3002\u5B88\u62A4\u6751\u5B50\u7684\u82F1\u96C4\u675C\u585E\u5C14\u6B64\u65F6\u6B63\u5E26\u9886\u5927\u90E8\u5206\u6751\u6C11\u8FDB\u653B\u8C7A\u72FC\u4EBA\u7684\u8001\u5DE2\uFF0C\u773C\u770B\u5C31\u8981\u6210\u529F\uFF0C\u5374\u7A81\u7136\u5F97\u77E5\u6751\u5B50\u906D\u5230\u4E86\u53E6\u4E00\u6CE2\u8C7A\u72FC\u4EBA\u7684\u88AD\u51FB\uFF0C\u6B64\u65F6\u7559\u5B88\u7684\u4EBA\u5458\u4E0D\u591A\uFF0C\u6751\u5B50\u6050\u6015\u6491\u4E0D\u4E86\u591A\u4E45\u3002"
+  - key: story_book_211_option_title
+    value: "\u675C\u585E\u5C14\u7684\u9009\u62E9\u662F\u2014\u2014"
+  - key: story_book_211_title
+    value: "\u5B88\u62A4\u77F3\u7891"
+  - key: story_book_215_content
+    value: "        \u4F5C\u6218\u8BA1\u5212\u975E\u5E38\u6210\u529F\uFF0C\u8C7A\u72FC\u4EBA\u914B\u957F\u9668\u843D\u4E86\u3002\u6CA1\u6709\u4E86\u9996\u9886\u7684\u8C7A\u72FC\u4EBA\u4EEC\u5F88\u5FEB\u4FBF\u2026\u2026\u63A8\u51FA\u4E86\u65B0\u7684\u9996\u9886\uFF01\u6CA1\u5B8C\u4E86\u662F\u5427\uFF01"
+  - key: story_book_215_option_title
+    value: "\u77F3\u7891\u7684\u9988\u8D60"
+  - key: story_book_215_title
+    value: "\u5B88\u62A4\u77F3\u7891"
+  - key: story_book_221_content
+    value: "        \u91CE\u5916\u751F\u957F\u7684\u4F5C\u7269\u4F1A\u6563\u53D1\u51FA\u4E0D\u540C\u7684\u9B54\u529B\u5149\u8F89\uFF0C\u5192\u9669\u8005\u501F\u6B64\u80FD\u591F\u77E5\u6653\u5B83\u4EEC\u7684\u54C1\u8D28\u9AD8\u4F4E\u3002\n       
+      \u539F\u672C\u5404\u4E2A\u56FD\u5EA6\u90FD\u6709\u53D6\u4E4B\u4E0D\u5C3D\u7684\u4F5C\u7269\uFF0C\u4F46\u81EA\u4ECE\u6DF7\u6C8C\u5165\u4FB5\u540E\uFF0C\u5927\u5730\u5931\u53BB\u4E86\u6D3B\u529B\uFF0C\u91CE\u5916\u53EF\u4F9B\u91C7\u96C6\u7684\u4F5C\u7269\u8FD1\u4E4E\u7EDD\u8FF9\u3002\n       
+      \u4F5C\u7269\u5236\u4F5C\u7684\u6599\u7406\u662F\u5192\u9669\u65C5\u9014\u4E2D\u4E0D\u53EF\u6216\u7F3A\u7684\u91CD\u8981\u7269\u8D44\uFF0C\u4E3A\u4E86\u786E\u4FDD\u540E\u52E4\u8865\u7ED9\u7684\u7A33\u5B9A\u2014\u2014"
+  - key: story_book_221_option_title
+    value: "\u5192\u9669\u8005\uFF0C\u4F60\u6709\u4EC0\u4E48\u60F3\u6CD5\uFF1F"
+  - key: story_book_221_title
+    value: "\u667A\u6167\u77F3\u7891"
+  - key: story_book_225_content
+    value: "        \u771F\u4E0D\u6127\u662F\u5192\u9669\u8005\u505A\u51FA\u7684\u9009\u62E9\u3002"
+  - key: story_book_225_option_title
+    value: "\u77F3\u7891\u7684\u9988\u8D60"
+  - key: story_book_225_title
+    value: "\u667A\u6167\u77F3\u7891"
+  - key: story_book_276_content
+    value: "        \u5192\u9669\u8005\u5728\u65C5\u9014\u4E2D\u603B\u4F1A\u9047\u5230\u5F53\u4E0B\u6253\u4E0D\u8FC7\u7684\u602A\u7269\uFF0C\u5F53\u9762\u5BF9\u53EA\u5DEE\u4E00\u70B9\u4F46\u5374\u65E0\u6CD5\u6218\u80DC\u7684\u654C\u4EBA\u65F6\uFF0C\u4E0D\u540C\u7684\u5192\u9669\u8005\u4F1A\u91C7\u53D6\u4E0D\u540C\u7684\u7B56\u7565\u3002"
+  - key: story_book_276_option_title
+    value: "\u4F60\u503E\u5411\u4E8E\u2014\u2014"
+  - key: story_book_276_title
+    value: "\u667A\u6167\u77F3\u7891"
+  - key: story_book_280_content
+    value: "        \u6218\u80DC\u654C\u4EBA\u7684\u65B9\u6CD5\u5F88\u591A\uFF0C\u603B\u6709\u4E00\u6B3E\u662F\u9002\u5408\u4F60\u7684\u3002"
+  - key: story_book_280_option_title
+    value: "\u77F3\u7891\u7684\u9988\u8D60"
+  - key: story_book_280_title
+    value: "\u667A\u6167\u77F3\u7891"
+  - key: ui_award_use_out
+    value: "\u5956\u54C1\u5DF2\u5168\u90E8\u62BD\u53D6"
+  - key: ui_big_spin_wheel
+    value: "\u547D\u8FD0\u5927\u8F6C\u76D8"
+  - key: ui_new_mark_text
+    value: "\u65B0"
+  - key: ui_no_consume_gacha
+    value: "\u70B9\u51FB\u8F6C\u52A8"
+  - key: ui_running_gacha
+    value: "\u8F6C\u52A8\u4E2D"
+  - key: ui_running_gacha_rule
+    value: "\u6240\u6709\u5956\u54C1\u5E73\u5206\u51FA\u73B0\u6982\u7387"
+  - key: ui_skill_gacha_once
+    value: "\u7948\u613F1\u6B21"
+  - key: ui_wheel_gacha
+    value: "\u8F6C\u52A8"
+  - key: ui_wheel_skip_animation
+    value: "\u8DF3\u8FC7\u52A8\u753B"

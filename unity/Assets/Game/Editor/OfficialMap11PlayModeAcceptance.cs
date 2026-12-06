@@ -46,7 +46,9 @@ namespace Zjcs.Editor
         {
             if (Application.isBatchMode && !SessionState.GetBool(Key + ".background", false))
                 throw new InvalidOperationException("Map11 native input requires a windowed editor.");
-            if (!SessionState.GetBool(Key + ".ui", false) && !SessionState.GetBool(Key + ".gatesOnly", false))
+            if (!SessionState.GetBool(Key + ".ui", false)
+                && !SessionState.GetBool(Key + ".gatesOnly", false)
+                && !SessionState.GetBool(Key + ".wheelStelesOnly", false))
             {
                 OfficialMap11UiTools.ImportAndValidate();
                 OfficialMap11PuzzleValidation.Validate();

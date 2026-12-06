@@ -163,13 +163,16 @@ namespace Zjcs.Presentation.World
             public ForestLifecycle(OfficialMainlineMapRuntime host) : base(host) { }
 
             public override bool HasInteractionOverlay => Host.roadblockAssistView != null
-                || Host.roadblockDialogView != null || Host.map11GateDialogRoot != null;
+                || Host.roadblockDialogView != null || Host.map11GateDialogRoot != null
+                || Host.map11WheelDialogRoot != null || Host.map11SteleDialogRoot != null;
 
             public override bool TryCloseInteractionOverlay()
             {
                 if (Host.roadblockAssistView != null) Host.CloseRoadblockAssistPicker();
                 else if (Host.roadblockDialogView != null) Host.CloseRoadblockDialog();
                 else if (Host.map11GateDialogRoot != null) Host.CloseMap11GateDialog();
+                else if (Host.map11WheelDialogRoot != null) Host.CloseMap11WheelDialog();
+                else if (Host.map11SteleDialogRoot != null) Host.CloseMap11SteleDialog();
                 else return false;
                 return true;
             }
@@ -178,12 +181,15 @@ namespace Zjcs.Presentation.World
             {
                 Host.ApplyCompletedRoadblockOverlays();
                 Host.ApplyMap11GateGroundOverlays();
+                Host.RestoreMap11WheelAndSteleStates();
             }
 
             public override void DisposeInteractions()
             {
                 Host.DisposeRoadblockDialog();
                 Host.CloseMap11GateDialog();
+                Host.CloseMap11WheelDialog();
+                Host.CloseMap11SteleDialog();
             }
         }
     }

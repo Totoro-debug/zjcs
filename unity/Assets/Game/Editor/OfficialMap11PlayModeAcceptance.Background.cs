@@ -33,6 +33,7 @@ namespace Zjcs.Editor
             SessionState.SetBool(Key + ".audioOnly", false);
             SessionState.SetBool(Key + ".treasureOnly", false);
             SessionState.SetBool(Key + ".gatesOnly", false);
+            SessionState.SetBool(Key + ".wheelStelesOnly", false);
             SessionState.SetBool(Key + ".ui", false);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -43,6 +44,7 @@ namespace Zjcs.Editor
             SessionState.SetBool(Key + ".audioOnly", false);
             SessionState.SetBool(Key + ".treasureOnly", true);
             SessionState.SetBool(Key + ".gatesOnly", false);
+            SessionState.SetBool(Key + ".wheelStelesOnly", false);
             SessionState.SetBool(Key + ".ui", false);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -52,6 +54,7 @@ namespace Zjcs.Editor
         {
             SessionState.SetBool(Key + ".ui", false);
             SessionState.SetBool(Key + ".gatesOnly", false);
+            SessionState.SetBool(Key + ".wheelStelesOnly", false);
             SessionState.SetBool(Key + ".audioOnly", true);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -63,6 +66,7 @@ namespace Zjcs.Editor
             SessionState.SetBool(Key + ".treasureOnly", false);
             SessionState.SetBool(Key + ".goddessBlessingOnly", true);
             SessionState.SetBool(Key + ".gatesOnly", false);
+            SessionState.SetBool(Key + ".wheelStelesOnly", false);
             SessionState.SetBool(Key + ".ui", false);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -74,6 +78,19 @@ namespace Zjcs.Editor
             SessionState.SetBool(Key + ".treasureOnly", false);
             SessionState.SetBool(Key + ".goddessBlessingOnly", false);
             SessionState.SetBool(Key + ".gatesOnly", true);
+            SessionState.SetBool(Key + ".wheelStelesOnly", false);
+            SessionState.SetBool(Key + ".ui", false);
+            try { SessionState.SetBool(Key + ".background", true); RunCore(); }
+            catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
+        }
+
+        public static void RunWheelSteles()
+        {
+            SessionState.SetBool(Key + ".audioOnly", false);
+            SessionState.SetBool(Key + ".treasureOnly", false);
+            SessionState.SetBool(Key + ".goddessBlessingOnly", false);
+            SessionState.SetBool(Key + ".gatesOnly", false);
+            SessionState.SetBool(Key + ".wheelStelesOnly", true);
             SessionState.SetBool(Key + ".ui", false);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -84,7 +101,8 @@ namespace Zjcs.Editor
             yield return new WaitForSecondsRealtime(1);
             bool treasureOnly = SessionState.GetBool(Key + ".treasureOnly", false);
             bool gatesOnly = SessionState.GetBool(Key + ".gatesOnly", false);
-            if (!treasureOnly && !gatesOnly)
+            bool wheelStelesOnly = SessionState.GetBool(Key + ".wheelStelesOnly", false);
+            if (!treasureOnly && !gatesOnly && !wheelStelesOnly)
             {
                 yield return VerifyMapMusic();
                 yield return VerifyDialogueAudio();
@@ -106,6 +124,14 @@ namespace Zjcs.Editor
                 yield return VerifyMap11Gates(canvas);
                 SessionState.SetInt(Key + ".result", 0);
                 Debug.Log("Map11 4-gate acceptance passed: all 4 gate types, ground overlays, cold load, and screenshots verified.");
+                EditorApplication.isPlaying = false;
+                yield break;
+            }
+            if (wheelStelesOnly)
+            {
+                yield return VerifyMap11WheelSteles(canvas);
+                SessionState.SetInt(Key + ".result", 0);
+                Debug.Log("Map11 wheel & stele acceptance passed: 6019 wheel, 6560/6563/6564 steles, cold load, and screenshots verified.");
                 EditorApplication.isPlaying = false;
                 yield break;
             }
