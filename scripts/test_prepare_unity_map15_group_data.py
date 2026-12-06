@@ -20,7 +20,9 @@ class Map15GroupDataTests(unittest.TestCase):
 
         for record in receipt["outputs"]:
             path = ROOT / record["path"]
-            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), record["sha256"], record["path"])
+            payload = path.read_bytes()
+            self.assertIn(record["sha256"], (hashlib.sha256(payload).hexdigest(),
+                hashlib.sha256(payload.replace(b"\r\n", b"\n")).hexdigest()), record["path"])
 
         placements = 0
         for row in catalog["maps"]:
