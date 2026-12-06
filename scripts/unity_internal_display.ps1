@@ -312,7 +312,15 @@ function Start-UnityOnInternalDisplay {
         $watchArguments += @('-ClientWidth', $ArgumentList[$widthIndex + 1], '-ClientHeight', $ArgumentList[$heightIndex + 1])
     }
     $engine = (Get-Process -Id $PID).Path
-    Start-Process -FilePath $engine -ArgumentList $watchArguments -WindowStyle Hidden | Out-Null
+    # Use CreateProcess inheritance for the same dedicated desktop; a shell
+    # launch must not hand the watcher to the interactive desktop's shell.
+    $watchInfo = [System.Diagnostics.ProcessStartInfo]::new()
+    $watchInfo.FileName = $engine
+    $watchInfo.Arguments = $watchArguments -join ' '
+    $watchInfo.UseShellExecute = $false
+    $watchInfo.CreateNoWindow = $true
+    $watchInfo.WindowStyle = [System.Diagnostics.ProcessWindowStyle]::Hidden
+    [System.Diagnostics.Process]::Start($watchInfo).Dispose()
     Write-Host "Unity process $($process.Id) targets internal display $($display.Device) ($($display.HardwareId))."
     return $process
     } finally {
