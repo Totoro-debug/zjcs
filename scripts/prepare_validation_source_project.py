@@ -45,7 +45,7 @@ def files(root):
                         pending.append(Path(entry.path))
                     elif entry.is_file(follow_symlinks=False):
                         result.append(Path(entry.path).relative_to(root))
-    return sorted(result)
+    return sorted(result, key=str)
 
 
 def prepare(workspace, source=None, repository=REPOSITORY):
