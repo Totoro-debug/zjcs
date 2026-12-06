@@ -182,6 +182,7 @@ namespace Zjcs.Presentation.Home
         public double StageDaySeconds => daySeconds;
         internal float DayPhase => (float)(daySeconds / SecondsPerDay);
         public bool IsFastCycling => timeState.StageHandleProxy.InFasting;
+        internal HomeDayTime StageHomeDayTime => timeState.StageHandleProxy.HomeDayTime;
         public float PlayableDeltaTime => timeState.PlayableDeltaTime;
         public bool IsPlayableDay => timeState.IsPlayableDay;
         HomeEnvironmentConfigValue IHomeEnvironmentManager.Config => timeState.Config;

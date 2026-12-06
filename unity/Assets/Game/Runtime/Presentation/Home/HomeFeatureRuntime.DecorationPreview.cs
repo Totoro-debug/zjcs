@@ -91,22 +91,23 @@ namespace Zjcs.Presentation.Home
             int decorationPreviewWeatherId;
             internal void PreviewDecorationFurniture(EFurniture type, int itemId)
             {
-                if (disposed || creator == null) throw new ObjectDisposedException(nameof(NativeFurniture));
+                if (disposed || room == null) throw new ObjectDisposedException(nameof(NativeFurniture));
                 if (type == EFurniture.FruitTree) {
                     var weather = tables.GetWeatherOverride(itemId,
                         PreviewWeatherId != 0 ? PreviewWeatherId : GetEnvironmentSkinId(HomeEnvironmentType.Weather));
                     ReplaceNativeFruitTree(weather == null ? paths.GetFurniturePrefabPath(itemId)
                         : paths.GetFurniturePrefabPath(itemId, weather.PrefabName));
-                } else if (SupportedFurniture.Contains(type)) creator.OnSkinChanged(type, itemId, this, out _);
+                } else if (SupportedFurniture.Contains(type)) room.ChangeFurniture(type, itemId);
             }
             internal void PreviewDecorationTheme(HomeThemeType type, int itemId)
             {
                 if (type == HomeThemeType.Ground) snowEffects?.Preview(itemId);
+                if (type == HomeThemeType.House) room.ChangeHouse(itemId);
             }
             internal void PreviewDecorationWeather(int previewId)
             {
                 decorationPreviewWeatherId = previewId;
-                creator.ReCreateAll(this);
+                room.RefreshWeather();
                 RefreshNativeFruitTree();
                 snowEffects?.Refresh();
             }

@@ -43,6 +43,18 @@ public static class HomeBedRuntimeValidation
     private const string Active = "Zjcs.HomeBedRuntimeValidation.Active";
     private static int errors;
     private static HomeFeatureRuntime home;
+    private static bool RoomThemesOnly => Environment.GetEnvironmentVariable("ZJCS_HOME_ROOM_THEMES_ONLY") == "1";
+    private static int[] RoomThemeIds
+    {
+        get {
+            string selected = Environment.GetEnvironmentVariable("ZJCS_HOME_ROOM_THEME_IDS");
+            var ids = string.IsNullOrEmpty(selected) ? new[] { 4701, 4702, 4703, 4704, 4705, 4700 }
+                : selected.Split(',').Select(int.Parse).ToArray();
+            if (ids.Length == 0 || ids.Distinct().Count() != ids.Length || ids.Any(id => id < 4700 || id > 4705))
+                throw new InvalidDataException("Select distinct original house themes from 4700 through 4705.");
+            return ids;
+        }
+    }
 
 #if UNITY_EDITOR
     static HomeBedRuntimeValidation()
@@ -392,39 +404,51 @@ public static class HomeBedRuntimeValidation
     private static IEnumerator CloseModalDialogsAndAwards(HomeFeatureRuntime runtime)
     {
         float deadline = Time.realtimeSinceStartup + 60f;
-        while (Time.realtimeSinceStartup < deadline)
+        while (true)
         {
+            var levelUp = Object.FindObjectOfType<Zjcs.Official.HomeLevelUpUI.LevelUpNotifyTip>();
+            var confirm = Object.FindObjectOfType<WorldConfirmDialog>();
+            var awardPanel = Object.FindObjectOfType<AwardListPanel>();
+            bool hasConfirm = confirm && confirm.gameObject.activeInHierarchy;
+            bool hasAward = awardPanel && awardPanel.gameObject.activeInHierarchy;
+            bool hasModal = runtime.Hud != null && runtime.Hud.AnyModalOpen;
+            // A slow frame may cross the deadline while the close completes.
+            // Recheck real window ownership before declaring a timeout.
+            if (!levelUp && !hasConfirm && !hasModal && !hasAward) {
+                if (Time.realtimeSinceStartup >= deadline) Debug.Log("HOME_MODAL_SETTLED_AFTER_SLOW_FRAME: all real window owners are clear");
+                yield return WaitFrames(3);
+                yield break;
+            }
+            if (Time.realtimeSinceStartup >= deadline) {
+                yield return Capture("bed-modal-close-timeout.png");
+                Require(false, "Windows still block scene input: levelUp=" + (bool)levelUp
+                    + ", confirm=" + hasConfirm + ", modal=" + hasModal + ", award=" + hasAward);
+            }
             // Level-up windows close through their original animation callback.
             // They are separate from the HUD's modal owner and still block scene input.
-            if (Object.FindObjectOfType<Zjcs.Official.HomeLevelUpUI.LevelUpNotifyTip>() != null)
+            if (levelUp)
             {
                 yield return null;
                 continue;
             }
-            var confirm = Object.FindObjectOfType<WorldConfirmDialog>();
-            if (confirm != null && confirm.gameObject.activeInHierarchy)
+            if (hasConfirm)
             {
                 ClickUiButton(confirm.CancelBtn ? confirm.CancelBtn : confirm.ConfirmBtn);
                 yield return WaitFrames(4);
                 continue;
             }
-            if (runtime.Hud != null && runtime.Hud.AnyModalOpen)
+            if (hasModal)
             {
                 runtime.Hud.CloseDialog();
                 yield return WaitFrames(6);
                 continue;
             }
-            var awardPanel = Object.FindObjectOfType<AwardListPanel>();
-            if (awardPanel != null && awardPanel.gameObject.activeInHierarchy)
+            if (hasAward)
             {
                 yield return new WaitForSecondsRealtime(0.25f);
                 continue;
             }
-            yield return WaitFrames(3);
-            yield break;
         }
-        yield return Capture("bed-modal-close-timeout.png");
-        Require(false, "All reward, confirmation and level-up windows must finish before the next scene click");
     }
 
     private static IEnumerator WaitForFastProgressAndConfirmations(float maxSeconds)
@@ -530,13 +554,28 @@ public static class HomeBedRuntimeValidation
         var expCatalog = OfficialCharacterAssetCatalog.LoadDefault().Load();
         Require(profile.ApplyCharacterMutation(p =>
         {
-            p.Level = 1;
+            p.Level = RoomThemesOnly ? 30 : 1;
             p.SubRank = 1;
             p.Rank = 1;
-            p.Experience = expCatalog.CumulativeLevelExperience[1];
-        }, "bed-test:level1").Status != ProgressionResultStatus.InvalidState, "Set Level 1");
+            p.Experience = expCatalog.CumulativeLevelExperience[p.Level];
+        }, "bed-test:fixture-level").Status != ProgressionResultStatus.InvalidState, "Set isolated fixture level");
 
         var pointer = new NativePointer();
+
+        if (RoomThemesOnly) {
+            home = OpenHome(slot, saveRoot, pointer);
+            yield return WaitFrames(6);
+            Require(home.TryRepair((int)EFurniture.Bed), "Prepare room-only fixture through the production bed repair transaction");
+            float roomRepairDeadline = Time.realtimeSinceStartup + 120;
+            while (BedController(home).GetState() != FurnitureBase.EFurnitureState.Functional
+                && Time.realtimeSinceStartup < roomRepairDeadline) yield return null;
+            Require(BedController(home).GetState() == FurnitureBase.EFurnitureState.Functional, "Room-only fixture has a functional native bed");
+            yield return CloseModalDialogsAndAwards(home);
+            yield return CheckNativeRoomThemes(slot, saveRoot, pointer);
+            home.Close(); home = null;
+            yield return WaitFrames(3);
+            yield break;
+        }
 
         // Phase 1: Level 1 -> RepairNotice + blocked click + TipDot hidden
         home = OpenHome(slot, saveRoot, pointer);
@@ -752,6 +791,7 @@ public static class HomeBedRuntimeValidation
         yield return new WaitForSecondsRealtime(0.5f);
         if (Object.FindObjectOfType<Zjcs.Official.HomeFastHangUpProgressUI.FastHangUpProgressBarDialog>() != null)
         {
+            CheckNativeRoomEnvironment(home.NativeHouseInstance, "free fast hang-up");
             yield return Capture("09-bed-sleep-progress.png");
         }
         yield return WaitForFastProgressAndConfirmations(15f);
@@ -957,9 +997,175 @@ public static class HomeBedRuntimeValidation
             yield return Capture("restored-" + frameName);
         }
 
+        yield return CheckNativeRoomThemes(slot, saveRoot, pointer);
         home.Close();
         home = null;
         yield return WaitFrames(3);
+    }
+
+    private static int CheckNativeRoomEnvironment(GameObject house, string context)
+    {
+        var owner = Field<object>(home, "storage");
+        var services = (Zjcs.Official.HomeModelEnvironment.IHomeModelEnvironmentServices)owner;
+        var time = Field<Zjcs.Official.HomeEnvironmentTime.HomeEnvironmentTimeState>(home.Environment, "timeState");
+        var stage = time.StageHandleProxy.HomeDayTime;
+        Require(services.HomeDayTime == stage, "Native model services read the original stage clock: " + context);
+        foreach (var light in house.GetComponentsInChildren<Zjcs.Official.HomeModelEnvironment.HomeLightController>(true))
+            Require(ReferenceEquals(light.Services, services) && ReferenceEquals(light.HomeEntityManager, Field<object>(owner, "entityRegistry")),
+                "Native room light uses the live time and furniture owners: " + context);
+        int sampled = 0;
+        foreach (var clock in house.GetComponentsInChildren<Zjcs.Official.HomeModelEnvironment.HomeTimeDriveClock>(true)) {
+            Require(ReferenceEquals(clock.Services, services), "Native clock shares the room environment owner: " + context);
+            if (!clock.isActiveAndEnabled) continue;
+            foreach (var skeleton in Field<List<Spine.Unity.SkeletonAnimation>>(clock, "mSkeletonAnimationList")) {
+                var entry = skeleton.state.GetCurrent(0);
+                Require(entry != null && entry.Animation.Duration > 0, "Native clock has its original running animation: " + context);
+                double duration = entry.Animation.Duration;
+                double expected = stage.GetDayProgress(time.Config.Value) * duration;
+                double actual = entry.TrackTime % duration;
+                double distance = Math.Abs(actual - expected);
+                distance = Math.Min(distance, duration - distance);
+                // Independent MonoBehaviour Updates may straddle the manager's update.
+                double tolerance = Math.Max(.00001, (Math.Abs(time.StageDeltaTime) + 2.0) / time.Config.Value.SecondsPerDay * duration);
+                Require(distance <= tolerance, "Original room clock samples stage time: " + context + " (" + actual + "/" + expected + ")");
+                sampled++;
+            }
+        }
+        return sampled;
+    }
+
+    private static IEnumerator CheckNativeRoomThemes(string slot, string saveRoot, NativePointer pointer)
+    {
+        Require(home.SetHangUpQuickReceiveState(EFurniture.Bed, false), "Use the native bed window after each room replacement");
+        foreach (int id in RoomThemeIds) {
+            if (id != 4700) {
+                var committedHouse = home.NativeHouseInstance;
+                var committedBed = home.NativeFurnitureInstance(EFurniture.Bed);
+                string committedName = committedHouse.name;
+                int committedId = home.Session.SkinOf(1, (int)Zjcs.Official.HomeEntityCreation.HomeThemeType.House)?.SkinItemId ?? 4700;
+                Require(home.Profile.InventoryCount(id) == 0, "House preview starts without ownership: " + id);
+                home.Hud.ShowHomeSkins(previewItemId: id);
+                Zjcs.Official.HomeDecorationUI.HomeSkinPanel preview = null;
+                yield return WaitForDialogReady<Zjcs.Official.HomeDecorationUI.HomeSkinPanel>(value => preview = value);
+                Require(preview, "Original item-preview entry opens the house decoration page: " + id);
+                yield return WaitFrames(4);
+                var previewHouse = home.NativeHouseInstance;
+                Require(previewHouse && previewHouse.name != committedName && !committedHouse && !committedBed,
+                    "Unowned house preview recreates the real room and furniture: " + id);
+                var previewSlots = previewHouse.GetComponent<Zjcs.Official.HomeEntityRuntime.HomeSlotEntityData>();
+                Require(home.NativeFurnitureInstance(EFurniture.Bed).transform.parent == previewSlots.FurnitureDict[EFurniture.Bed],
+                    "Previewed bed uses the preview house slot: " + id);
+                Require((home.Session.SkinOf(1, (int)Zjcs.Official.HomeEntityCreation.HomeThemeType.House)?.SkinItemId ?? 4700) == committedId
+                    && home.Profile.InventoryCount(id) == 0, "House preview changes neither saved selection nor inventory: " + id);
+                CheckNativeRoomEnvironment(previewHouse, "unowned house " + id);
+                yield return Capture("house-preview-" + id + ".png");
+                yield return CloseRoomDecoration(preview);
+                Require(!previewHouse && home.NativeHouseInstance && home.NativeHouseInstance.name == committedName,
+                    "Closing unowned preview restores the committed native house: " + id);
+                Require(home.NativeFurnitureInstance(EFurniture.Bed).transform.parent == home.NativeHouseInstance
+                    .GetComponent<Zjcs.Official.HomeEntityRuntime.HomeSlotEntityData>().FurnitureDict[EFurniture.Bed],
+                    "Closing preview restores the live bed slot: " + id);
+                yield return Capture("house-preview-restored-" + id + ".png");
+                Require(home.Profile.ApplyInventoryTransaction("bed-test:owned-house:" + id, save => {
+                    if (!OfflineInventoryOperations.Grant(save.Player, id, 1, DateTimeOffset.UtcNow.ToUnixTimeSeconds()).IsApplied)
+                        throw new InvalidOperationException("Cannot seed isolated house skin: " + id);
+                }).IsApplied, "Own the selected house in the isolated inventory: " + id);
+            }
+            var previousHouse = home.NativeHouseInstance;
+            var previousBed = home.NativeFurnitureInstance(EFurniture.Bed);
+            home.Hud.ShowHomeSkins();
+            yield return WaitFrames(6);
+            var panel = Object.FindObjectOfType<Zjcs.Official.HomeDecorationUI.HomeSkinPanel>();
+            Require(panel, "Open the original decoration page for house " + id);
+            float deadline = Time.realtimeSinceStartup + 10;
+            while (panel.GetComponent<WorldPopupWindow>().State != WorldPopupWindow.EState.Show && Time.realtimeSinceStartup < deadline) yield return null;
+            var themeTab = panel.MainTabItems.Single(item => item.TabType == Zjcs.Official.HomeDecorationUI.HomeSkinType.Theme).GetComponent<WorldTabItem>();
+            Zjcs.Validation.HomeCommon.HomeValidationInput.ClickVisible(themeTab, Require);
+            yield return WaitFrames(4);
+            var houseTab = panel.GetComponentsInChildren<Zjcs.Official.HomeDecorationUI.HomeSkinThemeSubTabItem>(false)
+                .Single(item => item.NameText.myKey == "HomeThemeType.House").ItemToggle;
+            Zjcs.Validation.HomeCommon.HomeValidationInput.ClickVisible(houseTab, Require);
+            yield return WaitFrames(3);
+            Button FindHouse() => panel.GetComponentsInChildren<Zjcs.Official.HomeDecorationUI.HomeSkinItem>(false)
+                .FirstOrDefault(item => item.ItemInfo != null && item.ItemInfo.ItemInfo.ClassId == id)?.ItemIcon.Button;
+            var list = panel.GetComponentInChildren<Zjcs.Official.HomeDecorationUI.HomeSkinThemeContent>().HomeSkinItemScrollRect;
+            yield return Zjcs.Validation.HomeCommon.HomeValidationInput.ScrollLoopIntoView(list, FindHouse, Require);
+            Zjcs.Validation.HomeCommon.HomeValidationInput.ClickVisible(FindHouse(), Require);
+            yield return WaitFrames(4);
+            Require(home.Session.SkinOf(1, (int)Zjcs.Official.HomeEntityCreation.HomeThemeType.House)?.SkinItemId == id,
+                "Original theme card saves the house selection: " + id);
+            yield return CloseRoomDecoration(panel);
+            var house = home.NativeHouseInstance;
+            Require(house && house.activeInHierarchy && !previousHouse && !previousBed,
+                "Theme replacement releases the previous real house and its furniture: " + id);
+            var slots = house.GetComponent<Zjcs.Official.HomeEntityRuntime.HomeSlotEntityData>();
+            Require(slots && house.GetComponentsInChildren<Component>(true).All(value => value), "House has its complete native components: " + id);
+            int clocks = CheckNativeRoomEnvironment(house, "house " + id);
+            if (id == 4700 || id == 4701) Require(clocks > 0, "Default and Christmas houses retain their original working clock: " + id);
+            home.Scene.SetLayerGroupVisible("/House/HouseLight/", true);
+            Require(Field<Dictionary<int, List<GameObject>>>(home.Scene, "themeBaseObjects")[1].All(value => !value.activeInHierarchy),
+                "Environment lighting refresh cannot re-enable the replaced house layers: " + id);
+            var registry = (Zjcs.Official.HomeEntityBindings.IHomeEntityDataAgent)Field<object>(Field<object>(home, "storage"), "entityRegistry");
+            var registeredRooms = new List<Zjcs.Official.HomeEntityRuntime.HomeSlotEntityData>();
+            registry.GetDatas(registeredRooms);
+            Require(registeredRooms.Count == 1 && registeredRooms[0] == slots,
+                "Shared entity registry retains exactly the live room after replacement: " + id);
+            var clipBinding = house.GetComponent<Zjcs.Official.HomeEntityBindings.HomePlayableClipBind>();
+            if (clipBinding && clipBinding.ClipDatas.Count > 0) {
+                var owner = Field<object>(home, "storage");
+                var houseState = Field<System.Collections.IDictionary>(owner, "instances")[house];
+                var timeline = Field<UnityEngine.Playables.PlayableGraph>(houseState, "Timeline");
+                Require(timeline.IsValid() && timeline.GetOutputCount() == clipBinding.ClipDatas.Count,
+                    "Themed house retains every original animation binding: " + id);
+                double expectedTime = Resources.Load<HomeNativeEnvironmentAssets>("Home/HomeNativeEnvironmentAssets").Duration
+                    * (double)Prop<float>(home.Environment, "DayPhase");
+                foreach (var clip in Field<List<UnityEngine.Animations.AnimationClipPlayable>>(houseState, "Clips"))
+                    Require(Math.Abs(UnityEngine.Playables.PlayableExtensions.GetTime(clip) - expectedTime) < .00001,
+                        "House animation samples the shared original timeline, including clips shorter than one day: " + id);
+            }
+            foreach (var type in new[] { EFurniture.Bed, EFurniture.Desk, EFurniture.DiningTable, EFurniture.StorageBox }) {
+                var furniture = home.NativeFurnitureInstance(type);
+                Require(furniture && furniture.activeInHierarchy && furniture.transform.parent == slots.FurnitureDict[type],
+                    "Native furniture uses the live room slot: " + id + "/" + type);
+            }
+            FocusBed(home);
+            yield return WaitFrames(3);
+            pointer.ClickWorldPoint(home, FindTouchCollider(BedController(home)).bounds.center);
+            yield return WaitForDialogReady<FurnitureBedDialog>(_ => { });
+            Require(Object.FindObjectOfType<FurnitureBedDialog>(), "Raycast opens the native bed window after changing house: " + id);
+            var bedDialog = Object.FindObjectOfType<FurnitureBedDialog>();
+            var bedPopup = bedDialog.GetComponent<WorldPopupWindow>();
+            var bedMask = Object.FindObjectsOfType<WorldWindowMask>().Single(mask => mask.AttachWindow == bedPopup);
+            Require(bedPopup.CloseByClickMask && bedMask.Button, "Native bed window retains its original mask-close binding: " + id);
+            // PopupWindow protects mask closing for the first half-second.
+            yield return new WaitForSeconds(.55f);
+            Zjcs.Validation.HomeCommon.HomeValidationInput.ClickVisible(bedMask.Button, Require);
+            Require(bedPopup.State == WorldPopupWindow.EState.Hiding, "Original mask click starts the native bed hide animation: " + id);
+            float bedCloseDeadline = Time.realtimeSinceStartup + 120;
+            while (bedDialog && Time.realtimeSinceStartup < bedCloseDeadline) yield return null;
+            Require(!bedDialog && !home.Hud.AnyModalOpen, "Native bed close animation releases window and modal ownership: " + id);
+            yield return CloseModalDialogsAndAwards(home);
+            yield return Capture("house-" + id + ".png");
+            string houseName = house.name;
+            home.Close(); home = null;
+            yield return WaitFrames(3);
+            home = OpenHome(slot, saveRoot, pointer);
+            yield return WaitFrames(6);
+            Require(home.NativeHouseInstance && home.NativeHouseInstance.name == houseName
+                && home.Session.SkinOf(1, (int)Zjcs.Official.HomeEntityCreation.HomeThemeType.House)?.SkinItemId == id,
+                "Cold reload restores the real selected house: " + id);
+            FocusBed(home);
+            yield return Capture("restored-house-" + id + ".png");
+        }
+    }
+
+    private static IEnumerator CloseRoomDecoration(Zjcs.Official.HomeDecorationUI.HomeSkinPanel panel)
+    {
+        Zjcs.Validation.HomeCommon.HomeValidationInput.ClickVisible(panel.CloseBtn, Require);
+        float deadline = Time.realtimeSinceStartup + 120;
+        while (panel && Time.realtimeSinceStartup < deadline) yield return null;
+        Require(!panel, "House decoration close returns the camera and input ownership");
+        yield return WaitFrames(4);
     }
 
     private static IEnumerator ScrollToControl(Selectable control)

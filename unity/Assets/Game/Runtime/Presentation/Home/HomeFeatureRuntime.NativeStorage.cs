@@ -193,8 +193,10 @@ namespace Zjcs.Presentation.Home
             private HomeNativePrefabFactory factory;
             private HomeEntityCreationCatalog tables;
             private HomeEntityPrefabPaths paths;
-            private FurnitureEntityCreator creator;
+            private HomeNativeRoomBinding room;
+            private HomeNativeEntityRegistry entityRegistry;
             private OfflineHomeNativeTime nativeTime;
+            private float timelineDuration;
             private readonly OfflineHomeNativeLanguage languageService = new OfflineHomeNativeLanguage();
             private LanguageGroupConfig languageGroupConfig;
             private GameObject anchor;
@@ -276,6 +278,10 @@ namespace Zjcs.Presentation.Home
                 rackServices = new HomeNativeWeaponRackServices(() => appearance, () => appearance,
                     new ProfessionAppearanceResolver(professionTables), professionTables, changed.Subscribe, textures, this);
                 nativeTime = new OfflineHomeNativeTime(() => Time.deltaTime, () => Time.timeScale);
+                var timelineAssets = Resources.Load<HomeNativeEnvironmentAssets>("Home/HomeNativeEnvironmentAssets");
+                if (!timelineAssets || timelineAssets.Duration <= 0)
+                    throw new InvalidOperationException("The original shared home timeline duration is missing.");
+                timelineDuration = timelineAssets.Duration;
                 relationManager = new HomeRelationManager();
                 OfflineHomeHangUpTipConfiguration tipConfig = OfflineHomeHangUpTipConfiguration.LoadDefault();
                 tipExperience = OfflineHomeExperienceConfiguration.LoadDefault().CreateTables();
@@ -296,15 +302,12 @@ namespace Zjcs.Presentation.Home
                         if (definition.Unlocked) observedUnlockedHangUps.Add(definition.HangUpId);
                 }
                 languageGroupConfig = OfflineHomeNativeLanguage.CreateGroups();
+                entityRegistry = new HomeNativeEntityRegistry(GetInstance,
+                    type => type == HomeThemeType.House ? room?.House : null);
+                modelEnvironment = Zjcs.Official.HomeModelEnvironment.HomeModelEnvironmentCatalog.Load();
                 factory = new HomeNativePrefabFactory(Install);
                 tables = HomeEntityCreationCatalog.Load();
                 paths = new HomeEntityPrefabPaths(tables);
-
-                using var house = loader.LoadPrefab(paths.GetThemePrefabPath(home.rules.Data.themeSkins
-                    .Single(value => value.isDefault && value.themeType == (int)HomeThemeType.House).skinItemId));
-                var housePrefab = house.Result;
-                if (!housePrefab || !housePrefab.TryGetComponent<HomeSlotEntityData>(out var roomSlots))
-                    throw new InvalidOperationException("The official Room has no furniture slots.");
 
                 anchor = new GameObject("NativeIndoorFurniture");
                 anchor.transform.SetParent(home.scene.Root.transform, false);
@@ -312,6 +315,7 @@ namespace Zjcs.Presentation.Home
                 clickSound.playOnAwake = false;
                 HomeAudioSettings.Register(clickSound, HomeAudioChannel.Sound);
                 outdoorSlots = HomeNativeSceneSlots.Create(anchor.transform);
+                var themeSlots = HomeNativeSceneSlots.Create(anchor.transform, "Home/native-theme-slots");
 
                 var slotDict = new Dictionary<EFurniture, Transform>();
                 foreach (EFurniture type in SupportedFurniture)
@@ -329,16 +333,13 @@ namespace Zjcs.Presentation.Home
                         slotDict[type] = cartSlot;
                         continue;
                     }
-                    if (!roomSlots.FurnitureDict.TryGetValue(type, out Transform slot)
-                        || !slot || !slot.IsChildOf(housePrefab.transform))
-                        throw new InvalidOperationException("The official Room has no slot for " + type + ".");
-                    slotDict[type] = ProjectSlot(slot, housePrefab.transform, anchor.transform);
                 }
 
-                creator = new FurnitureEntityCreator(slotDict, null);
+                room = new HomeNativeRoomBinding(this, slotDict, SupportedFurniture, themeSlots.Find("HouseSlot"));
+                if (!room.Open()) throw new InvalidOperationException("The original native house prefab is missing.");
                 foreach (EFurniture type in SupportedFurniture)
                 {
-                    if (!creator.GetOrCreate(type, this))
+                    if (!room.GetFurniture(type))
                         throw new InvalidOperationException("The original native furniture prefab is missing: " + type);
                 }
                 OpenNativeFruitTree();
@@ -360,11 +361,12 @@ namespace Zjcs.Presentation.Home
 
             internal void RefreshSkin()
             {
-                if (disposed || creator == null) return;
+                if (disposed || room == null) return;
+                room.ChangeHouse(GetThemeSkinId(HomeThemeType.House));
                 foreach (EFurniture type in SupportedFurniture)
                 {
                     if (entities.ContainsKey(type))
-                        creator.OnSkinChanged(type, GetFurnitureSkinId(type), this, out _);
+                        room.ChangeFurniture(type, GetFurnitureSkinId(type));
                 }
                 RefreshNativeFruitTree();
                 snowEffects?.Refresh();
@@ -499,18 +501,9 @@ namespace Zjcs.Presentation.Home
                 changed.Invoke();
             }
 
-            private static Transform ProjectSlot(Transform slot, Transform house, Transform parent)
-            {
-                if (slot != house) parent = ProjectSlot(slot.parent, house, parent);
-                var node = new GameObject(slot.name).transform;
-                node.SetParent(parent, false);
-                node.SetLocalPositionAndRotation(slot.localPosition, slot.localRotation);
-                node.localScale = slot.localScale;
-                return node;
-            }
-
             private void Install(GameObject root)
             {
+                InstallRoomEnvironment(root);
                 InstallAirship(root);
                 foreach (var ui in root.GetComponentsInChildren<HomePlayerUIBase>(true))
                     ui.PlayerServices = this;
@@ -659,10 +652,10 @@ namespace Zjcs.Presentation.Home
                 }
                 materials?.Update();
                 nativeTime?.Tick();
-                foreach (EntityState state in entities.Values)
+                foreach (EntityState state in instances.Values)
                 {
                     if (!state.Instance || !state.Instance.activeInHierarchy || !state.Timeline.IsValid()) continue;
-                    foreach (var clip in state.Clips) clip.SetTime(dayPhase * clip.GetAnimationClip().length);
+                    foreach (var clip in state.Clips) clip.SetTime(timelineDuration * (double)dayPhase);
                     state.Timeline.Evaluate();
                 }
                 RefreshAirshipActivityAvailability();
@@ -687,8 +680,9 @@ namespace Zjcs.Presentation.Home
                 petTreeTips?.Dispose();
                 snowEffects?.Dispose();
                 snowEffects = null;
-                creator?.ReleaseAll(this);
-                foreach (EntityState state in entities.Values)
+                room?.Dispose();
+                entityRegistry?.Dispose();
+                foreach (EntityState state in instances.Values)
                 {
                     if (state.Timeline.IsValid()) state.Timeline.Destroy();
                     state.Clips.Clear();
@@ -734,18 +728,30 @@ namespace Zjcs.Presentation.Home
 
             public void OnEntityWillDestroy(GameObject go)
             {
+                entityRegistry?.Remove(go);
+                bool isHouse = go && go.GetComponent<HomeSlotEntityData>();
+                if (isHouse) home.scene.BindNativeHouse(null);
                 if (!go || !instances.TryGetValue(go, out EntityState state)) return;
+                if (!isHouse) home.scene.UnbindNativeFurniture((int)state.Type, go);
                 foreach (var dayNight in go.GetComponentsInChildren<HomeDayNight>(true))
                     dayNight.Bind(null);
                 if (state.Timeline.IsValid()) state.Timeline.Destroy();
                 state.Clips.Clear();
                 instances.Remove(go);
-                if (entities.TryGetValue(state.Type, out EntityState current) && current == state)
+                if (!isHouse && entities.TryGetValue(state.Type, out EntityState current) && current == state)
                     entities.Remove(state.Type);
             }
 
             public void OnEntityCreated(GameObject go)
             {
+                entityRegistry.Add(go);
+                if (go.GetComponent<HomeSlotEntityData>()) {
+                    var houseState = new EntityState { Instance = go, CreatedFrame = Time.frameCount };
+                    instances[go] = houseState;
+                    SetupTimeline(houseState);
+                    home.scene.BindNativeHouse(go);
+                    return;
+                }
                 FurnitureBase furniture = go.GetComponent<FurnitureBase>();
                 if (!furniture)
                     throw new InvalidOperationException("Native furniture prefab has no FurnitureBase controller: " + go.name);
