@@ -506,6 +506,86 @@ public static class OpeningIslandEntryValidation
                     Debug.Log("FIRST_BATTLE_PLAYING_STATE phase=" + BattlePhase()
                         + " camera=" + scope.Rig.Camera.transform.position + " mask=" + scope.Rig.Camera.cullingMask
                         + " enabled=" + scope.Rig.Camera.enabled);
+                    deadline = Time.realtimeSinceStartup + 180;
+                    string observedPhase = null;
+                    while (!(bool)Read(runtime, "dialogueWaiting"))
+                    {
+                        var currentBattle = Read(runtime, "battleController");
+                        string phase = currentBattle == null ? "Closed" : BattlePhase();
+                        if (phase != observedPhase)
+                        {
+                            observedPhase = phase;
+                            Debug.Log("FIRST_BATTLE_RESULT_PHASE " + phase);
+                        }
+                        Require(Time.realtimeSinceStartup < deadline && failure == null,
+                            "The actual battle completes into its authored post-battle dialogue: phase=" + phase + " failure=" + failure);
+                        yield return null;
+                    }
+                    Require(Read(runtime, "battleController") == null && Read(runtime, "storyBattleResultWait") == null,
+                        "WaitGameResult waits for actual battle destruction before the next dialogue");
+                    var postBattleLines = (IList)Read(runtime, "dialogueLines");
+                    Require(ReferenceEquals(postBattleLines[0], currentGraph.dialogueGroups.Single(group => group.Id == 2).Lines.OrderBy(line => line.Order).First()),
+                        "The real result follows the original FirstBattle dialogue group 2");
+                    ScreenCapture.CaptureScreenshot(Path.Combine(work, "first-battle-post-dialogue.png"));
+                    yield return new WaitForEndOfFrame(); yield return null; yield return null;
+                    Debug.Log("FIRST_BATTLE_GRAPH_RESULT_PASSED");
+                    deadline = Time.realtimeSinceStartup + 10;
+                    while ((bool)Read(runtime, "dialogueWaiting"))
+                    {
+                        Require(Time.realtimeSinceStartup < deadline && failure == null,
+                            "Post-battle dialogue advances through its actual UI button");
+                        NextButton().onClick.Invoke(); yield return null;
+                    }
+                    deadline = Time.realtimeSinceStartup + 10;
+                    while (!(bool)Read(runtime, "storyWaitingForMapClick"))
+                    {
+                        Require(Time.realtimeSinceStartup < deadline && failure == null,
+                            "The source graph reaches the post-battle type-503 entity guide");
+                        yield return null;
+                    }
+                    var collectTarget = typeof(OfficialMainlineMapRuntime).GetMethod("ResolveStoryEntityPort", BindingFlags.Instance | BindingFlags.NonPublic)
+                        .Invoke(runtime, new object[] { currentGraph, currentGraph.nodes.Single(node => node.id == 43), "Entity" });
+                    int collectPlacement = (int)Read(collectTarget, "PlacementId");
+                    Require((int)Read(collectTarget, "TypeId") == 503 && (int)Read(collectTarget, "Region") == 0,
+                        "The original nearest-entity node selects a type-503 entity in region 0");
+                    var collectView = ((OfficialMap10EntityView)Read(runtime, "entityView")).FindEntityObject(collectPlacement);
+                    Require(collectView && collectView.activeInHierarchy, "The authored post-battle target has a visible map display");
+                    yield return new WaitForEndOfFrame(); yield return null;
+                    deadline = Time.realtimeSinceStartup + 10;
+                    while (true)
+                    {
+                        click = scope.Rig.Camera.WorldToScreenPoint(collectView.transform.position);
+                        uiHits.Clear(); EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = click }, uiHits);
+                        if (uiHits.Count == 0) break;
+                        Require(Time.realtimeSinceStartup < deadline && failure == null,
+                            "The original post-battle guide opening accepts its target: " + string.Join(",", uiHits.Select(hit => hit.gameObject.name)));
+                        yield return null;
+                    }
+                    settled = Time.realtimeSinceStartup + 3;
+                    while (Time.realtimeSinceStartup < settled)
+                    {
+                        Require(failure == null, "The original post-battle guide finishes its mask transition");
+                        yield return null;
+                    }
+                    ScreenCapture.CaptureScreenshot(Path.Combine(work, "first-battle-collect-guide.png"));
+                    yield return new WaitForEndOfFrame(); yield return null;
+                    delivered = false;
+                    pointerProperty.SetValue(navigation, (Func<Vector2?>)(() => {
+                        if (delivered) return null; delivered = true;
+                        return (Vector2)scope.Rig.Camera.WorldToScreenPoint(collectView.transform.position);
+                    }));
+                    int FirstBattleCount() => (int)typeof(OfficialMainlineMapRuntime)
+                        .GetMethod("GetStoryPlayCount", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(runtime, new object[] { "FirstBattle" });
+                    deadline = Time.realtimeSinceStartup + 20;
+                    while (FirstBattleCount() == 0)
+                    {
+                        Require(Time.realtimeSinceStartup < deadline && failure == null,
+                            "The real post-battle click advances the original wait and FinishStory node: " + failure);
+                        yield return null;
+                    }
+                    pointerProperty.SetValue(navigation, (Func<Vector2?>)(() => null));
+                    Require(FirstBattleCount() == 1, "The authored finish records exactly one completed FirstBattle play");
+                    Debug.Log("FIRST_BATTLE_GRAPH_FINISH_PASSED placement=" + collectPlacement);
                 }
                 if (visit == 0)
                 {
@@ -574,9 +654,9 @@ public static class OpeningIslandEntryValidation
                 .GetMethod("HasStory", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(reopened, new object[] { key });
             int restoredCount = (int)typeof(OfficialMainlineMapRuntime)
                 .GetMethod("GetStoryPlayCount", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(reopened, new object[] { "FirstBattle" });
-            Require(StoryFinished("FirstBattle") && restoredCount == 0
+            Require(StoryFinished("FirstBattle") && restoredCount == 1
                 && !(bool)Read(reopened, "storyRunning") && !(bool)Read(reopened, "dialogueWaiting"),
-                "The authored FirstBattle status-2 premark prevents replay after reopening without fabricating a completed play count");
+                "The authored FirstBattle finish restores exactly one completed play without replay after reopening");
             reopened.Close(); yield return null; yield return null;
         }
     }

@@ -169,6 +169,10 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
                  for path in (ROOT / 'unity/Assets/Official/Combat' / folder).rglob('*')
                  if path.is_file() and path.suffix != '.meta')
     seeds.extend(ROOT / 'unity/Assets/Official/Combat' / path for path in COMMON_COMBAT_RESOURCES)
+    # Shared map gathering mounts authored model and award bindings by string.
+    seeds.extend(path for folder in ('GatheringNativeCurrent', 'GatheringCurrent')
+                 for path in (ROOT / 'unity/Assets/Official/World/Shared' / folder / 'Resources').rglob('*')
+                 if path.is_file() and path.suffix != '.meta')
     if not resources_only: seeds.extend(island_battle_scene_resources())
     if not resources_only: seeds.extend(shared_battle_graph_resources())
     if resources_only:
