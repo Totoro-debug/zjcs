@@ -743,6 +743,7 @@ namespace Zjcs.Presentation.Home
             nativeCartWindows?.Tick();
             nativeTreasure?.Tick();
             propertyTooltips?.Tick();
+            nativeRebateActivities?.Tick();
             host.SetFantasyTowerBackgroundExecution(AnyModalOpen);
             UpdatePartnerDetailRuntime();
             TickPetIntroduction();
@@ -1253,6 +1254,7 @@ namespace Zjcs.Presentation.Home
 
         public void Dispose()
         {
+            nativeRebateActivities?.Dispose();
             ReleaseInitialMainland();
             ReleaseNativeEquipment();
             homeSkin?.Dispose();

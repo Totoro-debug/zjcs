@@ -38,7 +38,23 @@ namespace Zjcs.Offline.HomeSceneInput
             world = new WorldOwner(camera, events);
             var operation = new GameObjectClickOperation(Pointer,
                 reportException ?? Debug.LogException, world);
-            module = new InputOperationModule(new[] { operation }, Debug.LogError) { Enable = true };
+            module = new InputOperationModule(new IInputOperation[] {
+                operation, new GlobalPointerDownOperation(Pointer, reportException ?? Debug.LogException)
+            }, Debug.LogError) { Enable = true };
+        }
+        public IDisposable SubscribeGlobalPointerDown(Action<Vector2> callback)
+        {
+            if (disposed) throw new ObjectDisposedException(nameof(OfflineHomeSceneInput));
+            if (callback == null) throw new ArgumentNullException(nameof(callback));
+            Action<OnGlobalPointerDownResult> listener = result => callback(result.ScreenPos);
+            InputModule.HookOnInput(listener);
+            return new PointerSubscription(() => InputModule.UnhookOnInput(listener));
+        }
+        sealed class PointerSubscription : IDisposable
+        {
+            Action release;
+            public PointerSubscription(Action release) { this.release = release; }
+            public void Dispose() { var callback = release; release = null; callback?.Invoke(); }
         }
         public void Bind(ClickableHomeObj actor)
         {

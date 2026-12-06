@@ -13,37 +13,13 @@ using Zjcs.Official.HomeHudInfrastructureUI;
 using Zjcs.Official.ProfessionUI;
 using Zjcs.Official.World.Map13MiniMap;
 using Zjcs.Official.World.NativeLabelUI.Framework;
-using RedDotType = Zjcs.Official.BagTipDots.RedDotType;
 
 namespace Zjcs.Offline.HomeActivityEntryUI
 {
     // One native list owner supplies the same records to both original pools.
     // The selected player's existing HUD services retain global dot visibility.
-    public sealed class OfflineHomeRebateActivityWindow : IDisposable, IHomeActivityEntryTipServices, IHomeActivityEntryButtonServices
+    public sealed class OfflineHomeRebateActivityWindow : IDisposable, IHomeActivityEntryServices, IHomeActivityEntryTipServices, IHomeActivityEntryButtonServices
     {
-        sealed class Data : IHomeActivityEntryData
-        {
-            readonly OfflineHomeRebateEntryState.Record record;
-            readonly Action click;
-            readonly Dictionary<RedDotType, IActivityEntryRedDotBaseAgent> agents = new Dictionary<RedDotType, IActivityEntryRedDotBaseAgent>();
-            public Data(OfflineHomeRebateEntryState.Record record, Action click)
-            {
-                this.record = record; this.click = click;
-                Info = new HomeActivityEntryInfo(record.Category, record.PrefabPath);
-                if (record.HasRedDot) agents.Add(RedDotType.RedDot, new ActivityEntryPayRebateRedDotAgent());
-                foreach (var agent in agents.Values) agent.Init();
-            }
-            public ActivityEntryType Type => record.Type;
-            public int Id => record.Id;
-            public HomeActivityEntryInfo Info { get; }
-            public DateTime? EndDateTime => record.EndDateTime;
-            public string CustomMainTitleKey => null;
-            public string CustomTimeKey => null;
-            public IReadOnlyDictionary<RedDotType, IActivityEntryRedDotBaseAgent> ActivityEntryRedDotAgents => agents;
-            public void FireActivityEntryClick() => click();
-            public void Release() { foreach (var agent in agents.Values) agent.Release(); }
-        }
-
         readonly OfflineHomeCurrencyWindows windows;
         readonly OfflineHomeRebateEntryState state;
         readonly IHomePlayerUiServices player;
@@ -52,25 +28,30 @@ namespace Zjcs.Offline.HomeActivityEntryUI
         readonly Action<string> message;
         readonly Func<string, string> fallback;
         readonly Dictionary<string, string> texts;
-        readonly Dictionary<OfflineHomeRebateEntryState.Record, Data> records = new Dictionary<OfflineHomeRebateEntryState.Record, Data>();
-        IHomeActivityEntryData[] ordered = Array.Empty<IHomeActivityEntryData>();
+        readonly OfflineHomeRebateActivityData entries;
+        readonly bool ownsEntries;
         bool disposed, subscribed = true;
         GameObject root;
         public GameObject Root => root;
         public bool Released => disposed && !root;
         public bool HasPlayer => !disposed && player.HasPlayer;
-        public IReadOnlyList<IHomeActivityEntryData> ActivityEntryDatas => Array.AsReadOnly(ordered);
+        public IReadOnlyList<IHomeActivityEntryData> ActivityEntryDatas => entries.ActivityEntryDatas;
         public IEnumerable<HomeMenuConfigurationRules.ActivityCategoryType> ActivityCategories
-            => ordered.Select(value => (HomeMenuConfigurationRules.ActivityCategoryType)value.Info.ActivityCategoryType).Distinct();
-        public event Action ActivitiesUpdated;
-        public event Action<IHomeActivityEntryData> ActivityAdded;
-        public event Action<IHomeActivityEntryData> ActivityRemoved;
+            => entries.ActivityCategories;
+        public event Action ActivitiesUpdated { add => entries.ActivitiesUpdated += value; remove => entries.ActivitiesUpdated -= value; }
+        public event Action<IHomeActivityEntryData> ActivityAdded { add => entries.ActivityAdded += value; remove => entries.ActivityAdded -= value; }
+        public event Action<IHomeActivityEntryData> ActivityRemoved { add => entries.ActivityRemoved += value; remove => entries.ActivityRemoved -= value; }
         public DateTime Now => DateTime.Now;
         public int TopUpRebateShowTimeBeforeEndDays { get; }
 
         public OfflineHomeRebateActivityWindow(OfflineHomeCurrencyWindows windows, OfflineHomeRebateEntryState state,
             IHomePlayerUiServices player, ILanguageTypeService language, LanguageGroupConfig languageGroups,
             Func<string, string> fallback, Action<string> message)
+            : this(windows, state, player, language, languageGroups, fallback, message, null) { }
+
+        public OfflineHomeRebateActivityWindow(OfflineHomeCurrencyWindows windows, OfflineHomeRebateEntryState state,
+            IHomePlayerUiServices player, ILanguageTypeService language, LanguageGroupConfig languageGroups,
+            Func<string, string> fallback, Action<string> message, OfflineHomeRebateActivityData entries)
         {
             this.windows = windows ?? throw new ArgumentNullException(nameof(windows));
             this.state = state ?? throw new ArgumentNullException(nameof(state));
@@ -86,8 +67,9 @@ namespace Zjcs.Offline.HomeActivityEntryUI
             var configuration = JObject.Parse(settings.text);
             if ((string)configuration["manifest"] != "911_156995") throw new InvalidOperationException("Use the selected original entry settings.");
             TopUpRebateShowTimeBeforeEndDays = (int)configuration["TopUpRebateShowTimeBeforeEndDays"];
-            RefreshRecords();
-            state.Changed += Updated;
+            if (entries != null && !entries.Owns(state)) throw new ArgumentException("Use the same actual entry state.", nameof(entries));
+            ownsEntries = entries == null;
+            this.entries = entries ?? new OfflineHomeRebateActivityData(state, () => player.HasPlayer);
             windows.WindowClosed += Closed;
         }
 
@@ -106,6 +88,16 @@ namespace Zjcs.Offline.HomeActivityEntryUI
 
         void Bind(GameObject tree)
         {
+            BindEntryContent(tree);
+            foreach (var scroll in tree.GetComponentsInChildren<LoopScrollRect>(true))
+                scroll.DefaultPrefabSource.InstantiatePrefab = (template, parent, world) =>
+                    windows.InstantiateWindowContent(root, template, parent, world, Bind);
+        }
+
+        public void BindEntryContent(GameObject tree)
+        {
+            if (disposed) throw new ObjectDisposedException(nameof(OfflineHomeRebateActivityWindow));
+            foreach (var text in tree.GetComponentsInChildren<Zjcs.Official.WorldUI.WorldMultiLanguageText>(true)) text.Localizer = Text;
             foreach (var control in tree.GetComponentsInChildren<MultiLanguageTMPControler>(true)) {
                 control.LanguageTypeService = language; control.LanguageGroupConfig = languageGroups;
             }
@@ -118,12 +110,9 @@ namespace Zjcs.Offline.HomeActivityEntryUI
             foreach (var item in tree.GetComponentsInChildren<ActivityEntryBaseClicker>(true)) item.Services = this;
             foreach (var item in tree.GetComponentsInChildren<ActivityEntryOverview>(true)) item.Services = this;
             foreach (var item in tree.GetComponentsInChildren<ActivityEntryPanel>(true)) item.Services = this;
-            foreach (var scroll in tree.GetComponentsInChildren<LoopScrollRect>(true))
-                scroll.DefaultPrefabSource.InstantiatePrefab = (template, parent, world) =>
-                    windows.InstantiateWindowContent(root, template, parent, world, Bind);
         }
 
-        public ActivityEntryBaseItem InstantiateEntry(string path, Transform parent)
+        public static GameObject EntryPrefab(string path)
         {
             string resource;
             if (path == "UI/ActivityEntry/EntryItem/ActivityEntryTopUpRebateItem") resource = "ActivityEntryTopUpRebateItem";
@@ -131,26 +120,11 @@ namespace Zjcs.Offline.HomeActivityEntryUI
             else throw new NotSupportedException("Bind the original activity entry prefab: " + path);
             var prefab = Resources.Load<GameObject>("HomeActivities/Rebate/" + resource);
             if (!prefab) throw new InvalidOperationException("Original entry prefab is unavailable: " + path);
-            return windows.InstantiateWindowContent(root, prefab, parent, false, Bind).GetComponent<ActivityEntryBaseItem>();
+            return prefab;
         }
+        public ActivityEntryBaseItem InstantiateEntry(string path, Transform parent)
+            => windows.InstantiateWindowContent(root, EntryPrefab(path), parent, false, Bind).GetComponent<ActivityEntryBaseItem>();
 
-        void RefreshRecords()
-        {
-            var current = state.Records;
-            foreach (var old in records.Keys.Where(value => !current.Contains(value)).ToArray()) {
-                ActivityRemoved?.Invoke(records[old]);
-                records[old].Release(); records.Remove(old);
-            }
-            var added = new List<Data>();
-            foreach (var row in current)
-                if (!records.ContainsKey(row)) {
-                    var data = new Data(row, () => state.TryOpen(row.Type, row.Id));
-                    records.Add(row, data); added.Add(data);
-                }
-            ordered = current.Select(value => (IHomeActivityEntryData)records[value]).ToArray();
-            foreach (var data in added) ActivityAdded?.Invoke(data);
-        }
-        void Updated() { if (disposed) return; RefreshRecords(); ActivitiesUpdated?.Invoke(); }
         public string GetEntryMainTitleKey(ActivityEntryType type, int id) => $"activity_entry_{type}_{id}_mainTitle";
         public string GetEntrySubTitleKey(ActivityEntryType type, int id) => $"activity_entry_{type}_{id}_subTitle";
         public bool CheckActivityDisabled(int type, int id) => false; // No remote disabled-activity records.
@@ -177,10 +151,7 @@ namespace Zjcs.Offline.HomeActivityEntryUI
         public void Dispose()
         {
             if (disposed) return; disposed = true;
-            state.Changed -= Updated;
-            foreach (var data in records.Values) { ActivityRemoved?.Invoke(data); data.Release(); }
-            records.Clear(); ordered = Array.Empty<IHomeActivityEntryData>();
-            ActivitiesUpdated?.Invoke();
+            if (ownsEntries) entries.Dispose();
             if (root) windows.Close(root);
             ReleaseSubscription();
         }

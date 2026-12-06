@@ -49,7 +49,8 @@ namespace Zjcs.Presentation.Home
                 foreach(var banner in root.GetComponentsInChildren<AirShipBanner>(true))
                 {
                     var activities=new OfflineHomeAirshipActivitySource(airshipIntroductions,
-                        OfflineHomeAirshipConfiguration.LoadDefault(),airshipBannerAssets);
+                        OfflineHomeAirshipConfiguration.LoadDefault(),airshipBannerAssets, home.hud.NativeActivityData,
+                        home.hud.OpenNativeRebateActivity, home.hud.NativeRebateText);
                     banner.BannerServices=new OfflineHomeAirshipServices(this,this,activities,
                         assets.UnrepairedBackground,assets.RepairedBackground,
                         ()=>home.hud.IsClosedByNetworkPolicy((int)EFurniture.Airship));

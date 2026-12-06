@@ -742,12 +742,13 @@ namespace Zjcs.Presentation.Home
                 HomeAudioSettings.Unregister(clickSound);
                 clickSound = null;
                 if (anchor) { anchor.SetActive(false); Object.Destroy(anchor); }
-                ReleaseAfterInstances(anchor).Forget();
+                ReleaseAfterInstances(anchor, home.hud).Forget();
             }
 
-            private async UniTask ReleaseAfterInstances(GameObject root)
+            private async UniTask ReleaseAfterInstances(GameObject root, HomeHudView presentation)
             {
-                while (root || !AirshipPresentationsReleased) { materials?.Update(); await UniTask.NextFrame(); }
+                while (root || !AirshipPresentationsReleased || !(presentation?.NativeRebatePresentationsReleased ?? true))
+                { materials?.Update(); await UniTask.NextFrame(); }
                 nativeTime?.Dispose();
                 nativeTime = null;
                 factory?.Dispose();

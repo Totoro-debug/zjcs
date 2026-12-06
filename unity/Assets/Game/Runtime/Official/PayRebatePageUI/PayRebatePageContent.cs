@@ -57,7 +57,11 @@ namespace Zjcs.Official.PayRebatePageUI
         }
         public static void FormatRule(WorldMultiLanguageText text,IPayRebatePageServices services)
         {
-            var currency = new CultureTextArg("UI_" + services.Currency + "_Count", 1);
+            // Nested arguments must use the owning popup's original text catalog,
+            // just as the outer rule does, rather than another scene's language.
+            string key = "UI_" + services.Currency + "_Count";
+            var localize = text.Localizer ?? WorldMultiLanguageText.Localize;
+            var currency = new CultureTextArg(string.Format(localize(key), 1), null, false);
             var ratio = CultureNumberArg.Compact(services.CurrencyStarRatio);
             text.Format(currency, ratio);
         }

@@ -14,7 +14,12 @@ namespace Zjcs.Validation.HomeCommon
         private static bool TryVisiblePointer(Selectable control, out PointerEventData pointer, out GameObject hit)
         {
             pointer = null; hit = null;
-            if (!control || !control.gameObject.activeInHierarchy || !control.IsInteractable()) return false;
+            return control && control.IsInteractable() && TryVisiblePointer(control.gameObject, out pointer, out hit);
+        }
+        private static bool TryVisiblePointer(GameObject control, out PointerEventData pointer, out GameObject hit)
+        {
+            pointer = null; hit = null;
+            if (!control || !control.activeInHierarchy) return false;
             Canvas.ForceUpdateCanvases();
             var rect = (RectTransform)control.transform; var canvas = control.GetComponentInParent<Canvas>();
             var camera = canvas && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
@@ -26,10 +31,23 @@ namespace Zjcs.Validation.HomeCommon
                     position = RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(local)),
                     button = PointerEventData.InputButton.Left };
                 hits.Clear(); EventSystem.current.RaycastAll(data, hits);
-                if (hits.Count == 0 || ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) != control.gameObject) continue;
+                if (hits.Count == 0 || ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) != control) continue;
+                data.pointerCurrentRaycast = hits[0];
                 pointer = data; hit = hits[0].gameObject; return true;
             }
             return false;
+        }
+
+        public static bool IsVisibleToPointer(Selectable control) => TryVisiblePointer(control, out _, out _);
+        public static bool IsVisibleToPointer(GameObject control) => TryVisiblePointer(control, out _, out _);
+
+        public static void ClickVisible(GameObject control, Action<bool, string> require)
+        {
+            require(TryVisiblePointer(control, out var pointer, out var hit),
+                "A visible point on the original event target receives the actual UI raycast: " + (control ? control.name : "null"));
+            ExecuteEvents.ExecuteHierarchy(hit, pointer, ExecuteEvents.pointerDownHandler);
+            ExecuteEvents.ExecuteHierarchy(hit, pointer, ExecuteEvents.pointerUpHandler);
+            ExecuteEvents.ExecuteHierarchy(hit, pointer, ExecuteEvents.pointerClickHandler);
         }
 
         public static void ClickVisible(Selectable control, Action<bool, string> require)

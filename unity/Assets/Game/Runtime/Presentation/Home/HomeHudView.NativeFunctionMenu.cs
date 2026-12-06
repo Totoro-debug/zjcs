@@ -1,4 +1,5 @@
 using System;
+using Zjcs.Official.HomeActivityEntryUI;
 using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
@@ -28,17 +29,23 @@ namespace Zjcs.Presentation.Home
         private int menuLevel, menuSubRank;
         private string menuInventory, menuMaps, menuStories, menuProfessions, menuFurniture, menuNpcs;
 
+        private void EnsureNativeMenuConditions()
+        {
+            if (nativeMenuConditions != null) return;
+            var configuration = OfficialCurrentHomeRuleAssetCatalog.LoadDefault();
+            int firstTrace = (int)OfflineHomeMainlineTaskData.LoadDefault().CopyTaskSettings()["TaskFirstTraceConditionId"];
+            nativeMenuConditions = new OfflineHomeHudConditions(host.Profile, configuration,
+                OfficialPartnerAssetCatalog.LoadDefault().Conditions, firstTrace, host.HasFurnitureForSkin,
+                () => false, () => false);
+            nativeMenuConditionLifetime = new NativeMenuConditionLifetime(nativeMenuConditions);
+            nativeMenuPlayer = new OfflineHomeFunctionMenuPlayer(host.Profile, nativeMenuConditions);
+        }
+
         private void BuildNativeFunctionMenu()
         {
             try
             {
-                var configuration = OfficialCurrentHomeRuleAssetCatalog.LoadDefault();
-                int firstTrace = (int)OfflineHomeMainlineTaskData.LoadDefault().CopyTaskSettings()["TaskFirstTraceConditionId"];
-                nativeMenuConditions = new OfflineHomeHudConditions(host.Profile, configuration,
-                    OfficialPartnerAssetCatalog.LoadDefault().Conditions, firstTrace, host.HasFurnitureForSkin,
-                    () => false, () => false);
-                nativeMenuConditionLifetime = new NativeMenuConditionLifetime(nativeMenuConditions);
-                nativeMenuPlayer = new OfflineHomeFunctionMenuPlayer(host.Profile, nativeMenuConditions);
+                EnsureNativeMenuConditions();
                 nativeMenuServices = new NativeFunctionMenuServices(this, new OfflineHomeFunctionMenuConfiguration());
                 var hudAssets = OfflineHomeHudAssets.LoadDefault();
                 nativeMenuFonts = hudAssets.CreateFontService();
@@ -115,9 +122,10 @@ namespace Zjcs.Presentation.Home
         private void ReleaseNativeFunctionMenu()
         {
             nativeFunctionMenu?.Dispose(); nativeFunctionMenu = null; functionsPanel = null;
+            nativeRebateActivities?.Dispose();
             nativeMenuConditionLifetime?.Dispose(); nativeMenuConditionLifetime = null;
             nativeMenuConditions = null; nativeMenuPlayer = null;
-            nativeMenuServices = null;
+            nativeMenuServices?.Dispose(); nativeMenuServices = null;
             nativeMenuFonts?.Dispose(); nativeMenuFonts = null;
             if (nativeMenuSound)
             {
@@ -143,7 +151,7 @@ namespace Zjcs.Presentation.Home
         // their UI; unavailable pages remain explicit unfinished endpoints.
         private sealed class NativeFunctionMenuServices : IHomeFunctionMenuServices,
             IHomeMenuActivityServices, IHomeMenuWikiServices, IHomeMenuWikiPlayer,
-            IHomeMenuPredownloadServices, IHomeMenuTimeServices
+            IHomeMenuPredownloadServices, IHomeMenuTimeServices, IDisposable
         {
             private readonly HomeHudView view;
             private readonly OfflineHomeFunctionMenuConfiguration configuration;
@@ -152,7 +160,21 @@ namespace Zjcs.Presentation.Home
             private Action<object> activityOpen, activityClose;
             private Action<HomeMenuPredownloadStateUpdate> downloadUpdates;
             public NativeFunctionMenuServices(HomeHudView view, OfflineHomeFunctionMenuConfiguration configuration)
-            { this.view = view; this.configuration = configuration; player = view.nativeMenuPlayer; conditionHandler = view.nativeMenuConditionLifetime; }
+            {
+                this.view = view; this.configuration = configuration; player = view.nativeMenuPlayer; conditionHandler = view.nativeMenuConditionLifetime;
+                if (view.NativeActivityData != null) {
+                    view.NativeActivityData.ActivityAdded += ActivityOpened;
+                    view.NativeActivityData.ActivityRemoved += ActivityClosed;
+                }
+            }
+            void ActivityOpened(IHomeActivityEntryData data) => activityOpen?.Invoke(data);
+            void ActivityClosed(IHomeActivityEntryData data) => activityClose?.Invoke(data);
+            public void Dispose()
+            {
+                if (view.NativeActivityData == null) return;
+                view.NativeActivityData.ActivityAdded -= ActivityOpened;
+                view.NativeActivityData.ActivityRemoved -= ActivityClosed;
+            }
             public IHomeMenuPlayer Player => player;
             IHomeMenuWikiPlayer IHomeMenuWikiServices.Player => this;
             public IHomeHudConditionHandler ConditionHandler => conditionHandler;
@@ -188,9 +210,8 @@ namespace Zjcs.Presentation.Home
             public bool CheckFunctionDisabled(string type) => false; // No remote disabled-function records.
             public void ShowError(int id, object args, bool translate) => view.Notify(view.catalog.LocalizedText(id.ToString(), id.ToString()));
 
-            // The initial local activity source has no open records. Configuration
-            // is retained, without treating its mere presence as an open activity.
-            public IEnumerable<IHomeMenuActivityEntryData> ActivityEntryDatas => Array.Empty<IHomeMenuActivityEntryData>();
+            public IEnumerable<IHomeMenuActivityEntryData> ActivityEntryDatas
+                => view.NativeActivityData == null ? Array.Empty<IHomeMenuActivityEntryData>() : view.NativeActivityData.ActivityEntryDatas;
             public bool ActivityDataManagerExists => true;
             public bool IsMapScene => false;
             public event Action<object> OnActivityOpen { add { activityOpen += value; } remove { activityOpen -= value; } }
@@ -198,8 +219,9 @@ namespace Zjcs.Presentation.Home
             public HomeMenuActivityRecommendInfo GetRecommend(ActivityEntryType type, int id) => configuration.GetRecommend(type, id);
             public IReadOnlyDictionary<int, HomeMenuActivityEntryInfo> GetEntries(ActivityEntryType type) => configuration.GetEntries(type);
             public int RandomRange(int minimum, int maximum) => UnityEngine.Random.Range(minimum, maximum);
-            public IHomeMenuPrefabHandle LoadPrefab(string path) => throw new NotSupportedException("No migrated activity has supplied an entry prefab: " + path);
-            public GameObject Instantiate(GameObject prefab, Transform parent) => UnityEngine.Object.Instantiate(prefab, parent, false);
+            public IHomeMenuPrefabHandle LoadPrefab(string path) => view.nativeRebateActivities.LoadMenuPrefab(path);
+            public GameObject Instantiate(GameObject prefab, Transform parent) => view.nativeRebateActivities == null
+                ? UnityEngine.Object.Instantiate(prefab, parent, false) : view.nativeRebateActivities.InstantiateMenuContent(prefab, parent);
             public IEnumerable<RaycastResult> ForeachRaycastResults(Vector2 position)
             {
                 var results = new List<RaycastResult>();

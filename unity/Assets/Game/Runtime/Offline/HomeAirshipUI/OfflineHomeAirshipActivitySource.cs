@@ -8,6 +8,7 @@ using Zjcs.Offline.HomeAirship;
 using Zjcs.Offline.HomeHudUI;
 using Zjcs.Offline.HomeNativeAssets;
 using Zjcs.Official.HomeAirship;
+using Zjcs.Official.HomeActivityEntryUI;
 using Zjcs.Official.HomeFurniture;
 using Zjcs.Official.HomeFunctionMenuUI;
 using Zjcs.Official.SystemMessages;
@@ -19,7 +20,12 @@ namespace Zjcs.Offline.HomeAirshipUI
     // One original AirShipBanner owns its rotating native instances and leases.
     public sealed class OfflineHomeAirshipActivitySource : IOfflineAirshipActivitySource, IWorldLanguageSpriteServices, IDisposable
     {
-        private sealed class Subscription : IDisposable { public void Dispose() { } }
+        private sealed class Subscription : IDisposable
+        {
+            Action release;
+            public Subscription(Action release) { this.release = release; }
+            public void Dispose() { var callback = release; release = null; callback?.Invoke(); }
+        }
         private sealed class SpriteLease : IWorldLanguageSpriteHandle
         {
             public Sprite Result { get; private set; }
@@ -46,6 +52,10 @@ namespace Zjcs.Offline.HomeAirshipUI
         private readonly HomeNativePrefabLoader loader = new HomeNativePrefabLoader();
         private readonly HashSet<WorldMultiLanguageSpriteRenderer> registered = new HashSet<WorldMultiLanguageSpriteRenderer>();
         private readonly List<Frame> frames = new List<Frame>();
+        private readonly IHomeActivityEntryTipServices additional;
+        private readonly Func<ActivityEntryType, int, bool> openAdditional;
+        private readonly Func<string, string> additionalText;
+        private readonly HashSet<Subscription> subscriptions = new HashSet<Subscription>();
         private bool disposed;
         private int spriteHandles;
         public string CurrentLanguage => "zh_CN";
@@ -53,12 +63,31 @@ namespace Zjcs.Offline.HomeAirshipUI
         public int FrameCount => frames.Count;
         public OfflineHomeAirshipActivitySource(OfflineHomeAirshipIntroductions pages,
             OfflineHomeAirshipConfiguration configuration, OfflineHomeAirshipBannerAssets assets)
+            : this(pages, configuration, assets, null, null, null) { }
+        public OfflineHomeAirshipActivitySource(OfflineHomeAirshipIntroductions pages,
+            OfflineHomeAirshipConfiguration configuration, OfflineHomeAirshipBannerAssets assets,
+            IHomeActivityEntryTipServices additional, Func<ActivityEntryType, int, bool> openAdditional,
+            Func<string, string> additionalText)
         {
             this.pages=pages??throw new ArgumentNullException(nameof(pages));
             this.configuration=configuration??throw new ArgumentNullException(nameof(configuration));
             this.assets=assets?assets:throw new ArgumentNullException(nameof(assets));
+            if ((additional == null) != (openAdditional == null)) throw new ArgumentException("Bind both the actual additional entries and their page owner.");
+            this.additional = additional; this.openAdditional = openAdditional; this.additionalText = additionalText;
         }
-        public IDisposable Subscribe(Action changed) => changed!=null ? new Subscription() : throw new ArgumentNullException(nameof(changed));
+        public IDisposable Subscribe(Action changed)
+        {
+            if (disposed) throw new ObjectDisposedException(nameof(OfflineHomeAirshipActivitySource));
+            if (changed == null) throw new ArgumentNullException(nameof(changed));
+            Subscription subscription = null;
+            subscription = new Subscription(() => {
+                if (additional != null) additional.ActivitiesUpdated -= changed;
+                subscriptions.Remove(subscription);
+            });
+            subscriptions.Add(subscription);
+            if (additional != null) additional.ActivitiesUpdated += changed;
+            return subscription;
+        }
         public IEnumerable<AirshipActivityEntry> Entries()
         {
             if(disposed) yield break;
@@ -67,17 +96,29 @@ namespace Zjcs.Offline.HomeAirshipUI
                 var entry=configuration.MatchActivity((int)ActivityEntryType.LinkageActivityPreview,id);
                 if(entry!=null && pages.CanOpen(id)) yield return entry;
             }
+            if (additional != null && additional.HasPlayer)
+                foreach (var row in additional.ActivityEntryDatas) {
+                    var entry = configuration.MatchActivity((int)row.Type, row.Id);
+                    if (entry != null) yield return entry;
+                }
         }
+        private bool HasAdditional(AirshipActivityEntry entry) => additional != null && additional.HasPlayer
+            && additional.ActivityEntryDatas.Any(value => (int)value.Type == entry.EntryType && value.Id == entry.ActivityId);
         private void RequireOwnedEntry(AirshipActivityEntry entry)
         {
-            if(disposed || entry==null || entry.EntryType!=(int)ActivityEntryType.LinkageActivityPreview
-                || configuration.MatchActivity(entry.EntryType,entry.ActivityId)==null || !pages.CanOpen(entry.ActivityId))
+            if(disposed || entry==null || configuration.MatchActivity(entry.EntryType,entry.ActivityId)==null
+                || (entry.EntryType == (int)ActivityEntryType.LinkageActivityPreview ? !pages.CanOpen(entry.ActivityId) : !HasAdditional(entry)))
                 throw new InvalidOperationException("The original Airship entry has no active native page owner.");
         }
-        public void Click(AirshipActivityEntry entry) { RequireOwnedEntry(entry); pages.Show(entry.ActivityId); }
+        public void Click(AirshipActivityEntry entry)
+        {
+            RequireOwnedEntry(entry);
+            if (entry.EntryType == (int)ActivityEntryType.LinkageActivityPreview) pages.Show(entry.ActivityId);
+            else openAdditional((ActivityEntryType)entry.EntryType, entry.ActivityId);
+        }
         public string SubtitleKey(AirshipActivityEntry entry)
         { RequireOwnedEntry(entry); return $"activity_entry_{(ActivityEntryType)entry.EntryType}_{entry.ActivityId}_subTitle"; }
-        private string Text(string key) => pages.TryGetText(key,out string text) || assets.TryGetTitle(key,out text) ? text : key;
+        private string Text(string key) => pages.TryGetText(key,out string text) || assets.TryGetTitle(key,out text) ? text : additionalText?.Invoke(key) ?? key;
         public GameObject LoadBanner(AirshipActivityEntry entry, Transform slot)
         {
             RequireOwnedEntry(entry);
@@ -132,7 +173,8 @@ namespace Zjcs.Offline.HomeAirshipUI
         public void Dispose()
         {
             if(disposed)return;
-            disposed=true;ReleaseBanners();if(frames.Count==0)loader.Dispose();
+            disposed=true; foreach (var subscription in subscriptions.ToArray()) subscription.Dispose();
+            ReleaseBanners();if(frames.Count==0)loader.Dispose();
         }
     }
 }

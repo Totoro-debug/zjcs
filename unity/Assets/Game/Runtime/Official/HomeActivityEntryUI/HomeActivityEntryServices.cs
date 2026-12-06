@@ -67,8 +67,11 @@ namespace Zjcs.Official.HomeActivityEntryUI
             => (data.Type, data.Id);
     }
 
-    public interface IHomeActivityEntryTipServices : IHomeActivityEntryServices
+    public interface IHomeActivityEntryTipServices
     {
+        bool HasPlayer { get; }
+        IReadOnlyList<IHomeActivityEntryData> ActivityEntryDatas { get; }
+        event Action ActivitiesUpdated;
         event Action<IHomeActivityEntryData> ActivityAdded;
         event Action<IHomeActivityEntryData> ActivityRemoved;
     }

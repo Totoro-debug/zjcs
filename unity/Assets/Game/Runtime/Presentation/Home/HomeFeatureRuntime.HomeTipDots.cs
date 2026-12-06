@@ -60,6 +60,8 @@ namespace Zjcs.Presentation.Home
 
         private IEnumerable<PartnerTipDotGraphInfo> CreateAdditionalTipDotGraphs()
         {
+            var activity = hud.NativeActivityTipGraph;
+            if (activity) yield return new PartnerTipDotGraphInfo { GraphName = activity.name, GraphType = activity.Type, GraphScope = activity.Scope };
             var trade = OfflineHomeAirshipAssets.LoadDefault().TradeGraph;
             yield return new PartnerTipDotGraphInfo { GraphName = trade.name, GraphType = trade.Type, GraphScope = trade.Scope };
             if (initialMainlandTips != null)
@@ -79,6 +81,8 @@ namespace Zjcs.Presentation.Home
 
         private TipDotNodeGraph LoadAdditionalTipDotGraph(string graphName)
         {
+            var activity = hud.NativeActivityTipGraph;
+            if (activity && graphName == activity.name) return activity;
             var trade = OfflineHomeAirshipAssets.LoadDefault().TradeGraph;
             if (graphName == trade.name) return trade;
             if (initialMainlandTips != null)
@@ -92,6 +96,7 @@ namespace Zjcs.Presentation.Home
 
         private void BindAdditionalTipDotNode(TipDotNodeBase node)
         {
+            hud?.BindActivityTipNode(node);
             if (node is Zjcs.Official.HomeFurniture.TipDotFunctionUnlockConditionNode function)
                 function.Services = furnitureFunctionTips;
             initialMainlandTips?.BindNode(node);

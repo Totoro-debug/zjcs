@@ -797,6 +797,7 @@ namespace Zjcs.Presentation.Home
                 () => rules.IsFunctionLimited(65));
             InitializeBagTipDots();
             InitializeHomeTipDots();
+            hud.InitializeNativeRebateActivities();
             partnerTipDots = new OfflinePartnerTipDotRuntime(profile, partnerCatalog,
                 giftConfiguration, progression, function => rules.IsFunctionLimited(function),
                 CreateAdditionalTipDotGraphs(), LoadAdditionalTipDotGraph, BindAdditionalTipDotNode,
@@ -855,6 +856,7 @@ namespace Zjcs.Presentation.Home
             RecoverPendingFastForward();
             DrainHomeInventory();
             OpenNativeStorage();
+            hud.BindNativeRebateActivities(storage, storage.NativeLanguageTypeService, storage.NativeLanguageGroupConfig);
             hud.BindStoryNodes();
             hud.RefreshAll();
             tutorialHost = new HomeTutorialHost(this, hud);

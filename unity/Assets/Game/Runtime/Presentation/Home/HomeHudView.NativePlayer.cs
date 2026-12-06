@@ -139,7 +139,7 @@ namespace Zjcs.Presentation.Home
             nativePlayerServices?.Dispose(); nativePlayerServices = null;
             nativePlayerStatuses?.Dispose(); nativePlayerStatuses = null;
             nativePlayerPortraits?.Dispose(); nativePlayerPortraits = null;
-            nativePlayerActors?.Dispose(); nativePlayerActors = null;
+            ReleaseNativePlayerActorsAfterRebate(nativePlayerActors); nativePlayerActors = null;
             nativeLevelUpProperties?.Dispose(); nativeLevelUpProperties = null;
             if (nativePlayerSound)
             {

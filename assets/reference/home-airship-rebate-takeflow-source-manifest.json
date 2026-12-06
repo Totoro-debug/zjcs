@@ -28,7 +28,7 @@
     "unity/Assets/Game/Runtime/Official/PayRebatePageUI/FirstPayPreviewAppearance.cs.meta": "5406c17ccfba6f7aae57a367d599b5f25e9c718239d554e2a522913cf167f967",
     "unity/Assets/Game/Runtime/Official/PayRebatePageUI/MarqueeText.cs": "ac68cb15fd3c79ae16514acc8be9a705f82ed8802afbca249fa8a5b2ba88e938",
     "unity/Assets/Game/Runtime/Official/PayRebatePageUI/MarqueeText.cs.meta": "02b5f78dcadf7094e784af3df9615077aae9e96b0465e84e95a3200b6362d437",
-    "unity/Assets/Game/Runtime/Official/PayRebatePageUI/PayRebatePageContent.cs": "9fd379457c491e156156d1c4a82176fc65530f2798ec63b9b3ba42a3d8d5c6df",
+    "unity/Assets/Game/Runtime/Official/PayRebatePageUI/PayRebatePageContent.cs": "d06c545d305876b37d8e61dd9b27d69b3194f8b8d1c8f543f898664d0e23be7d",
     "unity/Assets/Game/Runtime/Official/PayRebatePageUI/PayRebatePageContent.cs.meta": "0d2c2bdc672d6a50d9a63a6de154497cfb32c8fa255003c79640e2dbc15250f1",
     "unity/Assets/Game/Runtime/Official/PayRebatePageUI/PayRebatePageServices.cs": "011c5ccf7752c8f39561c06737abdc43fc4c5824f080284181a3fcea5273a2f0",
     "unity/Assets/Game/Runtime/Official/PayRebatePageUI/PayRebatePageServices.cs.meta": "3f4bbc1c43062e3f61f8ed094a862b32b4505c4c6017e65c88ed68a7f257209c",
@@ -253,5 +253,9 @@
       "sha256": "69c8d991a22de45b4e80a408a239db2158dda30572be4cc99492e612590dd1af"
     }
   ],
-  "scope": "Complete original take page installed. Actual saved male/female profiles, native rule/formula/direct item children, confirmation countdown, failed save retry, committed awards and costume detail/try-on, incremental claims, stale-session closure and cold restoration verified in the full independent Unity project. Original confirmation-then-award-then-page closure and per-instance icon sound bindings retained. Airship entry/unlock and Windows Player remain pending."
+  "scope": "Complete original take page installed. Actual saved male/female profiles, native rule/formula/direct item children, confirmation countdown, failed save retry, committed awards and costume detail/try-on, incremental claims, stale-session closure and cold restoration verified in the full independent Unity project. Original confirmation-then-award-then-page closure and per-instance icon sound bindings retained. Airship entry/unlock and Windows Player remain pending.",
+  "native_home_integration": {
+    "source_manifest": "assets/reference/home-rebate-runtime-source-manifest.json",
+    "scope": "The shared rule currency argument now resolves with the owning original popup catalog; actual Home introduction and take/claim routes exercised together."
+  }
 }

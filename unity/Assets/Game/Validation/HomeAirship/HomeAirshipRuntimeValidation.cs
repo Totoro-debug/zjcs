@@ -31,6 +31,7 @@ public static partial class HomeAirshipRuntimeValidation
     private static int checks, errors;
     private static string Work => Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
     private static string SaveRoot => Environment.GetEnvironmentVariable("ZJCS_AIRSHIP_SAVE_ROOT");
+    private static bool RebateOnly => Environment.GetEnvironmentVariable("ZJCS_AIRSHIP_REBATE_ONLY") == "1";
     private static bool FunctionalOnly => Environment.GetEnvironmentVariable("ZJCS_AIRSHIP_FUNCTIONAL_ONLY") == "1";
     private static bool DecorationsOnly => Environment.GetEnvironmentVariable("ZJCS_AIRSHIP_DECORATIONS_ONLY") == "1";
     private static readonly Pointer pointer = new Pointer();
@@ -92,7 +93,7 @@ public static partial class HomeAirshipRuntimeValidation
         try { home?.Close(); } catch (Exception error) { failure ??= error; }
         if (failure == null && errors > 0) failure = new InvalidOperationException("Unexpected Unity errors: " + errors);
         File.WriteAllText(Path.Combine(Work, "airship-result.json"), JsonUtility.ToJson(new Result {
-            passed = failure == null, checks = checks, error = failure?.ToString(), scope = DecorationsOnly ? "decorations" : FunctionalOnly ? "functional" : "all" }, true));
+            passed = failure == null, checks = checks, error = failure?.ToString(), scope = RebateOnly ? "rebate" : DecorationsOnly ? "decorations" : FunctionalOnly ? "functional" : "all" }, true));
         if (failure != null) Debug.LogException(failure);
         else Debug.Log("HOME_AIRSHIP_RUNTIME_PASSED: " + checks);
 #if UNITY_EDITOR
@@ -125,6 +126,13 @@ public static partial class HomeAirshipRuntimeValidation
         public Vector2 Position { get; private set; }
         public int Width => Screen.width;
         public int Height => Screen.height;
+        public void ClickScreen(Vector2 screen)
+        {
+            Position = screen;
+            var input = Field<Zjcs.Offline.HomeSceneInput.OfflineHomeSceneInput>(home, "nativeSceneInput");
+            LeftDown = true; input.Tick(); LeftDown = false; input.LateTick();
+            LeftUp = true; input.Tick(); LeftUp = false; input.LateTick();
+        }
         public void Click(Vector3 world)
         {
             Position = home.Scene.Camera.WorldToScreenPoint(world); Physics.SyncTransforms();
@@ -208,6 +216,7 @@ public static partial class HomeAirshipRuntimeValidation
                 Zjcs.Offline.CharacterCreation.CharacterCreationOfflineService.SwordInitialWeaponType, out error),
                 "Commit the actual initial weapon: " + error);
         }
+        if (RebateOnly) { yield return CheckRebate(); yield break; }
         if (FunctionalOnly || DecorationsOnly)
         {
             Open(); yield return Frames(6); Focus();
