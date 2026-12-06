@@ -38,6 +38,8 @@
 
 [魔王结算主窗口](current-demon-result-panel-prefab-source-manifest.json)和[道具详情窗口](current-demon-result-item-detail-prefab-source-manifest.json)按当前组件结构更新；原生奖励、按钮、道具、图标和遮罩关闭经隔离运行核验。
 
+[战报玩家标签](battle-hud/current-result-report-player-tab-source-manifest.json)的完整原生对象与当前来源一致，沿用既有载荷和资源标识。
+
 [战场状态窗口](battle-hud/current-stage-status-dialog-prefab-source-manifest.json)按当前组件结构更新，配置版本检查同步当前文本；原生列表、滚动与遮罩关闭经隔离运行核验。
 
 [功能菜单窗口](current-home-function-menu-window-prefab-source-manifest.json)同步更新原始及 SafeArea 绑定副本，保留各自的资源标识；格式变化经菜单宿主交互和生命周期核验。
