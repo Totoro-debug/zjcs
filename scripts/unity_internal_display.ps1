@@ -223,8 +223,40 @@ function Enter-UnityProjectLaunch {
     }
 }
 
+function Get-UnitySourceAssemblyArguments {
+    param([Parameter(Mandatory)][string]$Editor, [Parameter(Mandatory)][string[]]$ArgumentList)
+    if ([IO.Path]::GetFileName($Editor) -ne 'Unity.exe' -or $ArgumentList -contains '-disable-assembly-updater') {
+        return $ArgumentList
+    }
+    $index = [Array]::IndexOf($ArgumentList, '-projectPath')
+    if ($index -lt 0 -or $index + 1 -ge $ArgumentList.Length) { return $ArgumentList }
+    $project = [IO.Path]::GetFullPath($ArgumentList[$index + 1].Trim('"'))
+    $sourceRoot = Join-Path $project 'Assets/Official/Dungeons'
+    $names = @(if (Test-Path -LiteralPath $sourceRoot -PathType Container) {
+        foreach ($version in Get-ChildItem -LiteralPath $sourceRoot -Directory) {
+            $plugins = Join-Path $version.FullName 'Plugins'
+            if (-not (Test-Path -LiteralPath $plugins -PathType Container)) { continue }
+            foreach ($assembly in Get-ChildItem -LiteralPath $plugins -Filter 'ApkSource.*.dll' -File) {
+                $meta = $assembly.FullName + '.meta'
+                if (-not (Test-Path -LiteralPath $meta -PathType Leaf)) { continue }
+                $importer = [IO.File]::ReadAllText($meta)
+                if ($importer -match '(?m)^PluginImporter:' -and $importer -match '(?m)^  platformData:' -and
+                    $importer -match '(?m)^\s+enabled:\s*0\s*$' -and $importer -notmatch '(?m)^\s+enabled:\s*1\s*$') {
+                    $assembly.Name
+                }
+            }
+        }
+    })
+    $names = @($names | Sort-Object -Unique)
+    if ($names.Count -eq 0) { return $ArgumentList }
+    # These disabled APK DLLs preserve original bytes/GUIDs for serialized assets.
+    # Keep Unity's API updater from rewriting them; other assemblies still update normally.
+    return $ArgumentList + @('-disable-assembly-updater') + $names
+}
+
 function Start-UnityOnInternalDisplay {
     param([Parameter(Mandatory)][string]$Editor, [Parameter(Mandatory)][string[]]$ArgumentList)
+    $ArgumentList = @(Get-UnitySourceAssemblyArguments -Editor $Editor -ArgumentList $ArgumentList)
     # Serialize discovery and launch across validation sessions. Keep the lock
     # until the new process is discoverable, before another launcher checks it.
     $projectLaunch = Enter-UnityProjectLaunch -ArgumentList $ArgumentList
