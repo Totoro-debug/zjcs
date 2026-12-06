@@ -1,0 +1,38 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/HomeVisitorSpotManager.cs": "b3e5b8ed7a312dce569b09ab89f1ef9568d7e79979ee5d6417ab415457702dfc",
+    ".tools/source-packages/current/official-code/client-source/HomeVisitorSpotData.cs": "a4665834955de2463a8d72496981e33231121e526ef6581f46d45269415ff41f",
+    ".tools/source-packages/current/official-code/common-source/Common/RandomUtils.cs": "dd4683292be529f6e1d95e7b118405940d68bd9461135d2ca1c319657045f93c",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_home_visitor_spots.py": "7e8aaedc3843f56c774685295e8c3e8635333fd221e6e69c882c673634b19d40",
+    "unity/Assets/Game/Runtime/Official/HomeActorSchedule/HomeSchedulePorts.cs": "10efb8f0c9423dcda2a733fcfa5194a2edc4436e539fb74cf953815cb27be593",
+    "assets/reference/home-actor-schedule-source-manifest.json": "9f1d3857825788cda21d02180f5482d1217ec02325b13d80ff3e804afb805305"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/HomeVisitorSpots.meta": "8f2b678054f1723421eadecea3fb0e692a7bdaffb83f277fb2dd7751e49da76b",
+    "unity/Assets/Game/Runtime/Official/HomeVisitorSpots/HomeVisitorSpotManager.cs": "97ca0d30fd6212a0236842dc8d76b1d1776e48e11903ba2f8f019304c928c4f1",
+    "unity/Assets/Game/Runtime/Official/HomeVisitorSpots/HomeVisitorSpotManager.cs.meta": "17832f99c2a094aadb08792a14863f1bc00a0763b44e7ec9664ad42ecc7ab304",
+    "unity/Assets/Game/Runtime/Official/HomeVisitorSpots/HomeVisitorSpotData.cs": "757926de4d518c31ee7357639f5644d2d85d1ff3b6ef4d1bfd3a87d428765419",
+    "unity/Assets/Game/Runtime/Official/HomeVisitorSpots/HomeVisitorSpotData.cs.meta": "f6c98308ca42212cc11de3d86774f57cde34bf03ba4d312037168b50055130b4",
+    "unity/Assets/Game/Runtime/Official/HomeVisitorSpots/Zjcs.Official.HomeVisitorSpots.asmdef": "f7a57b6934ec0d6cc8625dfad766e8b67df4fdd29510a723b20d8ba904db0539",
+    "unity/Assets/Game/Runtime/Official/HomeVisitorSpots/Zjcs.Official.HomeVisitorSpots.asmdef.meta": "ec8d82bca70c64bd4c764d0f998d058b4741dc7a12b0e439eb43175b8c1955a6"
+  },
+  "validation_inputs": {
+    "scripts/fixtures/home_visitor_spots_validation.cs": "ef91bf65f7a78e88a238c7e703bf0809249f5639bcd699011be822b8808000d2",
+    "scripts/test_home_visitor_spots.ps1": "96726f7a81490eaa577a234200ef254b4cbfa6b6ca959d0dc4863eb1a120011f",
+    "scripts/unity_isolated_desktop.ps1": "43a8a9abf5a410344064f3a83300f609c456f22f5c46cf0fe15ca2fcd005d4f2",
+    "scripts/unity_internal_display.ps1": "220fba8bcbb802d63e891aec7059729562a904af060c714846f69f0e6fe92887",
+    "scripts/validation_workspace.ps1": "9e6bbe59f06dc23128371969bd310b09e50b14a4589211419d25efdb85b4e480",
+    "scripts/assert_home_validation_project.ps1": "1175535815ba89694d21b864344177d564c03e6cbeee67a3372e0f8e3854171c"
+  },
+  "adaptations": [
+    "Original curve construction, local stand coordinates, occupation and previous-spot exclusion are retained.",
+    "Random range crosses the shared official validation/quantization helper with a mandatory host random source.",
+    "Only decompiler annotations, editor-only Rename labels and namespace imports are lowered."
+  ],
+  "scope": "Original visitor road/stand-point control components. Native Ground resources, visitor hosts and formal scene verification remain separate."
+}

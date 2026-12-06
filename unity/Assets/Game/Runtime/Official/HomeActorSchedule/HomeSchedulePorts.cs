@@ -40,5 +40,11 @@ public static class HomeScheduleRandom
         }
         return value;
     }
+    public static float Range(float start, float end, Func<int, int, int> range)
+    {
+        float num = end - start;
+        if (num < 1E-05f) return start;
+        return start + num * ((float)Range(0, 1000000, range) / 1000000f);
+    }
 }
 }

@@ -137,7 +137,16 @@ def prepare():
         raise ValueError('The shared graph descriptor differs from its current official definition')
     inputs[shared.relative_to(ROOT).as_posix()] = sha(shared.read_bytes())
     template = ROOT / 'scripts/templates/home_actor_schedule/HomeSchedulePorts.cs'
-    emit('HomeSchedulePorts', template.read_text('utf-8-sig'))
+    ports = template.read_text('utf-8-sig')
+    original_range = method(paths[-1].read_text('utf-8-sig'),
+        'public static float Range(float start, float end, IRandom externalRandom = null)')
+    adapted_range = method(ports, 'public static float Range(float start, float end, Func<int, int, int> range)')
+    expected_range = original_range.replace('IRandom externalRandom = null', 'Func<int, int, int> range').replace('externalRandom', 'range')
+    # Braces around the single return do not alter the original early-out.
+    normalize = lambda value: re.sub(r'[\s{}]', '', value)
+    if normalize(expected_range) != normalize(adapted_range):
+        raise ValueError('Preserve the original quantized floating random range')
+    emit('HomeSchedulePorts', ports)
     inputs[template.relative_to(ROOT).as_posix()] = sha(template.read_bytes())
     definition = DEST / 'Zjcs.Official.HomeActorSchedule.asmdef'
     write(definition, (json.dumps(dict(name='Zjcs.Official.HomeActorSchedule', references=[
