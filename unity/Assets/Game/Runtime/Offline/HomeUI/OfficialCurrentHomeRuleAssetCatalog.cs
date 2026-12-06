@@ -55,6 +55,10 @@ namespace Zjcs.Offline.HomeUI
             tables=parsed;
         }
 
+        public static Dictionary<string,object> ParseCondition(JObject node)
+            => Value(node ?? throw new ArgumentNullException(nameof(node))) as Dictionary<string,object>
+                ?? throw new FormatException("Home condition must be an object.");
+
         private static object Value(JToken token)
         {
             if (token is JObject obj) return obj.Properties().ToDictionary(property=>property.Name,property=>Value(property.Value));

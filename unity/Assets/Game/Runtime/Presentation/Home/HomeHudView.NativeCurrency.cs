@@ -55,7 +55,7 @@ namespace Zjcs.Presentation.Home
                 var conditionPlayer = new OfflineHomeConditionPlayer(configuration, () => host.Profile.Save, host.HasFurnitureForSkin);
                 var rules = configuration.CreateConditions(conditions);
                 var buy = new OfflineHomeMoneyQuickBuy(host.Profile, assets, calendar,
-                    (node, save) => conditions.IsMet(node.ToObject<Dictionary<string, object>>(),
+                    (node, save) => rules.IsMet(OfficialCurrentHomeRuleAssetCatalog.ParseCondition(node),
                         new OfflineHomeConditionPlayer(configuration, () => save, host.HasFurnitureForSkin)),
                     (_, id) => CurrencyCostIsBanned(id));
                 OfflineHomeCurrencyActions actions = null;
@@ -80,7 +80,7 @@ namespace Zjcs.Presentation.Home
                     PostSound = PostPartnerPromptSound }, nativeCurrencyServices, assets);
                 nativeCurrencyServices.AttachWindows(nativeCurrencyWindows);
                 actions = new OfflineHomeCurrencyActions(host.Profile, nativeCurrencyPlayer, assets, nativeCurrencyWindows,
-                    node => conditions.IsMet(node.ToObject<Dictionary<string, object>>(), conditionPlayer),
+                    node => rules.IsMet(OfficialCurrentHomeRuleAssetCatalog.ParseCondition(node), conditionPlayer),
                     () => configuration.Rows("function_limit").Where(row => Convert.ToInt32(row["Type"]) == 49
                         && Convert.ToInt32(row["Key0"]) == 0 && Convert.ToInt32(row["Key1"]) == 0)
                         .Any(row => !rules.IsMet((Dictionary<string, object>)row["Condition"], conditionPlayer)),

@@ -360,12 +360,17 @@ public sealed partial class HomeCurrencyWindowsNativeRunner:MonoBehaviour,IHomeC
     {
         var configuration=OfficialCurrentHomeRuleAssetCatalog.LoadDefault();
         var conditions=OfficialPartnerAssetCatalog.LoadDefault().Conditions;
+        var rules=configuration.CreateConditions(conditions);
         moneyQuickBuy=new OfflineHomeMoneyQuickBuy(profile,assets,assets.CreateLocalQuickBuyCalendar(),
-            (node,save)=>conditions.IsMet(node.ToObject<Dictionary<string,object>>(),new OfflineHomeConditionPlayer(configuration,()=>save,_=>false)),
+            (node,save)=>rules.IsMet(OfficialCurrentHomeRuleAssetCatalog.ParseCondition(node),new OfflineHomeConditionPlayer(configuration,()=>save,_=>false)),
             (_,id)=>IsBanCostItem(id),()=>quickCounterTime);
         string path=slots.GetProgressPath(profileSlot),before=File.ReadAllText(path);
         Require(!moneyQuickBuy.Buy("level-not-met",1).IsApplied&&File.ReadAllText(path)==before,"actual original base-level condition rejects new character without writing");
         Require(profile.ApplyInventoryTransaction("quick-buy-fixture-level:"+Guid.NewGuid().ToString("N"),save=>save.Player.Level=10).IsApplied,"prepare level-ten purchase fixture");
+        before=File.ReadAllText(path);Require(!moneyQuickBuy.Buy("map-not-met",1).IsApplied&&File.ReadAllText(path)==before,"current composite condition rejects level-ten purchase without map 11");
+        foreach(int id in new[]{1,100,101,102,103})Require(!rules.IsMet(OfficialCurrentHomeRuleAssetCatalog.ParseCondition((JObject)assets.QuickBuyRow(id)["Condition"]),new OfflineHomeConditionPlayer(configuration,()=>profile.Save,_=>false)),"each changed quick-buy entry remains locked without map 11: "+id);
+        Require(profile.ApplyInventoryTransaction("quick-buy-fixture-map:"+Guid.NewGuid().ToString("N"),save=>save.Player.UnlockedMapClassIds.Add(11)).IsApplied,"unlock map 11 for current composite purchase condition");
+        foreach(int id in new[]{1,100,101,102,103})Require(rules.IsMet(OfficialCurrentHomeRuleAssetCatalog.ParseCondition((JObject)assets.QuickBuyRow(id)["Condition"]),new OfflineHomeConditionPlayer(configuration,()=>profile.Save,_=>false)),"each changed quick-buy entry unlocks with map 11 and level 10: "+id);
         quickCounterTime=new DateTime(2026,11,9,0,0,0,DateTimeKind.Utc);
         long money=profile.InventoryCount(1),diamonds=profile.InventoryCount(2);
         long award=assets.QuickBuy(1).GetAwardItemCount(Level,SubRank);Require(award==1500,"selected original money reward");
@@ -386,9 +391,9 @@ public sealed partial class HomeCurrencyWindowsNativeRunner:MonoBehaviour,IHomeC
         yield return Open(windows.ShowQuickBuy(1).gameObject);quick=active.GetComponent<QuickBuyDialog>();cost=Field<PlayerCostMoneyContent>(quick,"mCostMoneyContent");
         using(var locked=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read)){Click(cost.Btn);Require(calls.Contains("money-buy-rejected"),"actual money purchase reports failed disk commit");}
         yield return WaitClosed();Require(File.ReadAllText(path)==committed&&profile.InventoryCount(2)==diamonds-380&&QuickBuyGetItemBuyCount(1,EQuickBuyRefreshType.Daily)==1,"original immediate close is retained while failed purchase leaves inventory and count unchanged");
-        long heldMoney=profile.InventoryCount(1);SetBalance(1,long.MaxValue);committed=File.ReadAllText(path);
+        long heldMoney=profile.InventoryCount(1);Require(profile.ApplyInventoryTransaction("overflow-boundary:"+Guid.NewGuid().ToString("N"),save=>save.Player.Inventory.Single(row=>row.ItemId==1).Count=long.MaxValue).IsApplied,"seed isolated balance boundary");committed=File.ReadAllText(path);
         Require(!moneyQuickBuy.Buy("award-overflow",1).IsApplied&&File.ReadAllText(path)==committed&&profile.InventoryCount(1)==long.MaxValue&&profile.InventoryCount(2)==diamonds-380,"award overflow rolls back the staged currency debit and counter update");
-        SetBalance(1,heldMoney);SetBalance(1,money);SetBalance(2,diamonds);
+        Require(profile.ApplyInventoryTransaction("overflow-boundary-restore:"+Guid.NewGuid().ToString("N"),save=>save.Player.Inventory.Single(row=>row.ItemId==1).Count=heldMoney).IsApplied,"restore isolated balance boundary");SetBalance(1,money);SetBalance(2,diamonds);
         Debug.Log("HOME_MONEY_QUICK_BUY_PASSED: original base-level condition, native buy pointer, actual award/cost/count, tier crossing, new-day reset, profile reopening, receipt replay and debit/award/disk-failure rollback. Machine-local timezone selected; error/award presentation and formal HUD remain pending.");
     }
     sealed class PeriodicProbe:IHomePeriodicServices
@@ -439,12 +444,13 @@ public sealed partial class HomeCurrencyWindowsNativeRunner:MonoBehaviour,IHomeC
         var configuration=OfficialCurrentHomeRuleAssetCatalog.LoadDefault();var partnerConditions=OfficialPartnerAssetCatalog.LoadDefault().Conditions;
         var conditionPlayer=new OfflineHomeConditionPlayer(configuration,()=>profile.Save,_=>false);var homeConditions=configuration.CreateConditions(partnerConditions);
         currencyActions=new OfflineHomeCurrencyActions(profile,profilePlayer,assets,windows,
-            node=>partnerConditions.IsMet(node.ToObject<Dictionary<string,object>>(),conditionPlayer),
+            node=>homeConditions.IsMet(OfficialCurrentHomeRuleAssetCatalog.ParseCondition(node),conditionPlayer),
             ()=>configuration.Rows("function_limit").Where(row=>Convert.ToInt32(row["Type"])==49&&Convert.ToInt32(row["Key0"])==0&&Convert.ToInt32(row["Key1"])==0).Any(row=>!homeConditions.IsMet((Dictionary<string,object>)row["Condition"],conditionPlayer)),
             (id,count)=>{Require(count==0,"original home description requests zero required count");details++;calls.Add("home-detail:"+id);},()=>directPay++);
+        Require(profile.ApplyInventoryTransaction("home-actions-lock-map:"+Guid.NewGuid().ToString("N"),save=>save.Player.UnlockedMapClassIds.Remove(11)).IsApplied,"prepare locked map for native currency controls");
         topBar.Root.SetActive(true);yield return null;var homeItems=topBar.Root.GetComponentsInChildren<MePlayerItemUI>();
-        Require(homeItems.Length==3&&Field<Button>(homeItems[0],"mAddBtn").gameObject.activeSelf&&!Field<Button>(homeItems[1],"mAddBtn").gameObject.activeSelf&&!Field<Button>(homeItems[2],"mAddBtn").gameObject.activeSelf,"actual level-ten money condition and locked-map payment condition control original home plus buttons");
-        Require(currencyActions.GetAutoIncreaseMaxCount(57)==300&&System.Text.RegularExpressions.Regex.Replace(Field<Component>(homeItems[2],"mCountText").GetComponent<TMP_Text>().text,"<[^>]*>",string.Empty).Contains("300/"),"original stamina handler reads actual parameter maximum");
+        Require(homeItems.Length==3&&!Field<Button>(homeItems[0],"mAddBtn").gameObject.activeSelf&&!Field<Button>(homeItems[1],"mAddBtn").gameObject.activeSelf&&!Field<Button>(homeItems[2],"mAddBtn").gameObject.activeSelf,"current composite money condition and locked-map payment condition hide original home plus buttons");
+        Require(currencyActions.GetAutoIncreaseMaxCount(57)==300&&System.Text.RegularExpressions.Regex.Replace(Field<Component>(homeItems[2],"mCountText").GetComponent<TMP_Text>().text,"<[^>]*>",string.Empty).EndsWith("/300"),"original stamina handler reads actual parameter maximum");
         foreach(var item in homeItems){Click(Field<Button>(item,"mBtn"));Require(calls.Last()=="home-detail:"+Field<PlayerItemUIItemIdProvider>(item,"mPlayerItemUIItemIdProvider").ItemId,"original home description pointer reaches explicit presentation port");}
         topBar.Root.SetActive(false);Require(profile.ApplyInventoryTransaction("home-actions-level-one:"+Guid.NewGuid().ToString("N"),save=>save.Player.Level=1).IsApplied,"seed actual lower level for original money visibility");profilePlayer.SynchronizeCommittedPlayer();topBar.Root.SetActive(true);yield return null;
         homeItems=topBar.Root.GetComponentsInChildren<MePlayerItemUI>();Require(!Field<Button>(homeItems[0],"mAddBtn").gameObject.activeSelf,"actual new-game level hides original money plus button");topBar.Root.SetActive(false);
