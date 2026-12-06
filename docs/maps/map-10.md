@@ -12,7 +12,7 @@
 
 `FirstEnterMap` 在家园场景触发并引导进入地图，所属引导负责自己的完成记录；初始岛入口不重播或代为完成它。岛内首战按 `FirstBattle` 的地图 10、区域 0 条件衔接，完整运行图与入口边界见[当前运行数据来源](../../assets/reference/official-map/current-island-story-runtime-source-manifest.json)。
 
-首战所需的战斗结果等待复用[当前官方节点来源](../../assets/reference/official-map/story-battle-result-wait-source-manifest.json)核实的公共适配器；首战点击引导、演出和整条流程的接入及游玩验证仍未完成。
+首战入口启动当前 `FirstBattle` 剧情图，按原始 `CanStart` 输入判断是否运行；首组对话后的状态提前写入也由原始节点执行。旧自动移动和阶段 1001 的手写后置对话分支已移除。战斗结果等待复用[当前官方节点来源](../../assets/reference/official-map/story-battle-result-wait-source-manifest.json)核实的公共适配器；弹窗等待、NPC 演出与首战整条流程仍须继续接入并完整游玩验证。
 
 `FirstBattle` 的运行图与对白按[当前运行数据来源](../../assets/reference/official-map/current-island-story-runtime-source-manifest.json)替换所属历史记录，共用正式地图调度器；保留完整节点参数、端口连接、剧情表记录、对白顺序及角色身份。数据接入不代表弹窗等待、NPC 演出和完整首战流程已完成还原。
 
@@ -20,7 +20,7 @@
 
 首战入战及移动等待按[当前等待节点来源](../../assets/reference/official-map/story-state-waits-source-manifest.json)接入共用等待模块；入战读取正式战斗控制器的初始化状态，移动读取共用导航的实际移动状态。其他动作类型须接入原始动作代理后使用，不默认满足条件。
 
-地图位置点击按[当前点击节点来源](../../assets/reference/official-map/story-map-click-source-manifest.json)使用原生矩形遮罩及临时定位对象，等待共用导航成功接受移动后继续，不自动代点或等待到达；完成与取消均解除订阅并释放定位对象。首战整图接入仍待完成。
+地图位置点击按[当前点击节点来源](../../assets/reference/official-map/story-map-click-source-manifest.json)使用原生矩形遮罩及临时定位对象，等待共用导航成功接受移动后继续，不自动代点或等待到达；完成与取消均解除订阅并释放定位对象。首战由剧情图进入该点击节点，再按原始移动等待节点衔接下一组对白。
 
 最近实体查询按[当前查询节点来源](../../assets/reference/official-map/story-nearest-entity-source-manifest.json)读取共用原始容器中已挂载显示对象的关卡类型、网格位置和区域，按曼哈顿距离选择，同距离保留容器顺序。原始节点没有使用 `EntityRegionStatus` 字段筛选，不额外增加该限制。
 

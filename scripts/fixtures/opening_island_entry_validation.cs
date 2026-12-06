@@ -33,6 +33,8 @@ public static class OpeningIslandEntryValidation
     }
     public static void Run()
     {
+        if (Application.isBatchMode)
+            throw new InvalidOperationException("Run this fixture through the internal-display guard without -batchmode; the original mask waits for WaitForEndOfFrame.");
         string work = Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
         if (string.IsNullOrEmpty(work) || !File.Exists(Path.Combine(work, ".zjcs-validation.json"))
             || Path.GetFullPath(Application.dataPath) != Path.GetFullPath(Path.Combine(work, "world-unity/Assets")))
@@ -43,7 +45,7 @@ public static class OpeningIslandEntryValidation
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         SessionState.SetBool(Active, true); EditorApplication.EnterPlaymode();
     }
-    static object Read(object owner, string name) => owner.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(owner);
+    static object Read(object owner, string name) => owner.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public).GetValue(owner);
     static void Require(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
 
     static void VerifyFirstBattleNpcPixels(OfficialMainlineMapRuntime runtime, Camera camera,
@@ -206,6 +208,13 @@ public static class OpeningIslandEntryValidation
                     yield return null;
                 }
                 yield return null; yield return null;
+                deadline = Time.realtimeSinceStartup + 10;
+                while (!(bool)Read(runtime, "dialogueWaiting"))
+                {
+                    Require(failure == null && Time.realtimeSinceStartup < deadline,
+                        "The original camera node must finish before the first dialogue: " + failure);
+                    yield return null;
+                }
                 Debug.Log("Opening island: native subjects ready " + visit);
                 Require(failure == null, "Original entry logged an error: " + failure);
                 var currentStory = (Map10RuntimeStory)((IDictionary)Read(runtime, "stories"))["FirstBattle"];
@@ -311,6 +320,74 @@ public static class OpeningIslandEntryValidation
                     Require(nativeNpc.IsReady && failure == null, "Native NPC animation remains valid: " + animation);
                 }
                 nativeNpc.PlayAnimation("Idle_01");
+                if (visit == 1)
+                {
+                    var navigation = Read(runtime, "navigation");
+                    var navType = navigation.GetType();
+                    var pointerProperty = navType.GetProperty("PointerPressProvider");
+                    var gridField = navType.GetField("currentGrid", BindingFlags.Public | BindingFlags.Instance);
+                    var pathField = navType.GetField("movementPath", BindingFlags.Public | BindingFlags.Instance);
+                    var currentGraph = (Map10RuntimeStory)((IDictionary)Read(runtime, "stories"))["FirstBattle"];
+                    var ui = Read(Read(runtime, "hud"), "ui");
+                    Button NextButton()
+                    {
+                        var node = (GameObject)ui.GetType().GetMethod("Find").Invoke(ui, new object[] { "TalkDialog", "/TalkDialog/NextBtn" });
+                        return node.GetComponent<Button>();
+                    }
+                    deadline = Time.realtimeSinceStartup + 10;
+                    while ((bool)Read(runtime, "dialogueWaiting"))
+                    {
+                        Require(Time.realtimeSinceStartup < deadline && failure == null, "First dialogue advances through its actual UI button");
+                        NextButton().onClick.Invoke(); yield return null;
+                    }
+                    deadline = Time.realtimeSinceStartup + 10;
+                    while (!(bool)Read(runtime, "storyWaitingForMapClick"))
+                    {
+                        Require(Time.realtimeSinceStartup < deadline && failure == null, "The official graph reaches its map-click node");
+                        yield return null;
+                    }
+                    var beforeClick = (MapGridPoint)gridField.GetValue(navigation);
+                    for (int idle = 0; idle < 5; idle++) yield return null;
+                    Require(((MapGridPoint)gridField.GetValue(navigation)).Equals(beforeClick) && pathField.GetValue(navigation) == null,
+                        "The official first movement waits for a real map click instead of walking automatically");
+                    var position = (Vector3)navType.GetMethod("GridToWorld").Invoke(navigation, new object[] { new MapGridPoint(23, 22) });
+                    Vector2 click = scope.Rig.Camera.WorldToScreenPoint(position);
+                    var uiHits = new System.Collections.Generic.List<RaycastResult>();
+                    EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = click }, uiHits);
+                    deadline = Time.realtimeSinceStartup + 5;
+                    while (uiHits.Any(hit => hit.gameObject.name == "ColorMask"))
+                    {
+                        Require(Time.realtimeSinceStartup < deadline, "The original mask opening transition finishes");
+                        yield return null;
+                        uiHits.Clear();
+                        EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = click }, uiHits);
+                    }
+                    Require(uiHits.Count == 0, "The authored target is inside the actual mask opening: "
+                        + string.Join(",", uiHits.Select(hit => hit.gameObject.name)));
+                    ScreenCapture.CaptureScreenshot(Path.Combine(work, "first-battle-map-click.png"));
+                    yield return new WaitForEndOfFrame();
+                    Debug.Log("FirstBattle target pointer " + click + " screen=" + Screen.width + "x" + Screen.height
+                        + " hits=" + string.Join(",", uiHits.Select(hit => hit.gameObject.name))
+                        + " grid=" + beforeClick.X + "," + beforeClick.Y);
+                    bool delivered = false;
+                    pointerProperty.SetValue(navigation, (Func<Vector2?>)(() => {
+                        if (delivered) return null; delivered = true; return click;
+                    }));
+                    deadline = Time.realtimeSinceStartup + 15;
+                    while (!(bool)Read(runtime, "dialogueWaiting"))
+                    {
+                        Require(Time.realtimeSinceStartup < deadline && failure == null,
+                            "The original map-click mask accepts the injected target and waits for movement: " + failure);
+                        yield return null;
+                    }
+                    pointerProperty.SetValue(navigation, (Func<Vector2?>)(() => null));
+                    var afterClick = (MapGridPoint)gridField.GetValue(navigation);
+                    var secondGroup = (IList)Read(runtime, "dialogueLines");
+                    Require(afterClick.Equals(new MapGridPoint(23, 22))
+                        && ReferenceEquals(secondGroup[0], currentGraph.dialogueGroups.Single(group => group.Id == 1).Lines.OrderBy(line => line.Order).First()),
+                        "Arrival at the source-authored target advances the graph to dialogue group 1");
+                    Debug.Log("FIRST_BATTLE_GRAPH_MAP_CLICK_PASSED");
+                }
                 if (visit == 0)
                 {
                     var graph = (Map10RuntimeStory)((IDictionary)Read(runtime, "stories"))["SavingChick"];
@@ -358,6 +435,26 @@ public static class OpeningIslandEntryValidation
                     "Formal entry and exit persist the isolated map position");
                 Require(failure == null, "Original exit logged an error: " + failure);
             }
+            var reopenedModel = CharacterCreationNativeModelFactory.CreateWorldModel(slot, saves, out string reopenedName);
+            var reopened = new GameObject("Original first-battle condition restore").AddComponent<OfficialMainlineMapRuntime>();
+            reopened.KeyDownProvider = _ => false; reopened.MapMusicVolume = reopened.MapVoiceVolume = () => 0;
+            reopened.Begin(10, slot, saves, canvas.transform, reopenedModel, reopenedName, null);
+            var reopenedCamera = (OfflineWorldCameraSession)Read(reopened, "nativeWorldCamera");
+            float restoreDeadline = Time.realtimeSinceStartup + 120;
+            while (!reopenedCamera.IsReady)
+            {
+                Require(failure == null && Time.realtimeSinceStartup < restoreDeadline, "Reopen restores the original first-battle condition");
+                yield return null;
+            }
+            yield return null; yield return null;
+            bool StoryFinished(string key) => (bool)typeof(OfficialMainlineMapRuntime)
+                .GetMethod("HasStory", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(reopened, new object[] { key });
+            int restoredCount = (int)typeof(OfficialMainlineMapRuntime)
+                .GetMethod("GetStoryPlayCount", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(reopened, new object[] { "FirstBattle" });
+            Require(StoryFinished("FirstBattle") && restoredCount == 0
+                && !(bool)Read(reopened, "storyRunning") && !(bool)Read(reopened, "dialogueWaiting"),
+                "The authored FirstBattle status-2 premark prevents replay after reopening without fabricating a completed play count");
+            reopened.Close(); yield return null; yield return null;
         }
     }
 }

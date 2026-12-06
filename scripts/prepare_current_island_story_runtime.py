@@ -94,7 +94,10 @@ def build():
             for role in data['dialogRoles'] if role['RoleId'] in roles])
     enum = OfficialSource().prepared_path / 'official-code/common-source/Common/DialogType.cs'
     scene_enum = OfficialSource().prepared_path / 'official-code/game-framework-source/GameFramework/SceneType.cs'
-    OfficialSource().verify_code_files([enum, scene_enum])
+    stage_fast_contract = OfficialSource().prepared_path / 'official-code/common-source/Common/IStageBehStageFast.cs'
+    OfficialSource().verify_code_files([enum, scene_enum, stage_fast_contract])
+    if 'GetMapFastType(int state = 0)' not in stage_fast_contract.read_text('utf8'):
+        raise ValueError('Review the current original fast-stage default state parameter')
     if [line.strip().rstrip(',') for line in enum.read_text('utf8').splitlines() if line.strip().rstrip(',') in ('None', 'Voice', 'Text')] != ['None', 'Voice', 'Text']:
         raise ValueError('Current dialogue enum differs')
     scene_names = ('None', 'Login', 'Home', 'Map', 'Fight', 'Loading', 'Test')
@@ -105,11 +108,12 @@ def build():
     metadata = Path(str(OUTPUT) + '.meta')
     if not metadata.exists():
         metadata.write_bytes(('fileFormatVersion: 2\nguid: ' + hashlib.md5(b'zjcs/current-island-story-runtime').hexdigest() + '\n').encode('utf8'))
-    RECEIPT.write_bytes(encode(dict(manifest=proof['manifest'], inputs=[record(SOURCE), record(SOURCE_RECEIPT), record(enum), record(scene_enum)],
+    RECEIPT.write_bytes(encode(dict(manifest=proof['manifest'], inputs=[record(SOURCE), record(SOURCE_RECEIPT), record(enum), record(scene_enum), record(stage_fast_contract)],
         tools=[record(Path(__file__).resolve())], outputs=[record(OUTPUT), record(metadata)],
         bindings=[record(ROOT / 'unity/Assets/Game/Runtime/Presentation/World/Mainline' / name)
             for name in ('OfficialIslandStoryCatalog.cs', 'OfficialMainlineMapRuntime.Data.cs',
-                         'OfficialMainlineMapRuntime.Lifecycle.cs', 'OfficialMainlineMapRuntime.Map10.cs')],
+                         'OfficialMainlineMapRuntime.Lifecycle.cs', 'OfficialMainlineMapRuntime.Map10.cs')]
+            + [record(ROOT / 'unity/Assets/Game/Runtime/Offline/World/NativeMap14RadarFastKill/NativeMap14RadarFastKillQueries.cs')],
         entry_route=dict(home_condition=home_condition, home_transition=home_transition, island_condition=island_condition),
         scope='Only listed stories replace their historical records in the shared map dispatcher. Original node JSON, ports, metadata, dialogue ordering and role identity are retained. Flow and native UI integration require runtime verification.')))
     print('Current island runtime stories:', ', '.join(INTEGRATED))

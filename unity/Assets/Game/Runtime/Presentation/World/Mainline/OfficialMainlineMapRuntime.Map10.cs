@@ -26,21 +26,14 @@ namespace Zjcs.Presentation.World
     {
         private void StartFirstBattleIntroduction()
         {
-            if (!IsPlayerInStoryMap(10, 0) || HasStory("FirstBattle") || localSave.firstBattleIntroShown || dialogueWaiting
+            if (!IsPlayerInStoryMap(10, 0) || HasStory("FirstBattle") || storyRunning || dialogueWaiting
                 || navigation.movementPath != null || battleController != null)
                 return;
-            if (firstBattleNpc == null)
-                firstBattleNpc = entityView.SpawnStoryEntity(8402,
-                    "Map/Common/EntityDisplaysWorldNPC/WorldNPC_Common/8402_view", new Vector2(23, 23));
-            PlayStory("FirstBattle", 0, () =>
-            {
-                navigation.movementCompletion = () => PlayStory("FirstBattle", 1, () =>
-                {
-                    localSave.firstBattleIntroShown = true;
-                    SaveLocalProgress();
-                });
-                navigation.StartMovement(new MapGridPoint(23, 22), null);
-            });
+            Map10RuntimeStory graph = stories["FirstBattle"];
+            Map10RuntimeStoryNode condition = graph.nodes.Single(node => node.type == "WaitStartStoryNode");
+            int canStart = StoryNext(condition, "CanStart");
+            if (canStart != 0 && !EvaluateStoryBoolean(graph, FindStoryNode(graph, canStart))) return;
+            StartStoryGraph("FirstBattle", null, null);
         }
 
     }

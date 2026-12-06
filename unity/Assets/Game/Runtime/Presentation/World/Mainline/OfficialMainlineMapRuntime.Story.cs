@@ -545,6 +545,7 @@ namespace Zjcs.Presentation.World
             GameObject entity = entityView.SpawnStoryEntity(node.entityClassId, modelPath, grid);
             storyEntities[node.id] = entity;
             storyEntityClasses[node.id] = node.entityClassId;
+            if (activeStoryRootKey == "FirstBattle" && node.entityClassId == 8402) firstBattleNpc = entity;
         }
 
         private Vector2 ResolveStorySpawnPosition(Map10RuntimeStory story, Map10RuntimeStoryNode node)

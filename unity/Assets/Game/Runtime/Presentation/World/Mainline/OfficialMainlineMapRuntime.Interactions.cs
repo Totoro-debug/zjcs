@@ -105,20 +105,6 @@ namespace Zjcs.Presentation.World
                     Host.hud.ShowOfficialNotice("该实体暂无可执行的本地交互");
                     return;
                 }
-                if (stageId == 1001 && !Host.HasStory("FirstBattle"))
-                {
-                    if (!Host.localSave.firstBattleIntroShown)
-                    {
-                        Host.StartFirstBattleIntroduction();
-                        return;
-                    }
-                    Host.ShowStageDialog(entity, () => Host.PlayStory("FirstBattle", 2, () =>
-                        {
-                            Host.CompleteStory("FirstBattle");
-                            Host.SaveLocalProgress();
-                        }));
-                    return;
-                }
                 Host.ShowStageDialog(entity, null);
             }
 

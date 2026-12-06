@@ -38,7 +38,8 @@ namespace Zjcs.Offline.World.NativeMap14RadarFastKill
         {
             private readonly object original;
             public StageFast(object original){this.original=original;}
-            public int GetMapFastType()=>Convert.ToInt32(original.GetType().GetMethod("GetMapFastType").Invoke(original,null));
+            public int GetMapFastType()=>Convert.ToInt32(original.GetType().GetMethod("GetMapFastType", new[] { typeof(int) })
+                .Invoke(original, new object[] { 0 }));
         }
     }
 }
