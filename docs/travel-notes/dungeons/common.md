@@ -49,7 +49,7 @@
 
 旧目录中的 FZY 字体采用固定来源的完整初始字体字段，保留原 GUID，沿用已经核实一致的 PNG 图集和原生材质；相同序列化格式直接替换。[FZY 字体来源](../../../assets/reference/dungeon-ui/current-legacy-fzy-font-source-manifest.json)
 
-旧目录公共按钮沿用当前原生控制器的完整状态、触发条件和过渡，动画按实际片段指针绑定；普通态保留当前完整缩放曲线及循环设置，加载标识保持稳定。[按钮动画来源](../../../assets/reference/dungeon-ui/current-legacy-common-button-source-manifest.json)
+旧目录公共按钮沿用当前原生控制器的完整状态、触发条件和过渡，动画按实际片段指针绑定；普通态保留当前完整缩放曲线及循环设置，加载标识保持稳定。[按钮动画来源](../../../assets/reference/dungeon-ui/current-legacy-common-button-source-manifest.json)旧目录中保留的结算、页签、房间选择、匹配和通用控件动画按[当前片段来源](../../../assets/reference/dungeon-ui/current-884-ui-motion-clips-source-manifest.json)同步，保留原有格式、加载标识和元数据。
 
 中型 NPC 的已有原始骨骼、图集及按需动画索引采用固定来源，保留原有 GUID 和数据格式；原生图集及现有适配器按实际顺序复用已安装材质，保留各界面已有材质实例。未使用的分段动画按所属内容接入，不随索引扩展预先转换。[共享资料来源](../../../assets/reference/dungeon-ui/current-middle-source-carriers-source-manifest.json)
 
