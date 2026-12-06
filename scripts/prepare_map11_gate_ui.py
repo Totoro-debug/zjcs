@@ -15,7 +15,7 @@ from prepare_unity_map11_ui import extract_panels
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "911_156995"
-GATE_ENTITY_IDS = (8620, 8622, 8623, 8626, 8634, 8635, 8638)
+GATE_ENTITY_IDS = (8620, 8622, 8623, 8626, 8628, 8629, 8634, 8635, 8638)
 KEYS = (
     "RoadblockRankStageDialog",
     "RoadblockCombatRatingDialog",
@@ -136,7 +136,7 @@ def extract_gate_rules(apk: Apk, constructors: Constructors) -> tuple[list[dict]
             record["propType"] = int(prop_type)
             record["levelNumberId"] = int(factor)
             record["propertyStandard"] = int(nums[region_level])
-        elif cid == 8638:
+        elif cid in (8628, 8629, 8638):
             cost_items = [
                 {"itemId": int(item["ItemId"]), "amount": int(item["Amount"])}
                 for group in (ext.get("CostItems") or [])
@@ -271,18 +271,23 @@ def build() -> None:
         bg_rec = exporter.add_sprite(bg_objs[0])
         sprites[bg_rec["file"]] = bg_rec
 
-        # Extra sprites: item_320 icon (plus quality background if available)
-        asset_prefix = "defaultpackage_assets_image_itemicon_other"
-        item320_objs = [
-            o.deref()
-            for b in sorted(k for k in apk.index if k == asset_prefix + ".bundle" or k.startswith(asset_prefix + "_"))
-            for p, o in apk.container(b)
-            if p.rsplit("/", 1)[-1].rsplit(".", 1)[0].lower() == "item_320" and o.type.name == "Sprite"
-        ]
-        if len(item320_objs) != 1:
-            raise ValueError(f"Expected 1 item_320 sprite, got {len(item320_objs)}")
-        i_rec = exporter.add_sprite(item320_objs[0])
-        sprites[i_rec["file"]] = i_rec
+        # Extra sprites: item_320, item_321, item_322 icons
+        item_sprites = []
+        icon_bundles = sorted(k for k in apk.index if k.startswith("defaultpackage_assets_image_itemicon_"))
+        for iid in (320, 321, 322):
+            target_name = f"item_{iid}"
+            matches = [
+                o.deref()
+                for b in icon_bundles
+                for p, o in apk.container(b)
+                if p.rsplit("/", 1)[-1].rsplit(".", 1)[0].lower() == target_name and o.type.name == "Sprite"
+            ]
+            if len(matches) != 1:
+                raise ValueError(f"Expected 1 {target_name} sprite, got {len(matches)}")
+            rec = exporter.add_sprite(matches[0])
+            sprites[rec["file"]] = rec
+            item_sprites.append({"itemId": iid, "sprite": rec["file"]})
+        i_rec = {"file": item_sprites[0]["sprite"]}
 
         # Translations
         wanted = set()
@@ -335,6 +340,8 @@ def build() -> None:
             tmpl_raw = template.read_text(encoding="utf-8")
             for uri, sprite in sorted(sprites.items()):
                 meta_path = ROOT / (uri[len("res://"):] + ".meta")
+                if meta_path.exists():
+                    continue
                 guid = hashlib.md5(("zjcs-map11-gates:" + uri).encode()).hexdigest()
                 raw = re.sub(r"(?m)^guid: .*", f"guid: {guid}", tmpl_raw)
                 raw = re.sub(r"(?m)^  spritePixelsToUnits: .*", f"  spritePixelsToUnits: {sprite['ppu']:g}", raw)
@@ -374,6 +381,7 @@ def build() -> None:
             "sprites": sprite_records,
             "mapBackgroundSprite": bg_rec["file"],
             "item320Sprite": i_rec["file"],
+            "itemSprites": item_sprites,
             "shaderPrograms": shaders,
             "texts": [{"key": k, "value": v} for k, v in sorted(texts.items())],
             "gates": gates,

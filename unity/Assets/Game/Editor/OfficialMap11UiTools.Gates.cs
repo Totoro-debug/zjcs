@@ -217,6 +217,17 @@ namespace Zjcs.Editor
             string item320Uri = (string)document["item320Sprite"];
             catalog.mapBackgroundSprite = sprites[bgUri];
             catalog.item320Sprite = sprites[item320Uri];
+            if (document.TryGetValue("itemSprites", out var rawItemSprites) && rawItemSprites is List<object> itemSpriteList)
+            {
+                catalog.itemSprites = itemSpriteList
+                    .Cast<Dictionary<string, object>>()
+                    .Select(entry => new OfficialMap11GateCatalog.ItemSpriteEntry
+                    {
+                        itemId = Convert.ToInt32(entry["itemId"]),
+                        sprite = sprites[(string)entry["sprite"]],
+                    })
+                    .ToArray();
+            }
 
             catalog.dialogIcons = iconPrefabs.OrderBy(kv => kv.Key)
                 .Select(kv => new OfficialMap11GateCatalog.IconEntry { entityClassId = kv.Key, dialogIcon = kv.Value })

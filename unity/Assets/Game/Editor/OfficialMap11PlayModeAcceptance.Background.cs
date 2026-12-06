@@ -34,6 +34,7 @@ namespace Zjcs.Editor
             SessionState.SetBool(Key + ".treasureOnly", false);
             SessionState.SetBool(Key + ".gatesOnly", false);
             SessionState.SetBool(Key + ".wheelStelesOnly", false);
+            SessionState.SetBool(Key + ".regionsOnly", false);
             SessionState.SetBool(Key + ".ui", false);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -45,6 +46,7 @@ namespace Zjcs.Editor
             SessionState.SetBool(Key + ".treasureOnly", true);
             SessionState.SetBool(Key + ".gatesOnly", false);
             SessionState.SetBool(Key + ".wheelStelesOnly", false);
+            SessionState.SetBool(Key + ".regionsOnly", false);
             SessionState.SetBool(Key + ".ui", false);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -67,6 +69,7 @@ namespace Zjcs.Editor
             SessionState.SetBool(Key + ".goddessBlessingOnly", true);
             SessionState.SetBool(Key + ".gatesOnly", false);
             SessionState.SetBool(Key + ".wheelStelesOnly", false);
+            SessionState.SetBool(Key + ".regionsOnly", false);
             SessionState.SetBool(Key + ".ui", false);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -91,6 +94,20 @@ namespace Zjcs.Editor
             SessionState.SetBool(Key + ".goddessBlessingOnly", false);
             SessionState.SetBool(Key + ".gatesOnly", false);
             SessionState.SetBool(Key + ".wheelStelesOnly", true);
+            SessionState.SetBool(Key + ".regionsOnly", false);
+            SessionState.SetBool(Key + ".ui", false);
+            try { SessionState.SetBool(Key + ".background", true); RunCore(); }
+            catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
+        }
+
+        public static void RunRegions77()
+        {
+            SessionState.SetBool(Key + ".audioOnly", false);
+            SessionState.SetBool(Key + ".treasureOnly", false);
+            SessionState.SetBool(Key + ".goddessBlessingOnly", false);
+            SessionState.SetBool(Key + ".gatesOnly", false);
+            SessionState.SetBool(Key + ".wheelStelesOnly", false);
+            SessionState.SetBool(Key + ".regionsOnly", true);
             SessionState.SetBool(Key + ".ui", false);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -102,7 +119,8 @@ namespace Zjcs.Editor
             bool treasureOnly = SessionState.GetBool(Key + ".treasureOnly", false);
             bool gatesOnly = SessionState.GetBool(Key + ".gatesOnly", false);
             bool wheelStelesOnly = SessionState.GetBool(Key + ".wheelStelesOnly", false);
-            if (!treasureOnly && !gatesOnly && !wheelStelesOnly)
+            bool regionsOnly = SessionState.GetBool(Key + ".regionsOnly", false);
+            if (!treasureOnly && !gatesOnly && !wheelStelesOnly && !regionsOnly)
             {
                 yield return VerifyMapMusic();
                 yield return VerifyDialogueAudio();
@@ -113,6 +131,14 @@ namespace Zjcs.Editor
                 yield return null;
                 SessionState.SetInt(Key + ".result", 0);
                 Debug.Log("Map11 audio regression passed: existing BGM and 207 dialogue voice checks.");
+                EditorApplication.isPlaying = false;
+                yield break;
+            }
+            if (regionsOnly)
+            {
+                yield return VerifyMap11Regions77(canvas);
+                SessionState.SetInt(Key + ".result", 0);
+                Debug.Log("Map11 77-region acceptance passed: regions, levels, unlocks, statues, mechanisms, 8628/8629 doors, ores, gatherables, exploration, cold load, and screenshots verified.");
                 EditorApplication.isPlaying = false;
                 yield break;
             }

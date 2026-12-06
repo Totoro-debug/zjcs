@@ -57,6 +57,13 @@ namespace Zjcs.Presentation.World
         }
 
         [Serializable]
+        public sealed class ItemSpriteEntry
+        {
+            public int itemId;
+            public Sprite sprite;
+        }
+
+        [Serializable]
         public sealed class TextEntry
         {
             public string key;
@@ -66,6 +73,7 @@ namespace Zjcs.Presentation.World
         public string manifest;
         public Sprite mapBackgroundSprite;
         public Sprite item320Sprite;
+        public ItemSpriteEntry[] itemSprites;
         public GateRule[] rules;
         public IconEntry[] dialogIcons;
         public TextEntry[] texts;
@@ -88,6 +96,15 @@ namespace Zjcs.Presentation.World
                 if (dialogIcons[i] != null && dialogIcons[i].entityClassId == entityClassId)
                     return dialogIcons[i].dialogIcon;
             return null;
+        }
+
+        public Sprite FindItemSprite(int itemId)
+        {
+            if (itemSprites != null)
+                for (int i = 0; i < itemSprites.Length; i++)
+                    if (itemSprites[i] != null && itemSprites[i].itemId == itemId && itemSprites[i].sprite != null)
+                        return itemSprites[i].sprite;
+            return item320Sprite;
         }
 
         public string Localize(string key)

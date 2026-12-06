@@ -18,7 +18,7 @@ namespace Zjcs.Presentation.World
                     bodiesResource: "World/Mainline/Visibility/Map10/bodies", fogResource: "World/Mainline/Fog/Map10", localChannelCount: 1,
                     playerViewResource: "Map13/BaseGround/player-view"),
                 [11] = new OfficialMainlineMapProfile(11, 130, 44, "Map11/UI/",
-                    new[] { 1205, 1206, 1207, 1208, 4003, 4065, 4066, 4445 }, true, 73, defaultEntryPlacementId: 101,
+                    new[] { 1205, 1206, 1207, 1208, 4003, 4065, 4066, 4445 }, true, 73, 77, defaultEntryPlacementId: 101,
                     visibilityResource: "World/Mainline/Visibility/Map11/visibility",
                     bodiesResource: "World/Mainline/Visibility/Map11/bodies", fogResource: "World/Mainline/Fog/Map11", localChannelCount: 1,
                     unlockTaskId: 1040, lockedEntryMessage: "完成并领取 Map10 主线任务 1040 后才能进入森之国。"),

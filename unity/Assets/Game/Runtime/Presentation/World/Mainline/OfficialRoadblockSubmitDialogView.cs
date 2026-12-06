@@ -57,7 +57,7 @@ namespace Zjcs.Presentation.World
                     var worldIcon = itemIconInstance.GetComponent<WorldItemIcon>();
                     if (worldIcon != null)
                     {
-                        worldIcon.Init(catalog.item320Sprite, qualitySprite, countText);
+                        worldIcon.Init(catalog.FindItemSprite(rule.costItemId), qualitySprite, countText);
                     }
                     else
                     {

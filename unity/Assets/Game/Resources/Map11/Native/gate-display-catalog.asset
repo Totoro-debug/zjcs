@@ -15,6 +15,13 @@ MonoBehaviour:
   manifest: 911_156995
   mapBackgroundSprite: {fileID: 21300000, guid: 5174fd979b017df719e88bcfc20191ff, type: 3}
   item320Sprite: {fileID: 21300000, guid: 4e1061c015c49e99212d876a39087e6f, type: 3}
+  itemSprites:
+  - itemId: 320
+    sprite: {fileID: 21300000, guid: 4e1061c015c49e99212d876a39087e6f, type: 3}
+  - itemId: 321
+    sprite: {fileID: 21300000, guid: c1852fa8b65c66f94ee0d5fb5db7a4d2, type: 3}
+  - itemId: 322
+    sprite: {fileID: 21300000, guid: 339d36e4cd3e8b4057ffdfbd56a4206b, type: 3}
   rules:
   - placementId: 501
     entityClassId: 8622
@@ -592,6 +599,48 @@ MonoBehaviour:
     - x: 1
       y: 2
       groundType: 2
+  - placementId: 5010
+    entityClassId: 8628
+    region: 47
+    regionLevel: 36
+    regionSubRank: 4
+    gridX: 13
+    gridY: 88
+    gateKind: 3
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 0
+    targetCombatRating: 0
+    propType: 0
+    propertyStandard: 0
+    costItemId: 321
+    costItemAmount: 1
+    baseBodyCells:
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 0
+      groundType: 0
+    - x: 1
+      y: 1
+      groundType: 0
+    blockedBodyCells:
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 1
+      groundType: 2
   - placementId: 6201
     entityClassId: 8622
     region: 58
@@ -682,6 +731,300 @@ MonoBehaviour:
     - x: -1
       y: 0
       groundType: 2
+  - placementId: 7001
+    entityClassId: 8628
+    region: 66
+    regionLevel: 40
+    regionSubRank: 4
+    gridX: 130
+    gridY: 51
+    gateKind: 3
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 0
+    targetCombatRating: 0
+    propType: 0
+    propertyStandard: 0
+    costItemId: 321
+    costItemAmount: 1
+    baseBodyCells:
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 0
+      groundType: 0
+    - x: 1
+      y: 1
+      groundType: 0
+    blockedBodyCells:
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 1
+      groundType: 2
+  - placementId: 7201
+    entityClassId: 8628
+    region: 68
+    regionLevel: 40
+    regionSubRank: 4
+    gridX: 113
+    gridY: 113
+    gateKind: 3
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 0
+    targetCombatRating: 0
+    propType: 0
+    propertyStandard: 0
+    costItemId: 321
+    costItemAmount: 1
+    baseBodyCells:
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 0
+      groundType: 0
+    - x: 1
+      y: 1
+      groundType: 0
+    blockedBodyCells:
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 1
+      groundType: 2
+  - placementId: 7301
+    entityClassId: 8628
+    region: 69
+    regionLevel: 40
+    regionSubRank: 4
+    gridX: 62
+    gridY: 109
+    gateKind: 3
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 0
+    targetCombatRating: 0
+    propType: 0
+    propertyStandard: 0
+    costItemId: 321
+    costItemAmount: 1
+    baseBodyCells:
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 0
+      groundType: 0
+    - x: 1
+      y: 1
+      groundType: 0
+    blockedBodyCells:
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 1
+      groundType: 2
+  - placementId: 7401
+    entityClassId: 8629
+    region: 70
+    regionLevel: 70
+    regionSubRank: 7
+    gridX: 142
+    gridY: 53
+    gateKind: 3
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 0
+    targetCombatRating: 0
+    propType: 0
+    propertyStandard: 0
+    costItemId: 322
+    costItemAmount: 1
+    baseBodyCells:
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 0
+      groundType: 0
+    - x: 1
+      y: 1
+      groundType: 0
+    blockedBodyCells:
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 1
+      groundType: 2
+  - placementId: 7501
+    entityClassId: 8629
+    region: 71
+    regionLevel: 70
+    regionSubRank: 7
+    gridX: 150
+    gridY: 139
+    gateKind: 3
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 0
+    targetCombatRating: 0
+    propType: 0
+    propertyStandard: 0
+    costItemId: 322
+    costItemAmount: 1
+    baseBodyCells:
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 0
+      groundType: 0
+    - x: 1
+      y: 1
+      groundType: 0
+    blockedBodyCells:
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 1
+      groundType: 2
+  - placementId: 7601
+    entityClassId: 8629
+    region: 72
+    regionLevel: 70
+    regionSubRank: 7
+    gridX: 128
+    gridY: 45
+    gateKind: 3
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 0
+    targetCombatRating: 0
+    propType: 0
+    propertyStandard: 0
+    costItemId: 322
+    costItemAmount: 1
+    baseBodyCells:
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 0
+      groundType: 0
+    - x: 1
+      y: 1
+      groundType: 0
+    blockedBodyCells:
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 1
+      groundType: 2
+  - placementId: 7801
+    entityClassId: 8628
+    region: 74
+    regionLevel: 100
+    regionSubRank: 4
+    gridX: 212
+    gridY: 76
+    gateKind: 3
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 0
+    targetCombatRating: 0
+    propType: 0
+    propertyStandard: 0
+    costItemId: 321
+    costItemAmount: 1
+    baseBodyCells:
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 0
+      groundType: 0
+    - x: 1
+      y: 1
+      groundType: 0
+    blockedBodyCells:
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 1
+      groundType: 2
   dialogIcons:
   - entityClassId: 8620
     dialogIcon: {fileID: 4367110456915922061, guid: fbcff245cafc3ba44b501ca55be6e5f5, type: 3}
@@ -691,6 +1034,10 @@ MonoBehaviour:
     dialogIcon: {fileID: 7280217264941659681, guid: e352d72b2d48eeb45ba1245ad3b5d645, type: 3}
   - entityClassId: 8626
     dialogIcon: {fileID: 2321152270288928917, guid: 2bb27083d93f891459ab1119f3ed8ab7, type: 3}
+  - entityClassId: 8628
+    dialogIcon: {fileID: 6356078644065073134, guid: 01caff127ac1feb4b85ac9581648bc2a, type: 3}
+  - entityClassId: 8629
+    dialogIcon: {fileID: 128290908809076348, guid: af82bb6c8f1dcb9489d3ff2ac1deda1e, type: 3}
   - entityClassId: 8634
     dialogIcon: {fileID: 4462086645059747247, guid: 4a5ed5dce49a46249afd33aa49fdbf8c, type: 3}
   - entityClassId: 8635
@@ -1622,6 +1969,26 @@ MonoBehaviour:
     value: "\u5143\u7D20\u4E4B\u95E8"
   - key: entity_8626_name
     value: "\u6C34\u5143\u7D20\u4E4B\u95E8"
+  - key: entity_8628_desc
+    value: "\u8346\u68D8\u4E4B\u95E8"
+  - key: entity_8628_end_tip
+    value: entity_8628_end_tip
+  - key: entity_8628_funcdesc
+    value: "\u91CE\u86EE\u751F\u957F\u7684\u85E4\u8513\u5C01\u95ED\u4E86\u9053\u8DEF\uFF0C\u4F7F\u7528<color=#e37d38>\u67AF\u840E\u836F\u6C34</color>\u624D\u80FD\u89E3\u9664\u5C01\u9501\u3002"
+  - key: entity_8628_group
+    value: "\u8DEF\u969C\u95E8"
+  - key: entity_8628_name
+    value: "\u8346\u68D8\u4E4B\u95E8"
+  - key: entity_8629_desc
+    value: "\u62E6\u8DEF\u5DE8\u77F3"
+  - key: entity_8629_end_tip
+    value: entity_8629_end_tip
+  - key: entity_8629_funcdesc
+    value: "\u539A\u91CD\u5DE8\u5927\u7684\u5CA9\u77F3\u963B\u6321\u4E86\u9053\u8DEF\uFF0C\u4F7F\u7528<color=#e37d38>\u9B54\u80FD\u94BB\u5934</color>\u5C06\u5176\u7C89\u788E\u4FBF\u80FD\u901A\u884C\u3002"
+  - key: entity_8629_group
+    value: "\u8DEF\u969C\u95E8"
+  - key: entity_8629_name
+    value: "\u62E6\u8DEF\u5DE8\u77F3"
   - key: entity_8634_desc
     value: "\u6697\u5143\u7D20\u7684\u80FD\u91CF\u6D8C\u52A8\u7740\uFF0C\u5C01\u5370\u4F4F\u4E86\u524D\u8FDB\u7684\u9053\u8DEF\u2026\u2026"
   - key: entity_8634_end_tip
