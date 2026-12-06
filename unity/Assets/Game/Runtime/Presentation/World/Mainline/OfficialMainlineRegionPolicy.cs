@@ -90,6 +90,11 @@ namespace Zjcs.Presentation.World
             return IsConditionMet(region.AccessibleConditionId, regionPoints, storyCount, storyStatus, logicTagCompleted, 0);
         }
 
+        public bool IsEnterable(int regionId, int playerLevel, IReadOnlyDictionary<int, int> regionPoints, Func<string, int> storyCount,
+            Func<string, int> storyStatus = null, Func<string, bool> logicTagCompleted = null) =>
+            playerLevel >= regionConfigs[regionId].LimitLevel
+            && IsAccessible(regionId, regionPoints, storyCount, storyStatus, logicTagCompleted);
+
         private bool IsConditionMet(int conditionId, IReadOnlyDictionary<int, int> regionPoints, Func<string, int> storyCount,
             Func<string, int> storyStatus, Func<string, bool> logicTagCompleted, int depth)
         {
@@ -163,6 +168,8 @@ namespace Zjcs.Presentation.World
         public long CombatRating;
         public long[] CombatRatingLevelValues;
         public int SubRank;
+        public int Level;
+        public int LimitLevel;
         public int[] Areas;
         public string NotAccessibleMapTalkId;
     }

@@ -1,0 +1,84 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": [
+    {
+      "asset": "/map_region.g.bytes",
+      "bundle": "defaultpackage_assets_config_luban_map.bundle",
+      "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+      "path_id": "-475710695530452369",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 222861,
+      "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122",
+      "payload_sha256": "14057a02e07c9df55e868d5855b92a21682ace1ba15050b47b74f9f92ea2a8ca"
+    }
+  ],
+  "code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/MapEntityWorldStageType.cs": "842c467dea34b13f91fe8069f9ef6369e1b801910592356871fb37d872d21ece",
+    ".tools/source-packages/current/official-code/common-source/Common/MapRegionInfo.cs": "c98644f4854ff2f4c4e03b4e517d8d6799d323f6eabb7bbc6f64d281c2537a36",
+    ".tools/source-packages/current/official-code/common-source/Common/TbMapRegionInfo.cs": "258715211bf3d24f619622a6fecad7382f23541751266910be8a1e2b35402d71",
+    ".tools/source-packages/current/official-code/common-source/Common/WorldStageComponent.cs": "af0f01f9499c1158bcbb3ac5fc53521a8f91d2f561c98d9eef79556d30f00fe2",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "fields": [
+    "ClassId",
+    "Region",
+    "Level",
+    "SubRank",
+    "LimitLevel",
+    "AccessibleConditionId",
+    "Areas"
+  ],
+  "bindings": [
+    {
+      "path": "unity/Assets/Official/World/Map/10/map10.json",
+      "fields_sha256": "b09a687292dc5c53cb2803ada941650b5b5ca6854da82f169a12a25cf326ddbd"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/11/map11.json",
+      "fields_sha256": "e868ef5cf998abf2b976de16819a111a394a2273327cba3d57dddb19b10c9403"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/map12.json",
+      "fields_sha256": "064cc002beeb6b1a36fe33be6212ca4224009ff094dc26336cca2549b1d05982"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/map13.json",
+      "fields_sha256": "16b0d0807bf981e077437da25329c32c8509ecda9e6fd17f3d3ae8d9e43e96eb"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/map14.json",
+      "fields_sha256": "63d83e9b1f4aa3d10d40b580c4f191979d23b671b744e036cbafc7e61b7f3f48"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/15/map15.json",
+      "fields_sha256": "6ad7ca7adc1643ef19242c2c75bf0b692acb2c4df6c07c0c5632118de982bfe0"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/16/map16.json",
+      "fields_sha256": "582084bfdc356dfe1cb91eee4f21618179eb3e189dceb68a1b1a64c34604be43"
+    }
+  ],
+  "adapters": {
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/IMapCommonModules.cs": "b7ef44681a9416ad107cc5f9ac17dd39d7a23e5c0f703de7ee88b67c6f0fd055",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/MapModuleEntityKinds.cs": "0a76ea65f8a4e4461e1a33c30d8fab4a4edc3f223a50a877e5439d99fcf48099",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.CommonModules.cs": "0c3313068b97870758bed6d5b4208d0486e9d438d858ff910354942bfa7071fe",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineRegionPolicy.cs": "c4520f69e47e62de038e8b3cdcd561b4260093581fb2f2b5adfe3c057ca4d4e2",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineRegionsModule.Regions.cs": "98802dbf3c1bfd36c05f0300763b4c1afa70886fa8e899148b4bc11d258102de",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/MainlineMapMiniMapSnapshots.cs": "f92684a71348c8bfce55c41aa40147795f3cf2a0122c02dc201e3f1f3f315e77",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/MainlineMapEntityPresentation.cs": "a6c163592f0fa2078a589850e83540fc07f9004b9fcbcb9056684db2538c20b1",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/MainlineMapEntityRestore.cs": "a482143e24994a980946c40fc75b314ad7202d03844026cb2c29a24b85cf6d22",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.Gathering.cs": "d10a83939f862587fe77d0a04c26a5ff6194e05512c29f23ad06dbe2af10c096",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.GatheringDisplays.cs": "1d40d194a7aebe0a1303efc619f523741d2d39ec830c518a7dccf3da6e253f2f"
+  },
+  "native_adapters": {
+    "unity/Assets/Game/Runtime/Offline/World/NativeMap14SharedEntities/MainlineSharedWorld.cs": "663a533e8e716e693fbd0ae3ee0021ca9d98d9fb738b804dbe827ac7757747e8",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMap14SharedEntities/MainlineSharedWorld.Navigation.cs": "c9cc838fbfcd616929bdceb821be70294fe15e8bd6fca2babf478b107d1e6c3e",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMap14SharedEntities/MainlineSharedEntityCreation.cs": "370a8ff6e08c0ad017be90782ceca7e47a8f6ebca9be9601cec171fb124669af"
+  },
+  "scope": "Existing map definitions keep their original full payload and provenance. Only the listed public module fields are certified against the current source. Personal LimitLevel and AccessibleConditionId remain distinct from content Level/SubRank. Server-rank and release-time gates follow the existing offline policy. Public interaction ports borrow the existing scene, navigation, native UI and save transactions; this does not certify other historical runtime rules or complete unported maps."
+}

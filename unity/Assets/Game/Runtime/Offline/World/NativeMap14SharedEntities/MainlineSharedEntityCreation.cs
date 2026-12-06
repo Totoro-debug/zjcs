@@ -15,6 +15,8 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
         private readonly NativeMap14SharedRoot root;
         private readonly MainlineSharedMapConfiguration messages;
         private readonly MethodInfo getPlacementId;
+        private Func<int, int> regionStatus;
+        private Func<int, long> statusContainerId;
         public object LoEntityIds { get; }
 
         public MainlineSharedEntityCreation(NativeMap14SharedAssemblies shared,
@@ -33,6 +35,8 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
 
         public void Populate(Func<int, int> regionStatus, Func<int, long> statusContainerId = null)
         {
+            this.regionStatus = regionStatus;
+            this.statusContainerId = statusContainerId;
             foreach (DictionaryEntry region in (IDictionary)Get(data.Placement, "RegionInfos"))
             {
                 int status = regionStatus((int)region.Key);
@@ -50,7 +54,7 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
                 throw new InvalidOperationException("Original fresh map entity registration failed.");
         }
 
-        private object CreateSnapshot(object placement, int regionStatus, long? statusContainerId)
+        private object CreateSnapshot(object placement, int regionStatus, long? statusContainerId, int? replacementClass = null)
         {
             if (regionStatus < 0 || regionStatus > 2) throw new ArgumentOutOfRangeException(nameof(regionStatus));
             int placementId = (int)Get(placement, "LoEntityId");
@@ -59,13 +63,13 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
             var lo = Component(source, "LoEntityComponent");
             if (lo == null) throw new InvalidOperationException("Original placement spawn configuration is absent.");
             var info = Get(lo, "Info");
-            if (!(bool)placement.GetType().GetMethod("RegionStatusSupported").Invoke(placement, new[] { status })
+            if (!replacementClass.HasValue && (!(bool)placement.GetType().GetMethod("RegionStatusSupported").Invoke(placement, new[] { status })
                 || !(bool)info.GetType().GetMethod("RegionStatusSupported").Invoke(info, new[] { status })
-                || (bool)info.GetType().GetMethod("BlockDefaultSpawnInMap").Invoke(info, new[] { status }))
+                || (bool)info.GetType().GetMethod("BlockDefaultSpawnInMap").Invoke(info, new[] { status })))
                 return null;
 
             var container = root.Container;
-            int classId = (int)lo.GetType().GetMethod("GetDefSpawnEntityClassId").Invoke(lo, null);
+            int classId = replacementClass ?? (int)lo.GetType().GetMethod("GetDefSpawnEntityClassId").Invoke(lo, null);
             var entity = root.Instantiate(data.GetCommonPrefab(classId));
             // Register the complete initial state before the original container
             // performs its Awake-all, then Start-all passes.
@@ -100,6 +104,8 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
                 int id = (int)Get(placement, "LoEntityId");
                 var entity = CreateSnapshot(placement, status, containerId);
                 if (entity == null) continue;
+                if (states.TryGetValue(id, out var saved) && (int)Get(entity, "ClassId") != saved.EntityClassId)
+                    entity = CreateSnapshot(placement, status, containerId, saved.EntityClassId);
                 if (states.TryGetValue(id, out var state)) ApplyState(entity, state, false);
                 ApplyActivation(entity, id, player);
                 targets.Add(new KeyValuePair<int, object>(id, entity));
@@ -141,6 +147,9 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
         {
             if ((int)Get(entity, "ClassId") != state.EntityClassId)
                 throw new InvalidOperationException("Local and original placed entity classes differ.");
+            var entityLock = Component(entity, "EntityLockComponent");
+            if (entityLock != null && state.IsUnlocked.HasValue)
+                NativeMap14SharedPrefabs.Set(entityLock, "IsUnlocked", state.IsUnlocked.Value);
             var grid = Component(entity, "GridTransformComponent");
             if (grid != null)
             {
@@ -160,11 +169,72 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
         public void Synchronize(IReadOnlyDictionary<int, MainlineSharedEntityState> states, bool started)
         {
             if (states == null) throw new ArgumentNullException(nameof(states));
+            var existing = new HashSet<int>(((IDictionary)Get(root.Container, "EntityDict")).Values.Cast<object>()
+                .Select(value => GetPlacementId(Get(value, "Id"))));
+            foreach (DictionaryEntry region in (IDictionary)Get(data.Placement, "RegionInfos"))
+                foreach (object placement in (IEnumerable)region.Value)
+                {
+                    int id = (int)Get(placement, "LoEntityId");
+                    if (existing.Contains(id) || !states.TryGetValue(id, out var state) || !state.SpawnIfMissing) continue;
+                    int status = regionStatus((int)region.Key);
+                    var entity = CreateSnapshot(placement, status, statusContainerId?.Invoke(status), state.EntityClassId);
+                    ApplyState(entity, state, false);
+                    AddSnapshot(id, entity, started);
+                }
             foreach (object entity in ((IDictionary)Get(root.Container, "EntityDict")).Values.Cast<object>().ToArray())
             {
                 int placement = GetPlacementId(Get(entity, "Id"));
                 if (placement < 0 || !states.TryGetValue(placement, out var state)) continue;
-                ApplyState(entity, state, started);
+                if ((int)Get(entity, "ClassId") == state.EntityClassId) ApplyState(entity, state, started);
+                else Replace(placement, entity, state, started);
+            }
+        }
+
+        private void AddSnapshot(int placement, object entity, bool started)
+        {
+            if (started)
+            {
+                var message = Activator.CreateInstance(shared.CommonType("MapEntityAddMsg"));
+                NativeMap14SharedPrefabs.Set(message, "ContainerId", Get(Get(entity, "Id"), "ContainerId"));
+                NativeMap14SharedPrefabs.Set(message, "Entity", entity);
+                NativeMap14SharedPrefabs.Set(message, "LoEntityId", placement);
+                Message("MsgMapEntityAdd", message);
+            }
+            else
+            {
+                Register(placement, entity);
+                if (!(bool)root.Container.GetType().GetMethod("AddEntity").Invoke(root.Container, new[] { entity }))
+                    throw new InvalidOperationException("Original local refresh-group spawn registration failed.");
+            }
+        }
+
+        private void Replace(int placementId, object previous, MainlineSharedEntityState state, bool started)
+        {
+            var placement = ((IDictionary)Get(data.Placement, "RegionInfos")).Values.Cast<IEnumerable>()
+                .SelectMany(v => v.Cast<object>()).Single(v => (int)Get(v, "LoEntityId") == placementId);
+            var previousId = Get(previous, "Id");
+            long owner = (long)Get(previousId, "ContainerId");
+            var next = CreateSnapshot(placement, 0, owner, state.EntityClassId);
+            ApplyState(next, state, false);
+            if (started)
+            {
+                var remove = Activator.CreateInstance(shared.CommonType("MapEntityRemoveMsg"));
+                NativeMap14SharedPrefabs.Set(remove, "ContainerId", owner);
+                NativeMap14SharedPrefabs.Set(remove, "EntityId", previousId);
+                Message("MsgMapEntityRemove", remove);
+                var add = Activator.CreateInstance(shared.CommonType("MapEntityAddMsg"));
+                NativeMap14SharedPrefabs.Set(add, "ContainerId", owner);
+                NativeMap14SharedPrefabs.Set(add, "Entity", next);
+                NativeMap14SharedPrefabs.Set(add, "LoEntityId", placementId);
+                Message("MsgMapEntityAdd", add);
+            }
+            else
+            {
+                root.Container.GetType().GetMethod("RemoveEntity", new[] { shared.CommonType("EcEntityIdentifier") })
+                    .Invoke(root.Container, new[] { previousId });
+                Register(placementId, next);
+                if (!(bool)root.Container.GetType().GetMethod("AddEntity").Invoke(root.Container, new[] { next }))
+                    throw new InvalidOperationException("Original refreshed map entity registration failed.");
             }
         }
 

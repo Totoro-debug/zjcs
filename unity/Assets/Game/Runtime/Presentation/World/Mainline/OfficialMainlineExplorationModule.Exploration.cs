@@ -18,6 +18,18 @@ namespace Zjcs.Presentation.World
         {
             private OfflineWorldExplorationService explorationService;
             private long explorationRefreshAt;
+            private readonly Dictionary<int, OfficialWorldStageRule> generatedStages = new Dictionary<int, OfficialWorldStageRule>();
+
+            public IReadOnlyList<OfficialStageInteractionOffset> InteractionRange(Map10RuntimeEntity entity)
+            {
+                if (!generatedStages.TryGetValue(entity.EntityClassId, out var stage))
+                {
+                    var component = host.entityTemplates[entity.EntityClassId].Components.Single(v => v.Type == "WorldStageComponent");
+                    generatedStages.Add(entity.EntityClassId, stage = JsonUtility.FromJson<OfficialWorldStageRule>(component.Json));
+                }
+                return stage.InteractiveRange;
+            }
+
             public OfflineWorldExplorationService ExploreService => explorationService ??= new OfflineWorldExplorationService(host.progressionSave);
             public static long ExploreNow => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             private OfflineExploreContext ExploreContext()
@@ -130,7 +142,7 @@ namespace Zjcs.Presentation.World
             private void RefreshExploreHud()
             {
                 if (!host.MapProfile.HasNativeUi || host.NativeUi.Data == null || host.hud.ui == null) return;
-                bool visible = ExploreService.CanExplore(ExploreContext());
+                bool visible = SupportsExploration && ExploreService.CanExplore(ExploreContext());
                 foreach (var binding in host.NativeUi.Data.worldBindings.exploreButtons)
                 {
                     var source = host.NativeUi.Data.components.Single(v => v.panel == "WorldCanvas" && v.type == "WorldExploreBtn" && v.path == binding.path);
@@ -142,7 +154,7 @@ namespace Zjcs.Presentation.World
                     host.hud.ui.Find("WorldCanvas", Text(buttonFields, "BtnText")).GetComponent<TMP_Text>().text = binding.isOneTime ? text
                         : string.Format(System.Globalization.CultureInfo.CurrentCulture, text, ExploreService.MaxTimes(ExploreNow));
                     var button = host.hud.ui.Find("WorldCanvas", Text(buttonFields, "Btn")).GetComponent<Button>();
-                    button.onClick.RemoveAllListeners(); button.onClick.AddListener(() => ShowExploreConfirm(binding.isOneTime ? 1 : ExploreService.MaxTimes(ExploreNow)));
+                    button.onClick.RemoveAllListeners(); button.onClick.AddListener(() => TryOpenConfirmation(binding.isOneTime ? 1 : ExploreService.MaxTimes(ExploreNow)));
                 }
             }
         }

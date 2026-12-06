@@ -78,7 +78,7 @@ def render(page, map_id, regions, contents, products, access):
                          for identity, name in sorted(products[kind].items()))
         section.append(f"| {kind} | {names or '无（本图未配置对应采集点）'} |")
     if any(0 in values for values in products.values()):
-        section += ["", "青禾按官方实体名称记录；当前采集奖励条件未匹配初始岛，奖励产物仍待核实。"]
+        section += ["", "青禾按官方实体名称记录；当前官方采集奖励条件未匹配初始岛。已确认的单机特例：初始岛青禾使用森之国青禾奖励规则，产出青禾（8101），复用[地图公共采集模块](common-modules.md#采集物)。"]
     section = "\n".join(section) + "\n\n"
     if "## 地图专属采集物\n" in page:
         page = re.sub(r"^## 地图专属采集物\n.*?(?=^## |\Z)", lambda _: section, page, flags=re.M | re.S)

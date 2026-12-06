@@ -215,6 +215,8 @@ namespace Zjcs.Editor
             var viewType = editor.GetType("UnityEditor.GameView", true);
             foreach (EditorWindow old in Resources.FindObjectsOfTypeAll(viewType)) old.Close();
             var view = (EditorWindow)ScriptableObject.CreateInstance(viewType);
+            var behavior = viewType.GetProperty("enterPlayModeBehavior", flags);
+            behavior.SetValue(view, Enum.Parse(behavior.PropertyType, "PlayUnfocused"));
             var bounds = EditorGUIUtility.GetMainWindowPosition();
             view.titleContent = new GUIContent("Mainline map verification");
             view.position = new Rect(bounds.x + 40, bounds.y + 40, 540, 981);
@@ -230,7 +232,8 @@ namespace Zjcs.Editor
             containerType.GetMethod("Show", flags).Invoke(container, new[] {
                 Enum.Parse(editor.GetType("UnityEditor.ShowMode", true), "NormalWindow"),
                 (object)false, true, false });
-            viewType.GetProperty("selectedSizeIndex", flags).SetValue(view, selected);
+            SessionState.SetInt(Key + ".SizeIndex", selected);
+            PublishBackgroundViewport(view);
             view.Repaint();
         }
 
@@ -244,15 +247,57 @@ namespace Zjcs.Editor
         {
             EditorApplication.playModeStateChanged -= Changed;
             EditorApplication.playModeStateChanged += Changed;
+            EditorApplication.update -= RepaintBackgroundView;
+            EditorApplication.update += RepaintBackgroundView;
+        }
+
+        private static void PublishBackgroundViewport(EditorWindow view)
+        {
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance
+                | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+            var editor = typeof(EditorWindow).Assembly;
+            var playView = editor.GetType("UnityEditor.PlayModeView", true);
+            view.GetType().GetProperty("selectedSizeIndex", flags).SetValue(view, SessionState.GetInt(Key + ".SizeIndex", 0));
+            playView.GetProperty("targetSize", flags).SetValue(view, new Vector2(540, 960));
+            // Publish the logical rendering view; never send a focus event or
+            // activate its OS window. Domain reload can recreate a default view.
+            playView.GetField("s_LastFocused", flags | System.Reflection.BindingFlags.Static).SetValue(null, view);
+            var host = typeof(EditorWindow).GetField("m_Parent", flags).GetValue(view);
+            editor.GetType("UnityEditor.GUIView", true).GetMethod("SetAsLastPlayModeView", flags).Invoke(host, null);
+            typeof(Display).GetProperty("activeEditorGameViewTarget", flags | System.Reflection.BindingFlags.Static).SetValue(null, 0);
+            typeof(EditorWindow).GetMethod("SetMainPlayModeViewSize", flags).Invoke(view, new object[] { new Vector2(540, 960) });
+            typeof(EditorWindow).GetMethod("SetDisplayViewSize", flags).Invoke(view, new object[] { 0, new Vector2(540, 960) });
+            typeof(EditorWindow).GetMethod("SetPlayModeViewSize", flags).Invoke(view, new object[] { new Vector2(540, 960) });
+        }
+
+        private static void RepaintBackgroundView()
+        {
+            if (!EditorApplication.isPlaying) return;
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance
+                | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+            var viewType = typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView", true);
+            foreach (EditorWindow view in Resources.FindObjectsOfTypeAll(viewType))
+            {
+                PublishBackgroundViewport(view);
+                typeof(EditorWindow).GetMethod("RepaintImmediately", flags).Invoke(view, null);
+            }
         }
 
         private static void Changed(PlayModeStateChange state)
         {
+            if (state == PlayModeStateChange.EnteredPlayMode)
+            {
+                var viewType = typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView", true);
+                foreach (EditorWindow view in Resources.FindObjectsOfTypeAll(viewType)) PublishBackgroundViewport(view);
+                Debug.Log("MAP_VALIDATION_VIEWPORT " + Screen.width + "x" + Screen.height);
+                return;
+            }
             if (state != PlayModeStateChange.EnteredEditMode) return;
             string root = SessionState.GetString(Key, "");
             if (string.IsNullOrEmpty(root)) return;
             SessionState.EraseString(Key);
             EditorApplication.playModeStateChanged -= Changed;
+            EditorApplication.update -= RepaintBackgroundView;
             bool success = File.Exists(Path.Combine(root, "passed.txt")) && !File.Exists(Path.Combine(root, "failed.txt"));
             EditorApplication.Exit(success ? 0 : 1);
         }

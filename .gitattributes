@@ -587,3 +587,12 @@ assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json
 # Rebate native receipts identify exact serialized payload and importer bytes.
 unity/Assets/Game/Resources/HomeAirship/Rebate/** -text whitespace=cr-at-eol,-blank-at-eol
 unity/Assets/Official/Home/Airship/Rebate/** -text whitespace=cr-at-eol,-blank-at-eol
+
+# Gathering source receipts identify exact serialized asset and importer bytes.
+unity/Assets/Game/Resources/World/MapModules/** -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Game/Resources/World/MapModules.meta -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/World/Shared/GatheringCurrent/** -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/World/Shared/GatheringNativeCurrent/** -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/World/Shared/GatheringNativeCurrent/**/*.asset filter=lfs diff=lfs merge=lfs -text
+assets/reference/official-map/map-common-modules-source-manifest.json -text whitespace=cr-at-eol
+assets/reference/official-map/map-gathering*-source-manifest.json -text whitespace=cr-at-eol

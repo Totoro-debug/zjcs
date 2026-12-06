@@ -12,6 +12,10 @@ namespace Zjcs.Offline.Progression
         public int MapClassId, PlacementId, Generation, Attempt;
         public long AvailableAt;
         public string BattleEventId = string.Empty;
+        // Gathering keeps the committed refresh result in the same map receipt.
+        // Mining records retain the default zero class and no pending refresh.
+        public int EntityClassId, GridX, GridY;
+        public bool PendingRefresh;
     }
     [Serializable] public sealed class OfficialMapStaminaData
     {

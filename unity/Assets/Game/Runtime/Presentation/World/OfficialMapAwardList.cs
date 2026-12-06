@@ -17,6 +17,7 @@ namespace Zjcs.Presentation.World
         private OfficialMap11UiData data;
         private OfficialMap11UiAssets assets;
         private string uiRoot;
+        private OfficialMapGatheringUiAssets gatheringItems;
         private Transform slot;
         private GameObject context;
         private float elapsed, interval, closeDelay;
@@ -69,18 +70,23 @@ namespace Zjcs.Presentation.World
                 var item = new OfficialMap11WitchWindow("AwardListPanelItem", slot, data, uiRoot);
                 var fields = item.Source("AwardListPanelItem").fields;
                 item.State(item.Source("AwardListPanelItem"), 0);
-                int qualityId = assets.ItemQualityId(award.Key);
+                gatheringItems ??= OfficialMapGatheringUiAssets.Load();
+                int gathering = gatheringItems.Index(award.Key);
+                int qualityId = gathering >= 0 ? gatheringItems.qualityIds[gathering] : assets.ItemQualityId(award.Key);
                 var light = item.Find(fields.mLightImage).GetComponent<Image>();
                 light.gameObject.SetActive(qualityId >= 4);
                 if (qualityId >= 4) light.sprite = assets.AwardLight(qualityId);
-                string name = data.texts.Single(v => v.key == "item_" + award.Key + "_name").value;
+                string name = gathering >= 0 ? gatheringItems.itemNames[gathering]
+                    : data.texts.Single(v => v.key == "item_" + award.Key + "_name").value;
                 item.SetText(fields.mItemNameText, award.Value > 1
                     ? string.Format(CultureInfo.CurrentCulture, item.Text("ui_award_list_tip"), name, OfficialPropFormat.Compact(award.Value)) : name);
                 var wrapper = new OfficialMap11WitchWindow("ItemAwardIcon", item.Find(fields.mSlot), data, uiRoot);
                 wrapper.State(wrapper.Source("ItemAwardIcon"), 0);
-                var icon = Instantiate(Resources.Load<GameObject>(uiRoot + assets.ItemTemplate(award.Key)),
+                string template = gathering >= 0 ? gatheringItems.itemTemplates[gathering] : assets.ItemTemplate(award.Key);
+                var icon = Instantiate(Resources.Load<GameObject>(uiRoot + template),
                     wrapper.Find(wrapper.Source("ItemAwardIcon").fields.Anchor), false).GetComponent<WorldItemIcon>();
-                icon.Init(assets.Item(award.Key), assets.ItemQuality(award.Key), string.Empty);
+                icon.Init(gathering >= 0 ? gatheringItems.itemSprites[gathering] : assets.Item(award.Key),
+                    gathering >= 0 ? gatheringItems.qualitySprites[gathering] : assets.ItemQuality(award.Key), string.Empty);
                 icon.myTextGo.SetActive(false);
                 if (icon.BottomGo != null) icon.BottomGo.SetActive(false);
                 var animation = item.Root.GetComponent<WorldAwardAnimationEvents>();

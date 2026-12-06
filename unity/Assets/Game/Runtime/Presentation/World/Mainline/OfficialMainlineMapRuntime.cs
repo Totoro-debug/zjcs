@@ -203,7 +203,7 @@ namespace Zjcs.Presentation.World
         {
             if (!CanRequestMapNavigation
                 || !mapEntities.TryGetValue(placementId, out Map10RuntimeEntity entity)) return false;
-            return navigation.StartMovement(entity.Grid, entity);
+            return navigation.TryInteractEntity(entity);
         }
 
         private bool CanRequestMapNavigation => IsOpen && battleController == null
@@ -455,6 +455,7 @@ namespace Zjcs.Presentation.World
             ValidateBattleEntityStageBindings();
             ValidateEntityLockGroups();
             InitializePuzzles();
+            RestoreGatherables();
             statues.RecoverWitchStates();
             statues.RecoverHeroStates();
             // Entity templates and local puzzle/statue states are now restored.

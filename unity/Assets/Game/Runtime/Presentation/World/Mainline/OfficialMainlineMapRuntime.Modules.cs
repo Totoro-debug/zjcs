@@ -27,11 +27,18 @@ namespace Zjcs.Presentation.World
             stamina = new OfficialMainlineStaminaModule(this);
             exploration = new OfficialMainlineExplorationModule(this);
             miniMap = new OfficialMainlineMiniMapModule(this);
+            InitializeCommonEntityModules();
         }
 
+        private Func<Vector2?> injectedPointerPressProvider;
         public Func<Vector2?> PointerPressProvider
         {
-            set { InitializeModules(); navigation.PointerPressProvider = value; }
+            set
+            {
+                InitializeModules();
+                injectedPointerPressProvider = value;
+                if (nativeWorldCamera == null) navigation.PointerPressProvider = value;
+            }
         }
 
         // Nesting keeps the map host's state private while the modules own their

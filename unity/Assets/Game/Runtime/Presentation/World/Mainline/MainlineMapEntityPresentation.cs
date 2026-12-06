@@ -18,6 +18,8 @@ namespace Zjcs.Presentation.World
         private readonly IReadOnlyDictionary<int, Map10RuntimeLogicTag> tags;
         private readonly Func<int, bool> accessible;
         private readonly long now;
+        private static Dictionary<int, OfficialMapGatheringMapStatus> gatheringStatuses;
+        private readonly OfficialMapGatheringMapStatus gatheringStatus;
 
         internal MainlineMapEntityPresentation(OfficialMapDefinition definition, OfficialMainlineMapProfile map,
             Map10LocalSave local, OfflineMainlineSave profile,
@@ -30,9 +32,20 @@ namespace Zjcs.Presentation.World
             this.tags = tags;
             this.accessible = accessible;
             this.now = now;
+            if (definition.Entities.Any(v => MapModuleEntityKinds.IsGatherable(v.TypeId)))
+            {
+                gatheringStatuses ??= OfficialMapGatheringCatalog.Load().Data.maps.ToDictionary(v => v.ClassId);
+                gatheringStatus = gatheringStatuses[map.MapClassId];
+            }
         }
 
         internal bool IsPublic(int region) => IsPublic(profile, map.MapClassId, region);
+        internal bool IsGatheringPublic(int region)
+        {
+            bool requested = IsPublic(region);
+            return (requested ? gatheringStatus.SupportMapPublicRegion : gatheringStatus.SupportMapPrivateRegion)
+                ? requested : gatheringStatus.IsDefaultPublicMap;
+        }
 
         internal static bool IsPublic(OfflineMainlineSave profile, int mapClassId, int region) =>
             profile.World.ActivatedGoddessRegions.Any(value => value.MapClassId == mapClassId && value.Region == region);
@@ -61,13 +74,22 @@ namespace Zjcs.Presentation.World
             if (goddess && IsPublic(entity.Region)) state = 1;
             if (entity.TypeId == 223)
                 state = HeroState(profile, map.MapClassId, entity.PlacementId, IsPublic(entity.Region));
-            if (entity.EntityClassId == 5011 || entity.EntityClassId == 8011
-                || entity.EntityClassId == 8021 || entity.EntityClassId == 8026)
+            bool gathering = MapModuleEntityKinds.IsGatherable(entity.TypeId);
+            if (MapModuleEntityKinds.UsesStamina(entity.EntityClassId) || gathering)
             {
                 var placement = definition.Entities.Single(value => value.Id == entity.PlacementId);
-                bool[] flags = IsPublic(entity.Region) ? placement.Public : placement.Private;
-                spawned = flags != null && flags.Length > 0 && flags[0]
-                    && OfflineMapStaminaService.Available(profile, map.MapClassId, entity.PlacementId, now);
+                bool publicState = IsPublic(entity.Region);
+                if (gathering) publicState = IsGatheringPublic(entity.Region);
+                bool[] flags = publicState ? placement.Public : placement.Private;
+                bool supported = flags != null && flags.Length > 0 && flags[0];
+                if (gathering && placement.Refresh == 0) spawned &= supported;
+                else spawned = supported
+                    && OfflineMapStaminaService.Available(profile, map.MapClassId, entity.PlacementId, now)
+                    && (!MapModuleEntityKinds.IsGatherable(entity.TypeId) || !profile.World.MapInteractions.Any(value =>
+                        value.MapClassId == map.MapClassId && value.PlacementId == entity.PlacementId && value.PendingRefresh));
+                if (gathering && placement.Refresh > 0 && flags?.Length > 1 && flags[1]
+                    && !profile.World.MapInteractions.Any(value => value.MapClassId == map.MapClassId && value.PlacementId == entity.PlacementId))
+                    spawned = false;
             }
             bool stele = map.MapClassId == 12 && entity.TypeId == 218
                 && (entity.EntityClassId == 6650 || entity.EntityClassId == 6655);

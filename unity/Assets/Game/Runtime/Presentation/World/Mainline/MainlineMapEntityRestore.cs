@@ -109,6 +109,29 @@ namespace Zjcs.Presentation.World
             return puzzleEntityIds;
         }
 
+        internal static void RecoverGatherables(int map, OfficialMapGatheringCatalog catalog, Map10LocalSave localSave, OfflineMainlineSave profile)
+        {
+            localSave.completedEntityPlacements = localSave.completedEntityPlacements.Concat(catalog.Data.sites
+                .Where(v => v.MapClassId == map && v.RefreshInterval == 0 && profile.World.CompletedEntityTags.Contains(
+                    OfficialMapGatheringCatalog.CompletionTag(map, v.PlacementId)))
+                .Select(v => v.PlacementId)).Distinct().ToArray();
+        }
+
+        internal static void RestoreGatherable(Entity entity, OfficialMapGatheringCatalog catalog, int map, OfflineMainlineSave profile)
+        {
+            var state = profile.World.MapInteractions.SingleOrDefault(v => v.MapClassId == map && v.PlacementId == entity.PlacementId);
+            if (state == null || state.EntityClassId == 0) return;
+            var site = catalog.Find(map, entity.PlacementId);
+            if (site == null || site.RefreshInterval <= 0 || state.EntityClassId != site.EntityClassId
+                && !catalog.Group(site.RefreshGroup).EntityIds.Contains(state.EntityClassId))
+                throw new InvalidDataException("Saved gathering variant is outside its official refresh group.");
+            var template = catalog.Template(map, state.EntityClassId);
+            entity.EntityClassId = template.EntityClassId;
+            entity.TypeId = template.TypeId;
+            entity.ModelPath = template.ModelPath;
+            entity.Grid = new MapGridPoint(state.GridX, state.GridY);
+        }
+
         internal static void RecoverChests(OfficialMap12ChestCatalog map12Chests, Map10LocalSave localSave, OfflineMainlineSave profile)
         {
             localSave.completedEntityPlacements = localSave.completedEntityPlacements.Concat(map12Chests.Data.chests

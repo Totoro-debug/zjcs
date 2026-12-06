@@ -69,6 +69,10 @@ namespace Zjcs.Presentation.World
                     entities.Add(entity.PlacementId, new Entity(new OfficialMap10EntityInfo(
                         MainlineMapEntityRestore.ExploreRecord(catalog, entity))));
             }
+            var gathering = OfficialMapGatheringCatalog.Load();
+            MainlineMapEntityRestore.RecoverGatherables(mapClassId, gathering, local, progress.Save);
+            foreach (var entity in entities.Values.Where(v => MapModuleEntityKinds.IsGatherable(v.TypeId)))
+                MainlineMapEntityRestore.RestoreGatherable(entity, gathering, mapClassId, progress.Save);
             var explored = new HashSet<int>(local.exploredEntityPlacements);
             if (explored.Any(id => !entities.ContainsKey(id)))
                 throw new InvalidDataException("Saved exploration references another map's entity placement.");
@@ -84,7 +88,7 @@ namespace Zjcs.Presentation.World
                 throw new InvalidDataException("The visited map has no saved exploration visibility.");
             var policy = new OfficialMainlineRegionPolicy(definition, map);
             var presentation = new MainlineMapEntityPresentation(definition, map, local, progress.Save, tags,
-                region => policy.IsAccessible(region, restoredPoints,
+                region => policy.IsEnterable(region, progress.Save.Player.Level, restoredPoints,
                     key => Math.Max(local.storyPlayCounts.FirstOrDefault(value => value.key == key)?.count ?? 0,
                         progress.StoryCount(key)), progress.StoryStatus,
                     tag => progress.Save.World.CompletedEntityTags.Contains(tag)

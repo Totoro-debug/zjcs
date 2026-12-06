@@ -49,7 +49,8 @@ namespace Zjcs.Presentation.World
                 new HomeCamera.IgnoreUIZoomBeginOperation { EventSystemManager = events }
             });
             nativeWorldCameraInput.HookOnInput<HomeCamera.OnIgnoreUIClickResult>(OnNativeWorldClick);
-            this.navigation.PointerPressProvider = () => nativeWorldPointerClick;
+            this.navigation.PointerPressProvider = () => injectedPointerPressProvider != null
+                ? injectedPointerPressProvider() : nativeWorldPointerClick;
             nativeStoryClickBlock = new NativeCamera.StoryPlayEnvClickBlock { InputOperationModule = nativeWorldCameraInput };
             nativeStoryClickBlock.Initialize();
             OfflineBattleWwiseRuntime.EnsureInitialized();

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -101,15 +102,17 @@ namespace Zjcs.Presentation.World
             if (ContainsGridInput != null)
             {
                 foreach (OfficialMap10EntityInfo info in entityInfos)
-                    if (entityObjects[info.PlacementId].activeInHierarchy && ContainsGridInput(info.PlacementId, world))
+                    if (info.PlacementId < 1000000000 && entityObjects[info.PlacementId].activeInHierarchy && ContainsGridInput(info.PlacementId, world))
                     {
                         EntitySelected?.Invoke(info);
                         return true;
                     }
-                return false;
             }
             foreach (KeyValuePair<Collider2D, OfficialMap10EntityInfo> target in hitTargets)
-                if (target.Key != null && target.Key.OverlapPoint(world))
+                // Generated exploration entities are absent from the static puzzle
+                // session. Their mounted original display owns their pointer body.
+                if ((ContainsGridInput == null || target.Value.PlacementId >= 1000000000)
+                    && target.Key != null && target.Key.OverlapPoint(world))
                 {
                     EntitySelected?.Invoke(target.Value);
                     return true;
@@ -216,10 +219,20 @@ namespace Zjcs.Presentation.World
 
         internal OfficialMap10EntityInfo SpawnRuntimeEntity(EntityRecord record)
         {
-            if (record.placementId <= 0 || models.ContainsKey(record.modelPath) == false)
+            if (record.placementId <= 0 || !models.ContainsKey(record.modelPath)
+                && (!MapModuleEntityKinds.IsGatherable(record.typeId) || NativeVisualFactory == null))
                 throw new InvalidDataException("Original dynamic map entity model is unbound: " + record.modelPath);
             CreateEntity(record, mapOrigin);
             return entityInfos[entityInfos.Count - 1];
+        }
+
+        internal void ReplaceRuntimeEntity(int placement, int entityClass, int type, string model, MapGridPoint grid)
+        {
+            var record = entityInfos.Single(v => v.PlacementId == placement).CopyRecord();
+            record.entityClassId = entityClass; record.typeId = type; record.modelPath = model;
+            record.grid = new[] { grid.X, grid.Y }; record.state = 0;
+            RemoveRuntimeEntity(placement);
+            SpawnRuntimeEntity(record);
         }
 
         internal void RemoveRuntimeEntity(int placement)
@@ -672,6 +685,9 @@ namespace Zjcs.Presentation.World
 
     public sealed class OfficialMap10EntityInfo
     {
+        private readonly OfficialMap10EntityView.EntityRecord source;
+        internal OfficialMap10EntityView.EntityRecord CopyRecord() =>
+            JsonUtility.FromJson<OfficialMap10EntityView.EntityRecord>(JsonUtility.ToJson(source));
         public int PlacementId { get; }
         public int EntityClassId { get; }
         public int TypeId { get; }
@@ -698,6 +714,7 @@ namespace Zjcs.Presentation.World
 
         internal OfficialMap10EntityInfo(OfficialMap10EntityView.EntityRecord record)
         {
+            source = record;
             PlacementId = record.placementId;
             EntityClassId = record.entityClassId;
             TypeId = record.typeId;

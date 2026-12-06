@@ -16,8 +16,7 @@ namespace Zjcs.Presentation.World
             private long staminaRefreshAt;
             private OfficialMapAwardList mapAwardList;
             public OfflineMapStaminaService Stamina => staminaService ??= new OfflineMapStaminaService(host.progressionSave);
-            public static bool IsStaminaPoint(Map10RuntimeEntity entity) => entity.EntityClassId == 8011
-                || entity.EntityClassId == 8021 || entity.EntityClassId == 8026 || entity.EntityClassId == 5011;
+            public static bool IsStaminaPoint(Map10RuntimeEntity entity) => MapModuleEntityKinds.UsesStamina(entity.EntityClassId);
             public OfficialMapEntityPlacement StaminaPlacement(Map10RuntimeEntity entity) =>
                 host.session.Definition.Entities.Single(value => value.Id == entity.PlacementId);
             public Dictionary<int, long> StaminaCosts(Map10RuntimeEntity entity)
@@ -74,8 +73,10 @@ namespace Zjcs.Presentation.World
             public void ShowStaminaAward(IReadOnlyDictionary<int, long> awards)
             {
                 if (awards.Count == 0) return;
-                host.NativeUi.Text("ui_award_list_tip");
-                if (mapAwardList == null) mapAwardList = OfficialMapAwardList.Create(host.uiParent, host.NativeUi.Data, host.MapProfile.NativeUiRoot);
+                var profile = host.MapProfile.HasNativeUi ? host.MapProfile : OfficialMainlineMapProfile.Get(11);
+                var ui = host.MapProfile.HasNativeUi ? host.NativeUi : new OfficialMainlineUiCatalog(profile);
+                ui.Text("ui_award_list_tip");
+                if (mapAwardList == null) mapAwardList = OfficialMapAwardList.Create(host.uiParent, ui.Data, profile.NativeUiRoot);
                 mapAwardList.Enqueue(awards);
             }
             public void FinishStaminaBattle(Map10RuntimeEntity entity, bool won)
@@ -95,7 +96,8 @@ namespace Zjcs.Presentation.World
                 long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
                 if (now <= staminaRefreshAt || host.entityView == null) return;
                 staminaRefreshAt = now;
-                if (host.mapEntities.Values.Any(IsStaminaPoint)) host.RefreshEntityActivity();
+                host.RefreshGatherables(now);
+                if (host.mapEntities.Values.Any(entity => IsStaminaPoint(entity) || MapModuleEntityKinds.IsGatherable(entity.TypeId))) host.RefreshEntityActivity();
             }
         }
     }

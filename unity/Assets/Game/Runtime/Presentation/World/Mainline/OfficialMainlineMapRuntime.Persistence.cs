@@ -40,6 +40,7 @@ namespace Zjcs.Presentation.World
                     host.localSave = new Map10LocalSave { slotId = host.slotId, gridX = 24, gridY = 23 };
                     MainlineMapLocalSaveFile.Normalize(host.localSave);
                 }
+                MainlineMapEntityRestore.RecoverGatherables(host.mapClassId, host.GatheringCatalog, host.localSave, host.progressionSave.Save);
                 RecoverMapCompletions();
             }
 

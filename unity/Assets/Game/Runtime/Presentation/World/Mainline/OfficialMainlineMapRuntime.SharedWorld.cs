@@ -48,6 +48,9 @@ namespace Zjcs.Presentation.World
 
         private IEnumerator LoadMainlineSharedWorld()
         {
+            // Cached native loads may complete synchronously. Let StartCoroutine
+            // publish its handle before this iterator can clear it in finally.
+            yield return null;
             bool completed = false;
             try
             {
@@ -66,6 +69,7 @@ namespace Zjcs.Presentation.World
                 BindOpeningIslandCamera();
                 while (nativeWorldCamera != null && !nativeWorldCamera.IsReady) yield return null;
                 fastKillRadar = new MainlineFastKillRadar(this);
+                RefreshGatheringDisplays();
                 mapLifecycle.EntryReady(MapEntryPhase.SharedWorldReady);
                 completed = true;
             }
@@ -91,7 +95,8 @@ namespace Zjcs.Presentation.World
                     var entity = pair.Value;
                     var state = ReadLiveEntityPresentation(presentation, entity, out var waterState);
                     var grid = waterState?.Grid ?? entity.Grid;
-                    return new MainlineSharedEntityState(entity.EntityClassId, state.State, grid.X, grid.Y);
+                    return new MainlineSharedEntityState(entity.EntityClassId, state.State, grid.X, grid.Y,
+                        MapModuleEntityKinds.IsGatherable(entity.TypeId) && state.Active, !IsEntityLocked(entity));
                 });
             if (mainlineSharedState != null)
                 mainlineSharedState.Publish(progressionSave.Save, states, regions.regionPoints, OriginalRegionStatus,
@@ -100,6 +105,7 @@ namespace Zjcs.Presentation.World
 
         private void DisposeMainlineSharedWorld()
         {
+            DisposeGatheringDisplays();
             fastKillRadar?.Dispose(); fastKillRadar = null;
             var loading = mainlineSharedLoading;
             mainlineSharedLoading = null;

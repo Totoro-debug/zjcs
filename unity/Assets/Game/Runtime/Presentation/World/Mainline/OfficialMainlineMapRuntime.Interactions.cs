@@ -81,6 +81,7 @@ namespace Zjcs.Presentation.World
                     Host.hud.ShowOfficialNotice("前方有魔物阻挡");
                     return;
                 }
+                if (Host.TryCollectGatherable(entity)) return;
                 if (TryAfterLockCheck(entity)) return;
                 if (Host.puzzleModule.TryUseStageSwitch(entity)) return;
                 if (TryAfterStageSwitch(entity)) return;

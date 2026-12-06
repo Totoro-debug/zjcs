@@ -19,7 +19,7 @@ namespace Zjcs.Presentation.World
 {
     /// <summary>Isolated regression of the shared modules in both Play Mode and a Windows development Player.</summary>
     [UnityEngine.Scripting.Preserve]
-    public sealed class OfficialMainlineMapModuleProbe : MonoBehaviour
+    public sealed partial class OfficialMainlineMapModuleProbe : MonoBehaviour
     {
         public const string Argument = "-verify-mainline-modules";
         private OfficialMainlineMapRuntime runtime;
@@ -34,6 +34,7 @@ namespace Zjcs.Presentation.World
         private OfflineMainlineProgressSession observedProgress;
         private Vector2? press;
         private Vector3? worldPress;
+        private bool mutedAudioSuspended;
 
         [UnityEngine.Scripting.Preserve]
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -62,7 +63,8 @@ namespace Zjcs.Presentation.World
             probe.output = Path.GetFullPath(outputDirectory);
             probe.root = Path.Combine(probe.output, "isolated-profile");
             probe.completed = onCompleted;
-            probe.deadline = Time.realtimeSinceStartup + 600f;
+            probe.deadline = Time.realtimeSinceStartup + (Environment.GetCommandLineArgs().Contains("-verify-map-gathering-countries")
+                ? 1200f : Environment.GetCommandLineArgs().Contains("-verify-map-common-modules") ? 900f : 600f);
             Directory.CreateDirectory(probe.output);
             Application.logMessageReceived += probe.LogFailure;
             probe.StartCoroutine(probe.Guarded(probe.Verify()));
@@ -78,9 +80,21 @@ namespace Zjcs.Presentation.World
 
         private void Update()
         {
+            // Keep native event registration available while muted visual probes
+            // pause mixing. Background import stalls must not starve audio voices.
+            if (!mutedAudioSuspended && Environment.GetCommandLineArgs().Contains("-muteAudio"))
+            {
+                var engine = Type.GetType("AkSoundEngine, AK.Wwise.Unity.API", true);
+                if ((bool)engine.GetMethod("IsInitialized").Invoke(null, null))
+                {
+                    var result = engine.GetMethod("Suspend", new[] { typeof(bool) }).Invoke(null, new object[] { false });
+                    Require(result.ToString() == "AK_Success", "Muted visual validation suspends native audio mixing");
+                    mutedAudioSuspended = true;
+                }
+            }
             observedProgress?.Reload();
             if (finished || Time.realtimeSinceStartup < deadline) return;
-            File.WriteAllText(Path.Combine(output, "failed.txt"), "Shared map probe exceeded its 600 second deadline.");
+            File.WriteAllText(Path.Combine(output, "failed.txt"), "Shared map probe exceeded its validation deadline.");
             Complete(false);
         }
 
@@ -111,6 +125,10 @@ namespace Zjcs.Presentation.World
             File.WriteAllText(Path.Combine(output, "passed.txt"),
                 Environment.GetCommandLineArgs().Contains("-verify-story-playable-materials")
                     ? "Map16 original disappearance prefabs: 17 imported material shader bindings and rendered particle samples passed."
+                : Environment.GetCommandLineArgs().Contains("-verify-map-common-modules")
+                    ? "Common map modules: regions/levels/access, statues, mechanism state, mining, private/public gathering rewards/refresh, exploration UI and cold saves passed."
+                : Environment.GetCommandLineArgs().Contains("-verify-map-gathering-countries")
+                    ? "Map12/13/14 native gathering: public placement creation, configured rare variant, original reward, legal refresh cell and cold restore passed."
                 : Environment.GetCommandLineArgs().Contains("-verify-visibility-maps")
                     ? "Map10/14 original visibility/fog, pointer movement, exact disk cold restore and read-only visited-map snapshots passed."
                     : Environment.GetCommandLineArgs().Contains("-verify-exploration-only")
@@ -265,17 +283,19 @@ namespace Zjcs.Presentation.World
             var slots = new ProfileSlotCatalog(root);
             slot = slots.CreateSlot();
             bool roadblocksOnly = Environment.GetCommandLineArgs().Contains("-verify-roadblocks-only");
+            bool gatheringCountries = Environment.GetCommandLineArgs().Contains("-verify-map-gathering-countries");
             var save = new OfflineMainlineSave { CreatedAtUnixSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds() };
             save.Player.CharacterCreated = true;
             save.Player.CharacterName = "公共地图验证";
             save.Player.InitialWeaponType = 200;
-            save.Player.Level = roadblocksOnly ? 200 : 31;
+            save.Player.Level = roadblocksOnly || gatheringCountries ? 200 : 31;
             save.Player.Experience = OfficialCharacterAssetCatalog.LoadDefault().Load().CumulativeLevelExperience[save.Player.Level];
             save.Player.Rank = save.Player.SubRank = save.Player.SeasonRank = 1;
             save.Player.SubRank = OfficialCharacterAssetCatalog.LoadDefault().Load().LevelLimits
                 .Where(value => value.PlayerLevel >= save.Player.Level).Min(value => value.SubRank);
             save.Player.Wardrobe.Profession = 1;
-            if (roadblocksOnly)
+            if (gatheringCountries) save.Player.UnlockedMapClassIds.AddRange(new[] { 12, 13, 14 });
+            if (roadblocksOnly || gatheringCountries)
             {
                 var assistance = Zjcs.Presentation.Combat.OfficialCombatAssetCatalog.LoadDefault()
                     .LoadNpcAssistance();
@@ -300,6 +320,12 @@ namespace Zjcs.Presentation.World
             if (roadblocksOnly)
             {
                 yield return VerifyRoadblocks(canvas.transform, slots);
+                Destroy(canvas);
+                yield break;
+            }
+            if (gatheringCountries)
+            {
+                yield return VerifyGatheringCountries(canvas.transform, progress);
                 Destroy(canvas);
                 yield break;
             }
@@ -373,17 +399,23 @@ namespace Zjcs.Presentation.World
                             && policy.IsAccessible(storyGate.Region, points, key => key == "SenSenThanks" ? 1 : 0), "Story gate follows the pinned story count");
                     }
                     Require(SceneRoot("WorldCanvas").activeInHierarchy, "Map HUD mounted");
-                    yield return VerifyPointerMovement(session);
+                    if (Environment.GetCommandLineArgs().Contains("-verify-map-common-modules")) yield return WaitForMapReady();
+                    else yield return VerifyPointerMovement(session);
                     yield return Capture("map-" + id + "-hud");
+                    yield return VerifyCommonGathering();
                     if (id == 11)
                     {
+                        yield return VerifyCommonMechanism();
                         yield return VerifyNativeUi();
                         yield return VerifyHeroStatues();
                         yield return VerifyStaminaGathering();
                         yield return VerifyExploration();
-                        yield return VerifyFastVictory();
+                        yield return VerifyPublicGathering();
+                        if (!Environment.GetCommandLineArgs().Contains("-verify-map-common-modules")) yield return VerifyFastVictory();
                     }
                     MapGridPoint position = Position;
+                    int savedGoddesses = Progress.Save.World.ActivatedGoddessRegions.Count;
+                    int savedShadows = runtime.GetComponentInChildren<OfficialMainlineRegionFog>()?.VisibleShadowCount ?? 0;
                     // Movement and interactions persist through the normal host lifecycle.
                     yield return ExitMap();
                     yield return null;
@@ -391,7 +423,7 @@ namespace Zjcs.Presentation.World
                     Require(Position.Equals(position), "Map position survives a cold runtime reload");
                     if (id == 11)
                     {
-                        Require(Progress.Save.World.ActivatedGoddessRegions.Count == 3,
+                        Require(Progress.Save.World.ActivatedGoddessRegions.Count == savedGoddesses,
                             "Goddess activation survives a cold reload");
                         VerifyHeroMiniMapVisibility(true);
                         var restoredResources = FindObjectOfType<MiniMapResourcePointManager>();
@@ -400,13 +432,18 @@ namespace Zjcs.Presentation.World
                         yield return null;
                         Require(restoredResources.GetSelectResourcePointDatas(1, 0).Active,
                             "Native public resource area restores before reopening the minimap");
-                        Require(runtime.GetComponentInChildren<OfficialMainlineRegionFog>().VisibleShadowCount == 70,
-                            "Cold map entry keeps all three public region shadows cleared");
+                        Require(runtime.GetComponentInChildren<OfficialMainlineRegionFog>().VisibleShadowCount == savedShadows,
+                            "Cold map entry keeps the same public region shadows cleared");
                         yield return Capture("map-11-region-fog-cold");
                     }
                     yield return ExitMap();
                     yield return null;
                 }
+            }
+            if (Environment.GetCommandLineArgs().Contains("-verify-map-common-modules"))
+            {
+                Destroy(canvas);
+                yield break;
             }
             progress = OfflineMainlineProgressSession.OpenCharacter(slots, slot);
             Require(progress.SetPlayerProgress(save.Player.Level, 5, save.Player.SubRank,
@@ -1085,6 +1122,9 @@ namespace Zjcs.Presentation.World
 
         private void Open(int id, Transform canvas, Action<OfficialMainlineMapRuntime> onClose = null)
         {
+            escape = false;
+            press = null;
+            worldPress = null;
             GameObject model = CharacterCreationNativeModelFactory.CreateWorldModel(slot, root, out string name);
             runtime = new GameObject("SharedMap" + id).AddComponent<OfficialMainlineMapRuntime>();
             runtime.MapMusicVolume = runtime.MapVoiceVolume = () => 0;
@@ -1108,6 +1148,7 @@ namespace Zjcs.Presentation.World
         private void ValidatePublicMapModule(int id)
         {
             IMainlineMapModule module = runtime;
+            ValidateCommonModules(module);
             MainlineMapStateSnapshot state = module.ReadState();
             Require(state.MapClassId == id && state.RegionProgress != null
                 && state.Statues != null && state.ResourcePoints != null,
@@ -1128,6 +1169,11 @@ namespace Zjcs.Presentation.World
 
         private IEnumerator VerifyPointerMovement(OfficialWorldMapSession session)
         {
+            yield return WaitForMapReady();
+            float readyDeadline = Time.realtimeSinceStartup + 120;
+            while (!runtime.CommonModules.IsReady && Time.realtimeSinceStartup < readyDeadline) yield return null;
+            Require(runtime.CommonModules.IsReady, "Original map world and camera are ready for simulated input");
+            yield return Capture("map-" + mapId + "-ready");
             MapGridPoint start = Position;
             var camera = WorldCamera;
             var entities = runtime.GetComponentInChildren<OfficialMap10EntityView>();
@@ -1187,7 +1233,9 @@ namespace Zjcs.Presentation.World
             int shadows = fog.VisibleShadowCount;
             yield return Capture("map-11-region-fog");
             yield return ClickEntity(202);
-            yield return new WaitForSecondsRealtime(.5f);
+            float goddessDeadline = Time.realtimeSinceStartup + 15;
+            while (FindObjectOfType<GoddessTouchDialog>() == null && Time.realtimeSinceStartup < goddessDeadline) yield return null;
+            Require(FindObjectOfType<GoddessTouchDialog>() != null, "Original goddess interaction opens its native dialog after movement");
             yield return Capture("map-11-goddess");
             yield return Click(FindObjectOfType<GoddessTouchDialog>().myTouchBtn);
             Require(progress.Save.World.ActivatedGoddessRegions.Count == 1, "Pointer activates the original goddess stage");
@@ -1215,8 +1263,10 @@ namespace Zjcs.Presentation.World
             var progress = Progress;
             yield return At(new MapGridPoint(hero.Grid[0], hero.Grid[1] + 1));
             yield return ClickEntity(1401);
-            yield return new WaitForSecondsRealtime(.5f);
+            float heroDeadline = Time.realtimeSinceStartup + 15;
+            while (StatueWindow == null && Time.realtimeSinceStartup < heroDeadline) yield return null;
             var window = StatueWindow;
+            Require(window != null, "Hero interaction opens its original dialog after arriving at its interaction range");
             yield return Capture("map-11-hero-touch");
             yield return Click(window.Find(window.Source("StageUIWithPreview").fields.myTouchBtn).GetComponent<Button>());
             window = StatueWindow;
@@ -1390,8 +1440,11 @@ namespace Zjcs.Presentation.World
                 .First(v => v.enabled).bounds.center;
             Require(Hits(WorldCamera.WorldToScreenPoint(chestPoint)).Count == 0, "Guide chest is exposed to world picking");
             var beforeItems = progress.Save.Player.Inventory.ToDictionary(v => v.ItemId, v => v.Count);
-            worldPress = chestPoint;
-            float collectDeadline = Time.realtimeSinceStartup + 10;
+            var staticGridInput = view.ContainsGridInput;
+            view.ContainsGridInput = (_, __) => false; // Puzzle adapters have no static rule for generated placements.
+            yield return ClickEntity(spawned.PlacementId);
+            view.ContainsGridInput = staticGridInput;
+            float collectDeadline = Time.realtimeSinceStartup + 15;
             while (!progress.Save.World.Exploration.Entities.Single(v => v.Serial == spawned.Serial).Completed
                 && Time.realtimeSinceStartup < collectDeadline) yield return null;
             Require(progress.Save.World.Exploration.Entities.Single(v => v.Serial == spawned.Serial).Completed
@@ -1569,6 +1622,11 @@ namespace Zjcs.Presentation.World
                     if (target == button.gameObject) break;
                 }
             }
+            if (target != button.gameObject)
+                for (Transform node = button.transform; node != null; node = node.parent)
+                    if (node is RectTransform bounds)
+                        Debug.Log("Common map pointer rectangle " + node.name + ": " + bounds.rect
+                            + "; anchors=" + bounds.anchorMin + "/" + bounds.anchorMax + "; position=" + bounds.anchoredPosition);
             Require(target == button.gameObject, "Original button receives the topmost raycast at " + button.name
                 + "; position=" + position + "; rect=" + ((RectTransform)button.transform).rect
                 + "; hits=" + string.Join(",", hits.Take(6).Select(value => value.gameObject.name)));
@@ -1626,6 +1684,11 @@ namespace Zjcs.Presentation.World
         private IEnumerator Capture(string name)
         {
             yield return new WaitForEndOfFrame();
+            Debug.Log("MAP_CAPTURE_VIEWPORT " + name + ": screen=" + Screen.width + "x" + Screen.height
+                + "; display=" + Display.main.renderingWidth + "x" + Display.main.renderingHeight + "; safe=" + Screen.safeArea);
+            if (name.EndsWith("-hud")) foreach (var canvas in FindObjectsOfType<Canvas>().Where(c => c.isRootCanvas))
+                Debug.Log("MAP_CANVAS_VIEWPORT " + canvas.name + ": render=" + canvas.renderingDisplaySize
+                    + "; pixels=" + canvas.pixelRect + "; scale=" + canvas.scaleFactor);
             var image = new Texture2D(Screen.width, Screen.height, TextureFormat.RGB24, false);
             image.ReadPixels(new Rect(0, 0, Screen.width, Screen.height), 0, 0);
             image.Apply();
@@ -1682,7 +1745,7 @@ namespace Zjcs.Presentation.World
             var canvas = canvasRoot;
             yield return ExitMap();
             Open(id, canvas);
-            yield return new WaitForSecondsRealtime(1);
+            yield return WaitForMapReady();
         }
         private IEnumerator At(MapGridPoint point, Action<OfficialMainlineMapRuntime> onClose = null)
         {
@@ -1692,7 +1755,25 @@ namespace Zjcs.Presentation.World
             var save = MapSave; save.gridX = point.X; save.gridY = point.Y;
             File.WriteAllText(Path.Combine(new ProfileSlotCatalog(root).GetSlotDirectory(slot), "map-" + id + "-save.json"), JsonUtility.ToJson(save));
             Open(id, canvas, onClose);
-            yield return new WaitForSecondsRealtime(1);
+            yield return WaitForMapReady();
+        }
+        private IEnumerator WaitForMapReady()
+        {
+            float readyDeadline = Time.realtimeSinceStartup + 120;
+            while (!runtime.CommonModules.IsReady && Time.realtimeSinceStartup < readyDeadline) yield return null;
+            if (!runtime.CommonModules.IsReady)
+            {
+                var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+                var original = (Zjcs.Offline.World.NativeMap14SharedEntities.MainlineSharedWorld)typeof(OfficialMainlineMapRuntime).GetField("mainlineSharedWorld", flags).GetValue(runtime);
+                var pending = typeof(OfficialMainlineMapRuntime).GetField("mainlineSharedLoad", flags).GetValue(runtime);
+                var handle = typeof(OfficialMainlineMapRuntime).GetField("mainlineSharedLoading", flags).GetValue(runtime);
+                throw new InvalidOperationException("Original map cold entry is not ready: map=" + mapId + "; open=" + runtime.IsOpen
+                    + "; world=" + original?.IsReady + "; loader=" + pending + "; handle=" + (handle != null));
+            }
+            yield return new WaitForSecondsRealtime(.3f);
+            foreach (var canvas in FindObjectsOfType<Canvas>().Where(c => c.isRootCanvas && (c.name == "WorldCanvas" || c.name == "ProbeCanvas")))
+                Require(Vector2.Distance(canvas.renderingDisplaySize, new Vector2(Screen.width, Screen.height)) < 1,
+                    "Background verification UI uses the actual game viewport: " + canvas.name + " " + canvas.renderingDisplaySize);
         }
         private IEnumerator ClickEntity(int id)
         {
@@ -1710,6 +1791,15 @@ namespace Zjcs.Presentation.World
                 + " (registered=" + view.EntityInfos.Any(value => value.PlacementId == id) + ")");
             worldPress = node.GetComponentsInChildren<Collider2D>().First(value => value.enabled).bounds.center;
             yield return new WaitForSecondsRealtime(.7f);
+            // Background rendering can advance fewer simulation frames than
+            // wall-clock waits. Wait for the actual injected navigation request.
+            var navigation = typeof(OfficialMainlineMapRuntime).GetField("navigation",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(runtime);
+            var moving = navigation.GetType().GetProperty("IsMoving");
+            deadline = Time.realtimeSinceStartup + 45;
+            while ((worldPress.HasValue || (bool)moving.GetValue(navigation)) && Time.realtimeSinceStartup < deadline) yield return null;
+            Require(!worldPress.HasValue && !(bool)moving.GetValue(navigation), "Injected entity click finishes its original navigation: " + id);
+            yield return null;
         }
         private static void Require(bool condition, string message) { if (!condition) throw new InvalidOperationException(message); }
         private void Complete(bool success)

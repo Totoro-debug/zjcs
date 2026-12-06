@@ -39,6 +39,9 @@ namespace Zjcs.Presentation.World
                 var gridOrigin = new Vector2(origin.X, origin.Y);
                 BindPrefabCatalog();
                 BindMapVisuals(gridOrigin);
+                var originalVisual = Host.entityView.NativeVisualFactory;
+                Host.entityView.NativeVisualFactory = (info, owner) => MapModuleEntityKinds.IsGatherable(info.TypeId)
+                    || (originalVisual?.Invoke(info, owner) ?? false);
                 Host.entityView.Initialize(source, Host.entityRoot, gridOrigin, Host.worldCamera, Host.mapClassId);
                 Host.entityView.EntitySelected += Host.navigation.OnEntitySelected;
             }

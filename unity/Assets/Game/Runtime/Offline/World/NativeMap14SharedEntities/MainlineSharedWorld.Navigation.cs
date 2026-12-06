@@ -50,6 +50,14 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
             return path.ToArray();
         }
 
+        public bool CanCharacterStand(int x, int y)
+        {
+            RequireNavigation();
+            object mover = CharacterComponent(ClientCharacter, "GridMoverComponent");
+            return (bool)mover.GetType().GetMethod("CanStand").Invoke(mover,
+                new[] { Activator.CreateInstance(Assemblies.CommonType("Pos2d"), x, y), null });
+        }
+
         public bool IsInStageInteractionRange(int placementId, int x, int y)
         {
             RequireNavigation();

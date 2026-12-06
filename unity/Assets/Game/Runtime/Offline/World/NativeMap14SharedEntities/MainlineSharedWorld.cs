@@ -10,8 +10,10 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
     public readonly struct MainlineSharedEntityState
     {
         public readonly int EntityClassId, State, X, Y;
-        public MainlineSharedEntityState(int entityClassId, int state, int x, int y)
-        { EntityClassId = entityClassId; State = state; X = x; Y = y; }
+        public readonly bool SpawnIfMissing;
+        public readonly bool? IsUnlocked;
+        public MainlineSharedEntityState(int entityClassId, int state, int x, int y, bool spawnIfMissing = false, bool? isUnlocked = null)
+        { EntityClassId = entityClassId; State = state; X = x; Y = y; SpawnIfMissing = spawnIfMissing; IsUnlocked = isUnlocked; }
     }
 
     // Owns one map's original parser scope and container. Entity restoration and
@@ -190,6 +192,9 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
                 entities.TransitionRegion(pair.Key, pair.Value, ClientContainerId(pair.Value), states, client.Player);
                 clientRegions[pair.Key] = pair.Value;
             }
+            // A local refresh group can supply server-spawned placements that
+            // the original default-spawn pass intentionally skips.
+            entities.Synchronize(states, true);
             if (ClientCharacter != null)
             {
                 var position = NativeMap14SharedPrefabs.Get(CharacterComponent(ClientCharacter, "GridTransformComponent"), "Pos");

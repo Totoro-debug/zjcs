@@ -69,18 +69,25 @@ namespace Zjcs.Presentation.World
                 if (entity == null || entity.Grid == null || entity.Grid.Length != 2 || host.battleController != null)
                     return;
                 if (!host.mapEntities.TryGetValue(entity.PlacementId, out Map10RuntimeEntity record)) return;
+                TryInteractEntity(record);
+            }
+
+            public bool TryInteractEntity(Map10RuntimeEntity record)
+            {
+                if (host.battleController != null) return false;
                 if (host.puzzleModule.HasOverlapDetector(record.PlacementId))
                 {
-                    StartMovement(record.Grid, null);
-                    return;
+                    return StartMovement(record.Grid, null);
                 }
                 if (host.MapProfile.HasNativeUi && record.TypeId == 202 && host.statues.IsGoddessActivated(record))
                 {
                     host.statues.ShowGoddessDialog(record);
                     EntityClickSucceeded?.Invoke();
-                    return;
+                    return true;
                 }
-                if (TryStartMovement(record.Grid, record)) EntityClickSucceeded?.Invoke();
+                if (!TryStartMovement(record.Grid, record)) return false;
+                EntityClickSucceeded?.Invoke();
+                return true;
             }
 
             public void ClickLogicalGrid(MapGridPoint target)
@@ -182,7 +189,7 @@ namespace Zjcs.Presentation.World
                 movementCompletion = null;
                 storyTransferActive = false;
                 segmentChecked = false;
-                if (host.avatar != null) host.avatar.transform.position = GridToWorld(currentGrid);
+                if (host.avatar != null && host.mapRoot != null) host.avatar.transform.position = GridToWorld(currentGrid);
             }
 
             private static readonly IReadOnlyList<MapGridPoint> SingleCellBody =
@@ -353,10 +360,11 @@ namespace Zjcs.Presentation.World
             private bool InOriginalInteractionRange(Map10RuntimeEntity entity, MapGridPoint point)
             {
                 if (host.puzzleModule.HasInteractionRangeOverride(entity, point)) return true;
-                if (host.mainlineSharedWorld?.IsReady == true && host.mapClassId != 12 && host.mapClassId != 13)
+                if (entity.PlacementId < 1000000000 && host.mainlineSharedWorld?.IsReady == true && host.mapClassId != 12 && host.mapClassId != 13)
                     return host.mainlineSharedWorld.IsInStageInteractionRange(entity.PlacementId, point.X, point.Y);
                 // WorldStageComponent.InInteractiveRange uses the configured offsets from GridTransform.Pos.
-                var range = host.puzzleModule.InteractionRange(entity.PlacementId);
+                var range = entity.PlacementId >= 1000000000 ? host.exploration.InteractionRange(entity)
+                    : host.puzzleModule.InteractionRange(entity.PlacementId);
                 return range != null && range.Any(offset =>
                     point.X == entity.Grid.X + offset.X && point.Y == entity.Grid.Y + offset.Y);
             }

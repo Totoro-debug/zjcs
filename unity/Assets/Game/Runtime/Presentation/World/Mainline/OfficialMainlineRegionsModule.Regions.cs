@@ -51,10 +51,13 @@ namespace Zjcs.Presentation.World
                 regionPointLimits = regionPolicy.regionPointLimits;
             }
 
-            public bool IsRegionAccessible(int regionId) =>
+            private bool IsRegionConditionMet(int regionId) =>
                 regionPolicy.IsAccessible(regionId, regionPoints, host.GetStoryPlayCount, host.progressionSave.StoryStatus,
                     tag => host.progressionSave.Save.World.CompletedEntityTags.Contains(tag)
                         || host.localSave.mapLogicStates.Any(value => value != null && value.Tag == tag && value.State < 0));
+
+            public bool IsRegionAccessible(int regionId) => host.progression.Player.Level >= regionConfigs[regionId].LimitLevel
+                && IsRegionConditionMet(regionId);
         }
     }
 }

@@ -80,6 +80,7 @@ namespace Zjcs.Presentation.World
         int MapClassId { get; }
         OfficialMainlineMapProfile Profile { get; }
         bool IsOpen { get; }
+        IMapCommonModules CommonModules { get; }
 
         void Begin(int mapClassId, string slotId, string savesRoot, Transform uiParent,
             GameObject characterModel, string displayName, Action onClose);
