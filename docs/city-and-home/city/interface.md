@@ -20,6 +20,8 @@
 
 主城右侧入口的既有字段投影按[当前入口配置来源](../../../assets/reference/current-home-entry-configuration-source-manifest.json)维护，排序键取当前官方编号顺序，保留原条目、路径和可空活动标记；下载条件与加载器的资源版本标记同步，完整活动控制器继续按功能范围迁移。
 
+[功能菜单窗口](../../../assets/reference/current-home-function-menu-window-prefab-source-manifest.json)及其 SafeArea 绑定版本按当前组件结构更新，保留既有资源标识。
+
 功能菜单的既有攻略、活动推荐、活动入口及显示区域字段按[当前菜单配置来源](../../../assets/reference/current-home-function-menu-rules-source-manifest.json)维护，保留原条目范围、顺序和字段格式；入口路径的原生空字符串池值按实际空值保留，菜单控制器及跳转接线继续分别迁移。
 
 ## 当前完成详情
