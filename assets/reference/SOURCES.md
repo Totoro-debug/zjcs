@@ -331,7 +331,7 @@
 
 [活动与排行榜配置](daily-challenges/current-activity-rank-configuration-source-manifest.json)按当前官方设置和规则表核对已安装配置投影，一致时保留原 JSON、GUID 和导入设置；文案与预制体分别维护来源。
 
-[家园奖励既有预制体](home-award-queue-current-prefabs-source-manifest.json)核对历史和当前完整原生层级，对外部引用表变化的对象逐项解析并排除实际引用，沿用内容相同的既有预制体和 GUID；[奖励队列面板](current-home-award-queue-panel-prefab-source-manifest.json)按当前组件结构更新并验证原生显示与交互，贴图与材质分别维护来源。
+[家园奖励既有预制体](home-award-queue-current-prefabs-source-manifest.json)核对历史和当前完整原生层级，对外部引用表变化的对象逐项解析并排除实际引用，沿用内容相同的既有预制体和 GUID；[奖励队列面板](current-home-award-queue-panel-prefab-source-manifest.json)按当前组件结构更新并验证原生显示与交互；[普通及节庆奖励条目](current-home-award-queue-items-source-manifest.json)的原生字段与实际引用对象一致，保留已有投影，贴图与材质分别维护来源。
 
 [结算、家园和伙伴既有预制体](current-884-shared-ui-prefabs-source-manifest.json)核对历史和当前完整原生层级，并逐项解析变化的外部引用，沿用内容相同的预制体投影与 GUID；其引用的资源各自维护来源。
 
