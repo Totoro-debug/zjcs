@@ -8,6 +8,7 @@ import subprocess
 from pathlib import Path
 
 from bind_current_region_label_graphs import pointers
+from bind_current_884_shifted_ui_prefabs import canonical
 from bind_current_unchanged_map14_prefab_graphs import graph
 from current_component_schemas import CurrentSchemas
 from current_native_apk import CurrentNativeApk
@@ -16,7 +17,7 @@ from official_source import OfficialSource
 
 HISTORY = 'assets/reference/dungeon-ui/884_156692/source-manifest.json'
 RECEIPT = 'assets/reference/dungeon-ui/current-identical-prefab-graphs-source-manifest.json'
-NAMES = ('ArenaRuleAwardGo', 'DailyDungeonCostMoneyContent',
+NAMES = ('ArenaRuleAwardGo', 'ArenaScoreRatioItem', 'DailyDungeonCostMoneyContent',
          'DailyDungeonEntryPanelTabGroupItem_14', 'DailyDungeonMiniMap', 'TopLimitTime')
 
 
@@ -29,12 +30,12 @@ def bind(work):
     assert work.parent == (ROOT / 'output/validation').resolve()
     marker = json.loads((work / '.zjcs-validation.json').read_text(encoding='utf-8-sig'))
     assert marker['format'] == 1 and Path(marker['repository']).resolve() == ROOT
-    assert not (ROOT / RECEIPT).exists()
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
+    assert RECEIPT not in dirty
     inputs = {}
 
     def read(path):
-        assert path not in dirty, ('Concurrent edit', path)
+        assert path not in dirty or path == 'scripts/bind_current_identical_dungeon_ui_prefabs.py', ('Concurrent edit', path)
         raw = (ROOT / path).read_bytes()
         inputs[path] = sha(raw)
         return raw
@@ -86,33 +87,45 @@ def bind(work):
             after, = [o for o in apk.objects(bundle['name']) if o.path_id == before.path_id]
             assert before.assets_file.name.lower() == after.assets_file.name.lower()
             old_graph, new_graph = graph(before), graph(after)
-            assert old_graph == new_graph, path
+            assert set(old_graph) == set(new_graph), path
             a = [e.path for e in before.assets_file.externals]
             b = [e.path for e in after.assets_file.externals]
             changed = [i + 1 for i in range(max(len(a), len(b)))
                        if (a[i] if i < len(a) else None) != (b[i] if i < len(b) else None)]
-            decoded = []
+            decoded, normalized = [], []
             for pid in new_graph:
+                before_obj = before.assets_file.objects[int(pid)]
                 obj = after.assets_file.objects[int(pid)]
+                assert before_obj.type.name == obj.type.name
+                if old_graph[pid] != new_graph[pid]:
+                    old_fields = schemas.read(before_obj) if obj.type.name == 'MonoBehaviour' else before_obj.read_typetree(check_read=True)
+                    new_fields = schemas.read(obj) if obj.type.name == 'MonoBehaviour' else obj.read_typetree(check_read=True)
+                    assert canonical(old_fields, a) == canonical(new_fields, b), (path, pid)
+                    normalized.append(dict(path_id=pid, previous=old_graph[pid], current=new_graph[pid]))
+                    continue
                 if not any(struct.pack('<i', i) in obj.get_raw_data() for i in changed):
                     continue
                 fields = schemas.read(obj) if obj.type.name == 'MonoBehaviour' else obj.read_typetree(check_read=True)
-                assert not [p for p in pointers(fields) if p['m_PathID'] and p['m_FileID'] in changed], (path, pid)
+                for pointer in pointers(fields):
+                    file_id, path_id = pointer['m_FileID'], pointer['m_PathID']
+                    if path_id and file_id in changed:
+                        assert file_id <= len(a) and file_id <= len(b) and a[file_id-1].lower() == b[file_id-1].lower(), (path, pid)
                 decoded.append(dict(path_id=pid, type=obj.type.name))
+            assert len(normalized) == (1 if Path(path).stem == 'ArenaScoreRatioItem' else 0)
             outputs.append(dict(path=path, sha256=sha(payload), meta_sha256=sha(meta), guid=guid,
                                 historical_source=dict(bundle=bundle, source=row['source'],
                                                        cab=before.assets_file.name, path_id=str(before.path_id)),
                                 source=apk.provenance(after), native_objects=new_graph,
                                 previous_external=a, current_external=b, changed_external_indices=changed,
-                                fully_decoded_candidates=decoded))
-    for name in ('scripts/bind_current_identical_dungeon_ui_prefabs.py', 'scripts/bind_current_region_label_graphs.py',
+                                normalized_reference_changes=normalized, fully_decoded_candidates=decoded))
+    for name in ('scripts/bind_current_identical_dungeon_ui_prefabs.py', 'scripts/bind_current_884_shifted_ui_prefabs.py', 'scripts/bind_current_region_label_graphs.py',
                  'scripts/bind_current_unchanged_map14_prefab_graphs.py', 'scripts/current_component_schemas.py',
                  'scripts/current_native_apk.py', 'scripts/official_apk.py'):
         read(name)
     for path, digest in inputs.items():
         assert sha((ROOT / path).read_bytes()) == digest, path
     result = dict(manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs, outputs=outputs,
-                  operation='Bind the installed same-format dungeon UI prefabs to identical current official native graphs; preserve installed payloads and metadata. Referenced assets retain separate provenance.')
+                  operation='Bind installed same-format dungeon UI prefabs to current official native graphs after resolving external reference table changes; preserve installed payloads and metadata. Referenced assets retain separate provenance.')
     (ROOT / RECEIPT).write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf8', newline='\n')
     print('Bound', len(outputs), 'unchanged dungeon UI prefab graphs.', flush=True)
 

@@ -20,6 +20,8 @@
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     "unity/Assets/Game/Resources/Dungeons/UI/884_156692/ArenaRuleAwardGo.prefab": "d99b676c6ea17dbfa078fe647ac7fb4c95800c3b2453823eda0deff7053b8bd9",
     "unity/Assets/Game/Resources/Dungeons/UI/884_156692/ArenaRuleAwardGo.prefab.meta": "1e28d0f3a39d4437a7dd967d6c744161bbbe8644d376e0e0df13468b142df8a3",
+    "unity/Assets/Game/Resources/Dungeons/UI/884_156692/ArenaScoreRatioItem.prefab": "f261091197c8417cafcf619193d0e11f99c7a3c478f98a4cd932eb9d9471244b",
+    "unity/Assets/Game/Resources/Dungeons/UI/884_156692/ArenaScoreRatioItem.prefab.meta": "8c76bc95d49676bb4377d7bbc9fa9f92394ab131be55e2fbe8326103fcae197f",
     "unity/Assets/Game/Resources/Dungeons/UI/884_156692/DailyDungeonCostMoneyContent.prefab": "ccf84631ec62c5f642cd63a4dd2777095c3ee6d3f0f04770b36f463d790cff63",
     "unity/Assets/Game/Resources/Dungeons/UI/884_156692/DailyDungeonCostMoneyContent.prefab.meta": "9774cc6e8462b639ba87c47b751c0c7efa40695707d2ea6ef164cbb7f12e13d6",
     "unity/Assets/Game/Resources/Dungeons/UI/884_156692/DailyDungeonEntryPanelTabGroupItem_14.prefab": "7e2c93b60784716857dae76404e6bc663917010899c74c2a2f7e6119d70b0038",
@@ -28,7 +30,8 @@
     "unity/Assets/Game/Resources/Dungeons/UI/884_156692/DailyDungeonMiniMap.prefab.meta": "8d16616390b5cc695eb24d71d58f68589f7ebc82021dc71d0d0a823b98984c73",
     "unity/Assets/Game/Resources/Dungeons/UI/884_156692/TopLimitTime.prefab": "83371f4678b43dfa2f45abd9b5c59643407252051bc7f3525505a2ce9f2a77de",
     "unity/Assets/Game/Resources/Dungeons/UI/884_156692/TopLimitTime.prefab.meta": "6f3355cc9f171f164152498d7d4c601ada927ce31bb6b10026e088cd66ba67cc",
-    "scripts/bind_current_identical_dungeon_ui_prefabs.py": "fcb88bb2ba93b844e59c79c592ff61b1298b25b24463fceaffaa85e35f2de350",
+    "scripts/bind_current_identical_dungeon_ui_prefabs.py": "eabf14d12fbd5ce5075430922364ff57050d7b434a61f82b854fa5677429e5c8",
+    "scripts/bind_current_884_shifted_ui_prefabs.py": "c525b56cfb0029cf87b74468e0e01d2182ce98c3012cd6f6f7b72d5fea7c27a0",
     "scripts/bind_current_region_label_graphs.py": "73c9562f4ee5cfddb166a0814024dd02ca2fe94fb3ea67d1c952e91db70bdd66",
     "scripts/bind_current_unchanged_map14_prefab_graphs.py": "01156171c0333ccda13c8564fc5fe9ab8d31bda74941e737b483909bec375f60",
     "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
@@ -320,6 +323,7 @@
         70,
         71
       ],
+      "normalized_reference_changes": [],
       "fully_decoded_candidates": [
         {
           "path_id": "4386683753945282836",
@@ -336,6 +340,370 @@
         {
           "path_id": "-7441787396498999020",
           "type": "RectTransform"
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/ArenaScoreRatioItem.prefab",
+      "sha256": "f261091197c8417cafcf619193d0e11f99c7a3c478f98a4cd932eb9d9471244b",
+      "meta_sha256": "8c76bc95d49676bb4377d7bbc9fa9f92394ab131be55e2fbe8326103fcae197f",
+      "guid": "8b167bb7c79157aeabe3e80e6e85e68d",
+      "historical_source": {
+        "bundle": {
+          "name": "defaultpackage_assets_prefabs_ui_arena.bundle",
+          "path": ".tools/source-packages/extracted/defaultpackage_assets_prefabs_ui_arena.bundle",
+          "manifest": "884_156692",
+          "sha256": "75709d767d0a207443012bf0665a34c345fa890830e97d73d87d55c6591d5b53"
+        },
+        "source": "Prefabs/UI/Arena/ArenaScoreRatioItem.prefab",
+        "cab": "CAB-e7a27eb6634647fd291ae44df1db000f",
+        "path_id": "5597867898406731536"
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_arena.bundle",
+        "bundle_hash": "d7e8431f1be94c5b74f9abe44729b672",
+        "path_id": "5597867898406731536",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d7e8431f1be94c5b74f9abe44729b672.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 784720,
+        "bundle_sha256": "ccd5bcff99a2849009b0a4a5348aa10027912f21db655ebdbf8e329ae5e51c2b"
+      },
+      "native_objects": {
+        "5597867898406731536": {
+          "type": "GameObject",
+          "sha256": "eb588ba45e3ecf623473722f696fa22a2557529ebcfbf1835f9135ce54bce15a"
+        },
+        "8440654530510618384": {
+          "type": "RectTransform",
+          "sha256": "f107438c19c5e98b3219f66e20d20b2090253d50884be55be208cf23656879eb"
+        },
+        "8368030333734977296": {
+          "type": "MonoBehaviour",
+          "sha256": "72bc2eed4c2d60264ef081e5f4969e5dd8741e6dbb54fdb6d7f478ba7fd04afa"
+        },
+        "-8759345903278063856": {
+          "type": "MonoBehaviour",
+          "sha256": "84ea205ec16e6e332128cb49072b151d39ef7619fdd736665de599190f62472f"
+        },
+        "-8911834004876067056": {
+          "type": "GameObject",
+          "sha256": "43c51ca428776a570e9d2c5d51d5d5d2c58cae57e870ff30d8acdb67a7c06a27"
+        },
+        "7452274628748017424": {
+          "type": "RectTransform",
+          "sha256": "312c70b217063d4a2ba2258dcfe4fb409f21f94fbde56f1e6b04669ade09ee8b"
+        },
+        "6713887619653730064": {
+          "type": "CanvasRenderer",
+          "sha256": "b60c0c01933738ebf894be3e525de2ab60c77c2884f7a5b48f2be6045d162ad3"
+        },
+        "1276108632527372048": {
+          "type": "MonoBehaviour",
+          "sha256": "92c03f56131326ffab7dc4457ae9d77c3d34b5dbbf39339708ad445c95820a7e"
+        },
+        "1569341384222211856": {
+          "type": "MonoBehaviour",
+          "sha256": "fa9fb6b68ee661c6dfc52dc44a5307f74ea7e8e94ad239d16a72a4216805940a"
+        },
+        "-1515216156466315504": {
+          "type": "GameObject",
+          "sha256": "2b13f41a8fc7ddef05794f73250d804752a47f151163b963f748257dc2ed27ff"
+        },
+        "8420220476391456528": {
+          "type": "RectTransform",
+          "sha256": "b2261b71dee455803fb01b26a1d4a45b21e9bf202658dfb47770f978a9c90e6f"
+        },
+        "8377189621575548688": {
+          "type": "CanvasRenderer",
+          "sha256": "a69e3670aa8bed1b46aea70efd8ac17df4c81cfec0e151fbeae3017ec39beffb"
+        },
+        "-5933019391053299952": {
+          "type": "MonoBehaviour",
+          "sha256": "f582b478c98221ca2b21b1c3ca6618ad0d46eeb5f44cf4a18ca8c20a54bb10fa"
+        },
+        "-6157726361722519792": {
+          "type": "MonoBehaviour",
+          "sha256": "b9a108756384452677bee298729e13b26c4076cefda8a06e665fb3674ca38dd3"
+        },
+        "-2333414285400310000": {
+          "type": "GameObject",
+          "sha256": "5dfa081e087e440b1211603de57ff9df1debf05c4fa50e84dc22debed961b684"
+        },
+        "-4565258348770394352": {
+          "type": "RectTransform",
+          "sha256": "c109c3ef57ed479585ecec0b98a57c4f749ad0b9edc5896a6c17cbe167842ad8"
+        },
+        "-8784060815650291952": {
+          "type": "CanvasRenderer",
+          "sha256": "08678ff9c8355febf7a7f945b80cdcc2ef9066b5f3f252fff95871a99523af76"
+        },
+        "-4761144042967564528": {
+          "type": "MonoBehaviour",
+          "sha256": "86a1fd31d2aee3ce272f1627b9890c77cdf2a22edd6a7dd76d96779e7bf72411"
+        },
+        "2850829558701522704": {
+          "type": "MonoBehaviour",
+          "sha256": "66da17bc7fbc874111362b0dea7d6af7cff82cc290aa5b9ea9a89a7c2e446e0e"
+        },
+        "-4550995463348322544": {
+          "type": "GameObject",
+          "sha256": "2e817d99ac2fa828791db824f1d0351f7422b08c69b25e99302908b5b1c390d1"
+        },
+        "-2717755520364806384": {
+          "type": "RectTransform",
+          "sha256": "6c607d35440814960710ba77d978d6468392e7bde75b8657cb59e55f77ca11b9"
+        },
+        "1611103840252952336": {
+          "type": "CanvasRenderer",
+          "sha256": "5e66ede35371e7f4a9023d04c4d4f9a064abc76b439d9b8578c9a89358972a81"
+        },
+        "-1158175200858570992": {
+          "type": "MonoBehaviour",
+          "sha256": "30f7d054444bd28948d8e2ff04682d22c1604198990406a4ebd0f14d82367537"
+        },
+        "-767656806136250608": {
+          "type": "MonoBehaviour",
+          "sha256": "9a9def926c2398a29544fc84116f9904ba002796750bf188a59e52178ee5ab8f"
+        },
+        "-758643240568389872": {
+          "type": "GameObject",
+          "sha256": "debcea12c8eaa005038c480eaef876c97e6069a6ab40990f34f46d442d1f0cd3"
+        },
+        "5567963870166023952": {
+          "type": "RectTransform",
+          "sha256": "c5d7be792c4a786b0e5edeebbf7ea7d0b918a9bbec190a54819643497b68ddef"
+        },
+        "1170907136320110352": {
+          "type": "CanvasRenderer",
+          "sha256": "bbe0f31e493151605a762b4aed77f20291121967e05631ca0acafe2068c506d1"
+        },
+        "-8954152473476235504": {
+          "type": "MonoBehaviour",
+          "sha256": "c8f836a6fb002632639f1175c9c59f5b159fadaf966b118873f9b2059c661428"
+        },
+        "4868200440051498768": {
+          "type": "MonoBehaviour",
+          "sha256": "c04910cc92792448ad058148b220784e618b34be61819ce4fe6706df3d3ed61e"
+        }
+      },
+      "previous_external": [
+        "archive:/CAB-2f639b364d9d7cdf734a4f0990f5a852/CAB-2f639b364d9d7cdf734a4f0990f5a852",
+        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
+        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
+        "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
+        "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
+        "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+        "archive:/CAB-1d8906de0c64c0179de6ccec27ecca07/CAB-1d8906de0c64c0179de6ccec27ecca07",
+        "archive:/CAB-f68963a08ea97f99680eeb1fd99871a7/CAB-f68963a08ea97f99680eeb1fd99871a7",
+        "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc",
+        "archive:/CAB-5953c835eb50a8e16d651b80a2a4f07f/CAB-5953c835eb50a8e16d651b80a2a4f07f",
+        "archive:/CAB-170bcc3fb8ae495b97450808be2854d4/CAB-170bcc3fb8ae495b97450808be2854d4",
+        "archive:/CAB-919f7bfeb57d2ef24dceebf11e1b4624/CAB-919f7bfeb57d2ef24dceebf11e1b4624",
+        "archive:/CAB-64e4bf767937ca41dcc6388dbafe663c/CAB-64e4bf767937ca41dcc6388dbafe663c",
+        "archive:/CAB-f1e6985da900706f2fd708db42f2af2a/CAB-f1e6985da900706f2fd708db42f2af2a",
+        "archive:/CAB-45f844f4165f708c712f8593529db77f/CAB-45f844f4165f708c712f8593529db77f",
+        "archive:/CAB-475c07661a5dd5aa3802d7fb9379d290/CAB-475c07661a5dd5aa3802d7fb9379d290",
+        "archive:/CAB-c5e80d199da48c1fffca3b51cf8ae05a/CAB-c5e80d199da48c1fffca3b51cf8ae05a",
+        "archive:/CAB-42a14b0b6c33aaea5ab90bda9d132eab/CAB-42a14b0b6c33aaea5ab90bda9d132eab",
+        "archive:/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4",
+        "archive:/CAB-72cccaa46840ff4d63df573036bf4ea9/CAB-72cccaa46840ff4d63df573036bf4ea9",
+        "archive:/CAB-19a7092cec4e74ad6812a0bf3f59a80e/CAB-19a7092cec4e74ad6812a0bf3f59a80e",
+        "archive:/CAB-acb89e46c0e3f584025132259703b7fd/CAB-acb89e46c0e3f584025132259703b7fd",
+        "archive:/CAB-e7f9beabec2f42c12744d3d750a28005/CAB-e7f9beabec2f42c12744d3d750a28005",
+        "archive:/CAB-2f6d1ab1ddc770854826f9c73bad25e8/CAB-2f6d1ab1ddc770854826f9c73bad25e8",
+        "archive:/CAB-4c5080f26aff757e99bd37f87c67f6f6/CAB-4c5080f26aff757e99bd37f87c67f6f6",
+        "archive:/CAB-48732b40c3bef137f2ea169f958a1574/CAB-48732b40c3bef137f2ea169f958a1574",
+        "Library/unity default resources",
+        "archive:/CAB-9806202f310a581dd3f224b597febb4d/CAB-9806202f310a581dd3f224b597febb4d",
+        "archive:/CAB-be9c4cf6d9f1c9f03dd7a9ab16fa0cf5/CAB-be9c4cf6d9f1c9f03dd7a9ab16fa0cf5",
+        "archive:/CAB-baacdc8d38e009c9372e150778ce8cef/CAB-baacdc8d38e009c9372e150778ce8cef",
+        "archive:/CAB-10a52a4dd53e38464b5da8cb2d533ea3/CAB-10a52a4dd53e38464b5da8cb2d533ea3",
+        "archive:/CAB-6856b9ea4e13e05a72a8087536c0b86e/CAB-6856b9ea4e13e05a72a8087536c0b86e",
+        "archive:/CAB-4e4d07c025b4946bc015415b94d99057/CAB-4e4d07c025b4946bc015415b94d99057",
+        "archive:/CAB-e68cb7ebdee8f28d1b622e6c24a687db/CAB-e68cb7ebdee8f28d1b622e6c24a687db",
+        "archive:/CAB-85335f4a0a516a6ec9d6e09cfdaa8cf3/CAB-85335f4a0a516a6ec9d6e09cfdaa8cf3",
+        "archive:/CAB-7f2ea1078dc296e2901fe730d848119a/CAB-7f2ea1078dc296e2901fe730d848119a",
+        "archive:/CAB-52859016095a1efab4fd5e850bda8122/CAB-52859016095a1efab4fd5e850bda8122",
+        "archive:/CAB-0bcc9d52b678ceca7e30bb90ba38582f/CAB-0bcc9d52b678ceca7e30bb90ba38582f",
+        "archive:/CAB-9e33153a330332edeff24cf3e085b75b/CAB-9e33153a330332edeff24cf3e085b75b",
+        "archive:/CAB-f401bf329f7812fe55fd488bb469a069/CAB-f401bf329f7812fe55fd488bb469a069",
+        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
+        "archive:/CAB-c9ca40b0c5fa69d3d16ed2311fc1caa3/CAB-c9ca40b0c5fa69d3d16ed2311fc1caa3",
+        "archive:/CAB-ce11b13060be2e272431b7eaf10586c6/CAB-ce11b13060be2e272431b7eaf10586c6",
+        "archive:/CAB-4413a5450124e0418fff8f2b6801f911/CAB-4413a5450124e0418fff8f2b6801f911",
+        "archive:/CAB-7a79619a603a89282a0b8f225d782b32/CAB-7a79619a603a89282a0b8f225d782b32",
+        "archive:/CAB-df2aeaaf7d1990adb45e7207b2a8e825/CAB-df2aeaaf7d1990adb45e7207b2a8e825",
+        "archive:/CAB-7d4e1738fd2c38d4c62db598c87053fd/CAB-7d4e1738fd2c38d4c62db598c87053fd",
+        "archive:/CAB-9127148414e03ec80f7fd5054a9aff83/CAB-9127148414e03ec80f7fd5054a9aff83",
+        "archive:/CAB-ab1aa06a606a0798a200c2c20ebb31bf/CAB-ab1aa06a606a0798a200c2c20ebb31bf",
+        "archive:/CAB-6d7987ce7ed97e8ce0887268609f2781/CAB-6d7987ce7ed97e8ce0887268609f2781",
+        "archive:/CAB-a27db8b955802d7d7390ccbcff32da8c/CAB-a27db8b955802d7d7390ccbcff32da8c",
+        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
+        "archive:/CAB-3b85065bb3e5f09017a98fedbe937cf2/CAB-3b85065bb3e5f09017a98fedbe937cf2",
+        "archive:/CAB-fae735c2ceb3404cfd774705eaa8361e/CAB-fae735c2ceb3404cfd774705eaa8361e",
+        "archive:/CAB-31f3b9cd76e5df7e07828182c64b3aa3/CAB-31f3b9cd76e5df7e07828182c64b3aa3",
+        "archive:/CAB-4f501ac5ebd7e6e0a68b8c520e02633b/CAB-4f501ac5ebd7e6e0a68b8c520e02633b",
+        "archive:/CAB-0d27206e5c5abe452069c5359c965983/CAB-0d27206e5c5abe452069c5359c965983",
+        "archive:/CAB-8daefd89f09404f5a7f6cd5355df5718/CAB-8daefd89f09404f5a7f6cd5355df5718",
+        "archive:/CAB-9ac113cca3dc2edabbc830ca82b98cd3/CAB-9ac113cca3dc2edabbc830ca82b98cd3",
+        "archive:/CAB-0170758528fdc48420d4ae42427b44d7/CAB-0170758528fdc48420d4ae42427b44d7",
+        "archive:/CAB-b8fd6e0b9ea4e5c94226168dfe95060c/CAB-b8fd6e0b9ea4e5c94226168dfe95060c",
+        "archive:/CAB-bdaeed565142a59151caaec328661626/CAB-bdaeed565142a59151caaec328661626",
+        "archive:/CAB-3805944d6f6aa21130d0fce192b6aff7/CAB-3805944d6f6aa21130d0fce192b6aff7",
+        "archive:/CAB-82d23b85b0bcf142fec6421d13000785/CAB-82d23b85b0bcf142fec6421d13000785",
+        "archive:/CAB-b1eedd0a8481c88813b8e3e66d744b30/CAB-b1eedd0a8481c88813b8e3e66d744b30",
+        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
+        "archive:/CAB-b87bc926f26e2fa12718da129cd5d063/CAB-b87bc926f26e2fa12718da129cd5d063",
+        "archive:/CAB-c51d8f7e31b3eeab43db9a6d7ff18de4/CAB-c51d8f7e31b3eeab43db9a6d7ff18de4",
+        "archive:/CAB-b3d4c273c014f70d0733efbc64a8d4be/CAB-b3d4c273c014f70d0733efbc64a8d4be",
+        "archive:/CAB-c4bf419f5927b96ad19ca715f484448a/CAB-c4bf419f5927b96ad19ca715f484448a"
+      ],
+      "current_external": [
+        "archive:/CAB-2f639b364d9d7cdf734a4f0990f5a852/CAB-2f639b364d9d7cdf734a4f0990f5a852",
+        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
+        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
+        "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
+        "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
+        "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+        "archive:/CAB-1d8906de0c64c0179de6ccec27ecca07/CAB-1d8906de0c64c0179de6ccec27ecca07",
+        "archive:/CAB-f68963a08ea97f99680eeb1fd99871a7/CAB-f68963a08ea97f99680eeb1fd99871a7",
+        "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc",
+        "archive:/CAB-5953c835eb50a8e16d651b80a2a4f07f/CAB-5953c835eb50a8e16d651b80a2a4f07f",
+        "archive:/CAB-170bcc3fb8ae495b97450808be2854d4/CAB-170bcc3fb8ae495b97450808be2854d4",
+        "archive:/CAB-919f7bfeb57d2ef24dceebf11e1b4624/CAB-919f7bfeb57d2ef24dceebf11e1b4624",
+        "archive:/CAB-6af26ee60c53e5862d2e3bd1e442cf4c/CAB-6af26ee60c53e5862d2e3bd1e442cf4c",
+        "archive:/CAB-f1e6985da900706f2fd708db42f2af2a/CAB-f1e6985da900706f2fd708db42f2af2a",
+        "archive:/CAB-45f844f4165f708c712f8593529db77f/CAB-45f844f4165f708c712f8593529db77f",
+        "archive:/CAB-475c07661a5dd5aa3802d7fb9379d290/CAB-475c07661a5dd5aa3802d7fb9379d290",
+        "archive:/CAB-c5e80d199da48c1fffca3b51cf8ae05a/CAB-c5e80d199da48c1fffca3b51cf8ae05a",
+        "archive:/CAB-42a14b0b6c33aaea5ab90bda9d132eab/CAB-42a14b0b6c33aaea5ab90bda9d132eab",
+        "archive:/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4",
+        "archive:/CAB-72cccaa46840ff4d63df573036bf4ea9/CAB-72cccaa46840ff4d63df573036bf4ea9",
+        "archive:/CAB-19a7092cec4e74ad6812a0bf3f59a80e/CAB-19a7092cec4e74ad6812a0bf3f59a80e",
+        "archive:/CAB-acb89e46c0e3f584025132259703b7fd/CAB-acb89e46c0e3f584025132259703b7fd",
+        "archive:/CAB-e7f9beabec2f42c12744d3d750a28005/CAB-e7f9beabec2f42c12744d3d750a28005",
+        "archive:/CAB-2f6d1ab1ddc770854826f9c73bad25e8/CAB-2f6d1ab1ddc770854826f9c73bad25e8",
+        "archive:/CAB-48732b40c3bef137f2ea169f958a1574/CAB-48732b40c3bef137f2ea169f958a1574",
+        "Library/unity default resources",
+        "archive:/CAB-9806202f310a581dd3f224b597febb4d/CAB-9806202f310a581dd3f224b597febb4d",
+        "archive:/CAB-be9c4cf6d9f1c9f03dd7a9ab16fa0cf5/CAB-be9c4cf6d9f1c9f03dd7a9ab16fa0cf5",
+        "archive:/CAB-baacdc8d38e009c9372e150778ce8cef/CAB-baacdc8d38e009c9372e150778ce8cef",
+        "archive:/CAB-10a52a4dd53e38464b5da8cb2d533ea3/CAB-10a52a4dd53e38464b5da8cb2d533ea3",
+        "archive:/CAB-6856b9ea4e13e05a72a8087536c0b86e/CAB-6856b9ea4e13e05a72a8087536c0b86e",
+        "archive:/CAB-4e4d07c025b4946bc015415b94d99057/CAB-4e4d07c025b4946bc015415b94d99057",
+        "archive:/CAB-e68cb7ebdee8f28d1b622e6c24a687db/CAB-e68cb7ebdee8f28d1b622e6c24a687db",
+        "archive:/CAB-85335f4a0a516a6ec9d6e09cfdaa8cf3/CAB-85335f4a0a516a6ec9d6e09cfdaa8cf3",
+        "archive:/CAB-7f2ea1078dc296e2901fe730d848119a/CAB-7f2ea1078dc296e2901fe730d848119a",
+        "archive:/CAB-52859016095a1efab4fd5e850bda8122/CAB-52859016095a1efab4fd5e850bda8122",
+        "archive:/CAB-0bcc9d52b678ceca7e30bb90ba38582f/CAB-0bcc9d52b678ceca7e30bb90ba38582f",
+        "archive:/CAB-9e33153a330332edeff24cf3e085b75b/CAB-9e33153a330332edeff24cf3e085b75b",
+        "archive:/CAB-f401bf329f7812fe55fd488bb469a069/CAB-f401bf329f7812fe55fd488bb469a069",
+        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
+        "archive:/CAB-c9ca40b0c5fa69d3d16ed2311fc1caa3/CAB-c9ca40b0c5fa69d3d16ed2311fc1caa3",
+        "archive:/CAB-ce11b13060be2e272431b7eaf10586c6/CAB-ce11b13060be2e272431b7eaf10586c6",
+        "archive:/CAB-4413a5450124e0418fff8f2b6801f911/CAB-4413a5450124e0418fff8f2b6801f911",
+        "archive:/CAB-7a79619a603a89282a0b8f225d782b32/CAB-7a79619a603a89282a0b8f225d782b32",
+        "archive:/CAB-df2aeaaf7d1990adb45e7207b2a8e825/CAB-df2aeaaf7d1990adb45e7207b2a8e825",
+        "archive:/CAB-7d4e1738fd2c38d4c62db598c87053fd/CAB-7d4e1738fd2c38d4c62db598c87053fd",
+        "archive:/CAB-9127148414e03ec80f7fd5054a9aff83/CAB-9127148414e03ec80f7fd5054a9aff83",
+        "archive:/CAB-ab1aa06a606a0798a200c2c20ebb31bf/CAB-ab1aa06a606a0798a200c2c20ebb31bf",
+        "archive:/CAB-6d7987ce7ed97e8ce0887268609f2781/CAB-6d7987ce7ed97e8ce0887268609f2781",
+        "archive:/CAB-a27db8b955802d7d7390ccbcff32da8c/CAB-a27db8b955802d7d7390ccbcff32da8c",
+        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
+        "archive:/CAB-3b85065bb3e5f09017a98fedbe937cf2/CAB-3b85065bb3e5f09017a98fedbe937cf2",
+        "archive:/CAB-fae735c2ceb3404cfd774705eaa8361e/CAB-fae735c2ceb3404cfd774705eaa8361e",
+        "archive:/CAB-31f3b9cd76e5df7e07828182c64b3aa3/CAB-31f3b9cd76e5df7e07828182c64b3aa3",
+        "archive:/CAB-4f501ac5ebd7e6e0a68b8c520e02633b/CAB-4f501ac5ebd7e6e0a68b8c520e02633b",
+        "archive:/CAB-0d27206e5c5abe452069c5359c965983/CAB-0d27206e5c5abe452069c5359c965983",
+        "archive:/CAB-677aa424ece417453e2d07124ff0d1f7/CAB-677aa424ece417453e2d07124ff0d1f7",
+        "archive:/CAB-8daefd89f09404f5a7f6cd5355df5718/CAB-8daefd89f09404f5a7f6cd5355df5718",
+        "archive:/CAB-9ac113cca3dc2edabbc830ca82b98cd3/CAB-9ac113cca3dc2edabbc830ca82b98cd3",
+        "archive:/CAB-0170758528fdc48420d4ae42427b44d7/CAB-0170758528fdc48420d4ae42427b44d7",
+        "archive:/CAB-b8fd6e0b9ea4e5c94226168dfe95060c/CAB-b8fd6e0b9ea4e5c94226168dfe95060c",
+        "archive:/CAB-bdaeed565142a59151caaec328661626/CAB-bdaeed565142a59151caaec328661626",
+        "archive:/CAB-3805944d6f6aa21130d0fce192b6aff7/CAB-3805944d6f6aa21130d0fce192b6aff7",
+        "archive:/CAB-82d23b85b0bcf142fec6421d13000785/CAB-82d23b85b0bcf142fec6421d13000785",
+        "archive:/CAB-b1eedd0a8481c88813b8e3e66d744b30/CAB-b1eedd0a8481c88813b8e3e66d744b30",
+        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
+        "archive:/CAB-b87bc926f26e2fa12718da129cd5d063/CAB-b87bc926f26e2fa12718da129cd5d063",
+        "archive:/CAB-c51d8f7e31b3eeab43db9a6d7ff18de4/CAB-c51d8f7e31b3eeab43db9a6d7ff18de4",
+        "archive:/CAB-68e6855e2838166eab1bda799a20e886/CAB-68e6855e2838166eab1bda799a20e886",
+        "archive:/CAB-b3d4c273c014f70d0733efbc64a8d4be/CAB-b3d4c273c014f70d0733efbc64a8d4be",
+        "archive:/CAB-c4bf419f5927b96ad19ca715f484448a/CAB-c4bf419f5927b96ad19ca715f484448a"
+      ],
+      "changed_external_indices": [
+        13,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        69,
+        70,
+        71
+      ],
+      "normalized_reference_changes": [
+        {
+          "path_id": "-4761144042967564528",
+          "previous": {
+            "type": "MonoBehaviour",
+            "sha256": "6d18ed052e49f1a53d78a75308066508df9817474ea87829ac423a365237cee4"
+          },
+          "current": {
+            "type": "MonoBehaviour",
+            "sha256": "86a1fd31d2aee3ce272f1627b9890c77cdf2a22edd6a7dd76d96779e7bf72411"
+          }
+        }
+      ],
+      "fully_decoded_candidates": [
+        {
+          "path_id": "-8759345903278063856",
+          "type": "MonoBehaviour"
+        },
+        {
+          "path_id": "-8911834004876067056",
+          "type": "GameObject"
+        },
+        {
+          "path_id": "-1515216156466315504",
+          "type": "GameObject"
+        },
+        {
+          "path_id": "-5933019391053299952",
+          "type": "MonoBehaviour"
+        },
+        {
+          "path_id": "-6157726361722519792",
+          "type": "MonoBehaviour"
         }
       ]
     },
@@ -908,6 +1276,7 @@
         "archive:/CAB-ed8de12df8bb2054b71f4acd146858f8/CAB-ed8de12df8bb2054b71f4acd146858f8"
       ],
       "changed_external_indices": [],
+      "normalized_reference_changes": [],
       "fully_decoded_candidates": []
     },
     {
@@ -1363,6 +1732,7 @@
         "archive:/CAB-ed8de12df8bb2054b71f4acd146858f8/CAB-ed8de12df8bb2054b71f4acd146858f8"
       ],
       "changed_external_indices": [],
+      "normalized_reference_changes": [],
       "fully_decoded_candidates": []
     },
     {
@@ -1766,6 +2136,7 @@
         "archive:/CAB-ed8de12df8bb2054b71f4acd146858f8/CAB-ed8de12df8bb2054b71f4acd146858f8"
       ],
       "changed_external_indices": [],
+      "normalized_reference_changes": [],
       "fully_decoded_candidates": []
     },
     {
@@ -2001,8 +2372,9 @@
         "archive:/CAB-ed8de12df8bb2054b71f4acd146858f8/CAB-ed8de12df8bb2054b71f4acd146858f8"
       ],
       "changed_external_indices": [],
+      "normalized_reference_changes": [],
       "fully_decoded_candidates": []
     }
   ],
-  "operation": "Bind the installed same-format dungeon UI prefabs to identical current official native graphs; preserve installed payloads and metadata. Referenced assets retain separate provenance."
+  "operation": "Bind installed same-format dungeon UI prefabs to current official native graphs after resolving external reference table changes; preserve installed payloads and metadata. Referenced assets retain separate provenance."
 }
