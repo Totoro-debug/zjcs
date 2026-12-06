@@ -453,6 +453,7 @@ public static class OpeningIslandEntryValidation
                     var startButton = startNode.GetComponent<Button>();
                     Require(((NativeStoryMaskHost)Read(runtime, "storyMasks")).isActiveAndEnabled,
                         "The native global story mask remains active while the battle hides map windows");
+                    Require(scope.Rig.Camera.enabled, "The battle keeps the shared island output camera enabled");
                     Require(startButton && startButton.interactable && BattlePhase() == "Preparing",
                         "The official battle awaits the actual guided start button");
                     var startCanvas = startNode.GetComponentInParent<Canvas>();
@@ -467,7 +468,16 @@ public static class OpeningIslandEntryValidation
                         Require(Time.realtimeSinceStartup < deadline && failure == null, "The actual start button is inside the original guide opening: " + string.Join(",", uiHits.Select(hit => hit.gameObject.name)));
                         yield return null;
                     }
-                    ScreenCapture.CaptureScreenshot(Path.Combine(work, "first-battle-start-button.png"));
+                    float settled = Time.realtimeSinceStartup + 3;
+                    while (Time.realtimeSinceStartup < settled) yield return null;
+                    var startVisualRoot = startNode.transform.parent;
+                    Debug.Log("FIRST_BATTLE_START_VISUALS " + string.Join(";", startVisualRoot.GetComponentsInChildren<Graphic>(true)
+                        .Select(graphic => graphic.name + " active=" + graphic.gameObject.activeInHierarchy + " alpha=" + graphic.color.a
+                            + " rendererAlpha=" + graphic.canvasRenderer.GetAlpha()
+                            + (graphic is Image image ? " sprite=" + (image.sprite ? image.sprite.name : "null") : string.Empty))));
+                    Debug.Log("FIRST_BATTLE_START_ANCESTORS " + string.Join(";", startNode.GetComponentsInParent<CanvasGroup>(true)
+                        .Select(group => group.name + " alpha=" + group.alpha)));
+                    ScreenCapture.CaptureScreenshot(Path.Combine(work, "first-battle-start-button-settled.png"));
                     yield return new WaitForEndOfFrame(); yield return null; yield return null;
                     startButton.onClick.Invoke();
                     yield return null; yield return null;
@@ -485,6 +495,17 @@ public static class OpeningIslandEntryValidation
                     Require((bool)Read(runtime, "storyRunning") && !(bool)Read(runtime, "dialogueWaiting"),
                         "The source graph waits for the battle result after its actual start-button click");
                     Debug.Log("FIRST_BATTLE_GRAPH_START_BUTTON_PASSED");
+                    settled = Time.realtimeSinceStartup + 3;
+                    while (Time.realtimeSinceStartup < settled)
+                    {
+                        Require(failure == null, "The actual first battle starts without a runtime failure: " + failure);
+                        yield return null;
+                    }
+                    ScreenCapture.CaptureScreenshot(Path.Combine(work, "first-battle-playing.png"));
+                    yield return new WaitForEndOfFrame(); yield return null; yield return null;
+                    Debug.Log("FIRST_BATTLE_PLAYING_STATE phase=" + BattlePhase()
+                        + " camera=" + scope.Rig.Camera.transform.position + " mask=" + scope.Rig.Camera.cullingMask
+                        + " enabled=" + scope.Rig.Camera.enabled);
                 }
                 if (visit == 0)
                 {

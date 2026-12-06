@@ -31,6 +31,10 @@ COMMON_COMBAT_RESOURCES = (
     'StageStatusUI/Resources/Combat/StageStatusUI/StageStatus.prefab',
     'Status/Resources/Combat/Status/BattleStatusItem.prefab',
     'SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Prefabs/Playables/playable_die_1.prefab',
+    'CommonMovementSkillGraphs/Resources/Combat/CommonMovementSkillGraphs/Prefabs/EcEntity/Fight/FightSkill/Move/19810/19810.prefab',
+    'SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/Move/19810/19810.prefab',
+    'SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/16020/16020.prefab',
+    'SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/16020/16021.prefab',
 )
 
 
@@ -161,7 +165,7 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
                  if path.is_file() and path.suffix != '.meta')
     seeds.extend(path for path in (ROOT / 'unity/Assets/Official/Combat/SceneCharacterTextures/Resources').rglob('*')
                  if path.is_file() and path.suffix != '.meta')
-    seeds.extend(path for folder in ('WeaponTextures/Resources', 'CharacterShadows/Resources', 'CharacterDeath/Resources')
+    seeds.extend(path for folder in ('WeaponTextures/Resources', 'CharacterShadows/Resources', 'CharacterDeath/Resources', 'GroundEffects/Resources')
                  for path in (ROOT / 'unity/Assets/Official/Combat' / folder).rglob('*')
                  if path.is_file() and path.suffix != '.meta')
     seeds.extend(ROOT / 'unity/Assets/Official/Combat' / path for path in COMMON_COMBAT_RESOURCES)
