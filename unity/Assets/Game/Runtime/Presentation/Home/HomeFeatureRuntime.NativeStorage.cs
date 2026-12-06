@@ -159,46 +159,6 @@ namespace Zjcs.Presentation.Home
                 public bool IsMet() => owner.home.rules.IsMet(Node, owner.home.context);
             }
 
-            private sealed class ConditionNoticeAdapter : IHomeFurnitureConditionNotice
-            {
-                private readonly NativeFurniture owner;
-                private readonly IHomeFurnitureCondition condition;
-
-                internal ConditionNoticeAdapter(NativeFurniture owner, IHomeFurnitureCondition condition)
-                {
-                    this.owner = owner;
-                    this.condition = condition;
-                }
-
-                public Action<string, object[]> OnNoticeTxtUpdate { get; set; }
-
-                public void Refresh()
-                {
-                    if (TryResolveLevelNotice(out int level))
-                    {
-                        OnNoticeTxtUpdate?.Invoke("<size=50>{0}</size>级解锁", new object[] { level });
-                        return;
-                    }
-                    OnNoticeTxtUpdate?.Invoke("满足条件后解锁", Array.Empty<object>());
-                }
-
-                public bool OnUpdate(float deltaTime) => false;
-
-                public string MessageTip()
-                {
-                    if (TryResolveLevelNotice(out int level))
-                        return "等级达到" + level + "级后可解锁";
-                    return "尚未满足解锁条件";
-                }
-
-                private bool TryResolveLevelNotice(out int level)
-                {
-                    level = 0;
-                    if (!(condition is HomeConditionAdapter adapter) || adapter.Node == null) return false;
-                    return TryFindLevelTarget(owner.home.rules, adapter.Node, out level);
-                }
-            }
-
             private readonly HomeFeatureRuntime home;
             private readonly HomeNativePrefabLoader loader = new HomeNativePrefabLoader();
             private OfflineHomePetTreeTips petTreeTips;
@@ -939,7 +899,10 @@ namespace Zjcs.Presentation.Home
             }
 
             public IHomeFurnitureConditionNotice CreateConditionNotice(IHomeFurnitureCondition condition)
-                => new ConditionNoticeAdapter(this, condition);
+                => new HomeFurnitureConditionNotice(() =>
+                    condition is HomeConditionAdapter adapter && adapter.Node != null
+                        && TryFindLevelTarget(home.rules, adapter.Node, out int level) ? (int?)level : null,
+                    key => LocalizeUiText(key));
 
             public IHomeFurnitureStoryContext CreateStoryContext(string owner)
                 => new StoryContextToken { Owner = owner };

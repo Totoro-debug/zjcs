@@ -61,47 +61,6 @@ namespace Zjcs.Presentation.Home
             public bool IsMet() => owner.home.Rules.IsMet(Node, owner.home.Context);
         }
 
-        private sealed class CartConditionNoticeAdapter : IHomeFurnitureConditionNotice
-        {
-            private readonly OfficialHomeRules rules;
-            private readonly IHomeFurnitureCondition condition;
-
-            internal CartConditionNoticeAdapter(OfficialHomeRules rules, IHomeFurnitureCondition condition)
-            {
-                this.rules = rules;
-                this.condition = condition;
-            }
-
-            public Action<string, object[]> OnNoticeTxtUpdate { get; set; }
-
-            public void Refresh()
-            {
-                if (TryResolveLevelNotice(out int level))
-                {
-                    OnNoticeTxtUpdate?.Invoke("<size=50>{0}</size>级解锁", new object[] { level });
-                    return;
-                }
-                OnNoticeTxtUpdate?.Invoke("满足条件后解锁", Array.Empty<object>());
-            }
-
-            public bool OnUpdate(float deltaTime) => false;
-
-            public string MessageTip()
-            {
-                if (TryResolveLevelNotice(out int level))
-                    return "等级达到" + level + "级后可解锁";
-                return "尚未满足解锁条件";
-            }
-
-            private bool TryResolveLevelNotice(out int level)
-            {
-                level = 0;
-                return condition is CartConditionAdapter adapter
-                    && adapter.Node != null
-                    && HomeFeatureRuntime.TryFindLevelTarget(rules, adapter.Node, out level);
-            }
-        }
-
         private sealed class CartFurnitureServicesAdapter : IHomeFurnitureServices, IHomeFurniturePlayer, IHomeFurniturePlayerData
         {
             private readonly OfflineHomeCartServices owner;
@@ -149,7 +108,10 @@ namespace Zjcs.Presentation.Home
             public IDisposable SubscribeCondition(IHomeFurnitureCondition condition, Action action) => owner.SubscribeCondition(condition, action);
 
             public IHomeFurnitureConditionNotice CreateConditionNotice(IHomeFurnitureCondition condition)
-                => new CartConditionNoticeAdapter(owner.home.Rules, condition);
+                => new HomeFurnitureConditionNotice(() =>
+                    condition is CartConditionAdapter adapter && adapter.Node != null
+                        && HomeFeatureRuntime.TryFindLevelTarget(owner.home.Rules, adapter.Node, out int level) ? (int?)level : null,
+                    key => owner.home.Catalog.LocalizedText(key, key));
 
             public IHomeFurnitureStoryContext CreateStoryContext(string ownerName) => null;
             public void PlayStory(IHomeFurnitureStoryContext context, string name) { }
