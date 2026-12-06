@@ -86,6 +86,8 @@
 
 [既有 PNG 精灵的当前绑定](current-png-sprites-source-manifest.json)覆盖清单输出中的山之国、幻兽技能、幻想阶梯及创角试炼界面图片。尺寸、颜色通道、GUID 和导入设置保持既有格式；相同像素保留原 PNG 字节。待处理条目不属于此绑定的替换范围。
 
+[既有创角试炼物品预制体](character-creation/current-trial-prefab-bindings-source-manifest.json)核对当前界面层级、图像绑定与已选物品品质，并追溯历史原生层级及其实际外部引用；沿用已安装的当前预制体和本地身份，动画与音频分别维护来源。
+
 [既有 PNG 纹理的补充绑定](current-png-textures-source-manifest.json)按原对象编号覆盖清单中的 Texture2D 图片，沿用既有 PNG 通道、尺寸与导入设置。
 
 [山之国怪物头像](official-map/current-map12-monster-portraits-source-manifest.json)按已有 IconId、历史安装哈希及原生 Sprite 编号核对最新 APK 中保留的完整像素；相同内容继续沿用既有 PNG、元数据和目录引用，不将历史 APK 身份改写成当前来源。
