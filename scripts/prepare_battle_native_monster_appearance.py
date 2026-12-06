@@ -125,7 +125,7 @@ def build(entity_ids, *, destination=ROOT / 'unity/Assets/Official/Combat/Native
     input_file(validation)
     for name in ('OfficialBattleAnimatorPlaybackAcceptance.cs', 'OfficialBattleAnimatorPlaybackAcceptance.PetMaterials.cs'):
         input_file(ROOT / 'unity/Assets/Game/Editor/Combat/AnimatorPlayback' / name)
-    original_client = ROOT / '.tools/source-packages/current' / apk.version / 'official-code/client-source'
+    original_client = apk.source.prepared_path / 'official-code/client-source'
     for name in ('AppearanceSystem/AppearanceRendererLite.cs', 'AppearanceSystem.Runtime/LevelOfResolution.cs',
                  'MeshMaterialProperty.cs', 'Spine.Extension/CustomRenderExistingMesh.cs'):
         path = original_client / name

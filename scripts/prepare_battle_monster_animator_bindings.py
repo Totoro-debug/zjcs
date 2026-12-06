@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from official_apk import ROOT
+from official_source import OfficialSource
 from prepare_battle_game_animators import GUID, documents
 from prepare_unity_profession_character_resources import meta
 
@@ -68,7 +69,7 @@ def build(*, root=ROOT / "unity/Assets/Official/Combat/NativeMonsters",
     death_leaf, = [value for value in documents(death_raw).values() if value.get("myBoolParam") == "die"]
     if death_leaf["myBoolValue"] != 1 or death_leaf["myEndResumeParam"] != 1:
         raise ValueError("Review original death parameter ownership")
-    application_path = ".tools/source-packages/current/" + inventory["manifest"] + "/official-code/client-source/MyPlayableOverrideAnimator.cs"
+    application_path = (OfficialSource(inventory["manifest"]).prepared_path / "official-code/client-source/MyPlayableOverrideAnimator.cs").relative_to(ROOT).as_posix()
     proof = dict(manifest=inventory["manifest"], source_manifest_sha256=sha(receipt_path.read_bytes()),
         generator_sha256=sha(Path(__file__).read_bytes()), inputs=inputs,
         outputs={p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in (target, Path(str(target) + ".meta"))},

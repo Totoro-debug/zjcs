@@ -71,7 +71,7 @@ def build(*, inventory=ROOT / "unity/Assets/Official/Combat/NativeMonsters/inven
     target.write_bytes(payload)
     if not Path(str(target) + ".meta").exists():
         meta(target)
-    application = ROOT / ".tools/source-packages/current" / apk.version / "official-code/client-source/AnimationController.cs"
+    application = apk.source.prepared_path / "official-code/client-source/AnimationController.cs"
     proof = dict(manifest=apk.version, selection_sha256=digest(inventory.read_bytes()),
         source_receipt_sha256=digest(receipt.read_bytes()), originals=originals, schemas=schemas.records,
         application=dict(path=application.relative_to(ROOT).as_posix(), sha256=digest(application.read_bytes())),

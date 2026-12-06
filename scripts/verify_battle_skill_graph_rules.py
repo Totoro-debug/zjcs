@@ -20,7 +20,7 @@ def identity(path):
 def verify_selected_components(definitions, skill_items=None, *, entity_paths=None, source_version='884_156692'):
     apk = Apk.current()
     assert apk.version == source_version, 'Review the selected EC version.'
-    code = ROOT / '.tools/source-packages/current' / apk.version / 'official-code'
+    code = apk.source.prepared_path / 'official-code'
     formats = Formats(code)
     manifests = [ROOT / 'unity/Assets/Official/Combat' / name
                  for name in ('skill-rules-source-manifest.json', 'battle-rules-source-manifest.json')]

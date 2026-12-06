@@ -36,7 +36,7 @@ def main(*, entities_to_prepare=ENTITIES, base=BASE, receipt=RECEIPT,
     cache = conversion_cache or CACHE
     export_name = 'native-export' if conversion_cache is not None else 'native-export-all'
     exported = cache / export_name / 'ExportedProject/Assets' if conversion_cache is not None else EXPORTED
-    code = ROOT / '.tools/source-packages/current' / apk.version / 'official-code'
+    code = apk.source.prepared_path / 'official-code'
     schemas = (CurrentSchemas(cache / 'inputs/Managed') if conversion_cache is not None
                else ScriptSchemas(code_root=code))
     entities = json.loads((ROOT / 'unity/Assets/Official/Combat/battle-rules.json').read_bytes())['entities']
