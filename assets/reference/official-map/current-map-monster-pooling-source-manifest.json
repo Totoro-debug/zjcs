@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/MapMonsterLoadHandler.cs": "28255157553320d350af62a91a1a7fbe079d4cef0b83ecb490de2ebcf16033a6",
+    ".tools/source-packages/current/official-code/client-source/AppearanceSystem.Runtime/AppearanceAddressUtils.cs": "97d0805f9ab9c32bddbbd4cee9321acae6653441c512f539b52c1320ec95be22",
+    ".tools/source-packages/current/official-code/framework-source/TTLGameObjectPool.cs": "29e00f1d22052652148ee9bda61818a9bbec8d730ab9f4fe2ab35d4bf6b175b6",
+    ".tools/source-packages/current/official-code/framework-source/GameObjectPoolBase.cs": "584df7509df5e20cf615b96fd62d18b3ac982e3be839a8dfaa21ad2e5de0120c",
+    ".tools/source-packages/current/official-code/framework-source/GameObjectPool.cs": "60ed58e8935f2c0fb5a8850fd7f521476bda0b549f535361116bfa7fa6e03aab",
+    ".tools/source-packages/current/official-code/framework-source/GameObjectDestoryListener.cs": "fc792cca3866e8973bef2cd0077926619b788de6e25df68c33ff77a37c8c73a1",
+    ".tools/source-packages/current/official-code/framework-source/TTLGameObjectPoolCollection.cs": "eddfab58a1bd465e0c9a8e76f718dc84a314b5a8681b9ba48fd99f8115a79a56",
+    ".tools/source-packages/current/official-code/game-framework-source/GameFramework/SceneScopeBackgroundServiceBase.cs": "203a10430b77e52c7b1506673a96b088bf675c61e66a558becfd214323717645",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/official-code/managed/decoded/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    "assets/reference/official-map/map14-entity-loading-source-manifest.json": "83687f5e4b6efe1279b69bf2c303b7be4abb98f0e725982e21b5e6b60d8e9bf5",
+    "unity/Assets/Game/Runtime/Official/EntityLoading/TTLGameObjectPool.cs": "03fac1fd710698e1eeefa9bde432c1af1df4988a675ac5e889017ce75c8beaf7",
+    "unity/Assets/Game/Runtime/Official/EntityLoading/TTLGameObjectPoolCollection.cs": "df40aa36cba348bf54724d68e5bad86c7ff5e1122f89258bca74bd88d729082d",
+    "assets/reference/official-map/map14-story-playable-manager-source-manifest.json": "d39f6fdc8a42a8f5fdba85ebf442dd85fd4bf1493e2717ee1bed2233956ba41a",
+    "unity/Assets/Game/Runtime/Official/StoryPlayableManager/GameObjectPoolBase.cs": "3f7ec2dfca717dbb9479d5a8e62e76bbf2b1e3ae67c77075f120afab2b24b5d0",
+    "unity/Assets/Game/Runtime/Official/StoryPlayableManager/GameObjectPool.cs": "ddf80379173f0efef7b48713d5cc88307f9fb4201b40841f6509e8a1af7a2f15",
+    "unity/Assets/Game/Runtime/Official/StoryPlayableManager/GameObjectDestoryListener.cs": "2a3a0d4f4e64345a06d79628bf029e6391a24ecdb2e394005c3452954019ab6b",
+    "scripts/prepare_current_map_monster_pooling.py": "2a6a92a5e0b0f3cc66a75a3d3106b77e2a62076eca41b714b9abcd5455081404",
+    "assets/reference/official-map/current-map-monster-loader-source-manifest.json": "39dcf4313b54b8f4e6f0ce238a41c842d89faf2995715496ba3951c72d808508",
+    "unity/Assets/Game/Runtime/Presentation/World/NativeMapMonsterPoolScope.cs": "ad3a419113a745c9f2f430127fbbcd4deb4273993eaee8809522c057cc7dd877",
+    "unity/Assets/Game/Runtime/Presentation/World/NativeMapMonsterPoolScope.cs.meta": "1a43d7923f0cf4d03033637bf844bcaf0cf886e07f9e20ede87b879f8b0e5157",
+    "unity/Assets/Game/Runtime/Presentation/World/NativeMapModelLease.cs": "e841fc4601e26a65a2d645ec8deb48f8b2c7aa2949a1ea563a46523b212d3c77"
+  },
+  "reused_current_sources": [
+    {
+      "source": ".tools/source-packages/current/official-code/framework-source/TTLGameObjectPool.cs",
+      "source_sha256": "29e00f1d22052652148ee9bda61818a9bbec8d730ab9f4fe2ab35d4bf6b175b6",
+      "runtime": "unity/Assets/Game/Runtime/Official/EntityLoading/TTLGameObjectPool.cs",
+      "runtime_lf_sha256": "79aced8b9143974fae1e075c7f1362230448d78275a6db5fe6d8a1b7288af998",
+      "historical_receipt": "assets/reference/official-map/map14-entity-loading-source-manifest.json"
+    },
+    {
+      "source": ".tools/source-packages/current/official-code/framework-source/TTLGameObjectPoolCollection.cs",
+      "source_sha256": "eddfab58a1bd465e0c9a8e76f718dc84a314b5a8681b9ba48fd99f8115a79a56",
+      "runtime": "unity/Assets/Game/Runtime/Official/EntityLoading/TTLGameObjectPoolCollection.cs",
+      "runtime_lf_sha256": "b82142f4a0b50713821b2802bf406480e2b84e3512219dd9d8f4677505c46104",
+      "historical_receipt": "assets/reference/official-map/map14-entity-loading-source-manifest.json"
+    },
+    {
+      "source": ".tools/source-packages/current/official-code/framework-source/GameObjectPoolBase.cs",
+      "source_sha256": "584df7509df5e20cf615b96fd62d18b3ac982e3be839a8dfaa21ad2e5de0120c",
+      "runtime": "unity/Assets/Game/Runtime/Official/StoryPlayableManager/GameObjectPoolBase.cs",
+      "runtime_lf_sha256": "2bcac91bfe9a39fc667467e4f0c1628c9ec0fdadc164093df3f15eba23f3096e",
+      "historical_receipt": "assets/reference/official-map/map14-story-playable-manager-source-manifest.json"
+    },
+    {
+      "source": ".tools/source-packages/current/official-code/framework-source/GameObjectPool.cs",
+      "source_sha256": "60ed58e8935f2c0fb5a8850fd7f521476bda0b549f535361116bfa7fa6e03aab",
+      "runtime": "unity/Assets/Game/Runtime/Official/StoryPlayableManager/GameObjectPool.cs",
+      "runtime_lf_sha256": "427c3ae89a74c6d366f92dfafd09c50c13407504d50f5983e78831710dc9f2dc",
+      "historical_receipt": "assets/reference/official-map/map14-story-playable-manager-source-manifest.json"
+    },
+    {
+      "source": ".tools/source-packages/current/official-code/framework-source/GameObjectDestoryListener.cs",
+      "source_sha256": "fc792cca3866e8973bef2cd0077926619b788de6e25df68c33ff77a37c8c73a1",
+      "runtime": "unity/Assets/Game/Runtime/Official/StoryPlayableManager/GameObjectDestoryListener.cs",
+      "runtime_lf_sha256": "d4b03dbb0907c51a100b180f50c4ebb45e1c8e758c00b81887d40ca0f08c3c99",
+      "historical_receipt": "assets/reference/official-map/map14-story-playable-manager-source-manifest.json"
+    }
+  ],
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/MapMonsterPooling/MapMonsterLoadHandler.cs": "b00de52bce8a366642853c91d1562dcec603e41137a8fc33cf9fe1d2d5d56810",
+    "unity/Assets/Game/Runtime/Official/MapMonsterPooling/Zjcs.Official.MapMonsterPooling.asmdef": "34bf390f8102bed0f75e75add92936c3927ef08bd9090b9d3f69d3957390d81d",
+    "unity/Assets/Game/Runtime/Official/MapMonsterPooling/MapMonsterPoolBindings.cs": "f619727253dbc5b6fe0eacd9af20f0911058a8680d51a3c89e7a23b9cd240aab",
+    "unity/Assets/Game/Runtime/Official/MapMonsterPooling/MapMonsterLoadHandler.cs.meta": "53437a2065f470cbf626edf6489e359d76648c321a1409c7cbec9cb15ab39844",
+    "unity/Assets/Game/Runtime/Official/MapMonsterPooling/Zjcs.Official.MapMonsterPooling.asmdef.meta": "580c7e75238972b233563c20ffb5973cc4f383d1b89b91c020deb948f857e3a0",
+    "unity/Assets/Game/Runtime/Official/MapMonsterPooling/MapMonsterPoolBindings.cs.meta": "b5da2e3763cc47d5879320f2ba09939ba2b1bc564021b5267e89acd9c19f448b",
+    "unity/Assets/Game/Runtime/Official/MapMonsterPooling.meta": "589effa5219978acba109b6151ec61b7ec61dbe5505d854af45519f414b20a1e"
+  },
+  "adaptations": [
+    "Namespace/imports reuse the already migrated TTLGameObjectPool and GameObjectPool.",
+    "Scene initialization, low-memory subscription and table-selected prefab requests use explicit host boundaries.",
+    "The resource boundary implements AppearanceAddressUtils selection from the current MonsterInfo.TempEntityId binding.",
+    "Decompiler ref/out dictionary operations are restored; diagnostics use Unity logging.",
+    "Scene timer subscriptions are explicitly disposed after original asset/count cleanup."
+  ],
+  "scope": "Original 60-second model/shadow pools, borrow counts, failed-load disposal and low-memory cleanup ordering. Scene injection and complete entity/stage views remain consuming integrations."
+}

@@ -20,7 +20,9 @@
 
 地图怪物复用[当前原始模型加载器](../../assets/reference/official-map/current-map-monster-loader-source-manifest.json)，保持动画器、阴影、外观材质和骨骼跟随器的绑定顺序。卸载先通知消费者，再移除阴影精灵、清除跟随器，并依次归还模型与阴影；共用淡入淡出直接控制借出模型的实际骨骼颜色。怪物身份由原始关卡视图确定，所属场景提供原生预制体、槽位和对象池借还服务；各地图仍须把完整显示层级与这些场景服务接入正式入口。
 
-原生怪物与 NPC 模型共用外观资源持有者，在组件启用前配置原始按需纹理加载，保留预制体变换及动画控制器，销毁后释放纹理和材质请求。[当前野猪模型](../../assets/reference/official-map/current-world-monster-3206-source-manifest.json)按 `MonsterInfo.TempEntityId` 选取原始资源；其材质沿用原生 URP 2D 管线与地图灯光，完整实体及对象池仍须接入所属场景。
+原生怪物与 NPC 模型共用实例化入口，在组件启用前配置原始按需纹理加载，保留预制体变换及动画控制器。外观请求由所属 NPC 或地图池持有并释放。[当前野猪模型](../../assets/reference/official-map/current-world-monster-3206-source-manifest.json)按 `MonsterInfo.TempEntityId` 选取原始资源；其材质沿用原生 URP 2D 管线与地图灯光。
+
+[当前原始怪物池](../../assets/reference/official-map/current-map-monster-pooling-source-manifest.json)共用已有的原版 TTL 对象池，保留模型与阴影的 60 秒空闲回收、借出计数和低内存清理顺序；阴影使用[当前原生引用](../../assets/reference/official-map/current-map-monster-shadow-source-manifest.json)的预制体及骨骼跟随器。所属地图提供原版低内存策略与时钟调度，更新共用外观管理器，在实体加载器归还模型后释放地图池。完整实体、关卡视图及正式入口仍须接入。
 
 当前原生根对象复用[地图根视图](../../assets/reference/official-map/current-map-root-views-source-manifest.json)，保留输入挂钩、角色登记、解锁通知与暂停揭云顺序。启动前经[根对象平台绑定](../../assets/reference/official-map/current-native-map-root-presentation-source-manifest.json)向同一个原始根组件恢复所属地图已有的可见性快照，不另设探索初始规则；云层材质与临时渲染资源归当前地图实例。角色扩展的[原始提示条件](../../assets/reference/official-map/current-map-player-tip-nodes-source-manifest.json)保留装备、技能与血量判断，正式激活提示图前须绑定实际玩家、配置和事件服务。
 

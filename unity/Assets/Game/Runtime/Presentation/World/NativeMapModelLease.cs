@@ -17,33 +17,57 @@ namespace Zjcs.Presentation.World
 
         public static GameObject InstantiateActive(NativeSpinePrefabAssets assets, Transform parent, string subtree = null)
         {
-            Transform source = assets && assets.Prefab ? assets.Prefab.transform : null;
-            if (source && !string.IsNullOrEmpty(subtree)) source = source.Find(subtree);
-            if (!source || !assets.Appearance)
-                throw new InvalidOperationException("The original native map model and appearance binding are required.");
             var config = Resources.Load<AppearanceAssetManagerConfig>("Partners/appearance-asset-manager-config");
             if (!config) throw new InvalidOperationException("The shared original appearance manager configuration is missing.");
+            var materials = new AppearanceAssetManager(config, OfflineProfessionApplicationEvents.SubscribeLowMemory);
+            NativeSpineAppearanceBindings appearance = null;
+            NativeMapModelLease lease = null;
+            try
+            {
+                if (!assets || !assets.Appearance) throw new InvalidOperationException("The original native map model appearance binding is required.");
+                appearance = new NativeSpineAppearanceBindings(assets.Appearance, materials);
+                return InstantiateBound(assets, parent, appearance, subtree, instance => {
+                    lease = instance.AddComponent<NativeMapModelLease>();
+                    lease.materials = materials; lease.Appearance = appearance;
+                });
+            }
+            catch
+            {
+                if (lease) lease.ReleaseAfterDestroy();
+                else { appearance?.Dispose(); materials.Dispose(); }
+                throw;
+            }
+        }
+
+        // Map pools own the shared manager and bindings for their entire scene.
+        // The same inactive binding path also serves independently owned NPCs.
+        public static GameObject InstantiateBound(NativeSpinePrefabAssets assets, Transform parent,
+            NativeSpineAppearanceBindings appearance, string subtree = null) => InstantiateBound(assets, parent, appearance, subtree, null);
+
+        private static GameObject InstantiateBound(NativeSpinePrefabAssets assets, Transform parent,
+            NativeSpineAppearanceBindings appearance, string subtree, Action<GameObject> beforeActivate)
+        {
+            Transform source = assets && assets.Prefab ? assets.Prefab.transform : null;
+            if (source && !string.IsNullOrEmpty(subtree)) source = source.Find(subtree);
+            if (!source || appearance == null)
+                throw new InvalidOperationException("The original native map model and appearance binding are required.");
             var staging = new GameObject("Inactive native model binding");
             staging.SetActive(false); staging.transform.SetParent(parent, false);
             GameObject instance = null;
-            NativeMapModelLease lease = null;
             try
             {
                 instance = Instantiate(source.gameObject, staging.transform, false);
                 instance.name = source.name;
                 instance.SetActive(false);
-                lease = instance.AddComponent<NativeMapModelLease>();
-                lease.materials = new AppearanceAssetManager(config, OfflineProfessionApplicationEvents.SubscribeLowMemory);
-                lease.Appearance = new NativeSpineAppearanceBindings(assets.Appearance, lease.materials);
-                foreach (var lite in instance.GetComponentsInChildren<AppearanceRendererLite>(true)) lite.Configure(lease.Appearance);
+                foreach (var lite in instance.GetComponentsInChildren<AppearanceRendererLite>(true)) lite.Configure(appearance);
+                beforeActivate?.Invoke(instance);
                 instance.transform.SetParent(parent, false);
-                instance.SetActive(true);
+                instance.SetActive(source.gameObject.activeSelf);
                 return instance;
             }
             catch
             {
                 if (instance) Destroy(instance);
-                if (lease) lease.ReleaseAfterDestroy();
                 throw;
             }
             finally { Destroy(staging); }
