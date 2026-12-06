@@ -29,7 +29,7 @@ namespace Zjcs.Presentation.World
             TextAsset payload = Resources.Load<TextAsset>(prefix + "voices");
             Mapping mapping = payload == null ? null : JsonUtility.FromJson<Mapping>(payload.text);
             if (mapping == null || mapping.manifest != "911_156995" || mapping.mapClassId != mapClassId
-                || mapping.stopEventKey != "Voice_StopAll" || mapping.events == null || mapping.events.Length != (mapClassId == 12 ? 236 : 207))
+                || mapping.stopEventKey != "Voice_StopAll" || mapping.events == null || mapping.events.Length != (mapClassId == 12 ? 236 : 274))
                 throw new InvalidDataException("Map11 original dialogue voice mapping is invalid.");
             foreach (Event value in mapping.events)
             {

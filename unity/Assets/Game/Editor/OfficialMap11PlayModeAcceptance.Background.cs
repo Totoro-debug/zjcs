@@ -35,6 +35,7 @@ namespace Zjcs.Editor
             SessionState.SetBool(Key + ".gatesOnly", false);
             SessionState.SetBool(Key + ".wheelStelesOnly", false);
             SessionState.SetBool(Key + ".regionsOnly", false);
+            SessionState.SetBool(Key + ".storiesOnly", false);
             SessionState.SetBool(Key + ".ui", false);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -47,6 +48,7 @@ namespace Zjcs.Editor
             SessionState.SetBool(Key + ".gatesOnly", false);
             SessionState.SetBool(Key + ".wheelStelesOnly", false);
             SessionState.SetBool(Key + ".regionsOnly", false);
+            SessionState.SetBool(Key + ".storiesOnly", false);
             SessionState.SetBool(Key + ".ui", false);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -70,6 +72,7 @@ namespace Zjcs.Editor
             SessionState.SetBool(Key + ".gatesOnly", false);
             SessionState.SetBool(Key + ".wheelStelesOnly", false);
             SessionState.SetBool(Key + ".regionsOnly", false);
+            SessionState.SetBool(Key + ".storiesOnly", false);
             SessionState.SetBool(Key + ".ui", false);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -95,6 +98,21 @@ namespace Zjcs.Editor
             SessionState.SetBool(Key + ".gatesOnly", false);
             SessionState.SetBool(Key + ".wheelStelesOnly", true);
             SessionState.SetBool(Key + ".regionsOnly", false);
+            SessionState.SetBool(Key + ".storiesOnly", false);
+            SessionState.SetBool(Key + ".ui", false);
+            try { SessionState.SetBool(Key + ".background", true); RunCore(); }
+            catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
+        }
+
+        public static void RunStories58()
+        {
+            SessionState.SetBool(Key + ".audioOnly", false);
+            SessionState.SetBool(Key + ".treasureOnly", false);
+            SessionState.SetBool(Key + ".goddessBlessingOnly", false);
+            SessionState.SetBool(Key + ".gatesOnly", false);
+            SessionState.SetBool(Key + ".wheelStelesOnly", false);
+            SessionState.SetBool(Key + ".regionsOnly", false);
+            SessionState.SetBool(Key + ".storiesOnly", true);
             SessionState.SetBool(Key + ".ui", false);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -108,6 +126,7 @@ namespace Zjcs.Editor
             SessionState.SetBool(Key + ".gatesOnly", false);
             SessionState.SetBool(Key + ".wheelStelesOnly", false);
             SessionState.SetBool(Key + ".regionsOnly", true);
+            SessionState.SetBool(Key + ".storiesOnly", false);
             SessionState.SetBool(Key + ".ui", false);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -120,7 +139,8 @@ namespace Zjcs.Editor
             bool gatesOnly = SessionState.GetBool(Key + ".gatesOnly", false);
             bool wheelStelesOnly = SessionState.GetBool(Key + ".wheelStelesOnly", false);
             bool regionsOnly = SessionState.GetBool(Key + ".regionsOnly", false);
-            if (!treasureOnly && !gatesOnly && !wheelStelesOnly && !regionsOnly)
+            bool storiesOnly = SessionState.GetBool(Key + ".storiesOnly", false);
+            if (!treasureOnly && !gatesOnly && !wheelStelesOnly && !regionsOnly && !storiesOnly)
             {
                 yield return VerifyMapMusic();
                 yield return VerifyDialogueAudio();
@@ -130,7 +150,7 @@ namespace Zjcs.Editor
                 Invoke("CloseMap");
                 yield return null;
                 SessionState.SetInt(Key + ".result", 0);
-                Debug.Log("Map11 audio regression passed: existing BGM and 207 dialogue voice checks.");
+                Debug.Log("Map11 audio regression passed: existing BGM and 274 dialogue voice checks.");
                 EditorApplication.isPlaying = false;
                 yield break;
             }
@@ -139,6 +159,14 @@ namespace Zjcs.Editor
                 yield return VerifyMap11Regions77(canvas);
                 SessionState.SetInt(Key + ".result", 0);
                 Debug.Log("Map11 77-region acceptance passed: regions, levels, unlocks, statues, mechanisms, 8628/8629 doors, ores, gatherables, exploration, cold load, and screenshots verified.");
+                EditorApplication.isPlaying = false;
+                yield break;
+            }
+            if (storiesOnly)
+            {
+                yield return VerifyMap11Stories58(canvas);
+                SessionState.SetInt(Key + ".result", 0);
+                Debug.Log("Official Map 11 58 stories PlayMode acceptance passed.");
                 EditorApplication.isPlaying = false;
                 yield break;
             }
@@ -494,7 +522,7 @@ namespace Zjcs.Editor
             Debug.Log("Map11 native audio validated: original looping clip, 1000ms Play, 250ms Pause/Stop, 500ms Resume, retained sample position and current music setting. AudioSource was muted; audible listening was not performed.");
         }
 
-        [Serializable] private sealed class VoiceCatalog { public VoiceBinding[] events; }
+        [Serializable] private sealed class VoiceCatalog { public string manifest; public VoiceBinding[] events; }
         [Serializable] private sealed class VoiceBinding { public string eventKey, clip; }
 
         private static IEnumerator VerifyDialogueAudio()
@@ -505,7 +533,7 @@ namespace Zjcs.Editor
             string[] expected = stories.SelectMany(value => value.dialogueGroups).SelectMany(value => value.Lines)
                 .Where(value => value.DialogType == "Voice" && !string.IsNullOrEmpty(value.VoiceEventKey))
                 .Select(value => value.VoiceEventKey).Distinct().OrderBy(value => value).ToArray();
-            Require(expected.Length == 207 && expected.SequenceEqual(catalog.events.Select(value => value.eventKey).OrderBy(value => value)),
+            Require(expected.Length == 274 && expected.SequenceEqual(catalog.events.Select(value => value.eventKey).OrderBy(value => value)),
                 "All original main-graph and subgraph dialogue voice keys have explicit bindings");
             foreach (VoiceBinding binding in catalog.events)
             {
@@ -549,7 +577,7 @@ namespace Zjcs.Editor
             Require(!Field<bool>("dialogueWaiting") && source.clip == null && !source.isPlaying,
                 "Closing the original talk panel stops its dialogue voice");
             runtime.MapVoiceVolume = () => 0f;
-            Debug.Log("Map11 dialogue audio validated: all 207 original clips import for Windows streaming; actual main/subgraph dialogue playback, next-line replacement, text-only stop, stale async-load cancellation, panel close and current voice volume. Sources were muted; audible listening and native input remain unverified.");
+            Debug.Log("Map11 dialogue audio validated: all 274 original clips import for Windows streaming; actual main/subgraph dialogue playback, next-line replacement, text-only stop, stale async-load cancellation, panel close and current voice volume. Sources were muted; audible listening and native input remain unverified.");
         }
 
         private static void VerifyMainPlayerStoryPositions()

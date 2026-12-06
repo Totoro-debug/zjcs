@@ -204,6 +204,16 @@ namespace Zjcs.Presentation.World
         public GameObject SpawnStoryEntity(int entityClassId, string modelPath, Vector2 grid)
         {
             if (generatedRoot == null) throw new InvalidOperationException("Map10 entities are not initialized.");
+            if (!models.ContainsKey(modelPath) && mapClassId != 10 && entityClassId == 8402)
+            {
+                TextAsset fallbackSource = Resources.Load<TextAsset>("Map10/Entities/catalog");
+                if (fallbackSource != null)
+                {
+                    EntityModel fallbackModel = ReadCatalog(fallbackSource, 10).models
+                        .FirstOrDefault(value => value != null && value.modelPath == modelPath);
+                    if (fallbackModel != null) models.Add(modelPath, BuildModel(fallbackModel));
+                }
+            }
             if (entityClassId <= 0 || string.IsNullOrWhiteSpace(modelPath) || !models.ContainsKey(modelPath))
                 throw new InvalidDataException("Official Map10 story entity model is missing: " + modelPath);
             return CreateEntity(new EntityRecord

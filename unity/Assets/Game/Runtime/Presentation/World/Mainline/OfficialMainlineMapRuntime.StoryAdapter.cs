@@ -258,6 +258,12 @@ namespace Zjcs.Presentation.World
                         statues.WaitForWitchPreviewOpen(() => resume(StoryNext(node, "Exit")));
                         return StoryTransition<Map10RuntimeStory>.Wait;
                     }
+                    StoryWindowFields waitOpenWindowFields = JsonUtility.FromJson<StoryWindowFields>(node.sourceJson);
+                    if (waitOpenWindowFields?.WindowPrefab?.mWindowPath == "Award/AwardPanel")
+                    {
+                        nodeId = StoryNext(node, "Exit");
+                        return StoryTransition<Map10RuntimeStory>.Next(nodeId);
+                    }
                     StartStoryWindowWait(node, true);
                     return StoryTransition<Map10RuntimeStory>.Wait;
                 case "WaitWindowClosedNode":
@@ -376,8 +382,25 @@ namespace Zjcs.Presentation.World
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "RemoveMapExclusiveNpcNode":
                     var removals = JsonUtility.FromJson<StoryNpcRemovalFields>(node.sourceJson);
-                    if (removals.RemoveEntities.Any(v => v.StoryPlayableSelect.Type != 0))
-                        throw new InvalidDataException("Original NPC removal playable must be bound before this story can run.");
+                    float maxRemovalWait = 0f;
+                    bool hasPredefinedPlayable = false;
+                    foreach (StoryNpcRemoval removal in removals?.RemoveEntities ?? Array.Empty<StoryNpcRemoval>())
+                    {
+                        int pType = removal?.StoryPlayableSelect?.Type ?? 0;
+                        if (pType == 0) continue;
+                        string key = removal.StoryPlayableSelect.PreDefineKey;
+                        if (pType != 2 || string.IsNullOrWhiteSpace(key)
+                            || !officialPlayables.TryGetValue(key, out Map10RuntimePlayable playable))
+                            throw new InvalidDataException("Original NPC removal playable must be bound before this story can run.");
+                        hasPredefinedPlayable = true;
+                        maxRemovalWait = Mathf.Max(maxRemovalWait, playable.Duration);
+                    }
+                    if (hasPredefinedPlayable)
+                    {
+                        StartStoryWait(RemoveStoryEntitiesAfterPlayable(node.removeEntityClassIds,
+                            removals.RemoveEntities, maxRemovalWait, StoryNext(node, "Exit")));
+                        return StoryTransition<Map10RuntimeStory>.Wait;
+                    }
                     RemoveStoryEntities(node.removeEntityClassIds);
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);

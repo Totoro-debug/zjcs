@@ -1133,6 +1133,7 @@ namespace Zjcs.Presentation.World
             GameObject model = CharacterCreationNativeModelFactory.CreateWorldModel(slot, root, out string name);
             runtime = new GameObject("SharedMap" + id).AddComponent<OfficialMainlineMapRuntime>();
             runtime.MapMusicVolume = runtime.MapVoiceVolume = () => 0;
+            runtime.AutoStartPaused = true;
             runtime.PointerPressProvider = () =>
             {
                 Vector2? result = worldPress.HasValue ? (Vector2?)WorldCamera.WorldToScreenPoint(worldPress.Value) : press;

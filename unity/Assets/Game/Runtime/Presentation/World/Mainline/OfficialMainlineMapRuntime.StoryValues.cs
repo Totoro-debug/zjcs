@@ -201,7 +201,22 @@ namespace Zjcs.Presentation.World
                     return !(argument > 0 ? EvaluateStoryBoolean(story, FindStoryNode(story, argument), depth + 1)
                         : JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson).Input != 0);
                 case "IsStoryStateNode":
+                case "WaitStoryInStateConditionNode":
                     return progressionSave != null && progressionSave.StoryStatus(input.storyName) == input.storyStatus;
+                case "WaitMapEntityInStateConditionNode":
+                    StoryBooleanFields waitEntity = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
+                    int waitLogicId = waitEntity != null && !string.IsNullOrEmpty(waitEntity.Tag)
+                        ? (mapLogicTags.Values.FirstOrDefault(v => v.Tag == waitEntity.Tag)?.LogicId ?? waitEntity.LoEntityId)
+                        : (waitEntity?.LoEntityId ?? 0);
+                    if (waitLogicId <= 0 || !mapEntities.TryGetValue(waitLogicId, out Map10RuntimeEntity wEntity))
+                        return false;
+                    Map10RuntimeLogicTag wTag = mapLogicTags.TryGetValue(waitLogicId, out Map10RuntimeLogicTag wById)
+                        ? wById : mapLogicTags.Values.FirstOrDefault(v => v.LogicId == waitLogicId);
+                    Map10RuntimeMapLogicState wSaved = wTag == null ? null
+                        : localSave.mapLogicStates.FirstOrDefault(v => v != null && v.Tag == wTag.Tag);
+                    int wCurrentState = wTag != null && progressionSave.Save.World.CompletedEntityTags.Contains(wTag.Tag)
+                        ? -1 : wSaved?.State ?? wEntity.State;
+                    return wCurrentState == (waitEntity?.State ?? 0);
                 case "IsProfessionNode":
                     if (mapClassId != 13 || progressionSave == null)
                         throw new InvalidDataException("Official profession conditions are not loaded for Map" + mapClassId + ".");
@@ -234,16 +249,6 @@ namespace Zjcs.Presentation.World
                     return handInItems.TryGetValue(input.handInItemId, out Map13RuntimeHandInItem handIn)
                         && progressionSave.CanHandInItem(handIn.Id, handIn.CanHandTimes);
                 case "CheckMapEntityStateNode": return CheckStoryMapEntityState(input);
-                case "WaitMapEntityInStateConditionNode":
-                    StoryValueFields entityState = StoryFields(input);
-                    Map10RuntimeLogicTag logicTag = mapLogicTags.Values.FirstOrDefault(value => value.Tag == entityState.Tag);
-                    if (logicTag == null || logicTag.MapClass != mapClassId
-                        || !mapEntities.TryGetValue(logicTag.LogicId, out Map10RuntimeEntity stateEntity)) return false;
-                    Map10RuntimeMapLogicState entitySavedState = localSave.mapLogicStates.FirstOrDefault(value =>
-                        value != null && value.Tag == logicTag.Tag);
-                    int currentState = progressionSave.Save.World.CompletedEntityTags.Contains(logicTag.Tag)
-                        ? -1 : entitySavedState?.State ?? stateEntity.State;
-                    return currentState == entityState.State;
                 case "PlayerOnMapConditionNode":
                     StoryBooleanFields playerMap = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
                     return battleController == null && IsPlayerInStoryMap(playerMap.MapClassId, playerMap.RegionId);

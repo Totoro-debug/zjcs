@@ -36,6 +36,7 @@ namespace Zjcs.Editor
         [MenuItem("Zjcs/Validate/Map11 Windowed Play Mode")]
         public static void Run()
         {
+            SessionState.SetBool(Key + ".storiesOnly", false);
             SessionState.SetBool(Key + ".ui", false);
             SessionState.SetBool(Key + ".lost", false);
             try { SessionState.SetBool(Key + ".background", false); RunCore(); }
@@ -49,7 +50,8 @@ namespace Zjcs.Editor
             if (!SessionState.GetBool(Key + ".ui", false)
                 && !SessionState.GetBool(Key + ".gatesOnly", false)
                 && !SessionState.GetBool(Key + ".wheelStelesOnly", false)
-                && !SessionState.GetBool(Key + ".regionsOnly", false))
+                && !SessionState.GetBool(Key + ".regionsOnly", false)
+                && !SessionState.GetBool(Key + ".storiesOnly", false))
             {
                 OfficialMap11UiTools.ImportAndValidate();
                 OfficialMap11PuzzleValidation.Validate();
@@ -179,6 +181,7 @@ namespace Zjcs.Editor
             runtime = new GameObject("Map11AcceptanceRuntime").AddComponent<OfficialMainlineMapRuntime>();
             if (SessionState.GetBool(Key + ".background", false)) runtime.MapMusicVolume = () => 0f;
             if (SessionState.GetBool(Key + ".background", false)) runtime.MapVoiceVolume = () => 0f;
+            if (!SessionState.GetBool(Key + ".storiesOnly", false)) runtime.AutoStartPaused = true;
             runtime.Begin(11, Slot, Root, canvas, avatar, name, null);
         }
 

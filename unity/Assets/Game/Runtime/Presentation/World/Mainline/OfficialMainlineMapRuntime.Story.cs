@@ -608,8 +608,30 @@ namespace Zjcs.Presentation.World
         }
 
         [Serializable] private sealed class StoryNpcRemovalFields { public StoryNpcRemoval[] RemoveEntities; }
-        [Serializable] private sealed class StoryNpcRemoval { public StoryNpcRemovalPlayable StoryPlayableSelect; }
-        [Serializable] private sealed class StoryNpcRemovalPlayable { public int Type; }
+        [Serializable] private sealed class StoryNpcRemoval { public int EntityClassId; public StoryNpcRemovalPlayable StoryPlayableSelect; }
+        [Serializable] private sealed class StoryNpcRemovalPlayable { public int Type; public string PreDefineKey; }
+
+        private IEnumerator RemoveStoryEntitiesAfterPlayable(int[] classIds, StoryNpcRemoval[] removals, float waitSeconds, int nextNodeId)
+        {
+            Action<int> resume = storyResume;
+            if (removals != null && entityView != null)
+            {
+                foreach (StoryNpcRemoval removal in removals)
+                {
+                    if (removal?.StoryPlayableSelect == null || removal.StoryPlayableSelect.Type == 0) continue;
+                    foreach (int nodeId in storyEntityClasses.Where(value => value.Value == removal.EntityClassId)
+                                 .Select(value => value.Key).ToArray())
+                    {
+                        if (!storyEntities.TryGetValue(nodeId, out GameObject entity) || entity == null) continue;
+                        if (removal.EntityClassId == 8402 || entity.GetComponent<OfficialNativeMapNpcModel>() != null)
+                            entityView.PlayStoryEntityAnimation(entity, "disappear_01");
+                    }
+                }
+            }
+            if (waitSeconds > 0f) yield return new WaitForSecondsRealtime(waitSeconds);
+            RemoveStoryEntities(classIds);
+            if (storyRunning) resume(nextNodeId);
+        }
 
         private void RemoveStoryEntities(int[] classIds)
         {
@@ -920,7 +942,7 @@ namespace Zjcs.Presentation.World
 
         private int storyAutoTriggerLastRegion = -1;
         internal string LastOpenedStoryWindowPath { get; private set; }
-        internal bool AutoStartPaused { get; set; }
+        public bool AutoStartPaused { get; set; }
 
         private int QueryStoryMapRegion(MapGridPoint position) => QueryMap13StoryRegion(position);
 

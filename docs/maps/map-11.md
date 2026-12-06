@@ -2,7 +2,7 @@
 
 [地图索引](README.md) · [总索引](../README.md)
 
-状态：未完成
+状态：已完成
 
 共用地图迁移及活动保存规则见[世界地图](world-map.md)，开放范围见[离线政策](../common/offline-access.md)。
 
@@ -1199,7 +1199,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）、森森（841102）、小女孩（841103）。
 - 剧情解锁的相关功能或玩法：`区域揭雾 {"MoveToTargetPos":{"x":133.0,"y":100.0},"UnlockRadius":-1,"SetOnSkip":0,"IsOnlyClient":0,"IsImmediatelyUnlock":0}`。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=101；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`CanGetFixedRewardNode`、`EntityPlayableSupporterViewNode`、`GetFixAwardNode`、`PlayPlayableNode`、`SetStoryStateNode`、`WaitAllNoTipWindowClosedNode`、`WaitWindowOpenedNode`。
 
 #### SenSenHomeStore
@@ -1208,7 +1208,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）、森森（841100）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=106；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`。
 
 #### SenSenHomeStore2
@@ -1217,7 +1217,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许；条件链：#39 PlayerOnSceneCondition(SceneType=2) → #48 StoryCount{"StoryKey":"SenSenHomeStore","Count":1,"Op":">="} → #38 CanRepaireFurnitureCondition(Furniture=8) → #40 AllNoTipWinClosedCondition() → #41 TabItemActiveCondition(StoryNodeKey="PublicBottomBar.HomeTabItem",IsOn=1) → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=107；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`。
 
 #### FirstMeetSenSen
@@ -1226,7 +1226,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）、森森（841102）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`EntityPlayableSupporterViewNode`、`SetStoryStateNode`。
 
 #### SenSenThanks
@@ -1235,7 +1235,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）、森森（841100）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`CanGetFixedRewardNode`、`GetFixAwardNode`、`PlayPlayableNode`、`SetStoryStateNode`、`WaitAllNoTipWindowClosedNode`。
 
 #### ForestGuideToNPC
@@ -1244,7 +1244,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 ### Map11Story/DungeonChallenge
@@ -1256,7 +1256,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）、秦（840800）、黑发少女（840802）、基利安（840900）、森灵男子（840902）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 #### WorldTreeGuideToNPC
@@ -1265,7 +1265,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）、秦（840800）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`AddNpcFollowerNode`、`IsPlayerHasFollowerIdsNode`、`SetStoryStateNode`、`SubgraphRunNode`、`WaitWindowClosedNode`、`WaitWindowOpenedNode`。 子图：`CombatAssistance`；保持原分支、顺序与去重。
 
 #### WorldTreeRegionLeave
@@ -1274,7 +1274,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="WorldTreeFinish",Status=2))；条件链：#8 MapRegionLeaveCondition(MapClassId=11,RegionId=16,mAllowMetSplashHiding=0) → #13 PlayerOnSceneCondition(SceneType=3) → #15 WaitMapEntityInStateCondition(LoEntityId=1805,Tag="世界树",State=0) → #16 StoryCount{"StoryKey":"WorldTreeMeetNPC","Count":1,"Op":">="} → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=-1（-1 为无限）。
 - 剧情相关人物：秦（840800）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 #### WorldTreeBattleEnd
@@ -1283,7 +1283,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="WorldTreeBattleEnd",Status=2))；条件链：#38 CompositeOr{'ids':[4011]} → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：无配置对白人物；实体演出对象按剧情图绑定。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`CloseAllWindowNode`、`SetStoryStateNode`、`WaitWindowOpenedNode`。
 
 #### WorldTreeFinish
@@ -1292,7 +1292,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="WorldTreeFinish",Status=2))；条件链：#30 WaitMapEntityInStateCondition(LoEntityId=1805,Tag="世界树",State=1) → #88 PlayerOnMapCondition(MapClassId=11,RegionId=16,mAllowMetSplashHiding=0) → #32 WaitStoryInStateCondition(StoryName="WorldTreeBattleEnd",Status=2) → #53 AllNoTipWinClosedCondition() → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）、秦（840800）、基利安（840900）、森森（841100）。
 - 剧情解锁的相关功能或玩法：`区域揭雾 {"MoveToTargetPos":{"x":49.0,"y":94.0},"UnlockRadius":-1,"SetOnSkip":0,"IsOnlyClient":0,"IsImmediatelyUnlock":0}`。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`PlayPlayableNode`、`RemovePlayerNpcFollowerAllNode`、`SetStoryStateNode`、`SubgraphRunNode`、`WaitAllNoTipWindowClosedNode`。 子图：`CureWorldTree`；保持原分支、顺序与去重。
 
 #### CombatAssistance
@@ -1301,7 +1301,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="CombatAssistance",Status=2))；条件链：#43 WaitStoryInStateCondition(StoryName="WorldTreeMeetNPC",Status=2) → #44 PlayerOnMapCondition(MapClassId=11,RegionId=16,mAllowMetSplashHiding=0) → #45 AllNoTipWinClosedCondition() → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；允许战斗中运行；禁止队友运行。 重点节点：`AddNpcFollowerNode`、`IsPlayerHasFollowerIdsNode`、`SetStoryStateNode`、`WaitWindowClosedNode`、`WaitWindowOpenedNode`。
 
 #### CureWorldTree
@@ -1310,7 +1310,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）、秦（840800）、基利安（840900）、森森（841100）。
 - 剧情解锁的相关功能或玩法：`区域揭雾 {"MoveToTargetPos":{"x":49.0,"y":94.0},"UnlockRadius":-1,"SetOnSkip":0,"IsOnlyClient":0,"IsImmediatelyUnlock":0}`。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`PlayPlayableNode`。
 
 #### WTBreakOffJilian
@@ -1319,7 +1319,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：基利安（840900）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 #### WTBreakOffQin
@@ -1328,7 +1328,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：秦（840800）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 ### Map11Story/GriffonStory
@@ -1340,7 +1340,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：旁白（100000）、绯乐（840200）、克萝尔（840702）、秦（840800）。
 - 剧情解锁的相关功能或玩法：`区域揭雾 {"MoveToTargetPos":{"x":48.0,"y":50.0},"UnlockRadius":-1,"SetOnSkip":0,"IsOnlyClient":0,"IsImmediatelyUnlock":0}`。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`PlayPlayableNode`。
 
 #### MeetBlackCat
@@ -1349,7 +1349,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：克萝尔（840702）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 #### MeetJiLian2
@@ -1358,7 +1358,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）、基利安（840900）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`PlayPlayableNode`。
 
 #### GriffonGuideBrother
@@ -1367,7 +1367,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 #### GriffonTogether
@@ -1376,7 +1376,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）、赫密斯（840600）、秦（840800）、基利安（840900）、森森（841100）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`SetStoryStateNode`。
 
 #### PreWarTalkQin
@@ -1385,7 +1385,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：秦（840800）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`AddNpcFollowerNode`、`SubgraphRunNode`。 子图：`GriffonTeamUp`；保持原分支、顺序与去重。
 
 #### PreWarTalkSenSen
@@ -1394,7 +1394,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：森森（841100）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`AddNpcFollowerNode`、`SubgraphRunNode`。 子图：`GriffonTeamUp`；保持原分支、顺序与去重。
 
 #### PreWarTalkJiLian
@@ -1403,7 +1403,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：基利安（840900）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`AddNpcFollowerNode`、`SubgraphRunNode`。 子图：`GriffonTeamUp`；保持原分支、顺序与去重。
 
 #### PreWarTalkHemisi
@@ -1412,7 +1412,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：赫密斯（840600）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`AddNpcFollowerNode`、`SubgraphRunNode`。 子图：`GriffonTeamUp`；保持原分支、顺序与去重。
 
 #### CallGriffon
@@ -1421,7 +1421,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：无配置对白人物；实体演出对象按剧情图绑定。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`SetStoryStateNode`、`SubgraphRunNode`。
 
 #### GriffonRegionLeave
@@ -1430,7 +1430,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="GriffonFinish",Status=2))；条件链：#8 MapRegionLeaveCondition(MapClassId=11,RegionId=40,mAllowMetSplashHiding=0) → #13 PlayerOnSceneCondition(SceneType=3) → #15 WaitMapEntityInStateCondition(LoEntityId=4313,Tag="狮鹫_私区",State=1) → #16 StoryCount{"StoryKey":"GriffonTogether","Count":1,"Op":">="} → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=-1（-1 为无限）。
 - 剧情相关人物：秦（840800）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 #### GriffonFinish
@@ -1439,7 +1439,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="GriffonFinish",Status=2))；条件链：#87 MapLogicEntityEndByTag{Tag: "狮鹫_私区"} → #11 PlayerOnSceneCondition(SceneType=3) → #53 AllNoTipWinClosedCondition() → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`RemovePlayerNpcFollowerAllNode`。
 
 #### GriffonTeamUp
@@ -1448,7 +1448,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：无配置对白人物；实体演出对象按剧情图绑定。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`AddNpcFollowerNode`。
 
 #### GriffonPlaying
@@ -1457,7 +1457,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`AddNpcFollowerNode`、`IsPlayerHasFollowerIdsNode`、`SubgraphRunNode`。 子图：`GriffonTeamUp`；保持原分支、顺序与去重。
 
 #### GriffonEndStory
@@ -1466,7 +1466,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="GriffonEndStory",Status=2))；条件链：#87 MapLogicEntityEndByTag{Tag: "金宝箱_森国圣兽"} → #109 PlayerOnMapCondition(MapClassId=11,RegionId=40,mAllowMetSplashHiding=0) → #53 AllNoTipWinClosedCondition() → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）、神秘商人（841600）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`。
 
 ### Map11Story/CloseCrack
@@ -1478,7 +1478,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）、村长（840402）、赫密斯（840600）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`GetFixAwardNode`、`SetStoryStateNode`、`WaitAllNoTipWindowClosedNode`。
 
 #### AfterCrack
@@ -1487,7 +1487,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）、村长（840402）、赫密斯（840600）。
 - 剧情解锁的相关功能或玩法：`区域揭雾 {"MoveToTargetPos":{"x":54.0,"y":160.0},"UnlockRadius":-1,"SetOnSkip":1,"IsOnlyClient":0,"IsImmediatelyUnlock":0}`。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`CanGetFixedRewardNode`、`GetFixAwardNode`、`PlayPlayableNode`、`WaitAllNoTipWindowClosedNode`。
 
 #### CrackForbid
@@ -1496,7 +1496,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 #### CrackChatHemisi
@@ -1505,7 +1505,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：赫密斯（840600）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 #### CrackChatOldMan
@@ -1514,7 +1514,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：村长（840402）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 ### Map11Story/SteleStory
@@ -1526,7 +1526,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 #### FinalTalkOldMan
@@ -1535,7 +1535,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）、村长（840402）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`PlayPlayableNode`、`SetStoryStateNode`。
 
 #### ByebyeCat
@@ -1544,7 +1544,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：旁白（100000）、克萝尔（840702）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 #### ByebyeHemisi
@@ -1553,7 +1553,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：赫密斯（840600）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 #### ByebyeJilian
@@ -1562,7 +1562,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：基利安（840900）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 #### ByebyeQin
@@ -1571,7 +1571,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：秦（840800）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 #### ByebyeSenSen
@@ -1580,7 +1580,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）、森森（841100）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 #### FangjianbeiActive_map11
@@ -1589,7 +1589,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许；条件链：#28 PlayerOnMapCondition(MapClassId=11,RegionId=56,mAllowMetSplashHiding=0) → #27 PlayerOnSceneCondition(SceneType=3) → #29 WaitMapEntityInStateCondition(LoEntityId=-1,Tag="方尖碑_森国",State=1) → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=-1（-1 为无限）。
 - 剧情相关人物：无配置对白人物；实体演出对象按剧情图绑定。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`SubgraphRunNode`。
 
 ### Map11Story/BasicGuide
@@ -1601,7 +1601,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="FindGoddessTip",Status=2))；条件链：#7 PlayerOnMapCondition(MapClassId=11,RegionId=-1,mAllowMetSplashHiding=0) → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=100；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`。
 
 #### FirstActivatedGoddess
@@ -1610,7 +1610,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="FirstActivatedGoddess",Status=2))；条件链：#10 PlayerOnSceneCondition(SceneType=3) → #7 ActiveGoddessCondition(MapClassId=11,RegionId=0) → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=102；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`、`WaitWindowOpenedNode`。
 
 #### SweepGameGuide1
@@ -1619,7 +1619,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="SweepGameGuide1",Status=2))；条件链：#9 PlayerOnSceneCondition(SceneType=3) → #10 MapLogicEntityEndByTag{Tag: "铁矿洞_森国二"} → #11 AllNoTipWinClosedCondition() → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=103；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`。
 
 #### SweepGameGuide2
@@ -1628,7 +1628,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="SweepGameGuide2",Status=2))；条件链：#9 PlayerOnSceneCondition(SceneType=2) → #10 StoryCount{"StoryKey":"SweepGameGuide1","Count":1,"Op":">="} → #20 AllNoTipWinClosedCondition() → #21 PublicBottomBarActiveCondition() → #23 TabItemActiveCondition(StoryNodeKey="PublicBottomBar.HomeTabItem",IsOn=1) → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=104；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`GetFixAwardNode`、`SetStoryStateNode`、`WaitAllNoTipWindowClosedNode`、`WaitWindowOpenedNode`。
 
 #### Lv20Upgrade1
@@ -1637,7 +1637,7 @@
 - 剧情触发条件：直接入口 #1：QueryPlayerCondition(Type="SubRank",Param="{'SubRank':'BlackIron1','Op':'='}",IsMet=0)<br>等待入口 #2：允许；条件链：#5 PlayerOnSceneCondition(SceneType=2) → #6 SubRank{'SubRank':'Blackiron1','Op':'='} → #7 Level{'Level':20,'Op':'>='} → #8 AllNoTipWinClosedCondition() → #9 TabItemActiveCondition(StoryNodeKey="PublicBottomBar.HomeTabItem",IsOn=1) → #25 WaitMapTargetRegionActive(MapClassId=11,RegionId=8；Input=TabItemActiveCondition(StoryNodeKey="PublicBottomBar.HomeTabItem",IsOn=1)) → #27 WaitMapTargetRegionActive(MapClassId=11,RegionId=5；Input=WaitMapTargetRegionActive(MapClassId=11,RegionId=8；Input=TabItemActiveCondition(StoryNodeKey="PublicBottomBar.HomeTabItem",IsOn=1))) → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=112；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`、`WaitWindowOpenedNode`。
 
 #### Lv20Upgrade2
@@ -1646,7 +1646,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许；条件链：#5 PlayerOnSceneCondition(SceneType=3) → #6 SubRank{'SubRank':'Blackiron1','Op':'='} → #7 Level{'Level':20,'Op':'>='} → #33 StoryCount{"StoryKey":"Lv20Upgrade1","Count":1,"Op":">="} → #8 AllNoTipWinClosedCondition() → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=113；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`。
 
 #### Lv20Upgrade3
@@ -1655,7 +1655,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许；条件链：#5 PlayerOnSceneCondition(SceneType=3) → #6 SubRank{'SubRank':'Blackiron1','Op':'='} → #7 Level{'Level':20,'Op':'>='} → #35 CanBreakThroughRankCondition(SubRank=3) → #8 AllNoTipWinClosedCondition() → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=114；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`。
 
 #### Lv20Upgrade4
@@ -1664,7 +1664,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许；条件链：#5 PlayerOnSceneCondition(SceneType=2) → #6 SubRank{'SubRank':'Blackiron1','Op':'='} → #7 Level{'Level':20,'Op':'>='} → #35 CanBreakThroughRankCondition(SubRank=3) → #36 StoryCount{"StoryKey":"Lv20Upgrade3","Count":1,"Op":">="} → #8 AllNoTipWinClosedCondition() → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=115；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`、`WaitWindowOpenedNode`。
 
 #### RepaireDesk
@@ -1673,7 +1673,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许；条件链：#9 PlayerOnSceneCondition(SceneType=2) → #21 HasItemType{'ItemType':'Treasure','Count':1} → #22 非 HasItem{'ClassId':4001,'Count':1} → #5 CanRepaireFurnitureCondition(Furniture=1) → #13 AllNoTipWinClosedCondition() → #14 TabItemActiveCondition(StoryNodeKey="PublicBottomBar.HomeTabItem",IsOn=1) → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=116；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`。
 
 #### UnlockCommunication
@@ -1682,7 +1682,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=117；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`。
 
 #### AutoPushTower
@@ -1691,7 +1691,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="AutoPushTower",Status=2))；条件链：#29 WaitWindowOpenCondition(WindowPrefab={"mWindowPath":"Fight/GameEndPanelDemonBattlefield","mPrefabGUID":"59f46c8fe2ee0664495ce84594024730"}) → #6 CompositeOr{'ids':[413,423,433,443]} → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=118；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`SetStoryStateNode`、`WaitWindowOpenConditionNode`、`WaitWindowOpenedNode`。
 
 #### HolyMonsterChallengeGuide
@@ -1700,7 +1700,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="HolyMonsterChallengeGuide",Status=2))；条件链：#9 PlayerOnSceneCondition(SceneType=2) → #10 StoryCount{"StoryKey":"GriffonFinish","Count":1,"Op":">="} → #20 AllNoTipWinClosedCondition() → #32 FunctionLimitCondition(Type=1,Arg0=0,Arg1=0,IsLimit=0) → #23 TabItemActiveCondition(StoryNodeKey="PublicBottomBar.HomeTabItem",IsOn=1) → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`、`WaitWindowOpenedNode`。
 
 ### Map11Story/Map11Chat
@@ -1712,7 +1712,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）、村长（840402）、莓莓（841701）。
 - 剧情解锁的相关功能或玩法：`区域揭雾 {"MoveToTargetPos":{"x":127.0,"y":119.0},"UnlockRadius":-1,"SetOnSkip":0,"IsOnlyClient":0,"IsImmediatelyUnlock":0}`。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=105；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`CloseWindowNode`、`GetFixAwardNode`、`SetStoryStateNode`、`WaitAllNoTipWindowClosedNode`、`WaitWindowOpenedNode`。
 
 #### FirstMeetBlackCat
@@ -1721,7 +1721,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）、黑猫（840701）、克萝尔（840702）。
 - 剧情解锁的相关功能或玩法：JumpChangeAppearance[0,0] 条件 `{"StoryKey":"FirstMeetBlackCat","Count":1,"Op":">=","_type":"StoryCountCondition"}`。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`GetFixAwardNode`、`OpenWindowNode`、`SetStoryStateNode`、`WaitAllNoTipWindowClosedNode`、`WaitWindowOpenedNode`。
 
 ### Map11Story
@@ -1733,7 +1733,7 @@
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=-1（-1 为无限）。
 - 剧情相关人物：无配置对白人物；实体演出对象按剧情图绑定。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
 既有小地图地面与区域预制体按[当前完整输入来源](../../assets/reference/official-map/current-identical-minimap-region-prefabs-source-manifest.json)保留相同内容及原有资源身份，处理约定见[官方来源](../../assets/reference/SOURCES.md)。已有地图界面中与当前原生层级一致的预制体按[当前界面层级来源](../../assets/reference/official-map/current-map11-ui-native-graphs-source-manifest.json)及[恢复输入后的界面来源](../../assets/reference/official-map/current-map11-recovered-ui-graphs-source-manifest.json)绑定，完整保留节点、组件字段与加载标识；字体、图像、材质和动画继续按各自来源维护。
