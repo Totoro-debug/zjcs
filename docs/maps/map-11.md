@@ -1736,4 +1736,4 @@
 - 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。
 
-既有小地图地面与区域预制体按[当前完整输入来源](../../assets/reference/official-map/current-identical-minimap-region-prefabs-source-manifest.json)保留相同内容及原有资源身份，处理约定见[官方来源](../../assets/reference/SOURCES.md)。
+既有小地图地面与区域预制体按[当前完整输入来源](../../assets/reference/official-map/current-identical-minimap-region-prefabs-source-manifest.json)保留相同内容及原有资源身份，处理约定见[官方来源](../../assets/reference/SOURCES.md)。已有地图界面中与当前原生层级一致的预制体按[当前界面层级来源](../../assets/reference/official-map/current-map11-ui-native-graphs-source-manifest.json)绑定，完整保留节点、组件字段与加载标识；字体、图像、材质和动画继续按各自来源维护。
