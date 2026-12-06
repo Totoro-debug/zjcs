@@ -25,7 +25,7 @@
 
 各设施的原始功能、完成概要与单机差异由[建筑导航](../city-and-home.md#建筑)中的独立页面维护。共用收益结算见[离线产出](../functions/offline-income.md)。
 
-既有家具解锁剧情语音采用[当前音频来源](../../../assets/reference/current-furniture-story-audio-source-manifest.json)，保留原 PCM 格式、GUID 和资源路径；剧情图与界面分别维护其来源。
+既有家具解锁剧情的数据采用[当前剧情来源](../../../assets/reference/current-home-furniture-stories-source-manifest.json)，保持原有剧情选择及资源标识。语音采用[当前音频来源](../../../assets/reference/current-furniture-story-audio-source-manifest.json)，保留原 PCM 格式、GUID 和资源路径；界面另行维护来源。
 
 既有家具固定分层演出音效按[当前完整音频库来源](../../../assets/reference/current-native-layered-audio-source-manifest.json)保留各层、延迟与增益，不以单条媒体替代完整混合音效。
 

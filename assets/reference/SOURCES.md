@@ -50,6 +50,8 @@
 
 [家具解锁剧情语音](current-furniture-story-audio-source-manifest.json)按固定来源的完整音频包关联历史 PCM 转换，音频目录配置同步版本标识；范围保持为已安装语音，不扩展剧情选择。
 
+[既有家具解锁剧情](current-home-furniture-stories-source-manifest.json)按固定来源提取已有剧情图、对话和选项；格式变化后核验原生对话界面与剧情分支，语音和界面资源分别维护来源。
+
 [既有独立界面音效](current-standalone-ui-audio-source-manifest.json)按当前原生播放图及增益恢复解码载荷，保持已有音效选择、GUID 和导入设置；不将音频库内的子曲目序号视为跨版本稳定身份。
 
 [既有战斗 PCM 音频](battle-animation/current-existing-battle-audio-source-manifest.json)按当前事件、动作、声音对象与媒体编号关联原始 WEM；完整媒体字节一致时沿用历史未归一化 PCM 转换并同步音频配置版本。音频载荷绑定不替代玩法演出图或混音规则的独立来源。

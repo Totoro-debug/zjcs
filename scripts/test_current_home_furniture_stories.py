@@ -1,10 +1,12 @@
 """Verify the recovered furniture story flows and their dialogue/voice closure."""
 import json
+import os
 from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-STORY = ROOT / 'unity/Assets/Official/Home/Source/furniture-unlock-stories.json'
+STORY = Path(os.environ.get('ZJCS_HOME_STORY_SOURCE',
+    ROOT / 'unity/Assets/Official/Home/Source/furniture-unlock-stories.json'))
 AUDIO = ROOT / 'assets/reference/home-furniture-unlock-story-audio-source-manifest.json'
 
 
@@ -42,7 +44,7 @@ class FurnitureStorySourceTests(unittest.TestCase):
         self.assertFalse(any(node['_type'] == 'RepairFurnitureNode' for node in graph['nodes'].values()))
 
     def test_dialogue_text_roles_and_voice_events_are_complete(self):
-        self.assertEqual(self.story['manifest'], '884_156692')
+        self.assertNotIn('manifest', self.story)
         self.assertEqual(self.audio['manifest'], '884_156692')
         roles = {row['RoleId'] for row in self.story['dialogRoles']}
         for role in self.story['dialogRoles']:

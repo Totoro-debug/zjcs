@@ -86,7 +86,7 @@ def build(work):
     if not (work / '.zjcs-validation.json').is_file():
         raise ValueError('An owned validation workspace is required')
     apk = Apk.current()
-    code = ROOT / '.tools/source-packages/current' / apk.version / 'official-code'
+    code = apk.source.prepared_path / 'official-code'
     code_manifest = code.parent / 'code-manifest.json'
     if json.loads(code_manifest.read_bytes()).get('manifest') != apk.version:
         raise ValueError('Story code manifest differs from the selected source')
@@ -174,6 +174,12 @@ def build(work):
         if not path.is_file():
             raise FileNotFoundError('Original story class is missing: ' + node_type)
         sources[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
+    verified = apk.source.verify_code_files([ROOT / path for path in sources
+        if path.startswith(code.relative_to(ROOT).as_posix() + '/') and path.endswith('.cs')])
+    for path, digest in verified.items():
+        if path in sources and sources[path] != digest:
+            raise ValueError('Official story code source changed: ' + path)
+    sources.update(verified)
     proof = dict(manifest=apk.version, sources=sources, tables=without_source_versions(table_proofs), graphs=without_source_versions(graph_proofs),
         language=without_source_versions(language_proofs), schema_records=schemas.records,
         output=dict(path=OUTPUT.relative_to(ROOT).as_posix(), sha256=sha(payload), bytes=len(payload)),
