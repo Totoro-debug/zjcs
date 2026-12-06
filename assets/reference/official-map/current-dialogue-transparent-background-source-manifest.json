@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/bind_current_dialogue_transparent_background.py",
+    "sha256": "c8cf8a98d1c56a082b7bd556b05bfb35da824af238be88cc54f97634699601c4"
+  },
+  "inputs": {
+    "assets/reference/official-map/dialogue-transparent-background-source-manifest.json": "76dc6cb7c2263f5d38844d6eeefa734d4732e7165995cf378c8f4b9a0bfb623c",
+    "assets/reference/current-remaining-pngs-source-manifest.json": "7dcae2ef9492de3b2e795d12d1c495323785990ab34da77ebdfc63e6caf23308",
+    "unity/Assets/Official/World/Map/14/UI/Sprites/ImgBg_Talk-6b92d03dd9.png": "6b92d03dd99161e0ed9a71470e216ad8fdcbdd65ae1ddedfa371359f9bc3defc",
+    "unity/Assets/Official/World/Map/14/UI/Sprites/ImgBg_Talk-6b92d03dd9.png.meta": "d346966c9b9102ce36fe66f1af7848bc2589ef1d6fd98c46a543930b549a3924",
+    "unity/Assets/Official/StoryUI/Resources/Story/TransparentDialogueBackground.png": "779a2a6a52ee621a3537e3fd39aaff638c2c3b96c1ddc8e758bf7d940b638d5d",
+    "unity/Assets/Official/StoryUI/Resources/Story/TransparentDialogueBackground.png.meta": "92cafa0a78d94286193b71486616e5fd525f76a823ca722f672d1aae560a8d83"
+  },
+  "source": {
+    "source": {
+      "bundle": "defaultpackage_assets_image_ui_dialogue.bundle",
+      "bundle_hash": "9a2956525b907e44fbdf9e255fb3c2ad",
+      "path_id": "-515404102175801489",
+      "origin": "apk_zip",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "apk_entry": "assets/yoo/DefaultPackage/9a2956525b907e44fbdf9e255fb3c2ad.bundle",
+      "raw_size": 74651,
+      "raw_sha256": "42afdfb2bf24409e43eab3f281f3f3e47ff766d9e380e07438223232910c1816"
+    },
+    "object_sha256": "20c48ea8993e52a95254569c2f3864e75e687c82f37836ba7128abbcd131ac99",
+    "pixels_sha256": "8255f79a2b7281573d91bf171fbf09e25b1121754ffc69f903f5a89299bf7133",
+    "projected_pixels_sha256": "93d507896c170ad28f0a1387f0651b08e7516b69fae891d2b90fbe852e827010",
+    "mode": "RGBA",
+    "size": [
+      1080,
+      172
+    ],
+    "removed_pixels": 120084
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/StoryUI/Resources/Story/TransparentDialogueBackground.png",
+      "sha256": "779a2a6a52ee621a3537e3fd39aaff638c2c3b96c1ddc8e758bf7d940b638d5d",
+      "meta_sha256": "92cafa0a78d94286193b71486616e5fd525f76a823ca722f672d1aae560a8d83"
+    }
+  ],
+  "operation": "The current official Sprite and its full bundle match the historical 884 input. Preserve the installed RGBA PNG and importer after reproducing the user-requested shadow transparency on every current pixel; no unused image is converted."
+}
