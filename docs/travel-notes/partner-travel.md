@@ -10,6 +10,8 @@
 
 旅行、冒险节点、伙伴与奖励目录使用[固定来源配置](../../assets/reference/partner-travel/current-travel-catalog-source-manifest.json)，沿用原运行目录格式。原生界面和旅行演出按各自来源继续迁移，数据更新不表示完整流程已完成。
 
+冒险条件提示窗采用[当前原生预制体](../../assets/reference/current-partner-adventure-tip-prefab-source-manifest.json)，保留原有图标、文字与点击关闭行为；新版组件结构已在独立 Unity 工程中运行验证。
+
 ## 自定义实现
 
 - 按当前位置、地域、品质和原权重本地抽样，作为已确认的离线近似，不声称复现服务器随机。首轮用原固定列表，多品质保底同时到期时低品质先行；保底跨每日刷新保留，生成对应品质才重置。

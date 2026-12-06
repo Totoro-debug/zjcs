@@ -26,6 +26,8 @@
 
 [玩家信息的父级布局](current-home-player-parent-context-source-manifest.json)核对原生父级链的完整对象及布局字段；当前对象一致时保留既有投影中的本地编号和资源标识。
 
+[伙伴冒险条件提示窗](current-partner-adventure-tip-prefab-source-manifest.json)按当前原生组件列表移除已退役的泛光组件，保留既有层级、资源标识和绑定；格式变化经原生交互及实际渲染核验。
+
 [当前导出载荷完全相同的既有资源](current-identical-native-payloads-source-manifest.json)按完整文件字节关联当前已认证导出；Unity YAML 仅允许换行差异，保留已有 GUID 和导入设置。此类相同格式载荷直接复用，外部依赖与所属模块的其他内容分别维护来源。
 
 [既有纯文本目录](current-existing-pure-texts-source-manifest.json)仅同步已经安装的键及当前官方简中条目，保留原有 JSON 结构；没有版本字段的目录不额外添加字段，来源由对应凭据维护。包含其他配置的文件与缺少官方条目或原生占位符依据的目录分别处理。
