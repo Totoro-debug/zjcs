@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da9c7545dd3b69a173cf6676a07cb97e, type: 3}
+  m_Name: DirectionGuiderDisplayConfig
+  m_EditorClassIdentifier: ''
+  ConfigDatas:
+  - GuiderItemType: 0
+    ItemUIList:
+    - {fileID: 114709867586078768, guid: 5ed309652368cdb536fe0bf905edd26e, type: 3}
+    IsShowAll: 0
+    IsShowInMap: 0
+    IsExistMultiple: 0
+    ReplaceExist: 0
+  - GuiderItemType: 1
+    ItemUIList:
+    - {fileID: 114587765826080250, guid: 58591f3c604e21b9b20923f7f95136de, type: 3}
+    IsShowAll: 0
+    IsShowInMap: 1
+    IsExistMultiple: 0
+    ReplaceExist: 1
+  - GuiderItemType: 2
+    ItemUIList:
+    - {fileID: 114587765826080250, guid: 7b6a2052309448b94716ac4cf905c6e1, type: 3}
+    IsShowAll: 0
+    IsShowInMap: 1
+    IsExistMultiple: 0
+    ReplaceExist: 1
+  - GuiderItemType: 3
+    ItemUIList:
+    - {fileID: 114709867586078768, guid: 03d40b3c7a13ebb6794cb23e1c633966, type: 3}
+    - {fileID: 114589667821646929, guid: 6799a8a9bb583b0e4e39e3f2a4ac17ac, type: 3}
+    IsShowAll: 0
+    IsShowInMap: 1
+    IsExistMultiple: 0
+    ReplaceExist: 0
+  - GuiderItemType: 6
+    ItemUIList:
+    - {fileID: 114709867586078768, guid: 2fa7dded76435c1c72fe7ad71e1aa1e0, type: 3}
+    IsShowAll: 0
+    IsShowInMap: 1
+    IsExistMultiple: 0
+    ReplaceExist: 0
+  RelationDict:
+    mSerializeBuffer:
+    - Key: 1
+      Value:
+        mSerializeBuffer:
+        - {Key: 2, Value: 1}
+    - Key: 2
+      Value:
+        mSerializeBuffer:
+        - {Key: 1, Value: 1}

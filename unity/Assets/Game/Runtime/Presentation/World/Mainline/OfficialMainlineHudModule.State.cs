@@ -39,6 +39,7 @@ namespace Zjcs.Presentation.World
                 ui.Mount(host.uiParent, BindWorldControl, host.mapClassId,
                     host.MapProfile.HasNativeUi ? host.NativeUi.Data : null);
                 if (host.MapProfile.HasNativeUi) InitializeNativeWorldHud();
+                else InitializeSharedPinnedWorldTask();
                 ui.SetPanelActive("WorldCanvas", true);
                 ui.SetText("WorldCanvas", "/WorldCanvas/Content/Content/WorldPanel/Anim/Left/PublicPlayerInfo/NameText", host.characterName);
                 ui.SetText("WorldCanvas", "/WorldCanvas/Content/Content/WorldPanel/Anim/Left/PublicPlayerInfo/LevelBgImg/LevelTxt",

@@ -23,7 +23,7 @@ namespace Zjcs.Presentation.World
             {
                 taskUiData = data;
                 var panel = data.components.Single(value => value.type == "PinnedTaskPanel").fields;
-                pinnedWorldTask = Instantiate(Resources.Load<GameObject>(host.NativeUiResource("TaskListItem")),
+                pinnedWorldTask = Instantiate(Resources.Load<GameObject>(host.MapProfile.HasNativeUi ? host.NativeUiResource("TaskListItem") : "Map11/UI/TaskListItem"),
                     ui.Find("WorldCanvas", panel.myTaskItemSlot).transform, false);
                 pinnedTaskFields = data.components.Single(value => value.panel == "TaskListItem" && value.type == "TaskListItem").fields;
                 TaskObject(pinnedTaskFields.mGMBtn).SetActive(false);
@@ -36,8 +36,17 @@ namespace Zjcs.Presentation.World
                     var result = host.progressionSave.ClaimTask(task.classId);
                     if (result.IsApplied) UpdateWorldLabels();
                 });
+                TaskObject(pinnedTaskFields.mTraceBtn).GetComponent<Button>().onClick.AddListener(() => {
+                    host.TrackCurrentMapTask(); RefreshPinnedWorldTask();
+                });
+                TaskObject(pinnedTaskFields.mCanclTraceBtn).GetComponent<Button>().onClick.AddListener(() => {
+                    host.tracking?.CancelTaskTrace(); RefreshPinnedWorldTask();
+                });
                 RefreshPinnedWorldTask();
             }
+
+            public void InitializeSharedPinnedWorldTask()
+                => InitializePinnedWorldTask(JsonUtility.FromJson<OfficialMap11UiData>(Resources.Load<TextAsset>("Map11/UI/catalog").text));
 
             private GameObject TaskObject(string path) => path == "/TaskListItem" ? pinnedWorldTask
                 : pinnedWorldTask.transform.Find(path.Substring("/TaskListItem/".Length)).gameObject;
@@ -71,7 +80,8 @@ namespace Zjcs.Presentation.World
                         taskUiData.lackColor[1], taskUiData.lackColor[2], taskUiData.lackColor[3])) + ">" + count + "</color>";
                     progress.text = string.Format(CultureInfo.CurrentCulture, "{0}/{1}", count, target);
                 }
-                ApplyTaskState(pinnedTaskFields, pinnedTaskFields.mStateSwitcher, ready ? 1 : 0);
+                int taskState = ready ? 1 : host.tracking?.IsTaskTracked == true ? 4 : host.tracking?.CanTrackCurrentTask == true ? 3 : 0;
+                ApplyTaskState(pinnedTaskFields, pinnedTaskFields.mStateSwitcher, taskState);
                 bool recommend = !ready && condition.type == "WorldMapProgressCondition" && condition.mapClassId == host.mapClassId
                     && host.regions.regionConfigs.TryGetValue(condition.region, out var regionConfig)
                     && regionConfig.CombatRatingLevelValues != null && regionConfig.CombatRatingLevelValues.Length > taskUiData.recommendCombatRatingIndex

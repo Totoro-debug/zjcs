@@ -21,22 +21,22 @@
     "unity/Assets/Game/Runtime/Official/World/Map13Navigation/IAStarMovableHandler.cs": "10c72a5757a3527adf5dbde79ade176aea0f7e4382ed58d156bc024e8d585b4a",
     "unity/Assets/Game/Runtime/Official/World/Map13Navigation/IAStarMoveCustomContext.cs": "1fc314468f633cc20789596d1721a7b7e6774a063e0f913cac91885f623ea7da",
     "unity/Assets/Game/Runtime/Official/World/Map13Navigation/DefaultAStarMoveCustomContext.cs": "1ccae3b4ea8bde30d2760d2510d288b2699aef1e76d49d187bde22507c170675",
-    "scripts/record_current_map_navigation.py": "3bced1f36a48392933f65543183a719bfea45448ad795b42f7d11d0fc3ec6bf7",
+    "scripts/record_current_map_navigation.py": "1029f71231082d592aad90e5dfa62be6f271afa9981bde8e534816e4af149a70",
     "scripts/prepare_map_navigation_validation.py": "bafc99ad47895f9c8b13dfb80870333d4c35b0eba6f2cbb8341834297c596c96",
-    "scripts/fixtures/map_navigation_validation.cs": "e550d2f276039ff0e2f81733458c5b79b1dbcbf556199bb9464cb862dbc8469b",
+    "scripts/fixtures/map_navigation_validation.cs": "0ee60e28ffbdc4bad98b3062ae2eb58e258d04c0b5d13cb64067f59307662aeb",
     "scripts/test_map_navigation.ps1": "d8dc3aa1f443e6573d39b585929b07225ea4f7d3d2fa0f5ed93ee3f89ec7ffc7",
     "unity/Assets/Game/Runtime/Offline/World/NativeMapRootPresentation/NativeMapRootVisibilitySnapshot.cs": "52a514fea2f47a9a18ffddcd56e3999cf927a95b68d6ed7e9d728120c4df2821"
   },
   "outputs": {
-    "unity/Assets/Game/Runtime/Offline/World/NativeMap14SharedEntities/MainlineSharedWorld.Navigation.cs": "00a8161a0f252be481d63378066c1093cc810c0fca21d685d3e4b3638644c41f",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMap14SharedEntities/MainlineSharedWorld.Navigation.cs": "c9cc838fbfcd616929bdceb821be70294fe15e8bd6fca2babf478b107d1e6c3e",
     "unity/Assets/Game/Runtime/Offline/World/NativeMap14SharedEntities/MainlineSharedWorld.Navigation.cs.meta": "ac242d3fa0520abccdc248fb470c9f424df97d33d7b5adf5dd1493badd411c45",
-    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineNavigationModule.Navigation.cs": "50bb2a9ace843a71391ddef0cce78ea7d26d72928fbcdbb03ec6636e3b03926c",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineNavigationModule.Navigation.cs": "2f5544707d33071bc506c8bb434c802561a1ee6d390a0c4f886933f18c629324",
     "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineNavigationModule.State.cs": "69ac156677660578918416ad96f3c38756e7f1b327f0d1c1f3004f885f7462ca",
-    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.cs": "b3f7fdf46076fcb7bdb2e6afd01efd2863ac28a69ede386c69a623e1049d23a5",
-    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.Puzzles.cs": "3e84a5cb11b35d266bfc35584ac3de5dc0a8b884f25107810681bd4631329748",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.cs": "921a9243ef58cb5b820b8b7e7c46c86316eade1c4b23ad5f0918a1e065c5e9be",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.Puzzles.cs": "cfe8395eae8571b48edc3869a9e14625b2b5891e32d4a227f6af22c9c3cc9995",
     "unity/Assets/Game/Runtime/Offline/World/Map13Navigation/OfflineMap13NavigationSession.cs": "b1bfbf2cf6c2bb87304973fde4c02acc8d8c6e5ae8635a4c44a8b9b7fa738fba",
-    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.SharedWorld.cs": "7811500d1d069ace94912fa6298b73de8fa3046ff6d7c4e3f6d2d2026768e38c",
-    "unity/Assets/Game/Runtime/Presentation/World/Zjcs.Presentation.World.asmdef": "1733a42aa05ad5ccc6f65c0a02ce1a5d8aae790401889c01c01dddd313d0f4a1"
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.SharedWorld.cs": "b8d1dcdc521b6e17c43116cd96ed6b4ce0fc56c5b327dd2ceb011218e5bedd0a",
+    "unity/Assets/Game/Runtime/Presentation/World/Zjcs.Presentation.World.asmdef": "edae74d2a0544e6098ee5ed21859a170774e8f0bee2d1b7bd857f27f97bb538e"
   },
-  "scope": "Shared click-to-move and pending-entity tracking. Current ordinary maps borrow the live original character GridMover builder, ground and stage interaction-range predicate. Mountain and water adapters retain their owned occupancy and share the verified AStar projection. Manual route replacement begins at the in-flight segment destination; committed cells alone are persisted, with save-failure rollback. No direction-guider UI, automatic resource gathering, cross-map task selection or transport shortcut implementation is certified by this receipt."
+  "scope": "Shared click-to-move and pending-entity tracking. Current ordinary maps borrow the live original character GridMover builder, ground and stage interaction-range predicate. Mountain and water adapters retain their owned occupancy and share the verified AStar projection. Manual route replacement begins at the in-flight segment destination; committed cells and transfer landings alone are persisted, with save-failure rollback. Direction UI, hosting and native transfer candidate/route selection have separate current-map-tracking and current-map-auto source receipts."
 }

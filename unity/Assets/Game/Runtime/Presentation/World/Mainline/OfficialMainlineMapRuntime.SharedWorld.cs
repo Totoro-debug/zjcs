@@ -70,6 +70,8 @@ namespace Zjcs.Presentation.World
                 while (nativeWorldCamera != null && !nativeWorldCamera.IsReady) yield return null;
                 fastKillRadar = new MainlineFastKillRadar(this);
                 RefreshGatheringDisplays();
+                tracking = new MainlineMapTracking(this);
+                hud.UpdateWorldLabels();
                 mapLifecycle.EntryReady(MapEntryPhase.SharedWorldReady);
                 completed = true;
             }
@@ -106,6 +108,8 @@ namespace Zjcs.Presentation.World
         private void DisposeMainlineSharedWorld()
         {
             DisposeGatheringDisplays();
+            tracking?.Dispose(); tracking = null;
+            if (mainlineStoryPlayableScope) { mainlineStoryPlayableScope.Dispose(); Destroy(mainlineStoryPlayableScope); mainlineStoryPlayableScope = null; }
             fastKillRadar?.Dispose(); fastKillRadar = null;
             var loading = mainlineSharedLoading;
             mainlineSharedLoading = null;

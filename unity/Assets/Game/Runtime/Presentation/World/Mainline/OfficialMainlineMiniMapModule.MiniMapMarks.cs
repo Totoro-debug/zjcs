@@ -22,7 +22,7 @@ namespace Zjcs.Presentation.World
             // MiniMapMarkManager.CreateMark / MiniMapEntityMark.GetEntityMarkPos.
             public void RefreshNativeMiniMapMarks()
             {
-                if (miniMapUiData?.minimapMarkBindings == null || minimapCamera == null) return;
+                if (!host.MapProfile.HasNativeUi || miniMapUiData?.minimapMarkBindings == null || minimapCamera == null) return;
                 markPool ??= new NativeMiniMapMarkPool(this);
                 foreach (var binding in miniMapUiData.minimapMarkBindings)
                 {

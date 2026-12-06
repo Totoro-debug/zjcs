@@ -15,22 +15,17 @@ namespace Zjcs.Presentation.World
     {
         private sealed partial class OfficialMainlineMiniMapModule
         {
-            private MainlineMiniMapWorldData miniMapWorldData;
-            private MainlineMiniMapMarkerCatalog resourceMarkerCatalog;
+            public MainlineMiniMapWorldData miniMapWorldData;
+            public MainlineMiniMapMarkerCatalog resourceMarkerCatalog;
             private MainlineMapLabelContext resourcePointLabels;
             private LocalMiniMapResourcePointContext resourcePointContext;
-            private MiniMapResourcePointManager nativeResourcePoints;
+            public MiniMapResourcePointManager nativeResourcePoints;
 
             private void InitializeNativeResourcePoints(Transform parent)
             {
-                resourceMarkerCatalog = new MainlineMiniMapMarkerCatalog(
-                    Resources.Load<TextAsset>("MainlineMiniMap/current-marker-data"),
-                    Resources.Load<NativeMap13AssetCatalog>("MainlineMiniMap/current-marker-assets"));
+                EnsureTrackingWorldData();
                 EnsureMiniMapFilterState();
                 var definition = host.session.Definition;
-                miniMapWorldData = new MainlineMiniMapWorldData(new[] { definition },
-                    Resources.Load<TextAsset>("MainlineMiniMap/current-region-displays"),
-                    Resources.Load<TextAsset>("MainlineMiniMap/current-entity-data"));
                 var data = miniMapWorldData.CreateLabelData(host.mapClassId, (SubRank)miniMapUiData.suppressUnlockRank);
                 var font = Resources.Load<NativeMap13AssetCatalog>("Map13/Native/native-text-catalog")
                     .Load<TMP_FontAsset>("Assets/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset");
@@ -39,11 +34,34 @@ namespace Zjcs.Presentation.World
                     new LocalLanguageFiles(Application.streamingAssetsPath),
                     new OfflineCharacterRankRegionTime(definition, () => host.progressionSave.Save.Player, () => DateTime.Now));
                 var assets = Resources.Load<MiniMapResourcePointAssets>(host.MapProfile.Resource("Native/current-resource-point-assets"));
-                resourcePointContext = new LocalMiniMapResourcePointContext(assets, resourcePointLabels);
+                resourcePointContext = new LocalMiniMapResourcePointContext(assets, resourcePointLabels,
+                    path => host.tracking?.ResourcePointSprite(path));
                 GameObject instance = Instantiate(assets.ManagerPrefab, parent, false);
                 nativeResourcePoints = instance.GetComponent<MiniMapResourcePointManager>();
                 nativeResourcePoints.Init(resourcePointContext);
                 SetLayerRecursively(instance, 30);
+            }
+
+            public void EnsureTrackingResources()
+            {
+                EnsureTrackingWorldData();
+                if (!nativeResourcePoints && Resources.Load<MiniMapResourcePointAssets>(host.MapProfile.Resource("Native/current-resource-point-assets")))
+                    InitializeNativeResourcePoints(minimapCamera ? minimapCamera.transform.parent : host.mapRoot);
+            }
+
+            private void EnsureTrackingWorldData()
+            {
+                if (resourceMarkerCatalog != null && miniMapWorldData != null) return;
+                // The original UI data carries the common suppression rank. A map
+                // without the formal HUD uses the same already migrated settings.
+                if (miniMapUiData == null)
+                    miniMapUiData = JsonUtility.FromJson<OfficialMap11UiData>(Resources.Load<TextAsset>("Map11/UI/catalog").text);
+                resourceMarkerCatalog = new MainlineMiniMapMarkerCatalog(
+                    Resources.Load<TextAsset>("MainlineMiniMap/current-marker-data"),
+                    Resources.Load<NativeMap13AssetCatalog>("MainlineMiniMap/current-marker-assets"));
+                miniMapWorldData = new MainlineMiniMapWorldData(new[] { host.session.Definition },
+                    Resources.Load<TextAsset>("MainlineMiniMap/current-region-displays"),
+                    Resources.Load<TextAsset>("MainlineMiniMap/current-entity-data"));
             }
 
             private void RefreshNativeResourcePoints()

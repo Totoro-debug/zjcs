@@ -90,4 +90,6 @@
 
 [八项地图公共模块](maps/common-modules.md)：区域地图、区域等级、区域解锁条件、雕像、机关、矿石、采集物、命运探寻。
 
+[地图通用追踪、寻路与托管](maps/tracking-navigation.md)
+
 [主线地图分章详情：区域内容、地图专属采集物、命运探寻奖励与主线剧情](maps/mainline.md)

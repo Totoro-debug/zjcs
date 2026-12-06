@@ -365,15 +365,17 @@ namespace Zjcs.Presentation.World
         {
             SlicedFilledRenderService.Current.LateUpdate();
             if (worldCamera == null || avatar == null || closed || mapLifecycle.HasExclusiveBattle) return;
+            tracking?.Tick();
             mapLifecycle.UpdateMapVisuals();
             RefreshPartitionAfterSave();
             if (UpdateBattleSceneCamera()) return;
             if (storyTimelineCameraActive) return;
             if (nativeWorldCamera != null) { miniMap.UpdateMinimapMarker(); return; }
             RefreshMap11CameraResolution();
+            if (trackingCameraTarget.HasValue && avatar.transform.position != trackingCameraSubject) trackingCameraTarget = null;
             Vector3 target = storyCameraActive
                 ? storyCameraTarget
-                : avatar.transform.position + new Vector3(0f, 0f, -20f);
+                : trackingCameraTarget ?? avatar.transform.position + new Vector3(0f, 0f, -20f);
             if (mapLifecycle.UsesNativeCameraDepth) target.z = map11WorldViewSource.cameraZ;
             worldCamera.transform.position = storyCameraActive
                 ? Vector3.SmoothDamp(worldCamera.transform.position, target, ref storyCameraVelocity, 0.18f)
@@ -614,6 +616,7 @@ namespace Zjcs.Presentation.World
         private void DisposeRuntime()
         {
             navigation?.StopMovement();
+            tracking?.Dispose(); tracking = null;
             DisposeOpeningIslandCamera();
             nativeDialogModule?.Cancel();
             nativeDialogResume = null;

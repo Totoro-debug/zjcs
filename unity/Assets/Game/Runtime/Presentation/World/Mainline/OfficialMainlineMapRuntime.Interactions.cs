@@ -28,6 +28,7 @@ namespace Zjcs.Presentation.World
 
         private void Interact(Map10RuntimeEntity entity)
         {
+            tracking?.StageInteracted(entity.PlacementId);
             interactionFlow ??= EntityInteractionFlow.Create(this);
             interactionFlow.Execute(entity);
         }
@@ -55,7 +56,11 @@ namespace Zjcs.Presentation.World
                 {
                     if (entity.EntityClassId == 5011)
                     {
-                        if (Host.stamina.StaminaCanStart(entity)) Host.ShowStageDialog(entity, null);
+                        if (Host.stamina.StaminaCanStart(entity))
+                        {
+                            if (Host.tracking != null && Host.tracking.IsHostingTarget(entity.PlacementId)) Host.StartEntityStage(entity, null);
+                            else Host.ShowStageDialog(entity, null);
+                        }
                     }
                     else Host.stamina.CollectStaminaPoint(entity);
                     return;

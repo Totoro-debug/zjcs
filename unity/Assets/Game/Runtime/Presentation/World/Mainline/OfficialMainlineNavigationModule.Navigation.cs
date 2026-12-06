@@ -77,15 +77,19 @@ namespace Zjcs.Presentation.World
                 if (host.battleController != null) return false;
                 if (host.puzzleModule.HasOverlapDetector(record.PlacementId))
                 {
-                    return StartMovement(record.Grid, null);
+                    bool accepted = StartMovement(record.Grid, null);
+                    if (accepted) host.tracking?.NotifyEntityClick(record.PlacementId);
+                    return accepted;
                 }
                 if (host.MapProfile.HasNativeUi && record.TypeId == 202 && host.statues.IsGoddessActivated(record))
                 {
+                    host.tracking?.NotifyEntityClick(record.PlacementId);
                     host.statues.ShowGoddessDialog(record);
                     EntityClickSucceeded?.Invoke();
                     return true;
                 }
                 if (!TryStartMovement(record.Grid, record)) return false;
+                host.tracking?.NotifyEntityClick(record.PlacementId);
                 EntityClickSucceeded?.Invoke();
                 return true;
             }
@@ -128,7 +132,7 @@ namespace Zjcs.Presentation.World
                     return true;
                 }
                 List<MapGridPoint> path = canInteract != null && canInteract(start)
-                    ? new List<MapGridPoint> { start } : FindPath(start, target, true, 0, canInteract);
+                    ? new List<MapGridPoint> { start } : FindTravelPath(start, target, canInteract, interact);
                 if (path == null) return false;
                 if (path.Count == 0 || path.Count == 1 && path[0].Equals(start))
                 {
@@ -205,6 +209,13 @@ namespace Zjcs.Presentation.World
                         canEnd == null ? null : (Func<int, int, bool>)((x, y) => canEnd(new MapGridPoint(x, y))),
                         preferDistance, preciseTarget)?.Select(point => new MapGridPoint(point[0], point[1])).ToList();
                 return FindGridPath(host.puzzleModule.FindPath, start, target, preciseTarget, preferDistance, canEnd);
+            }
+
+            public List<MapGridPoint> FindTravelPath(MapGridPoint start, MapGridPoint target,
+                Func<MapGridPoint, bool> canEnd = null, Map10RuntimeEntity interact = null)
+            {
+                var walk = FindPath(start,target,true,0,canEnd);
+                return host.tracking == null ? walk : host.tracking.ChooseRoute(start,target,walk,canEnd,interact);
             }
 
             private static List<MapGridPoint> FindGridPath(Func<OfficialMapPathRequest, List<MapGridPoint>> find,
@@ -296,6 +307,17 @@ namespace Zjcs.Presentation.World
                         return;
                     }
                     MapGridPoint next = movementPath[movementIndex];
+                    if (Math.Abs(next.X-currentGrid.X)+Math.Abs(next.Y-currentGrid.Y) > 1 && host.tracking != null)
+                    {
+                        var selected = pendingInteraction;
+                        var destination = selected?.Grid ?? movementTarget;
+                        var complete = movementCompletion;
+                        bool storyTransfer = storyTransferActive;
+                        if (!host.tracking.TransferAt(next)) { StopMovement(); return; }
+                        movementCompletion = complete; storyTransferActive = storyTransfer;
+                        if (!TryStartMovement(destination, selected)) StopMovement();
+                        return;
+                    }
                     var step = FindPath(currentGrid, next);
                     bool changed = pendingInteraction != null && !pendingInteraction.Grid.Equals(interactionTargetGrid);
                     if (changed || step == null || step.Count != 2 || !step[1].Equals(next))
@@ -368,6 +390,7 @@ namespace Zjcs.Presentation.World
                 return range != null && range.Any(offset =>
                     point.X == entity.Grid.X + offset.X && point.Y == entity.Grid.Y + offset.Y);
             }
+            public bool CanInteractAt(Map10RuntimeEntity entity, MapGridPoint point) => InOriginalInteractionRange(entity, point);
 
             public void RestoreEntry()
             {
@@ -386,6 +409,9 @@ namespace Zjcs.Presentation.World
                 SetAvatarPosition(new MapGridPoint(host.localSave.gridX, host.localSave.gridY));
 
             public void TransferToStandableGrid(MapGridPoint destination)
+                => TryTransferToStandableGrid(destination);
+
+            public bool TryTransferToStandableGrid(MapGridPoint destination)
             {
                 // The local transfer receives a placement ID. Ties use row
                 // order and then column order across the map movement grid.
@@ -410,8 +436,7 @@ namespace Zjcs.Presentation.World
                         throw new InvalidDataException($"Map{host.mapClassId} has no standable transfer destination.");
                 }
                 StopMovement();
-                SetAvatarPosition(target);
-                host.SaveLocalProgress();
+                return host.puzzleModule.TransferPlayer(target);
             }
 
             public void SetAvatarPosition(MapGridPoint point)

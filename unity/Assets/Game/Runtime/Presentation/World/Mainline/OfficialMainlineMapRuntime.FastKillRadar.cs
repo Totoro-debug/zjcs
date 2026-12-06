@@ -116,7 +116,16 @@ namespace Zjcs.Presentation.World
 
             private Owner GetOwner(NativeMap14SharedViewEntity view)
             {
-                if (owners.TryGetValue(view.Id, out var owner)) return owner;
+                if (owners.TryGetValue(view.Id, out var owner))
+                {
+                    if (owner.Entity) return owner;
+                    owners.Remove(view.Id);
+                    if (tips.TryGetValue(view.Id,out var stale))
+                    {
+                        tips.Remove(view.Id);
+                        if (stale.View) manager.RecycleTip(stale.View);
+                    }
+                }
                 int placement = runtime.mainlineSharedWorld.GetPlacementId(NativeMap14SharedPrefabs.Get(view.Original, "Id"));
                 var host = runtime.entityView.FindEntityObject(placement);
                 if (!host) return null;
@@ -160,7 +169,7 @@ namespace Zjcs.Presentation.World
                     var view = pair.Value;
                     if (view.Stage == null) continue;
                     var owner = GetOwner(view);
-                    if (owner == null || !owner.Entity.gameObject.activeInHierarchy
+                    if (owner == null || !owner.Entity || !owner.Entity.gameObject.activeInHierarchy
                         || !runtime.mapEntities.TryGetValue(owner.Placement, out var entity)
                         || entity.TypeId < 101 || entity.TypeId > 104
                         || OfficialMainlineStaminaModule.IsStaminaPoint(entity)

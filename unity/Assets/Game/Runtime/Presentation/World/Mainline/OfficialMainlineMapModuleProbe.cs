@@ -375,6 +375,11 @@ namespace Zjcs.Presentation.World
                 Destroy(canvas);
                 yield break;
             }
+            if (Environment.GetCommandLineArgs().Contains("-verify-map-tracking"))
+            {
+                yield return VerifyMapTracking(canvas.transform,slots);
+                Destroy(canvas); yield break;
+            }
             bool map15Only = Environment.GetCommandLineArgs().Contains("-verify-map15-only");
             if (!map15Only)
             {

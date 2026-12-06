@@ -78,6 +78,8 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
             Copy(source, entity, "LoGridTransformComponent", "GridTransformComponent", "FlipX", "FlipX");
             Copy(source, entity, "LoWorldStageComponent", "WorldStageComponent", "State", "State");
             Copy(source, entity, "LoWorldActiveableEntityComponent", "WorldActiveableEntityComponent", "Active", "Active");
+            Copy(source, entity, "LoStageBehStageComponent", "StageBehStageComponent", "StageIds", "StageIds");
+            Copy(source, entity, "LoStageBehStageComponent", "StageBehStageComponent", "LevelAdds", "LevelAdds");
             var camp = Component(source, "LoEntityCampComponent");
             var runtimeCamp = Component(entity, "EntityCampComponent");
             if (camp != null && runtimeCamp != null)

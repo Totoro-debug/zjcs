@@ -167,6 +167,15 @@ namespace Zjcs.Presentation.World
                 var renderer = new OfficialBattleHudRenderer(battleHud, catalog.FindSprite);
                 GameObject panelObject = renderer.CreateSubtree(panel.BuildRoot(), canvasObject.transform, bind);
                 panelObject.name = panel.key;
+                if (panel.key == "WorldCanvas")
+                {
+                    // The original root Canvas drives its serialized zero scale
+                    // and size. This reconstructed subtree borrows a host Canvas.
+                    var root = panelObject.GetComponent<RectTransform>();
+                    root.localScale = Vector3.one;
+                    root.anchorMin = Vector2.zero; root.anchorMax = Vector2.one;
+                    root.anchoredPosition = Vector2.zero; root.sizeDelta = Vector2.zero;
+                }
                 if (panel.key == "TalkDialog" || panel.key == "OptionTalkDialog")
                 {
                     RestoreLegacyDialogueLayout(panelObject);

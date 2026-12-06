@@ -251,7 +251,13 @@ public sealed class MapNavigationRunner : MonoBehaviour
         for (int frame = 0; frame < 20 && (bool)Get(nav, "IsMoving"); frame++) Call(nav, "AdvanceMovement", .1f);
         Need(!(bool)Get(nav, "IsMoving") && ((MapGridPoint)Get(nav, "currentGrid")).Equals(prior), "Failed persistence rolls back movement");
         Need(File.ReadAllBytes(path).SequenceEqual(durable), "Failed movement preserves the last durable save");
+        Need(!(bool)Call(nav,"TryTransferToStandableGrid",destination)
+            && ((MapGridPoint)Get(nav,"currentGrid")).Equals(prior),"Failed teleport persistence restores its committed cell");
         Set(host, "mapSavePath", path);
+        Need((bool)Call(nav,"TryTransferToStandableGrid",destination)
+            && ((MapGridPoint)Get(nav,"currentGrid")).Equals(destination),"Local transfer commits its actual standable landing");
+        string transferJson=File.ReadAllText(path);
+        Need(transferJson.Contains("\"gridX\": " + destination.X),"The saved transfer landing matches the world character");
         Set(host, "storyRunning", true); Press(destination);
         Need(!(bool)Get(nav, "IsMoving"), "Ordinary clicks cannot interrupt a story-controlled route");
         Set(host, "storyRunning", false);

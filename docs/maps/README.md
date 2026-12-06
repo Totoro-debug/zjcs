@@ -8,6 +8,7 @@
 
 - [区域地图、区域等级、区域解锁条件、雕像、机关、矿石、采集物、命运探寻](common-modules.md)
 - [世界地图与主线公共模块](world-map.md)
+- [追踪、寻路与托管](tracking-navigation.md)
 - [主线地图分章详情（区域内容、地图专属采集物与剧情）](mainline.md)
 - [世界阶段手动推进](manual-world-stage.md)
 - [主线剧情公共模块](story.md)

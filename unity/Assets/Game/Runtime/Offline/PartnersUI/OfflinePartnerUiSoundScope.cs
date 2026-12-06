@@ -10,6 +10,7 @@ namespace Zjcs.Offline.PartnersUI
     {
         private readonly IProfessionSoundHost previous;
         private readonly Func<uint, AudioClip> resolve;
+        private readonly Action<AudioClip, GameObject> play;
         private uint playingId;
         private bool disposed;
 
@@ -34,9 +35,10 @@ namespace Zjcs.Offline.PartnersUI
         private OfflinePartnerUiSoundScope(OfficialPartnerFriendshipWindowAssetCatalog assets)
             : this(eventId => eventId == assets.ClickEventId ? assets.ClickClip : null) { }
 
-        public OfflinePartnerUiSoundScope(Func<uint, AudioClip> resolve)
+        public OfflinePartnerUiSoundScope(Func<uint, AudioClip> resolve, Action<AudioClip, GameObject> play = null)
         {
             this.resolve = resolve ?? throw new ArgumentNullException(nameof(resolve));
+            this.play = play;
             previous = OfficialWwiseEvent.Host;
             OfficialWwiseEvent.Host = this;
         }
@@ -50,15 +52,19 @@ namespace Zjcs.Offline.PartnersUI
                 if (previous != null) return previous.PostEvent(eventId, emitter);
                 throw new InvalidOperationException("Unbound original partner audio event: " + eventId);
             }
-            var voice = new GameObject("PartnerSound:" + eventId);
-            UnityEngine.Object.DontDestroyOnLoad(voice);
-            var source = voice.AddComponent<AudioSource>();
-            source.playOnAwake = false;
-            source.spatialBlend = 0;
-            source.loop = false;
-            source.clip = clip;
-            source.Play();
-            UnityEngine.Object.Destroy(voice, source.clip.length);
+            if (play != null) play(clip, emitter);
+            else
+            {
+                var voice = new GameObject("PartnerSound:" + eventId);
+                UnityEngine.Object.DontDestroyOnLoad(voice);
+                var source = voice.AddComponent<AudioSource>();
+                source.playOnAwake = false;
+                source.spatialBlend = 0;
+                source.loop = false;
+                source.clip = clip;
+                source.Play();
+                UnityEngine.Object.Destroy(voice, source.clip.length);
+            }
             unchecked { playingId++; }
             if (playingId == 0) playingId = 1;
             return playingId;

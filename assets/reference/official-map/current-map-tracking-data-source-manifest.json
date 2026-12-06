@@ -1,0 +1,327 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/TbItemInfo.cs": "45527afad5dfc59ad9a71e78d3ab1bab5701c0fc621c8d918f61c3bffdc947e3",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemInfo.cs": "c3b71fe9b9ca0f4bbe7cf8913c1b3db52a9b06a7cf6e91a0842ec130fceb7227",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemEffect.cs": "bad642dadc92e47e31a231691b3739dfe066f9cda973432decf492b637c19ea6",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemEffectWrapItem.cs": "b411505be181c04a3c47d309866e28621588fc9f8aaff1a761ff4181f4fe8fc5",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemEffectAutoIncrease.cs": "a13e64a337dac83fd309fc312f58adba1a0f955fc043e97f13b611c661557a8c",
+    ".tools/source-packages/current/official-code/common-source/Common/TbMonsterInfo.cs": "0cd46e36ec045be17fc39710019969b6fc7d273487e3755b93560ce305ed9900",
+    ".tools/source-packages/current/official-code/common-source/Common/MonsterInfo.cs": "7f8e7816bf031df651b576791f62ba3bdb9f9405abecd50d873c715dde0d6d88",
+    ".tools/source-packages/current/official-code/common-source/Common/TbItemEntityLocationInfo.cs": "9ebab01d62ab3e70846f352605ca5dd0bee19b0d9549e1f95a6211a12c27ebbc",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemEntityLocationInfo.cs": "96c4bbccd1c5687e5362e73e511560677b6ce2e9fa80fae2d79c6b56cc1f2e74",
+    ".tools/source-packages/current/official-code/common-source/Common/TbItemMapLocationInfo.cs": "5e143080d290a999ddf13a0fa70ed92eaf4b1472821fee951a70167898904ab6",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemMapLocationInfo.cs": "1f6e2b23ed9576cc080222f25cd08ed33a471044d63fcdcf6e773e432e42778c",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemMapLocationData.cs": "68dc3ca069d01c6bcb51c53add8bb75fcba53ccf6f8336a746d561bf8665702b",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemMapLocationMapAreaData.cs": "d4bce1cf55061b22bbf56bc53602829f5c385668379de9179308a464f1127316",
+    ".tools/source-packages/current/official-code/common-source/Common/TbMapEntityFunctionDisableInfo.cs": "72d1c5c04b6876707deca7a8ec2cb91b92e0594420f2d4c0466e5c067e223baf",
+    ".tools/source-packages/current/official-code/common-source/Common/MapEntityFunctionDisableInfo.cs": "5c4d198618f78c80e5f33ea2f293ced4c06022aa1ed369d0cb178a35a6f6d324",
+    ".tools/source-packages/current/official-code/common-source/Common/TbMapAreaInfo.cs": "b98585353f0ed57d614bac2d2c1082785b9536e360b05d1da0d04cfe290ecf0d",
+    ".tools/source-packages/current/official-code/common-source/Common/MapAreaInfo.cs": "8df8b663dd63a791c1f57de89510df9687759f0bc1697686524f8edddc13f719",
+    ".tools/source-packages/current/official-code/common-source/Common/TbMapLogicEntityTagInfo.cs": "f9d24a98b64bbb9996e9689c209cec160fd9131d31d373b4c9b68fe8b3490703",
+    ".tools/source-packages/current/official-code/common-source/Common/MapLogicEntityTagInfo.cs": "f00142ad8f5ac39828a9155f0460f6a62c35fd20875697b791bd4c8633f19ce6",
+    ".tools/source-packages/current/official-code/common-source/Common/TbWorldStageTypeForestInfo.cs": "e0e4283c59d3cf5eec229eca4a829d7a64d3f2a2cd8130fdf2cd938e00d09c61",
+    ".tools/source-packages/current/official-code/common-source/Common/WorldStageTypeForestInfo.cs": "c654f851f9f1479933f251891ace4dcf5612fbad54daf7612bd8e002568c3b93",
+    ".tools/source-packages/current/official-code/common-source/Common/TbEntityExtendParameterInfo.cs": "55e9736fd13d78290da60583f951f724c1c261831a2b02536e42e1f49ff0befb",
+    ".tools/source-packages/current/official-code/common-source/Common/EntityExtendParameterInfo.cs": "574e01256562165a68d4a0c9710db1594890f3841374aef67e07da156da3a49b",
+    ".tools/source-packages/current/official-code/common-source/Common/StageCostItem.cs": "d58df808f7c160cd8c58dea8d7fe50026536eeea06bcea70ea624408dcc86e39",
+    ".tools/source-packages/current/official-code/common-source/Common/StageCostItemSingle.cs": "79581fbff9c5175e38345a3a903c498bbf083af479909f413699dad8c844a1b6",
+    ".tools/source-packages/current/official-code/common-source/Common/TbMapRegionTaskInfo.cs": "e9460c2c383e5283a7f1a7b54127ec94ff19ecae66e355ec39f690b78ecec229",
+    ".tools/source-packages/current/official-code/common-source/Common/MapRegionTaskInfo.cs": "115014939d3469b747a9ccdf405577fab2872eda25dc98553a6ab6b089bdafcb",
+    ".tools/source-packages/current/official-code/common-source/Common/Pos2d.cs": "758ca83bbeb038896bb0307d65f81caabbb772338d322a54b82423303d7b6716",
+    ".tools/source-packages/current/official-code/common-source/Common.LubanGen/Pos2d.cs": "872527a4acb6bc4a8d538b5f1ee730773ebb0bf8334afaa1762e078dfa9c840a",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemInfoParser.cs": "344fa8838a77aeb181e30021c0688aec639fc9db74a2968a4c61769804b945c1",
+    ".tools/source-packages/current/official-code/common-source/Common/MapRegionInfoParser.cs": "5c3bed3d35ebc2597df3206c5d075ea7583493560370181a275af3db6641d9f3",
+    ".tools/source-packages/current/official-code/common-source/Common/EnumExt.cs": "18d5c4c77471eaaebc8847307295026e4c15162ae50f0c32468cfe4a941ef680",
+    ".tools/source-packages/current/official-code/common-source/Common/LanguageUtils.cs": "9247a48d4b6bc6616ca676576ffdc7898e4c74b44aace89fb36f000a910d24b3",
+    ".tools/source-packages/current/official-code/common-source/Common/FormulaHandler.cs": "0560c1005b5aa38b841927e6da6e1e5e445b87d3778d2fd6fa53790b609148b7",
+    ".tools/source-packages/current/official-code/common-source/Common/StageMonsters.cs": "f492341502e00953f7d066eca9eeea81ea61645627ba0a3005f666ceaf462b01",
+    ".tools/source-packages/current/official-code/common-source/Common/StageMonstersParser.cs": "092709ca736dde28934d46bb2deb368f9d218d551a2368228a96b349f285f6f8",
+    ".tools/source-packages/current/official-code/common-source/Common/TbStageMonsters.cs": "056a4a7e132bc8e499a794d1d164ff103abfad3ca08bab119ed50188725038ef",
+    ".tools/source-packages/current/official-code/common-source/Common/MonsterMapInfo.cs": "585e950fd5561dc427be1ff50291ede014d760a765c045300dfb813e3d26d76a",
+    ".tools/source-packages/current/official-code/common-source/Common/MonsterMapInfoParser.cs": "18ac6bcce7a9f988952c209f597bdfee82b1d281ab7bb44cb55606d3981872cf",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_current_map_tracking_data.py": "8bfeb704d8b4744803e8900416faab7b34c6c68af8c8321119229f5ca941d684"
+  },
+  "tables": [
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "3644532119292667704",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "0f777902783fc584a8043fc14a2df8fe0f07bbb3fcd3887e564657c2f17e285d",
+      "constructor": "TbItemInfo"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "329535315085376844",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "359d84a701f29a58ee720dd1b610465ad31a552d9b9a40a7bd38bf02fd0986ff",
+      "constructor": "TbMonsterInfo"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-5040045716998556325",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "ab9754983d12f8f77d22efa9a8561d8c285e90f229ec342b9acfafce4cf35cea",
+      "constructor": "TbStageMonsters"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_map.bundle",
+        "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+        "path_id": "-3469590659776813501",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 222861,
+        "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+      },
+      "payload_sha256": "2ee19b1d134005fa7267146efa8f4fcb51d91a0bd4dc7b8223a1cfec7a160e16",
+      "constructor": "TbItemEntityLocationInfo"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_map.bundle",
+        "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+        "path_id": "7969109528480059088",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 222861,
+        "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+      },
+      "payload_sha256": "be1c6166fd797b53e6c056926be3b97ecddf306cedaaffe061d9f5090ff68318",
+      "constructor": "TbItemMapLocationInfo"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_map.bundle",
+        "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+        "path_id": "-2008173364057335858",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 222861,
+        "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+      },
+      "payload_sha256": "f54d30eb1c9cdbbb0f74d7d5e0a7c6b06bca98f20150bdf5cb38ad42428f737c",
+      "constructor": "TbMapEntityFunctionDisableInfo"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_map.bundle",
+        "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+        "path_id": "-4744098287204192872",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 222861,
+        "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+      },
+      "payload_sha256": "e2969b63efb762634d9cd34edcfa736f010629a35e5e2d003849b6c5dbab0b27",
+      "constructor": "TbMapAreaInfo"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_map.bundle",
+        "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+        "path_id": "308904620314379306",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 222861,
+        "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+      },
+      "payload_sha256": "84b4ddef6cc8ce8bd410ce16efba3505bf38f472a1e3c14593e3a9331569268a",
+      "constructor": "TbMapLogicEntityTagInfo"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_map.bundle",
+        "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+        "path_id": "-4067115246264912034",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 222861,
+        "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+      },
+      "payload_sha256": "3a80fa772acbb89d7e2b4f87876cc8f6d50f80595f39aeadbbbd20592c698454",
+      "constructor": "TbWorldStageTypeForestInfo"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_map.bundle",
+        "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+        "path_id": "-222249610950242245",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 222861,
+        "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+      },
+      "payload_sha256": "2438362fc6eaf3960c9d66c0c56b8f3ebb929a07fdd713b78814e8355dd6e279",
+      "constructor": "TbEntityMapDisplayActionInfo"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_map.bundle",
+        "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+        "path_id": "-2223259512828746689",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 222861,
+        "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+      },
+      "payload_sha256": "48969690c1c296ef52acfdda73061d30db6ffa1f3bd71ff9265b91b52b13cc43",
+      "constructor": "TbMapPeriodicityInteractionInfo"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "7169546492845704538",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "7a2da753b8d9ad1e6c39a1349a5a322b15fa878fbf535c8ad2114363a815826d",
+      "constructor": "TbRewardRuleInfo"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "4651268682427373808",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "cbbd698281142365b53c6ee1928eacb4f7423bdafe0990c173056ce4586ce32b",
+      "constructor": "TbMonsterRewardInfo"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "3530266630744679519",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "ae26d48fd831e704adccd0dc73704b00f90b7ecfcbfbf57a9d0f70795d629322",
+      "constructor": "TbRandomRewardInfo"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_mapinfowrap.bundle",
+        "bundle_hash": "44a09dbf7f0c52cb36ec60f1ef68c469",
+        "path_id": "-5505118994671647739",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/44a09dbf7f0c52cb36ec60f1ef68c469.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 648310,
+        "bundle_sha256": "54e8e67a39f1d7dc37a2249adb2f886f1feed90c13bf47b0a337d3191d652481"
+      },
+      "payload_sha256": "e2332dfb8d555f50f4f14a75ed26df874bb84f26c3e3fd2cd6922093259c6e30",
+      "constructor": "MonsterMapInfo"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_map.bundle",
+        "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+        "path_id": "-957009542101312328",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 222861,
+        "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+      },
+      "payload_sha256": "cafd9ef9f25206638a9a701526dcd71adc3b9343a71cf2833a6e897b30330289",
+      "constructor": "TbEntityExtendParameterInfo"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_map.bundle",
+        "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+        "path_id": "-2264978070785971832",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 222861,
+        "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+      },
+      "payload_sha256": "77a0310e06f662cc2e8ba34fe023126ebfaa58b99e44e6784ee7f13172ffb390",
+      "constructor": "TbMapRegionTaskInfo"
+    }
+  ],
+  "outputs": {
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/data.json": "59ebf69af7b8e6515d13d3de1f50aad1a4e1fa96ea6bc959fc7069d2b46d3d2f",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/data.json.meta": "c7c4bfdcf622961af85772f8a4f4fc563fb7e154d1dfe93b0f3b0e5e7b2bdeea",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/entity_map_display_action.g.bytes": "2438362fc6eaf3960c9d66c0c56b8f3ebb929a07fdd713b78814e8355dd6e279",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/entity_map_display_action.g.bytes.meta": "17c03506e6e598cecc6fc3f583a9bca8c0d19ba945d2532b086e18ea2f609115",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/item_entity_location.g.bytes": "2ee19b1d134005fa7267146efa8f4fcb51d91a0bd4dc7b8223a1cfec7a160e16",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/item_entity_location.g.bytes.meta": "dbac614449643f8a6dd0cbf0bd773ca2f6f9c6d2c35edb3dcc950da8185b08d8",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/item_map_location.g.bytes": "be1c6166fd797b53e6c056926be3b97ecddf306cedaaffe061d9f5090ff68318",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/item_map_location.g.bytes.meta": "150cb8e247b74b2179d324e4246eed594ce3f5a99691ef0d711ab47c4992428b",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/map_area.g.bytes": "e2969b63efb762634d9cd34edcfa736f010629a35e5e2d003849b6c5dbab0b27",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/map_area.g.bytes.meta": "980de702041d88b614ee10aef853b0b8987bf781fe79400833f70ee274c5dadd",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/map_entity_function_disable.g.bytes": "f54d30eb1c9cdbbb0f74d7d5e0a7c6b06bca98f20150bdf5cb38ad42428f737c",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/map_entity_function_disable.g.bytes.meta": "9f7bdb4001da94b1e156429678fd1e6881d155578d5953fae8b0fbc076a9367d",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/map_logic_entity_tag.g.bytes": "84b4ddef6cc8ce8bd410ce16efba3505bf38f472a1e3c14593e3a9331569268a",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/map_logic_entity_tag.g.bytes.meta": "9ea0e6e5091e9ce32837db300dfb598d9b5a72adc3942f3226a6ccf924a0bd4c",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/map_periodicity_interaction.g.bytes": "48969690c1c296ef52acfdda73061d30db6ffa1f3bd71ff9265b91b52b13cc43",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/map_periodicity_interaction.g.bytes.meta": "54b0668a483a106e2ebf94d44fca28881705a6d372e5cba1a417f8f374e248a6",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/map_region_task.g.bytes": "77a0310e06f662cc2e8ba34fe023126ebfaa58b99e44e6784ee7f13172ffb390",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/map_region_task.g.bytes.meta": "9cbe933b5da46010dc040d7f145ee9f12fc3ef06e964730e20257476be5c1b3b",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/monster.g.bytes": "359d84a701f29a58ee720dd1b610465ad31a552d9b9a40a7bd38bf02fd0986ff",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/monster.g.bytes.meta": "09b200d8af20b70282ddd0314a2176990370eade2c12cd33f5d9346cf9edb684",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/monster_mapInfo.g.bytes": "e2332dfb8d555f50f4f14a75ed26df874bb84f26c3e3fd2cd6922093259c6e30",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/monster_mapInfo.g.bytes.meta": "e0a914337577fcf1c479c5f04ec86c7246eae2dc42fdf29b14cf47b8784ca8fc",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/monster_reward.g.bytes": "cbbd698281142365b53c6ee1928eacb4f7423bdafe0990c173056ce4586ce32b",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/monster_reward.g.bytes.meta": "e3cc10d039f04c1a248fd4cb5c60121771ced3a1aa6f7eff7206dd0e97760e28",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/random_reward.g.bytes": "ae26d48fd831e704adccd0dc73704b00f90b7ecfcbfbf57a9d0f70795d629322",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/random_reward.g.bytes.meta": "3a2a7c908bc9349f97a66b64e08e9aff61aa929912bc3020049f25b219744dcd",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/reward_rule.g.bytes": "7a2da753b8d9ad1e6c39a1349a5a322b15fa878fbf535c8ad2114363a815826d",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/reward_rule.g.bytes.meta": "59c8b0cdb849c8c34f1b4f7c652f495e0fbdac479b015641b8292574ede412a7",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/stage_monster.g.bytes": "ab9754983d12f8f77d22efa9a8561d8c285e90f229ec342b9acfafce4cf35cea",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/stage_monster.g.bytes.meta": "71ad30f5daf13a8e458767fc8218b16202746e215c0ea5f514739e0d7fa132d5",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/world_stage_type_forest.g.bytes": "3a80fa772acbb89d7e2b4f87876cc8f6d50f80595f39aeadbbbd20592c698454",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration/world_stage_type_forest.g.bytes.meta": "d8bfa651c55526ca93529669cd177c9af7f1fc1b32b58b49898c962c81b0eda8",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent.meta": "60e5e35cadc672d216b35d74b749989d584900043ad9e19f6ee44871daccdadc",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources.meta": "8bc4392365f9529c20f526df775aafda07a096b75dc403e7de3d949c3887aee7",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking.meta": "3fbce8248e8c011fbe3f6d48272cd24c1397825ae4153d87494146e53126503a",
+    "unity/Assets/Official/World/Shared/MapTrackingDataCurrent/Resources/MapTracking/Configuration.meta": "12adc8b381a1e14c1690817ce9f337eececec9ebb66cef46258cd74720923d49"
+  }
+}

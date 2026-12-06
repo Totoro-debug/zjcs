@@ -1,0 +1,1420 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c8e2ce6e269947b90fa8ad1c61c03a2, type: 3}
+  m_Name: Assets
+  m_EditorClassIdentifier: ''
+  DisplayConfig: {fileID: 11400000, guid: 27171c3fe21348df9cf26da1147ed253, type: 2}
+  ItemPanel: {fileID: 1011164340880974, guid: 5d77dabe2c0c813026e36314e3bde66f, type: 3}
+  TaskPanel: {fileID: 1294885792020211, guid: cd6601e56e8358192ad0c9b9e8f5adf5, type: 3}
+  WorldWay: {fileID: 1789711717377307, guid: d215213f6d008bd30f759f88c707aae9, type: 3}
+  ItemParent: WorldCanvas/Content/Content/WorldPanel/Anim/Left/LeftBotGo/TrackGos
+  TaskParent: WorldCanvas/Content/Content/WorldPanel/Anim/Left/LeftBotGo/TrackGos
+  WayParent: WorldCanvas/Content/Content/WorldPanel/Anim/Functions
+  Resources:
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3181
+    Asset: {fileID: 21300000, guid: 433021ab40565221618088b5c9c5d807, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3182
+    Asset: {fileID: 21300000, guid: 79472abe2176bf82f782874419be53ee, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3183
+    Asset: {fileID: 21300000, guid: 9454a670c20852888df9425756646f1d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3184
+    Asset: {fileID: 21300000, guid: 747860dddd35de2a3ec0d0b7cf4405f7, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3185
+    Asset: {fileID: 21300000, guid: 0d5a53d25f233ee1de640335c44e38f1, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3190
+    Asset: {fileID: 21300000, guid: a984eb913464b0202ba5a8062cc46d23, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3196
+    Asset: {fileID: 21300000, guid: c353998626166d1298468bf94fe38074, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3198
+    Asset: {fileID: 21300000, guid: 99c4b59baee3a2be9475f6b658e1221b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3199
+    Asset: {fileID: 21300000, guid: 138d674105bc188660c4a7d901ab2ab5, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3201
+    Asset: {fileID: 21300000, guid: efe2953b9c224b44bf40351c7f3e2b28, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3202
+    Asset: {fileID: 21300000, guid: 2c106181b9b06d8aab882bc972695c3a, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3203
+    Asset: {fileID: 21300000, guid: 4a5d0fde6800300fe0ee0439b3ef6f7b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3204
+    Asset: {fileID: 21300000, guid: a890389d979b5c2f4127042017704c7b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3205
+    Asset: {fileID: 21300000, guid: 60a433f4d4297fd7c886e0bb26501c39, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3206
+    Asset: {fileID: 21300000, guid: dba0941c61a50a32ce3f9e3af04ac4a3, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3207
+    Asset: {fileID: 21300000, guid: a71651d26a12fc590ae43862650d0799, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3208
+    Asset: {fileID: 21300000, guid: ae94a9095e356c319f63a798c30dfb9c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3209
+    Asset: {fileID: 21300000, guid: 7cdc2debf51f4fe49613144b4cce39a3, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3210
+    Asset: {fileID: 21300000, guid: 13c11b0c5831ca3ce54bde548bbaab8a, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3211
+    Asset: {fileID: 21300000, guid: 6af851fc5a393b110aabb43bc8eda49b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3212
+    Asset: {fileID: 21300000, guid: dc1f683e08208f93e0591cac4a93757f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3213
+    Asset: {fileID: 21300000, guid: c07770e9d65a9737b6bbb72300d61d9e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3214
+    Asset: {fileID: 21300000, guid: 11e290bff2ce7a95a8999463f9e2f09c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3215
+    Asset: {fileID: 21300000, guid: a89ee906ff7217135e02b6c577a8a224, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3216
+    Asset: {fileID: 21300000, guid: 566927d599f34856c70394668c9bad0d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3217
+    Asset: {fileID: 21300000, guid: 8bd78dd4c4afcf73526e2ad48f58eb23, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3218
+    Asset: {fileID: 21300000, guid: a91cd9eedee1f6b710659db189380d55, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3219
+    Asset: {fileID: 21300000, guid: b74493beec8c4c20308033c0fed8bee1, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3220
+    Asset: {fileID: 21300000, guid: f78c9882ba0693b23455ff72c7f731f1, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3221
+    Asset: {fileID: 21300000, guid: f5a2fea286287848a1d628bcc8daa067, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3222
+    Asset: {fileID: 21300000, guid: b9fd39df7656e7435f3330f5f63d39a0, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3223
+    Asset: {fileID: 21300000, guid: 661c1cbb888c27f87adde8dd037b9f59, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3224
+    Asset: {fileID: 21300000, guid: 3fd469a39d08deebfa11494f7830583c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3225
+    Asset: {fileID: 21300000, guid: f50441ecadd4d79133f94d17cd1a70fc, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3226
+    Asset: {fileID: 21300000, guid: b6c2d8156cab5976b10c217fc1fe4a96, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3227
+    Asset: {fileID: 21300000, guid: 49f6dd1b7a2c9dd314a10767bccd6709, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3228
+    Asset: {fileID: 21300000, guid: 0f78df1de3b0ea3fd61c857ed113da7e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3229
+    Asset: {fileID: 21300000, guid: 26313dc3e948ca7c4fa85dc014b8f0b4, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3230
+    Asset: {fileID: 21300000, guid: 1c32bbd5685da59710994f9357048a87, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3231
+    Asset: {fileID: 21300000, guid: d8d55463c3108f772c5d4a361c77a0ff, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3232
+    Asset: {fileID: 21300000, guid: a3fc6190bd92e6a621aabc631ab800da, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3233
+    Asset: {fileID: 21300000, guid: 23232e371403e2cb349dbb56ccbb4122, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3234
+    Asset: {fileID: 21300000, guid: 69435c611abc21fd400a96b7fc07d5a1, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3235
+    Asset: {fileID: 21300000, guid: aef3ab4350a3b5296ba508df549ad41e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3236
+    Asset: {fileID: 21300000, guid: ad598faa2778bf264fbfe3b6ac6fe749, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3237
+    Asset: {fileID: 21300000, guid: e1f35a99827c82542ba5bcab55ae9136, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3238
+    Asset: {fileID: 21300000, guid: f2fe27503e04bdad8e800f3a77567e79, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3239
+    Asset: {fileID: 21300000, guid: da24dccaeebf82a5e48980513b2c082a, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3240
+    Asset: {fileID: 21300000, guid: 55053298943ca48eeb875ecf92ed1dc4, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3241
+    Asset: {fileID: 21300000, guid: 160cdef0c98270a2b923b61fd47c4aed, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3242
+    Asset: {fileID: 21300000, guid: 6065c1abbfac2435fe9620f2a9e54746, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3243
+    Asset: {fileID: 21300000, guid: 85157d059e4f5993eeb8c5edc283b7b5, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3244
+    Asset: {fileID: 21300000, guid: 2c2fa9930fed90e3eb65e98dfc841b09, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3245
+    Asset: {fileID: 21300000, guid: ffc094e2b2dd2835865a360267d2ad13, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3246
+    Asset: {fileID: 21300000, guid: 07bcdaa95d65ae41621d9dc433fe6033, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3247
+    Asset: {fileID: 21300000, guid: c490ff7d82c71f00936da2c1bcfa805d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3248
+    Asset: {fileID: 21300000, guid: d677185d87c98c0051ff7b1169e7c209, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3249
+    Asset: {fileID: 21300000, guid: f4db8a56134a5d8b562a376fff71527c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3250
+    Asset: {fileID: 21300000, guid: 922d3cc0bc4f5c83c0c9939269cb0884, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3251
+    Asset: {fileID: 21300000, guid: 75133210e76afee2d7f0d2cd0f927f3f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3252
+    Asset: {fileID: 21300000, guid: 49f1339582ff49149bb07a184403df12, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3253
+    Asset: {fileID: 21300000, guid: 601631d51a9cfbd7d6875087475354ce, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3254
+    Asset: {fileID: 21300000, guid: 6ef3a452ccb7cce24753a520afc469ce, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3255
+    Asset: {fileID: 21300000, guid: c6204f85f1d890f70abcb8165c71ce07, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3256
+    Asset: {fileID: 21300000, guid: a0653c6f58cd2d9ab7ccd49825a08006, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3257
+    Asset: {fileID: 21300000, guid: a8acfefb8cdd1745681ec467d421bf09, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3258
+    Asset: {fileID: 21300000, guid: 18f1253a77203a948216a1224b3deaae, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3259
+    Asset: {fileID: 21300000, guid: 2d87732aa6a1ca03862ba823567434ac, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3260
+    Asset: {fileID: 21300000, guid: 2fd636b9c70844fef45f1fc82944f6a7, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3261
+    Asset: {fileID: 21300000, guid: 7cbd69680a62cf802be58c63bbfea20b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3262
+    Asset: {fileID: 21300000, guid: 6609d825a446ad3daa58fa5e94e3de3e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3263
+    Asset: {fileID: 21300000, guid: cab9f507ed9c71c94d0fb079918044ca, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3264
+    Asset: {fileID: 21300000, guid: 9f79333586db16a2966f3e19d246c761, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3265
+    Asset: {fileID: 21300000, guid: e3db264971e13d107cb280e881507a73, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3266
+    Asset: {fileID: 21300000, guid: 55940c55cb2bec34387086744767fd21, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3267
+    Asset: {fileID: 21300000, guid: 59e538884011eb1fc57d45f16d20462c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3268
+    Asset: {fileID: 21300000, guid: 800d2c93532975987c7b23a4014990f6, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3269
+    Asset: {fileID: 21300000, guid: 0e937a148e6e040e9e250d64e38a6d79, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3270
+    Asset: {fileID: 21300000, guid: 0cd0f64e863cfcfea625d1102e9a1d40, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3271
+    Asset: {fileID: 21300000, guid: 3166a243ff108fb00aeb26132c4d065c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3272
+    Asset: {fileID: 21300000, guid: 367fe7a41fd74f6c078ea7c8cd98dc1c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3273
+    Asset: {fileID: 21300000, guid: 741e66b2937a53c2b4bd46e413e935ff, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3274
+    Asset: {fileID: 21300000, guid: a0431966fed8680914a4d24bdb5135e4, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3275
+    Asset: {fileID: 21300000, guid: 35a8b78f5197c5c402a571792c114ff7, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3276
+    Asset: {fileID: 21300000, guid: f5f82b150facaa091d2989578c24be9a, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3277
+    Asset: {fileID: 21300000, guid: 96653469fd42bfe7e8eda7165d81b60d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3278
+    Asset: {fileID: 21300000, guid: 9fa507ab8c54e1be0169de0fcc709f8c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3279
+    Asset: {fileID: 21300000, guid: f52d8e503c1f8dc49c6cab1b66317910, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3280
+    Asset: {fileID: 21300000, guid: 76d80d8cc7c0b72cd3c6f972f140ce25, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3281
+    Asset: {fileID: 21300000, guid: 80df476002d5297396d3cc442de5a61c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3282
+    Asset: {fileID: 21300000, guid: fc871d16f7668e63a45c23800a7c5a3f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3283
+    Asset: {fileID: 21300000, guid: fda19c08ddc7683830bd966d461f673c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3284
+    Asset: {fileID: 21300000, guid: 6bdd701e40859ec4d0284179d70d34ce, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3285
+    Asset: {fileID: 21300000, guid: 32ea145880b659b72128a867d7ef04ee, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3286
+    Asset: {fileID: 21300000, guid: e8f4bb2a73301fb1d6daf940ad03c4c7, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3287
+    Asset: {fileID: 21300000, guid: db3efb498ddd9259b59402d0cb6008be, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3288
+    Asset: {fileID: 21300000, guid: 0144eb719647578ac60f327041ebf76f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3289
+    Asset: {fileID: 21300000, guid: ffc4e6b53e43727744c90eeee754d42e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3291
+    Asset: {fileID: 21300000, guid: 41ce343d4373c3c4ba39e4c888631b5e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3292
+    Asset: {fileID: 21300000, guid: 46026159763451d3db0f98c76cb833c6, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3301
+    Asset: {fileID: 21300000, guid: 41abe5f82d48701c1c822cb84fe99950, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3302
+    Asset: {fileID: 21300000, guid: c5c6ed630fc365e65894cef71b7c75bb, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3303
+    Asset: {fileID: 21300000, guid: 729ddffa8f7a6ee3ed9916e12c04e1c9, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3304
+    Asset: {fileID: 21300000, guid: c647378ab52d852d0b20ce68d13baff6, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3305
+    Asset: {fileID: 21300000, guid: 5c5e0f38a1274dcd218dd490305601b3, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3306
+    Asset: {fileID: 21300000, guid: 3b7cb2bea9ba7293398d99156b3232d0, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3307
+    Asset: {fileID: 21300000, guid: 4e1256b06b685dc29005190887130e7a, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3308
+    Asset: {fileID: 21300000, guid: 91c738855aec68e3930ec90579f92fd2, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3309
+    Asset: {fileID: 21300000, guid: 0d299935e0acd3c74910ce1d96cb6f1b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3310
+    Asset: {fileID: 21300000, guid: 504645bbab7f55319b7983b16b9b25d3, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3311
+    Asset: {fileID: 21300000, guid: 63030965592b7d4899c96ed3d66d5fad, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3312
+    Asset: {fileID: 21300000, guid: 6fc54136fa91bc5cb9cb3a724419bf5b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3313
+    Asset: {fileID: 21300000, guid: a91212fe00c762e175c26637622978ad, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3315
+    Asset: {fileID: 21300000, guid: 8e14cf84dc8f990f6b23db64bb3712fa, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3316
+    Asset: {fileID: 21300000, guid: 3965ba4ee7965f4c2d0c525531f12329, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3317
+    Asset: {fileID: 21300000, guid: ffe9fae579c5a5838e5c7eff1f978a23, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3318
+    Asset: {fileID: 21300000, guid: ca95a61f15927ac4cc84a4ee3ebfa6a5, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3319
+    Asset: {fileID: 21300000, guid: 4ffd0b6e857ddd37aa4e841af7161272, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3320
+    Asset: {fileID: 21300000, guid: b859424c3dbb9777211d7956da3879cb, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3321
+    Asset: {fileID: 21300000, guid: bc1db0ed447867487f5e247519750454, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3322
+    Asset: {fileID: 21300000, guid: c264e5e3c5fc364306bb79f72270f913, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3323
+    Asset: {fileID: 21300000, guid: 09caf2bf9c817425068c5551ad6b1638, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3324
+    Asset: {fileID: 21300000, guid: ba8cdb644c2dfa7f48a2f53e917ec3cd, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3325
+    Asset: {fileID: 21300000, guid: 8f19386ccfb3b3b8e205dd24c009d7a2, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3326
+    Asset: {fileID: 21300000, guid: 0363464a22c150ec9dda1f9cd2176067, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3327
+    Asset: {fileID: 21300000, guid: fc8d5e38d7e0be40719499782694a7bf, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3328
+    Asset: {fileID: 21300000, guid: 24f958992d206445dc089b7eb67dd592, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3329
+    Asset: {fileID: 21300000, guid: dadd55ca54276dc19e2f8eaf38280eb5, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3330
+    Asset: {fileID: 21300000, guid: 85fe7457da88e4f661a8bce06b4e707e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3331
+    Asset: {fileID: 21300000, guid: e11f8a6bb67b3513f8b658f657065c6c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3332
+    Asset: {fileID: 21300000, guid: 1f324787414ead2d8644396aec1dcd2e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3333
+    Asset: {fileID: 21300000, guid: a8981efeab4b473db78c90fc5d15ff55, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3334
+    Asset: {fileID: 21300000, guid: 8da5b616ab899d9ea0043529bfc978b3, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3335
+    Asset: {fileID: 21300000, guid: 86a765cc032b5b157a2fe0420b3c8230, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3336
+    Asset: {fileID: 21300000, guid: f849055ef662d3faa947f352f0905379, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3337
+    Asset: {fileID: 21300000, guid: e25dfbd6e1aef8466347cc5f6c998ca6, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3338
+    Asset: {fileID: 21300000, guid: 7cb1034b164576fa75d67a67c7b2afb5, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3339
+    Asset: {fileID: 21300000, guid: 455343febd17562954787fd7ace8e147, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3340
+    Asset: {fileID: 21300000, guid: dc183f998f37d61cbd5ddb3be225c71d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3341
+    Asset: {fileID: 21300000, guid: 389816a413043d327db4c7e601ac3556, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3342
+    Asset: {fileID: 21300000, guid: 18de7c37f21bdb161b625d47dc78290f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3343
+    Asset: {fileID: 21300000, guid: 00b262a6d0103d010f23cd9b98fe342c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3344
+    Asset: {fileID: 21300000, guid: 63addc961780a4449de20002d28edbd3, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3345
+    Asset: {fileID: 21300000, guid: 073dd6dd7201c8f6b4b9a85a8c526ab4, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3346
+    Asset: {fileID: 21300000, guid: 1326617bfbb0b3743be1b842a9cc1839, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3347
+    Asset: {fileID: 21300000, guid: 4237bf67ac36b90e2c06717649b08c50, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3348
+    Asset: {fileID: 21300000, guid: 537db1ddabec0bae9fcfdce506a79340, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3349
+    Asset: {fileID: 21300000, guid: 8f9fac5ba5013caed0634dffc5919107, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3350
+    Asset: {fileID: 21300000, guid: 56decb8cb355503ce2de0755dd1d9fd4, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3351
+    Asset: {fileID: 21300000, guid: 66278ad0fa8c55ac41a7c303ec0e6ae9, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3352
+    Asset: {fileID: 21300000, guid: 7cca3369ee0ef3825a4e1f2c20aacd74, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3353
+    Asset: {fileID: 21300000, guid: 0753788d4eb8e38d573f836d3a6c0722, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3354
+    Asset: {fileID: 21300000, guid: aaebfddf9fcec4480680d866490e6ea5, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3355
+    Asset: {fileID: 21300000, guid: 70e25c3f1b54fc39ad2f194bd37cc974, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3356
+    Asset: {fileID: 21300000, guid: b7885f56621468d8189140bffc99e4bc, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3357
+    Asset: {fileID: 21300000, guid: bab69444dbe062811e55bb95401895a9, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3358
+    Asset: {fileID: 21300000, guid: 554041d91a883ba371c268ff8ce11c8d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3359
+    Asset: {fileID: 21300000, guid: a2d45d31453efa0ade2831b612370842, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3360
+    Asset: {fileID: 21300000, guid: a5faa72b17bcb998a64cc3201000d672, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3361
+    Asset: {fileID: 21300000, guid: 49e3d154040b3e9a49f2b8fd0b494f7b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3362
+    Asset: {fileID: 21300000, guid: 21edf5f37e3a3a0c557612a513e96600, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3363
+    Asset: {fileID: 21300000, guid: 867539fa37d02daff22ed2a7342a358c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3364
+    Asset: {fileID: 21300000, guid: e8d642a5c5faed6e798531a73b4bb20d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3365
+    Asset: {fileID: 21300000, guid: 12a65320ed30970ec88c2701d83b8bd4, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3366
+    Asset: {fileID: 21300000, guid: a1ef7cfa170fec6933b8ca6c38ed1d37, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3367
+    Asset: {fileID: 21300000, guid: 0d33a7b2f438ad8d63e9e909afdd3faa, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3368
+    Asset: {fileID: 21300000, guid: 843da965cd17d87baed70e701575f789, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3369
+    Asset: {fileID: 21300000, guid: ad4bbc80d2551956073ea91d9a6b5518, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3370
+    Asset: {fileID: 21300000, guid: 37f52c95d6e8f31274d85f8151a4946a, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3371
+    Asset: {fileID: 21300000, guid: 694f267a2d73b5dbc5a319555a35bc76, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3372
+    Asset: {fileID: 21300000, guid: 340a8687be9e311792be3429897c9dbc, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3373
+    Asset: {fileID: 21300000, guid: 4ae4ccd19e19aad749a48af545168cf6, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3374
+    Asset: {fileID: 21300000, guid: 1fce2efe2d1841f9a27db2a43e7452f5, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3375
+    Asset: {fileID: 21300000, guid: 2e7f70e3ea9594e5478a2c1be9dc71d1, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3376
+    Asset: {fileID: 21300000, guid: 0cd9b9fdaee4d1119a4897e6c5e62c0b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3377
+    Asset: {fileID: 21300000, guid: bc23f1d87ed3c6519881233e9ddcdafd, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3378
+    Asset: {fileID: 21300000, guid: ef936d9413f1f300106778895f0c8de6, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3379
+    Asset: {fileID: 21300000, guid: ca823b85e3e15a413e8f414ef3cfdf8d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3380
+    Asset: {fileID: 21300000, guid: 634ce8425c439109b6f9eb1539df115b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3381
+    Asset: {fileID: 21300000, guid: 3c0463910dce09fca4d4970786e5047d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3382
+    Asset: {fileID: 21300000, guid: 9dfed7fc68c887c3260efa6cb93a61c0, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3383
+    Asset: {fileID: 21300000, guid: 655e3213563248d36253a2c5764b2dd0, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3384
+    Asset: {fileID: 21300000, guid: 38c156f4c51b812c016cf0cb5cc5d7fe, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3385
+    Asset: {fileID: 21300000, guid: 7ead7150fadf405a9be3ab6dcd7a3881, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3386
+    Asset: {fileID: 21300000, guid: 844eed0ec218465970dd5be4ac7c891d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3387
+    Asset: {fileID: 21300000, guid: 79910b3a0f83732a26f8f51930cdad4a, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3388
+    Asset: {fileID: 21300000, guid: 61ccff693008249b943e60e158f893cb, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3389
+    Asset: {fileID: 21300000, guid: 87793af60e027c2af049918597bef4fd, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3390
+    Asset: {fileID: 21300000, guid: 5e68da1651cd18d70a259ecb77321a0f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3391
+    Asset: {fileID: 21300000, guid: 287baaa29e393793aeb56a26b2ac1b23, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3392
+    Asset: {fileID: 21300000, guid: 5fce4fda93ca5fefbb75ca35c42d8346, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3393
+    Asset: {fileID: 21300000, guid: 852cc738975a78dc868ee123557ff3f8, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3394
+    Asset: {fileID: 21300000, guid: c18422bb99687da66c68d69020f9439f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3395
+    Asset: {fileID: 21300000, guid: 52c48a25c2f35ea534540bb90c9633c0, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3396
+    Asset: {fileID: 21300000, guid: d3d2355bca7fb7ba1c6d055d9d0640dc, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3401
+    Asset: {fileID: 21300000, guid: 0d842320e061fc2acde807eb50be308a, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3402
+    Asset: {fileID: 21300000, guid: 7169c80d4144f3fe0087c18f556b69d1, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3403
+    Asset: {fileID: 21300000, guid: 2b919cc03de2c687a8f26c7eca879a42, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3404
+    Asset: {fileID: 21300000, guid: e5b4761ecf92a1c89dc6d45b148b3535, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3405
+    Asset: {fileID: 21300000, guid: b9779a856199a8258cf057da27203d07, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3406
+    Asset: {fileID: 21300000, guid: 678ec6efa33ecb46f877bf948f02954e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3407
+    Asset: {fileID: 21300000, guid: 51bff5b4a2c1fa54c344c673acadf980, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3408
+    Asset: {fileID: 21300000, guid: a963ea682f897ea7f865e34d9fde29a3, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3410
+    Asset: {fileID: 21300000, guid: c557ac5491cc9c84093f93e9792e7c74, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3411
+    Asset: {fileID: 21300000, guid: 5217ef80ababd4d8d7be8f03cec252e4, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3413
+    Asset: {fileID: 21300000, guid: c601b0dbe427f027c371a761816f15cf, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3414
+    Asset: {fileID: 21300000, guid: 759a77462b1809ac35e7485e62293500, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3415
+    Asset: {fileID: 21300000, guid: 37bd43df4149a4f70bdd3f9f8ef0ebcd, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3421
+    Asset: {fileID: 21300000, guid: b767be369b8c5c4a54540e6cb52eaeac, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3422
+    Asset: {fileID: 21300000, guid: b06ea7e48272e26eb321ed62c5768f9a, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3423
+    Asset: {fileID: 21300000, guid: 9bac725ebefb1555ffaded873c5f3458, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3424
+    Asset: {fileID: 21300000, guid: c16e40772cbc82c7a8d04d5315b3cacf, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3425
+    Asset: {fileID: 21300000, guid: 8c4c868e3da0ef9dd5585798c4de9826, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3426
+    Asset: {fileID: 21300000, guid: 88b5786426cef5555dff3366527362ec, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3427
+    Asset: {fileID: 21300000, guid: 364ac94cf112d910c0f85c8139aef68f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3428
+    Asset: {fileID: 21300000, guid: 0d2b7fcb519b5dfe18f4c5adee64c2f2, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3430
+    Asset: {fileID: 21300000, guid: ba63cddee07c9dc8938e9faf95b127ce, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3431
+    Asset: {fileID: 21300000, guid: 746b4c1bab01ef46246a238e4192352b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3432
+    Asset: {fileID: 21300000, guid: 61901c4b7f845ed2cc5e49a901aadc40, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3433
+    Asset: {fileID: 21300000, guid: cc725d8de4631ae2c054d39df5270174, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3434
+    Asset: {fileID: 21300000, guid: 50903511810f22c932615992a3584bd2, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3435
+    Asset: {fileID: 21300000, guid: a6cf1d811ea8190fc132d36304c0bc74, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3436
+    Asset: {fileID: 21300000, guid: 3cf822682365e20dcb1f32c20fb62800, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3437
+    Asset: {fileID: 21300000, guid: 49db6adf51d7cb2000ddbb911f30babe, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3438
+    Asset: {fileID: 21300000, guid: f1ec729decefff5b196fab8beb90f124, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3439
+    Asset: {fileID: 21300000, guid: 78688b2ee794b24e465c05c2a9d9898b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3440
+    Asset: {fileID: 21300000, guid: e67600bb19a379d80eef9712b2367a21, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3441
+    Asset: {fileID: 21300000, guid: e6d82d943fea2a350bcfde7bfee58f8d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3442
+    Asset: {fileID: 21300000, guid: 2f11cc09a7a96ca587a4647d45bb7e82, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3443
+    Asset: {fileID: 21300000, guid: f282f5277f327d360a8b01e246339a00, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3446
+    Asset: {fileID: 21300000, guid: 6d1a2355d07b53c7d1f0020cf2096bd4, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3447
+    Asset: {fileID: 21300000, guid: 1d065a1133bc15f7e2c6555ad535296f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3448
+    Asset: {fileID: 21300000, guid: 9f309f424711a842d05151ed6f44e9db, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3449
+    Asset: {fileID: 21300000, guid: 738109d79adb0e632af81df0f2dfcbff, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3450
+    Asset: {fileID: 21300000, guid: 2666027953f1cfea782377ebdce69e7d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3451
+    Asset: {fileID: 21300000, guid: 8a1072928afb4cdf1e6296a1bf2c5ef2, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3452
+    Asset: {fileID: 21300000, guid: 560a044b3c5b4e0ab79582c8ec7387c3, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3453
+    Asset: {fileID: 21300000, guid: 117d8cf19a568b344b60f7eed0d1a813, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3454
+    Asset: {fileID: 21300000, guid: a9484e54bb4366d79b3499fd207507b5, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3455
+    Asset: {fileID: 21300000, guid: 03e1beb01da0e68b9f367e0f685a27e4, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3456
+    Asset: {fileID: 21300000, guid: 6bc394d450615dd5ead97b641f2685a3, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3457
+    Asset: {fileID: 21300000, guid: 1cc7f6c819c08df75c12db84ddfc1283, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3458
+    Asset: {fileID: 21300000, guid: 6fe6b2c7362e405e9c4abbca903e5ac8, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3459
+    Asset: {fileID: 21300000, guid: b230f05ca7436bca0191c3997df50580, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3460
+    Asset: {fileID: 21300000, guid: 02c03f4c0e6e0af9026f00e15cd814c5, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3461
+    Asset: {fileID: 21300000, guid: 0ad117cc7a353fd3c9e5fa6e59aab5fa, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3462
+    Asset: {fileID: 21300000, guid: f1ee4430954efcb0b623261fdae53a90, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3463
+    Asset: {fileID: 21300000, guid: bc6e07bd68451981d98f6ce61ba4ac83, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3464
+    Asset: {fileID: 21300000, guid: e19189839797a20114aa1f7237605eff, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3465
+    Asset: {fileID: 21300000, guid: 926bfd33c8fa8843b13e069ef28a9fe1, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3466
+    Asset: {fileID: 21300000, guid: de691f841701348a377d11b7cbd33d45, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3467
+    Asset: {fileID: 21300000, guid: 2700975786a68375906554c14bc2fd5e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3468
+    Asset: {fileID: 21300000, guid: 3d5d879c49f4a5997dc2c6a3b9d68743, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3469
+    Asset: {fileID: 21300000, guid: 333412c44399edacc9caecc30cc030cd, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3470
+    Asset: {fileID: 21300000, guid: 198e4173e65b082893deebf7aae40f9e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3471
+    Asset: {fileID: 21300000, guid: 6b08ed0c37da171b9e1992d05ae7fc5c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3472
+    Asset: {fileID: 21300000, guid: 3095fcadc0d95b4def36ba321eec98d8, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3473
+    Asset: {fileID: 21300000, guid: 0d436a72970d7bb9086a0171b6629848, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3474
+    Asset: {fileID: 21300000, guid: 081a4e49d332cf001d805d3edf033f7b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3475
+    Asset: {fileID: 21300000, guid: 516b9161d3f133ace9f5f1492f44a7f5, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3476
+    Asset: {fileID: 21300000, guid: d77c41c36b9de219af357502f4e78db8, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3481
+    Asset: {fileID: 21300000, guid: 584ede8c21d1844aea92105088c2f8cb, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3482
+    Asset: {fileID: 21300000, guid: 70111131415eeeccaf5b912007a726d6, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3483
+    Asset: {fileID: 21300000, guid: 13befc99ed4dfed7ee4cfc1e67f53c48, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3484
+    Asset: {fileID: 21300000, guid: c26f38631a4bbc76f412f47f57c23b6c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3485
+    Asset: {fileID: 21300000, guid: 41e93006d610537b5daadd9af2a03f9d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3491
+    Asset: {fileID: 21300000, guid: a2e1242e603b21c46f20f620c5cdfb9c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3501
+    Asset: {fileID: 21300000, guid: f44e713bbaadb5dc7ebcf3f775da8aa4, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3502
+    Asset: {fileID: 21300000, guid: 3810342ebcec0cfa1834458ec5c1733d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3503
+    Asset: {fileID: 21300000, guid: 40af95b51ca079e13570a673ee086fa6, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3504
+    Asset: {fileID: 21300000, guid: 19c6d34c3a2f87e535f3b32a7133f489, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3505
+    Asset: {fileID: 21300000, guid: 9eedd9361ab0a9b8f3f8af37ca72faf5, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3506
+    Asset: {fileID: 21300000, guid: 0ee76f94479f8bf952bb5181045063fb, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3507
+    Asset: {fileID: 21300000, guid: 14b48a7588306d21e1e041651c7d3c66, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3508
+    Asset: {fileID: 21300000, guid: 759b57955a61a67840f37c558ed6fd3d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3509
+    Asset: {fileID: 21300000, guid: 5051fbad2fd46339caead1730c62f948, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3510
+    Asset: {fileID: 21300000, guid: c9318e138a60274ce49accc7e415da7d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3511
+    Asset: {fileID: 21300000, guid: 3f5ef02ddd2daffd4c6ae214c3180c6f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3512
+    Asset: {fileID: 21300000, guid: 3b56e99fe68d83f4d70e3c29b17687b4, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3513
+    Asset: {fileID: 21300000, guid: 1c262da862e8321723396c5d352503b9, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3514
+    Asset: {fileID: 21300000, guid: 810db78e29bb69db207a86861f9a42a3, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3516
+    Asset: {fileID: 21300000, guid: 48646bd73215fb440ef3aef34dc0cc33, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3517
+    Asset: {fileID: 21300000, guid: 2e40ce82634d5b713d9dee673b496a51, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3519
+    Asset: {fileID: 21300000, guid: 7972c2feb9d098f673470bc9285dcc5a, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3520
+    Asset: {fileID: 21300000, guid: c7cc85ee1467378a04f597496942c0aa, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3521
+    Asset: {fileID: 21300000, guid: 7eac0c0ed7541c95dd8f152dd2b1efcc, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3522
+    Asset: {fileID: 21300000, guid: ec7d0cdea07b865d8e802eb585e4b666, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3523
+    Asset: {fileID: 21300000, guid: 64b27840697cc73b031dca5da7ba484d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3524
+    Asset: {fileID: 21300000, guid: 738767f2927686d0c4233b235298cde4, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3525
+    Asset: {fileID: 21300000, guid: 8a16fb91c91e6314ffcf0ef96bade96e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3526
+    Asset: {fileID: 21300000, guid: 28c0b7493075287736d5f82c4debf7d1, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3527
+    Asset: {fileID: 21300000, guid: dfeb7442c6cb4b56276f31562c773767, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3528
+    Asset: {fileID: 21300000, guid: e3af1619c3961f58b89666aab07fec27, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3529
+    Asset: {fileID: 21300000, guid: 5728a0d7a07a31ab1ac127259054f8b4, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3530
+    Asset: {fileID: 21300000, guid: 2900cb4ef3b279236fa0cf084c3c65dd, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3531
+    Asset: {fileID: 21300000, guid: cba6b6661fb598c3933de9a8fec59fbe, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3532
+    Asset: {fileID: 21300000, guid: a7044438568979bd3c54c786b487617b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3533
+    Asset: {fileID: 21300000, guid: 3388600a787368f5130adb4bb26e572b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3534
+    Asset: {fileID: 21300000, guid: 88ed1a0ea39c2c764c239c016b1a4d9f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3535
+    Asset: {fileID: 21300000, guid: c4d1c669d426403bdf18b83bc7be57ca, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3536
+    Asset: {fileID: 21300000, guid: 5c640c3444cd708f928e0fb5615c7403, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3537
+    Asset: {fileID: 21300000, guid: 0f843b7d890aaa29923193fe3ef71082, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3538
+    Asset: {fileID: 21300000, guid: 408bf7c5dd298e384f8dba88d77769f4, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3539
+    Asset: {fileID: 21300000, guid: ce695a8398125e5f94809a11b82caca7, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3540
+    Asset: {fileID: 21300000, guid: 45d8709060cedba9cbdeb97de9328c09, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3541
+    Asset: {fileID: 21300000, guid: 6c8438e7a10b29b6a390f83eb954acb7, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3542
+    Asset: {fileID: 21300000, guid: 7d5793711d47410a26fd7279f83f618b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3543
+    Asset: {fileID: 21300000, guid: 715f75af3037839f0929aa9311a4a214, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3601
+    Asset: {fileID: 21300000, guid: 833280818ead9d6b3adaf49271125be8, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3602
+    Asset: {fileID: 21300000, guid: d946b5b04ed3f0e00c61ff831c94e41c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3603
+    Asset: {fileID: 21300000, guid: 2f8b40f32e340a5e76dba24c20277f41, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3607
+    Asset: {fileID: 21300000, guid: b0d2bd101464930fb3658bcacf810420, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3608
+    Asset: {fileID: 21300000, guid: e0cab35538e8b10e079a4598a58ab14e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3611
+    Asset: {fileID: 21300000, guid: 66f80ae8d06c7dbb7e4646b557343726, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3612
+    Asset: {fileID: 21300000, guid: d993f196ec78fd51e0c4a2bceefc12e5, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3613
+    Asset: {fileID: 21300000, guid: ee41a7850a60d58db357eeba4400d40e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3614
+    Asset: {fileID: 21300000, guid: fcc709a7d7cde6463038ae8ff874d291, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3615
+    Asset: {fileID: 21300000, guid: d594914b43419f930b06f3726aa06227, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3616
+    Asset: {fileID: 21300000, guid: 09640fb7a3f565444bfd409c29e5300b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3617
+    Asset: {fileID: 21300000, guid: dfdb116a499a39d04979543727e7bdfd, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3618
+    Asset: {fileID: 21300000, guid: 35eaae9e0baabc6ade9695c0477ee92f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3619
+    Asset: {fileID: 21300000, guid: 1a26c49aaeabf200a1f6b6d3d91e7e90, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3620
+    Asset: {fileID: 21300000, guid: daea497c71d12f00aefd6a63d84b024d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3621
+    Asset: {fileID: 21300000, guid: 5896b081b98a91e87b3d1f8391b2432b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3622
+    Asset: {fileID: 21300000, guid: ba3fc8abaf3a9ddc1dc7ae5e918d559e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3623
+    Asset: {fileID: 21300000, guid: b9551fd07ba313ddafad191cbfadad85, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3625
+    Asset: {fileID: 21300000, guid: d2ac37652debea828a3a79bdf96c8236, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3626
+    Asset: {fileID: 21300000, guid: e897f8662eb3d50f9c2ca08fc8f17b86, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3627
+    Asset: {fileID: 21300000, guid: 5911c47bd1840ce03e4f49d5d731d627, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3628
+    Asset: {fileID: 21300000, guid: ae8cfea7d12e2b353578d98f7c872533, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3629
+    Asset: {fileID: 21300000, guid: ff521b46cec1362aaf5ac9af9c68a58b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3630
+    Asset: {fileID: 21300000, guid: 992c58c570c5fb245480c3a01dea33e9, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3631
+    Asset: {fileID: 21300000, guid: 2ef1ae7170c95d453bc649d91fb4467a, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3632
+    Asset: {fileID: 21300000, guid: 5ee65e5d5c4ee166224c2ba3d77ae5a1, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3633
+    Asset: {fileID: 21300000, guid: 52c44a41b4ae35f9ac13e01700101485, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3634
+    Asset: {fileID: 21300000, guid: 575f3f0e050d7395f646d82e97777b02, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3635
+    Asset: {fileID: 21300000, guid: 877c7a4e140e8c81da0a1cf1e55dd6cb, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3636
+    Asset: {fileID: 21300000, guid: 60ce5af6428ccc70caae69078259c64e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3637
+    Asset: {fileID: 21300000, guid: 4abaf509e0c34aa181906c6792be352d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3638
+    Asset: {fileID: 21300000, guid: d2a89055d74bde79d18b593d201a578f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3639
+    Asset: {fileID: 21300000, guid: 23823a23ddfcfa3f9d6527354d28c5b7, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3640
+    Asset: {fileID: 21300000, guid: 3c217f6d4f94f570e9fc3ff61e4b8f0b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3641
+    Asset: {fileID: 21300000, guid: 0047f89d834334ad334fc05a4e089649, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3642
+    Asset: {fileID: 21300000, guid: 7159ac3eb78174715e8c52426abd176f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3643
+    Asset: {fileID: 21300000, guid: 12186b77589b688ae47e037754336c46, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3644
+    Asset: {fileID: 21300000, guid: 7284ff16b7e00f118ee888abaa9e9174, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3645
+    Asset: {fileID: 21300000, guid: 97ab6184e232b2842327712893aa5a23, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3647
+    Asset: {fileID: 21300000, guid: d2a67732bac08db224e313b219dd5df5, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3648
+    Asset: {fileID: 21300000, guid: 09a75447dcfc787b19009f9f6c55e5ad, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3649
+    Asset: {fileID: 21300000, guid: 8e9a132c55bc9e0676245e176f62758b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3650
+    Asset: {fileID: 21300000, guid: 2d1fe7a0ff90efcbc1a3ff0e532f36b4, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3651
+    Asset: {fileID: 21300000, guid: 8a2e00037346d70892af9b931352f185, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3652
+    Asset: {fileID: 21300000, guid: b70429201e3bdc216c9e8a9105007b0f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3654
+    Asset: {fileID: 21300000, guid: 348cc9257dad3505b85b6ff268ace746, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3655
+    Asset: {fileID: 21300000, guid: b8f7fbbc796f7acd9d656f4a0334d2aa, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3656
+    Asset: {fileID: 21300000, guid: 0b4c2f83613dc7e514f4576bb8174116, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3657
+    Asset: {fileID: 21300000, guid: 95c5785076cba1c88be70147db71b04a, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3658
+    Asset: {fileID: 21300000, guid: baa87152e2eadd861d9cf139153e1cda, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3659
+    Asset: {fileID: 21300000, guid: 127029243a5af95b95ebd8347b5c87ca, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3660
+    Asset: {fileID: 21300000, guid: 335d78f3a435cb5adcfd09a0de0ba4b1, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3661
+    Asset: {fileID: 21300000, guid: 51d3a82b93015cd1ebf3297952296fff, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3662
+    Asset: {fileID: 21300000, guid: ef7f3dd07713c43ff08ac8bbced8968f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3663
+    Asset: {fileID: 21300000, guid: 69248a078b42e2af3ac1a603a52cc28a, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3664
+    Asset: {fileID: 21300000, guid: 3ce4b0d045800986140c895f30bdc906, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3665
+    Asset: {fileID: 21300000, guid: 853490ba8537899208788a1b3e82900c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3666
+    Asset: {fileID: 21300000, guid: d65ba4e37392bde25329b22974502e98, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3667
+    Asset: {fileID: 21300000, guid: b38f328c3bf589b6d3e9781ee57d5258, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3668
+    Asset: {fileID: 21300000, guid: 16b0333cb38ed621b52362ef2b7d1eed, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3669
+    Asset: {fileID: 21300000, guid: fada621a8ef4890b802f32fbadc38aa6, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3671
+    Asset: {fileID: 21300000, guid: e9a60c916c85a4c941d003b77dd0f044, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3672
+    Asset: {fileID: 21300000, guid: 676df20bc3c18ac8cd8e6c8804db41ad, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3673
+    Asset: {fileID: 21300000, guid: 88d85b386fc113d7a849035f53968465, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3674
+    Asset: {fileID: 21300000, guid: 22a059475e0b90c8259d1b9e9a0c69ff, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3675
+    Asset: {fileID: 21300000, guid: 68580e19e899b3fca855cf4895afeffb, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3676
+    Asset: {fileID: 21300000, guid: 535b15c0f9bea2e80a78e17b81332eb7, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3703
+    Asset: {fileID: 21300000, guid: faf8df13331308e0a7dd4e44d3ad75a0, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3704
+    Asset: {fileID: 21300000, guid: dcee66f8ae82b82b17372ddd4ad9da34, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3705
+    Asset: {fileID: 21300000, guid: 974254e8adb2293dc13fb551c00ab7af, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3706
+    Asset: {fileID: 21300000, guid: 80ab3e890bf703ee3c93d03938abb629, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3707
+    Asset: {fileID: 21300000, guid: 7d1d5d513061ce9a30b5d65e7c05992e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3708
+    Asset: {fileID: 21300000, guid: 6ef43f33bbf506b2686b09d0637a7e21, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3709
+    Asset: {fileID: 21300000, guid: 05a17a4e2160d29cd7f871e1323b981a, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3801
+    Asset: {fileID: 21300000, guid: 2b0e314cba5ab233ce57d051fb8b49a0, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3802
+    Asset: {fileID: 21300000, guid: a651049b41fd09cc929f9e66ae1145fc, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3803
+    Asset: {fileID: 21300000, guid: 246a4302620355a3fd7c42a2334aeda1, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3804
+    Asset: {fileID: 21300000, guid: bef2251faac5748fa8d61c162aea1ed5, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3805
+    Asset: {fileID: 21300000, guid: 1155683aabe8c32ba43c4f51a1c7aba9, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3806
+    Asset: {fileID: 21300000, guid: 5aeed9ed76e0d46cac7c11f182599c98, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3807
+    Asset: {fileID: 21300000, guid: da63b085fca9f6662b33dc254a031199, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3904
+    Asset: {fileID: 21300000, guid: cb250f23a3bb72c9980e172227bd51c9, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3905
+    Asset: {fileID: 21300000, guid: 7ce58b9830b3fb4b1de54d3fa51bb120, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3909
+    Asset: {fileID: 21300000, guid: 9cc9dcac56be65f27854930f1eec950f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3910
+    Asset: {fileID: 21300000, guid: 215103b194c10e9888601f689a0fc605, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3911
+    Asset: {fileID: 21300000, guid: a95cfa300f27d2a09fd8608e0bd34cde, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3912
+    Asset: {fileID: 21300000, guid: 67c819e05f4b4a7ecd84e6f81b94e938, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3913
+    Asset: {fileID: 21300000, guid: 2d662ba277d638e741bbe3e9073b4a3f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3914
+    Asset: {fileID: 21300000, guid: 6050c7b0ec273eb4c4d9a26092572884, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3915
+    Asset: {fileID: 21300000, guid: 2fd04dac5d2337bab2c62013271bb25a, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3917
+    Asset: {fileID: 21300000, guid: 8a539060adbff1052dceb84da11a814f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3918
+    Asset: {fileID: 21300000, guid: 4aefbc4f16fad8b796e9a962f370e8f3, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3920
+    Asset: {fileID: 21300000, guid: 447d3a4b6a0cab660fd62b3cf517b045, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3923
+    Asset: {fileID: 21300000, guid: f52e29a539fee73b85af3b4fa338ec5b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3931
+    Asset: {fileID: 21300000, guid: af78e3b4442e2b41011463c5f3b1cae8, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3932
+    Asset: {fileID: 21300000, guid: ecbad1bcec08526a65297e87c059f525, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3933
+    Asset: {fileID: 21300000, guid: 289da0a2af80418f1006d5cc7bc4e37d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3935
+    Asset: {fileID: 21300000, guid: e8353806ac12954777802cfbe76efcfb, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3936
+    Asset: {fileID: 21300000, guid: 995cef8cde5f2e3737c1982af7ef3056, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3938
+    Asset: {fileID: 21300000, guid: 9792b59ec16823fe6a3adb1ba08ea707, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3939
+    Asset: {fileID: 21300000, guid: 978b7c602097056abac9518d00a6553c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3940
+    Asset: {fileID: 21300000, guid: eef0eb39a3f9e12e6d5236b71f4e90af, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3941
+    Asset: {fileID: 21300000, guid: 5509cbd535a3853f3ac95c2cd779c2c7, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3942
+    Asset: {fileID: 21300000, guid: 64fff9fe84d1803286dd6339ba4d4c6a, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3943
+    Asset: {fileID: 21300000, guid: 5d517f6438d85876ad79dee4c1601344, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3944
+    Asset: {fileID: 21300000, guid: 21b187961a392a0665df1e78e2c4fb06, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3945
+    Asset: {fileID: 21300000, guid: e4a5973ab9a21d2d391724133c45278e, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3946
+    Asset: {fileID: 21300000, guid: 1cf6bfe434a761cdf9740335cc71c913, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3947
+    Asset: {fileID: 21300000, guid: 487e26fb93c9c13b1222dc8187956b9b, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3948
+    Asset: {fileID: 21300000, guid: 1a26c252c471c78a642ebecb4e143b1a, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3949
+    Asset: {fileID: 21300000, guid: 546dd072ccf7390ecb6df1f6445c941d, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3950
+    Asset: {fileID: 21300000, guid: e7382f0634446068be2a613b5748300f, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3951
+    Asset: {fileID: 21300000, guid: aef69bf2a8cee01fc32418a45c120761, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_3952
+    Asset: {fileID: 21300000, guid: 2c3196d19ce491985d5b813f4f96c0b1, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_4602
+    Asset: {fileID: 21300000, guid: bd4248a4236321f286210143eac0b537, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_4641
+    Asset: {fileID: 21300000, guid: 9f0ccc5ed1930ddf901a4f56222432cf, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_4642
+    Asset: {fileID: 21300000, guid: a5ed644292beeb1382bb39cde532a36c, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_4652
+    Asset: {fileID: 21300000, guid: 86955763f39220dd3f074dec182e6323, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_4665
+    Asset: {fileID: 21300000, guid: 7c566102bb9fe8a697a990fafadcfb79, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_4667
+    Asset: {fileID: 21300000, guid: 06fd1b93af3485f97945ef74ef0f0964, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_4682
+    Asset: {fileID: 21300000, guid: 01829effe999d97454f6d8e331c07db7, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_4688
+    Asset: {fileID: 21300000, guid: 5dbfbe2e42375e22ca93134e27e417bc, type: 2}
+  - Path: ItemIcon/GameHeadIcon/Monster/G_4689
+    Asset: {fileID: 21300000, guid: e5a284c1785bea2fd7d7869b937d7650, type: 2}
+  - Path: ItemIcon/Materials/item_40500
+    Asset: {fileID: 21300000, guid: 617ab80b1a6288885bbaadf47b46f086, type: 2}
+  - Path: ItemIcon/Materials/item_40501
+    Asset: {fileID: 21300000, guid: 37940eb6a6bc03072b4c58b5cfabc9e4, type: 2}
+  - Path: ItemIcon/Materials/item_40502
+    Asset: {fileID: 21300000, guid: d9351c03646a0e3fdca14ee9ce0a2610, type: 2}
+  - Path: ItemIcon/Materials/item_40503
+    Asset: {fileID: 21300000, guid: 63039c7d43cfb0450ee59b77db9a9701, type: 2}
+  - Path: ItemIcon/Materials/item_41300
+    Asset: {fileID: 21300000, guid: 8af47bdbb5ad33d44fb549205a93995f, type: 2}
+  - Path: ItemIcon/Materials/item_41400
+    Asset: {fileID: 21300000, guid: 061a7112eedf288a0ab206476722b028, type: 2}
+  - Path: ItemIcon/Materials/item_42200
+    Asset: {fileID: 21300000, guid: b9cb137463163e270ffa21593983a04c, type: 2}
+  - Path: ItemIcon/Materials/item_43000
+    Asset: {fileID: 21300000, guid: f8e11cc2103c14f6660fce56ae23fcf5, type: 2}
+  - Path: ItemIcon/Materials/item_43001
+    Asset: {fileID: 21300000, guid: db5f73a470e956a64a0ea14e80780748, type: 2}
+  - Path: ItemIcon/Materials/item_43002
+    Asset: {fileID: 21300000, guid: cbc43e163660ec03e2a9ccfe395f958a, type: 2}
+  - Path: ItemIcon/Materials/item_43003
+    Asset: {fileID: 21300000, guid: 55c0ad6d5a2827cc4c17c0d5d719c779, type: 2}
+  - Path: ItemIcon/Materials/item_43004
+    Asset: {fileID: 21300000, guid: 78a4f557c7e38e61f60c7f7b2d9383b2, type: 2}
+  - Path: ItemIcon/Materials/item_43005
+    Asset: {fileID: 21300000, guid: db5d14016c051d905c91d47f087a7f96, type: 2}
+  - Path: ItemIcon/Materials/item_43006
+    Asset: {fileID: 21300000, guid: 9ec7988fd55bb6ce84df7ca4077a7d80, type: 2}
+  - Path: ItemIcon/Materials/item_43007
+    Asset: {fileID: 21300000, guid: f5d215e9ce180159a1fd9c1029dc89a8, type: 2}
+  - Path: ItemIcon/Materials/item_43008
+    Asset: {fileID: 21300000, guid: 52a006719f53d4ff60530dee00c4109c, type: 2}
+  - Path: ItemIcon/Materials/item_43009
+    Asset: {fileID: 21300000, guid: 80519ccbb828bab81a0105032e42a8b1, type: 2}
+  - Path: ItemIcon/Materials/item_43010
+    Asset: {fileID: 21300000, guid: 97e37a30f77ee7f79f3a4af4d115f3c5, type: 2}
+  - Path: ItemIcon/Materials/item_43011
+    Asset: {fileID: 21300000, guid: 3d7c221449436a84cd85bb681b615aa4, type: 2}
+  - Path: ItemIcon/Materials/item_43012
+    Asset: {fileID: 21300000, guid: e3fdc3854ae6b5af04f398fcd36210b5, type: 2}
+  - Path: ItemIcon/Materials/item_43013
+    Asset: {fileID: 21300000, guid: a70787c9e2f5e643f9ca3aaafaf00658, type: 2}
+  - Path: ItemIcon/Materials/item_43014
+    Asset: {fileID: 21300000, guid: 5be804095c673eb8de8ba3cf1062987f, type: 2}
+  - Path: ItemIcon/Materials/item_43015
+    Asset: {fileID: 21300000, guid: a63f9cec5db622691173926ffa9cc218, type: 2}
+  - Path: ItemIcon/Materials/item_43016
+    Asset: {fileID: 21300000, guid: e8956ed69be4227691d31c925b43a593, type: 2}
+  - Path: ItemIcon/Materials/item_43017
+    Asset: {fileID: 21300000, guid: aabeed6d803e180da53cb07270e349d0, type: 2}
+  - Path: ItemIcon/Materials/item_43018
+    Asset: {fileID: 21300000, guid: d1812d1c55896997b197a8006eaa8399, type: 2}
+  - Path: ItemIcon/Materials/item_43019
+    Asset: {fileID: 21300000, guid: e3801dfacf6ad2723b366952efc82245, type: 2}
+  - Path: ItemIcon/Materials/item_43020
+    Asset: {fileID: 21300000, guid: 7428ba3649e3f76195607e212b127d0a, type: 2}
+  - Path: ItemIcon/Materials/item_43021
+    Asset: {fileID: 21300000, guid: 2d6b3f8339f60855493d6453ba4b6bc5, type: 2}
+  - Path: ItemIcon/Materials/item_43022
+    Asset: {fileID: 21300000, guid: 845052ba7f0b60671242da47bc1e6a21, type: 2}
+  - Path: ItemIcon/Materials/item_43023
+    Asset: {fileID: 21300000, guid: 449ab9dd926ee07496230692213a9489, type: 2}
+  - Path: ItemIcon/Materials/item_43024
+    Asset: {fileID: 21300000, guid: e4eae415d133dad8c053db2996d3537f, type: 2}
+  - Path: ItemIcon/Materials/item_43025
+    Asset: {fileID: 21300000, guid: 4695046b88a28dee71e783ff394a1faf, type: 2}
+  - Path: ItemIcon/Materials/item_43026
+    Asset: {fileID: 21300000, guid: bc6016759c724c7b91ecdc247966cfe8, type: 2}
+  - Path: ItemIcon/Materials/item_43027
+    Asset: {fileID: 21300000, guid: b5d6f301352f8bf3a777b4c26ab9a52c, type: 2}
+  - Path: ItemIcon/Materials/item_43028
+    Asset: {fileID: 21300000, guid: 775d7fcbac54ecf3048bcafef493af9b, type: 2}
+  - Path: ItemIcon/Materials/item_43029
+    Asset: {fileID: 21300000, guid: ef5d02a5b952582d665a6a8f4f240513, type: 2}
+  - Path: ItemIcon/Materials/item_43030
+    Asset: {fileID: 21300000, guid: a0212fce500e92d10eb23c2f18baf4df, type: 2}
+  - Path: ItemIcon/Materials/item_43031
+    Asset: {fileID: 21300000, guid: d03a4dd8d4c9acbc59a8a827b1394f4b, type: 2}
+  - Path: ItemIcon/Materials/item_43032
+    Asset: {fileID: 21300000, guid: 8165186148e397b67d6e873a051aabeb, type: 2}
+  - Path: ItemIcon/Materials/item_43033
+    Asset: {fileID: 21300000, guid: 982b8639b7f467af145c11540d1ad88a, type: 2}
+  - Path: ItemIcon/Materials/item_43034
+    Asset: {fileID: 21300000, guid: 98351ecf41f9a0533fc1c5066d9d1053, type: 2}
+  - Path: ItemIcon/Materials/item_43035
+    Asset: {fileID: 21300000, guid: 7cbec9998d5f5b3feef8ceb3921e2bc9, type: 2}
+  - Path: ItemIcon/Materials/item_43036
+    Asset: {fileID: 21300000, guid: 051c8ad1dd85f6d706e5df179dfc2b7e, type: 2}
+  - Path: ItemIcon/Materials/item_43037
+    Asset: {fileID: 21300000, guid: 86f03c186182da37c9d07d9972deac36, type: 2}
+  - Path: ItemIcon/Materials/item_43038
+    Asset: {fileID: 21300000, guid: cd982171ec77f92fcfdd95818dad898a, type: 2}
+  - Path: ItemIcon/Materials/item_43039
+    Asset: {fileID: 21300000, guid: 89f65c8494ca366e547080cf18d8cf4a, type: 2}
+  - Path: ItemIcon/Materials/item_43040
+    Asset: {fileID: 21300000, guid: 30dd7545f0211c539b0aa9f6a96d2937, type: 2}
+  - Path: ItemIcon/Materials/item_43041
+    Asset: {fileID: 21300000, guid: b1c4cada1a14e0e3ecb60a434bc03981, type: 2}
+  - Path: ItemIcon/Materials/item_43042
+    Asset: {fileID: 21300000, guid: 497d2fb11fe7d9738a2fdd1e1c969541, type: 2}
+  - Path: ItemIcon/Materials/item_43043
+    Asset: {fileID: 21300000, guid: 15c36a01b0a6989d7e4fff56b3e6ab8e, type: 2}
+  - Path: ItemIcon/Materials/item_43044
+    Asset: {fileID: 21300000, guid: 917f216386a5da63456f1c3e129e6cfe, type: 2}
+  - Path: ItemIcon/Materials/item_43045
+    Asset: {fileID: 21300000, guid: 9ef51eb337a4ebf2b17f655c9be04c4d, type: 2}
+  - Path: ItemIcon/Materials/item_43046
+    Asset: {fileID: 21300000, guid: 9246db04114430485cd598b17ff8821a, type: 2}
+  - Path: ItemIcon/Materials/item_43047
+    Asset: {fileID: 21300000, guid: ea7deba66dd21569337ae1b12ef621cd, type: 2}
+  - Path: ItemIcon/Materials/item_43048
+    Asset: {fileID: 21300000, guid: dec53a901e1c7ac2f3b1e5741be316cf, type: 2}
+  - Path: ItemIcon/Materials/item_43049
+    Asset: {fileID: 21300000, guid: 5fcdcad114801d62b700251354ae6119, type: 2}
+  - Path: ItemIcon/Materials/item_43050
+    Asset: {fileID: 21300000, guid: f49faf274431e9d50fd21d22f293db95, type: 2}
+  - Path: ItemIcon/Materials/item_43051
+    Asset: {fileID: 21300000, guid: 67bf206e485d9e3328cfb01e52a1bff1, type: 2}
+  - Path: ItemIcon/Materials/item_43052
+    Asset: {fileID: 21300000, guid: 61d5194f6050ab572052b555ef7cab03, type: 2}
+  - Path: ItemIcon/Materials/item_43053
+    Asset: {fileID: 21300000, guid: 7172c1a50cef427c8f711ba911dce3af, type: 2}
+  - Path: ItemIcon/Materials/item_43054
+    Asset: {fileID: 21300000, guid: 557ea9db3c42e37840b400ef9d1c75c1, type: 2}
+  - Path: ItemIcon/Materials/item_43055
+    Asset: {fileID: 21300000, guid: dd15620e652f7b82faa4be2956fef109, type: 2}
+  - Path: ItemIcon/Materials/item_43056
+    Asset: {fileID: 21300000, guid: f2237e9c5ffd417fb6233f942b038859, type: 2}
+  - Path: ItemIcon/Materials/item_43057
+    Asset: {fileID: 21300000, guid: 8f03341efe564b6df8b86b32e758e453, type: 2}
+  - Path: ItemIcon/Materials/item_43058
+    Asset: {fileID: 21300000, guid: 47355d4d15362130acc72b398a107d01, type: 2}
+  - Path: ItemIcon/Materials/item_43059
+    Asset: {fileID: 21300000, guid: f5341715c24a2fe71bc72f6f3d4eb371, type: 2}
+  - Path: ItemIcon/Materials/item_43060
+    Asset: {fileID: 21300000, guid: d0693f66dffaa3ff01b12729e922420f, type: 2}
+  - Path: ItemIcon/Materials/item_43061
+    Asset: {fileID: 21300000, guid: 1319ec0d5bbffcd6850389eadc5c8010, type: 2}
+  - Path: ItemIcon/Materials/item_43062
+    Asset: {fileID: 21300000, guid: 775109fd2652b8269b5c2f3a835a5601, type: 2}
+  - Path: ItemIcon/Materials/item_43063
+    Asset: {fileID: 21300000, guid: be125ec142f0aa3917541232b6f2b55b, type: 2}
+  - Path: ItemIcon/Materials/item_43064
+    Asset: {fileID: 21300000, guid: 83ce0d7094c65be2554aef1d842c5627, type: 2}
+  - Path: ItemIcon/Materials/item_43065
+    Asset: {fileID: 21300000, guid: 04618fcebb80d201ff45955dc153bb1c, type: 2}
+  - Path: ItemIcon/Materials/item_43066
+    Asset: {fileID: 21300000, guid: 31fb9b850b2071e1a7dba8bd2cc3f51a, type: 2}
+  - Path: ItemIcon/Materials/item_43067
+    Asset: {fileID: 21300000, guid: 1c4b2d4d8b9b5d8431c99bb0448165d2, type: 2}
+  - Path: ItemIcon/Materials/item_43068
+    Asset: {fileID: 21300000, guid: 735266f9ec396660ca2e63646df70244, type: 2}
+  - Path: ItemIcon/Materials/item_43069
+    Asset: {fileID: 21300000, guid: eea8ccaa63caea337e4a6789a02b324d, type: 2}
+  - Path: ItemIcon/Materials/item_43070
+    Asset: {fileID: 21300000, guid: e6fe5ebc7fbb28730cf8ebc122ee243a, type: 2}
+  - Path: ItemIcon/Materials/item_43071
+    Asset: {fileID: 21300000, guid: c036c744548f02c57fb56cabe3d2dc39, type: 2}
+  - Path: ItemIcon/Materials/item_43072
+    Asset: {fileID: 21300000, guid: 698aed1190d6bcf63d3bd87411a38ba1, type: 2}
+  - Path: ItemIcon/Materials/item_43073
+    Asset: {fileID: 21300000, guid: 3cfaebcda8ed1e68a751f7d7ab464267, type: 2}
+  - Path: ItemIcon/Materials/item_43074
+    Asset: {fileID: 21300000, guid: 2c19e2d45e2e0a551c58e59ee39dcbc9, type: 2}
+  - Path: ItemIcon/Materials/item_43075
+    Asset: {fileID: 21300000, guid: 7b626f19a9828a2ca9e1ab3e1b09a836, type: 2}
+  - Path: ItemIcon/Materials/item_43076
+    Asset: {fileID: 21300000, guid: 89b28f9e0b2f5879d83ef7faaaf70479, type: 2}
+  - Path: ItemIcon/Materials/item_43077
+    Asset: {fileID: 21300000, guid: 6db6118114eb877d9d3e2cd0248bcd5b, type: 2}
+  - Path: ItemIcon/Materials/item_43078
+    Asset: {fileID: 21300000, guid: c714443958afa8564b0a7a1b2c4edba7, type: 2}
+  - Path: ItemIcon/Materials/item_43079
+    Asset: {fileID: 21300000, guid: 983044e082d3ee2e441cfe1933621e23, type: 2}
+  - Path: ItemIcon/Materials/item_43080
+    Asset: {fileID: 21300000, guid: 9e2d71ee816ecfb893a20097c4589a55, type: 2}
+  - Path: ItemIcon/Materials/item_43081
+    Asset: {fileID: 21300000, guid: 759308797d2b818aacaf197b137af7ec, type: 2}
+  - Path: ItemIcon/Materials/item_43082
+    Asset: {fileID: 21300000, guid: 2120a7c03f3211f8472cfe3ad5d51854, type: 2}
+  - Path: ItemIcon/Materials/item_43083
+    Asset: {fileID: 21300000, guid: e7bbfd1a89ba7303954aa3c77bd5453b, type: 2}
+  - Path: ItemIcon/Materials/item_43084
+    Asset: {fileID: 21300000, guid: e36da6e8a3ab89d98fe41a2dc02c5396, type: 2}
+  - Path: ItemIcon/Materials/item_43085
+    Asset: {fileID: 21300000, guid: f7e5b75fb85c72916b79fb1edc18f0e8, type: 2}
+  - Path: ItemIcon/Materials/item_43086
+    Asset: {fileID: 21300000, guid: e5f0b1925cd3345aec83b63e9ad3ba44, type: 2}
+  - Path: ItemIcon/Materials/item_43087
+    Asset: {fileID: 21300000, guid: 32ba9daabe965f0cee4d16611fa41450, type: 2}
+  - Path: ItemIcon/Materials/item_43088
+    Asset: {fileID: 21300000, guid: 8a7093c08adbc1daa768a4682f3355d9, type: 2}
+  - Path: ItemIcon/Materials/item_43089
+    Asset: {fileID: 21300000, guid: c102ccfefb0a51d8719db692f892f25d, type: 2}
+  - Path: ItemIcon/Materials/item_43090
+    Asset: {fileID: 21300000, guid: 91499fc3ad151bf6bae4d7367a560179, type: 2}
+  - Path: ItemIcon/Materials/item_43091
+    Asset: {fileID: 21300000, guid: f5f862960df7a5ade1c833f145d2fe7f, type: 2}
+  - Path: ItemIcon/Materials/item_8000
+    Asset: {fileID: 21300000, guid: 2c6922ec1acc04f465923ab7578880fa, type: 2}
+  - Path: ItemIcon/Materials/item_8002
+    Asset: {fileID: 21300000, guid: 934bc937b875028e40c32acc692eec80, type: 2}
+  - Path: ItemIcon/Materials/item_8101
+    Asset: {fileID: 21300000, guid: 830fa2f2e2378f65c20ecaef7644c449, type: 2}
+  - Path: ItemIcon/Materials/item_8102
+    Asset: {fileID: 21300000, guid: 67e0ff3860013df8b64460cbacbfe929, type: 2}
+  - Path: ItemIcon/Materials/item_8104
+    Asset: {fileID: 21300000, guid: cdf1283329d1ff45dba4c7936a1cbac4, type: 2}
+  - Path: ItemIcon/Materials/item_8105
+    Asset: {fileID: 21300000, guid: 7042850a2d2d9dd7953cf6f537185517, type: 2}
+  - Path: ItemIcon/Materials/item_8106
+    Asset: {fileID: 21300000, guid: 8025ffb95f556dad97658cdc364d3238, type: 2}
+  - Path: ItemIcon/Materials/item_8107
+    Asset: {fileID: 21300000, guid: b94562ffd2e62a8c511076b00c6d461e, type: 2}
+  - Path: ItemIcon/Materials/item_8108
+    Asset: {fileID: 21300000, guid: 056126fbb4ea961aee430953e1d42b77, type: 2}
+  - Path: ItemIcon/Materials/item_8109
+    Asset: {fileID: 21300000, guid: 225f468a56124bb864847b7e0e923417, type: 2}
+  - Path: UI/World/building_tower_ball
+    Asset: {fileID: 21300000, guid: dd0f654551c5ea5ad75a7ee86dc90862, type: 2}
+  - Path: WorldStageIconhead/10408_IconHead
+    Asset: {fileID: 1709254077376921, guid: 987af5fa926ea42bad75d8d62782ed9a, type: 3}
+  - Path: WorldStageIconhead/10409_IconHead
+    Asset: {fileID: 1709254077376921, guid: 6c228d7aada4cd1048d46b4534c99884, type: 3}
+  - Path: WorldStageIconhead/10410_IconHead
+    Asset: {fileID: 1709254077376921, guid: 5185c8fb99dbeafeba0cbd8f1184d8af, type: 3}
+  - Path: WorldStageIconhead/5101_IconHead
+    Asset: {fileID: 1709254077376921, guid: fc80a18192d7524805c31ec594da5797, type: 3}
+  - Path: WorldStageIconhead/6000_11_IconHead
+    Asset: {fileID: 1709254077376921, guid: 4d078a234c7832d5cb5be873935b6251, type: 3}
+  - Path: WorldStageIconhead/6000_12_IconHead
+    Asset: {fileID: 1709254077376921, guid: ee3feb43f34f55082e07af7fbc42e16d, type: 3}
+  - Path: WorldStageIconhead/6000_13_IconHead
+    Asset: {fileID: 1709254077376921, guid: 8bfd320b91c49b51a03a8d4ccac8f1c2, type: 3}
+  - Path: WorldStageIconhead/6000_14_IconHead
+    Asset: {fileID: 1709254077376921, guid: e26e50078ec90ef8e42bdb64af4e0b2c, type: 3}
+  - Path: WorldStageIconhead/6001_IconHead
+    Asset: {fileID: 1709254077376921, guid: 8176c7cb51ae4ceecb2ec5bdfe9c3a28, type: 3}
+  - Path: WorldStageIconhead/6002_12_IconHead
+    Asset: {fileID: 1709254077376921, guid: d922e47deb81857e2c22fe8693748f3a, type: 3}
+  - Path: WorldStageIconhead/6002_13_IconHead
+    Asset: {fileID: 1709254077376921, guid: 0eeb39a1fbb71f5d7bbced852c1b7a55, type: 3}
+  - Path: WorldStageIconhead/6003_IconHead
+    Asset: {fileID: 1709254077376921, guid: ac062a0a176be8be1559e27bb4581dcb, type: 3}
+  - Path: WorldStageIconhead/6010_11_IconHead
+    Asset: {fileID: 1709254077376921, guid: 49c231f7a40a2bc1b0a039ae1f9ef08c, type: 3}
+  - Path: WorldStageIconhead/6011_11_IconHead
+    Asset: {fileID: 1709254077376921, guid: feac13f1340e765981d968ffad51ba0d, type: 3}
+  - Path: WorldStageIconhead/6015_11_IconHead
+    Asset: {fileID: 1709254077376921, guid: 33122d8f5d765f0540406e9f9e73dd0d, type: 3}
+  - Path: WorldStageIconhead/6019_IconHead
+    Asset: {fileID: 1709254077376921, guid: aa09b4dc9d5d1cc98172f8d491a34912, type: 3}
+  - Path: WorldStageIconhead/6024_IconHead
+    Asset: {fileID: 1709254077376921, guid: 9a6382d33a8e4768e2833789d4ebc6cb, type: 3}
+  - Path: WorldStageIconhead/6025_IconHead
+    Asset: {fileID: 1709254077376921, guid: 4e11cde7f662899be338bdd6bb6556cf, type: 3}
+  - Path: WorldStageIconhead/6027_IconHead
+    Asset: {fileID: 1709254077376921, guid: a281274b870b6dc35fe45f08d23b90bb, type: 3}
+  - Path: WorldStageIconhead/6030_IconHead
+    Asset: {fileID: 1709254077376921, guid: 9b8efe15cdd0f946bac6927abcf2fbaa, type: 3}
+  - Path: WorldStageIconhead/6101_IconHead
+    Asset: {fileID: 1709254077376921, guid: 643f5e6fe80699ed79a71de910b93758, type: 3}
+  - Path: WorldStageIconhead/6103_IconHead
+    Asset: {fileID: 1709254077376921, guid: 90ce172a9a9c81105462a9f86d41e77d, type: 3}
+  - Path: WorldStageIconhead/6104_IconHead
+    Asset: {fileID: 1709254077376921, guid: d77f7e33810a5124002b219ef4c650c8, type: 3}
+  - Path: WorldStageIconhead/6105_IconHead
+    Asset: {fileID: 1709254077376921, guid: fdfc2f245c3e587c4a9283055e03c9a3, type: 3}
+  - Path: WorldStageIconhead/6106_IconHead
+    Asset: {fileID: 1709254077376921, guid: f164dd6f077069041af280bdfa900805, type: 3}
+  - Path: WorldStageIconhead/6107_IconHead
+    Asset: {fileID: 1709254077376921, guid: 5cff61fa973fa198609eaf5444b462b5, type: 3}
+  - Path: WorldStageIconhead/6108_IconHead
+    Asset: {fileID: 1709254077376921, guid: 69c7fed8e7edf98c1613bdef06119997, type: 3}
+  - Path: WorldStageIconhead/6109_IconHead
+    Asset: {fileID: 1709254077376921, guid: 5943ecb13a93b994f1453a3853ef3fd4, type: 3}
+  - Path: WorldStageIconhead/6110_IconHead
+    Asset: {fileID: 1709254077376921, guid: eac574dbf705e9b21ed329191673cfff, type: 3}
+  - Path: WorldStageIconhead/6112_IconHead
+    Asset: {fileID: 1709254077376921, guid: a85d050d1d4b003c813bd2bf803fb83d, type: 3}
+  - Path: WorldStageIconhead/6150_IconHead
+    Asset: {fileID: 1709254077376921, guid: de2626498b106856286fbb6ac4167664, type: 3}
+  - Path: WorldStageIconhead/6154_IconHead
+    Asset: {fileID: 1709254077376921, guid: f4d21e2e64a3294893a40f95c34c9f63, type: 3}
+  - Path: WorldStageIconhead/6301_IconHead
+    Asset: {fileID: 1709254077376921, guid: 5d8c260e80a08e29898b1f38849f5584, type: 3}
+  - Path: WorldStageIconhead/6302_IconHead
+    Asset: {fileID: 1709254077376921, guid: 192852ba2c546d38fe85a1f31a8e6bf1, type: 3}
+  - Path: WorldStageIconhead/6303_IconHead
+    Asset: {fileID: 1709254077376921, guid: 52443b249c9d26919e703cbb39b0c14f, type: 3}
+  - Path: WorldStageIconhead/6304_IconHead
+    Asset: {fileID: 1709254077376921, guid: f628d6149fc59ce87513f9d0711e460c, type: 3}
+  - Path: WorldStageIconhead/6560_IconHead
+    Asset: {fileID: 1709254077376921, guid: 1f7c5076e97ca06d681a96e8940cb06c, type: 3}
+  - Path: WorldStageIconhead/6561_IconHead
+    Asset: {fileID: 1709254077376921, guid: 836021fbba6cb5f58faa224fe9964c1c, type: 3}
+  - Path: WorldStageIconhead/6562_IconHead
+    Asset: {fileID: 1709254077376921, guid: 8d172ecbf9f22140d436740753b22f2c, type: 3}
+  - Path: WorldStageIconhead/6563_IconHead
+    Asset: {fileID: 1709254077376921, guid: 663c413e50fc7ba4188357e9020c1450, type: 3}
+  - Path: WorldStageIconhead/6564_IconHead
+    Asset: {fileID: 1709254077376921, guid: 018519e01a996dff4e8027c33f70b164, type: 3}
+  - Path: WorldStageIconhead/6570_IconHead
+    Asset: {fileID: 1709254077376921, guid: 0c80f99c391942cd55cf673decfa35d5, type: 3}
+  - Path: WorldStageIconhead/6571_IconHead
+    Asset: {fileID: 1709254077376921, guid: 94d56c210dedfed4706f599b06abfa6b, type: 3}
+  - Path: WorldStageIconhead/6572_IconHead
+    Asset: {fileID: 1709254077376921, guid: 1824e1f33d0c04624a3f84136bb417be, type: 3}
+  - Path: WorldStageIconhead/6573_IconHead
+    Asset: {fileID: 1709254077376921, guid: 8090a636c17d144978553da30d41f61a, type: 3}
+  - Path: WorldStageIconhead/6574_IconHead
+    Asset: {fileID: 1709254077376921, guid: 1167e3090a48dcdfaeb88a8dce0f8933, type: 3}
+  - Path: WorldStageIconhead/6575_IconHead
+    Asset: {fileID: 1709254077376921, guid: 4a7e390e865676244e1f9869752c1e42, type: 3}
+  - Path: WorldStageIconhead/6620_IconHead
+    Asset: {fileID: 1709254077376921, guid: b9d87562e718bd8d8ba2d0ed7a82723a, type: 3}
+  - Path: WorldStageIconhead/6690_IconHead
+    Asset: {fileID: 1709254077376921, guid: 02dee4288148e63c6b1f97be9f86aed1, type: 3}
+  - Path: WorldStageIconhead/6691_IconHead
+    Asset: {fileID: 1709254077376921, guid: 957992cd1a4624f7bd60d87e9890890a, type: 3}
+  - Path: WorldStageIconhead/6692_IconHead
+    Asset: {fileID: 1709254077376921, guid: f97ed51b38a1d320fd501ea366a8e9a0, type: 3}
+  - Path: WorldStageIconhead/6693_IconHead
+    Asset: {fileID: 1709254077376921, guid: 939bf20783ac8e6fc7fa15b7fead0aee, type: 3}
+  - Path: WorldStageIconhead/8006_IconHead
+    Asset: {fileID: 1709254077376921, guid: 404af4350fe32857e21c8f5a2c4a7601, type: 3}
+  - Path: WorldStageIconhead/8012_IconHead
+    Asset: {fileID: 1709254077376921, guid: 9789531cedc18d18e1e6ebd3c4da7b14, type: 3}
+  - Path: WorldStageIconhead/8022_IconHead
+    Asset: {fileID: 1709254077376921, guid: a0c83492ae7a9c04678e9d83747841c0, type: 3}
+  - Path: WorldStageIconhead/8024_IconHead
+    Asset: {fileID: 1709254077376921, guid: 060be2209020790c8794e231de452e3d, type: 3}
+  - Path: WorldStageIconhead/8027_IconHead
+    Asset: {fileID: 1709254077376921, guid: fe78d5bc2c289332c6beb81170c108ff, type: 3}
+  - Path: WorldStageIconhead/8031_IconHead
+    Asset: {fileID: 1709254077376921, guid: aaee6984dee2282975003c6fb6d9b766, type: 3}
+  - Path: WorldStageIconhead/8032_IconHead
+    Asset: {fileID: 1709254077376921, guid: bf3b8aae2647e76276eb916f98ac66ac, type: 3}
+  - Path: WorldStageIconhead/8034_IconHead
+    Asset: {fileID: 1709254077376921, guid: f6d13af917ad497fe480ddf570903b09, type: 3}
+  - Path: WorldStageIconhead/8036_IconHead
+    Asset: {fileID: 1709254077376921, guid: 1108e8bff0c6dc0bb757482b55cf946f, type: 3}
+  - Path: WorldStageIconhead/8037_IconHead
+    Asset: {fileID: 1709254077376921, guid: 8a3052d9593de4b5c58d9458204a22e7, type: 3}
+  - Path: WorldStageIconhead/8041_IconHead
+    Asset: {fileID: 1709254077376921, guid: d1eb561ffb13ae1371f9cbc71ff2ae6b, type: 3}
+  - Path: WorldStageIconhead/8042_IconHead
+    Asset: {fileID: 1709254077376921, guid: d2a94d80c54d9a9e176bb6ce4b30ad27, type: 3}
+  - Path: WorldStageIconhead/8044_IconHead
+    Asset: {fileID: 1709254077376921, guid: 305b39a9ecc97e858586abe6eb1a7916, type: 3}
+  - Path: WorldStageIconhead/8046_IconHead
+    Asset: {fileID: 1709254077376921, guid: 26bf0ea617dbe509ba7215cae6058ffb, type: 3}
+  - Path: WorldStageIconhead/8047_IconHead
+    Asset: {fileID: 1709254077376921, guid: 716a51dccfa19edc92e139417eba56ce, type: 3}
+  - Path: WorldStageIconhead/8051_IconHead
+    Asset: {fileID: 1709254077376921, guid: d92043ac64505bbf58e7217ff3f29607, type: 3}
+  - Path: WorldStageIconhead/8052_IconHead
+    Asset: {fileID: 1709254077376921, guid: e9e440c69b555ac12cc9199062e1a185, type: 3}
+  - Path: WorldStageIconhead/8054_IconHead
+    Asset: {fileID: 1709254077376921, guid: 307585bfb5fdfc842559624483d40de6, type: 3}
+  - Path: WorldStageIconhead/8056_IconHead
+    Asset: {fileID: 1709254077376921, guid: 97db8f54626fa4c975dab5d3834b6bb7, type: 3}
+  - Path: WorldStageIconhead/8057_IconHead
+    Asset: {fileID: 1709254077376921, guid: a864ca12ce08d30d7254dcfad83bfa8c, type: 3}
+  - Path: WorldStageIconhead/8061_IconHead
+    Asset: {fileID: 1709254077376921, guid: b12e8c239bcdb35d0a191b839de674ca, type: 3}
+  - Path: WorldStageIconhead/8062_IconHead
+    Asset: {fileID: 1709254077376921, guid: 1746b98b70635d60539f48d65b8e9d38, type: 3}
+  - Path: WorldStageIconhead/8064_IconHead
+    Asset: {fileID: 1709254077376921, guid: 0f10a432a7298d936fd21a27fe1f8f3b, type: 3}
+  - Path: WorldStageIconhead/8066_IconHead
+    Asset: {fileID: 1709254077376921, guid: f69ed6d658a79acdc1db03ae446c810a, type: 3}
+  - Path: WorldStageIconhead/8067_IconHead
+    Asset: {fileID: 1709254077376921, guid: 39224fd342141b8e59ea624210c8e7bf, type: 3}
+  - Path: WorldStageIconhead/8200_IconHead
+    Asset: {fileID: 1709254077376921, guid: 2c9792647d0d0fce2f3498cbdc13bd7c, type: 3}
+  - Path: WorldStageIconhead/8201_IconHead
+    Asset: {fileID: 1709254077376921, guid: cba5a165282994c4559428afcf79ebf0, type: 3}
+  - Path: WorldStageIconhead/8202_IconHead
+    Asset: {fileID: 1709254077376921, guid: f050b03567136a5c96a7010e3d949c09, type: 3}
+  - Path: WorldStageIconhead/8203_IconHead
+    Asset: {fileID: 1709254077376921, guid: 3defc184ec317dec560d59b911ce3149, type: 3}
+  - Path: WorldStageIconhead/8205_IconHead
+    Asset: {fileID: 1709254077376921, guid: eb1fb88ec103b264a863b1509df2d05b, type: 3}
+  - Path: WorldStageIconhead/8206_IconHead
+    Asset: {fileID: 1709254077376921, guid: 4c2282211da46ad08b2ae01fcb5fa907, type: 3}
+  - Path: WorldStageIconhead/8207_IconHead
+    Asset: {fileID: 1709254077376921, guid: ac867b161aa14fbf6fdc93dc995e67ca, type: 3}
+  - Path: WorldStageIconhead/8240_IconHead
+    Asset: {fileID: 1709254077376921, guid: 927889a039fee6640e5a9d39b6b2c5f9, type: 3}
+  - Path: WorldStageIconhead/8300_IconHead
+    Asset: {fileID: 1709254077376921, guid: 4cc9cf270f864432fa74c55c6fe45ca3, type: 3}
+  - Path: WorldStageIconhead/8305_IconHead
+    Asset: {fileID: 1709254077376921, guid: 8364523b1778d1dab240e180f2c2448d, type: 3}
+  - Path: WorldStageIconhead/8310_IconHead
+    Asset: {fileID: 1709254077376921, guid: 3bc67000f8e4c2afc98c76128ff8d1b2, type: 3}
+  - Path: WorldStageIconhead/8311_IconHead
+    Asset: {fileID: 1709254077376921, guid: 899ca5bbaa6cbbbdb4c422a0ace0bfb3, type: 3}
+  - Path: WorldStageIconhead/8340_IconHead
+    Asset: {fileID: 1709254077376921, guid: 5d1c151970097c3d7a5fe710a27ba502, type: 3}
+  - Path: WorldStageIconhead/8341_IconHead
+    Asset: {fileID: 1709254077376921, guid: 0d2d2f1d8529ec13802b56148dbc1ab0, type: 3}
+  - Path: WorldStageIconhead/8350_IconHead
+    Asset: {fileID: 1709254077376921, guid: ad781ebfcb52a1cba682ba1e0fd8ea66, type: 3}
+  - Path: WorldStageIconhead/8351_IconHead
+    Asset: {fileID: 1709254077376921, guid: e5edb03967541d7f252f39f838fc036d, type: 3}
+  - Path: WorldStageIconhead/8404_IconHead
+    Asset: {fileID: 1709254077376921, guid: 948f02a9d49d97791513aabe69baddad, type: 3}
+  - Path: WorldStageIconhead/8406_IconHead
+    Asset: {fileID: 1709254077376921, guid: c87088cf9113be6f982f7bee3939941f, type: 3}
+  - Path: WorldStageIconhead/8407_IconHead
+    Asset: {fileID: 1709254077376921, guid: d5d6045fb67dbf76c1df865512b54b32, type: 3}
+  - Path: WorldStageIconhead/8408_IconHead
+    Asset: {fileID: 1709254077376921, guid: 6f6ece9410306fb9cb3d4f3662ac0f1a, type: 3}
+  - Path: WorldStageIconhead/8409_IconHead
+    Asset: {fileID: 1709254077376921, guid: 2b3f105412031c6b9843f14a4a61b993, type: 3}
+  - Path: WorldStageIconhead/8411_IconHead
+    Asset: {fileID: 1709254077376921, guid: 2059ef401915529bb7c37a5e2a9f7c0a, type: 3}
+  - Path: WorldStageIconhead/8417_IconHead
+    Asset: {fileID: 1709254077376921, guid: c0d1df9376cbf2672a7652f8dcc92f8c, type: 3}
+  - Path: WorldStageIconhead/8421_IconHead
+    Asset: {fileID: 1709254077376921, guid: a1d48868c4479efd3e2b70c753006fe1, type: 3}
+  - Path: WorldStageIconhead/8422_IconHead
+    Asset: {fileID: 1709254077376921, guid: b71693412626f5ee0bf92db767cf5082, type: 3}
+  - Path: WorldStageIconhead/8423_IconHead
+    Asset: {fileID: 1709254077376921, guid: f5056028a3d04cc1485a0a800851705a, type: 3}
+  - Path: WorldStageIconhead/8424_IconHead
+    Asset: {fileID: 1709254077376921, guid: 266344cc38983cfea8430115fb7cdfeb, type: 3}
+  - Path: WorldStageIconhead/8427_IconHead
+    Asset: {fileID: 1709254077376921, guid: bf351fb1c9fe88cb200c4d77efe7bcda, type: 3}
+  - Path: WorldStageIconhead/8438_IconHead
+    Asset: {fileID: 1709254077376921, guid: 911a76649c5c85f97f46741c29ad3ed5, type: 3}
+  - Path: WorldStageIconhead/8439_IconHead
+    Asset: {fileID: 1709254077376921, guid: 63d75d114262c4f106486db61020913b, type: 3}
+  - Path: WorldStageIconhead/8440_IconHead
+    Asset: {fileID: 1709254077376921, guid: 506b1a734ed2530ee6a589566af90f07, type: 3}
+  - Path: WorldStageIconhead/8441_IconHead
+    Asset: {fileID: 1709254077376921, guid: 5a78461752fb6abf90df9b991f173db0, type: 3}
+  - Path: WorldStageIconhead/8442_IconHead
+    Asset: {fileID: 1709254077376921, guid: 410406273a6f3dfa7f7a8e4eb2a764f9, type: 3}
+  - Path: WorldStageIconhead/8448_IconHead
+    Asset: {fileID: 1709254077376921, guid: 62425c27a1273f1bdcdc693b4acfba25, type: 3}
+  - Path: WorldStageIconhead/8449_IconHead
+    Asset: {fileID: 1709254077376921, guid: 8d6f25249e9720119060cc7c493ad3f1, type: 3}
+  - Path: WorldStageIconhead/8450_IconHead
+    Asset: {fileID: 1709254077376921, guid: fbed4a55f4b91fb89f2cec81c6ccd789, type: 3}
+  - Path: WorldStageIconhead/8451_IconHead
+    Asset: {fileID: 1709254077376921, guid: c12f99986fc80d2e6d4456e20c70be92, type: 3}
+  - Path: WorldStageIconhead/8452_IconHead
+    Asset: {fileID: 1709254077376921, guid: fd3024d642604c154b3c8779dd2b7247, type: 3}
+  - Path: WorldStageIconhead/8453_IconHead
+    Asset: {fileID: 1709254077376921, guid: 11c096b50c813ede3b3d74e60c79c356, type: 3}
+  - Path: WorldStageIconhead/8455_IconHead
+    Asset: {fileID: 1709254077376921, guid: 34bbeb04bbd2672211fd9756419f4b41, type: 3}
+  - Path: WorldStageIconhead/8610_12_IconHead
+    Asset: {fileID: 1709254077376921, guid: 894eee216e2a06bf19497d47bd6ecfe9, type: 3}
+  - Path: WorldStageIconhead/8610_14_IconHead
+    Asset: {fileID: 1709254077376921, guid: 83777f30ed0b9f877cde0e7fd9c98560, type: 3}
+  - Path: WorldStageIconhead/8620_11_IconHead
+    Asset: {fileID: 1709254077376921, guid: e37eed4bcf94463fc11f50d68f025ab6, type: 3}
+  - Path: WorldStageIconhead/8620_12_IconHead
+    Asset: {fileID: 1709254077376921, guid: 1d2800a6763a14df847763a9196909c2, type: 3}
+  - Path: WorldStageIconhead/8620_14_IconHead
+    Asset: {fileID: 1709254077376921, guid: 7da59a1993ab317ec03257582f2819aa, type: 3}
+  - Path: WorldStageIconhead/8621_12_IconHead
+    Asset: {fileID: 1709254077376921, guid: 9a933ae52b1f4373b5571ba2dda17f1d, type: 3}
+  - Path: WorldStageIconhead/8621_14_Bronze_IconHead
+    Asset: {fileID: 1709254077376921, guid: ce9ef601f019e7e75f929bd2b113898d, type: 3}
+  - Path: WorldStageIconhead/8621_14_IconHead
+    Asset: {fileID: 1709254077376921, guid: 6b6738ad7a2bbff7466fe12752e2b6ec, type: 3}
+  - Path: WorldStageIconhead/8622_11_IconHead
+    Asset: {fileID: 1709254077376921, guid: 0e8be85a9ff296883f7685cbc7f3ce83, type: 3}
+  - Path: WorldStageIconhead/8622_12_IconHead
+    Asset: {fileID: 1709254077376921, guid: 136f77ea4e405b08796a446d2e594883, type: 3}
+  - Path: WorldStageIconhead/8622_13_IconHead
+    Asset: {fileID: 1709254077376921, guid: 1edd874bb8f9d1447eaaf4f7df5670c0, type: 3}
+  - Path: WorldStageIconhead/8622_14_IconHead
+    Asset: {fileID: 1709254077376921, guid: e353070fba7ac5e6713b49c4805d53f3, type: 3}
+  - Path: WorldStageIconhead/8623_11_IconHead
+    Asset: {fileID: 1709254077376921, guid: d30fc0538b028960c4d41691f56282d1, type: 3}
+  - Path: WorldStageIconhead/8624_11_IconHead
+    Asset: {fileID: 1709254077376921, guid: 7e612c031543efcb3d75d81ad4131c33, type: 3}
+  - Path: WorldStageIconhead/8625_11_IconHead
+    Asset: {fileID: 1709254077376921, guid: 25baac7da0b0a1353059633965b8d1fd, type: 3}
+  - Path: WorldStageIconhead/8626_11_IconHead
+    Asset: {fileID: 1709254077376921, guid: e1e3ae867cdf3d999f38a46e8ee1fdc1, type: 3}
+  - Path: WorldStageIconhead/8627_11_IconHead
+    Asset: {fileID: 1709254077376921, guid: c02cc9ec86832f995a8667ea496854a7, type: 3}
+  - Path: WorldStageIconhead/8628_IconHead
+    Asset: {fileID: 1709254077376921, guid: c8f755ba1858acfe01838839325d7af9, type: 3}
+  - Path: WorldStageIconhead/8629_IconHead
+    Asset: {fileID: 1709254077376921, guid: ebc80f9640966ef21c1d3a8199d63cd0, type: 3}
+  - Path: WorldStageIconhead/8630_IconHead
+    Asset: {fileID: 1709254077376921, guid: f28df634158b9508e7578ad789514ebc, type: 3}
+  - Path: WorldStageIconhead/8638_IconHead
+    Asset: {fileID: 1709254077376921, guid: 64d66b3e9488f47bdd184e36cbb1fee1, type: 3}
+  - Path: WorldStageIconhead/8640_IconHead
+    Asset: {fileID: 1709254077376921, guid: 0aeaf66d28a0353a207f9d5e04034192, type: 3}
+  - Path: WorldStageIconhead/8641_IconHead
+    Asset: {fileID: 1709254077376921, guid: 022482516ef9c107cf800ea080b0581e, type: 3}
+  Texts:
+  - {Key: AutoInteraction_Entity_FunctionDisable_Tip, Value: 存在目标物件功能维护中，无法自动采集该目标}
+  - {Key: autoInteraction_dialog_require_count_input_placeholder, Value: 输入需求数目}
+  - {Key: autoInteraction_dialog_title, Value: 托管}
+  - {Key: autoInteraction_dialog_touch_awardCount, Value: 预计采集数目}
+  - {Key: autoInteraction_dialog_use_estimate, Value: 预计体力消耗}
+  - {Key: autoInteraction_killMonster_count, Value: 击杀数量}
+  - {Key: autoInteraction_killMonster_target_desc, Value: 击杀数量：}
+  - {Key: autoInteraction_lack_of_tili, Value: 体力不足}
+  - {Key: autoInteraction_touchItem_count, Value: 预计采集次数}
+  - {Key: autoInteraction_touchItem_target_desc, Value: 当前数量：}
+  - {Key: common_format_args1, Value: '{0}'}
+  - {Key: common_format_args2, Value: '{0}/{1}'}
+  - {Key: host_end, Value: 结束托管}
+  - {Key: host_start, Value: 开始托管}
+  - {Key: ui_common_count_plus, Value: '{0}+'}
+  - {Key: ui_common_max, Value: 最大}
+  - {Key: ui_new_mark_text, Value: 新}
+  - {Key: ui_track_item_count, Value: '<color=#FF6161>{0}</color>/{1}'}
+  - {Key: ui_track_task_count, Value: '<color=#FF6161>{0}</color>/{1}'}
+  ItemIconPrefab: {fileID: 1709254077376921, guid: 6ad92342547e84fe1d55e5533d529365, type: 3}
+  SafeAreaPath: WorldCanvas/Content/Content
+  PaddingTop: 0.0
+  PaddingBottom: 0.0
+  DisableTopAdapt: 0
+  DisableBottomAdapt: 0
+  AutoTouchDialog: {fileID: 1709254077376921, guid: 1cc6a8428723c6ebfca5cee605a8daa1, type: 3}
+  AutoKillDialog: {fileID: 1709254077376921, guid: 2e7164b53014ec1d7b0a33a219561d39, type: 3}
+  AutoConfig: {fileID: 11400000, guid: 16fe8ce274d3dc9fc93ac680b1fe632b, type: 2}
+  AutoWindowMask: {fileID: 1866952383321605, guid: 3cbeae0f91934fe9d079929a0aca0b1d, type: 3}
+  Sounds:
+  - EventId: 3686182067
+    Clip: {fileID: 8300000, guid: 8ba3c48a1bb9e5f1229a73e525b5b3ec, type: 3}
+  - EventId: 3772241779
+    Clip: {fileID: 8300000, guid: 8281a9379ee2622f415b114e03dbc61f, type: 3}
+  InteractionTrackerConfig: {fileID: 11400000, guid: 5a5c13b97e4cca8ef1ff78f220b92459, type: 2}

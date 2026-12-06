@@ -6,8 +6,7 @@ using Zjcs.Official.StoryPlayableManager;
 namespace Zjcs.Offline.World.MainlineStoryPlayables
 {
     // A map-owned DI boundary around the original manager/center/FIFO pools.
-    // Custom pool creation uses the original factory overload and does not
-    // replace another map's global StoryPlayableInstantiation resolver.
+    // Custom pools and nested effect requests share this map's DI boundary.
     public sealed class MainlineStoryPlayableScope : MonoBehaviour, IStoryPlayableInstanceFactory, IDisposable
     {
         private MyPlayableCenter center;
@@ -15,6 +14,7 @@ namespace Zjcs.Offline.World.MainlineStoryPlayables
         private GameObject staging;
         private GAction lowMemory;
         private bool disposed;
+        private Func<Transform,IStoryPlayableInstanceFactory> previousFactory, resolver;
         public MyPlayableManager Manager => manager;
         public Action<GameObject> Inject { get; set; }
 
@@ -53,6 +53,13 @@ namespace Zjcs.Offline.World.MainlineStoryPlayables
                         return instance;
                     }, prefab.name)));
             Application.lowMemory += OnLowMemory;
+            previousFactory = StoryPlayableInstantiation.Resolve;
+            resolver = scope => {
+                var inherited = previousFactory?.Invoke(scope);
+                if (inherited != null) return inherited;
+                return !disposed && scope && (scope == transform || scope.IsChildOf(transform)) ? this : null;
+            };
+            StoryPlayableInstantiation.Resolve = resolver;
         }
 
         public GameObject Instantiate(GameObject prefab, Transform parent, bool worldPositionStays)
@@ -87,6 +94,7 @@ namespace Zjcs.Offline.World.MainlineStoryPlayables
                 if (slot) Destroy(slot.gameObject);
             }
             if (staging) Destroy(staging);
+            if (ReferenceEquals(StoryPlayableInstantiation.Resolve,resolver)) StoryPlayableInstantiation.Resolve = previousFactory;
             Inject = null;
             center = null;
         }

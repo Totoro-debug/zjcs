@@ -107,6 +107,9 @@ namespace Zjcs.Presentation.World
                 return SavePuzzleMutation(() => MoveAndSynchronize(point));
             }
 
+            public bool TransferPlayer(MapGridPoint point) =>
+                SavePuzzleMutation(() => host.navigation.SetAvatarPosition(point));
+
             private void MoveAndSynchronize(MapGridPoint point)
             {
                 MapGridPoint previous = host.navigation.currentGrid;
