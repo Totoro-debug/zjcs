@@ -67,6 +67,36 @@ namespace Zjcs {
         [DllImport("user32.dll", SetLastError = true)] static extern bool GetClientRect(IntPtr window, out Rect bounds);
         [DllImport("user32.dll", SetLastError = true)] static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
         [DllImport("user32.dll")] static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
+        [DllImport("kernel32.dll")] static extern uint GetCurrentThreadId();
+        [DllImport("user32.dll", SetLastError = true)] static extern IntPtr GetThreadDesktop(uint threadId);
+        [DllImport("user32.dll", SetLastError = true)] static extern IntPtr OpenInputDesktop(uint flags, bool inherit, uint access);
+        [DllImport("user32.dll", SetLastError = true)] static extern bool CloseDesktop(IntPtr desktop);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        static extern bool GetUserObjectInformation(IntPtr handle, int index, StringBuilder value, int bytes, out int needed);
+
+        static string DesktopName(IntPtr desktop) {
+            if (desktop == IntPtr.Zero) throw new Win32Exception(Marshal.GetLastWin32Error());
+            var name = new StringBuilder(256);
+            int needed;
+            if (!GetUserObjectInformation(desktop, 2, name, name.Capacity * 2, out needed))
+                throw new Win32Exception(Marshal.GetLastWin32Error());
+            return name.ToString();
+        }
+
+        public static void AssertNonInputDesktop() {
+            // WindowStyle.Hidden only affects initial display; Unity can later
+            // activate itself. A watcher started after launch cannot prevent it.
+            var input = OpenInputDesktop(0, false, 0x0001); // DESKTOP_READOBJECTS
+            if (input == IntPtr.Zero) throw new Win32Exception(Marshal.GetLastWin32Error());
+            try {
+                var current = DesktopName(GetThreadDesktop(GetCurrentThreadId()));
+                // The normal desktop remains unsafe while the lock screen is
+                // receiving input: Unity could surface when the user unlocks.
+                if (!current.StartsWith("Zjcs.Validation.", StringComparison.OrdinalIgnoreCase) ||
+                    String.Equals(current, DesktopName(input), StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException("Automatic Unity validation is paused: a dedicated non-input desktop is required. Hidden/batchmode and window placement do not prevent focus stealing. Run validation only in an isolated Zjcs.Validation.* Windows desktop; never switch the user's desktop.");
+            } finally { CloseDesktop(input); }
+        }
 
         public static Display[] GetDisplays() {
             var previous = SetThreadDpiAwarenessContext(new IntPtr(-4));
@@ -256,6 +286,9 @@ function Get-UnitySourceAssemblyArguments {
 
 function Start-UnityOnInternalDisplay {
     param([Parameter(Mandatory)][string]$Editor, [Parameter(Mandatory)][string[]]$ArgumentList)
+    # Fail before launching even batchmode imports or any watcher. There is no
+    # interactive-desktop override; the manual debug entry remains separate.
+    [Zjcs.UnityDisplay]::AssertNonInputDesktop()
     $ArgumentList = @(Get-UnitySourceAssemblyArguments -Editor $Editor -ArgumentList $ArgumentList)
     # Serialize discovery and launch across validation sessions. Keep the lock
     # until the new process is discoverable, before another launcher checks it.
@@ -290,6 +323,7 @@ function Start-UnityOnInternalDisplay {
 if ($WatchProjectRoot) {
     # Machine-local guard: also covers direct Unity.exe launches from existing chats/worktrees.
     $ErrorActionPreference = 'Stop'
+    [Zjcs.UnityDisplay]::AssertNonInputDesktop()
     $guardCreated = $false
     $guardMutex = [System.Threading.Mutex]::new($true, 'Local\Zjcs.UnityInternalDisplay', [ref]$guardCreated)
     if (-not $guardCreated) { $guardMutex.Dispose(); return }
@@ -337,6 +371,7 @@ if ($WatchProjectRoot) {
 
 if ($WatchProcessId -gt 0) {
     $ErrorActionPreference = 'Stop'
+    [Zjcs.UnityDisplay]::AssertNonInputDesktop()
     $process = Get-Process -Id $WatchProcessId -ErrorAction SilentlyContinue
     if ($process) {
         $deadline = if ($TimeoutSeconds -gt 0) { [DateTime]::UtcNow.AddSeconds($TimeoutSeconds) } else { [DateTime]::MaxValue }
