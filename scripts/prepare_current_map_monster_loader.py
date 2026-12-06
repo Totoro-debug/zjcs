@@ -34,6 +34,8 @@ def build():
         body = (original / (name + '.cs')).read_text('utf-8-sig')
         body = body.replace('using Framework.DependencyInjection;\n', '')
         if name == 'MapMonsterLoader':
+            assert body.count('public class MapMonsterLoader : MonoBehaviour') == 1
+            body = body.replace('public class MapMonsterLoader : MonoBehaviour', 'public class MapMonsterLoader : MonoBehaviour, IMonsterModelLifetime')
             old = '\t[Inject]\n\tprivate IMapMonsterLoadHandler MapMonsterLoadHandler { get; set; }'
             assert body.count(old) == 1
             body = body.replace(old, '''\tprivate IMapMonsterLoadHandler MapMonsterLoadHandler { get; set; }
@@ -53,6 +55,7 @@ using Zjcs.Official.StorySourceFade;
 using Zjcs.Official.StoryAnimation;
 using Zjcs.Official.ProfessionUI;
 using Zjcs.Official.BattleMaterialPlayables;
+using Zjcs.Official.EntityMapViews;
 '''
         at = body.index('public ')
         body = imports + body[:at] + 'namespace Zjcs.Official.MapMonsterLoading\n{\n' + body[at:] + '\n}\n'
@@ -62,6 +65,7 @@ using Zjcs.Official.BattleMaterialPlayables;
         rootNamespace='Zjcs.Official.MapMonsterLoading', autoReferenced=False, references=[
             'Zjcs.Official.StorySourceFade', 'Zjcs.Official.StoryAnimation',
             'Zjcs.Official.ProfessionUI', 'Zjcs.Official.BattleMaterialPlayables',
+            'Zjcs.Official.EntityMapViews',
             'spine-unity', 'spine-csharp']), indent=2) + '\n').encode()
     for path in list(outputs):
         outputs[Path(str(path) + '.meta')] = metadata(path, path == definition)
@@ -76,6 +80,7 @@ using Zjcs.Official.BattleMaterialPlayables;
             'Namespace and imports bind the already migrated animation, appearance, follower and sprite-fade components.',
             'Configure replaces injected handler assignment; the handler retains the original four borrow/return methods.',
             'The existing shared NativeActorFadeRenderer boundary receives the same actual Spine skeleton through an explicit adapter.',
+            'The existing pre-unload event implements the shared IMonsterModelLifetime contract consumed by the original shallow-water view.',
         ],
         scope='Original MapMonsterLoader.Load/Release/Clear and follower, monster and shadow cleanup. The scene pool, original display hierarchy and stage-view integration are separate consumers.')
     return outputs, (json.dumps(proof, ensure_ascii=False, indent=2) + '\n').encode()

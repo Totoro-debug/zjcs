@@ -4,6 +4,7 @@ using Zjcs.Official.StorySourceFade;
 using Zjcs.Official.StoryAnimation;
 using Zjcs.Official.ProfessionUI;
 using Zjcs.Official.BattleMaterialPlayables;
+using Zjcs.Official.EntityMapViews;
 using UnityEngine;
 
 namespace Zjcs.Official.MapMonsterLoading

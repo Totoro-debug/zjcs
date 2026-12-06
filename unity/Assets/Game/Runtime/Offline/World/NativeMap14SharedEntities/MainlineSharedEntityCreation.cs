@@ -80,6 +80,7 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
             Copy(source, entity, "LoWorldActiveableEntityComponent", "WorldActiveableEntityComponent", "Active", "Active");
             Copy(source, entity, "LoStageBehStageComponent", "StageBehStageComponent", "StageIds", "StageIds");
             Copy(source, entity, "LoStageBehStageComponent", "StageBehStageComponent", "LevelAdds", "LevelAdds");
+            if (messages != null) InitializeStageMonsters(entity);
             var camp = Component(source, "LoEntityCampComponent");
             var runtimeCamp = Component(entity, "EntityCampComponent");
             if (camp != null && runtimeCamp != null)
@@ -92,6 +93,32 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
                 statusContainerId ?? Get(container, "Id"), index);
             NativeMap14SharedPrefabs.Set(entity, "Id", identifier);
             return entity;
+        }
+
+        // Array-generated stages are absent from the fixed StageMonsters table.
+        // Supply the local snapshot through the original StageInfoParser.Get,
+        // which owns array selection and generation, before any client view runs.
+        private void InitializeStageMonsters(object entity)
+        {
+            var stage = Component(entity, "StageBehStageComponent");
+            if (stage == null) return;
+            var monsters = (IList)Get(stage, "MonsterDataList");
+            var ids = Get(stage, "StageIds") as IList;
+            if (monsters.Count > 0 || ids == null || ids.Count == 0) return;
+            var parsers = shared.Shared.GetType("Parsers", true).GetField("Instance").GetValue(null);
+            var parser = Get(parsers, "StageInfoParser");
+            var getStage = parser.GetType().GetMethod("Get",
+                BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly,
+                null, new[] { typeof(int) }, null);
+            var entryType = shared.CommonType("StageBehStageMonsterData");
+            var field = entryType.GetField("Monsters");
+            foreach (int id in ids)
+            {
+                var info = id > 0 ? getStage.Invoke(parser, new object[] { id }) : null;
+                var entry = Activator.CreateInstance(entryType);
+                field.SetValue(entry, (info == null ? null : Get(info, "Monsters")) ?? Activator.CreateInstance(field.FieldType));
+                monsters.Add(entry);
+            }
         }
 
         // Original remove/add handlers select in-place replacement and retain their

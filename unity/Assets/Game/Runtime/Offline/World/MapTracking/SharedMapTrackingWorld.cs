@@ -68,7 +68,6 @@ namespace Zjcs.Offline.World.MapTracking
             Get(world.Root.Container, name + "Event"), world.Assemblies.CommonType("IEcContainer" + name + "EventReceiver"), callback));
         TrackingWorldEntity Remember(object entity)
         {
-            EnsureStageMonsters(entity);
             var value = Wrap(entity);
             Forget(value.Id); entities[value.Id] = entity;
             var listeners = new List<IDisposable>(); entitySubscriptions.Add(value.Id, listeners);
@@ -78,28 +77,6 @@ namespace Zjcs.Offline.World.MapTracking
             var stage = facts.Component(entity, "WorldStageComponent");
             if (stage != null) Listen(stage, "StateUpdateEvent", "IEcEntityWorldStageComponentStateUpdateEventReceiver");
             return value;
-        }
-        void EnsureStageMonsters(object entity)
-        {
-            var beh = facts.Component(entity, "StageBehStageComponent");
-            if (beh == null) return;
-            var list = Get(beh, "MonsterDataList") as IList;
-            var ids = Get(beh, "StageIds") as IList;
-            if (list == null || list.Count > 0 || ids == null || ids.Count == 0) return;
-            var parser = facts.Parser("StageInfo");
-            var getStage = parser.GetType().GetMethod("Get",
-                BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly,
-                null, new[] { typeof(int) }, null);
-            var dataType = world.Assemblies.CommonType("StageBehStageMonsterData");
-            var monstersField = dataType.GetField("Monsters");
-            foreach (int stageId in ids)
-            {
-                var info = stageId > 0 ? getStage.Invoke(parser, new object[] { stageId }) : null;
-                var monsters = info != null ? Get(info, "Monsters") : null;
-                var entry = Activator.CreateInstance(dataType);
-                monstersField.SetValue(entry, monsters ?? Activator.CreateInstance(monstersField.FieldType));
-                list.Add(entry);
-            }
         }
         void Forget(EcEntityIdentifier id)
         {

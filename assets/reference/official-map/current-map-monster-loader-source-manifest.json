@@ -7,12 +7,12 @@
     ".tools/source-packages/current/official-code/client-source/MapMonsterLoader.cs": "9ae4ee9a3b2f4e7f6879a88a2b9a68912220e35cfe1519529643409d3b7d7c8b",
     ".tools/source-packages/current/official-code/client-source/IMapMonsterLoadHandler.cs": "9e7b39d81fd9ada28d1b9630e65955041ace42f78cb5a32d848d7bd0bbb9af0e",
     ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
-    "scripts/prepare_current_map_monster_loader.py": "6dd9774dc8f529af3462e221eca4ef4cf226c5cfa6a88bbc33c45aba2cc135ab"
+    "scripts/prepare_current_map_monster_loader.py": "e70b88774e8f15315239277bcaf2c14ce27eb9e05d91bc823b7cc876af4f7410"
   },
   "outputs": {
-    "unity/Assets/Game/Runtime/Official/MapMonsterLoading/MapMonsterLoader.cs": "0f3c6c6167849e0f5085a5258e4b869f7764ad2632752755a8791a3671f04764",
-    "unity/Assets/Game/Runtime/Official/MapMonsterLoading/IMapMonsterLoadHandler.cs": "f369961a79bd287d2ef60777d4bdd360d049b5bd3d718438a72430bfe9e35ca0",
-    "unity/Assets/Game/Runtime/Official/MapMonsterLoading/Zjcs.Official.MapMonsterLoading.asmdef": "2b4eabbb039ec739695b72bcad7c225f75d5ce86a9ad96a91f46914ee98a0120",
+    "unity/Assets/Game/Runtime/Official/MapMonsterLoading/MapMonsterLoader.cs": "1ca85c3d308c3994de48a2d76a77656bd08f224796980353a903ebfa9b5bdf1b",
+    "unity/Assets/Game/Runtime/Official/MapMonsterLoading/IMapMonsterLoadHandler.cs": "6d66f84249f39b013d9bdad3cfcb40afa12e1200772bf9047941cb5a2c550498",
+    "unity/Assets/Game/Runtime/Official/MapMonsterLoading/Zjcs.Official.MapMonsterLoading.asmdef": "55d8cf55daeb5aa907f8a7a15e9817c7adaddd7352ee626a676810d55e5bce44",
     "unity/Assets/Game/Runtime/Official/MapMonsterLoading/MapMonsterLoader.cs.meta": "a834abbb753c2ee6c95c233987b5b4428b0f9741e0c16f1cd3acfdc34888e3b0",
     "unity/Assets/Game/Runtime/Official/MapMonsterLoading/IMapMonsterLoadHandler.cs.meta": "b2d6dd5d29f348018550fc9cf7bab0525221cec38583dd2323636a1455205c49",
     "unity/Assets/Game/Runtime/Official/MapMonsterLoading/Zjcs.Official.MapMonsterLoading.asmdef.meta": "8fac36479cb558a727906150624b44525d65b4c580d485ce85ae906f496c5569",
@@ -21,7 +21,8 @@
   "adaptations": [
     "Namespace and imports bind the already migrated animation, appearance, follower and sprite-fade components.",
     "Configure replaces injected handler assignment; the handler retains the original four borrow/return methods.",
-    "The existing shared NativeActorFadeRenderer boundary receives the same actual Spine skeleton through an explicit adapter."
+    "The existing shared NativeActorFadeRenderer boundary receives the same actual Spine skeleton through an explicit adapter.",
+    "The existing pre-unload event implements the shared IMonsterModelLifetime contract consumed by the original shallow-water view."
   ],
   "scope": "Original MapMonsterLoader.Load/Release/Clear and follower, monster and shadow cleanup. The scene pool, original display hierarchy and stage-view integration are separate consumers."
 }

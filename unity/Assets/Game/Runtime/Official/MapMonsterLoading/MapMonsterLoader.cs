@@ -4,6 +4,7 @@ using Zjcs.Official.StorySourceFade;
 using Zjcs.Official.StoryAnimation;
 using Zjcs.Official.ProfessionUI;
 using Zjcs.Official.BattleMaterialPlayables;
+using Zjcs.Official.EntityMapViews;
 using System;
 using System.Collections.Generic;
 using Spine.Unity;
@@ -11,7 +12,7 @@ using UnityEngine;
 
 namespace Zjcs.Official.MapMonsterLoading
 {
-public class MapMonsterLoader : MonoBehaviour
+public class MapMonsterLoader : MonoBehaviour, IMonsterModelLifetime
 {
 	public SpriteRendererList SpriteRendererList;
 
