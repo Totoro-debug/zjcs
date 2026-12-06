@@ -1,0 +1,41 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/HomeVisitorManagerMono.cs": "b82e0c471c36a3d7b358745bdfcddbabcc8764c2afa7947205324900e3f92c08",
+    ".tools/source-packages/current/official-code/client-source/IHomeVisitManager.cs": "ab2db8b10c0f2449a3f3d74ced10741bb10ad7f2343ac0622d051dec8e8bc834",
+    ".tools/source-packages/current/official-code/common-source/HomeSettings.cs": "a7ca11abbeb3034cc79d9f5b0df2967c1b52a074c085f04be2ea87078b9f5a04",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_home_visitor_host.py": "5927b0f951dc5df5f8a8c548e45dc2d459c9f2c48e66d5ac6bcea2fd3f57a537",
+    "scripts/templates/home_visitor_host/HomeVisitorHostServices.cs": "8b53a1e51250515481fde26c65ea22cd9e83b585afb13ded9fb82f92bb0652df",
+    "scripts/prepare_home_visitor_views.py": "caeefb7d5749ae269d3acbda90bbf6d3d6d8e37b6b575572651628972fd196d9",
+    "assets/reference/home-visitor-views-source-manifest.json": "84a84f8162803324943fe53bf478721cdc342dba59d5d0896f8410b519ed3713",
+    "unity/Assets/Game/Runtime/Official/HomeEntityBindings/AssetGuidProxy.cs": "a325f245f66c2729b1848293518ed88957328a307ada8b307237bffc466545bd",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/MonoDictionary.cs": "9034874590728c38801ad7ef9e53f57cfe2a0010879661b51ff85b11be7a0217"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/HomeVisitorHost.meta": "65d0f13046a774c916fb5508eb7a96825231917e4fba0913c9276b0002c13049",
+    "unity/Assets/Game/Runtime/Official/HomeVisitorHost/HomeVisitorManagerMono.cs": "29eb4e45a7fe4927fc78351c1601b0a737f1b4a54a036387c1226e54e7090db0",
+    "unity/Assets/Game/Runtime/Official/HomeVisitorHost/HomeVisitorManagerMono.cs.meta": "ecdf079131a81ea81e94033b6ba5f0ddf79a48ca803850f3a432958527d250c3",
+    "unity/Assets/Game/Runtime/Official/HomeVisitorHost/HomeVisitorHostServices.cs": "8b53a1e51250515481fde26c65ea22cd9e83b585afb13ded9fb82f92bb0652df",
+    "unity/Assets/Game/Runtime/Official/HomeVisitorHost/HomeVisitorHostServices.cs.meta": "437b8e5bfbc480951bcda80840ae9d0e2b4f892b2968d5003f328f0e8597ea9a",
+    "unity/Assets/Game/Runtime/Official/HomeVisitorHost/Zjcs.Official.HomeVisitorHost.asmdef": "c00889a1d5799031c03bf334fa6533b301dab5876ac41164837088d6cfa82f9d",
+    "unity/Assets/Game/Runtime/Official/HomeVisitorHost/Zjcs.Official.HomeVisitorHost.asmdef.meta": "aa6bba84213c672f75287a881939f88d3e22c808a0aa7d28f2a46c6dc0d44d0c"
+  },
+  "validation_inputs": {
+    "scripts/fixtures/home_visitor_host_validation.cs": "102288b0a677fde464a57fb654e570470151900cab112178c6528f2ef26a9b47",
+    "scripts/test_home_visitor_host.ps1": "af4b568c4cee7b2c25a18e27512bb2bfcb0915eb25a83de77996be96b954a98c",
+    "scripts/unity_isolated_desktop.ps1": "43a8a9abf5a410344064f3a83300f609c456f22f5c46cf0fe15ca2fcd005d4f2",
+    "scripts/unity_internal_display.ps1": "220fba8bcbb802d63e891aec7059729562a904af060c714846f69f0e6fe92887",
+    "scripts/validation_workspace.ps1": "9e6bbe59f06dc23128371969bd310b09e50b14a4589211419d25efdb85b4e480",
+    "scripts/assert_home_validation_project.ps1": "1175535815ba89694d21b864344177d564c03e6cbeee67a3372e0f8e3854171c"
+  },
+  "adaptations": [
+    "Original wait/display queues, capacity and self-player branch, reverse updates, pool ownership and callback ordering are retained.",
+    "Event subscriptions cross explicit host ports and are disposed in their original registration order; R3 syntax and decompiler KeyValuePair helpers are lowered.",
+    "Data and view creation remain with the real local owners; the host does not generate visitor records."
+  ],
+  "scope": "Original native visitor event/queue/pool host. Ground resources, actual local visitor data services and full scene verification remain separate."
+}
