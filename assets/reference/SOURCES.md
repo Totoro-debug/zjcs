@@ -30,6 +30,8 @@
 
 [伙伴通话窗口](current-partner-dialogue-panel-prefab-source-manifest.json)按当前组件结构更新既有原生面板，保留动画引用与资源标识；格式变化经选项输入、失败回滚及隔离存档恢复核验。
 
+[货币兑换窗口](current-currency-exchange-prefab-source-manifest.json)按当前组件和数量格式更新；原生数量选择、兑换、关闭及隔离存档恢复经运行核验。
+
 [战斗主题角色](current-theme-npc-prefab-source-manifest.json)按当前组件结构更新；原生骨骼、文本、出场与循环动画经隔离运行核验。
 
 [竞技场结算窗口](current-arena-result-panel-prefab-source-manifest.json)按当前组件结构更新；胜负、快速胜利、角色外观和按钮经隔离运行核验。

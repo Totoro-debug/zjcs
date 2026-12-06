@@ -36,7 +36,6 @@ GameObject:
   - component: {fileID: 114855482821919830}
   - component: {fileID: 114492842699383957}
   - component: {fileID: 114150646884989824}
-  - component: {fileID: 114880619614767448}
   - component: {fileID: 225167524263268962}
   m_Layer: 5
   m_Name: BgDialog1
@@ -2139,22 +2138,6 @@ MonoBehaviour:
   m_FlexibleWidth: -1.0
   m_FlexibleHeight: -1.0
   m_LayoutPriority: 1
---- !u!114 &114880619614767448
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1730242686860875}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fb27b7f468f97a461e99ee6fa0af5ba, type: 3}
-  m_Name: ''
-  m_EditorClassIdentifier: null
-  Masks:
-  - {fileID: 114601984538237284}
-  IsOverrideMask: 1
-  OccluderCount: 0
 --- !u!225 &225167524263268962
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -6296,6 +6279,8 @@ MonoBehaviour:
   MinusBtn: {fileID: 114044586276341600}
   Slider: {fileID: 114869737159367836}
   CurrentCountText: {fileID: 114500050402096248}
+  mCountFormatKey: ui_common_contrast_1
+  mZeroCountFormatKey: ''
   AddLongTouch: {fileID: 114964822413698908}
   MinusLongTouch: {fileID: 114403529848822963}
 --- !u!224 &224364392939154294
