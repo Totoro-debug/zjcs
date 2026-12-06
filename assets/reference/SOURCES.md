@@ -26,6 +26,8 @@
 
 [玩家信息的父级布局](current-home-player-parent-context-source-manifest.json)核对原生父级链的完整对象及布局字段；当前对象一致时保留既有投影中的本地编号和资源标识。
 
+[伙伴通话窗口](current-partner-dialogue-panel-prefab-source-manifest.json)按当前组件结构更新既有原生面板，保留动画引用与资源标识；格式变化经选项输入、失败回滚及隔离存档恢复核验。
+
 [伙伴冒险条件提示窗](current-partner-adventure-tip-prefab-source-manifest.json)按当前原生组件列表移除已退役的泛光组件，保留既有层级、资源标识和绑定；格式变化经原生交互及实际渲染核验。
 
 [快速挂机窗口](current-home-fast-hangup-window-prefab-source-manifest.json)及[数量条目](current-home-fast-hangup-item-prefab-source-manifest.json)按当前原生组件和字段更新既有层级，保留资源标识及绑定；格式变化经数量、预览、确认和渲染流程核验。
