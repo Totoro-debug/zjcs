@@ -28,7 +28,7 @@ namespace Zjcs.Presentation.World
                     defaultEntryPlacementId: 101, entityCatalogName: "native-catalog",
                     visibilityResource: "World/Mainline/Visibility/Map12/visibility",
                     bodiesResource: "World/Mainline/Visibility/Map12/bodies", fogResource: "World/Mainline/Fog/Map12",
-                    interactionResource: "Map12/interactions", interactionManifest: "884_156692", localChannelCount: 1,
+                    interactionResource: "Map12/interactions", interactionManifest: "911_156995", localChannelCount: 1,
                     lockedEntryMessage: "激活森之国方尖碑后才能进入山之国。"),
                 [13] = new OfficialMainlineMapProfile(13, 158, 74, "Map13/UI/",
                     new[] { 1224, 1225, 1226, 1227, 1228, 1229, 1230, 1231, 4139, 4153, 4157, 4160, 4163 }, true, regionCount: 106, defaultEntryPlacementId: 11001,

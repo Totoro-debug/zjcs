@@ -6,6 +6,8 @@
 
 共用地图迁移及活动保存规则见[世界地图](world-map.md)，开放范围见[离线政策](../common/offline-access.md)。
 
+已有地图交互和区域数据按[当前官方来源](../../assets/reference/official-map/current-map12-interactions-source-manifest.json)维护，保留现有交互身份、顺序和资源绑定。
+
 既有对话立绘与表情沿当前官方组件中的精灵代理更新，图片与立绘布局配套维护，见[当前立绘来源](../../assets/reference/official-map/current-map11-map12-dialogue-portraits-source-manifest.json)。
 
 初遇剧情的时间轴地址、节点连接和相机设置使用[当前绑定配置](../../assets/reference/official-map/current-story-timeline-bindings-source-manifest.json)，预制体与演出图使用[当前资源来源](../../assets/reference/official-map/current-story-timeline-prefab-source-manifest.json)。
