@@ -69,7 +69,8 @@ def sync_dynamic_assets(project, records):
         'unity/Assets/Official/Combat/WeaponTextures/Resources/Combat/Weapons/texture-resources.asset')]
     before = {path: sha(path) for path in catalogs}
     needed = {name for path in catalogs for name in re.findall(r'\bResource: ([^\s},]+)', path.read_text('utf8'))}
-    needed.update(('Combat/player-animation-binding', 'Combat/player-attachments'))
+    needed.update(('Combat/player-animation-binding', 'Combat/player-attachments',
+        'Map14/world-alone-preparation', 'Map16/world-alone-configuration'))
     raw = subprocess.run(['git', 'ls-files', '-z', 'unity/Assets', 'unity/Packages'], cwd=ROOT, check=True, capture_output=True).stdout
     found, guids, metadata_paths = {}, {}, []
     for entry in raw.split(b'\0'):
@@ -188,6 +189,7 @@ def prepare(work, additional_roots=()):
             name = relative.split('/Resources/', 1)[1].rsplit('.', 1)[0]
             resources[name] = None if name in resources and resources[name] != path else path
     names = ['Home/NativePlayer/assets', 'Combat/SceneAppearance/PlayerModel_Game',
+        'Map14/world-alone-preparation', 'Map16/world-alone-configuration',
         'Home/ActorGraphs/animation-clips',
         'Combat/SceneCharacters/appearance-resources', 'ProfessionUI/scene-weapon-sources',
         'Combat/Weapons/texture-resources', 'Combat/SceneAppearance/AppearanceConfig',

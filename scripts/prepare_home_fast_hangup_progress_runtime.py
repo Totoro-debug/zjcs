@@ -99,26 +99,14 @@ namespace Zjcs.Official.HomeFastHangUpProgressUI
     text = text.replace('GetHangUpRewardItem(', 'services.GetHangUpRewardItem(')
     emit('HangUpUtils', 'public static class HangUpUtils\n{\n'+text+'\n}\n')
 
-    text = clean(read('AppearanceSystem/AppearanceRuntimeDataOverride'))
-    text = text.replace('private List<int> mMaleOverrideList;', 'private List<int> mMaleOverrideList;\n    private readonly IHomeFastHangUpProgressServices services;')
-    text = text.replace('AppearanceRuntimeDataOverride(List<int> maleOverrideList, List<int> femaleOverrideList)',
-        'AppearanceRuntimeDataOverride(IHomeFastHangUpProgressServices services, List<int> maleOverrideList, List<int> femaleOverrideList)')
-    text = text.replace('AppearanceRuntimeDataOverride(IEnumerable<int> overrideList)', 'AppearanceRuntimeDataOverride(IHomeFastHangUpProgressServices services, IEnumerable<int> overrideList)')
-    text = text.replace('\n\t\tUpdateOverride(', '\n        this.services = services;\n\t\tUpdateOverride(')
-    text = text.replace('AppearanceData appearanceData,', 'object appearanceData,')
-    text = text.replace('AppearanceUtils.ResolveAppendAppearanceMutex(appearanceData,', 'services.AppearanceResolver.ResolveAppendAppearanceMutex((AppearanceData)appearanceData,')
-    text = text.replace('Parsers.Instance.SpineSkinInfoParser', 'services.AppearanceTables.SpineSkinInfoParser')
-    text = text.replace('AppearanceUtils.IsFilterSkinId(', 'services.AppearanceResolver.IsFilterSkinId(')
-    text = text.replace('CreateAppearanceOverride(List<int> maleOverrideList, List<int> femaleOverrideList)',
-        'CreateAppearanceOverride(IHomeFastHangUpProgressServices services, List<int> maleOverrideList, List<int> femaleOverrideList)')
-    text = text.replace('new AppearanceRuntimeDataOverride(maleOverrideList, femaleOverrideList)', 'new AppearanceRuntimeDataOverride(services, maleOverrideList, femaleOverrideList)')
-    emit('AppearanceRuntimeDataOverride', text)
+    from prepare_home_sleep_appearance import build as build_shared_override
+    build_shared_override()
 
     text = clean(read('AppearanceSystem/PlayerAppearanceOverride'))
     text = text.replace('public class PlayerAppearanceOverride : MonoBehaviour\n{',
         'public class PlayerAppearanceOverride : MonoBehaviour\n{\n    public IHomeFastHangUpProgressServices Services { protected get; set; }')
     text = text.replace('AppearanceConfig.Value.GetOverrideConfig(', 'Services.AppearanceConfig.GetOverrideConfig(')
-    text = text.replace('CreateAppearanceOverride(overrideConfig.', 'CreateAppearanceOverride(Services, overrideConfig.')
+    text = text.replace('CreateAppearanceOverride(overrideConfig.', 'CreateAppearanceOverride(Services.AppearanceTables.SpineSkinInfoParser, overrideConfig.')
     emit('PlayerAppearanceOverride', text)
 
     text = clean(read('AppearanceSystem/MyAppearance'))
@@ -154,7 +142,9 @@ namespace Zjcs.Official.HomeFastHangUpProgressUI
             CODE/'client-source/AppearanceSystem.Runtime/AppearanceAnimUtils.cs',
             ROOT/'unity/Assets/Spine/Runtime/spine-unity/Components/SkeletonGraphic.cs'):
         inputs[path.relative_to(ROOT).as_posix()] = sha(path)
+    shared = ROOT/'assets/reference/home-sleep-appearance-source-manifest.json'
     proof=dict(manifest='884_156692',generator_sha256=sha(Path(__file__)),inputs=inputs,outputs=outputs,
+        shared_overrides=dict(path=shared.relative_to(ROOT).as_posix(), sha256=sha(shared)),
         adaptation='Original progress controller, self appearance initialization and sex-specific/mutex-aware overrides. Explicit local services replace global managers; existing native current UI actor remains the animation endpoint. Native hierarchy and runtime verification are recorded separately.')
     (ROOT/'assets/reference/home-fast-hangup-progress-runtime-source-manifest.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')
     print('Original acceleration presentation:',len(outputs),'outputs',flush=True)

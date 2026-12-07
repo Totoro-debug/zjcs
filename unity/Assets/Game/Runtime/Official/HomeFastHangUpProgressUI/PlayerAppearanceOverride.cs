@@ -31,7 +31,7 @@ public class PlayerAppearanceOverride : MonoBehaviour
 			if (mAppearanceOverride == null)
 			{
 				AppearanceOverrideConfig overrideConfig = Services.AppearanceConfig.GetOverrideConfig(OverrideType);
-				mAppearanceOverride = AppearanceRuntimeDataOverride.CreateAppearanceOverride(Services, overrideConfig.MaleOverrideSkinIdList, overrideConfig.FemaleOverrideSkinIdList);
+				mAppearanceOverride = AppearanceRuntimeDataOverride.CreateAppearanceOverride(Services.AppearanceTables.SpineSkinInfoParser, overrideConfig.MaleOverrideSkinIdList, overrideConfig.FemaleOverrideSkinIdList);
 			}
 			return mAppearanceOverride;
 		}

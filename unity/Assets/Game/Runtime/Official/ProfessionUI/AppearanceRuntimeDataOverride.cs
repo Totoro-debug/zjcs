@@ -1,39 +1,27 @@
-// Selected original client; local ownership and native animation endpoints.
-using System;
+// Selected official appearance override; shared by scene and UI owners.
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.Events;
-using TMPro;
-using Zjcs.Official.ProfessionUI;
-using Zjcs.Official.HomeUI;
-using Zjcs.Official.HomeHangUpWindowsUI;
-using Zjcs.Official.WorldUI;
-using PlayerAppearance = Zjcs.Official.CombatAppearance.PlayerAppearance;
-using AppearanceUI = Zjcs.Official.CombatAppearance.AppearanceUI;
-using ItemInfo = Zjcs.Official.ProfessionUI.IProfessionItemInfo;
-namespace Zjcs.Official.HomeFastHangUpProgressUI
-{
 
+namespace Zjcs.Official.ProfessionUI
+{
 
 public class AppearanceRuntimeDataOverride : IAppearanceRuntimeDataOverride
 {
 	private List<int> mMaleOverrideList;
-    private readonly IHomeFastHangUpProgressServices services;
+	private readonly SpineSkinInfoParser skinParser;
 
 	private List<int> mFemaleOverrideList;
 
-	public AppearanceRuntimeDataOverride(IHomeFastHangUpProgressServices services, List<int> maleOverrideList, List<int> femaleOverrideList)
+	public AppearanceRuntimeDataOverride(SpineSkinInfoParser skinParser, List<int> maleOverrideList, List<int> femaleOverrideList)
 	{
-        this.services = services;
+		this.skinParser = skinParser;
 		UpdateOverride(maleOverrideList, femaleOverrideList);
 	}
 
-	public AppearanceRuntimeDataOverride(IHomeFastHangUpProgressServices services, IEnumerable<int> overrideList)
+	public AppearanceRuntimeDataOverride(SpineSkinInfoParser skinParser, IEnumerable<int> overrideList)
 	{
 		List<int> list = overrideList.ToList();
-        this.services = services;
+		this.skinParser = skinParser;
 		UpdateOverride(list, list);
 	}
 
@@ -48,7 +36,7 @@ public class AppearanceRuntimeDataOverride : IAppearanceRuntimeDataOverride
 		{
 			return;
 		}
-		SpineSkinInfoParser spineSkinInfoParser = services.AppearanceTables.SpineSkinInfoParser;
+		SpineSkinInfoParser spineSkinInfoParser = skinParser;
 		foreach (int item in runtimeData2)
 		{
 			SpineSkinInfo spineSkinInfo = spineSkinInfoParser.Get(item);
@@ -63,7 +51,7 @@ public class AppearanceRuntimeDataOverride : IAppearanceRuntimeDataOverride
 		{
 			return;
 		}
-		SpineSkinInfoParser spineSkinInfoParser = services.AppearanceTables.SpineSkinInfoParser;
+		SpineSkinInfoParser spineSkinInfoParser = skinParser;
 		foreach (int item in runtimeData)
 		{
 			SpineSkinInfo spineSkinInfo = spineSkinInfoParser.Get(item);
@@ -86,9 +74,9 @@ public class AppearanceRuntimeDataOverride : IAppearanceRuntimeDataOverride
 		return mMaleOverrideList;
 	}
 
-	public static AppearanceRuntimeDataOverride CreateAppearanceOverride(IHomeFastHangUpProgressServices services, List<int> maleOverrideList, List<int> femaleOverrideList)
+	public static AppearanceRuntimeDataOverride CreateAppearanceOverride(SpineSkinInfoParser skinParser, List<int> maleOverrideList, List<int> femaleOverrideList)
 	{
-		return new AppearanceRuntimeDataOverride(services, maleOverrideList, femaleOverrideList);
+		return new AppearanceRuntimeDataOverride(skinParser, maleOverrideList, femaleOverrideList);
 	}
 }
 

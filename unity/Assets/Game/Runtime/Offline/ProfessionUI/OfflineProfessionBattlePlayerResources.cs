@@ -148,6 +148,8 @@ namespace Zjcs.Offline.ProfessionUI
         public sealed class HomePlayer : IDisposable
         {
             private OfflineProfessionBattlePlayerResources owner;
+            private AppearanceRuntimeDataOverride sleepAppearanceOverride;
+            private bool isWearingSleepCloth;
             public ProfessionNativeHomePlayerActor Actor { get; }
             public OfflineProfessionAppearanceBindings Appearance { get; }
             internal HomePlayer(OfflineProfessionBattlePlayerResources owner, ProfessionNativeHomePlayerActor actor,
@@ -158,6 +160,28 @@ namespace Zjcs.Offline.ProfessionUI
                 if (owner == null) throw new ObjectDisposedException(nameof(HomePlayer));
                 Appearance.Refresh(AppearanceOperateSource.Normal);
             }
+            // Original HomePlayerBehaviour host operations. The decision graph
+            // owns when to switch; the shared player owner only applies it.
+            public bool SetSleepClothAppearance(bool isWear)
+            {
+                if (owner == null) throw new ObjectDisposedException(nameof(HomePlayer));
+                if (!Actor.Appearance) return false;
+                if (isWear)
+                {
+                    if (sleepAppearanceOverride == null)
+                    {
+                        var config = owner.config.GetOverrideConfig(AppearanceOverrideType.Sleep);
+                        sleepAppearanceOverride = AppearanceRuntimeDataOverride.CreateAppearanceOverride(
+                            owner.tables.SpineSkinInfoParser, config.MaleOverrideSkinIdList, config.FemaleOverrideSkinIdList);
+                    }
+                    Actor.Appearance.SetRuntimeDataOverride(sleepAppearanceOverride);
+                }
+                else Actor.Appearance.SetRuntimeDataOverride(null);
+                isWearingSleepCloth = isWear;
+                RefreshAppearance();
+                return true;
+            }
+            public bool IsWearingSleepCloth() => isWearingSleepCloth;
             public void Dispose()
             {
                 if (owner == null) return;

@@ -1,6 +1,6 @@
 {
   "manifest": "884_156692",
-  "generator_sha256": "56c9a522cc6193d8dd17bbf6e5e22d7c49971e00666390222f6e4c0630e8fe49",
+  "generator_sha256": "bd1f3d993feed7b41c59c17b3915a15df283b75411e4af99dd6b14af68bdb8b6",
   "inputs": {
     ".tools/source-packages/current/884_156692/official-code/client-source-resolved/FastHangUpProgressBarDialog.cs": "2ac5ecfede1dbf9d75eb38417e5dd1b2ac9bd0746926e314754b635d13060ffa",
     ".tools/source-packages/current/884_156692/official-code/managed/decoded/Assembly-CSharp.dll": "b9494d40d990087c257b74908a0faee95ebcded05a2a6d7bd032ffedda24299d",
@@ -493,9 +493,7 @@
     "unity/Assets/Game/Runtime/Official/HomeFastHangUpProgressUI/FastHangUpProgressBarDialog.cs.meta": "833d52566e25c9f06079ffeb7769e2343be856de0cff523c5bae7ca2da25c358",
     "unity/Assets/Game/Runtime/Official/HomeFastHangUpProgressUI/HangUpUtils.cs": "e22e773a493f58a9db77d138f3209be41a25058790ddf530288f58eb6f7af2e4",
     "unity/Assets/Game/Runtime/Official/HomeFastHangUpProgressUI/HangUpUtils.cs.meta": "6c748ec316d3c0de19e15878996996938da451f5fef684eb214e2a4be58c09d8",
-    "unity/Assets/Game/Runtime/Official/HomeFastHangUpProgressUI/AppearanceRuntimeDataOverride.cs": "7e7a58df9dbecea6c708c5ebab71d32a14bb8750cb148ed079ebb9f63b8d4c1f",
-    "unity/Assets/Game/Runtime/Official/HomeFastHangUpProgressUI/AppearanceRuntimeDataOverride.cs.meta": "20760f5afb455b412b734f8faf1b079afb7da9547f0a117fe92663e2216d1c29",
-    "unity/Assets/Game/Runtime/Official/HomeFastHangUpProgressUI/PlayerAppearanceOverride.cs": "99cb1323a45695d761772c250818d55b78e3110212b42050027c549a3620d22f",
+    "unity/Assets/Game/Runtime/Official/HomeFastHangUpProgressUI/PlayerAppearanceOverride.cs": "93b78ae4af96794eec927b4257728d996a7120624debb4f4a90bfc1ca29a45d4",
     "unity/Assets/Game/Runtime/Official/HomeFastHangUpProgressUI/PlayerAppearanceOverride.cs.meta": "8cbac5b6901b07c400d019c3614ff417c49388eabaceddb1fd4c9ca85071eca5",
     "unity/Assets/Game/Runtime/Official/HomeFastHangUpProgressUI/MyAppearance.cs": "1e0fff098b38ff12d5a4c77fd47bda8f3382432a38deb41271bf58203799ce71",
     "unity/Assets/Game/Runtime/Official/HomeFastHangUpProgressUI/MyAppearance.cs.meta": "3be4e6a51c76d38a06d5feea5288345b0ddda4b41da05f964f8c7803163c9073",
@@ -528,5 +526,9 @@
       "path": "scripts/prepare_home_fast_hangup_progress_runtime.py",
       "sha256": "781e74ca468574c9a514704a837ccdd0aa3ce655100ee72b4e4591d9cb1cfb6f"
     }
+  },
+  "shared_overrides": {
+    "path": "assets/reference/home-sleep-appearance-source-manifest.json",
+    "sha256": "26e3f44cce125d4cfdb1b75f8f524d8c868ce6564a1c92c0d8dcda38afed0730"
   }
 }

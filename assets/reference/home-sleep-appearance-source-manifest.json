@@ -1,0 +1,18 @@
+{
+  "manifest": "911_156995",
+  "generator_sha256": "923534ea2dae25aebddab0a553454592fe55125eb7129e05c5ef419f77a0d56b",
+  "inputs": {
+    ".tools/source-packages/current/official-code/client-source/AppearanceSystem/AppearanceRuntimeDataOverride.cs": "51d190a65ab2b0e94c512666eba31963001e546c4a97700938cd23b02c51c4e6",
+    ".tools/source-packages/current/official-code/client-source/Home/HomePlayerBehaviour.cs": "bbe5af5f70f8ca56a52e07a5fd75b3b5fc8e2db871b536aa46efa4f4193e63f4"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/AppearanceRuntimeDataOverride.cs": "b289c5eb846a5cb2bbc3fa2736229f0fb08c9063e952d8d7bf28c3414e69ae7e",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/AppearanceRuntimeDataOverride.cs.meta": "90f2434284891a5f2a69fa8f7e6a48c69ddc691034afca77f7e7c6e3eb766a2b",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionBattlePlayerResources.cs": "d0d8cc21b7fb57a90d7bb13fc398c8e5e02e42de80b6ffebe068ab7f1b001f50"
+  },
+  "host_methods": {
+    "SetSleepClothAppearance": "258eecc08cce0afc0b770943f866fd0dd8ea40f55f054ff077b2291604070f4b",
+    "IsWearingSleepCloth": "9af9e165b81545a63efa6b624719e8c137d1ea89defac7a0dcac1340ed29f572"
+  },
+  "adaptation": "One original override implementation with an explicit skin parser. Native HomePlayer owns the lazily-created Sleep override and restores the same saved appearance after clearing it. The host refresh endpoint is the existing native appearance binding; no wardrobe or profile mutation occurs."
+}

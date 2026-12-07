@@ -34,10 +34,16 @@ public static class HomeStoryPlayerRenderingValidation
     public static void Run()
     {
         string work = Path.GetFullPath(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"));
-        if (!Path.GetFullPath(Application.dataPath).StartsWith(work + Path.DirectorySeparatorChar))
+        var owner = new DirectoryInfo(Path.GetFullPath(Application.dataPath));
+        while (owner != null && !File.Exists(Path.Combine(owner.FullName, ".zjcs-validation.json"))) owner = owner.Parent;
+        if (!File.Exists(Path.Combine(work, ".zjcs-validation.json")) || owner == null)
             throw new InvalidOperationException("Owned isolated Unity project required");
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         SessionState.SetBool(Key, true);
+        var prior = Environment.GetEnvironmentVariable("ZJCS_BATTLE_INPUT_AUTOMATION");
+        SessionState.SetBool(Key + ".hadEnv", prior != null);
+        SessionState.SetString(Key + ".env", prior ?? "");
+        Environment.SetEnvironmentVariable("ZJCS_BATTLE_INPUT_AUTOMATION", "1");
         SessionState.SetFloat(Key + ".Deadline", (float)EditorApplication.timeSinceStartup + 600);
         EditorApplication.EnterPlaymode();
     }
@@ -45,14 +51,18 @@ public static class HomeStoryPlayerRenderingValidation
     public static void Finish(Exception error)
     {
         SessionState.SetBool(Key, false);
+        Environment.SetEnvironmentVariable("ZJCS_BATTLE_INPUT_AUTOMATION",
+            SessionState.GetBool(Key + ".hadEnv", false) ? SessionState.GetString(Key + ".env", "") : null);
         if (error != null) Debug.LogException(error);
-        else Debug.Log("HOME_STORY_PLAYER_RENDERING_PASSED: both saved unpromoted bodies use the original Home hierarchy and shared native renderer; prone/wake and original graph sleep/stair rendering, controller refresh and formal Game actor coexistence.");
+        else Debug.Log("HOME_STORY_PLAYER_RENDERING_PASSED: " + HomeStoryPlayerRenderingRunner.Checks
+            + " checks; both saved bodies use the original Home hierarchy and shared renderer; prone/wake, exact sleep/stair clips, native sleep clothing and restoration, unchanged cold-read wardrobe, controller refresh and formal Game actor coexistence.");
         EditorApplication.Exit(error == null ? 0 : 1);
     }
 }
 
 public sealed class HomeStoryPlayerRenderingRunner : MonoBehaviour
 {
+    public static int Checks { get; private set; }
     Exception loggedError;
     void OnEnable() => Application.logMessageReceived += OnLog;
     void OnDisable() => Application.logMessageReceived -= OnLog;
@@ -190,6 +200,38 @@ public sealed class HomeStoryPlayerRenderingRunner : MonoBehaviour
             }
             Require(actor.TryPlayAnimation("idle"),"Actual graph animation trigger reaches the shared actor");
             actor.FlushTrigger();
+            string savedAppearance = JsonUtility.ToJson(profile.Save.Player.Wardrobe);
+            var runtimeBefore = actor.Appearance.AppearanceRuntimeData;
+            var originalSkins = new Dictionary<SkinType, string>(runtimeBefore.SkinMap);
+            var sleepConfig = config.GetOverrideConfig(AppearanceOverrideType.Sleep);
+            var sleepIds = sex == 0 ? sleepConfig.MaleOverrideSkinIdList : sleepConfig.FemaleOverrideSkinIdList;
+            Require(sleepIds.Count > 0 && !player.IsWearingSleepCloth(), "Saved Home actor starts without a runtime sleep override");
+            Require(player.SetSleepClothAppearance(true) && player.IsWearingSleepCloth(), "Original Home sleep host applies its lazily-owned override");
+            Require(ReferenceEquals(runtimeBefore, actor.Appearance.AppearanceRuntimeData), "Sleep change rebuilds the same native runtime appearance object");
+            foreach (int id in sleepIds)
+            {
+                var skin = tables.SpineSkinInfoParser.Get(id);
+                Require(actor.Appearance.AppearanceRuntimeData.SkinMap[skin.SkinType] == skin.SkinName,
+                    "Actual saved sex selects exact configured sleep skin: " + id);
+            }
+            player.RefreshAppearance();
+            Require(player.SetSleepClothAppearance(true), "Repeated graph sleep request remains valid after native appearance refresh");
+            actor.Renderer.UpdateAnimationAndMesh();
+            yield return null;
+            Bounds sleepBounds = VisibleBounds(actor.Root);
+            camera.orthographicSize = Mathf.Max(sleepBounds.extents.y * 1.25f, sleepBounds.extents.x / camera.aspect * 1.25f);
+            camera.transform.position = new Vector3(sleepBounds.center.x, sleepBounds.center.y, -10);
+            Capture(camera, target, Path.Combine(work, "home-" + sex + "-sleep-clothes.png"));
+            Require(JsonUtility.ToJson(profile.Save.Player.Wardrobe) == savedAppearance, "Sleep runtime override leaves the saved wardrobe intact");
+            Require(player.SetSleepClothAppearance(false) && !player.IsWearingSleepCloth(), "Original Home wake host clears its sleep override");
+            Require(originalSkins.Count == actor.Appearance.AppearanceRuntimeData.SkinMap.Count
+                && originalSkins.All(pair => actor.Appearance.AppearanceRuntimeData.SkinMap[pair.Key] == pair.Value),
+                "Waking restores every saved skin through the same native appearance implementation");
+            actor.Renderer.UpdateAnimationAndMesh();
+            yield return null;
+            Capture(camera, target, Path.Combine(work, "home-" + sex + "-sleep-clothes-restored.png"));
+            profile.Reload();
+            Require(JsonUtility.ToJson(profile.Save.Player.Wardrobe) == savedAppearance, "Sleep and wake leave the cold-read wardrobe unchanged");
             // Original onboarding reaches a map only after choosing its weapon.
             var mapPlayer = JsonUtility.FromJson<OfflinePlayerProgress>(JsonUtility.ToJson(profile.Save.Player));
             mapPlayer.InitialWeaponType = sex == 0 ? 200 : 201;
@@ -240,5 +282,5 @@ public sealed class HomeStoryPlayerRenderingRunner : MonoBehaviour
     }
 
     static void Require(bool value, string message)
-    { if (!value) throw new InvalidOperationException(message); }
+    { if (!value) throw new InvalidOperationException(message); Checks++; }
 }
