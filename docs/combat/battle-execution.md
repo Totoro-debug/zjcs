@@ -12,7 +12,7 @@
 
 战斗时间轴与 HUD 材质目录绑定当前配置和贴图，保留原有资源与引用；来源见[当前目录绑定](../../assets/reference/battle-hud/current-native-source-bindings-source-manifest.json)。
 
-既有角色移动轨迹按[当前轨迹来源](../../assets/reference/battle-animation/current-grid-motion-source-manifest.json)维护，保留原有曲线和格式；角色规则的选择范围按其所属来源单独维护。
+既有角色移动轨迹与动画分别按[当前轨迹来源](../../assets/reference/battle-animation/current-grid-motion-source-manifest.json)及[当前动画来源](../../assets/reference/battle-animation/current-move-animators-source-manifest.json)维护，保留原有曲线和格式；角色规则的选择范围按其所属来源单独维护。
 
 战场状态的文本、缩放状态编号及弹窗设置按[当前复合界面配置来源](../../assets/reference/current-compound-ui-text-catalogs-source-manifest.json)同步；[状态条原生预制体](../../assets/reference/battle-hud/current-stage-status-prefab-source-manifest.json)的实际引用对象与字段一致，[状态窗口](../../assets/reference/battle-hud/current-stage-status-dialog-prefab-source-manifest.json)更新组件结构并读取当前配置版本；共享遮罩的加载地址、目标路径和 UV 按当前原生节点核对，遮罩素材本身继续按所属来源维护。
 
