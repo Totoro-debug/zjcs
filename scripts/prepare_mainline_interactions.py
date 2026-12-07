@@ -7,6 +7,7 @@ from pathlib import Path
 from official_apk import Apk
 from official_ec_codec import Formats
 from official_map_codec import unpack
+from official_source import OfficialSource
 from official_tables import Constructors
 from official_unity_schema import ScriptSchemas
 from UnityPy.classes.PPtr import PPtr
@@ -37,7 +38,13 @@ INTERACTION_TEMPLATE_COMPONENTS = {
 
 
 def load_fast_stage_templates(apk):
-    formats = Formats()
+    official = OfficialSource()
+    if apk.version != official.version:
+        raise ValueError("Interaction templates must use the active official source")
+    code_root = official.prepared_path / "official-code"
+    formats = Formats(code_root)
+    apk_formats = Formats(code_root / "apk") if official.apk_version != official.version else None
+    legacy_components = {}
     templates = {}
     fast_stage_templates = {}
     selected = {}
@@ -66,7 +73,21 @@ def load_fast_stage_templates(apk):
                 if (component_type not in INTERACTION_TEMPLATE_COMPONENTS.get(identity, set())
                         and not component_type.startswith("StageBeh")):
                     continue
-                value = formats.component(component_type, data[2:] if prefix and data else data)
+                component_data = data[2:] if prefix and data else data
+                try:
+                    value = formats.component(component_type, component_data)
+                except ValueError as error:
+                    # Some existing EC blobs retain the embedded APK's field
+                    # order: its fourth stage field is CompleteOnLost, while
+                    # the updated code inserts StateMapStageFastForwardTypes.
+                    if (apk_formats is None or not component_type.startswith("StageBehStage")
+                            or "StageBehStageComponentInfo.StateMapStageFastForwardTypes" not in str(error)):
+                        raise
+                    try:
+                        value = apk_formats.component(component_type, component_data)
+                    except (ValueError, TypeError, KeyError, IndexError):
+                        raise error
+                    legacy_components[component_type] = legacy_components.get(component_type, 0) + 1
                 if component_type in INTERACTION_TEMPLATE_COMPONENTS.get(identity, set()):
                     values[component_type] = value
                 if component_type.startswith("StageBeh") and isinstance(value, dict) and "FastForwardType" in value:
@@ -111,12 +132,30 @@ def load_fast_stage_templates(apk):
                for path, identities in sorted(selected_by_path.items())]
     formatter_sources = [dict(path=path.relative_to(ROOT).as_posix(), sha256=sha256(path.read_bytes()))
                          for path in sorted(set(formats.sources.values()))]
+    verified_current_code = official.verify_code_files(sorted(set(formats.sources.values())))
+    legacy_sources = []
+    if legacy_components:
+        receipt_path = official.prepared_path / "apk-code-manifest.json"
+        receipt = json.loads(receipt_path.read_bytes())
+        if receipt["manifest"] != official.version or receipt["source_manifest"] != official.apk_version \
+                or receipt["apk_sha256"] != official.apk_sha256:
+            raise ValueError("Embedded APK schema receipt differs from the active source")
+        expected = {Path(row["path"]).as_posix(): row["sha256"] for row in receipt["outputs"]}
+        for path in sorted(set(apk_formats.sources.values())):
+            relative = path.relative_to(ROOT).as_posix()
+            digest = sha256(path.read_bytes())
+            if expected.get(relative) != digest:
+                raise ValueError("Embedded APK formatter differs from its source receipt: " + relative)
+            legacy_sources.append(dict(path=relative, sha256=digest))
     return templates, stage_fast_types, dict(sources=sources, selected=selected, superseded=superseded,
-        formatters=formatter_sources, stageFastTypesSha256=sha256(json_bytes(stage_fast_types)))
+        formatters=formatter_sources, verifiedCurrentCode=verified_current_code,
+        apkFormatters=legacy_sources, apkFormatterComponents=legacy_components,
+        stageFastTypesSha256=sha256(json_bytes(stage_fast_types)))
 
 
 def load_current_interaction_inputs():
-    apk, constructors = Apk(), Constructors()
+    source = OfficialSource()
+    apk, constructors = Apk(), Constructors(source.prepared_path / "official-code")
     templates, stage_fast_types, template_evidence = load_fast_stage_templates(apk)
     input_records = {}
 
