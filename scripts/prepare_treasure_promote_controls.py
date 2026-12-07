@@ -238,7 +238,8 @@ def prepare(check=False):
     assembly=DEST/'Zjcs.Official.TreasurePromoteUI.asmdef'
     outputs[assembly]=(json.dumps(dict(name='Zjcs.Official.TreasurePromoteUI',references=['Zjcs.Official.ProfessionUI','Zjcs.Official.WorldUI',
         'Zjcs.Official.World.NativeLabelUI','Zjcs.Official.TreasureCultivation','Zjcs.Official.TreasureUI','Zjcs.Official.TreasureIconUI',
-        'Zjcs.Official.TreasureSlotsUI','Zjcs.Official.TreasureDetailUI','Unity.ugui']),indent=2)+'\n').encode()
+        'Zjcs.Official.TreasureSlotsUI','Zjcs.Official.TreasureDetailUI','Zjcs.Official.ItemDetailUI',
+        'Zjcs.Official.HomeCurrencyWindowsUI','Unity.ugui']),indent=2)+'\n').encode()
     for path in list(outputs):
         token=hashlib.md5(('zjcs:treasure-promote:'+path.relative_to(ROOT).as_posix()).encode()).hexdigest()
         importer='AssemblyDefinitionImporter' if path.suffix=='.asmdef' else 'MonoImporter'
@@ -247,6 +248,7 @@ def prepare(check=False):
     for relative in ('Official/TreasurePromoteUI/ITreasurePromoteServices.cs','Official/TreasurePromoteUI/ITreasurePieceServices.cs','Official/ProfessionUI/IProfessionMaterialServices.cs',
         'Offline/TreasureUI/OfflineTreasurePromoteServices.cs','Offline/TreasureUI/OfflineTreasurePromoteWindowView.cs',
         'Offline/TreasureUI/OfflineTreasureMaterialServices.cs','Offline/TreasureUI/OfflineTreasureUseItemBindings.cs',
+        'Offline/ProfessionUI/OfflineNativeMaterialIcons.cs',
         'Official/HomeHudUI/OfficialHomeTopBarAssetCatalog.cs',
         'Official/HomeCurrencyActionsUI/HomeCurrencyActionFactory.cs','Offline/HomeUI/OfflineHomeCurrencyPlayer.cs',
         'Offline/TreasureUI/OfflineTreasureIconServices.cs','Offline/HomeCurrencyUI/OfflineHomeCurrencyWindows.cs'):

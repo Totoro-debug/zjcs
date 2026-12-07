@@ -80,7 +80,7 @@ foreach($file in @('Presentation/Home/OfflineHomeTreasureAssets.cs','Offline/Hom
 }
 foreach($file in @('Official/PartnersUI/Detail/PartnerAdventureUiUtils.cs','Official/WorldUI/WorldPopupWindow.cs','Official/WorldUI/WorldWindowBlurMask.cs','Presentation/Home/PartnerWindowBlurCapture.cs','Presentation/World/OfficialDungeonPopupMask.cs','Presentation/Home/HomeHudView.PropertyTooltips.cs','Presentation/Home/OfflineNativeItemDetails.cs','Presentation/Home/OfflineNativeItemDetailWindows.cs','Presentation/Home/OfflineHomeIncomeItemDetails.cs','Offline/HomePlayerHealthUI/OfflineHomePlayerHealthConfiguration.cs','Official/WorldUI/WorldNativeGradientData.cs','Official/ProfessionUI/ProfessionPlayerPropItem.cs','Official/ProfessionUI/ProfessionImageResourceBridge.cs',
     'Offline/ProfessionUI/OfflineProfessionGradientPresets.cs','Offline/ProfessionUI/OfflineProfessionPropertyScope.cs','Offline/ProfessionUI/OfflineSceneItemIconContext.cs','Offline/Progression/OfflineTreasureTipService.cs','Offline/HomeCurrencyUI/OfflineHomeCurrencyWindows.cs',
-    'Offline/ProfessionUI/ProfessionNativeSceneRenderer.Parts.cs','Official/ProfessionUI/BaseSkeletonFollower.cs','Official/ProfessionUI/SkeletonRendererFollower.cs',
+    'Offline/ProfessionUI/ProfessionNativeSceneRenderer.Parts.cs','Offline/ProfessionUI/OfflineNativeMaterialIcons.cs','Official/ProfessionUI/BaseSkeletonFollower.cs','Official/ProfessionUI/SkeletonRendererFollower.cs',
     'Presentation/Home/HomeHudView.NativeMainland.cs',
     'Presentation/Home/HomeFeatureRuntime.MainlandEntry.cs','Presentation/Home/HomeFeatureRuntime.MainlandState.cs',
     'Presentation/Home/HomeFeatureRuntime.MainlandStory.cs','Presentation/Home/HomeFeatureRuntime.MainlandTips.cs',
