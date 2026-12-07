@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/partner-native-role-views-source-manifest.json": "c80aed110be301e8b828240ae3968a77025557ef56782a6e651a2a7b6d2962d8",
+    "assets/reference/battle-animation/current-partner-role-views-source-manifest.json": "d505da23f99fa46cb389a23c5705439b83c6ba075986a23cf27f3d9211df2bec",
+    "unity/Assets/Official/Combat/NativePartnerAssets/Resources/Combat/NativePartnerAssets/RoleGraphs/Prefabs/Playables/EC/Battle/Monster/playable_10608_generate.prefab": "4709d4b112e29086b676734e2f6886d83b0b28922f07f9e51bad282d18d32f70",
+    "unity/Assets/Official/Combat/NativePartnerAssets/Resources/Combat/NativePartnerAssets/RoleGraphs/Prefabs/Playables/EC/Battle/Monster/playable_10608_generate.prefab.meta": "354b028c42b9f1f0129d2a555a78527540203ffd7ac929d392e4ca3b183d0818",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/prepare_partner_native_role_views.py": "8a5cbd63fb01859720eabb0a206dcfa6698dd7d43d40c72d9c8b1b3ce1e3cd77",
+    "scripts/bind_current_partner_generation_prefab.py": "2a4b3f3d9364b2476284b0ecdb9da420f283359247d4c2c62f15933256061d42"
+  },
+  "historical_source": {
+    "bundle": "defaultpackage_share_1dae284e1445fa1caeb299b80e856f28.bundle",
+    "bundle_hash": "f031efa197598c34a254eedad38896a0",
+    "path_id": "3512908897364267471",
+    "origin": "official_cdn",
+    "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/f031efa197598c34a254eedad38896a0.bundle",
+    "manifest": "884_156692",
+    "bundle_size": 857,
+    "bundle_sha256": "c89c50462ffcfa705a2a4276a3d0fb6ee52bab405a85e4fd8fdfe5b5044ba765"
+  },
+  "current_source": {
+    "bundle": "defaultpackage_share_1dae284e1445fa1caeb299b80e856f28.bundle",
+    "bundle_hash": "f031efa197598c34a254eedad38896a0",
+    "path_id": "3512908897364267471",
+    "origin": "apk_zip",
+    "manifest": "911_156995",
+    "apk_manifest": "895_156822",
+    "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+    "apk_entry": "assets/yoo/DefaultPackage/f031efa197598c34a254eedad38896a0.bundle",
+    "raw_size": 857,
+    "raw_sha256": "c89c50462ffcfa705a2a4276a3d0fb6ee52bab405a85e4fd8fdfe5b5044ba765"
+  },
+  "native_object_sha256": "0d2f911509ea73de6feec4c7aa81f747b1d861f5eaff2792f640ca5f7395ae14",
+  "installed_prefab": {
+    "path": "unity/Assets/Official/Combat/NativePartnerAssets/Resources/Combat/NativePartnerAssets/RoleGraphs/Prefabs/Playables/EC/Battle/Monster/playable_10608_generate.prefab",
+    "sha256": "4709d4b112e29086b676734e2f6886d83b0b28922f07f9e51bad282d18d32f70",
+    "meta_sha256": "354b028c42b9f1f0129d2a555a78527540203ffd7ac929d392e4ca3b183d0818"
+  },
+  "format_changed": false,
+  "operation": "Bind the used partner generation prefab to the byte-identical current official bundle and its existing role view references; preserve the converted prefab and GUID."
+}
