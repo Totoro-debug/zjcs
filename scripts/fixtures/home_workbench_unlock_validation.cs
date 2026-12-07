@@ -253,4 +253,71 @@ public static partial class TreasureDetailNativeValidation
         collection.Close(); yield return new WaitForSeconds(1.2f);
         home.Close(); home = null; yield return null;
     }
+
+    private static IEnumerator CheckWorkbenchDecoration(string slot, string saveRoot, int ordinary)
+    {
+        OpenWorkbenchHome(slot, saveRoot); yield return new WaitForSeconds(.5f);
+        var skins = home.Rules.Data.furnitureSkins.Where(row => row.furnitureType == (int)EFurniture.Desk)
+            .OrderBy(row => row.isDefault).ThenBy(row => row.skinItemId).ToArray();
+        Require(skins.Length == 6, "Verify every original workbench decoration through its actual UI.");
+        foreach (var skin in skins) {
+            int id = skin.skinItemId;
+            if (!skin.isDefault)
+                Require(home.Profile.ApplyInventoryTransaction("workbench:owned-skin:" + id, save => {
+                    if (!OfflineInventoryOperations.Grant(save.Player, id, 1, DateTimeOffset.UtcNow.ToUnixTimeSeconds()).IsApplied)
+                        throw new InvalidOperationException("Cannot own isolated decoration: " + id);
+                }).IsApplied, "Own the actual workbench decoration in isolated inventory: " + id);
+            home.Hud.ShowHomeSkins(); yield return new WaitForSeconds(.5f);
+            var panel = UnityEngine.Object.FindObjectOfType<Zjcs.Official.HomeDecorationUI.HomeSkinPanel>();
+            Require(panel, "Production decoration entry opens the original panel: " + id);
+            var tab = panel.GetComponentsInChildren<Zjcs.Official.HomeDecorationUI.HomeSkinFurnitureSubTabItem>(false)
+                .Single(item => item.NameText.myKey == "Efurniture.Desk").ItemToggle;
+            yield return HomeValidationInput.ScrollIntoView(tab, Require);
+            yield return HomeValidationInput.WaitUntilClickable(tab, Require);
+            HomeValidationInput.ClickVisible(tab, Require); yield return new WaitForSeconds(.5f);
+            Require(tab.isOn, "The original furniture subtab selects the workbench: " + id);
+            Button FindSkin() => panel.GetComponentsInChildren<Zjcs.Official.HomeDecorationUI.HomeSkinItem>(false)
+                .FirstOrDefault(item => item.ItemInfo != null && item.ItemInfo.ItemInfo.ClassId == id)?.ItemIcon.Button;
+            var list = panel.GetComponentInChildren<Zjcs.Official.HomeDecorationUI.HomeSkinFurnitureContent>().HomeSkinItemScrollRect;
+            yield return HomeValidationInput.ScrollLoopIntoView(list, FindSkin, Require);
+            HomeValidationInput.ClickVisible(FindSkin(), Require); yield return new WaitForSeconds(.5f);
+            Require(home.Session.SkinOf(0, (int)EFurniture.Desk)?.SkinItemId == id,
+                "The original decoration card commits the real workbench selection: " + id);
+            yield return Capture("24-workbench-decoration-" + id);
+            HomeValidationInput.ClickVisible(panel.CloseBtn, Require);
+            float end = Time.realtimeSinceStartup + 120;
+            while (panel && Time.realtimeSinceStartup < end) yield return null;
+            Require(!panel && !home.Hud.AnyModalOpen, "Original decoration hide restores camera and scene ownership: " + id);
+            yield return WaitWorkbenchState(FurnitureBase.EFurnitureState.Functional);
+            var live = home.NativeFurnitureInstance(EFurniture.Desk);
+            string model = live.name;
+            Require(model == skin.prefabName + "(Clone)", "Decoration mounts its exact official prefab: " + id);
+            Require(live.transform.parent.name == "DeskSlot" && live.GetComponentsInChildren<Component>(true).All(item => item),
+                "The selected original workbench has its complete components in the real DeskSlot: " + id);
+            Require(live.GetComponentsInChildren<Renderer>(true).Any(item => item.sharedMaterials.Any(material => material)),
+                "The selected workbench binds real original materials: " + id);
+            ClickWorkbenchScene(); yield return new WaitForSeconds(1.2f);
+            var collection = home.GetComponent<OfflineTreasureWindowView>();
+            Require(collection && collection.Window && collection.Window.State == WorldPopupWindow.EState.Show,
+                "The decorated workbench collider opens its original collection: " + id);
+            yield return CloseWorkbenchNativeWindow(collection.Window.gameObject);
+            yield return Capture("25-workbench-selected-" + id);
+            home.Close(); home = null; yield return null;
+            OpenWorkbenchHome(slot, saveRoot); yield return new WaitForSeconds(.5f);
+            yield return WaitWorkbenchState(FurnitureBase.EFurnitureState.Functional);
+            Require(home.Session.SkinOf(0, (int)EFurniture.Desk)?.SkinItemId == id
+                && home.NativeFurnitureInstance(EFurniture.Desk).name == model,
+                "Cold city loading restores the decoration and its actual original prefab: " + id);
+            ClickWorkbenchScene(); yield return new WaitForSeconds(1.2f);
+            collection = home.GetComponent<OfflineTreasureWindowView>();
+            Require(collection && collection.Window && collection.Window.State == WorldPopupWindow.EState.Show
+                && home.Profile.Save.Player.CharacterProperties.Treasures.Any(item => item.ClassId == ordinary && item.Active && item.Star == 1),
+                "Cold decorated workbench opens the original collection with the trained treasure: " + id);
+            yield return Capture("26-workbench-restored-" + id);
+            yield return CloseWorkbenchNativeWindow(collection.Window.gameObject);
+            Require(errors == 0, "Decoration, real scene interaction and cold restoration have no Unity errors: " + id);
+        }
+        home.Close(); home = null; yield return null;
+    }
+
 }

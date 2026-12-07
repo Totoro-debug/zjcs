@@ -184,6 +184,7 @@ public static partial class TreasureDetailNativeValidation
         if(Environment.GetEnvironmentVariable("ZJCS_HOME_TREASURE_WORKBENCH")=="1") {
             yield return CheckWorkbench(profiles,slot,ordinary);
             yield return CheckWorkbenchColdEntry(profiles,slot,saveRoot,ordinary);
+            yield return CheckWorkbenchDecoration(slot,saveRoot,ordinary);
             if(home)home.Close();home=null;yield return null;yield break;
         }
         if(Environment.GetEnvironmentVariable("ZJCS_HOME_TREASURE_SOURCES")=="1") {

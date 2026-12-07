@@ -227,7 +227,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_ordinary_item_det
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_workbench_map_hint_validation.cs') -Destination (Join-Path $fixture 'HomeWorkbenchMapHintValidation.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_property_tooltip_validation.cs') -Destination (Join-Path $fixture 'HomePropertyTooltipValidation.cs') -Force
 @{name='TreasureDetailNativeValidation';includePlatforms=@('Editor');references=@(
-    'Zjcs.Validation.HomeCommon','Zjcs.Official.HomeFurniture','Zjcs.Official.HomeUI',
+    'Zjcs.Validation.HomeCommon','Zjcs.Official.HomeFurniture','Zjcs.Official.HomeUI','Zjcs.Official.HomeDecorationUI',
     'Zjcs.Offline.PropertyTooltipUI','Zjcs.Official.PropertyTooltipUI','Zjcs.Official.HomePlayerPanelUI','Zjcs.Official.SkillsUI','Launch','Zjcs.Editor','Zjcs.Presentation.Home','Zjcs.Offline.Home','Zjcs.Offline.HomeUI',
     'Zjcs.Offline.HomeCurrencyUI','Zjcs.Offline.HomeExperienceUI','Zjcs.Offline.HomeHudUI','Zjcs.Offline.PartnersUI',
     'Zjcs.Offline.ProfessionUI','Zjcs.Offline.TreasureUI','Zjcs.Offline.Progression','Zjcs.Offline.State','Zjcs.Offline.CharacterCreation','Zjcs.Offline.HomeTaskUI',
