@@ -14,6 +14,16 @@ param(
 )
 $ErrorActionPreference='Stop'
 if($OrdinaryLifetime){$OrdinaryDetails=[switch]::new($true)}
+$focusedSuites=@{
+    SceneSources=[bool]$SceneSources
+    SceneWorkbench=[bool]$SceneWorkbench
+    PropertyTooltips=[bool]$PropertyTooltips
+    OrdinaryDetails=[bool]$OrdinaryDetails
+}
+$selectedSuites=@($focusedSuites.Keys | Where-Object {$focusedSuites[$_]})
+if($selectedSuites.Count -gt 1){
+    throw ('Run focused suites separately; otherwise the fixture skips later suites: '+($selectedSuites -join ', '))
+}
 if($PropertyTooltips -or $OrdinaryDetails){$Collection=[switch]::new($true)}
 if($SceneWorkbench){$Collection=[switch]::new($true)}
 if($Collection){$Family=[switch]::new($true)}
