@@ -21,7 +21,7 @@
 - 冷却列记录主实体的基础冷却。开场、变体或状态追加的修改按实战配置结算。无主动施放冷却的被动以 `—` 显示。
 - 完成状态以对应怪物或技能的单机规则、原生表现、正式玩法及 Windows 实机证据为依据。缺少完整证据时标为未完成。 [职业技能](../character/skills.md) · [战斗执行](../combat/battle-execution.md)
 
-既有原生怪物控制器、动画片段及状态路径绑定与固定来源的原始对象逐项一致，保留已有 GUID 和本地加载身份；见[当前动画来源](../../assets/reference/battle-animation/current-monster-animator-assets-source-manifest.json)。骨骼、纹理及其他表现资源由各自清单维护，此绑定不表示整个怪物表现或玩法已完成。
+既有原生怪物控制器、动画片段及状态路径绑定与固定来源的原始对象逐项一致；已用控制器另核对完整原始资源包及实际状态、片段引用，保留已有 GUID 和本地加载身份。来源见[当前动画](../../assets/reference/battle-animation/current-monster-animator-assets-source-manifest.json)。骨骼、纹理及其他表现资源由各自清单维护，此绑定不表示整个怪物表现或玩法已完成。
 
 既有怪物外观的图集、低清纹理加载器及本地纹理目录按[当前绑定来源](../../assets/reference/battle-animation/current-monster-appearance-bindings-source-manifest.json)核对完整官方字段和实际原生对象／本地 GUID，保持现有绑定格式；纹理、材质及骨骼载荷分别维护。
 
