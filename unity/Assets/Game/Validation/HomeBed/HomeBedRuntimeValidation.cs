@@ -90,6 +90,8 @@ public static partial class HomeBedRuntimeValidation
     {
         ValidateOwnedProject();
         AssetDatabase.Refresh();
+        Require(TMP_Settings.instance != null,
+            "Shared TMP settings must load before native text components initialize");
         ValidateNativeBedFields();
         if (OutsideThemesOnly) ValidateNativeOutsideFields();
         Debug.Log("HOME_BED_IMPORT_PASSED");
@@ -557,6 +559,8 @@ public static partial class HomeBedRuntimeValidation
         Require(Screen.width == 675 && Screen.height == 1463,
             "Bed validation requires the native portrait display surface: " + Screen.width + "x" + Screen.height);
         checksCount = 0;
+        Require(TMP_Settings.instance != null,
+            "Shared TMP settings must load before native text components initialize");
         string saveRoot = Path.Combine(Work, "isolated-saves");
         var creation = CharacterCreationOfflineService.OpenDefault(saveRoot);
         string slot = creation.CreateSlot();
