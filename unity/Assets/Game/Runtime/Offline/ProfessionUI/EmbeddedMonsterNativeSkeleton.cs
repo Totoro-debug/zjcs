@@ -51,7 +51,7 @@ namespace Zjcs.Offline.ProfessionUI
             var asset = Resources.Load<TextAsset>("Combat/EmbeddedMonsterSkeletons/bindings")
                 ?? throw new FileNotFoundException("Original embedded monster skeleton bindings are not packaged.");
             var data = Obj(OfficialEquipmentJson.Parse(asset.text));
-            if (!Equals(data["manifest"], "884_156692")) throw new InvalidDataException("Embedded monster source differs.");
+            if (!Equals(data["manifest"], "911_156995")) throw new InvalidDataException("Embedded monster source differs.");
             var bound = new Dictionary<Component, EmbeddedMonsterNativeSkeleton>();
             foreach (var row in Arr(data["graphs"]).Select(Obj))
             {

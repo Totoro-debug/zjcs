@@ -1,0 +1,1577 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/battle-animation/embedded-monster-skeletons-source-manifest.json": "aa9284d85b56ae4b0efcd52ab9b183f1c5e07763beb41a49d7ba198e5a7a4c8e",
+    "assets/reference/battle-animation/current-remaining-monster-packets-source-manifest.json": "935b354fde3e14a380d2237c249676783df00fb0b8db4975374051e419edbd8e",
+    "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json": "512a95c43f10e80401277c73f492515cb34c4944b0cdccdb66bd0c9edda76255",
+    "assets/reference/current-retained-texture-assets-source-manifest.json": "e3ef04ea1aa34ea9725dd32d6a7706e03ea1a1307283c9435eef6165e4798d50",
+    "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/bindings.json": "08ef613f58cc483dedf25e01c24a224cd6daa18b64a1da2cff2658218122ac51",
+    "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/bindings.json.meta": "5fb29dbddd32408587b1d621c7034f9f79e9fc3a177d0b4ac32377157416419c",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/EmbeddedMonsterNativeSkeleton.cs": "34637c1a47ff5c9690dd7fce319254b5f8946e5f81efd415856e38bd07dda4e8",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/EmbeddedMonsterNativeSkeleton.cs.meta": "e5e6905a751338af2c1d12c52e1c89828cda9081348e31f6ea21a34c6f43fe15",
+    "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3481.bytes": "4d04c3726f4bc4b19c22c45384f1789d2610457621ae1451af86c5169fd79655",
+    "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3481.bytes.meta": "0d6abe655768f51f2d9591097fa5b7f43cda49ad7409734143382491c8fa980e",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3481/monster_3481_Material.mat": "3cd5560e63814de20c3119cfee290c0839e65a7ab705d24081095ac55fc12449",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/18160/playable18160.prefab": "34c731de86d26509f2a829e2fb5d3a1f19db30a0ec39e4d6eed947963909f995",
+    "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3620.bytes": "e67d414fbee42430cdf963e7d09013736330aff05391f6236b05e134d7005bd7",
+    "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3620.bytes.meta": "a6985f9057c9cd3b7db0c5bffc48a7d1a875cc55509f8faa292515c5faf55c61",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3620/monster_3620_Material.mat": "c8ef6d32dafb6b1ce4e66386826a04cacab8508f4dd81a616f7d944aef833a35",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/18620/playable18620_LR.prefab": "28c5754085f4aad75884a65028641dd9a5b1a3ecf3d83d8d29a6bd0f4a69921c",
+    "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3331.bytes": "9e72bca0181eabd4dbb8e1da2f8e401d3d7e446468b633baa352948368bfd3c9",
+    "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3331.bytes.meta": "ae1b00f4d93e7799440ab859e048c9db6d3c1e4235a99a49568968fb90eb2a81",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3331/monster_3331_Material.mat": "6d14d16fb17ebed4d1404c29eaa173af97ddfbb4320e7f5a9bc4fad68e597bdf",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/59470/playable59470.prefab": "5fe0100898ae2567d62d751daa3546df1c0a6464487a26f0bbbb72e555927fc5",
+    "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3636.bytes": "841d0161d7bfc9dbed3f8f3abc977b3384d86460a6ccc9e7f1c735c5d51c7912",
+    "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3636.bytes.meta": "d9fdd8a7ed1ee0a7f3ce01a28c2c446fea7ef3878b8e154defb0c15900f66877",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3636/monster_3636_Material.mat": "44fba3965e057f91fe78dce9ef6e28222b69240d2a653ee464cd09a4a89c77b8",
+    "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3636-high.asset": "03766c037471f8bce95dfc0b654d52f81b6d5e0750b3600a97b61c68cce246ba",
+    "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3636-high.asset.meta": "821c5ed38295970a443359254899ad9cbc6dbf28953bc03f80646707a0fc9e9a",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/59940/playable59940.prefab": "c9652f3b9b6aaa022117c989be70a64066136b366e87b348d380b1f70cf9604b",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/source-packages/cloud/DefaultPackage/e95887f7223eec3f1dfb37ca25c17b24.bundle": "25a3e0df9a44bf6fe7156277ef0a2c23e3a0283c81085390591ea50ef7b9e7e6",
+    ".tools/source-packages/cloud/DefaultPackage/d106cfdcdc71afee3d62f6b5841d6e4d.bundle": "fc62dbf63b6059002dd38d26b465136b45c8e22e717ff058da848cd0e8fe12e6",
+    ".tools/source-packages/cloud/DefaultPackage/1ebafa7b3391695f96f76fa00cde45c9.bundle": "ec125492d72f80c0c6b0e248a8fa6ba9a189ab5905649900037473fb9f523117",
+    ".tools/source-packages/cloud/DefaultPackage/03352271af21c42873e5743f9afa6a80.bundle": "dd082e9c31d0119ad9691c30477b128a8f9746d0434e69f209f9d06135b4c691",
+    ".tools/source-packages/cloud/DefaultPackage/4677d181d36e24df512827fd94ebaab0.bundle": "dbb4cd526c1aa9d491b204f9b876e2d36d2db84bd135b4a1e9ff5852223f6684",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53",
+    "scripts/official_battle_spine_component.py": "45b7923bcd2d5b2fdcfd85bc91cefecc119119055eeb09d26e59811d951d5429",
+    "scripts/stage_current_partner_detail_prefab_components.py": "33a2752bf29302afb5af4b3516684338945ca56782fcfff9a9d1c7e7e48d9a3f",
+    "scripts/prepare_battle_embedded_monster_skeletons.py": "822d1911b923ccdc03e995d302ba9bf1a581eb0cf6b1c25f7a5821bbf7e5b569",
+    "scripts/bind_current_embedded_monster_skeletons.py": "fc8e0e22c21e5009ff035461c41c7a7f7cec07e6618a7a53cad46a7a6e5dbde2"
+  },
+  "instances": [
+    {
+      "skill_id": 18160,
+      "path": "effect (1)/Spine GameObject (monster_3481)",
+      "renderer": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_18160.bundle",
+          "bundle_hash": "a1c707a5389cacd6c46ee24e467ab2f5",
+          "path_id": "-6420320180596540253",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a1c707a5389cacd6c46ee24e467ab2f5.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7379,
+          "bundle_sha256": "fa8edf937fed8181a8ecfd29a8c70accd2e95867a7486c7d1f1a844e51c55be2"
+        },
+        "sha256": "8565d31dde565ce0761601ad4322ebd83203e39bbd2c5db614eb4767247700de"
+      },
+      "mesh": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_18160.bundle",
+          "bundle_hash": "a1c707a5389cacd6c46ee24e467ab2f5",
+          "path_id": "9185501514350820515",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a1c707a5389cacd6c46ee24e467ab2f5.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7379,
+          "bundle_sha256": "fa8edf937fed8181a8ecfd29a8c70accd2e95867a7486c7d1f1a844e51c55be2"
+        },
+        "sha256": "985bb63c98e4e3b3ae403c4f2c983fa1fe0405c985095519ce025d2f592a261e"
+      },
+      "extras": []
+    },
+    {
+      "skill_id": 18620,
+      "path": "effect (1)/Spine GameObject (monster_3620)",
+      "renderer": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_18620.bundle",
+          "bundle_hash": "072aea426f74f64455cccb70fa672e49",
+          "path_id": "-1765380349419256137",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/072aea426f74f64455cccb70fa672e49.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 47166,
+          "bundle_sha256": "19ffc8607d4c250e1dd3501b5511f99f92912dd67e22831e93cd2cde8b301f7f"
+        },
+        "sha256": "291da4446f766914283f07b8d44e2f301f381ca027f240b232879e784aa183c8"
+      },
+      "mesh": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_18620.bundle",
+          "bundle_hash": "072aea426f74f64455cccb70fa672e49",
+          "path_id": "1218056218178750135",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/072aea426f74f64455cccb70fa672e49.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 47166,
+          "bundle_sha256": "19ffc8607d4c250e1dd3501b5511f99f92912dd67e22831e93cd2cde8b301f7f"
+        },
+        "sha256": "aad5c2c588490301bbbeece98b8ae355637c0efca54e4741cdf4ee6d0ec2c637"
+      },
+      "extras": []
+    },
+    {
+      "skill_id": 18620,
+      "path": "effect (2)/Spine GameObject (monster_3620)",
+      "renderer": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_18620.bundle",
+          "bundle_hash": "072aea426f74f64455cccb70fa672e49",
+          "path_id": "-1694980629005334857",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/072aea426f74f64455cccb70fa672e49.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 47166,
+          "bundle_sha256": "19ffc8607d4c250e1dd3501b5511f99f92912dd67e22831e93cd2cde8b301f7f"
+        },
+        "sha256": "d94ed02a36fdaba93b99a7fd083ce4f7e1d82a16f0cc06b2b821ac5869e16389"
+      },
+      "mesh": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_18620.bundle",
+          "bundle_hash": "072aea426f74f64455cccb70fa672e49",
+          "path_id": "7269713422883882679",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/072aea426f74f64455cccb70fa672e49.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 47166,
+          "bundle_sha256": "19ffc8607d4c250e1dd3501b5511f99f92912dd67e22831e93cd2cde8b301f7f"
+        },
+        "sha256": "7190b839490179897a67ae0b914c04c8c2d312382ec47b93be9fbba59eef2fb3"
+      },
+      "extras": []
+    },
+    {
+      "skill_id": 18620,
+      "path": "effect (4)/Spine GameObject (monster_3620)",
+      "renderer": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_18620.bundle",
+          "bundle_hash": "072aea426f74f64455cccb70fa672e49",
+          "path_id": "-3314991947542296905",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/072aea426f74f64455cccb70fa672e49.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 47166,
+          "bundle_sha256": "19ffc8607d4c250e1dd3501b5511f99f92912dd67e22831e93cd2cde8b301f7f"
+        },
+        "sha256": "c21773267c36c8d893b223e45900ac2a12e6fcb4c60e86295bff40e0e87973e7"
+      },
+      "mesh": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_18620.bundle",
+          "bundle_hash": "072aea426f74f64455cccb70fa672e49",
+          "path_id": "6660942010071975607",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/072aea426f74f64455cccb70fa672e49.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 47166,
+          "bundle_sha256": "19ffc8607d4c250e1dd3501b5511f99f92912dd67e22831e93cd2cde8b301f7f"
+        },
+        "sha256": "05c4eae5f4551c213e5e6fc9b2dee07febb568fdfcce01d586b612da125075d4"
+      },
+      "extras": []
+    },
+    {
+      "skill_id": 18620,
+      "path": "effect (5)/Spine GameObject (monster_3620)",
+      "renderer": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_18620.bundle",
+          "bundle_hash": "072aea426f74f64455cccb70fa672e49",
+          "path_id": "-1042571166433999177",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/072aea426f74f64455cccb70fa672e49.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 47166,
+          "bundle_sha256": "19ffc8607d4c250e1dd3501b5511f99f92912dd67e22831e93cd2cde8b301f7f"
+        },
+        "sha256": "1a49c677d4e989e8cf28ea2d6b3b385900cdae457658ffbd62963a1ac4058e58"
+      },
+      "mesh": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_18620.bundle",
+          "bundle_hash": "072aea426f74f64455cccb70fa672e49",
+          "path_id": "-1262931384846973257",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/072aea426f74f64455cccb70fa672e49.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 47166,
+          "bundle_sha256": "19ffc8607d4c250e1dd3501b5511f99f92912dd67e22831e93cd2cde8b301f7f"
+        },
+        "sha256": "8d2d281b6700fc7c2897c4a433961c2d58bb43c4343a4c8d14dbd6e6b4677bf3"
+      },
+      "extras": []
+    },
+    {
+      "skill_id": 18620,
+      "path": "effect (6)/Spine GameObject (monster_3620)",
+      "renderer": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_18620.bundle",
+          "bundle_hash": "072aea426f74f64455cccb70fa672e49",
+          "path_id": "9035580071298336439",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/072aea426f74f64455cccb70fa672e49.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 47166,
+          "bundle_sha256": "19ffc8607d4c250e1dd3501b5511f99f92912dd67e22831e93cd2cde8b301f7f"
+        },
+        "sha256": "93f22e31110f93d2b3fa819bd547ddd5257f8620d8432620a082247e114c82b3"
+      },
+      "mesh": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_18620.bundle",
+          "bundle_hash": "072aea426f74f64455cccb70fa672e49",
+          "path_id": "2530323077786240695",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/072aea426f74f64455cccb70fa672e49.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 47166,
+          "bundle_sha256": "19ffc8607d4c250e1dd3501b5511f99f92912dd67e22831e93cd2cde8b301f7f"
+        },
+        "sha256": "c1ad18038a973684638aaff6bbe8a87539326318e365eec57e0f32b81789a00f"
+      },
+      "extras": []
+    },
+    {
+      "skill_id": 59470,
+      "path": "effect (1)/Spine GameObject (monster_3331)",
+      "renderer": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_59470.bundle",
+          "bundle_hash": "e82c51211ac740a3a0b179770bdbaea8",
+          "path_id": "7641788639648896552",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/e82c51211ac740a3a0b179770bdbaea8.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 207654,
+          "bundle_sha256": "7d71b9ba9e57cc3c0f310a10da11e6f4e89a2aaca5226e40994db20267864f15"
+        },
+        "sha256": "dc671bdc66eda7cfa201b2cfe797d41652b890df413498b3024eab3be1cccd8e"
+      },
+      "mesh": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_59470.bundle",
+          "bundle_hash": "e82c51211ac740a3a0b179770bdbaea8",
+          "path_id": "385360021296666152",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/e82c51211ac740a3a0b179770bdbaea8.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 207654,
+          "bundle_sha256": "7d71b9ba9e57cc3c0f310a10da11e6f4e89a2aaca5226e40994db20267864f15"
+        },
+        "sha256": "b05c4ffc82c9cf274c717c36f0059712adfba4212ac6774b1ecb3e679ded715c"
+      },
+      "extras": [
+        {
+          "type": "SkeletonRendererFollower",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_59470.bundle",
+            "bundle_hash": "e82c51211ac740a3a0b179770bdbaea8",
+            "path_id": "4214402414814451240",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/e82c51211ac740a3a0b179770bdbaea8.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 207654,
+            "bundle_sha256": "7d71b9ba9e57cc3c0f310a10da11e6f4e89a2aaca5226e40994db20267864f15"
+          },
+          "sha256": "ba1eda45d4fdf1622ab360d9cd317ec2bfc824beb03db9faf984e9d968dca63a"
+        }
+      ]
+    },
+    {
+      "skill_id": 59940,
+      "path": "jijia_copy/GameObject/ModelPreview_3636",
+      "renderer": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_59940.bundle",
+          "bundle_hash": "646f9035b512227e18d222a65698de1e",
+          "path_id": "3466134397988865616",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/646f9035b512227e18d222a65698de1e.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 45410,
+          "bundle_sha256": "b30c921bd89fe09376eff4f6fde5fdb918745bf5401550993e31ca9b0a9dc560"
+        },
+        "sha256": "4859c1218ce682b17af0a91bb027341b1b2c312e9bb5262954e8eb90c94f11e5"
+      },
+      "mesh": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_59940.bundle",
+          "bundle_hash": "646f9035b512227e18d222a65698de1e",
+          "path_id": "5283225771127178832",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/646f9035b512227e18d222a65698de1e.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 45410,
+          "bundle_sha256": "b30c921bd89fe09376eff4f6fde5fdb918745bf5401550993e31ca9b0a9dc560"
+        },
+        "sha256": "f136af7be2d2c5f7e7e399c63bde0af643976b206786ccd2a00d7e0a85b8df90"
+      },
+      "extras": [
+        {
+          "type": "AppearanceCombineSkin",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_59940.bundle",
+            "bundle_hash": "646f9035b512227e18d222a65698de1e",
+            "path_id": "-8199702401086749104",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/646f9035b512227e18d222a65698de1e.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 45410,
+            "bundle_sha256": "b30c921bd89fe09376eff4f6fde5fdb918745bf5401550993e31ca9b0a9dc560"
+          },
+          "sha256": "4c7cf458760815c4905ec622e7e6a74978c92e4b613d7045d2528cfcaa9be606"
+        },
+        {
+          "type": "loader",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3636.bundle",
+            "bundle_hash": "4677d181d36e24df512827fd94ebaab0",
+            "path_id": "6084354968482619284",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/4677d181d36e24df512827fd94ebaab0.bundle",
+            "raw_size": 381737,
+            "raw_sha256": "dbb4cd526c1aa9d491b204f9b876e2d36d2db84bd135b4a1e9ff5852223f6684"
+          },
+          "sha256": "b56de99e599e8445af53b110748ec9fe1446e59fb7b79bf5b14cb218a437c842"
+        },
+        {
+          "type": "SkeletonRendererHighTexturePreview",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_59940.bundle",
+            "bundle_hash": "646f9035b512227e18d222a65698de1e",
+            "path_id": "485251107583067728",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/646f9035b512227e18d222a65698de1e.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 45410,
+            "bundle_sha256": "b30c921bd89fe09376eff4f6fde5fdb918745bf5401550993e31ca9b0a9dc560"
+          },
+          "sha256": "d3ff14247180177f97f390bf8782e04417e2944ff484e4593cea53e5cc0dcb13"
+        },
+        {
+          "type": "DynamicSkeletonRenderSeparator",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_59940.bundle",
+            "bundle_hash": "646f9035b512227e18d222a65698de1e",
+            "path_id": "1756110301913318992",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/646f9035b512227e18d222a65698de1e.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 45410,
+            "bundle_sha256": "b30c921bd89fe09376eff4f6fde5fdb918745bf5401550993e31ca9b0a9dc560"
+          },
+          "sha256": "b02f2de4f1eb7dac4f99115d98b1cbac410ce69ed4ddc9260db8ff6b89f6ef5b"
+        },
+        {
+          "type": "SkeletonPartsRenderer",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_59940.bundle",
+            "bundle_hash": "646f9035b512227e18d222a65698de1e",
+            "path_id": "-6269922193501878704",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/646f9035b512227e18d222a65698de1e.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 45410,
+            "bundle_sha256": "b30c921bd89fe09376eff4f6fde5fdb918745bf5401550993e31ca9b0a9dc560"
+          },
+          "sha256": "8963738d547455b67b688b277d45e3377e62a7432898e0b6d9fc8723168534da"
+        },
+        {
+          "type": "AttachmentFollower",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_59940.bundle",
+            "bundle_hash": "646f9035b512227e18d222a65698de1e",
+            "path_id": "-5262291553343338928",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/646f9035b512227e18d222a65698de1e.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 45410,
+            "bundle_sha256": "b30c921bd89fe09376eff4f6fde5fdb918745bf5401550993e31ca9b0a9dc560"
+          },
+          "sha256": "385734d552762f6eb6f60ee84fedb70346cbf45d05cab576cdb94430e06e1a38"
+        }
+      ]
+    }
+  ],
+  "schemas": {
+    "Assembly-CSharp:SkeletonRendererFollower": [
+      {
+        "level": 0,
+        "type": "SkeletonRendererFollower",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "BoneName",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "SlotName",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "AttachmentName",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "Gos",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$GameObject>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "FollowZSpacing",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "ZFront",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "FollowLocalScale",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "FollowBoneWorldFlip",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "FollowRotation",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "FollowSkeletonTransformFlipX",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "InitializeOnAwake",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SkeletonRenderer>",
+        "name": "SkeletonRenderer",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:AppearanceCombineSkin": [
+      {
+        "level": 0,
+        "type": "AppearanceCombineSkin",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "WorkOnPlaying",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsUI",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "UseRandomSkin",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "CombineSkins",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:SkeletonRendererHighTexturePreview": [
+      {
+        "level": 0,
+        "type": "SkeletonRendererHighTexturePreview",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SkeletonRenderer>",
+        "name": "mSkeletonRenderer",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$YooAssetTextureLoader>",
+        "name": "mTextureLoader",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:AppearanceSystem.Runtime.YooAssetTextureLoader": [
+      {
+        "level": 0,
+        "type": "YooAssetTextureLoader",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$AtlasAssetBase>",
+        "name": "atlasAsset",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SkeletonDataAsset>",
+        "name": "skeletonDataAsset",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "maxPlaceholderSize",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "unloadAfterSecondsUnused",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "placeholderMap",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PlaceholderTextureMapping",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "PPtr<$Texture>",
+        "name": "placeholderTexture",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "YooAssetTextureReference",
+        "name": "targetTextureReference",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SpineTextureAssetProxy",
+        "name": "AssetReference",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "mAssetGuid",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "YooAssetTextureReference",
+        "name": "dyeTextureReference",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SpineTextureAssetProxy",
+        "name": "AssetReference",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "mAssetGuid",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "LevelOfResolution",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "PlaceholderPath",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "TargetTexturePath",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "DyeTexturePath",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:AppearanceSystem.SpineExt.DynamicSkeletonRenderSeparator": [
+      {
+        "level": 0,
+        "type": "DynamicSkeletonRenderSeparator",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SkeletonRenderer>",
+        "name": "skeletonRenderer",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "copyPropertyBlock",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "copyMeshRendererFlags",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "partsRenderers",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$SkeletonPartsRenderer>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "OptimizeRender",
+        "flags": 16384
+      }
+    ],
+    "spine-unity:Spine.Unity.SkeletonPartsRenderer": [
+      {
+        "level": 0,
+        "type": "SkeletonPartsRenderer",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      }
+    ],
+    "Assembly-CSharp:AttachmentFollower": [
+      {
+        "level": 0,
+        "type": "AttachmentFollower",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SkeletonRenderer>",
+        "name": "SkeletonRenderer",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SkeletonGraphic>",
+        "name": "SkeletonGraphic",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "BoneName",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "SlotName",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "AttachmentName",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "Gos",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$GameObject>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "FollowZSpacing",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "ZFront",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "FollowLocalScale",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "FollowRotation",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "FollowSkeletonTransformFlipX",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "InitializeOnAwake",
+        "flags": 16384
+      }
+    ]
+  },
+  "format_changed": false,
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/bindings.json",
+      "previous_sha256": "08ef613f58cc483dedf25e01c24a224cd6daa18b64a1da2cff2658218122ac51",
+      "sha256": "dcfbcfc75e057e7ea0a90c85d0d64ae98991c17891a75c8a29318d21eadcb269",
+      "meta_sha256": "5fb29dbddd32408587b1d621c7034f9f79e9fc3a177d0b4ac32377157416419c"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/ProfessionUI/EmbeddedMonsterNativeSkeleton.cs",
+      "previous_sha256": "34637c1a47ff5c9690dd7fce319254b5f8946e5f81efd415856e38bd07dda4e8",
+      "sha256": "800c8a97fb9dc4901e42bef1465402d7d7a56422e483b58b51910b0eace2110f",
+      "meta_sha256": "e5e6905a751338af2c1d12c52e1c89828cda9081348e31f6ea21a34c6f43fe15"
+    }
+  ],
+  "operation": "Compare the eight existing embedded monster skeleton instances, renderers, followers and loaders against the current source. Resolve shifted references to their actual native objects, retain existing current packets, textures, materials and skill prefabs, and synchronize the binding version."
+}
