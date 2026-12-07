@@ -24,6 +24,8 @@
 
 原生面板区分已持有装潢的选用和指定物品的临时预览：选用成功后保存，预览仅改变显示，页面停用时按各位置当前保存的选用恢复。原始分类、条目、穿戴标记、新物品标记、循环滚动列表和开关动画由同一窗口会话管理，动态创建的对象在激活前绑定实际服务。[控制器来源](../../../assets/reference/home-decoration-source-manifest.json) · [会话服务来源](../../../assets/reference/home-decoration-session-source-manifest.json)
 
+普通入口按背包中的装潢道具开放分类：家具、主题、环境分别要求至少一件类型 428、429、430 的道具；总入口要求其中任一类满足。默认外观可用不等于已持有该类道具。指定物品预览沿原生例外显示对应分类，不授予所有权。[分类开放配置来源](../../../assets/reference/home-rules-current-source-manifest.json)
+
 正式主城入口已接入完整原生窗口，使用实际角色背包、存档、分类开放条件、场景输入令牌、红点与音效服务。编辑期间使用当前原生家园镜头、拖动和缩放调度，关闭后释放订阅并恢复主城镜头；头像等原有界面按窗口令牌隐藏和恢复。[当前镜头来源](../../../assets/reference/home-camera-current-source-manifest.json) · [窗口资源来源](../../../assets/reference/home-decoration-window-assets-source-manifest.json)
 
 窗口沿用当前官方中文、原生图标、品质框和附件；缺省文字沿官方语言服务返回原键。图标保持原始 Sprite 几何、枢轴、UV 和采样参数，复用本地图像加载器。[图标资源来源](../../../assets/reference/home-decoration-icons-source-manifest.json) · [共用图标配置来源](../../../assets/reference/home-decoration-shared-icon-source-manifest.json)

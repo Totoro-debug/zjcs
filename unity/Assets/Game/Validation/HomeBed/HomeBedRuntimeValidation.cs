@@ -1094,13 +1094,23 @@ public static partial class HomeBedRuntimeValidation
                     .GetComponent<Zjcs.Official.HomeEntityRuntime.HomeSlotEntityData>().FurnitureDict[EFurniture.Bed],
                     "Closing preview restores the live bed slot: " + id);
                 yield return Capture("house-preview-restored-" + id + ".png");
-                Require(home.Profile.ApplyInventoryTransaction("bed-test:owned-house:" + id, save => {
-                    if (!OfflineInventoryOperations.Grant(save.Player, id, 1, DateTimeOffset.UtcNow.ToUnixTimeSeconds()).IsApplied)
-                        throw new InvalidOperationException("Cannot seed isolated house skin: " + id);
-                }).IsApplied, "Own the selected house in the isolated inventory: " + id);
+                OwnHouseSkin(id);
+            }
+            if (id == 4700) {
+                var conditions = Field<Zjcs.Official.HomeMainUiControls.IHomeMainUiConditions>(home.Hud, "nativeMenuConditions");
+                var themeCondition = conditions.GetFunctionCondition(Zjcs.Official.HomeHudUI.FunctionType.HomeThemeSkin);
+                if (!conditions.IsMet(themeCondition)) {
+                    Require(home.Profile.InventoryCount(4701) == 0,
+                        "Cold default-room fixture retains the original theme category ownership restriction");
+                    OwnHouseSkin(4701);
+                    yield return WaitFrames(3);
+                    Require(conditions.IsMet(themeCondition),
+                        "Owning an actual theme item unlocks the original theme category before selecting the default room");
+                }
             }
             var previousHouse = home.NativeHouseInstance;
             var previousBed = home.NativeFurnitureInstance(EFurniture.Bed);
+            int previousSkinId = home.Session.SkinOf(1, (int)Zjcs.Official.HomeEntityCreation.HomeThemeType.House)?.SkinItemId ?? 4700;
             home.Hud.ShowHomeSkins();
             yield return WaitFrames(6);
             var panel = Object.FindObjectOfType<Zjcs.Official.HomeDecorationUI.HomeSkinPanel>();
@@ -1120,12 +1130,16 @@ public static partial class HomeBedRuntimeValidation
             yield return Zjcs.Validation.HomeCommon.HomeValidationInput.ScrollLoopIntoView(list, FindHouse, Require);
             Zjcs.Validation.HomeCommon.HomeValidationInput.ClickVisible(FindHouse(), Require);
             yield return WaitFrames(4);
-            Require(home.Session.SkinOf(1, (int)Zjcs.Official.HomeEntityCreation.HomeThemeType.House)?.SkinItemId == id,
+            Require((home.Session.SkinOf(1, (int)Zjcs.Official.HomeEntityCreation.HomeThemeType.House)?.SkinItemId ?? 4700) == id,
                 "Original theme card saves the house selection: " + id);
             yield return CloseRoomDecoration(panel);
             var house = home.NativeHouseInstance;
-            Require(house && house.activeInHierarchy && !previousHouse && !previousBed,
-                "Theme replacement releases the previous real house and its furniture: " + id);
+            Require(house && house.activeInHierarchy, "Selected native house remains active: " + id);
+            if (previousSkinId != id)
+                Require(!previousHouse && !previousBed, "Theme replacement releases the previous real house and its furniture: " + id);
+            else
+                Require(house == previousHouse && home.NativeFurnitureInstance(EFurniture.Bed) == previousBed,
+                    "Selecting the current native house retains its original room and furniture instances: " + id);
             var slots = house.GetComponent<Zjcs.Official.HomeEntityRuntime.HomeSlotEntityData>();
             Require(slots && house.GetComponentsInChildren<Component>(true).All(value => value), "House has its complete native components: " + id);
             int clocks = CheckNativeRoomEnvironment(house, "house " + id);
@@ -1180,11 +1194,19 @@ public static partial class HomeBedRuntimeValidation
             home = OpenHome(slot, saveRoot, pointer);
             yield return WaitFrames(6);
             Require(home.NativeHouseInstance && home.NativeHouseInstance.name == houseName
-                && home.Session.SkinOf(1, (int)Zjcs.Official.HomeEntityCreation.HomeThemeType.House)?.SkinItemId == id,
+                && (home.Session.SkinOf(1, (int)Zjcs.Official.HomeEntityCreation.HomeThemeType.House)?.SkinItemId ?? 4700) == id,
                 "Cold reload restores the real selected house: " + id);
             FocusBed(home);
             yield return Capture("restored-house-" + id + ".png");
         }
+    }
+
+    private static void OwnHouseSkin(int id)
+    {
+        Require(home.Profile.ApplyInventoryTransaction("bed-test:owned-house:" + id, save => {
+            if (!OfflineInventoryOperations.Grant(save.Player, id, 1, DateTimeOffset.UtcNow.ToUnixTimeSeconds()).IsApplied)
+                throw new InvalidOperationException("Cannot seed isolated house skin: " + id);
+        }).IsApplied, "Own the selected house in the isolated inventory: " + id);
     }
 
     private static IEnumerator CloseRoomDecoration(Zjcs.Official.HomeDecorationUI.HomeSkinPanel panel)
