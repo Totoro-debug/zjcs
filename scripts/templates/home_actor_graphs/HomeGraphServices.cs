@@ -1,6 +1,7 @@
 public interface IHomeGraphPlayerData : IHomeScheduleFurnitureAvailability
 {
     Sex Sex { get; }
+    Profession BaseProfession { get; }
 }
 public interface IHomeGraphHomeData
 {

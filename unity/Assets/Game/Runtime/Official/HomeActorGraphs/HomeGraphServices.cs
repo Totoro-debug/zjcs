@@ -16,6 +16,7 @@ using Zjcs.Official.HomeNavigation;
 using Zjcs.Official.HomeActorSchedule;
 using Zjcs.Official.HomeEnvironmentTime;
 using Sex = Zjcs.Official.ProfessionUI.Sex;
+using Profession = Zjcs.Official.ProfessionUI.Profession;
 using ActionEventData = Zjcs.Official.HomeFurniture.ActionEventData;
 using BehaviourActTiming = Zjcs.Official.HomeModelEnvironment.BehaviourActTiming;
 namespace Zjcs.Official.HomeActorGraphs
@@ -24,6 +25,7 @@ using NodeGraph = Zjcs.Official.NodeGraph.NodeGraph;
 public interface IHomeGraphPlayerData : IHomeScheduleFurnitureAvailability
 {
     Sex Sex { get; }
+    Profession BaseProfession { get; }
 }
 public interface IHomeGraphHomeData
 {

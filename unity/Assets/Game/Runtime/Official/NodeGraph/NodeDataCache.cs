@@ -157,8 +157,8 @@ public static class NodeDataCache
 
 	private static void BuildCache()
 	{
-		portDataCache = new PortDataCache();
 		List<Type> allTypes = XNodeReflectionHelper.CreateProvider().GetAllTypes();
+		portDataCache = new PortDataCache();
 		for (int i = 0; i < allTypes.Count; i++)
 		{
 			CachePorts(allTypes[i]);

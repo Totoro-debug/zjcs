@@ -46,6 +46,7 @@ namespace Zjcs.Presentation.Home
         readonly IHomeEntityDataAgent entities;
         readonly Func<string> groundName;
         readonly Func<Sex> sex;
+        readonly Func<Zjcs.Official.ProfessionUI.Profession> baseProfession;
         readonly Func<EFurniture, bool> furniture;
         readonly Func<bool> limited;
         readonly Action<ActionEventData> publish;
@@ -63,12 +64,14 @@ namespace Zjcs.Presentation.Home
 
         public HomePlayerGraphRuntime(HomePlayerActorView view, HomeEnvironmentView environment,
             IHomeEntityDataAgent entities, Func<string> groundName, Func<Sex> sex,
+            Func<Zjcs.Official.ProfessionUI.Profession> baseProfession,
             Func<EFurniture, bool> furniture, Func<bool> limited, Action<ActionEventData> publish,
             Action<string, Zjcs.Official.HomeModelEnvironment.BehaviourActTiming, bool> notify,
             Func<HomeActorRenderState, HomeActorRenderState> mapRenderState)
         {
             this.environment = environment; this.entities = entities; this.groundName = groundName;
-            this.sex = sex; this.furniture = furniture; this.limited = limited; this.publish = publish;
+            this.sex = sex; this.baseProfession = baseProfession ?? throw new ArgumentNullException(nameof(baseProfession));
+            this.furniture = furniture; this.limited = limited; this.publish = publish;
             parent = view.Transform.parent;
             var data = Resources.Load<TextAsset>("Home/ActorGraphs/player-host");
             if (!data) throw new InvalidOperationException("Original Home player host configuration is missing.");
@@ -142,6 +145,7 @@ namespace Zjcs.Presentation.Home
         public IHomeGraphHomeData HomeData => this;
         public IHomeGraphPlayerData PlayerData => this;
         public Sex Sex => sex();
+        public Zjcs.Official.ProfessionUI.Profession BaseProfession => baseProfession();
         public bool HasFurniture(EFurniture type) => furniture(type);
         public Zjcs.Official.HomeActorGraphs.IHomeEnvironmentManager HomeEnvironmentManager => this;
         public IHomeGraphActionEventPublisher ActionEventPublisher => this;

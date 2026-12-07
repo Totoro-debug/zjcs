@@ -25,7 +25,8 @@ CORE = ('HomeActionGraph', 'HomeDecisionGraph', 'HomeBehaviourGraphBase', 'HomeG
     'HomeBehaviourGraphPhase', 'HomeForceSwitchMode', 'HomeActorMoveRuntime',
     'HomeActorChannelActionRuntime', 'IHomeActorExecutionRuntimeContext', 'HomeActorRenderStateController')
 NODE_NAMES = ('Node', 'NodeGraph', 'NodePort', 'NodeDataCache', 'SceneGraph',
-    'IXNodeReflectionProvider', 'DefaultXNodeReflectionProvider', 'XNodeReflectionHelper')
+    'IXNodeReflectionProvider', 'DefaultXNodeReflectionProvider', 'XNodeReflectionHelper', 'XNodeReflectionProvider')
+REGISTRY_NODES = ('ActionFinishNode', 'ActionProfessionConditionNode', 'DecisionFailureNode', 'DecisionSuccessNode')
 
 
 def sha(raw):
@@ -65,16 +66,24 @@ def strip_trace(text):
     return pattern.sub(replace,text)
 
 
-def prepare():
+def prepare(registration_only=False):
     source=OfficialSource()
     if source.version!='911_156995': raise ValueError('Use selected current graph runtime source')
     code=source.prepared_path/'official-code/client-source'
     catalog=json.loads((ROOT/'unity/Assets/Game/Resources/Home/ActorGraphs/catalog.json').read_bytes())
-    names=set(CORE)|{node['node_type'] for graph in catalog['graphs'].values() for node in graph['nodes']}
+    names=set(CORE)|set(REGISTRY_NODES)|{node['node_type'] for graph in catalog['graphs'].values() for node in graph['nodes']}
+    registry_source=(code/'XNode/XNodeReflectionProvider.cs').read_text('utf-8-sig')
+    registry=[name for name in re.findall(r'typeof\((\w+)\)',registry_source)
+        if (code/'Home.ActorBehaviour'/(name+'.cs')).is_file()]
+    if len(registry)!=len(set(registry)) or not set(registry)<=names:
+        raise ValueError('Verify every original Home registry node before adapting its type binding')
+    used={node['node_type'] for graph in catalog['graphs'].values() for node in graph['nodes']}
+    if not used<=set(registry): raise ValueError('A selected graph node is absent from the official registry')
     paths=[code/'Home.ActorBehaviour'/(name+'.cs') for name in sorted(names)]
     paths += [code/'XNode'/(name+'.cs') for name in NODE_NAMES]
     paths += [code/'XNode/XNodeReflectionProvider.cs',code/'Home.ActorBehaviour/IHomeBehaviourServiceCenter.cs',code/'NodeGraphWindowAttribute.cs']
     paths += [code.parent/'common-source/Common/Sex.cs',code/'BehaviourActTiming.cs',code/'Home/HomePlayerBehaviour.cs']
+    paths.append(code/'AppearanceSystem.Runtime/AppearanceUtils.cs')
     playable_contract=code.parent/'game-framework-source/GameFramework/IMyPlayableManager.cs'
     paths.append(playable_contract)
     inputs=source.verify_code_files(paths)
@@ -91,9 +100,11 @@ def prepare():
     if re.sub(r'\s+','',definition) not in re.sub(r'\s+','',shared_timing):
         raise ValueError('Verify shared behaviour notification timing values')
     prior=json.loads(RECEIPT.read_bytes())['outputs'] if RECEIPT.exists() else {}
-    outputs={}
+    outputs=dict(prior) if registration_only else {}
+    selected=set(REGISTRY_NODES)|{'XNodeReflectionHelper','XNodeReflectionProvider','NodeDataCache','HomeGraphServices'}
     def write(path,raw):
         key=path.relative_to(ROOT).as_posix()
+        if registration_only and path.name.split('.')[0] not in selected: return
         if path.exists() and path.read_bytes()!=raw and sha(path.read_bytes())!=prior.get(key):
             raise ValueError('Preserve another graph runtime change: '+key)
         path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw);outputs[key]=sha(raw)
@@ -118,6 +129,7 @@ def prepare():
             header+='using Zjcs.Official.HomeEntityBindings;\nusing Zjcs.Official.HomeNavigation;\n'
             header+='using Zjcs.Official.HomeActorSchedule;\nusing Zjcs.Official.HomeEnvironmentTime;\n'
             header+='using Sex = Zjcs.Official.ProfessionUI.Sex;\n'
+            header+='using Profession = Zjcs.Official.ProfessionUI.Profession;\n'
             header+='using ActionEventData = Zjcs.Official.HomeFurniture.ActionEventData;\n'
             header+='using BehaviourActTiming = Zjcs.Official.HomeModelEnvironment.BehaviourActTiming;\n'
         path=folder/(name+'.cs')
@@ -134,8 +146,18 @@ def prepare():
             text=text.replace(unused,'')
             text=text.replace('ColorUtility.TryParseHtmlString(hex, ref color)','ColorUtility.TryParseHtmlString(hex, out color)')
             text=text.replace('Color32.op_Implicit(new Color32(r, g, b, byte.MaxValue))','(Color)new Color32(r, g, b, byte.MaxValue)')
-        elif name=='XNodeReflectionHelper':
-            text=text.replace('new XNodeReflectionProvider()','new DefaultXNodeReflectionProvider()')
+        elif name=='XNodeReflectionProvider':
+            # Retain the official Home registry's order and exact type bindings.
+            # Other story entries belong to their existing story adapters.
+            entries=''.join('        Type.GetType("Zjcs.Official.HomeActorGraphs.'+node+
+                ', Zjcs.Official.HomeActorGraphs", true),\n' for node in registry)
+            text='public class XNodeReflectionProvider : IXNodeReflectionProvider\n{\n'+\
+                '    public List<Type> GetAllTypes() => new List<Type>\n    {\n'+entries+'    };\n}'
+        elif name=='NodeDataCache':
+            old='portDataCache = new PortDataCache();\n\t\tList<Type> allTypes = XNodeReflectionHelper.CreateProvider().GetAllTypes();'
+            new='List<Type> allTypes = XNodeReflectionHelper.CreateProvider().GetAllTypes();\n\t\tportDataCache = new PortDataCache();'
+            if old not in text: raise ValueError('Verify original node cache initialization before adapting failed type binding')
+            text=text.replace(old,new)
         elif name=='NodePort':
             text=text.replace('Object.op_Implicit((Object)(object)node)','((bool)(Object)(object)node)')
         emit(NODE,name,text)
@@ -147,6 +169,9 @@ def prepare():
         text=text.replace('AssetOperationHandle<HomeActionGraph>','IHomeActionGraphOperationHandle')
         text=text.replace('executionResourceLoader.LoadAssetByGuid<HomeActionGraph>(', 'executionResourceLoader.LoadActionGraph(')
         text=text.replace('.Config.Value.HomeTimeScaleRuntime','.HomeTimeScaleRuntime')
+        if name=='ActionProfessionConditionNode':
+            text=text.replace('AppearanceUtils.GetBaseProfession(context.ServiceCenter.HomeData.PlayerData.Profession)',
+                'context.ServiceCenter.HomeData.PlayerData.BaseProfession')
         text=text.replace('HomeBehaviourFrequencyLimiter.ShouldEnableFrequencyLimit()',
             'HomeBehaviourFrequencyLimiter.ShouldEnableFrequencyLimit(context.ServiceCenter.IsPlaying, context.ServiceCenter.MainPlayerNaturalTimeLimited)')
         text=text.replace('new HomeTimedBehaviourSelectionContext(context.ServiceCenter.HomeData, snapshot,',
@@ -204,7 +229,8 @@ def prepare():
     for path in (Path(__file__),template,catalog_template,clip_template,
         GRAPH/'HomeActorPlayableAssets.cs', GRAPH/'HomeActorPlayableAssets.cs.meta',
         ROOT/'assets/reference/home-actor-playables-native-source-manifest.json',
-        ROOT/'scripts/prepare_home_entity_bindings.py',ROOT/'scripts/prepare_unity_profession_appearance_resolver.py'):
+        ROOT/'scripts/prepare_home_entity_bindings.py',ROOT/'scripts/prepare_unity_profession_appearance_resolver.py',
+        ROOT/'unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionAppearanceBindings.cs'):
         inputs[path.relative_to(ROOT).as_posix()]=sha(path.read_bytes())
     validation_inputs={path.relative_to(ROOT).as_posix():sha(path.read_bytes()) for path in (
         ROOT/'scripts/fixtures/home_actor_graph_runtime_validation.cs',ROOT/'scripts/test_home_actor_graph_runtime.ps1',
@@ -216,10 +242,16 @@ def prepare():
         adaptations=['Shared binding, schedule and navigation types are reused; action graph descriptors retain the original GUID.',
             'Scene time, player data, random source, playables and events cross explicit mandatory host interfaces.',
             'The playable boundary retains the original prefab/source/target argument order and GameObject types.',
-            'Current official default reflection provider discovers migrated node types; the unrelated server-story editor validation helper is excluded after verifying no actor caller.',
+            'The official explicit registry retains all 34 Home actor node types and their order through exact migrated assembly/type names; other story entries remain in their existing adapters. Required-type binding failure leaves node-cache initialization retryable.',
+            'The profession condition reuses the formal player-appearance base-profession implementation, including initial and equipped weapon handling.',
             'Original logging is mapped to Unity diagnostics; primary constructors and decompiler syntax are lowered for Unity.'])
     RECEIPT.write_bytes((json.dumps(proof,ensure_ascii=False,indent=2)+'\n').encode())
     print('Prepared original actor graph runtime:',len(names),'actor sources;',len(NODE_NAMES),'shared node sources;',len(outputs),'outputs')
 
 
-if __name__=='__main__': prepare()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--node-registration-only',action='store_true',
+        help='Regenerate the node registry and direct contracts while preserving other module work')
+    prepare(parser.parse_args().node_registration_only)

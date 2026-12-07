@@ -100,11 +100,16 @@ namespace Zjcs.Presentation.Home
             try
             {
                 graphRuntime = new HomePlayerGraphRuntime(this, environment, entities, groundName,
-                    () => (Sex)ReadPlayer().Wardrobe.Sex, furniture, limited, publish, notify, null);
+                    () => (Sex)ReadPlayer().Wardrobe.Sex, ReadBaseProfession, furniture, limited, publish, notify, null);
             }
             catch { animatorRegistration.Dispose(); animatorRegistration = null; throw; }
         }
         public void RefreshGraphBindings() => graphRuntime?.RefreshBindings();
+        private Zjcs.Official.ProfessionUI.Profession ReadBaseProfession()
+        {
+            nativePlayer.Appearance.Refresh(Zjcs.Official.ProfessionUI.AppearanceOperateSource.Normal, false);
+            return (Zjcs.Official.ProfessionUI.Profession)nativePlayer.Appearance.GetBaseProfession(nativePlayer.Appearance.Profession);
+        }
         public void PlayStoryBehaviour(string behaviour)
         {
             if (disposed) throw new ObjectDisposedException(nameof(HomePlayerActorView));

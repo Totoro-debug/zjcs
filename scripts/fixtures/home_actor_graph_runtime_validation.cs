@@ -40,6 +40,7 @@ public static class HomeActorGraphRuntimeValidation
     {
         public IHomeGraphPlayerData PlayerData=>this;
         public Sex Sex=>Sex.Male;
+        public Zjcs.Official.ProfessionUI.Profession BaseProfession { get; set; } = Zjcs.Official.ProfessionUI.Profession.Zhanshi;
         public bool HasFurniture(EFurniture type)=>true;
     }
     sealed class Cache : IHomeRuntimeBindingCacheService
@@ -147,6 +148,14 @@ public static class HomeActorGraphRuntimeValidation
     public static void Run()
     {
         Application.logMessageReceived+=OnLog;
+        var provider=XNodeReflectionHelper.CreateProvider();
+        var registered=provider.GetAllTypes();
+        var actorTypes=typeof(HomeGraphNodeBase).Assembly.GetTypes()
+            .Where(type=>!type.IsAbstract && typeof(HomeGraphNodeBase).IsAssignableFrom(type)).ToArray();
+        Need(provider is XNodeReflectionProvider && registered.Count==34,
+            "Use the original explicit Home registry even when APK extraction assemblies are loaded");
+        Need(new HashSet<Type>(registered).SetEquals(actorTypes),
+            "Every migrated concrete Home node has exactly one original registry entry");
         var value=HomeNodeRuntimeState.Default;
         Need(!value.IsRunning && value.RunningStartTickIndex==-1,"Original runtime defaults");
         var resources=new Dictionary<string,Object>();
@@ -248,6 +257,25 @@ public static class HomeActorGraphRuntimeValidation
                 Need(!board.HasCurrentTemporaryRouteEdgePosition && board.CurrentPointId=="point","Stable target clears temporary route-edge state");
                 var frequency=board.GetOrCreateFrequencyData();
                 Need(ReferenceEquals(frequency,board.GetOrCreateFrequencyData()),"Actor frequency owner keeps its original daily cache");
+                var profession=graph.AddNode<ActionProfessionConditionNode>();
+                var finish=graph.AddNode<ActionFinishNode>();
+                var branchWait=graph.AddNode<ActionWaitNode>();branchWait.DurationSeconds=0;
+                profession.GetOutputPort("ZhanShi").Connect(finish.GetInputPort("Input"));
+                profession.GetOutputPort("FaShi").Connect(branchWait.GetInputPort("Input"));
+                ((Data)services.HomeData).BaseProfession=Zjcs.Official.ProfessionUI.Profession.Zhanshi;
+                Need(profession.Tick(context)==HomeGraphNodeStatus.Success,
+                    "Original warrior profession branch reaches the finish node");
+                ((Data)services.HomeData).BaseProfession=Zjcs.Official.ProfessionUI.Profession.Fashi;
+                Need(profession.Tick(context)==HomeGraphNodeStatus.Running,
+                    "Original mage profession branch reaches its distinct waiting node");
+                var decisionSuccess=ScriptableObject.CreateInstance<DecisionSuccessNode>();
+                var decisionFailure=ScriptableObject.CreateInstance<DecisionFailureNode>();
+                try {
+                    Need(decisionSuccess.Tick(context)==HomeGraphNodeStatus.Success,
+                        "Original decision success node returns Success");
+                    Need(decisionFailure.Tick(context)==HomeGraphNodeStatus.Failure,
+                        "Original decision failure node returns Failure");
+                } finally {Object.DestroyImmediate(decisionSuccess);Object.DestroyImmediate(decisionFailure);}
             } finally { foreach(var node in graph.nodes) Object.DestroyImmediate(node);Object.DestroyImmediate(graph);Object.DestroyImmediate(playablePrefab); }
         }
     }

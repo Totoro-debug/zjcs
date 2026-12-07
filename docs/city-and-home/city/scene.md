@@ -24,6 +24,8 @@
 
 家园时间以角色创建时间为起点，使用官方时间倍率。日历、时段、快进曲线与环境设置按[当前时间配置来源](../../../assets/reference/current-home-environment-time-configuration-source-manifest.json)维护，保留既有字段与资源身份。角色动画见[Spine 迁移决策](../../character/character-creation.md#spine-迁移决策)。场景拾取的刷新与奖励见[动物与落叶](../functions/random-rewards.md)。
 
+自然时间按官方 `Function 90` 解锁：角色达到 10 级，或 `FirstBattle` 完成次数至少为 1。条件未满足时保留原时间限制，主角不进行自然睡衣换装；就寝还要求已经拥有床。[条件来源](../../../assets/reference/home-rules-current-source-manifest.json)
+
 原生模型灯光与时钟的控制器和配置已核对到固定来源，正式主城已注入当前阶段时钟、功能限制及实体查询拥有者；实际原生钟表按阶段时间采样，房屋动画共用原场景时间轴，保留官方配置及执行顺序。正式主角行为图向同一拥有者发送进入与退出通知，房屋灯光读取同一当前行为状态。[来源核验](../../../assets/reference/home-model-environment-source-manifest.json)
 
 房屋外观的可选光照覆写组件保留官方能力检测、启用时暂存参数及禁用时恢复参数的顺序，已绑定外观原模型并通过隔离 Unity 生命周期检查；完整场景光照及整合后的 Windows Player 仍待核验。[来源核验](../../../assets/reference/home-outdoor-controls-source-manifest.json)
@@ -34,7 +36,7 @@
 
 角色动作图与主角决策图的数据已按固定来源提取，保留节点字段、端口和有序连接；已在隔离 Unity 中核对房屋通道、各床款与原动作图的引用。[动作图来源](../../../assets/reference/home-actor-graphs-source-manifest.json)
 
-官方节点、执行上下文、状态缓存与决策、动作调度已迁移，复用作息、寻路及家具事件。共用行为模块已补齐原生显示层级的覆盖与恢复，Playable 服务保留官方的来源与目标参数；已通过隔离 Unity 的完整原图还原、原决策进入睡眠、被子状态、强制退出及中断恢复规则检查。图中直接引用的动画片段已接入共用加载器，并在各原生角色控制器中核对播放、循环和时长；原生男女角色已通过睡眠、爬楼、起身的实际渲染，以及片段时钟、骨骼时长和外观刷新后的引用保留检查。规则检查与实际主角接线共同维护，建筑整体完成仍以原生场景和功能流程为准。[执行器来源](../../../assets/reference/home-actor-graph-runtime-source-manifest.json) · [原始动画来源](../../../assets/reference/home-actor-animation-clips-source-manifest.json)
+官方节点、执行上下文、状态缓存与决策、动作调度已迁移，复用作息、寻路及家具事件。节点类型沿官方定制清单登记，职业分支与正式角色外观共用基础职业判定。共用行为模块已补齐原生显示层级的覆盖与恢复，Playable 服务保留官方的来源与目标参数；已通过隔离 Unity 的完整原图还原、原决策进入睡眠、被子状态、强制退出及中断恢复规则检查。图中直接引用的动画片段已接入共用加载器，并在各原生角色控制器中核对播放、循环和时长；原生男女角色已通过睡眠、爬楼、起身的实际渲染，以及片段时钟、骨骼时长和外观刷新后的引用保留检查。规则检查与实际主角接线共同维护，建筑整体完成仍以原生场景和功能流程为准。[执行器来源](../../../assets/reference/home-actor-graph-runtime-source-manifest.json) · [原始动画来源](../../../assets/reference/home-actor-animation-clips-source-manifest.json)
 
 **行为图原生特效资源：已完成迁移及隔离 Unity 实际播放、画面核验。** 共用加载器已为全部原图绑定真实动画与特效，NPC 显隐序列复用原剧情资源，主角显隐与换装保留原粒子层级、挂接和时序。已在真实男女主角模型上验证显隐、重复借用、释放及存档冷读；正式主角行为图已复用该加载器。[特效来源](../../../assets/reference/home-actor-playables-native-source-manifest.json)
 

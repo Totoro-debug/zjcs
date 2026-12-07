@@ -14,7 +14,7 @@ public static class XNodeReflectionHelper
 {
 	public static IXNodeReflectionProvider CreateProvider()
 	{
-		return new DefaultXNodeReflectionProvider();
+		return new XNodeReflectionProvider();
 	}
 }
 }
