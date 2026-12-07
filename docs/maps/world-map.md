@@ -46,6 +46,8 @@
 
 [当前托管雷达视图](../../assets/reference/official-map/current-entity-radar-view-source-manifest.json)按实际主角身份登记，沿原始网格和容器事件刷新提示，保留非零曼哈顿范围、先离开后进入、提示复用与阶段状态订阅。取消登记先清空所属提示，再立即隐藏和回收，并清理范围集合及订阅。旧组件入口转接同一实现。
 
+已有碾压提示的原生预制体、动画及怪物挂点按[当前来源](../../assets/reference/official-map/current-mainline-fast-kill-tip-source-manifest.json)绑定；保留现有资源身份和挂点目录格式，其他雷达依赖分别维护来源。
+
 [角色动作等待图标](../../assets/reference/official-map/current-map-character-waiting-source-manifest.json)保留原始状态订阅、按需创建、动作缓存、共用图标回落及卸载释放顺序；原始配置解析器决定动作图片。[原生等待图标与图片](../../assets/reference/official-map/current-map-character-waiting-assets-source-manifest.json)按原始 GUID 和地址绑定，创建时保留预制体局部变换。状态由所属动作服务注入，单机社交范围沿用[离线访问约定](../common/offline-access.md)。
 
 [称号提供视图及演出处理器](../../assets/reference/official-map/current-character-honor-playables-source-manifest.json)保留玩家外观查询、异步取消、资源到达、淡入淡出、普通／快速传送与释放分支。单机查询读取本机原始玩家的实际外观，不生成其他玩家资料。[原生称号配置与演出资源](../../assets/reference/official-map/current-character-honor-assets-source-manifest.json)按原始 GUID 绑定；共用演出工厂在激活前注入语言、字体及字体材质服务。完整主角构建仍须接入所属地图的服务与存档状态。

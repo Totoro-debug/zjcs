@@ -152,7 +152,7 @@ namespace Zjcs.Editor
         public static void ValidateFastKillTipAssets()
         {
             var catalog = Resources.Load<OfficialMainlineFastKillTipCatalog>("World/Mainline/fast-kill-tip");
-            if (!catalog || !catalog.Prefab || !catalog.FastKillPrefab || catalog.Manifest != "884_156692")
+            if (!catalog || !catalog.Prefab || !catalog.FastKillPrefab || catalog.Manifest != "911_156995")
                 throw new InvalidDataException("Original fast-kill tip catalog is not bound.");
             var clone = UnityEngine.Object.Instantiate(catalog.FastKillPrefab);
             try
