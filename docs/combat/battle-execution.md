@@ -16,6 +16,8 @@
 
 已安装怪物的动画应用控制器按[当前控制器来源](../../assets/reference/battle-animation/current-monster-animation-controller-bindings-source-manifest.json)维护，保留原有实体范围、层级地址及配置格式。
 
+已用怪物的动画状态顺序及实际片段引用按[当前状态图来源](../../assets/reference/battle-animation/current-monster-animator-bindings-source-manifest.json)维护，动画资源本身继续分别核验。
+
 职业效果见[技能目录](../character/skills.md)。
 
 <a id="自定义实现"></a>
