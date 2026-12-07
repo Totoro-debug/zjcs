@@ -14,6 +14,8 @@
 
 技能内嵌和结算界面复用的怪物骨骼包按[当前完整数据来源](../../assets/reference/battle-animation/current-remaining-monster-packets-source-manifest.json)维护，核对全部骨骼、动画、图集区域和缩放，保留相同载荷、消费者编号及读取兼容标签；动画控制器、材质、纹理和适配资产分别迁移。怪物原生资源、着色器、动画和角色视图代码从所选官方来源对应的缓存读取并核验；纹理序列化模板替换后同时核验历史绑定和[当前纹理来源](../../assets/reference/current-recovered-native-textures-source-manifest.json)，保留其行内或分行的采样设置格式。
 
+已安装怪物的动画应用控制器按[当前控制器来源](../../assets/reference/battle-animation/current-monster-animation-controller-bindings-source-manifest.json)维护，保留原有实体范围、层级地址及配置格式。
+
 职业效果见[技能目录](../character/skills.md)。
 
 <a id="自定义实现"></a>
