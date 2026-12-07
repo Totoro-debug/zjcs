@@ -1,0 +1,125 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using Zjcs.Offline.CharacterCreation;
+using Zjcs.Offline.Progression;
+using Zjcs.Offline.State;
+using Zjcs.Official.ItemMerge;
+
+[InitializeOnLoad]
+public static class ItemMergeSharedValidation
+{
+    private const string Active = "Zjcs.ItemMergeShared.Active";
+    private static int checks;
+    private static double readyAt;
+    static ItemMergeSharedValidation() { EditorApplication.update += Update; }
+    public static void Run()
+    {
+        string project = Environment.GetEnvironmentVariable("ZJCS_ITEM_MERGE_PROJECT");
+        if (string.IsNullOrEmpty(project) || Path.GetFullPath(Application.dataPath) != Path.Combine(Path.GetFullPath(project), "Assets"))
+            throw new InvalidOperationException("Use the explicit isolated source project.");
+        readyAt = EditorApplication.timeSinceStartup + 12;
+        SessionState.SetBool(Active, true);
+    }
+    private static void Update()
+    {
+        if (!SessionState.GetBool(Active, false) || EditorApplication.timeSinceStartup < readyAt) return;
+        SessionState.SetBool(Active, false);
+        string work = Environment.GetEnvironmentVariable("ZJCS_ITEM_MERGE_OUTPUT");
+        try {
+            Check(work);
+            File.WriteAllText(Path.Combine(work, "result.json"), "{\"success\":true,\"checks\":" + checks + ",\"recipes\":38}");
+            Debug.Log("ITEM_MERGE_SHARED_PASSED: " + checks);
+            EditorApplication.Exit(0);
+        }
+        catch (Exception error) {
+            File.WriteAllText(Path.Combine(work, "result.json"), JsonUtility.ToJson(new Failure { error = error.ToString(), checks = checks }));
+            Debug.LogException(error); EditorApplication.Exit(1);
+        }
+    }
+    [Serializable] private sealed class Failure { public bool success; public string error; public int checks; }
+    private static void Require(bool value, string detail) { checks++; if (!value) throw new InvalidOperationException(detail); }
+    private static void Check(string work)
+    {
+        var data = JsonUtility.FromJson<ItemMergeData>(Resources.Load<TextAsset>("ItemMerge/item-merge-rules").text);
+        Require(data.Recipes.Length == 38 && data.Recipes.All(row => row.Count == 1 && row.LevelFactorId == 0),
+            "Cover all verified original direct recipes and their actual unit outputs.");
+        string root = Path.Combine(work, "isolated-saves");
+        var creation = CharacterCreationOfflineService.OpenDefault(root);
+        string slot = creation.CreateSlot(); var draft = creation.OpenDraft(slot); draft.name = "材料合成";
+        Require(creation.TryCreateCharacter(slot, draft, out string error)
+            && creation.TrySetInitialWeapon(slot, CharacterCreationOfflineService.SwordInitialWeaponType, out error), "Create isolated actual role: " + error);
+        var profiles = new ProfileSlotCatalog(root);
+        var profile = OfflineMainlineProgressSession.OpenCharacter(profiles, slot);
+        var catalog = OfflineItemMergeCatalog.LoadDefault();
+        bool blocked = false; int qualifications = 0;
+        var merge = new OfflineItemMergeService(profile, catalog, (save, itemId) => { qualifications++; return blocked; });
+        long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        foreach (var row in data.Recipes) {
+            int id = row.ProductId;
+            var fees = merge.Rules.GetMaterials(id, 4);
+            Require(profile.ApplyInventoryTransaction("seed:" + id, save => {
+                save.Player.Inventory.RemoveAll(item => item.ItemId == id || fees.ContainsKey(item.ItemId));
+                foreach (var fee in fees)
+                    if (!OfflineInventoryOperations.Grant(save.Player, fee.Key, fee.Value, now).IsApplied)
+                        throw new InvalidOperationException("Cannot fund original recipe: " + id);
+            }).IsApplied, "Fund the exact actual direct recipe: " + id);
+            string before = JsonUtility.ToJson(profile.Save);
+            blocked = true;
+            Require(merge.Merge(id, 2, now, "locked:" + id).Code == ItemMergeResultCode.Locked
+                && JsonUtility.ToJson(profile.Save) == before, "Locked recipe writes neither costs nor products: " + id);
+            blocked = false;
+            Require(merge.Merge(id, 5, now, "short:" + id).Code == ItemMergeResultCode.NotReady
+                && JsonUtility.ToJson(profile.Save) == before, "Insufficient direct materials do not auto-merge or write state: " + id);
+            qualifications = 0;
+            Require(merge.Merge(id, 3, now, "merge:" + id).IsApplied, "Commit actual recipe atomically: " + id);
+            Require(qualifications == 2, "Recheck qualification against the exact candidate transaction: " + id);
+            Require(profile.InventoryCount(id) == 3, "Grant the original requested output quantity: " + id);
+            foreach (var fee in merge.Rules.GetMaterials(id, 3))
+                Require(profile.InventoryCount(fee.Key) == fees[fee.Key] - fee.Value, "Debit exact original material quantity: " + id + "/" + fee.Key);
+            var cold = OfflineMainlineProgressSession.OpenCharacter(profiles, slot);
+            Require(JsonUtility.ToJson(cold.Save) == JsonUtility.ToJson(profile.Save), "Cold role reload preserves costs, products, counters and receipt: " + id);
+            before = JsonUtility.ToJson(profile.Save); qualifications = 0; blocked = true;
+            Require(merge.Merge(id, 3, now, "merge:" + id).Code == ItemMergeResultCode.Unchanged
+                && qualifications == 0 && JsonUtility.ToJson(profile.Save) == before, "Replayed committed request is inert even after qualification changes: " + id);
+            blocked = false;
+        }
+        int product = data.Recipes.First().ProductId;
+        string saved = JsonUtility.ToJson(profile.Save);
+        foreach (long amount in new[] { 0L, -1L, long.MaxValue })
+            Require(!merge.Merge(product, amount, now, "invalid:" + amount).IsApplied && JsonUtility.ToJson(profile.Save) == saved,
+                "Invalid or overflowing requested amounts preserve the complete actual save: " + amount);
+        Require(merge.Merge(product, 1, now, " ").Code == ItemMergeResultCode.InvalidArgument, "Reject empty operation identity.");
+        Require(merge.Merge(product, 1, -1, "negative-clock").Code == ItemMergeResultCode.InvalidArgument, "Reject invalid inventory clock.");
+        Require(merge.Merge(-1, 1, now, "unknown").Code == ItemMergeResultCode.InvalidArgument, "Reject unknown recipe identity.");
+        long maximum = data.MaxMergeAmountAtATime;
+        Require(maximum > 0 && maximum < long.MaxValue, "Use the actual original per-request maximum with a representable next unit.");
+        var boundaryFees = merge.Rules.GetMaterials(product, maximum + 1);
+        Require(profile.ApplyInventoryTransaction("boundary-seed", save => {
+            save.Player.Inventory.RemoveAll(item => item.ItemId == product || boundaryFees.ContainsKey(item.ItemId));
+            foreach (var fee in boundaryFees)
+                if (!OfflineInventoryOperations.Grant(save.Player, fee.Key, fee.Value, now).IsApplied) throw new InvalidOperationException("Boundary funding failed.");
+        }).IsApplied, "Fund above the original maximum without changing that maximum.");
+        saved = JsonUtility.ToJson(profile.Save);
+        Require(merge.Merge(product, maximum + 1, now, "above-max").Code == ItemMergeResultCode.NotReady
+            && JsonUtility.ToJson(profile.Save) == saved, "Original maximum rejects an otherwise fully funded request.");
+        Require(merge.Merge(product, maximum, now, "at-max").IsApplied && profile.InventoryCount(product) == maximum,
+            "Exactly the original maximum commits and restores its actual output quantity.");
+        Require(profile.ApplyInventoryTransaction("rollback-seed", save => {
+            save.Player.Inventory.RemoveAll(item => item.ItemId == product || boundaryFees.ContainsKey(item.ItemId));
+            save.Player.Inventory.Add(new OfflineItemStack { ItemId = product, Count = long.MaxValue });
+            foreach (var fee in merge.Rules.GetMaterials(product))
+                if (!OfflineInventoryOperations.Grant(save.Player, fee.Key, fee.Value, now).IsApplied) throw new InvalidOperationException("Rollback funding failed.");
+        }).IsApplied, "Prepare a product overflow after valid material debits.");
+        saved = JsonUtility.ToJson(profile.Save);
+        Require(merge.Merge(product, 1, now, "rollback").Code == ItemMergeResultCode.SaveRejected
+            && JsonUtility.ToJson(profile.Save) == saved, "Failed product grant rolls back preceding material debits and counters.");
+        Require(JsonUtility.ToJson(OfflineMainlineProgressSession.OpenCharacter(profiles, slot).Save) == saved,
+            "Cold disk reload confirms no partial debit or failed-request receipt escaped rollback.");
+        Require(typeof(Zjcs.Official.ItemMergeUI.MergeDetailPanel).GetMethod("Init") != null
+            && typeof(Zjcs.Official.ItemMergeUI.ComposeTargetDialog).GetMethod("GuideToSelectItem") != null,
+            "Complete original native merge controllers compile with the shared quantity, icon and loop-scroll controls.");
+    }
+}
