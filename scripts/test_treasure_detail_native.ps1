@@ -232,7 +232,8 @@ $wanted['scripts/fixtures/home_property_tooltip_validation.cs']=(Get-FileHash -L
 $wanted['scripts/fixtures/home_ordinary_item_detail_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_ordinary_item_detail_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted['scripts/fixtures/home_workbench_map_hint_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_workbench_map_hint_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $work 'staged-source.json') -Encoding utf8
-. (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
+. (Join-Path $PSScriptRoot 'unity_isolated_desktop.ps1')
+. (Join-Path $PSScriptRoot 'assert_unity_shader_log.ps1')
 $oldProject=$env:ZJCS_TREASURE_DETAIL_PROJECT;$oldOutput=$env:ZJCS_TREASURE_DETAIL_OUTPUT;$oldAutomation=$env:ZJCS_BATTLE_INPUT_AUTOMATION
 $oldPiece=$env:ZJCS_TREASURE_PIECE
 $oldFamily=$env:ZJCS_TREASURE_FAMILY
@@ -257,21 +258,13 @@ try{
 $log|Set-Content -LiteralPath (Join-Path $work 'current-unity-log.txt') -Encoding utf8
     $result=Join-Path $work 'result.json'
     if(Test-Path -LiteralPath $result){Remove-Item -LiteralPath $result}
-    $process=Start-UnityOnInternalDisplay -Editor $Editor -ArgumentList @('-muteAudio','-job-worker-count','2','-gc-helper-count','2',
+    $launch=Start-UnityOnIsolatedDesktop -Workspace $work -Editor $Editor -ArgumentList @('-muteAudio','-job-worker-count','2','-gc-helper-count','2',
         '-projectPath',('"'+$project+'"'),'-executeMethod','TreasureDetailNativeValidation.Run','-logFile',('"'+$log+'"'))
-    $process.PriorityClass='BelowNormal'
 }finally{$env:ZJCS_TREASURE_DETAIL_PROJECT=$oldProject;$env:ZJCS_TREASURE_DETAIL_OUTPUT=$oldOutput;$env:ZJCS_BATTLE_INPUT_AUTOMATION=$oldAutomation;$env:ZJCS_TREASURE_PIECE=$oldPiece;$env:ZJCS_TREASURE_FAMILY=$oldFamily;$env:ZJCS_TREASURE_COLLECTION=$oldCollection;$env:ZJCS_HOME_TREASURE_SOURCES=$oldSceneSources;$env:ZJCS_HOME_TREASURE_WORKBENCH=$oldSceneWorkbench;$env:ZJCS_HOME_PROPERTY_TOOLTIPS=$oldTooltips;$env:ZJCS_PROPERTY_TOOLTIPS_FOCUSED=$oldTooltipFocus;$env:ZJCS_HOME_ORDINARY_DETAILS=$oldOrdinary;$env:ZJCS_ORDINARY_LIFETIME_FOCUSED=$oldOrdinaryLifetime}
-Write-Output ('Treasure detail PID '+$process.Id+', output: '+$work)
-$timer=[Diagnostics.Stopwatch]::StartNew()
-while(-not $process.WaitForExit(10000)){
-    (Get-Item -LiteralPath $work).LastWriteTime=Get-Date;(Get-Item -LiteralPath (Split-Path $project)).LastWriteTime=Get-Date
-    if($timer.Elapsed.TotalMinutes -gt 25 -or ((Test-Path -LiteralPath $log) -and
-        (Select-String -LiteralPath $log -Pattern 'error CS\d+|Scripts have compiler errors' -Quiet))){
-        Stop-Process -Id $process.Id;throw ('Original detail checks stopped: '+$log)
-    }
-}
-$process.Refresh()
-if($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $work 'result.json')) -or
+Write-Output ('Treasure detail worker '+$launch.WorkerId+', output: '+$work)
+$state=Wait-UnityOnIsolatedDesktop $launch $log 25
+Assert-UnityShaderLog -Path $log
+if($state.ExitCode -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $work 'result.json')) -or
     -not (Select-String -LiteralPath $log -SimpleMatch 'TREASURE_DETAIL_NATIVE_PASSED:' -Quiet)){
     throw ('Original detail checks failed: '+$log)
 }
