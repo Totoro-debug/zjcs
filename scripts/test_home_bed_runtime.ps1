@@ -88,7 +88,7 @@ try {
     $frames = @()
     if (-not $RoomThemesOnly -and -not $OutsideThemesOnly -and -not $OutsideViewsOnly) {
         $frames = @('01-bed-repair-notice.png','02-bed-can-repair.png','03-bed-repair-dialog.png',
-        '03b-bed-repair-effect.png','04-bed-repaired.png','05-bed-dialog-open.png',
+        '03b-bed-repair-effect.png','04-bed-repaired.png','04b-bed-native-sleep.png','04c-bed-native-awake.png','05-bed-dialog-open.png',
         '06-bed-tip-level-0.png','07-bed-tip-level-1.png','08-bed-quick-receive-award.png',
         '10-bed-item-fast-tipdot.png','11-bed-fast-selection-dialog.png','12-bed-quick-off-dialog.png')
     foreach ($skinFrame in @('13-skin-4215-christmas.png','14-skin-4222-chinesestyle.png',

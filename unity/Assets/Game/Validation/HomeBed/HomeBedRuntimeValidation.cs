@@ -530,6 +530,16 @@ public static partial class HomeBedRuntimeValidation
             {
                 failure = new InvalidOperationException("Unexpected Unity errors observed: " + errors);
             }
+            if (failure != null)
+            {
+                yield return new WaitForEndOfFrame();
+                try
+                {
+                    var frame = ScreenCapture.CaptureScreenshotAsTexture();
+                    if (frame) { File.WriteAllBytes(Path.Combine(Work, "bed-runtime-failure.png"), frame.EncodeToPNG()); Object.Destroy(frame); }
+                }
+                catch (Exception captureError) { Debug.LogWarning("Bed failure frame unavailable: " + captureError.Message); }
+            }
             while (steps.Count > 0)
             {
                 try { (steps.Pop() as IDisposable)?.Dispose(); }
@@ -715,6 +725,8 @@ public static partial class HomeBedRuntimeValidation
         bedObj = home.NativeFurnitureInstance(EFurniture.Bed);
         bed = BedController(home);
         Require(bed.GetState() == FurnitureBase.EFurnitureState.Functional, "Repaired Functional state persists across cold Home reload");
+
+        yield return CheckNativeSleep();
 
         // Phase 3: TipLevels (-1, 0, 1), ExpForLevelUpPercentTip, QuickReceive ON/OFF, FastForward, HomeBed [6] TipDot
         long capacity = home.Session.Preview(1).Capacity;
