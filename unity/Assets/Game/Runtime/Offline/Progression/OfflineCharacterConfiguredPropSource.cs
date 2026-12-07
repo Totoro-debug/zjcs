@@ -276,6 +276,7 @@ namespace Zjcs.Offline.Progression
         private void CalculateTreasureSuits(OfflinePlayerProgress player,
             OfflineCharacterPropertyProgress state, Dictionary<int, long> result)
         {
+            List<OfflineCharacterTreasure> owned = OwnedTreasures(player, state);
             foreach (Dictionary<string, object> suit in catalog.Rows("treasure_suit"))
             {
                 int[] treasureIds = Integers(suit, "Treasures");
@@ -283,7 +284,7 @@ namespace Zjcs.Offline.Progression
                 var active = new List<OfflineCharacterTreasure>();
                 foreach (int treasureId in treasureIds)
                 {
-                    OfflineCharacterTreasure treasure = OwnedTreasures(player, state).FirstOrDefault(value =>
+                    OfflineCharacterTreasure treasure = owned.FirstOrDefault(value =>
                         value != null && value.ClassId == treasureId && value.Active);
                     if (treasure != null) active.Add(treasure);
                 }
