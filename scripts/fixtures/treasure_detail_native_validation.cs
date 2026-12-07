@@ -154,6 +154,11 @@ public static partial class TreasureDetailNativeValidation
         string slot=creation.CreateSlot();var draft=creation.OpenDraft(slot);draft.name="古遗物详情";
         Require(creation.TryCreateCharacter(slot,draft,out string error)&&creation.TrySetInitialWeapon(slot,CharacterCreationOfflineService.SwordInitialWeaponType,out error),"Create isolated actual character: "+error);
         var profiles=new ProfileSlotCatalog(saveRoot);var profile=OfflineMainlineProgressSession.OpenCharacter(profiles,slot);
+        fonts=OfflineHomeHudAssets.LoadDefault().CreateFontService();fonts.Initialize();
+        if(Environment.GetEnvironmentVariable("ZJCS_HOME_TREASURE_WORKBENCH")=="1") {
+            yield return CheckWorkbenchUnlock(profiles,slot,saveRoot,profile,ordinary);
+            profile=home.Profile;
+        }
         Require(profile.ApplyInventoryTransaction("detail-start",next=>{
             next.Player.Inventory.Add(new OfflineItemStack{ItemId=ordinary,Count=1});
             next.Player.CharacterProperties.Treasures.Add(new OfflineCharacterTreasure{ClassId=ordinary,Active=false,Star=0,HitCount=0});
@@ -165,8 +170,9 @@ public static partial class TreasureDetailNativeValidation
                 next.Player.Inventory.Add(new OfflineItemStack{ItemId=material.ItemId,Count=material.Count+100});
             next.Player.Inventory.Add(new OfflineItemStack{ItemId=rules.GetTreasure(ordinary).TreasurePieceId,Count=37});
         }).IsApplied,"Seed real inactive and task treasures, original activation materials and fragments.");
-        fonts=OfflineHomeHudAssets.LoadDefault().CreateFontService();fonts.Initialize();
-        home=HomeFeatureRuntime.BeginWithNativePointer(slot,saveRoot,null,new Pointer());home.TutorialAutoStartEnabled=false;
+        if(!home) {
+            home=HomeFeatureRuntime.BeginWithNativePointer(slot,saveRoot,null,new Pointer());home.TutorialAutoStartEnabled=false;
+        }
         for(int i=0;i<12;i++)yield return null;
         profile=home.Profile;
         if(Environment.GetEnvironmentVariable("ZJCS_HOME_ORDINARY_DETAILS")=="1") {
@@ -176,7 +182,9 @@ public static partial class TreasureDetailNativeValidation
             yield return CheckPropertyTooltips(profiles,slot,ordinary);yield break;
         }
         if(Environment.GetEnvironmentVariable("ZJCS_HOME_TREASURE_WORKBENCH")=="1") {
-            yield return CheckWorkbench(profiles,slot,ordinary);if(home)home.Close();home=null;yield return null;yield break;
+            yield return CheckWorkbench(profiles,slot,ordinary);
+            yield return CheckWorkbenchColdEntry(profiles,slot,saveRoot,ordinary);
+            if(home)home.Close();home=null;yield return null;yield break;
         }
         if(Environment.GetEnvironmentVariable("ZJCS_HOME_TREASURE_SOURCES")=="1") {
             yield return CheckSceneSourceBindings(profiles,slot,saveRoot);home.Close();home=null;yield return null;yield break;

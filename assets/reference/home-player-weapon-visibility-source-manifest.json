@@ -1,0 +1,54 @@
+{
+  "manifest": "911_156995",
+  "source_configuration": {
+    "path": "official-source.json",
+    "sha256": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499"
+  },
+  "code_receipt": {
+    "path": ".tools/source-packages/current/code-manifest.json",
+    "sha256": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284"
+  },
+  "assembly": {
+    "path": ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll",
+    "sha256": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe"
+  },
+  "official_application": [
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/BaseSkeletonFollower.cs",
+      "sha256": "843ef9d1c05988457498274c2c0b2b8866c42926e1658706b219656f08c4541b"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/SkeletonRendererFollower.cs",
+      "sha256": "b040dc742c6cb232065fbf9a8d516c12bcd8388d5662b0720b8276d97f2e3b9a"
+    }
+  ],
+  "existing_application_ports": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/BaseSkeletonFollower.cs",
+      "sha256": "ba2ef614a29d46fb92d24e1a6a8e8c5876f35190f9957564d8f478cfa1d447e2"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/SkeletonRendererFollower.cs",
+      "sha256": "ee3128c81b45da2963f66c3c9c7a5ce73051a4323c332a07b3ee28fba1616f34"
+    }
+  ],
+  "native_binding": {
+    "path": "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeSceneRenderer.Parts.cs",
+    "sha256": "a7d63fae973ea70ab81027eb2bf328ef67b6cbde7c848cd7324cafc0c1a1ec28"
+  },
+  "validation": [
+    {
+      "path": "scripts/fixtures/home_workbench_unlock_validation.cs",
+      "sha256": "008cf5e12103e04797fd4a06e744330f3069bdc12b880d0c559205062889f44b"
+    },
+    {
+      "path": "scripts/fixtures/treasure_detail_native_validation.cs",
+      "sha256": "43c81bdd2df7dcd22000f63ebea497bbbe02830b0949f87dd8c288c51eac9604"
+    },
+    {
+      "path": "scripts/test_treasure_detail_native.ps1",
+      "sha256": "7be76d0cf5bb41082266e2063786a06d53426aedd9f37dc84c0cd4dec87c66b2"
+    }
+  ],
+  "operation": "The original follower compares attachment identity and controls its authored Gos targets. Synchronize its ForceUpdate against the completed native pose before ordering independent parts; hidden targets have no independent draw to order. Retain the original visible-point ordering, renderer fields, built-in body attachment and part instance."
+}

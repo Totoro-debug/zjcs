@@ -59,4 +59,4 @@
 
 **强化馈赠消耗计数：完成当前存档模块范围。** 已按上述单机方案与槽位强化同笔保存。独立源码 Unity 已验证精确扣费、自动合成费用、无关背包扣费排除、冷重开、写入失败回滚及恢复重试、重复请求不重复累计。
 
-培养、槽位、方案及属性查询已接入。详情激活、培养窗口、元素页交互与存档事务已通过独立 Unity 验证。完整解锁至功能的连续流程、完整收藏操作、成员导航与获取途径、批量结果展示、战斗方案、任务与收藏效果及 Windows Player 流程仍待联验。[工作台](../buildings/workbench.md) · [窗口来源](../../../assets/reference/treasure-window-source-manifest.json)
+培养、槽位、方案及属性查询已接入。详情激活、培养窗口、元素页交互与存档事务已通过独立 Unity 验证；解锁至收藏培养的连续链路见[工作台](../buildings/workbench.md#完成概要)。完整收藏操作、成员导航与获取途径、批量结果展示、战斗方案、任务与收藏效果及 Windows Player 流程仍待联验。[窗口来源](../../../assets/reference/treasure-window-source-manifest.json)

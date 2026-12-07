@@ -29,10 +29,8 @@ public static partial class TreasureDetailNativeValidation
             }
         }).IsApplied,"Fund the isolated actual role with the original star-upgrade costs.");
         var originalSound=OfficialWwiseEvent.Host;
-        // Exercise the formal building router and scene composition, with no
-        // test-created window context, service substitute or language manager.
-        typeof(Zjcs.Presentation.Home.HomeFeatureRuntime).GetMethod("OpenTreasurePanelFromHome",BindingFlags.Instance|BindingFlags.NonPublic)
-            .Invoke(home,null);
+        // Enter through the same collider and scene input that completed repair.
+        ClickWorkbenchScene();
         yield return new WaitForSeconds(1.5f);
         var collection=home.GetComponent<OfflineTreasureWindowView>();
         Require(collection&&collection.Window&&collection.Window.State==WorldPopupWindow.EState.Show,"Formal workbench entry opens the full original collection window.");
@@ -84,7 +82,7 @@ public static partial class TreasureDetailNativeValidation
         child.Close();collection.Close();yield return new WaitForSeconds(1.2f);
         var windows=Field<OfflineHomeCurrencyWindows>(home.Hud,"nativeCurrencyWindows");
         Require(windows.WindowCount==0,"Formal family closes its masks and original hide animations.");
-        home.Hud.ShowTreasure();yield return new WaitForSeconds(1.2f);
+        ClickWorkbenchScene();yield return new WaitForSeconds(1.2f);
         Require(collection.Window&&collection.Window.State==WorldPopupWindow.EState.Show,"The same scene owner reopens the original collection.");
         if(closeScene) {
             home.Close();home=null;yield return new WaitForSeconds(.5f);

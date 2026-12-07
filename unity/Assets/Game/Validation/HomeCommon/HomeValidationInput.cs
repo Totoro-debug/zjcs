@@ -11,6 +11,23 @@ namespace Zjcs.Validation.HomeCommon
     // Dispatch through the actual raycast and event hierarchy inside the test process.
     public static class HomeValidationInput
     {
+        public static IEnumerator WaitForLevelUpAnimation(Action<bool, string> require, float timeout = 60)
+        {
+            float deadline = Time.realtimeSinceStartup + timeout;
+            float quietUntil = Time.realtimeSinceStartup + .5f;
+            // Include queued notifications between successive player-loop frames.
+            while (Time.realtimeSinceStartup < deadline) {
+                if (UnityEngine.Object.FindObjectOfType<Zjcs.Official.HomeLevelUpUI.LevelUpNotifyTip>())
+                    quietUntil = Time.realtimeSinceStartup + .5f;
+                else if (Time.realtimeSinceStartup >= quietUntil) break;
+                yield return null;
+            }
+            require(Time.realtimeSinceStartup >= quietUntil
+                && !UnityEngine.Object.FindObjectOfType<Zjcs.Official.HomeLevelUpUI.LevelUpNotifyTip>(),
+                "The original level-up notification finishes its animation before subsequent scene interaction.");
+            yield return null;
+        }
+
         private static bool TryVisiblePointer(Selectable control, out PointerEventData pointer, out GameObject hit)
         {
             pointer = null; hit = null;

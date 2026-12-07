@@ -80,6 +80,7 @@ foreach($file in @('Presentation/Home/OfflineHomeTreasureAssets.cs','Offline/Hom
 }
 foreach($file in @('Official/PartnersUI/Detail/PartnerAdventureUiUtils.cs','Official/WorldUI/WorldPopupWindow.cs','Official/WorldUI/WorldWindowBlurMask.cs','Presentation/Home/PartnerWindowBlurCapture.cs','Presentation/World/OfficialDungeonPopupMask.cs','Presentation/Home/HomeHudView.PropertyTooltips.cs','Presentation/Home/OfflineNativeItemDetails.cs','Presentation/Home/OfflineNativeItemDetailWindows.cs','Presentation/Home/OfflineHomeIncomeItemDetails.cs','Offline/HomePlayerHealthUI/OfflineHomePlayerHealthConfiguration.cs','Official/WorldUI/WorldNativeGradientData.cs','Official/ProfessionUI/ProfessionPlayerPropItem.cs','Official/ProfessionUI/ProfessionImageResourceBridge.cs',
     'Offline/ProfessionUI/OfflineProfessionGradientPresets.cs','Offline/ProfessionUI/OfflineProfessionPropertyScope.cs','Offline/ProfessionUI/OfflineSceneItemIconContext.cs','Offline/Progression/OfflineTreasureTipService.cs','Offline/HomeCurrencyUI/OfflineHomeCurrencyWindows.cs',
+    'Offline/ProfessionUI/ProfessionNativeSceneRenderer.Parts.cs','Official/ProfessionUI/BaseSkeletonFollower.cs','Official/ProfessionUI/SkeletonRendererFollower.cs',
     'Presentation/Home/HomeHudView.NativeMainland.cs',
     'Presentation/Home/HomeFeatureRuntime.MainlandEntry.cs','Presentation/Home/HomeFeatureRuntime.MainlandState.cs',
     'Presentation/Home/HomeFeatureRuntime.MainlandStory.cs','Presentation/Home/HomeFeatureRuntime.MainlandTips.cs',
@@ -111,6 +112,10 @@ foreach($suffix in @('','.meta')){
     $wanted[$key]=(Get-FileHash -LiteralPath (Join-Path $repository $key) -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 $used=@{}
+foreach($file in Get-ChildItem -LiteralPath (Join-Path $repository 'unity/Assets/Game/Validation/HomeCommon') -File){
+    $key=$file.FullName.Substring($repository.Length+1).Replace('\','/')
+    $wanted[$key]=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+}
 foreach($script in $native.selection.scripts){$name=if($script.namespace){$script.namespace+'.'+$script.type}else{$script.type};$used[$name]=$true}
 foreach($entry in $native.extra_prefabs.PSObject.Properties){
     foreach($script in $entry.Value.selection.scripts){$name=if($script.namespace){$script.namespace+'.'+$script.type}else{$script.type};$used[$name]=$true}
@@ -216,11 +221,13 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_family_native
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_gacha_condition_reference.cs') -Destination (Join-Path $fixture 'TreasureGachaConditionReference.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_treasure_source_runtime_validation.cs') -Destination (Join-Path $fixture 'HomeTreasureSourceRuntimeValidation.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_treasure_workbench_validation.cs') -Destination (Join-Path $fixture 'HomeTreasureWorkbenchValidation.cs') -Force
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_workbench_unlock_validation.cs') -Destination (Join-Path $fixture 'HomeWorkbenchUnlockValidation.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_collection_native_validation.cs') -Destination (Join-Path $fixture 'TreasureCollectionNativeValidation.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_ordinary_item_detail_validation.cs') -Destination (Join-Path $fixture 'HomeOrdinaryItemDetailValidation.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_workbench_map_hint_validation.cs') -Destination (Join-Path $fixture 'HomeWorkbenchMapHintValidation.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_property_tooltip_validation.cs') -Destination (Join-Path $fixture 'HomePropertyTooltipValidation.cs') -Force
 @{name='TreasureDetailNativeValidation';includePlatforms=@('Editor');references=@(
+    'Zjcs.Validation.HomeCommon','Zjcs.Official.HomeFurniture','Zjcs.Official.HomeUI',
     'Zjcs.Offline.PropertyTooltipUI','Zjcs.Official.PropertyTooltipUI','Zjcs.Official.HomePlayerPanelUI','Zjcs.Official.SkillsUI','Launch','Zjcs.Editor','Zjcs.Presentation.Home','Zjcs.Offline.Home','Zjcs.Offline.HomeUI',
     'Zjcs.Offline.HomeCurrencyUI','Zjcs.Offline.HomeExperienceUI','Zjcs.Offline.HomeHudUI','Zjcs.Offline.PartnersUI',
     'Zjcs.Offline.ProfessionUI','Zjcs.Offline.TreasureUI','Zjcs.Offline.Progression','Zjcs.Offline.State','Zjcs.Offline.CharacterCreation','Zjcs.Offline.HomeTaskUI',
@@ -237,6 +244,7 @@ $wanted['scripts/fixtures/treasure_piece_native_validation.cs']=(Get-FileHash -L
 $wanted['scripts/fixtures/treasure_family_native_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_family_native_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted['scripts/fixtures/home_treasure_source_runtime_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_treasure_source_runtime_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted['scripts/fixtures/home_treasure_workbench_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_treasure_workbench_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
+$wanted['scripts/fixtures/home_workbench_unlock_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_workbench_unlock_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted['scripts/fixtures/treasure_collection_native_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_collection_native_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted['scripts/fixtures/home_property_tooltip_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_property_tooltip_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted['scripts/fixtures/home_ordinary_item_detail_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_ordinary_item_detail_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()

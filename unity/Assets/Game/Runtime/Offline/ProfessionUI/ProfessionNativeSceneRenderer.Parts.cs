@@ -34,6 +34,11 @@ namespace Zjcs.Offline.ProfessionUI
             foreach (var item in sceneParts.ToArray())
             {
                 if (!item.Part.GameObject) { item.Dispose(); continue; }
+                // A pose can replace the source point with its built-in weapon
+                // image. Apply the original follower's attachment identity and
+                // Gos visibility before considering the independent renderer.
+                if (item.Part.SkeletonFollower is BaseSkeletonFollower follower) follower.ForceUpdate();
+                if (!item.Part.SkeletonTarget || !item.Part.SkeletonTarget.activeInHierarchy) continue;
                 var slot = State.FindSlot(item.Part.SkeletonFollower.SlotName);
                 int draw = Array.FindIndex(order, candidate => ReferenceEquals(candidate, slot));
                 if (draw < 0 || !cuts.Contains(draw))
