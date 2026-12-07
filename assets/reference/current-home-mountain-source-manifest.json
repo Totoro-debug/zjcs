@@ -1,0 +1,5505 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/home-backdrop-native-source-manifest.json": "0762abbe8d157a2ff21168840302f7fe80705c8cf28094ab8e4806817c216311",
+    "unity/Assets/Official/Home/BackdropNative/BackMountain.prefab": "1b6096fcf2ff7d1eef6c69097adbab6624f24c446f1ca28b280980dc17835969",
+    "unity/Assets/Official/Home/BackdropNative/BackMountain.prefab.meta": "d479c732bd9d45f50c6bffc1620bf337e7ff9281bcf2ae41ba8218c7fddd7e12",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/bind_current_map14_environment_prefabs.py": "5dab28e4331ffc0ef38b08c78c7a4915eee9a6592c9516d045d9ce18a2359850",
+    "scripts/compare_native_pointer_indices.py": "1f3b29d1d38882f0116306a736ebe0f87b86674490af6f3b3e4ac422aff15853",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Home/BackdropNative/BackMountain.prefab",
+      "sha256": "1b6096fcf2ff7d1eef6c69097adbab6624f24c446f1ca28b280980dc17835969",
+      "meta_sha256": "d479c732bd9d45f50c6bffc1620bf337e7ff9281bcf2ae41ba8218c7fddd7e12",
+      "guid": "1b98c127ad812cdce253e726c298d604",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_background.bundle",
+        "bundle_hash": "14e2ccb153ff3ce65b6ebd5a3ee7493c",
+        "path_id": "2513018088761430394",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/14e2ccb153ff3ce65b6ebd5a3ee7493c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 6385221,
+        "bundle_sha256": "56fa2f58370867bfc29b4d00170ccbe3c460e062d8ac13b6c05a651c4d12940a"
+      },
+      "historical_source": {
+        "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_background.bundle",
+        "bundle_hash": "2ded7306261170b72f76d107846c343e",
+        "path_id": "2513018088761430394",
+        "origin": "apk_zip",
+        "manifest": "884_156692",
+        "apk_manifest": "881_156673",
+        "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
+        "apk_entry": "assets/yoo/DefaultPackage/2ded7306261170b72f76d107846c343e.bundle",
+        "raw_size": 6399335,
+        "raw_sha256": "53e7d54cfe3bf2aabb03abee795f7d30ef6ddbaaa2b904255daaad44208262a6"
+      },
+      "historical_url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/2ded7306261170b72f76d107846c343e.bundle",
+      "historical_raw_sha256": "53e7d54cfe3bf2aabb03abee795f7d30ef6ddbaaa2b904255daaad44208262a6",
+      "objects": {
+        "2513018088761430394": {
+          "type": "GameObject",
+          "sha256": "88833abef777c8c4b937cdcb243c7adf9f7e152a6365ca21df1a2fc618793159",
+          "normalization": null
+        },
+        "2024430495092019578": {
+          "type": "Transform",
+          "sha256": "9619954b89465a0ff58997110f47294a8d114f373eb51eca9fb50500b2b0906d",
+          "normalization": null
+        },
+        "6912495996418888058": {
+          "type": "MonoBehaviour",
+          "sha256": "eacaefd84179e4a235726a62a90edf68dd1895fbb69677149938ebcb0c4d2291",
+          "normalization": null
+        },
+        "4642810424368533882": {
+          "type": "Animator",
+          "sha256": "be03d8bbb6c1ce772876d999b652e137a5509e3e5d663e87b624fa108ce41afa",
+          "normalization": null
+        },
+        "3871916694033437050": {
+          "type": "GameObject",
+          "sha256": "7a062906ee622990e65a2ae2813efa0955d0398254924e9c0c5e1994f6ae4fb3",
+          "normalization": null
+        },
+        "4761989661988589946": {
+          "type": "Transform",
+          "sha256": "4febcf69823cdc5cc445c3bc5e3c66378477a904cc85e315f7f3191b637dd779",
+          "normalization": null
+        },
+        "6727575922588225914": {
+          "type": "GameObject",
+          "sha256": "8d7303e2fa70d97ef5a2f505226972928374243f9428a4af7247f0474e230d3f",
+          "normalization": null
+        },
+        "656614941055160698": {
+          "type": "Transform",
+          "sha256": "186b1b63df0a8dfc574d6264e15166af4fe7fc67b0cb0fa067981c8e4efa357b",
+          "normalization": null
+        },
+        "-1629782235821928070": {
+          "type": "GameObject",
+          "sha256": "96b79a9d4533cfa1a17dd5bfe6a61990d4bcf5181018ece5e3f796b61b1806e5",
+          "normalization": null
+        },
+        "-7933497884946230918": {
+          "type": "Transform",
+          "sha256": "f23ef3dddefd0c2f739b91df2d98dfb4efface0fbe0ecf9b6dd31496a430902d",
+          "normalization": null
+        },
+        "-5826337998330359430": {
+          "type": "ParticleSystem",
+          "sha256": "8226600c7f772fd808fa6c954fa5c1127d0749f0c995ee93530c5718dcf9aa50",
+          "normalization": null
+        },
+        "916337648482488698": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "8c8706bee58208c62959ac7ad4f12bc417736c98e13c1330a71eabc9b53393cb",
+          "normalization": {
+            "historical_sha256": "d22e5de8a8b26eb80a57e64ea474fd461a46ad3babb2d56af98e7eecd9fbd07b",
+            "current_sha256": "8c8706bee58208c62959ac7ad4f12bc417736c98e13c1330a71eabc9b53393cb",
+            "restored_historical_sha256": "d22e5de8a8b26eb80a57e64ea474fd461a46ad3babb2d56af98e7eecd9fbd07b",
+            "changes": [
+              {
+                "field": "/m_Materials/0",
+                "historical_file_id": 27,
+                "current_file_id": 29,
+                "path_id": "-5003877148233591484",
+                "cab": "archive:/CAB-040d7de620e0b1d1a44d33e1635b39d8/CAB-040d7de620e0b1d1a44d33e1635b39d8"
+              },
+              {
+                "field": "/m_Mesh",
+                "historical_file_id": 13,
+                "current_file_id": 14,
+                "path_id": "10210",
+                "cab": "Library/unity default resources"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "-4032395028759539334": {
+          "type": "GameObject",
+          "sha256": "4dab54b8873fef3b0c82126741f224d554dc0f4929d32decd4a451a8b066f9ba",
+          "normalization": null
+        },
+        "-1112910090669420166": {
+          "type": "Transform",
+          "sha256": "6673f4aa1e26995afc03d53bf73be93ac5417a9ad30f234d4fd41a526706edd5",
+          "normalization": null
+        },
+        "5403246085570597242": {
+          "type": "GameObject",
+          "sha256": "f59636ea86b32d8486bdd9361428930255cc3828e4a6bceea14e4e52113d2732",
+          "normalization": null
+        },
+        "4364127377759506810": {
+          "type": "Transform",
+          "sha256": "e02d949f09a06176a3861a75f29d435466b8f8fe681a45af410b40ac544a85c2",
+          "normalization": null
+        },
+        "-6717266155110231686": {
+          "type": "GameObject",
+          "sha256": "a760bedec9315718ccc84d6439707e8f003a6167f018c71d79a3453f4b93c75d",
+          "normalization": null
+        },
+        "7149379143524520314": {
+          "type": "Transform",
+          "sha256": "22aecfb061968b7cded41158cddccf61a121edd49cdbff3e9ee959d2312bda1a",
+          "normalization": null
+        },
+        "2333124747728097658": {
+          "type": "SpriteRenderer",
+          "sha256": "4f3a68ac9f8a0984c1d2ba4adaaa6db2fa44937be43202d764229f1a566a3678",
+          "normalization": {
+            "historical_sha256": "1c0e2fc06e6722a9dfeecc51b776e5725d682b121f570cb610785de9c7d97d95",
+            "current_sha256": "4f3a68ac9f8a0984c1d2ba4adaaa6db2fa44937be43202d764229f1a566a3678",
+            "restored_historical_sha256": "1c0e2fc06e6722a9dfeecc51b776e5725d682b121f570cb610785de9c7d97d95",
+            "changes": [
+              {
+                "field": "/m_Sprite",
+                "historical_file_id": 19,
+                "current_file_id": 20,
+                "path_id": "4572340005698823615",
+                "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "-6009512389166984838": {
+          "type": "GameObject",
+          "sha256": "e36500d46992c5d1c44e46988822b3321157cc5d8f1df0300589cc258c8c1d0a",
+          "normalization": null
+        },
+        "6827139396658958714": {
+          "type": "Transform",
+          "sha256": "6b6b00b5766d0da604909d5c7dace29196805758e02da5f73ff485c17f6606d9",
+          "normalization": null
+        },
+        "-2007741476988481158": {
+          "type": "SpriteRenderer",
+          "sha256": "ba5e7a486a618cd3ba38c1713153ae9da9d9ce84a713e855fc42be69a87cd4d5",
+          "normalization": {
+            "historical_sha256": "01451052f5264e99bb3b7883f823419356a35c09de0fadd904b520789ce06ce3",
+            "current_sha256": "ba5e7a486a618cd3ba38c1713153ae9da9d9ce84a713e855fc42be69a87cd4d5",
+            "restored_historical_sha256": "01451052f5264e99bb3b7883f823419356a35c09de0fadd904b520789ce06ce3",
+            "changes": [
+              {
+                "field": "/m_Sprite",
+                "historical_file_id": 19,
+                "current_file_id": 20,
+                "path_id": "3219521637660014391",
+                "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "2825498469027910010": {
+          "type": "GameObject",
+          "sha256": "04db75997758f94995572e6eacb7aa6dba9647e793af29d358fd55388c0a90a6",
+          "normalization": null
+        },
+        "-2570772226646634118": {
+          "type": "Transform",
+          "sha256": "813f9cdd427d6218f94715af0cbebd9e2a461c4196851d01bf397234d5c2098d",
+          "normalization": null
+        },
+        "1653323041523601786": {
+          "type": "SpriteRenderer",
+          "sha256": "df45a37864c2173b5805c43ac8603043b9bc4209f35948561392a7618d624af4",
+          "normalization": {
+            "historical_sha256": "b54ed8b693fddaea6df79f68eeca3a6c2c4bfeb6af787633ce1910460b9492b3",
+            "current_sha256": "df45a37864c2173b5805c43ac8603043b9bc4209f35948561392a7618d624af4",
+            "restored_historical_sha256": "b54ed8b693fddaea6df79f68eeca3a6c2c4bfeb6af787633ce1910460b9492b3",
+            "changes": [
+              {
+                "field": "/m_Sprite",
+                "historical_file_id": 19,
+                "current_file_id": 20,
+                "path_id": "-939479615332135834",
+                "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "1118122772454740346": {
+          "type": "GameObject",
+          "sha256": "2d11a9a56a31e77ae46ef76041ca4971582cb5770b05bab6b445ca3bf26af09f",
+          "normalization": null
+        },
+        "-1802830846145621638": {
+          "type": "Transform",
+          "sha256": "589b83160a4eb7f2ba4ed6f88fb4e35372141c9db2bd1c3a6f6c3e4ade1a3bf7",
+          "normalization": null
+        },
+        "-6176396086386192006": {
+          "type": "SpriteRenderer",
+          "sha256": "5f9e6b61deca564689bf0453f412a4bcda284ab5761cb85e5e509159fa9ff45d",
+          "normalization": {
+            "historical_sha256": "dd980c41c923bc98fae98317d2a437b9d19ffe298f1992c9d047d9ce690c7b8d",
+            "current_sha256": "5f9e6b61deca564689bf0453f412a4bcda284ab5761cb85e5e509159fa9ff45d",
+            "restored_historical_sha256": "dd980c41c923bc98fae98317d2a437b9d19ffe298f1992c9d047d9ce690c7b8d",
+            "changes": [
+              {
+                "field": "/m_Sprite",
+                "historical_file_id": 19,
+                "current_file_id": 20,
+                "path_id": "8584382228920074507",
+                "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "-1029404355742822022": {
+          "type": "GameObject",
+          "sha256": "192a912cfeb7acc17957c0c9ba858c8e39fcd67d0fb1c98356f438d5b3cc0eeb",
+          "normalization": null
+        },
+        "2627884725154189690": {
+          "type": "Transform",
+          "sha256": "62d02809912d6090e272e63d397c2cabdce673fa2bd16a684c44c3842727baa9",
+          "normalization": null
+        },
+        "9026956425395671418": {
+          "type": "SpriteRenderer",
+          "sha256": "e93fe6471f55259aae7e6c23ec3bfe9173a58e1d6482700397ef5c017f2efc41",
+          "normalization": {
+            "historical_sha256": "760878e5fadecf9a726b1fb93cd7aa02fff43800428fb7c1a7ede1caacfe7bae",
+            "current_sha256": "e93fe6471f55259aae7e6c23ec3bfe9173a58e1d6482700397ef5c017f2efc41",
+            "restored_historical_sha256": "760878e5fadecf9a726b1fb93cd7aa02fff43800428fb7c1a7ede1caacfe7bae",
+            "changes": [
+              {
+                "field": "/m_Sprite",
+                "historical_file_id": 19,
+                "current_file_id": 20,
+                "path_id": "-6881189143160984561",
+                "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "-3965573241400749702": {
+          "type": "GameObject",
+          "sha256": "0ad45ebc49c9f873040e73b5b20e5923edefb104a8a48684d5546567fe7ef128",
+          "normalization": null
+        },
+        "4972875395545665914": {
+          "type": "Transform",
+          "sha256": "d30ea3613f167cf271b9a33e6f2d50701266afe223451031c017fd11408a86cf",
+          "normalization": null
+        },
+        "4119998043996066170": {
+          "type": "SpriteRenderer",
+          "sha256": "07a69d8a9eadaab1ba6204e36b2d2ef750e3e6577dff0c1f1d030eb67b682a00",
+          "normalization": {
+            "historical_sha256": "d89056b6c3d7654e8fe517710927f966ad4a53193e681b01f37c6ba6388fb271",
+            "current_sha256": "07a69d8a9eadaab1ba6204e36b2d2ef750e3e6577dff0c1f1d030eb67b682a00",
+            "restored_historical_sha256": "d89056b6c3d7654e8fe517710927f966ad4a53193e681b01f37c6ba6388fb271",
+            "changes": [
+              {
+                "field": "/m_Sprite",
+                "historical_file_id": 19,
+                "current_file_id": 20,
+                "path_id": "5268309244639319115",
+                "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "6101425007026016634": {
+          "type": "GameObject",
+          "sha256": "31b46269b5c1e011eb7582ea654ab84a65bd0dcb3fc497b013da49bfe476c2b6",
+          "normalization": null
+        },
+        "-7307854731047038598": {
+          "type": "Transform",
+          "sha256": "d53c68fbeb3cc9564345648e6b0e2fe9b6a04aec7ec3a597185274a73cf2b932",
+          "normalization": null
+        },
+        "-5531966682136669830": {
+          "type": "SpriteRenderer",
+          "sha256": "5f455c23f08a97d657829ce057e22d754549d2937c498a03f4d000a8a37152cc",
+          "normalization": {
+            "historical_sha256": "9a3aaa231208045c301e054c1513e54b8c19f7e7f1ceaf73c985f89c03248fc9",
+            "current_sha256": "5f455c23f08a97d657829ce057e22d754549d2937c498a03f4d000a8a37152cc",
+            "restored_historical_sha256": "9a3aaa231208045c301e054c1513e54b8c19f7e7f1ceaf73c985f89c03248fc9",
+            "changes": [
+              {
+                "field": "/m_Sprite",
+                "historical_file_id": 19,
+                "current_file_id": 20,
+                "path_id": "-5681421762239758200",
+                "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "-6109190168320765574": {
+          "type": "GameObject",
+          "sha256": "8df1dac44f1ffe0ebd7431be77f13c918515f24b6f6ecbd12669518a14ec7c3f",
+          "normalization": null
+        },
+        "-5618935178352946822": {
+          "type": "Transform",
+          "sha256": "25b30c2484565fabb416bcfa049481628b8f3484ad5f73ceb9a169933c4b2409",
+          "normalization": null
+        },
+        "3855083910178443642": {
+          "type": "GameObject",
+          "sha256": "041eecc8cb8908bd0f809f8cc1de4be56c6cbf9d5b6d1359598340c363707d2b",
+          "normalization": null
+        },
+        "2934714699538665850": {
+          "type": "Transform",
+          "sha256": "aa27754c7338dbfb7b468f3437354657f501d2c5b35e2ff2b99a7769ad444a6d",
+          "normalization": null
+        },
+        "-698340058837446278": {
+          "type": "SpriteRenderer",
+          "sha256": "8c128c3c2872a95e47eca45a99f881cd5dc1b650add12c6c957be0f60df87fb6",
+          "normalization": {
+            "historical_sha256": "326c22d3d45098f05d3b2086c62781a352710012a3ab8561087a90538660479a",
+            "current_sha256": "8c128c3c2872a95e47eca45a99f881cd5dc1b650add12c6c957be0f60df87fb6",
+            "restored_historical_sha256": "326c22d3d45098f05d3b2086c62781a352710012a3ab8561087a90538660479a",
+            "changes": [
+              {
+                "field": "/m_Sprite",
+                "historical_file_id": 19,
+                "current_file_id": 20,
+                "path_id": "4572340005698823615",
+                "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "4240217494785397114": {
+          "type": "GameObject",
+          "sha256": "55172311a551bbb1a740b0e8425f523078909ceb95985f4732310daf8d750e5f",
+          "normalization": null
+        },
+        "8357485711489732986": {
+          "type": "Transform",
+          "sha256": "cdbea24ade819b76d5212aaaf64743c07ae308eddb6884ca871224da70976d2c",
+          "normalization": null
+        },
+        "6287788255073571194": {
+          "type": "SpriteRenderer",
+          "sha256": "4aa1825016c40f01a5870b388823d973fce6fb79e65bee4b1906593478e23687",
+          "normalization": {
+            "historical_sha256": "c4671c72f1de999324a31fe14980bc7920446d618091d38cd3fcc0baa2e2b5c3",
+            "current_sha256": "4aa1825016c40f01a5870b388823d973fce6fb79e65bee4b1906593478e23687",
+            "restored_historical_sha256": "c4671c72f1de999324a31fe14980bc7920446d618091d38cd3fcc0baa2e2b5c3",
+            "changes": [
+              {
+                "field": "/m_Sprite",
+                "historical_file_id": 19,
+                "current_file_id": 20,
+                "path_id": "3219521637660014391",
+                "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "-4081414295001132678": {
+          "type": "GameObject",
+          "sha256": "74f04dfa728a0568e7f8e0898b25e5fba21cd434336df3a25a3c3cab7b6a43c3",
+          "normalization": null
+        },
+        "3421340443473711482": {
+          "type": "Transform",
+          "sha256": "bd143278e083b709c92b8f39db7b3bf869bc24fa8750a6143e4377edf9f7c6c3",
+          "normalization": null
+        },
+        "6096652433285026170": {
+          "type": "SpriteRenderer",
+          "sha256": "c0e3f34b9ef2d99e5e06547f57d3fec8f888f5cdd861789eec00c580ea08467e",
+          "normalization": {
+            "historical_sha256": "e2e8e4c83bd188ffe2842d2724810eb63e90f75379b6f940ac987d8a5280e57e",
+            "current_sha256": "c0e3f34b9ef2d99e5e06547f57d3fec8f888f5cdd861789eec00c580ea08467e",
+            "restored_historical_sha256": "e2e8e4c83bd188ffe2842d2724810eb63e90f75379b6f940ac987d8a5280e57e",
+            "changes": [
+              {
+                "field": "/m_Sprite",
+                "historical_file_id": 19,
+                "current_file_id": 20,
+                "path_id": "-939479615332135834",
+                "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "-3359181811242790534": {
+          "type": "GameObject",
+          "sha256": "1500044f42a7880d3567a9a1de374771a2ddd93b00de678eee64b26751971b5c",
+          "normalization": null
+        },
+        "2360191910704288122": {
+          "type": "Transform",
+          "sha256": "19ca186a1cf2fb81137bca654680d6374e0d68d64f204840791304dfe3eaa5e2",
+          "normalization": null
+        },
+        "6823538670395298170": {
+          "type": "SpriteRenderer",
+          "sha256": "10c429cd32e322473ed9605dbb2053f108b068e989fee58aaa4905cf79330c0a",
+          "normalization": {
+            "historical_sha256": "5e419874a0232dafd596cacb417e46c5602f1098fd74521816315289f155ad73",
+            "current_sha256": "10c429cd32e322473ed9605dbb2053f108b068e989fee58aaa4905cf79330c0a",
+            "restored_historical_sha256": "5e419874a0232dafd596cacb417e46c5602f1098fd74521816315289f155ad73",
+            "changes": [
+              {
+                "field": "/m_Sprite",
+                "historical_file_id": 19,
+                "current_file_id": 20,
+                "path_id": "8584382228920074507",
+                "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "-4262857445647609478": {
+          "type": "GameObject",
+          "sha256": "b9cb7a9a8fe0eb063f358ba2334142c8a1d40ea515312f86f86626dfbc95646b",
+          "normalization": null
+        },
+        "4231241589964771706": {
+          "type": "Transform",
+          "sha256": "89a6b3140dd98d84913959a818b3a2612aa27662c2e7b71431024cb09ede5d91",
+          "normalization": null
+        },
+        "6026048188678115706": {
+          "type": "SpriteRenderer",
+          "sha256": "69d63f78351edb9f4a1e092162d6eff2eb8ce1b5e14bdf34efaae61e2cb1d633",
+          "normalization": {
+            "historical_sha256": "efada7b676e452a83e46f32ddbb6b38c04ce34be341eb2bdf3023ffbf312ae45",
+            "current_sha256": "69d63f78351edb9f4a1e092162d6eff2eb8ce1b5e14bdf34efaae61e2cb1d633",
+            "restored_historical_sha256": "efada7b676e452a83e46f32ddbb6b38c04ce34be341eb2bdf3023ffbf312ae45",
+            "changes": [
+              {
+                "field": "/m_Sprite",
+                "historical_file_id": 19,
+                "current_file_id": 20,
+                "path_id": "-6881189143160984561",
+                "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "9171814441212154234": {
+          "type": "GameObject",
+          "sha256": "2c1ff2102a9445cc2996e519a8a5ea5b451e0b985001b54a7b79de2c74745938",
+          "normalization": null
+        },
+        "1392905059039023482": {
+          "type": "Transform",
+          "sha256": "81ea18b14cb45faee5e32dd4328f686abec733cec5fa92d94e72c0c7b8ccf988",
+          "normalization": null
+        },
+        "-6185241748794011270": {
+          "type": "SpriteRenderer",
+          "sha256": "64fcde0246366374bced7ba3ad9296e38981da6d1746ffeb18e1d29563638c12",
+          "normalization": {
+            "historical_sha256": "7427f8bd33a5635f3cb018af58791a52fb866b72bba7aeac432e5deb5149e8ed",
+            "current_sha256": "64fcde0246366374bced7ba3ad9296e38981da6d1746ffeb18e1d29563638c12",
+            "restored_historical_sha256": "7427f8bd33a5635f3cb018af58791a52fb866b72bba7aeac432e5deb5149e8ed",
+            "changes": [
+              {
+                "field": "/m_Sprite",
+                "historical_file_id": 19,
+                "current_file_id": 20,
+                "path_id": "5268309244639319115",
+                "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "-5092944635214851718": {
+          "type": "GameObject",
+          "sha256": "ea5030015f80f6a551b74c475413b06b7008332a5d18d69978949b6cb7d57397",
+          "normalization": null
+        },
+        "-7741424311299305094": {
+          "type": "Transform",
+          "sha256": "32887e386ea20fb76ee0db7f5ca873b7f2aac4da0ae02e57813f1b52dde8c950",
+          "normalization": null
+        },
+        "-1659769382101347974": {
+          "type": "SpriteRenderer",
+          "sha256": "8eb968a437bf8ccff16fb65006ec09e940395f969c59202cef588771e2fbbb88",
+          "normalization": {
+            "historical_sha256": "0cfe769ad699937a7dbffc726400b422287603ae239e1320c747eb0f6b1b87b1",
+            "current_sha256": "8eb968a437bf8ccff16fb65006ec09e940395f969c59202cef588771e2fbbb88",
+            "restored_historical_sha256": "0cfe769ad699937a7dbffc726400b422287603ae239e1320c747eb0f6b1b87b1",
+            "changes": [
+              {
+                "field": "/m_Sprite",
+                "historical_file_id": 19,
+                "current_file_id": 20,
+                "path_id": "-5681421762239758200",
+                "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "-6295100477765676678": {
+          "type": "GameObject",
+          "sha256": "20033af679e45544056806f7077633cc97eed04b1db11959e1332e306a9b256c",
+          "normalization": null
+        },
+        "328780126284976506": {
+          "type": "Transform",
+          "sha256": "aff66973ba942cd0439700a87551abd8136a71b83f480c568b8a573d24910d6b",
+          "normalization": null
+        },
+        "-8886576714019466886": {
+          "type": "SpriteRenderer",
+          "sha256": "27cfaf29e4e323f0b0cf7add894aefdd11c78c77ff4a0bc22ab2c0f3c695c2de",
+          "normalization": null
+        },
+        "392497944065315194": {
+          "type": "GameObject",
+          "sha256": "da5e3850de5b1211889cacb9f6e44825d430ea94fffe0cbea1392ba769cf9f7a",
+          "normalization": null
+        },
+        "393797694245671290": {
+          "type": "Transform",
+          "sha256": "45495b0d17ab61cc6b82827db3cbee7dcf5cd86545d300df0b283d5a956da8f0",
+          "normalization": null
+        },
+        "2235919349205012858": {
+          "type": "SpriteRenderer",
+          "sha256": "9a16b5f1e4d7efaf4761b9260b9300f08c0a8018c8f3de0972f67d67ed71fc58",
+          "normalization": null
+        },
+        "5613135371296543098": {
+          "type": "GameObject",
+          "sha256": "dae677729e601215083ba1888f704ea473ed576dd5d5a9e883636f50749e71fe",
+          "normalization": null
+        },
+        "-7927058159423090310": {
+          "type": "Transform",
+          "sha256": "3530bb209bf5ac16fc25c053a9dc4ee0a0eece9da4b407075ce08760a9feb127",
+          "normalization": null
+        },
+        "753753496882221434": {
+          "type": "SpriteRenderer",
+          "sha256": "1acd175303175c3a62952bed131383aca6d21c28163910b705a5da7f44961354",
+          "normalization": null
+        },
+        "4946430074985222522": {
+          "type": "GameObject",
+          "sha256": "dff1cb36e65ca8cf4e2c3a25bc7d6053a775bbb711cef77465c7bed35f0c8b21",
+          "normalization": null
+        },
+        "-6471588616639966854": {
+          "type": "Transform",
+          "sha256": "09e5d90c1b3f4ea06d9f0d397f327a6108a31623598b8f6e9b730cea66e6faea",
+          "normalization": null
+        },
+        "4626526350514164090": {
+          "type": "SpriteRenderer",
+          "sha256": "11bb76107bfb6c4e415bea913f973c38f5b8df420919aba2d7d78f63f38bbdb5",
+          "normalization": null
+        },
+        "2055376580815065466": {
+          "type": "GameObject",
+          "sha256": "8cba90d4429f4cfb3af31a152a01e7e4e1082d09a7989bd461be3342e9e03d1a",
+          "normalization": null
+        },
+        "279811386240569722": {
+          "type": "Transform",
+          "sha256": "133992f093f216a2114e8bdc85cb904534e3f583ada27a8d72a9215fdc9b071d",
+          "normalization": null
+        },
+        "6092427216490303866": {
+          "type": "SpriteRenderer",
+          "sha256": "ddb6e8e76e28a918752c8deaa49a5f4384ccb2498399ef741c51b48cf2f5a407",
+          "normalization": null
+        },
+        "-561616567438306950": {
+          "type": "GameObject",
+          "sha256": "23df49dba6aff05417f99cc28805f6d5816722f8ecad4a152eea6bca4d1c7294",
+          "normalization": null
+        },
+        "-5019506042964438662": {
+          "type": "Transform",
+          "sha256": "af422322fac4e8aa86ff244424a13698b4855de73f492b83adc4670814e76e62",
+          "normalization": null
+        },
+        "-2868497387945684614": {
+          "type": "SpriteRenderer",
+          "sha256": "0cb8b633d3a77995be2cdf089fd19f402a933e9369958c47c512dd27bf2b38f8",
+          "normalization": null
+        },
+        "-2215085802837405318": {
+          "type": "GameObject",
+          "sha256": "3c3d3290b532b7d5edbedc2927c6dfcc994b6814105392bef5f840d21c6206a5",
+          "normalization": null
+        },
+        "8050832746822603130": {
+          "type": "Transform",
+          "sha256": "8772493ad1f14e5b7e0f3287d77f298b24d8476f8f11c24fca954fc33c53d231",
+          "normalization": null
+        },
+        "-3534338527667515014": {
+          "type": "SpriteRenderer",
+          "sha256": "c782a299d831d91440e6e81dcbd6aa5310e0615a442afce94725d5230aa268a2",
+          "normalization": null
+        },
+        "426878531163951482": {
+          "type": "GameObject",
+          "sha256": "013c4d754886853cccc941e165d9e2b46a77b4a5aae04b5123d7bf7810e39247",
+          "normalization": null
+        },
+        "-4089026424150388358": {
+          "type": "Transform",
+          "sha256": "0450c48491a78f56b19a836453197e5a6acbbaf6277c10d0fd07abd46b7aac6f",
+          "normalization": null
+        },
+        "4891558872954343802": {
+          "type": "GameObject",
+          "sha256": "d9b1e61dfaab209858eaaf7c3dc72a9d2c24fd82ad1261d05ca2a092fb708061",
+          "normalization": null
+        },
+        "7595498234142167418": {
+          "type": "Transform",
+          "sha256": "b13118c101387fee73600b73de286f4a8482523a5e11122ded0e9abb563e1737",
+          "normalization": null
+        },
+        "1426467742284353914": {
+          "type": "SpriteRenderer",
+          "sha256": "971ff71da3e03096fda5617d65bb64a878eb03a8228435102397f4316826229a",
+          "normalization": {
+            "historical_sha256": "616e6c6225e8828fa251191d9e19e708cabc2819570b206484fdc5222cc52382",
+            "current_sha256": "971ff71da3e03096fda5617d65bb64a878eb03a8228435102397f4316826229a",
+            "restored_historical_sha256": "616e6c6225e8828fa251191d9e19e708cabc2819570b206484fdc5222cc52382",
+            "changes": [
+              {
+                "field": "/m_Materials/0",
+                "historical_file_id": 9,
+                "current_file_id": 10,
+                "path_id": "1419505037369228759",
+                "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "7005753703407456634": {
+          "type": "GameObject",
+          "sha256": "b6704295b03ab89d23a876eaef1a1cc95130b0cb627a7b1f00d50b8a45cb5873",
+          "normalization": null
+        },
+        "-1744009441271312006": {
+          "type": "Transform",
+          "sha256": "af9b8cb61f4a5bfab438597261d122e49ddf313a63e50ef8153c13df3639a0a7",
+          "normalization": null
+        },
+        "5150676252903903610": {
+          "type": "SpriteRenderer",
+          "sha256": "729072dd1eea4d88a315fa928656b34e1a8ad3de9218d26a105026f7daecd758",
+          "normalization": {
+            "historical_sha256": "4e8d6fcdf332efac8a511dd7ffc249fb36d475d5c4e03bcb299b6c71e157d6b2",
+            "current_sha256": "729072dd1eea4d88a315fa928656b34e1a8ad3de9218d26a105026f7daecd758",
+            "restored_historical_sha256": "4e8d6fcdf332efac8a511dd7ffc249fb36d475d5c4e03bcb299b6c71e157d6b2",
+            "changes": [
+              {
+                "field": "/m_Materials/0",
+                "historical_file_id": 9,
+                "current_file_id": 10,
+                "path_id": "1419505037369228759",
+                "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "4400252926049358202": {
+          "type": "GameObject",
+          "sha256": "fb6f43710a44d8ab308ffe451bd6544ac42e85d4554a504a546c30b11f9c2e16",
+          "normalization": null
+        },
+        "7837890246931485050": {
+          "type": "Transform",
+          "sha256": "5c8fc533233199794a8b8e20c6680d0980ccc9ef4e394cf532167fee883b827a",
+          "normalization": null
+        },
+        "637904428415947130": {
+          "type": "SpriteRenderer",
+          "sha256": "056f8b2b5cb7469ca91b170c86e7e7e33b49390ccebcd73e6ed08d51895ac910",
+          "normalization": {
+            "historical_sha256": "408d028d5bc03c0137617878aee83b265d604f42a31240e3346f1749c9385302",
+            "current_sha256": "056f8b2b5cb7469ca91b170c86e7e7e33b49390ccebcd73e6ed08d51895ac910",
+            "restored_historical_sha256": "408d028d5bc03c0137617878aee83b265d604f42a31240e3346f1749c9385302",
+            "changes": [
+              {
+                "field": "/m_Materials/0",
+                "historical_file_id": 9,
+                "current_file_id": 10,
+                "path_id": "1419505037369228759",
+                "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "-8612691321741799046": {
+          "type": "GameObject",
+          "sha256": "f7727665a34c955895dea5b862814cd291545c56d6645df578c15277ea59c449",
+          "normalization": null
+        },
+        "-380838544939708038": {
+          "type": "Transform",
+          "sha256": "dbe18e350c91b0a0387d497ffd8da7c82713ae322e87ac042f661e8c2d3b562d",
+          "normalization": null
+        },
+        "-2835945733500202630": {
+          "type": "SpriteRenderer",
+          "sha256": "4d85c7f5bd59b68180494c61f7deb99ca635da3d01f58353a300dabbbc1355de",
+          "normalization": {
+            "historical_sha256": "bdeeeaa2871a42f01163bb1dcb524317a87ee365f24aef46bf5ac8355ba4f1f0",
+            "current_sha256": "4d85c7f5bd59b68180494c61f7deb99ca635da3d01f58353a300dabbbc1355de",
+            "restored_historical_sha256": "bdeeeaa2871a42f01163bb1dcb524317a87ee365f24aef46bf5ac8355ba4f1f0",
+            "changes": [
+              {
+                "field": "/m_Materials/0",
+                "historical_file_id": 9,
+                "current_file_id": 10,
+                "path_id": "1419505037369228759",
+                "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "-5875864569693171334": {
+          "type": "GameObject",
+          "sha256": "87751ae90298931c2e2e1ed3d434c4258a97c11d1fe334c3aa7f2341cec653c9",
+          "normalization": null
+        },
+        "4006912063122018682": {
+          "type": "Transform",
+          "sha256": "1bd536df542c120160f1db33f67955d4be8c15d9c27a1d9ec4757a66e973c9ab",
+          "normalization": null
+        },
+        "-3363206667679526534": {
+          "type": "SpriteRenderer",
+          "sha256": "e6e1650bea6ea1ca057029a1ed0b9ead4ff703f2ba0399ee9a6e964b904f01eb",
+          "normalization": {
+            "historical_sha256": "f1831be27aa515c85e3a8bbc05c41afc0f6ee3264291a6324d35f5c3b80e0470",
+            "current_sha256": "e6e1650bea6ea1ca057029a1ed0b9ead4ff703f2ba0399ee9a6e964b904f01eb",
+            "restored_historical_sha256": "f1831be27aa515c85e3a8bbc05c41afc0f6ee3264291a6324d35f5c3b80e0470",
+            "changes": [
+              {
+                "field": "/m_Materials/0",
+                "historical_file_id": 9,
+                "current_file_id": 10,
+                "path_id": "1419505037369228759",
+                "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "-6466276548445564550": {
+          "type": "GameObject",
+          "sha256": "9fba546909539329f29ed305b67ee10123436c0d5e2969c0c446791c396b9be3",
+          "normalization": null
+        },
+        "8670837444471329146": {
+          "type": "Transform",
+          "sha256": "bfe54ef153daa6282c2bea03ded326d9eb46e883d7fdcb66ffe66c766bbe3cd9",
+          "normalization": null
+        },
+        "1060229902160793978": {
+          "type": "SpriteRenderer",
+          "sha256": "01f93bf3bbeae3c79e817b0608275709ce70d04375c00894e39ecdb81d8b3c9c",
+          "normalization": {
+            "historical_sha256": "6fa0794b014d9afe37816bbb4944b419c1299463550cae688081d6c0dd7000e3",
+            "current_sha256": "01f93bf3bbeae3c79e817b0608275709ce70d04375c00894e39ecdb81d8b3c9c",
+            "restored_historical_sha256": "6fa0794b014d9afe37816bbb4944b419c1299463550cae688081d6c0dd7000e3",
+            "changes": [
+              {
+                "field": "/m_Materials/0",
+                "historical_file_id": 9,
+                "current_file_id": 10,
+                "path_id": "1419505037369228759",
+                "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064"
+              }
+            ],
+            "relocated_references": []
+          }
+        },
+        "7268720276771869050": {
+          "type": "GameObject",
+          "sha256": "1312dbc4b03667568e009cb7539f07b7184a8c014ef00a8e57bc7cfce3972401",
+          "normalization": null
+        },
+        "-7897513499793583750": {
+          "type": "Transform",
+          "sha256": "480358ee889a5bb0db5182f68c1ce326e7f962432ad159ccd032af84fa0b8032",
+          "normalization": null
+        },
+        "2192180220096516474": {
+          "type": "SpriteRenderer",
+          "sha256": "9e50204b72850b56c57cdac7cb078a8b06475c22c84161c60b0c85cd3aabc11c",
+          "normalization": null
+        },
+        "8339352393828700538": {
+          "type": "GameObject",
+          "sha256": "5c4ed473fc4b58ba1e0a7d7e33ba0522ad1344349b5457ee345515c7634c6975",
+          "normalization": null
+        },
+        "3803760913663627642": {
+          "type": "Transform",
+          "sha256": "068fd4dcb2a6b7f061a7c6ef4df5a263fdbeb82946c2fc62f4c46b65dabb60ad",
+          "normalization": null
+        },
+        "-7008462297056833158": {
+          "type": "SpriteRenderer",
+          "sha256": "6980f652177c92a11ec6552aa3543be1bbdcdeff4a906df6e1a6a20274fedbc5",
+          "normalization": null
+        },
+        "-3748494253336260230": {
+          "type": "GameObject",
+          "sha256": "4bd1132e912dc7487f6a17366fc00dfd34b6358eae8682a4bf111ec06ec02c27",
+          "normalization": null
+        },
+        "-1216934821741031046": {
+          "type": "Transform",
+          "sha256": "a317dd26a93f307c67f7779829136a6efc97df51aa2492c3eb89d109b855bc89",
+          "normalization": null
+        },
+        "-6755819349422206598": {
+          "type": "SpriteRenderer",
+          "sha256": "f80277ce5b5bcc43dc89ab3bfebe05b7de31dff239b6895180ba2dc2b8658593",
+          "normalization": null
+        },
+        "6291230149237051770": {
+          "type": "GameObject",
+          "sha256": "45d4900a7f61dc316a71fd0e0813c9587486d70887bba5a819b90115571a085f",
+          "normalization": null
+        },
+        "-2835724774510325382": {
+          "type": "Transform",
+          "sha256": "a7c314db92e723d36974257f2088944ddd1e14d783a72f7073f498b400f104ad",
+          "normalization": null
+        },
+        "-9200626912036155014": {
+          "type": "SpriteRenderer",
+          "sha256": "7547c265c7033f39de231c8c1ad14087efa2bdd2e672487580384e902b568b73",
+          "normalization": null
+        },
+        "-3434190916431998598": {
+          "type": "GameObject",
+          "sha256": "cb663b7890f9be95e0cb51ebd34d92f28a8c98845da98d5b3c477507ceb7a41b",
+          "normalization": null
+        },
+        "5683611549985247610": {
+          "type": "Transform",
+          "sha256": "ed4a1ef78ff04db4adfef4ac2e54ae322a849d7b3938687a0164dd7aec3271d9",
+          "normalization": null
+        },
+        "-4519484514926620294": {
+          "type": "SpriteRenderer",
+          "sha256": "2f3be64c367bc8677983115561860c9d42a281dba5892459c0389f619ebbdb04",
+          "normalization": null
+        },
+        "2072982812147028346": {
+          "type": "GameObject",
+          "sha256": "93cfb43e99d0d57edd3621d1626abf86af76eeab46f9aaddb0449fab487cea96",
+          "normalization": null
+        },
+        "1613916419907359098": {
+          "type": "Transform",
+          "sha256": "f600c98c46298539bb1877d9d68b91c4006a5e75675410c6abf8e5574d5bb35e",
+          "normalization": null
+        },
+        "6936718060113400186": {
+          "type": "SpriteRenderer",
+          "sha256": "5dffadff4b20d58ce5a029fca5188f58edda3fb8aada80f571551de4175978ce",
+          "normalization": null
+        },
+        "-2758364602158968454": {
+          "type": "GameObject",
+          "sha256": "071400fe1b2db73c789d4f828d6ae4c889b2e01eb1aae1d992494bfd1fd01b25",
+          "normalization": null
+        },
+        "4160130611580408186": {
+          "type": "Transform",
+          "sha256": "9f480ccecbd821add1d588ac54a36387b55986eae332f0da4f0063d62483a2f2",
+          "normalization": null
+        },
+        "-966198606358146694": {
+          "type": "SpriteRenderer",
+          "sha256": "e93ad9fce46f47eb80e68133a673556987f6a1ae8cff3a616281cae7488e136b",
+          "normalization": null
+        },
+        "994294417676145018": {
+          "type": "GameObject",
+          "sha256": "804da37ed738a9a79ff78540bdaa506051d54931632d420a070ba191c26a842a",
+          "normalization": null
+        },
+        "-4317805029130006150": {
+          "type": "Transform",
+          "sha256": "db0e13dcab2505dd8c2a6c4b74fce9cb874b8a68fa759af2f60bd019a215d3a2",
+          "normalization": null
+        },
+        "397721114013241722": {
+          "type": "SpriteRenderer",
+          "sha256": "0ab2ded0fbce7c7545295e3cf44465276cafbbb90873bc5ceabc97f6af3e3367",
+          "normalization": null
+        },
+        "3843093211513393530": {
+          "type": "GameObject",
+          "sha256": "af91769d0f453ed3182ef9852952d5cb3a312ea59cc4094eebfeb5829d628601",
+          "normalization": null
+        },
+        "5488995213025972602": {
+          "type": "Transform",
+          "sha256": "e152273e60bffc3937e22389c1d16db7ee488557c1a617f7517b421a114b4f72",
+          "normalization": null
+        },
+        "7830273809119220090": {
+          "type": "SpriteRenderer",
+          "sha256": "52873172eeb24355642390b9b421b6405ac0a01c346c125807f71c64ea659888",
+          "normalization": null
+        },
+        "6467479715850654074": {
+          "type": "GameObject",
+          "sha256": "a29c3d600c71def08af567d4b81d5b393fedceb32d81bdab3f547ffed5b4a49a",
+          "normalization": null
+        },
+        "5397407782364680570": {
+          "type": "Transform",
+          "sha256": "885714a82c4a8ab7b19a7f02e6bf0080d803f61b26a9e5a60cc6c8f94d082f71",
+          "normalization": null
+        },
+        "-8611520127631126150": {
+          "type": "SpriteRenderer",
+          "sha256": "710212efa37161f1a8cffc3dd8b4876e09893ad190e198c3e52be2deaa96989c",
+          "normalization": null
+        }
+      },
+      "references": [
+        {
+          "owner": "2513018088761430394",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2024430495092019578
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2024430495092019578
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2513018088761430394",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6912495996418888058
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6912495996418888058
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2513018088761430394",
+          "field": "/m_Component/2/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4642810424368533882
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4642810424368533882
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2024430495092019578",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2513018088761430394
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2513018088761430394
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2024430495092019578",
+          "field": "/m_Children/0",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2024430495092019578",
+          "field": "/m_Children/1",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1112910090669420166
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1112910090669420166
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2024430495092019578",
+          "field": "/m_Children/2",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4761989661988589946
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4761989661988589946
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2024430495092019578",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1764428355364482694
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1764428355364482694
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6912495996418888058",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2513018088761430394
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2513018088761430394
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6912495996418888058",
+          "field": "/m_Script",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7125292407463270360
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7125292407463270360
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4642810424368533882",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2513018088761430394
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2513018088761430394
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "3871916694033437050",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4761989661988589946
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4761989661988589946
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4761989661988589946",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3871916694033437050
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3871916694033437050
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4761989661988589946",
+          "field": "/m_Children/0",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 656614941055160698
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 656614941055160698
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4761989661988589946",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2024430495092019578
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2024430495092019578
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6727575922588225914",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 656614941055160698
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 656614941055160698
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "656614941055160698",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6727575922588225914
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6727575922588225914
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "656614941055160698",
+          "field": "/m_Children/0",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7933497884946230918
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7933497884946230918
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "656614941055160698",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4761989661988589946
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4761989661988589946
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-1629782235821928070",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7933497884946230918
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7933497884946230918
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-1629782235821928070",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5826337998330359430
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5826337998330359430
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-1629782235821928070",
+          "field": "/m_Component/2/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 916337648482488698
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 916337648482488698
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-7933497884946230918",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1629782235821928070
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1629782235821928070
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-7933497884946230918",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 656614941055160698
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 656614941055160698
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5826337998330359430",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1629782235821928070
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1629782235821928070
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "916337648482488698",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1629782235821928070
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1629782235821928070
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "916337648482488698",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 27,
+            "m_PathID": -5003877148233591484
+          },
+          "pointer": {
+            "m_FileID": 29,
+            "m_PathID": -5003877148233591484
+          },
+          "cab": "archive:/CAB-040d7de620e0b1d1a44d33e1635b39d8/CAB-040d7de620e0b1d1a44d33e1635b39d8"
+        },
+        {
+          "owner": "916337648482488698",
+          "field": "/m_Mesh",
+          "historical_pointer": {
+            "m_FileID": 13,
+            "m_PathID": 10210
+          },
+          "pointer": {
+            "m_FileID": 14,
+            "m_PathID": 10210
+          },
+          "cab": "Library/unity default resources"
+        },
+        {
+          "owner": "-4032395028759539334",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1112910090669420166
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1112910090669420166
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-1112910090669420166",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4032395028759539334
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4032395028759539334
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-1112910090669420166",
+          "field": "/m_Children/0",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-1112910090669420166",
+          "field": "/m_Children/1",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-1112910090669420166",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2024430495092019578
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2024430495092019578
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "5403246085570597242",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4364127377759506810",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5403246085570597242
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5403246085570597242
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4364127377759506810",
+          "field": "/m_Children/0",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7307854731047038598
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7307854731047038598
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4364127377759506810",
+          "field": "/m_Children/1",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4972875395545665914
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4972875395545665914
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4364127377759506810",
+          "field": "/m_Children/2",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2627884725154189690
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2627884725154189690
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4364127377759506810",
+          "field": "/m_Children/3",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1802830846145621638
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1802830846145621638
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4364127377759506810",
+          "field": "/m_Children/4",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2570772226646634118
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2570772226646634118
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4364127377759506810",
+          "field": "/m_Children/5",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6827139396658958714
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6827139396658958714
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4364127377759506810",
+          "field": "/m_Children/6",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7149379143524520314
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7149379143524520314
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4364127377759506810",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1112910090669420166
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1112910090669420166
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-6717266155110231686",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7149379143524520314
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7149379143524520314
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-6717266155110231686",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2333124747728097658
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2333124747728097658
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "7149379143524520314",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6717266155110231686
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6717266155110231686
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "7149379143524520314",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2333124747728097658",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6717266155110231686
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6717266155110231686
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2333124747728097658",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "cab": "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30"
+        },
+        {
+          "owner": "2333124747728097658",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 19,
+            "m_PathID": 4572340005698823615
+          },
+          "pointer": {
+            "m_FileID": 20,
+            "m_PathID": 4572340005698823615
+          },
+          "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+        },
+        {
+          "owner": "-6009512389166984838",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6827139396658958714
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6827139396658958714
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-6009512389166984838",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2007741476988481158
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2007741476988481158
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6827139396658958714",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6009512389166984838
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6009512389166984838
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6827139396658958714",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-2007741476988481158",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6009512389166984838
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6009512389166984838
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-2007741476988481158",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "cab": "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30"
+        },
+        {
+          "owner": "-2007741476988481158",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 19,
+            "m_PathID": 3219521637660014391
+          },
+          "pointer": {
+            "m_FileID": 20,
+            "m_PathID": 3219521637660014391
+          },
+          "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+        },
+        {
+          "owner": "2825498469027910010",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2570772226646634118
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2570772226646634118
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2825498469027910010",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1653323041523601786
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1653323041523601786
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-2570772226646634118",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2825498469027910010
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2825498469027910010
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-2570772226646634118",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "1653323041523601786",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2825498469027910010
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2825498469027910010
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "1653323041523601786",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "cab": "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30"
+        },
+        {
+          "owner": "1653323041523601786",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 19,
+            "m_PathID": -939479615332135834
+          },
+          "pointer": {
+            "m_FileID": 20,
+            "m_PathID": -939479615332135834
+          },
+          "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+        },
+        {
+          "owner": "1118122772454740346",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1802830846145621638
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1802830846145621638
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "1118122772454740346",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6176396086386192006
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6176396086386192006
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-1802830846145621638",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1118122772454740346
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1118122772454740346
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-1802830846145621638",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-6176396086386192006",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1118122772454740346
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1118122772454740346
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-6176396086386192006",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "cab": "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30"
+        },
+        {
+          "owner": "-6176396086386192006",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 19,
+            "m_PathID": 8584382228920074507
+          },
+          "pointer": {
+            "m_FileID": 20,
+            "m_PathID": 8584382228920074507
+          },
+          "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+        },
+        {
+          "owner": "-1029404355742822022",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2627884725154189690
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2627884725154189690
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-1029404355742822022",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 9026956425395671418
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 9026956425395671418
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2627884725154189690",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1029404355742822022
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1029404355742822022
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2627884725154189690",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "9026956425395671418",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1029404355742822022
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1029404355742822022
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "9026956425395671418",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "cab": "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30"
+        },
+        {
+          "owner": "9026956425395671418",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 19,
+            "m_PathID": -6881189143160984561
+          },
+          "pointer": {
+            "m_FileID": 20,
+            "m_PathID": -6881189143160984561
+          },
+          "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+        },
+        {
+          "owner": "-3965573241400749702",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4972875395545665914
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4972875395545665914
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-3965573241400749702",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4119998043996066170
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4119998043996066170
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4972875395545665914",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3965573241400749702
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3965573241400749702
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4972875395545665914",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4119998043996066170",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3965573241400749702
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3965573241400749702
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4119998043996066170",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "cab": "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30"
+        },
+        {
+          "owner": "4119998043996066170",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 19,
+            "m_PathID": 5268309244639319115
+          },
+          "pointer": {
+            "m_FileID": 20,
+            "m_PathID": 5268309244639319115
+          },
+          "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+        },
+        {
+          "owner": "6101425007026016634",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7307854731047038598
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7307854731047038598
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6101425007026016634",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5531966682136669830
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5531966682136669830
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-7307854731047038598",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6101425007026016634
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6101425007026016634
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-7307854731047038598",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4364127377759506810
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5531966682136669830",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6101425007026016634
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6101425007026016634
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5531966682136669830",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "cab": "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30"
+        },
+        {
+          "owner": "-5531966682136669830",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 19,
+            "m_PathID": -5681421762239758200
+          },
+          "pointer": {
+            "m_FileID": 20,
+            "m_PathID": -5681421762239758200
+          },
+          "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+        },
+        {
+          "owner": "-6109190168320765574",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5618935178352946822",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6109190168320765574
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6109190168320765574
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5618935178352946822",
+          "field": "/m_Children/0",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8050832746822603130
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8050832746822603130
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5618935178352946822",
+          "field": "/m_Children/1",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5019506042964438662
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5019506042964438662
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5618935178352946822",
+          "field": "/m_Children/2",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 279811386240569722
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 279811386240569722
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5618935178352946822",
+          "field": "/m_Children/3",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6471588616639966854
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6471588616639966854
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5618935178352946822",
+          "field": "/m_Children/4",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7927058159423090310
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7927058159423090310
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5618935178352946822",
+          "field": "/m_Children/5",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 393797694245671290
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 393797694245671290
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5618935178352946822",
+          "field": "/m_Children/6",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 328780126284976506
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 328780126284976506
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5618935178352946822",
+          "field": "/m_Children/7",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7741424311299305094
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7741424311299305094
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5618935178352946822",
+          "field": "/m_Children/8",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1392905059039023482
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1392905059039023482
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5618935178352946822",
+          "field": "/m_Children/9",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4231241589964771706
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4231241589964771706
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5618935178352946822",
+          "field": "/m_Children/10",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2360191910704288122
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2360191910704288122
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5618935178352946822",
+          "field": "/m_Children/11",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3421340443473711482
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3421340443473711482
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5618935178352946822",
+          "field": "/m_Children/12",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8357485711489732986
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8357485711489732986
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5618935178352946822",
+          "field": "/m_Children/13",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2934714699538665850
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2934714699538665850
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5618935178352946822",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1112910090669420166
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1112910090669420166
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "3855083910178443642",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2934714699538665850
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2934714699538665850
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "3855083910178443642",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -698340058837446278
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -698340058837446278
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2934714699538665850",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3855083910178443642
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3855083910178443642
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2934714699538665850",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-698340058837446278",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3855083910178443642
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3855083910178443642
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-698340058837446278",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "cab": "archive:/CAB-feb818b15a0090e9bf4cd9726c4cb553/CAB-feb818b15a0090e9bf4cd9726c4cb553"
+        },
+        {
+          "owner": "-698340058837446278",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 19,
+            "m_PathID": 4572340005698823615
+          },
+          "pointer": {
+            "m_FileID": 20,
+            "m_PathID": 4572340005698823615
+          },
+          "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+        },
+        {
+          "owner": "4240217494785397114",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8357485711489732986
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8357485711489732986
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4240217494785397114",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6287788255073571194
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6287788255073571194
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "8357485711489732986",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4240217494785397114
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4240217494785397114
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "8357485711489732986",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6287788255073571194",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4240217494785397114
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4240217494785397114
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6287788255073571194",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "cab": "archive:/CAB-feb818b15a0090e9bf4cd9726c4cb553/CAB-feb818b15a0090e9bf4cd9726c4cb553"
+        },
+        {
+          "owner": "6287788255073571194",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 19,
+            "m_PathID": 3219521637660014391
+          },
+          "pointer": {
+            "m_FileID": 20,
+            "m_PathID": 3219521637660014391
+          },
+          "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+        },
+        {
+          "owner": "-4081414295001132678",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3421340443473711482
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3421340443473711482
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4081414295001132678",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6096652433285026170
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6096652433285026170
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "3421340443473711482",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4081414295001132678
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4081414295001132678
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "3421340443473711482",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6096652433285026170",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4081414295001132678
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4081414295001132678
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6096652433285026170",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "cab": "archive:/CAB-feb818b15a0090e9bf4cd9726c4cb553/CAB-feb818b15a0090e9bf4cd9726c4cb553"
+        },
+        {
+          "owner": "6096652433285026170",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 19,
+            "m_PathID": -939479615332135834
+          },
+          "pointer": {
+            "m_FileID": 20,
+            "m_PathID": -939479615332135834
+          },
+          "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+        },
+        {
+          "owner": "-3359181811242790534",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2360191910704288122
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2360191910704288122
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-3359181811242790534",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6823538670395298170
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6823538670395298170
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2360191910704288122",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3359181811242790534
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3359181811242790534
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2360191910704288122",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6823538670395298170",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3359181811242790534
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3359181811242790534
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6823538670395298170",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "cab": "archive:/CAB-feb818b15a0090e9bf4cd9726c4cb553/CAB-feb818b15a0090e9bf4cd9726c4cb553"
+        },
+        {
+          "owner": "6823538670395298170",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 19,
+            "m_PathID": 8584382228920074507
+          },
+          "pointer": {
+            "m_FileID": 20,
+            "m_PathID": 8584382228920074507
+          },
+          "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+        },
+        {
+          "owner": "-4262857445647609478",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4231241589964771706
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4231241589964771706
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4262857445647609478",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6026048188678115706
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6026048188678115706
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4231241589964771706",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4262857445647609478
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4262857445647609478
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4231241589964771706",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6026048188678115706",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4262857445647609478
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4262857445647609478
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6026048188678115706",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "cab": "archive:/CAB-feb818b15a0090e9bf4cd9726c4cb553/CAB-feb818b15a0090e9bf4cd9726c4cb553"
+        },
+        {
+          "owner": "6026048188678115706",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 19,
+            "m_PathID": -6881189143160984561
+          },
+          "pointer": {
+            "m_FileID": 20,
+            "m_PathID": -6881189143160984561
+          },
+          "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+        },
+        {
+          "owner": "9171814441212154234",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1392905059039023482
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1392905059039023482
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "9171814441212154234",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6185241748794011270
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6185241748794011270
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "1392905059039023482",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 9171814441212154234
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 9171814441212154234
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "1392905059039023482",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-6185241748794011270",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 9171814441212154234
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 9171814441212154234
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-6185241748794011270",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "cab": "archive:/CAB-feb818b15a0090e9bf4cd9726c4cb553/CAB-feb818b15a0090e9bf4cd9726c4cb553"
+        },
+        {
+          "owner": "-6185241748794011270",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 19,
+            "m_PathID": 5268309244639319115
+          },
+          "pointer": {
+            "m_FileID": 20,
+            "m_PathID": 5268309244639319115
+          },
+          "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+        },
+        {
+          "owner": "-5092944635214851718",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7741424311299305094
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7741424311299305094
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5092944635214851718",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1659769382101347974
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1659769382101347974
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-7741424311299305094",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5092944635214851718
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5092944635214851718
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-7741424311299305094",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-1659769382101347974",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5092944635214851718
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5092944635214851718
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-1659769382101347974",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "cab": "archive:/CAB-feb818b15a0090e9bf4cd9726c4cb553/CAB-feb818b15a0090e9bf4cd9726c4cb553"
+        },
+        {
+          "owner": "-1659769382101347974",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 19,
+            "m_PathID": -5681421762239758200
+          },
+          "pointer": {
+            "m_FileID": 20,
+            "m_PathID": -5681421762239758200
+          },
+          "cab": "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92"
+        },
+        {
+          "owner": "-6295100477765676678",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 328780126284976506
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 328780126284976506
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-6295100477765676678",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -8886576714019466886
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -8886576714019466886
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "328780126284976506",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6295100477765676678
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6295100477765676678
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "328780126284976506",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-8886576714019466886",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6295100477765676678
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6295100477765676678
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-8886576714019466886",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "cab": "archive:/CAB-feb818b15a0090e9bf4cd9726c4cb553/CAB-feb818b15a0090e9bf4cd9726c4cb553"
+        },
+        {
+          "owner": "-8886576714019466886",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 5,
+            "m_PathID": 7312997793563861755
+          },
+          "pointer": {
+            "m_FileID": 5,
+            "m_PathID": 7312997793563861755
+          },
+          "cab": "archive:/CAB-bc30f46dc673a9f046d723999da6beab/CAB-bc30f46dc673a9f046d723999da6beab"
+        },
+        {
+          "owner": "392497944065315194",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 393797694245671290
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 393797694245671290
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "392497944065315194",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2235919349205012858
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2235919349205012858
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "393797694245671290",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 392497944065315194
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 392497944065315194
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "393797694245671290",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2235919349205012858",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 392497944065315194
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 392497944065315194
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2235919349205012858",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "cab": "archive:/CAB-feb818b15a0090e9bf4cd9726c4cb553/CAB-feb818b15a0090e9bf4cd9726c4cb553"
+        },
+        {
+          "owner": "2235919349205012858",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 5,
+            "m_PathID": 7312997793563861755
+          },
+          "pointer": {
+            "m_FileID": 5,
+            "m_PathID": 7312997793563861755
+          },
+          "cab": "archive:/CAB-bc30f46dc673a9f046d723999da6beab/CAB-bc30f46dc673a9f046d723999da6beab"
+        },
+        {
+          "owner": "5613135371296543098",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7927058159423090310
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7927058159423090310
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "5613135371296543098",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 753753496882221434
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 753753496882221434
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-7927058159423090310",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5613135371296543098
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5613135371296543098
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-7927058159423090310",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "753753496882221434",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5613135371296543098
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5613135371296543098
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "753753496882221434",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "cab": "archive:/CAB-feb818b15a0090e9bf4cd9726c4cb553/CAB-feb818b15a0090e9bf4cd9726c4cb553"
+        },
+        {
+          "owner": "753753496882221434",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 5,
+            "m_PathID": 7312997793563861755
+          },
+          "pointer": {
+            "m_FileID": 5,
+            "m_PathID": 7312997793563861755
+          },
+          "cab": "archive:/CAB-bc30f46dc673a9f046d723999da6beab/CAB-bc30f46dc673a9f046d723999da6beab"
+        },
+        {
+          "owner": "4946430074985222522",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6471588616639966854
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6471588616639966854
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4946430074985222522",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4626526350514164090
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4626526350514164090
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-6471588616639966854",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4946430074985222522
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4946430074985222522
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-6471588616639966854",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4626526350514164090",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4946430074985222522
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4946430074985222522
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4626526350514164090",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "cab": "archive:/CAB-feb818b15a0090e9bf4cd9726c4cb553/CAB-feb818b15a0090e9bf4cd9726c4cb553"
+        },
+        {
+          "owner": "4626526350514164090",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 5,
+            "m_PathID": 7312997793563861755
+          },
+          "pointer": {
+            "m_FileID": 5,
+            "m_PathID": 7312997793563861755
+          },
+          "cab": "archive:/CAB-bc30f46dc673a9f046d723999da6beab/CAB-bc30f46dc673a9f046d723999da6beab"
+        },
+        {
+          "owner": "2055376580815065466",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 279811386240569722
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 279811386240569722
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2055376580815065466",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6092427216490303866
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6092427216490303866
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "279811386240569722",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2055376580815065466
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2055376580815065466
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "279811386240569722",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6092427216490303866",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2055376580815065466
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2055376580815065466
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6092427216490303866",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "cab": "archive:/CAB-feb818b15a0090e9bf4cd9726c4cb553/CAB-feb818b15a0090e9bf4cd9726c4cb553"
+        },
+        {
+          "owner": "6092427216490303866",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 5,
+            "m_PathID": 7312997793563861755
+          },
+          "pointer": {
+            "m_FileID": 5,
+            "m_PathID": 7312997793563861755
+          },
+          "cab": "archive:/CAB-bc30f46dc673a9f046d723999da6beab/CAB-bc30f46dc673a9f046d723999da6beab"
+        },
+        {
+          "owner": "-561616567438306950",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5019506042964438662
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5019506042964438662
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-561616567438306950",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2868497387945684614
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2868497387945684614
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5019506042964438662",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -561616567438306950
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -561616567438306950
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5019506042964438662",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-2868497387945684614",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -561616567438306950
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -561616567438306950
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-2868497387945684614",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "cab": "archive:/CAB-feb818b15a0090e9bf4cd9726c4cb553/CAB-feb818b15a0090e9bf4cd9726c4cb553"
+        },
+        {
+          "owner": "-2868497387945684614",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 5,
+            "m_PathID": 7312997793563861755
+          },
+          "pointer": {
+            "m_FileID": 5,
+            "m_PathID": 7312997793563861755
+          },
+          "cab": "archive:/CAB-bc30f46dc673a9f046d723999da6beab/CAB-bc30f46dc673a9f046d723999da6beab"
+        },
+        {
+          "owner": "-2215085802837405318",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8050832746822603130
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8050832746822603130
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-2215085802837405318",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3534338527667515014
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3534338527667515014
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "8050832746822603130",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2215085802837405318
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2215085802837405318
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "8050832746822603130",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5618935178352946822
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-3534338527667515014",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2215085802837405318
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2215085802837405318
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-3534338527667515014",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "pointer": {
+            "m_FileID": 4,
+            "m_PathID": 5193523396914936573
+          },
+          "cab": "archive:/CAB-feb818b15a0090e9bf4cd9726c4cb553/CAB-feb818b15a0090e9bf4cd9726c4cb553"
+        },
+        {
+          "owner": "-3534338527667515014",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 5,
+            "m_PathID": 7312997793563861755
+          },
+          "pointer": {
+            "m_FileID": 5,
+            "m_PathID": 7312997793563861755
+          },
+          "cab": "archive:/CAB-bc30f46dc673a9f046d723999da6beab/CAB-bc30f46dc673a9f046d723999da6beab"
+        },
+        {
+          "owner": "426878531163951482",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 426878531163951482
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 426878531163951482
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_Children/0",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5397407782364680570
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5397407782364680570
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_Children/1",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5488995213025972602
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5488995213025972602
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_Children/2",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4317805029130006150
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4317805029130006150
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_Children/3",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4160130611580408186
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4160130611580408186
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_Children/4",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1613916419907359098
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1613916419907359098
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_Children/5",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5683611549985247610
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5683611549985247610
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_Children/6",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2835724774510325382
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2835724774510325382
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_Children/7",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1216934821741031046
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1216934821741031046
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_Children/8",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3803760913663627642
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3803760913663627642
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_Children/9",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7897513499793583750
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7897513499793583750
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_Children/10",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8670837444471329146
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8670837444471329146
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_Children/11",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4006912063122018682
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4006912063122018682
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_Children/12",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -380838544939708038
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -380838544939708038
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_Children/13",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7837890246931485050
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7837890246931485050
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_Children/14",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1744009441271312006
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1744009441271312006
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_Children/15",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7595498234142167418
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7595498234142167418
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4089026424150388358",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2024430495092019578
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2024430495092019578
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4891558872954343802",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7595498234142167418
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7595498234142167418
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4891558872954343802",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1426467742284353914
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1426467742284353914
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "7595498234142167418",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4891558872954343802
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4891558872954343802
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "7595498234142167418",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "1426467742284353914",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4891558872954343802
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4891558872954343802
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "1426467742284353914",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 9,
+            "m_PathID": 1419505037369228759
+          },
+          "pointer": {
+            "m_FileID": 10,
+            "m_PathID": 1419505037369228759
+          },
+          "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064"
+        },
+        {
+          "owner": "1426467742284353914",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 2,
+            "m_PathID": 2905165723680116516
+          },
+          "pointer": {
+            "m_FileID": 2,
+            "m_PathID": 2905165723680116516
+          },
+          "cab": "archive:/CAB-f6f72a9829e77a286988ecf097d447e9/CAB-f6f72a9829e77a286988ecf097d447e9"
+        },
+        {
+          "owner": "7005753703407456634",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1744009441271312006
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1744009441271312006
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "7005753703407456634",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5150676252903903610
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5150676252903903610
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-1744009441271312006",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7005753703407456634
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7005753703407456634
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-1744009441271312006",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "5150676252903903610",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7005753703407456634
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7005753703407456634
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "5150676252903903610",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 9,
+            "m_PathID": 1419505037369228759
+          },
+          "pointer": {
+            "m_FileID": 10,
+            "m_PathID": 1419505037369228759
+          },
+          "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064"
+        },
+        {
+          "owner": "5150676252903903610",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 2,
+            "m_PathID": 7561582245889064870
+          },
+          "pointer": {
+            "m_FileID": 2,
+            "m_PathID": 7561582245889064870
+          },
+          "cab": "archive:/CAB-f6f72a9829e77a286988ecf097d447e9/CAB-f6f72a9829e77a286988ecf097d447e9"
+        },
+        {
+          "owner": "4400252926049358202",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7837890246931485050
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7837890246931485050
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4400252926049358202",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 637904428415947130
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 637904428415947130
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "7837890246931485050",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4400252926049358202
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4400252926049358202
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "7837890246931485050",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "637904428415947130",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4400252926049358202
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4400252926049358202
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "637904428415947130",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 9,
+            "m_PathID": 1419505037369228759
+          },
+          "pointer": {
+            "m_FileID": 10,
+            "m_PathID": 1419505037369228759
+          },
+          "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064"
+        },
+        {
+          "owner": "637904428415947130",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 2,
+            "m_PathID": 7303528621522036464
+          },
+          "pointer": {
+            "m_FileID": 2,
+            "m_PathID": 7303528621522036464
+          },
+          "cab": "archive:/CAB-f6f72a9829e77a286988ecf097d447e9/CAB-f6f72a9829e77a286988ecf097d447e9"
+        },
+        {
+          "owner": "-8612691321741799046",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -380838544939708038
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -380838544939708038
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-8612691321741799046",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2835945733500202630
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2835945733500202630
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-380838544939708038",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -8612691321741799046
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -8612691321741799046
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-380838544939708038",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-2835945733500202630",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -8612691321741799046
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -8612691321741799046
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-2835945733500202630",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 9,
+            "m_PathID": 1419505037369228759
+          },
+          "pointer": {
+            "m_FileID": 10,
+            "m_PathID": 1419505037369228759
+          },
+          "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064"
+        },
+        {
+          "owner": "-2835945733500202630",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 2,
+            "m_PathID": 7303528621522036464
+          },
+          "pointer": {
+            "m_FileID": 2,
+            "m_PathID": 7303528621522036464
+          },
+          "cab": "archive:/CAB-f6f72a9829e77a286988ecf097d447e9/CAB-f6f72a9829e77a286988ecf097d447e9"
+        },
+        {
+          "owner": "-5875864569693171334",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4006912063122018682
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4006912063122018682
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-5875864569693171334",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3363206667679526534
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3363206667679526534
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4006912063122018682",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5875864569693171334
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5875864569693171334
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4006912063122018682",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-3363206667679526534",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5875864569693171334
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5875864569693171334
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-3363206667679526534",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 9,
+            "m_PathID": 1419505037369228759
+          },
+          "pointer": {
+            "m_FileID": 10,
+            "m_PathID": 1419505037369228759
+          },
+          "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064"
+        },
+        {
+          "owner": "-3363206667679526534",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 2,
+            "m_PathID": 7303528621522036464
+          },
+          "pointer": {
+            "m_FileID": 2,
+            "m_PathID": 7303528621522036464
+          },
+          "cab": "archive:/CAB-f6f72a9829e77a286988ecf097d447e9/CAB-f6f72a9829e77a286988ecf097d447e9"
+        },
+        {
+          "owner": "-6466276548445564550",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8670837444471329146
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8670837444471329146
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-6466276548445564550",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1060229902160793978
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1060229902160793978
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "8670837444471329146",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6466276548445564550
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6466276548445564550
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "8670837444471329146",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "1060229902160793978",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6466276548445564550
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6466276548445564550
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "1060229902160793978",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 9,
+            "m_PathID": 1419505037369228759
+          },
+          "pointer": {
+            "m_FileID": 10,
+            "m_PathID": 1419505037369228759
+          },
+          "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064"
+        },
+        {
+          "owner": "1060229902160793978",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 2,
+            "m_PathID": -8109064677486327413
+          },
+          "pointer": {
+            "m_FileID": 2,
+            "m_PathID": -8109064677486327413
+          },
+          "cab": "archive:/CAB-f6f72a9829e77a286988ecf097d447e9/CAB-f6f72a9829e77a286988ecf097d447e9"
+        },
+        {
+          "owner": "7268720276771869050",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7897513499793583750
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7897513499793583750
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "7268720276771869050",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2192180220096516474
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2192180220096516474
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-7897513499793583750",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7268720276771869050
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7268720276771869050
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-7897513499793583750",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2192180220096516474",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7268720276771869050
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7268720276771869050
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2192180220096516474",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "cab": "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30"
+        },
+        {
+          "owner": "2192180220096516474",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 2,
+            "m_PathID": -3658173090530979158
+          },
+          "pointer": {
+            "m_FileID": 2,
+            "m_PathID": -3658173090530979158
+          },
+          "cab": "archive:/CAB-f6f72a9829e77a286988ecf097d447e9/CAB-f6f72a9829e77a286988ecf097d447e9"
+        },
+        {
+          "owner": "8339352393828700538",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3803760913663627642
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3803760913663627642
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "8339352393828700538",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7008462297056833158
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7008462297056833158
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "3803760913663627642",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8339352393828700538
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8339352393828700538
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "3803760913663627642",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-7008462297056833158",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8339352393828700538
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8339352393828700538
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-7008462297056833158",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "cab": "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30"
+        },
+        {
+          "owner": "-7008462297056833158",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 2,
+            "m_PathID": 8648043470986053179
+          },
+          "pointer": {
+            "m_FileID": 2,
+            "m_PathID": 8648043470986053179
+          },
+          "cab": "archive:/CAB-f6f72a9829e77a286988ecf097d447e9/CAB-f6f72a9829e77a286988ecf097d447e9"
+        },
+        {
+          "owner": "-3748494253336260230",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1216934821741031046
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1216934821741031046
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-3748494253336260230",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6755819349422206598
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6755819349422206598
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-1216934821741031046",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3748494253336260230
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3748494253336260230
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-1216934821741031046",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-6755819349422206598",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3748494253336260230
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3748494253336260230
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-6755819349422206598",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "cab": "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30"
+        },
+        {
+          "owner": "-6755819349422206598",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 2,
+            "m_PathID": -1810042163484057285
+          },
+          "pointer": {
+            "m_FileID": 2,
+            "m_PathID": -1810042163484057285
+          },
+          "cab": "archive:/CAB-f6f72a9829e77a286988ecf097d447e9/CAB-f6f72a9829e77a286988ecf097d447e9"
+        },
+        {
+          "owner": "6291230149237051770",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2835724774510325382
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2835724774510325382
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6291230149237051770",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -9200626912036155014
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -9200626912036155014
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-2835724774510325382",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6291230149237051770
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6291230149237051770
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-2835724774510325382",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-9200626912036155014",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6291230149237051770
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6291230149237051770
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-9200626912036155014",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "cab": "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30"
+        },
+        {
+          "owner": "-9200626912036155014",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 2,
+            "m_PathID": 6166947502368020016
+          },
+          "pointer": {
+            "m_FileID": 2,
+            "m_PathID": 6166947502368020016
+          },
+          "cab": "archive:/CAB-f6f72a9829e77a286988ecf097d447e9/CAB-f6f72a9829e77a286988ecf097d447e9"
+        },
+        {
+          "owner": "-3434190916431998598",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5683611549985247610
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5683611549985247610
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-3434190916431998598",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4519484514926620294
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4519484514926620294
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "5683611549985247610",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3434190916431998598
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3434190916431998598
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "5683611549985247610",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4519484514926620294",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3434190916431998598
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3434190916431998598
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4519484514926620294",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "cab": "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30"
+        },
+        {
+          "owner": "-4519484514926620294",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 2,
+            "m_PathID": 6166947502368020016
+          },
+          "pointer": {
+            "m_FileID": 2,
+            "m_PathID": 6166947502368020016
+          },
+          "cab": "archive:/CAB-f6f72a9829e77a286988ecf097d447e9/CAB-f6f72a9829e77a286988ecf097d447e9"
+        },
+        {
+          "owner": "2072982812147028346",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1613916419907359098
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1613916419907359098
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "2072982812147028346",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6936718060113400186
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6936718060113400186
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "1613916419907359098",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2072982812147028346
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2072982812147028346
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "1613916419907359098",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6936718060113400186",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2072982812147028346
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2072982812147028346
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6936718060113400186",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "cab": "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30"
+        },
+        {
+          "owner": "6936718060113400186",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 2,
+            "m_PathID": 4313866185895528472
+          },
+          "pointer": {
+            "m_FileID": 2,
+            "m_PathID": 4313866185895528472
+          },
+          "cab": "archive:/CAB-f6f72a9829e77a286988ecf097d447e9/CAB-f6f72a9829e77a286988ecf097d447e9"
+        },
+        {
+          "owner": "-2758364602158968454",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4160130611580408186
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4160130611580408186
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-2758364602158968454",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -966198606358146694
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -966198606358146694
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4160130611580408186",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2758364602158968454
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2758364602158968454
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "4160130611580408186",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-966198606358146694",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2758364602158968454
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2758364602158968454
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-966198606358146694",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "cab": "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30"
+        },
+        {
+          "owner": "-966198606358146694",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 2,
+            "m_PathID": -9114843769130857976
+          },
+          "pointer": {
+            "m_FileID": 2,
+            "m_PathID": -9114843769130857976
+          },
+          "cab": "archive:/CAB-f6f72a9829e77a286988ecf097d447e9/CAB-f6f72a9829e77a286988ecf097d447e9"
+        },
+        {
+          "owner": "994294417676145018",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4317805029130006150
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4317805029130006150
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "994294417676145018",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 397721114013241722
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 397721114013241722
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4317805029130006150",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 994294417676145018
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 994294417676145018
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-4317805029130006150",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "397721114013241722",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 994294417676145018
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 994294417676145018
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "397721114013241722",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "cab": "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30"
+        },
+        {
+          "owner": "397721114013241722",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7799192142971788147
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7799192142971788147
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "3843093211513393530",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5488995213025972602
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5488995213025972602
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "3843093211513393530",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7830273809119220090
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7830273809119220090
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "5488995213025972602",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3843093211513393530
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3843093211513393530
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "5488995213025972602",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "7830273809119220090",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3843093211513393530
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3843093211513393530
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "7830273809119220090",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "cab": "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30"
+        },
+        {
+          "owner": "7830273809119220090",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3242092116883516553
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3242092116883516553
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6467479715850654074",
+          "field": "/m_Component/0/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5397407782364680570
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5397407782364680570
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "6467479715850654074",
+          "field": "/m_Component/1/component",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -8611520127631126150
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -8611520127631126150
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "5397407782364680570",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6467479715850654074
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6467479715850654074
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "5397407782364680570",
+          "field": "/m_Father",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4089026424150388358
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-8611520127631126150",
+          "field": "/m_GameObject",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6467479715850654074
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6467479715850654074
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        },
+        {
+          "owner": "-8611520127631126150",
+          "field": "/m_Materials/0",
+          "historical_pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "pointer": {
+            "m_FileID": 1,
+            "m_PathID": -2465160282747821122
+          },
+          "cab": "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30"
+        },
+        {
+          "owner": "-8611520127631126150",
+          "field": "/m_Sprite",
+          "historical_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4485236407996337727
+          },
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4485236407996337727
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d"
+        }
+      ],
+      "historical_external_table": [
+        "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30",
+        "archive:/CAB-f6f72a9829e77a286988ecf097d447e9/CAB-f6f72a9829e77a286988ecf097d447e9",
+        "archive:/CAB-52ac42540eeeaec46dbdc96caf0fc745/CAB-52ac42540eeeaec46dbdc96caf0fc745",
+        "archive:/CAB-feb818b15a0090e9bf4cd9726c4cb553/CAB-feb818b15a0090e9bf4cd9726c4cb553",
+        "archive:/CAB-bc30f46dc673a9f046d723999da6beab/CAB-bc30f46dc673a9f046d723999da6beab",
+        "archive:/CAB-04eeec092377845b7c857bd7e79c70c7/CAB-04eeec092377845b7c857bd7e79c70c7",
+        "archive:/CAB-8f032151e659c4d2b9eea767c1e980b9/CAB-8f032151e659c4d2b9eea767c1e980b9",
+        "archive:/CAB-739e60b2330304906dad02c0681868ae/CAB-739e60b2330304906dad02c0681868ae",
+        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-f579b50c96431ca608b143f8a082b27c/CAB-f579b50c96431ca608b143f8a082b27c",
+        "archive:/CAB-a444bbeda8ce6121c0d68e2f3551745c/CAB-a444bbeda8ce6121c0d68e2f3551745c",
+        "Library/unity default resources",
+        "archive:/CAB-f09ebd03e8d449f3fafd6278c9809acd/CAB-f09ebd03e8d449f3fafd6278c9809acd",
+        "archive:/CAB-593f8fb173eed47cb42fdf02286e17b3/CAB-593f8fb173eed47cb42fdf02286e17b3",
+        "archive:/CAB-f9b471466fc6cdd40a4a483258a3b6ce/CAB-f9b471466fc6cdd40a4a483258a3b6ce",
+        "archive:/CAB-ba15fb22ef54df1d343ed3c6152c1b3c/CAB-ba15fb22ef54df1d343ed3c6152c1b3c",
+        "archive:/CAB-206124e803e92d6fbb37616b1bdf4a7d/CAB-206124e803e92d6fbb37616b1bdf4a7d",
+        "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92",
+        "archive:/CAB-1807cba78db818c9c7b4eeb96256779e/CAB-1807cba78db818c9c7b4eeb96256779e",
+        "archive:/CAB-77addb70d97c6e3429d3efbdc8b600b6/CAB-77addb70d97c6e3429d3efbdc8b600b6",
+        "archive:/CAB-f8b6cd2bbac91eaf188d1a48e4f4ee15/CAB-f8b6cd2bbac91eaf188d1a48e4f4ee15",
+        "archive:/CAB-2234accd1c4fc86be5db2f29e47edd90/CAB-2234accd1c4fc86be5db2f29e47edd90",
+        "archive:/CAB-576316f5c61e67d042169718a28c0f3d/CAB-576316f5c61e67d042169718a28c0f3d",
+        "archive:/CAB-987c32f29ba190eca983ad169cccb7c4/CAB-987c32f29ba190eca983ad169cccb7c4",
+        "archive:/CAB-7c01c54654bae2965586ff53b475cedc/CAB-7c01c54654bae2965586ff53b475cedc",
+        "archive:/CAB-040d7de620e0b1d1a44d33e1635b39d8/CAB-040d7de620e0b1d1a44d33e1635b39d8",
+        "archive:/CAB-f2ec1c7b36c53cd8cd26b1b1fc22c7ce/CAB-f2ec1c7b36c53cd8cd26b1b1fc22c7ce",
+        "archive:/CAB-a3f9e8ab81e7bbb63a8ce01455a25406/CAB-a3f9e8ab81e7bbb63a8ce01455a25406",
+        "archive:/CAB-3a241baa4dbef3b1976291ce3f11a33b/CAB-3a241baa4dbef3b1976291ce3f11a33b",
+        "archive:/CAB-603085a6998ae74b4fdb1568c9127f4e/CAB-603085a6998ae74b4fdb1568c9127f4e",
+        "archive:/CAB-ee2796f2d7000bf437c3aa6fbbcbf7c9/CAB-ee2796f2d7000bf437c3aa6fbbcbf7c9",
+        "archive:/CAB-380573918b1e01602db00fc2be6357f8/CAB-380573918b1e01602db00fc2be6357f8",
+        "archive:/CAB-2cbea51bbb2387a520fef5fe687fecdb/CAB-2cbea51bbb2387a520fef5fe687fecdb",
+        "archive:/CAB-c713e471b173cfe81c2952bf28fbdc62/CAB-c713e471b173cfe81c2952bf28fbdc62",
+        "archive:/CAB-2b8b55a8aead9b3aaa1c3af6d4fb272e/CAB-2b8b55a8aead9b3aaa1c3af6d4fb272e",
+        "archive:/CAB-4303fb346da323417dbb524517baede8/CAB-4303fb346da323417dbb524517baede8",
+        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
+        "archive:/CAB-65f41149a7320694be8d474670c945d9/CAB-65f41149a7320694be8d474670c945d9"
+      ],
+      "current_external_table": [
+        "archive:/CAB-224fe4f56699f8da48a113ddcb86cb30/CAB-224fe4f56699f8da48a113ddcb86cb30",
+        "archive:/CAB-f6f72a9829e77a286988ecf097d447e9/CAB-f6f72a9829e77a286988ecf097d447e9",
+        "archive:/CAB-52ac42540eeeaec46dbdc96caf0fc745/CAB-52ac42540eeeaec46dbdc96caf0fc745",
+        "archive:/CAB-feb818b15a0090e9bf4cd9726c4cb553/CAB-feb818b15a0090e9bf4cd9726c4cb553",
+        "archive:/CAB-bc30f46dc673a9f046d723999da6beab/CAB-bc30f46dc673a9f046d723999da6beab",
+        "archive:/CAB-04eeec092377845b7c857bd7e79c70c7/CAB-04eeec092377845b7c857bd7e79c70c7",
+        "archive:/CAB-8f032151e659c4d2b9eea767c1e980b9/CAB-8f032151e659c4d2b9eea767c1e980b9",
+        "archive:/CAB-739e60b2330304906dad02c0681868ae/CAB-739e60b2330304906dad02c0681868ae",
+        "archive:/CAB-5fcccbdccc6dadb1ff0420b28e2c0a3f/CAB-5fcccbdccc6dadb1ff0420b28e2c0a3f",
+        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-f579b50c96431ca608b143f8a082b27c/CAB-f579b50c96431ca608b143f8a082b27c",
+        "archive:/CAB-a444bbeda8ce6121c0d68e2f3551745c/CAB-a444bbeda8ce6121c0d68e2f3551745c",
+        "Library/unity default resources",
+        "archive:/CAB-f09ebd03e8d449f3fafd6278c9809acd/CAB-f09ebd03e8d449f3fafd6278c9809acd",
+        "archive:/CAB-593f8fb173eed47cb42fdf02286e17b3/CAB-593f8fb173eed47cb42fdf02286e17b3",
+        "archive:/CAB-f9b471466fc6cdd40a4a483258a3b6ce/CAB-f9b471466fc6cdd40a4a483258a3b6ce",
+        "archive:/CAB-ba15fb22ef54df1d343ed3c6152c1b3c/CAB-ba15fb22ef54df1d343ed3c6152c1b3c",
+        "archive:/CAB-206124e803e92d6fbb37616b1bdf4a7d/CAB-206124e803e92d6fbb37616b1bdf4a7d",
+        "archive:/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92/CAB-95e28872a3e4e7aa5e3e25bc3dcf3e92",
+        "archive:/CAB-1807cba78db818c9c7b4eeb96256779e/CAB-1807cba78db818c9c7b4eeb96256779e",
+        "archive:/CAB-77addb70d97c6e3429d3efbdc8b600b6/CAB-77addb70d97c6e3429d3efbdc8b600b6",
+        "archive:/CAB-f8b6cd2bbac91eaf188d1a48e4f4ee15/CAB-f8b6cd2bbac91eaf188d1a48e4f4ee15",
+        "archive:/CAB-2234accd1c4fc86be5db2f29e47edd90/CAB-2234accd1c4fc86be5db2f29e47edd90",
+        "archive:/CAB-576316f5c61e67d042169718a28c0f3d/CAB-576316f5c61e67d042169718a28c0f3d",
+        "archive:/CAB-987c32f29ba190eca983ad169cccb7c4/CAB-987c32f29ba190eca983ad169cccb7c4",
+        "archive:/CAB-7c01c54654bae2965586ff53b475cedc/CAB-7c01c54654bae2965586ff53b475cedc",
+        "archive:/CAB-2ada9b4d4f2c4b3cd70941f4cdd7a3a2/CAB-2ada9b4d4f2c4b3cd70941f4cdd7a3a2",
+        "archive:/CAB-040d7de620e0b1d1a44d33e1635b39d8/CAB-040d7de620e0b1d1a44d33e1635b39d8",
+        "archive:/CAB-f2ec1c7b36c53cd8cd26b1b1fc22c7ce/CAB-f2ec1c7b36c53cd8cd26b1b1fc22c7ce",
+        "archive:/CAB-a3f9e8ab81e7bbb63a8ce01455a25406/CAB-a3f9e8ab81e7bbb63a8ce01455a25406",
+        "archive:/CAB-3a241baa4dbef3b1976291ce3f11a33b/CAB-3a241baa4dbef3b1976291ce3f11a33b",
+        "archive:/CAB-603085a6998ae74b4fdb1568c9127f4e/CAB-603085a6998ae74b4fdb1568c9127f4e",
+        "archive:/CAB-ee2796f2d7000bf437c3aa6fbbcbf7c9/CAB-ee2796f2d7000bf437c3aa6fbbcbf7c9",
+        "archive:/CAB-380573918b1e01602db00fc2be6357f8/CAB-380573918b1e01602db00fc2be6357f8",
+        "archive:/CAB-2cbea51bbb2387a520fef5fe687fecdb/CAB-2cbea51bbb2387a520fef5fe687fecdb",
+        "archive:/CAB-c713e471b173cfe81c2952bf28fbdc62/CAB-c713e471b173cfe81c2952bf28fbdc62",
+        "archive:/CAB-2b8b55a8aead9b3aaa1c3af6d4fb272e/CAB-2b8b55a8aead9b3aaa1c3af6d4fb272e",
+        "archive:/CAB-4303fb346da323417dbb524517baede8/CAB-4303fb346da323417dbb524517baede8",
+        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
+        "archive:/CAB-65f41149a7320694be8d474670c945d9/CAB-65f41149a7320694be8d474670c945d9"
+      ],
+      "format_change": false
+    }
+  ],
+  "generator": {
+    "path": "scripts/bind_current_home_back_mountain.py",
+    "sha256": "7529a903df2687ba7982393bb893c55b798244ef35745b20de9d8766bdbda23a"
+  },
+  "operation": "Bind the existing mountain subtree to current native objects after restoring typed external pointer indices and checking every actual reference. Preserve the installed prefab and GUID; external resources retain separate source records."
+}
