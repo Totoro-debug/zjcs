@@ -8,7 +8,7 @@
 
 既有对话立绘与表情沿当前官方组件中的精灵代理更新，图片与立绘布局配套维护，见[当前立绘来源](../../assets/reference/official-map/current-map11-map12-dialogue-portraits-source-manifest.json)。
 
-初遇剧情的时间轴地址、节点连接和相机设置使用[当前绑定配置](../../assets/reference/official-map/current-story-timeline-bindings-source-manifest.json)。
+初遇剧情的时间轴地址、节点连接和相机设置使用[当前绑定配置](../../assets/reference/official-map/current-story-timeline-bindings-source-manifest.json)，预制体与演出图使用[当前资源来源](../../assets/reference/official-map/current-story-timeline-prefab-source-manifest.json)。
 
 既有对白与背景音乐的版本及来源绑定见[当前音频清单](../../assets/reference/official-map/current-existing-map-audio-source-manifest.json)，共用处理约定见[官方来源](../../assets/reference/SOURCES.md)。
 

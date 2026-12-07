@@ -1,0 +1,862 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/official-map/story-timeline-source-manifest.json": "287d2c5ec0e8438fe6838ace8c6953b190ffcc7e4ee494650ae88df023c96969",
+    "assets/reference/official-map/current-story-timeline-bindings-source-manifest.json": "f9df953ccacf58a033db97b47108aca43f5d25ac2c596b71cdd924d7fce2a4c1",
+    "unity/Assets/Official/StoryUI/Timeline/Resources/StoryUI/Timeline/bindings.json": "1db3ea62c5f2698cbd1d91aaa65b6626e35d14bf4236b825dcd3c8f8265564b5",
+    "unity/Assets/Official/StoryUI/Timeline/Graph/cfb777a73cd0632b.asset": "3c72f21f4752233b68f12101e69bf7423e6b7db2e050bd8bef375fb4a0f58d06",
+    "unity/Assets/Official/StoryUI/Timeline/Graph/cfb777a73cd0632b.asset.meta": "66460d0c9a0c6cd9f259db86bcede5467d9a4b5c12faae34393dd98ba0156817",
+    "unity/Assets/Official/StoryUI/Timeline/Graph/3b89c6224be0b718.asset": "9e1ef8e4ff38cb21c098478acbe92b09f51c854fd4c9ac8bb84bcf47560e2657",
+    "unity/Assets/Official/StoryUI/Timeline/Graph/3b89c6224be0b718.asset.meta": "2a00a1d6685367549a1f8884bcf47492768cba1bc07bf97b6f60ce0d69286481",
+    "unity/Assets/Official/StoryUI/Timeline/Graph/2c0cbc77e5d6a618.asset": "0918d624863dc69442da6f393162645dfc39d5d8dab4b399e7ae9abfc8fcd2dd",
+    "unity/Assets/Official/StoryUI/Timeline/Graph/2c0cbc77e5d6a618.asset.meta": "3d4565ac60420d19a7825c15b2027a24b600a4101794f86e584b30d412bd39ef",
+    "unity/Assets/Official/StoryUI/Timeline/Graph/e528cee4f00f53c0.asset": "d16a7d5d7d1b593367ca439a7eb71a1efc29c0fa7b8fa8eb96cff3277f0a1e55",
+    "unity/Assets/Official/StoryUI/Timeline/Graph/e528cee4f00f53c0.asset.meta": "b8a26284d8d879029f027ed1e72f557e288ef639da85576f2d9629ec36c6d0f7",
+    "unity/Assets/Official/StoryUI/Timeline/Graph/aee3f674a37b03c5.asset": "9a78be04709e3b9821ac991dda0c73b14f7892a2f94597deefc92d20f88184ab",
+    "unity/Assets/Official/StoryUI/Timeline/Graph/aee3f674a37b03c5.asset.meta": "59fcf84381d5eb2b7908ab9877e6b7b262281ef7a32d78c523153e63629cd8e4",
+    "unity/Assets/Official/StoryUI/Timeline/Resources/StoryUI/Timeline/Earthquake1.prefab": "c670c13105e45ca46fcf751dbd84feab310b64fdf8a9b8605e2d31352d8c513b",
+    "unity/Assets/Official/StoryUI/Timeline/Resources/StoryUI/Timeline/Earthquake1.prefab.meta": "1d75c02ec64f8494a7ac5fe2bc5008e7b974c1614a1b0ff94c8e230b2813a833",
+    "unity/Assets/Official/StoryUI/Timeline/Resources/StoryUI/Timeline/6D Wobble.asset": "5f4390fca03ff00cdf686cb21ce431a762016271f9113e7d1c44f2bdff054bcf",
+    "unity/Assets/Official/StoryUI/Timeline/Resources/StoryUI/Timeline/6D Wobble.asset.meta": "1eae0439c4c015b87cebb9198f44c75098b799f0612f38bbd1352cfd1f809117",
+    "unity/Assets/Official/StoryUI/Timeline.meta": "47f0fcd0a2701db2a9645c1b487267b7222d48f7269dad87e94cdb1b5e68ea56",
+    "unity/Assets/Official/StoryUI/Timeline/Graph.meta": "5679bc460b7a650563b263dd387ebfb54c622e0737efab2d57c96a32b0d0316e",
+    "unity/Assets/Official/StoryUI/Timeline/Resources.meta": "bb29b92401d4fcd0cbef04ac856adda4bec8532a0c77975b35cea88d71fe4f0c",
+    "unity/Assets/Official/StoryUI/Timeline/Resources/StoryUI.meta": "cc864518f99dc827047c8bf241df4043eb6a33a5dbee15b5a339ac67392d2b9f",
+    "unity/Assets/Official/StoryUI/Timeline/Resources/StoryUI/Timeline.meta": "2bd2183b1e8233430175bd2e6e407de55a396e20cffe6cfac567c536616566ce",
+    "unity/Assets/Official/StoryUI/Timeline/Settings.meta": "862703dc07a7d9e8c19078e80a0678abe8a9e75d1178b5ad4536bb8677d9172a",
+    "unity/Assets/Official/StoryUI/Timeline/Resources/StoryUI/Timeline/bindings.json.meta": "28f239d4e86cabd3dcbc0cc22e2eed25dd89ba3fdbfce693b173e8a9102e282e",
+    ".tools/source-packages/cloud/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/prepare_story_timeline.py": "9761dc32da9ea452d27c8e144c36ddbc669e185bb539d9ab98b8782efc493602",
+    "scripts/bind_current_story_timeline_prefab.py": "0b555ee1dc2a5e60affb0cef236b7b97edb08a484e433cd702e729c4a0096823"
+  },
+  "historical_bundle": {
+    "source": {
+      "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+      "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+      "path_id": "1522512122833904391",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+      "manifest": "884_156692",
+      "bundle_size": 3472,
+      "bundle_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+    },
+    "sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f",
+    "bytes": 3472
+  },
+  "native_objects": [
+    {
+      "path_id": "-1526821546847165002",
+      "type": "MonoScript",
+      "sha256": "7c83eb80e5dafc6b28ebf232644cf926b954c77db7a9163532c352484ea1a5e7",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "-1526821546847165002",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "-1593633543153759899",
+      "type": "MonoBehaviour",
+      "sha256": "c27eea3ff59e3e564ba2c1183521319a9bf22a9e2060cd204cd64d0a82a64af6",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "-1593633543153759899",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "-2015078609517436153",
+      "type": "MonoBehaviour",
+      "sha256": "a3efd17f497ff95b5e9ac57dd90230d6d2b8983bf9637376c27da69e8e1e5593",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "-2015078609517436153",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "-3323363257379960475",
+      "type": "MonoBehaviour",
+      "sha256": "f873ce0b70bd44cbccc62ac7d1bca3208886ee9ae32a6bb956622b74a0237f38",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "-3323363257379960475",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "-3386759162550181113",
+      "type": "MonoBehaviour",
+      "sha256": "7ea63fcdf233d1ffe20d33fc09149c8fdb18db4ca784d3c7b5dd0b4effad2cf6",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "-3386759162550181113",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "-3398853997667151747",
+      "type": "MonoScript",
+      "sha256": "5e931e60ecf15a032b42d950e11ccf44d2bff98d662a3685ca184db6750f21ee",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "-3398853997667151747",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "-353499314153020665",
+      "type": "Transform",
+      "sha256": "ca48ea80048e9e6bde8b1ba26eeaeea071644e326c4fd32146f0bab19eb3aa2e",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "-353499314153020665",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "-3726274629296968374",
+      "type": "MonoScript",
+      "sha256": "708158949758f8b2137964b49ab24eb7cc344c38bf956b31db99ae1e6d3b122c",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "-3726274629296968374",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "-4414716417778015481",
+      "type": "PlayableDirector",
+      "sha256": "6a509e7db9442795f16a34c0f392fa95ddcfc29c3137d361e6c4ffae79277e75",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "-4414716417778015481",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "-4431483672509504761",
+      "type": "Transform",
+      "sha256": "17e301c52f005b58bfa47bc2cac69982199202e281647804739a94200eda9051",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "-4431483672509504761",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "-5203172394765081849",
+      "type": "Transform",
+      "sha256": "f2b7de966d4e395b28007b200a43c0da44ec8e8d0f0ad7ba4021144078e55632",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "-5203172394765081849",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "-5597400700007832825",
+      "type": "MonoBehaviour",
+      "sha256": "7682c6c2071c04b394c7e14370ae691e5963a7584837797e8949c34b9972f279",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "-5597400700007832825",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "-6753954046968421625",
+      "type": "GameObject",
+      "sha256": "2fc01e1551e5d2ee0bad6c03a31b6ae0859129c10217e920c27cdfc0eab0d823",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "-6753954046968421625",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "-6936469332400495865",
+      "type": "Transform",
+      "sha256": "04789e49eafb2abbd9037cd781ce391406eb133f432aa0554ee5796eaece0d36",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "-6936469332400495865",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "-8129374066161188044",
+      "type": "MonoScript",
+      "sha256": "c4421c4f02ce07d021623c6fcc1d6d9a95d9bff0e75882862942608f66306635",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "-8129374066161188044",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "-8497447023426952441",
+      "type": "Transform",
+      "sha256": "fd5fcf42ce6e0c0a86be447ad1c1a67be002bc7357d4c76b118f29e8adf30048",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "-8497447023426952441",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "-9107147854795581824",
+      "type": "MonoScript",
+      "sha256": "d1a817aea6c586dd02c0dcbd93dc3c8d42aaea46e1e0e86983a8cfaad3f9b5b6",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "-9107147854795581824",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "1",
+      "type": "AssetBundle",
+      "sha256": "2fdbddb340775db35aa60f7b9fa95cb75037d415972d171507fdb61ae1250802",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "1",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "1522512122833904391",
+      "type": "GameObject",
+      "sha256": "7fc04ec3a91d564ffdeb2b91444c69ec1d0a326f0950d4beed78e185bf076396",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "1522512122833904391",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "186434973700118715",
+      "type": "MonoScript",
+      "sha256": "c2fcd09dd07eff61593f6dfb854f51cc2cf307d887fb1b56513c0e6c1ccdaeac",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "186434973700118715",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "199153448695931655",
+      "type": "GameObject",
+      "sha256": "289c7d73db5b50d04bd6949514528571b55b06c12623683d9d69bb16df0aea29",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "199153448695931655",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "2386729623608075015",
+      "type": "MonoBehaviour",
+      "sha256": "f415c8d51aa34c13b9c449cf190cdc87da83eb7f076ec4ce4d3c3370eb35600b",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "2386729623608075015",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "2641045114892428039",
+      "type": "GameObject",
+      "sha256": "67e069dfcc757de544dfbabdfb39493791632eb778d33e7abfa6cd69be1664ad",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "2641045114892428039",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "3924163444989666055",
+      "type": "GameObject",
+      "sha256": "bf5a91a1731edb9af37ffd9b2fa59b63ca4bf191461acef901a56c9b370dfc81",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "3924163444989666055",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "3991970825844597511",
+      "type": "MonoBehaviour",
+      "sha256": "233eb2e542523f96ecee4346fe0914e7c69e9f8268e29577897e2b8e94bbe313",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "3991970825844597511",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "4131948975758811911",
+      "type": "MonoBehaviour",
+      "sha256": "c467e0c3ef1cc78edade92c82fff45f353997d675c1beb25345a577fc14ea356",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "4131948975758811911",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "4631283534876789093",
+      "type": "MonoBehaviour",
+      "sha256": "cf4fdf695cbf10866c7ad77cdae95d5c8c1d99bcc8d46a3d6a23f537c4ab1478",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "4631283534876789093",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "5038369675663816281",
+      "type": "MonoScript",
+      "sha256": "71b00c6f233efe14934c70ebd93450c5f40ad802454094d7601ef4384e3e7716",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "5038369675663816281",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "5130862257288648130",
+      "type": "MonoScript",
+      "sha256": "d870e60b0d973677b159a89244e44acb6b6e22730420fb07fca209ba11f5c214",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "5130862257288648130",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "6835085050186670855",
+      "type": "MonoBehaviour",
+      "sha256": "1628f95ac0616e10a8fffa7328d3718b08995fcc4ac2aee700696c5314aa3fe1",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "6835085050186670855",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "7201184645884954981",
+      "type": "MonoBehaviour",
+      "sha256": "9eaae94ad2acbc28dd58d05741af7c8b22205f3d068452205a237cd1a90dd400",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "7201184645884954981",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "7892565036122284807",
+      "type": "MonoBehaviour",
+      "sha256": "ead48221f20d8f6cd5e19c2dfccbbd61961035ab29b58e1faf1fac743a9f3789",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "7892565036122284807",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "7924286186767033095",
+      "type": "MonoBehaviour",
+      "sha256": "8df1b30c9366c84a5384d453538699a4ef5cdb221d7971d10f4e9b453ab502b5",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "7924286186767033095",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "8932454674568684295",
+      "type": "MonoBehaviour",
+      "sha256": "fd861429c6a1ceaf8b41bd41cf939b60787c5b9558bd4266a4077cb947f8c0e1",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "8932454674568684295",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "9023207082108143973",
+      "type": "MonoBehaviour",
+      "sha256": "3342d98f8eb20068966eedc325a4e83f6b7221762a9c28798b9c6f80e132c41d",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "9023207082108143973",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    },
+    {
+      "path_id": "9053041444410368133",
+      "type": "MonoScript",
+      "sha256": "335239df43c08493dd329051007bfbc054353d49bf14f397922354b89faa20af",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_timeline_map12_earthquake1.bundle",
+        "bundle_hash": "f58e4cbea752c2551abbba345941aa3c",
+        "path_id": "9053041444410368133",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f58e4cbea752c2551abbba345941aa3c.bundle",
+        "raw_size": 3472,
+        "raw_sha256": "6d4d84cfd0d18495a535ecce875e8bbb3940af680b176ccda6b26fe13c52c33f"
+      },
+      "external_references": [
+        "archive:/cab-3ad37665960cdf212d2d16d3bf99fc57/cab-3ad37665960cdf212d2d16d3bf99fc57"
+      ]
+    }
+  ],
+  "installed_outputs": [
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Graph/cfb777a73cd0632b.asset",
+      "sha256": "3c72f21f4752233b68f12101e69bf7423e6b7db2e050bd8bef375fb4a0f58d06"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Graph/cfb777a73cd0632b.asset.meta",
+      "sha256": "66460d0c9a0c6cd9f259db86bcede5467d9a4b5c12faae34393dd98ba0156817"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Graph/3b89c6224be0b718.asset",
+      "sha256": "9e1ef8e4ff38cb21c098478acbe92b09f51c854fd4c9ac8bb84bcf47560e2657"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Graph/3b89c6224be0b718.asset.meta",
+      "sha256": "2a00a1d6685367549a1f8884bcf47492768cba1bc07bf97b6f60ce0d69286481"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Graph/2c0cbc77e5d6a618.asset",
+      "sha256": "0918d624863dc69442da6f393162645dfc39d5d8dab4b399e7ae9abfc8fcd2dd"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Graph/2c0cbc77e5d6a618.asset.meta",
+      "sha256": "3d4565ac60420d19a7825c15b2027a24b600a4101794f86e584b30d412bd39ef"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Graph/e528cee4f00f53c0.asset",
+      "sha256": "d16a7d5d7d1b593367ca439a7eb71a1efc29c0fa7b8fa8eb96cff3277f0a1e55"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Graph/e528cee4f00f53c0.asset.meta",
+      "sha256": "b8a26284d8d879029f027ed1e72f557e288ef639da85576f2d9629ec36c6d0f7"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Graph/aee3f674a37b03c5.asset",
+      "sha256": "9a78be04709e3b9821ac991dda0c73b14f7892a2f94597deefc92d20f88184ab"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Graph/aee3f674a37b03c5.asset.meta",
+      "sha256": "59fcf84381d5eb2b7908ab9877e6b7b262281ef7a32d78c523153e63629cd8e4"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Resources/StoryUI/Timeline/Earthquake1.prefab",
+      "sha256": "c670c13105e45ca46fcf751dbd84feab310b64fdf8a9b8605e2d31352d8c513b"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Resources/StoryUI/Timeline/Earthquake1.prefab.meta",
+      "sha256": "1d75c02ec64f8494a7ac5fe2bc5008e7b974c1614a1b0ff94c8e230b2813a833"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Resources/StoryUI/Timeline/6D Wobble.asset",
+      "sha256": "5f4390fca03ff00cdf686cb21ce431a762016271f9113e7d1c44f2bdff054bcf"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Resources/StoryUI/Timeline/6D Wobble.asset.meta",
+      "sha256": "1eae0439c4c015b87cebb9198f44c75098b799f0612f38bbd1352cfd1f809117"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline.meta",
+      "sha256": "47f0fcd0a2701db2a9645c1b487267b7222d48f7269dad87e94cdb1b5e68ea56"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Graph.meta",
+      "sha256": "5679bc460b7a650563b263dd387ebfb54c622e0737efab2d57c96a32b0d0316e"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Resources.meta",
+      "sha256": "bb29b92401d4fcd0cbef04ac856adda4bec8532a0c77975b35cea88d71fe4f0c"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Resources/StoryUI.meta",
+      "sha256": "cc864518f99dc827047c8bf241df4043eb6a33a5dbee15b5a339ac67392d2b9f"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Resources/StoryUI/Timeline.meta",
+      "sha256": "2bd2183b1e8233430175bd2e6e407de55a396e20cffe6cfac567c536616566ce"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Settings.meta",
+      "sha256": "862703dc07a7d9e8c19078e80a0678abe8a9e75d1178b5ad4536bb8677d9172a"
+    },
+    {
+      "path": "unity/Assets/Official/StoryUI/Timeline/Resources/StoryUI/Timeline/bindings.json.meta",
+      "sha256": "28f239d4e86cabd3dcbc0cc22e2eed25dd89ba3fdbfce693b173e8a9102e282e"
+    }
+  ],
+  "format_changed": false,
+  "operation": "Verify the complete installed Timeline prefab source bundle against the current source: all native object bytes, types, identities and external reference tables are identical. Preserve the existing converted prefab, graph assets and GUIDs."
+}
