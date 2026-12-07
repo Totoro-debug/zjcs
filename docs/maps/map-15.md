@@ -8,6 +8,8 @@
 
 地形骨骼的既有数据包按[当前完整骨骼与图集来源](../../assets/reference/official-map/current-map15-skeleton-packets-source-manifest.json)核对名称、缩放及完整内容，保留相同的二进制格式、Unity GUID 和读取兼容标签，实际官方版本由独立来源凭据记录。渲染器、控制器、材质、纹理和适配资产分别维护来源。
 
+现用区域标签与导航数据的来源见[区域标签配置](../../assets/reference/official-map/current-map15-region-labels-source-manifest.json)。
+
 ## 自定义实现
 
 - 位阶达到 5 后手动启动十四天准备倒计时；升级、显示入口或读档不自动开始，不使用合服加速。
