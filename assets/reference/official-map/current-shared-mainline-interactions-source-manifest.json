@@ -1,0 +1,1848 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/official-map/mainline-interactions-source-manifest.json": "5b00e33d4055b3a7ac1d726da74b4acc5a93301844b494e0d4f9ac631f93c119",
+    "unity/Assets/Game/Resources/World/Mainline/interactions.json": "01d41e706a5ee3f99ca202d07d685289ef9363a56f8fdb1058a5eace1b8981e1",
+    "unity/Assets/Game/Resources/World/Mainline/interactions.json.meta": "d20f1dc68eaa422b7f1cef5ad16929958c83bcc299b37fca84611a7a7fae76bf",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeAndCondition.cs": "1a7d5ccf8f1dcf8401e1a46aeb4596bd464f5c8774edc50adcdb4d55b111571c",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeCondition.cs": "7de24926c7cea6aae865e15c8876195bc06e198f3fee2049ec0be8da7db3da6b",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeOrCondition.cs": "b4d4f14990bcc59bb196a4bfcc360df4d38f1142e040ec9015c14211b6530aca",
+    ".tools/source-packages/current/official-code/common-source/Common/ICondition.cs": "60fa9a7988cc1b976cef01d606f36bacd936d7879949dae145f3674ae5e749cd",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemFilterBase.cs": "627f33e494dfd55a7df4c20da698bc038a7a3a1756ad98e7be51e40cdc231e89",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemFilterForProfessionSkill.cs": "373769b1207a4014234b48aac0241f498f54b8df07f75d8c763c54fbe3b6d60b",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemFilterForProfessionUnlockedSkill.cs": "927226f14dfa93fc8e817242a50353329c80223eba860fd16c7cf959a2d6043b",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemPartInfo.cs": "685012dc0b4db06adf6b1b5f4d37e04ac1197b2391763694badfdbf1ae278cea",
+    ".tools/source-packages/current/official-code/common-source/Common/LevelNumber.cs": "8d2aa22c4bae5bc7ab0ac33fe7a879b8353f6a54b52e20ba829570cb4f73b227",
+    ".tools/source-packages/current/official-code/common-source/Common/MapGroupLocationCondition.cs": "d51e568d8474f1ac04ca1c2181f4f25197cc03c71ffd077854b92314658dc899",
+    ".tools/source-packages/current/official-code/common-source/Common/MapLocationCondition.cs": "def782b1f2b231ae5557c7e4328d353deb8a4906fabcc3f1db56cadd3c2d27a5",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerProfessionCondition.cs": "aab00582befdfa0170aaaadc7b94fff520a3e7a297778ed094f1d6a207c41655",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerProfessionFactionCondition.cs": "bbdc25a4f79632e1cdc03418324198387dc20994772e5ea79dcc94c158ff3eeb",
+    ".tools/source-packages/current/official-code/common-source/Common/Pos2d.cs": "758ca83bbeb038896bb0307d65f81caabbb772338d322a54b82423303d7b6716",
+    ".tools/source-packages/current/official-code/common-source/Common/RandomItemRangeProfessionSkillSelector.cs": "189397e4e1f058b2e32605bfe2bc7bcbdd596e90359462c0c5af6e9b761c202a",
+    ".tools/source-packages/current/official-code/common-source/Common/RandomItemRangeSelectorBase.cs": "4e0cf0fd57ebfcac881c520c19915b29a6b8eb4529b66468132292301d394fed",
+    ".tools/source-packages/current/official-code/common-source/Common/RandomItemRangeTreasureGachaSelector.cs": "5f7244dba61dab5be955e106471d06fcf875258241c5cc2c427ebebdf027966f",
+    ".tools/source-packages/current/official-code/common-source/Common/RandomRewardInfo.cs": "58981a4ba49925b3a85ccc64f5ea21a4a11ed24a4fb054671fa79fc8e2097848",
+    ".tools/source-packages/current/official-code/common-source/Common/RegionCodeCondition.cs": "4d1f14fd4fd30a44f59d0b6ac7eebcd704bdb990e054c34bd800820c7c0f0e21",
+    ".tools/source-packages/current/official-code/common-source/Common/RewardRuleInfo.cs": "9c3443e9edd071a49b15691f6eca8acb509fda1ec1bb05c1ce0fcec02cc6c49f",
+    ".tools/source-packages/current/official-code/common-source/Common/StageInfo.cs": "2e74b84021e43ae63af965c3d05502bb0676d241f3bd6c09926541a9939ea1fb",
+    ".tools/source-packages/current/official-code/common-source/Common/SubRankCondition.cs": "26102d5eb5f05f137079b8b888fd3b236b42992124147d927e4197a553f3856c",
+    ".tools/source-packages/current/official-code/common-source/Common/TbLevelNumber.cs": "a41e708e6e973c5755bde0879ca32492e64902be51aac2c41120e2c287c7f1cd",
+    ".tools/source-packages/current/official-code/common-source/Common/TbRandomRewardInfo.cs": "ad68aba5b250428175ba04129fb8c4ed44ed11c515ae7d45f435d2ecc6837a6f",
+    ".tools/source-packages/current/official-code/common-source/Common/TbRewardRuleInfo.cs": "ba5603824d4c87642cf1f950379df87ebc84d05ca64fbd17bc1467646fe504c1",
+    ".tools/source-packages/current/official-code/common-source/Common/TbStageInfo.cs": "910e20cad04b3274093926c9382c671af0cf4b89df649d0839ce0962db7cc1f9",
+    ".tools/source-packages/current/official-code/common-source/Common.LubanGen/Pos2d.cs": "872527a4acb6bc4a8d538b5f1ee730773ebb0bf8334afaa1762e078dfa9c840a",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/prepare_mainline_interactions.py": "91b94a50e7aaeb1c5ca440adf2e5c1365999baa5e6dcbf8123739e5765138f24",
+    "scripts/prepare_unity_map14_interactions.py": "dd0c54183582ed94e4ccdce622f7d59fecb4b1dab32ae5c825d15c2eec36ecd8",
+    "scripts/prepare_unity_character_catalog.py": "c7273b2c531dbd570b463cf89062b8f8bac862c6342cec5215ad471e1fd531f8",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/official_tables.py": "df2b357649272fd7883707e1f490d6e7e98ff664224f2e3fecabfd50ce894372",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53",
+    "scripts/stage_current_shared_mainline_interactions.py": "4632ea59e911fa8c8cfa85fba71bd9b1a8b1862dd0419470b091528ba6301c30"
+  },
+  "templates": {
+    "sources": [
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "-4725351040224879977",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "a453f25dd635a1195dd74356bfd5327fd53af7b378f1c9d86f21b600ab266ee8",
+        "entityClassIds": [
+          7016
+        ]
+      },
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "-2943392327713193183",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "1a0bda024209a390eb6961100d04c94dd07d1ba0c117bffab2b6ccea2487cc90",
+        "entityClassIds": [
+          8011,
+          8021,
+          8026
+        ]
+      },
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "6245420361773387736",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "754c543cd0d8cbf9531005db2342caedc63427682e36af5191cebdf946818f74",
+        "entityClassIds": [
+          8369,
+          8381
+        ]
+      },
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "7047277663431825796",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "9f83365ad417398311ba661280ef069c4713eee52b48ba66b3b310f00b493729",
+        "entityClassIds": [
+          6026,
+          6027
+        ]
+      },
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "-7418305976549516302",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "ae587db5d4afc16a5004370fb5b3254b92d2d56883dd455cb9c232f66f3f23c8",
+        "entityClassIds": [
+          6119
+        ]
+      },
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "3511498547737333368",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "6ea2939f5e3076b8c96f2fd26c7f27c157341ab39fd5cdc4724d4c460754b7e5",
+        "entityClassIds": [
+          6301,
+          6302,
+          6303
+        ]
+      },
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "-5334638726794891598",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "9d9b8da5324e1daacd5d9ad6c0d5b056034db978e2f4a89acb4563d829dca0f3",
+        "entityClassIds": [
+          6304,
+          6320,
+          6321,
+          6330,
+          6331,
+          6340,
+          6341,
+          6342,
+          6350,
+          6360,
+          6370
+        ]
+      },
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "-1100936120645172642",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "0a3d91d4661ffb877195cca6db4e261eeb039782e25c6d546e24e37316ffe512",
+        "entityClassIds": [
+          6020
+        ]
+      },
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "5826680201636334695",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "ff270fcafb84f112b7762a7d49f38af6c983c7aa6adf10e4acdd4e60aada6058",
+        "entityClassIds": [
+          6570,
+          6571,
+          6572,
+          6573,
+          6574,
+          6575
+        ]
+      },
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "-2175376292073780116",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "91edf5f36cabec3959460b9ba024fb41bfe863685407bada318d1a57a5c20d00",
+        "entityClassIds": [
+          6650,
+          6655
+        ]
+      },
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "795485824688205706",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "27c21b78b7c4b5d16bd617cfb5272d1f6aff406b980ff72ca5b07a437a5e9c7e",
+        "entityClassIds": [
+          8600,
+          8601,
+          8602,
+          8603,
+          8604,
+          8606,
+          8607,
+          8608
+        ]
+      },
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "2759472550726168594",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "7a1bfbf938d6fa1e1798add9c7a94506470f312ee1dd9eaad60ec438bd5ea067",
+        "entityClassIds": [
+          8609
+        ]
+      },
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "-3307124464674058342",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "78c84138355b57cfefee496150bfbf90b0f2df9be18ae9adfc613eecbdaab14a",
+        "entityClassIds": [
+          7000,
+          7001,
+          7002,
+          7003,
+          7011,
+          7100,
+          7101
+        ]
+      },
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "-5441854967693767294",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "d3ca96c034ae85e0bb5d1b3cec186c131b3e4980d527273be43cf3384209cdd8",
+        "entityClassIds": [
+          5001,
+          5002,
+          5003,
+          5004,
+          5005,
+          5006,
+          5007,
+          5008,
+          5010,
+          5011,
+          5012,
+          5013,
+          5014,
+          5015,
+          5016,
+          5017,
+          5021,
+          5022,
+          5023
+        ]
+      },
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "5034385222677653451",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "79e39ae6087c0a87006a0aac1c36535305877fa119b1b68e93850b7f60c4b32f",
+        "entityClassIds": [
+          5024,
+          5026,
+          5028,
+          5030,
+          5031,
+          5032,
+          5033,
+          5034,
+          5041,
+          5042,
+          5043,
+          5055,
+          5100
+        ]
+      },
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "4893050422332425496",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "1f7dfdd48bebc7a2a11f5d6c220ba91f96aeb28391840f6c2a8bc5f1810e4e20",
+        "entityClassIds": [
+          5110
+        ]
+      },
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "-4467181836577951756",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "874c0dd52e80b5aa1fae17840e63b8477ab1fad613bf04e66775840c54c14a69",
+        "entityClassIds": [
+          8436
+        ]
+      },
+      {
+        "bundle": "defaultpackage_assets_config_ec.bundle",
+        "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+        "path_id": "-507276851688412472",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7692508,
+        "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+        "sha256": "4c091df5ba6e010da13570dcdb86c2b253383e9c597c8f204e36a98f9a0e533c",
+        "entityClassIds": [
+          8448,
+          8449,
+          8450
+        ]
+      }
+    ],
+    "selected": {
+      "7016": {
+        "path": "Assets/Config/EC/MapHideAndSeek_part1.g.bytes",
+        "legacy": false
+      },
+      "8011": {
+        "path": "Assets/Config/EC/WorldBonus_part1.g.bytes",
+        "legacy": false
+      },
+      "8021": {
+        "path": "Assets/Config/EC/WorldBonus_part1.g.bytes",
+        "legacy": false
+      },
+      "8026": {
+        "path": "Assets/Config/EC/WorldBonus_part1.g.bytes",
+        "legacy": false
+      },
+      "8369": {
+        "path": "Assets/Config/EC/WorldBonus_part8.g.bytes",
+        "legacy": false
+      },
+      "8381": {
+        "path": "Assets/Config/EC/WorldBonus_part8.g.bytes",
+        "legacy": false
+      },
+      "6026": {
+        "path": "Assets/Config/EC/WorldBuilding_part1.g.bytes",
+        "legacy": false
+      },
+      "6027": {
+        "path": "Assets/Config/EC/WorldBuilding_part1.g.bytes",
+        "legacy": false
+      },
+      "6119": {
+        "path": "Assets/Config/EC/WorldBuilding_part3.g.bytes",
+        "legacy": false
+      },
+      "6301": {
+        "path": "Assets/Config/EC/WorldBuilding_part5.g.bytes",
+        "legacy": false
+      },
+      "6302": {
+        "path": "Assets/Config/EC/WorldBuilding_part5.g.bytes",
+        "legacy": false
+      },
+      "6303": {
+        "path": "Assets/Config/EC/WorldBuilding_part5.g.bytes",
+        "legacy": false
+      },
+      "6304": {
+        "path": "Assets/Config/EC/WorldBuilding_part6.g.bytes",
+        "legacy": false
+      },
+      "6320": {
+        "path": "Assets/Config/EC/WorldBuilding_part6.g.bytes",
+        "legacy": false
+      },
+      "6321": {
+        "path": "Assets/Config/EC/WorldBuilding_part6.g.bytes",
+        "legacy": false
+      },
+      "6330": {
+        "path": "Assets/Config/EC/WorldBuilding_part6.g.bytes",
+        "legacy": false
+      },
+      "6331": {
+        "path": "Assets/Config/EC/WorldBuilding_part6.g.bytes",
+        "legacy": false
+      },
+      "6340": {
+        "path": "Assets/Config/EC/WorldBuilding_part6.g.bytes",
+        "legacy": false
+      },
+      "6341": {
+        "path": "Assets/Config/EC/WorldBuilding_part6.g.bytes",
+        "legacy": false
+      },
+      "6342": {
+        "path": "Assets/Config/EC/WorldBuilding_part6.g.bytes",
+        "legacy": false
+      },
+      "6350": {
+        "path": "Assets/Config/EC/WorldBuilding_part6.g.bytes",
+        "legacy": false
+      },
+      "6360": {
+        "path": "Assets/Config/EC/WorldBuilding_part6.g.bytes",
+        "legacy": false
+      },
+      "6370": {
+        "path": "Assets/Config/EC/WorldBuilding_part6.g.bytes",
+        "legacy": false
+      },
+      "6020": {
+        "path": "Assets/Config/EC/WorldEntry.g.bytes",
+        "legacy": true
+      },
+      "6570": {
+        "path": "Assets/Config/EC/WorldGamePlay_part3.g.bytes",
+        "legacy": false
+      },
+      "6571": {
+        "path": "Assets/Config/EC/WorldGamePlay_part3.g.bytes",
+        "legacy": false
+      },
+      "6572": {
+        "path": "Assets/Config/EC/WorldGamePlay_part3.g.bytes",
+        "legacy": false
+      },
+      "6573": {
+        "path": "Assets/Config/EC/WorldGamePlay_part3.g.bytes",
+        "legacy": false
+      },
+      "6574": {
+        "path": "Assets/Config/EC/WorldGamePlay_part3.g.bytes",
+        "legacy": false
+      },
+      "6575": {
+        "path": "Assets/Config/EC/WorldGamePlay_part3.g.bytes",
+        "legacy": false
+      },
+      "6650": {
+        "path": "Assets/Config/EC/WorldGamePlay_part4.g.bytes",
+        "legacy": false
+      },
+      "6655": {
+        "path": "Assets/Config/EC/WorldGamePlay_part4.g.bytes",
+        "legacy": false
+      },
+      "8600": {
+        "path": "Assets/Config/EC/WorldGamePlay_part5.g.bytes",
+        "legacy": false
+      },
+      "8601": {
+        "path": "Assets/Config/EC/WorldGamePlay_part5.g.bytes",
+        "legacy": false
+      },
+      "8602": {
+        "path": "Assets/Config/EC/WorldGamePlay_part5.g.bytes",
+        "legacy": false
+      },
+      "8603": {
+        "path": "Assets/Config/EC/WorldGamePlay_part5.g.bytes",
+        "legacy": false
+      },
+      "8604": {
+        "path": "Assets/Config/EC/WorldGamePlay_part5.g.bytes",
+        "legacy": false
+      },
+      "8606": {
+        "path": "Assets/Config/EC/WorldGamePlay_part5.g.bytes",
+        "legacy": false
+      },
+      "8607": {
+        "path": "Assets/Config/EC/WorldGamePlay_part5.g.bytes",
+        "legacy": false
+      },
+      "8608": {
+        "path": "Assets/Config/EC/WorldGamePlay_part5.g.bytes",
+        "legacy": false
+      },
+      "8609": {
+        "path": "Assets/Config/EC/WorldGamePlay_part6.g.bytes",
+        "legacy": false
+      },
+      "7000": {
+        "path": "Assets/Config/EC/WorldMonsterParty.g.bytes",
+        "legacy": true
+      },
+      "7001": {
+        "path": "Assets/Config/EC/WorldMonsterParty.g.bytes",
+        "legacy": true
+      },
+      "7002": {
+        "path": "Assets/Config/EC/WorldMonsterParty.g.bytes",
+        "legacy": true
+      },
+      "7003": {
+        "path": "Assets/Config/EC/WorldMonsterParty.g.bytes",
+        "legacy": true
+      },
+      "7011": {
+        "path": "Assets/Config/EC/WorldMonsterParty.g.bytes",
+        "legacy": true
+      },
+      "7100": {
+        "path": "Assets/Config/EC/WorldMonsterParty.g.bytes",
+        "legacy": true
+      },
+      "7101": {
+        "path": "Assets/Config/EC/WorldMonsterParty.g.bytes",
+        "legacy": true
+      },
+      "5001": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5002": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5003": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5004": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5005": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5006": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5007": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5008": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5010": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5011": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5012": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5013": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5014": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5015": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5016": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5017": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5021": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5022": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5023": {
+        "path": "Assets/Config/EC/WorldMonster_part1.g.bytes",
+        "legacy": false
+      },
+      "5024": {
+        "path": "Assets/Config/EC/WorldMonster_part2.g.bytes",
+        "legacy": false
+      },
+      "5026": {
+        "path": "Assets/Config/EC/WorldMonster_part2.g.bytes",
+        "legacy": false
+      },
+      "5028": {
+        "path": "Assets/Config/EC/WorldMonster_part2.g.bytes",
+        "legacy": false
+      },
+      "5030": {
+        "path": "Assets/Config/EC/WorldMonster_part2.g.bytes",
+        "legacy": false
+      },
+      "5031": {
+        "path": "Assets/Config/EC/WorldMonster_part2.g.bytes",
+        "legacy": false
+      },
+      "5032": {
+        "path": "Assets/Config/EC/WorldMonster_part2.g.bytes",
+        "legacy": false
+      },
+      "5033": {
+        "path": "Assets/Config/EC/WorldMonster_part2.g.bytes",
+        "legacy": false
+      },
+      "5034": {
+        "path": "Assets/Config/EC/WorldMonster_part2.g.bytes",
+        "legacy": false
+      },
+      "5041": {
+        "path": "Assets/Config/EC/WorldMonster_part2.g.bytes",
+        "legacy": false
+      },
+      "5042": {
+        "path": "Assets/Config/EC/WorldMonster_part2.g.bytes",
+        "legacy": false
+      },
+      "5043": {
+        "path": "Assets/Config/EC/WorldMonster_part2.g.bytes",
+        "legacy": false
+      },
+      "5055": {
+        "path": "Assets/Config/EC/WorldMonster_part2.g.bytes",
+        "legacy": false
+      },
+      "5100": {
+        "path": "Assets/Config/EC/WorldMonster_part2.g.bytes",
+        "legacy": false
+      },
+      "5110": {
+        "path": "Assets/Config/EC/WorldMonster_part3.g.bytes",
+        "legacy": false
+      },
+      "8436": {
+        "path": "Assets/Config/EC/WorldNPC_part2.g.bytes",
+        "legacy": false
+      },
+      "8448": {
+        "path": "Assets/Config/EC/WorldNPC_part3.g.bytes",
+        "legacy": false
+      },
+      "8449": {
+        "path": "Assets/Config/EC/WorldNPC_part3.g.bytes",
+        "legacy": false
+      },
+      "8450": {
+        "path": "Assets/Config/EC/WorldNPC_part3.g.bytes",
+        "legacy": false
+      }
+    },
+    "superseded": [
+      {
+        "entityClassId": 8601,
+        "discarded": {
+          "path": "Assets/Config/EC/WorldLock.g.bytes",
+          "legacy": true
+        },
+        "selected": {
+          "path": "Assets/Config/EC/WorldGamePlay_part5.g.bytes",
+          "legacy": false
+        }
+      },
+      {
+        "entityClassId": 8609,
+        "discarded": {
+          "path": "Assets/Config/EC/WorldLock.g.bytes",
+          "legacy": true
+        },
+        "selected": {
+          "path": "Assets/Config/EC/WorldGamePlay_part6.g.bytes",
+          "legacy": false
+        }
+      },
+      {
+        "entityClassId": 6301,
+        "discarded": {
+          "path": "Assets/Config/EC/WorldSecretArea.g.bytes",
+          "legacy": true
+        },
+        "selected": {
+          "path": "Assets/Config/EC/WorldBuilding_part5.g.bytes",
+          "legacy": false
+        }
+      },
+      {
+        "entityClassId": 6302,
+        "discarded": {
+          "path": "Assets/Config/EC/WorldSecretArea.g.bytes",
+          "legacy": true
+        },
+        "selected": {
+          "path": "Assets/Config/EC/WorldBuilding_part5.g.bytes",
+          "legacy": false
+        }
+      },
+      {
+        "entityClassId": 6303,
+        "discarded": {
+          "path": "Assets/Config/EC/WorldSecretArea.g.bytes",
+          "legacy": true
+        },
+        "selected": {
+          "path": "Assets/Config/EC/WorldBuilding_part5.g.bytes",
+          "legacy": false
+        }
+      },
+      {
+        "entityClassId": 6320,
+        "discarded": {
+          "path": "Assets/Config/EC/WorldSecretArea.g.bytes",
+          "legacy": true
+        },
+        "selected": {
+          "path": "Assets/Config/EC/WorldBuilding_part6.g.bytes",
+          "legacy": false
+        }
+      },
+      {
+        "entityClassId": 6330,
+        "discarded": {
+          "path": "Assets/Config/EC/WorldSecretArea.g.bytes",
+          "legacy": true
+        },
+        "selected": {
+          "path": "Assets/Config/EC/WorldBuilding_part6.g.bytes",
+          "legacy": false
+        }
+      },
+      {
+        "entityClassId": 6340,
+        "discarded": {
+          "path": "Assets/Config/EC/WorldSecretArea.g.bytes",
+          "legacy": true
+        },
+        "selected": {
+          "path": "Assets/Config/EC/WorldBuilding_part6.g.bytes",
+          "legacy": false
+        }
+      },
+      {
+        "entityClassId": 6350,
+        "discarded": {
+          "path": "Assets/Config/EC/WorldSecretArea.g.bytes",
+          "legacy": true
+        },
+        "selected": {
+          "path": "Assets/Config/EC/WorldBuilding_part6.g.bytes",
+          "legacy": false
+        }
+      },
+      {
+        "entityClassId": 6360,
+        "discarded": {
+          "path": "Assets/Config/EC/WorldSecretArea.g.bytes",
+          "legacy": true
+        },
+        "selected": {
+          "path": "Assets/Config/EC/WorldBuilding_part6.g.bytes",
+          "legacy": false
+        }
+      },
+      {
+        "entityClassId": 6370,
+        "discarded": {
+          "path": "Assets/Config/EC/WorldSecretArea.g.bytes",
+          "legacy": true
+        },
+        "selected": {
+          "path": "Assets/Config/EC/WorldBuilding_part6.g.bytes",
+          "legacy": false
+        }
+      },
+      {
+        "entityClassId": 8011,
+        "discarded": {
+          "path": "Assets/Config/EC/WorldTap.g.bytes",
+          "legacy": true
+        },
+        "selected": {
+          "path": "Assets/Config/EC/WorldBonus_part1.g.bytes",
+          "legacy": false
+        }
+      },
+      {
+        "entityClassId": 8021,
+        "discarded": {
+          "path": "Assets/Config/EC/WorldTap.g.bytes",
+          "legacy": true
+        },
+        "selected": {
+          "path": "Assets/Config/EC/WorldBonus_part1.g.bytes",
+          "legacy": false
+        }
+      },
+      {
+        "entityClassId": 8026,
+        "discarded": {
+          "path": "Assets/Config/EC/WorldTap.g.bytes",
+          "legacy": true
+        },
+        "selected": {
+          "path": "Assets/Config/EC/WorldBonus_part1.g.bytes",
+          "legacy": false
+        }
+      },
+      {
+        "entityClassId": 8369,
+        "discarded": {
+          "path": "Assets/Config/EC/WorldTouch.g.bytes",
+          "legacy": true
+        },
+        "selected": {
+          "path": "Assets/Config/EC/WorldBonus_part8.g.bytes",
+          "legacy": false
+        }
+      },
+      {
+        "entityClassId": 8381,
+        "discarded": {
+          "path": "Assets/Config/EC/WorldTouch.g.bytes",
+          "legacy": true
+        },
+        "selected": {
+          "path": "Assets/Config/EC/WorldBonus_part8.g.bytes",
+          "legacy": false
+        }
+      }
+    ],
+    "formatters": [
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageBehStageArrestComponent.cs",
+        "sha256": "6a93d5a7b656d9c31c428573ceed7c016725538a7d996864b679afd8336ab839"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageBehStageBattleSteleComponent.cs",
+        "sha256": "3825ca80536acdb3551eaea2e04aab49db282cb2cb8ad9b50a7a4452d2d1bedd"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageBehStageCampComponent.cs",
+        "sha256": "efc6b23b0658936f43fad5a2f096af4432207a5192af317af25394544435f16d"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageBehStageComponent.cs",
+        "sha256": "700606457409fc9022b9e5db40adac89f117a9042a9e1c5695128feab8dc7c23"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageBehStageConsumingRandomEventComponent.cs",
+        "sha256": "d36ae54fc9e8fbfef041da15488b5d6358ff8b4742b09d2a5e1f7b2423004019"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageBehStageDailyDungeonComponent.cs",
+        "sha256": "5f214ff38fe3a536508a4947b58614dfa4a5e0b0a9320567cef8fb95cdca2b82"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageBehStageDailyDungeonPrivateMapComponent.cs",
+        "sha256": "3d7c6fcd80f295f717754139f34e789fe941110f83896f20f8f23ccbcef81f16"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageBehStageNpcAssistBattleComponent.cs",
+        "sha256": "c7e3f2d2a6f760154840f4b116a5c6cfb0b692d73733ac6ec50fae43e7793b3f"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageBehStageRuinComponent.cs",
+        "sha256": "f4e53cb9754b44876f365faca2e8f8d1641bea89b779cce3ff33566a9bd5b914"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageBehStageStoneCastleComponent.cs",
+        "sha256": "0671ed1f0b9b5df6cd2aa9ba11c77d72c4ab2fd7309adb66419a158182c5cf69"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageBehStageTeamComponent.cs",
+        "sha256": "12785acb20b110490adbfb2f9015af8d00965434a5e1af6a1d8c0e62e87b1984"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageBehStageTimeLimitComponent.cs",
+        "sha256": "e05f2e3bd8ba018677c61c16123f5e4e013ad93bba809abaff537f18d15f3147"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageBehTouchComponent.cs",
+        "sha256": "4dd2e20f97232cd124d91d382a527e3d6d0d81fbd00882e20ef67f7658f3f32c"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageBehVoidFissureComponent.cs",
+        "sha256": "58e2af2a892ff6cd33201b9cccd25882a2c8ca0ea894022368bbdbeb2f43d1bf"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageConPlayerPeriodicityInteractionComponent.cs",
+        "sha256": "1b237a5860c8f6a5f16c7c0a889c705f019f060e1d219859d0230e29f447b75b"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageResultAwardComponent.cs",
+        "sha256": "98d46af6466eb397ef0f0ba36317f14b6e7bce5625d33e6bb646d45c4399a382"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageResultAwardExtraPropComponent.cs",
+        "sha256": "1e0c417701c3b83352f46afbe91eb3bafb72ca34cfb4a9b6a6a768cb2c1b69d3"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageResultAwardStatusEffectComponent.cs",
+        "sha256": "a0d7045e2ff574a803d438904aa8b78a01fc67e6027cbef9bd5cfd7ed84fb718"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageResultModifyHpPercentComponent.cs",
+        "sha256": "d7bfeb7763f3be26c1ab6d04e196ab7f2e9b52b3dc29f67d349289eccd895ec2"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Common/StageResultPeriodicityRandomAwardComponent.cs",
+        "sha256": "fbc9be77cc6bcf2b9f609f3c0a6cb036771affdea2f29c61a66b780c71176a13"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/AwardExtraPropFormatter.cs",
+        "sha256": "e0193e382fab0c9c5523c6ae2cbd76a64f0e40c7ea9142fe57b939e172cf31d7"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/AwardExtraPropInfoFormatter.cs",
+        "sha256": "1043e061ba7c39d6596365a15eb4708c7e3a694a2f5d33b8ff9623f1eeb6eafd"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/DailyDungeonDifficultyFormatter.cs",
+        "sha256": "73b911b6fdf13f0170f4cc7ed6d5aab16fad8c8e24af10a02db97d1b2338479d"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/MapStageFastForwardTypeFormatter.cs",
+        "sha256": "ddd45f39ba81ce6091e9734e3b69e9fd5a2f64842429c67545e02e916f759b25"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/OutputAdditionPropTypeFormatter.cs",
+        "sha256": "d43beb23df7dcdb258b0e8c34e2ba7942d49b4108fe90f2bb47e5cf1b7f2a035"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/PropTypeFormatter.cs",
+        "sha256": "139c97ed0ff65c426fd6d7e1bc4a85186275b0c0eb58fafff9f3ece905d946ec"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBattleSteleInfoFormatter.cs",
+        "sha256": "007ab82462424d6caa9aad744e027a9f89283a8dd3590484fdbe4a01b3066dba"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehStageBattleSteleComponentInfoFormatter.cs",
+        "sha256": "4b703b1c6ce1ff33cf8d34f65cc52482442ea003afd604b3e8a518d94180aec2"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehStageComponentInfoFormatter.cs",
+        "sha256": "88ef78afa9e446b06a3771572992e921ae3b11a7c4538e67aab8bb77eba0eb1e"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehStageDailyDungeonComponentInfoFormatter.cs",
+        "sha256": "d2449ce2ab1057e8b3399376f372ca9edac03d1b524d7060d34390d50725e6ca"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehStageDailyDungeonPrivateMapComponentInfoFormatter.cs",
+        "sha256": "a71dc3404eb87d9821193c5dca7873c7d152e33095f72136f5eb86256bf22f83"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehStageRuinComponentInfoFormatter.cs",
+        "sha256": "102026f357ba1ffdea76a9e3d118969301855cdd432f9e3eacc89af05bb3cf6c"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehStageStoneCastleComponentInfoFormatter.cs",
+        "sha256": "481156f2f0f53b8747b35657aa870fc10f22e8c6363c04b83ea60f377071452d"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehStageTeamComponentInfoFormatter.cs",
+        "sha256": "b95137888c16dba7729c054789ea6d33d287040e3e90b30210706555122964dd"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehStageTeamComponentSingleInfoFormatter.cs",
+        "sha256": "7a2aef17499acebd30ab3d8f66de37f0d8b06ce4e6755290f3b5b20e48541ed3"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehTouchComponentInfoFormatter.cs",
+        "sha256": "496f35028f6f6bd6f4bf6272f598fa237c7b8c73923dc70ec9e2d165452a5940"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehVoidFissureComponentInfoFormatter.cs",
+        "sha256": "2ffc266e292acb33393618da4cd05761fa97c590bcce5f9bba48df4707a74e03"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageConPlayerPeriodicityInteractionComponentInfoFormatter.cs",
+        "sha256": "04da91c6470eea11475dcaedf9435ae265f5111ccffadc9e016fa4782a2ea0f8"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageDailyDungeonInfoFormatter.cs",
+        "sha256": "e057f8dd27612ff7e77a6eea7d23cbecbd9bb8c0b85340ccf0f044b4307dcdfe"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageDailyDungeonPrivateMapInfoFormatter.cs",
+        "sha256": "9b6f77ce1fa118e02bc0a997c99bb118c857d39aac28fb7976bb546ae73dc38c"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageResultAwardComponentInfoFormatter.cs",
+        "sha256": "b8c05d7fbfceb5707b12aeef78aa54943b0f44664396f1e1ef245f6a676a266f"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageResultAwardExtraPropComponentInfoFormatter.cs",
+        "sha256": "835f9d4b7a569be1d88233a27dc26fd39048b7a11fc9c17dadacef7350cc2716"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageResultAwardStatusEffectComponentDataFormatter.cs",
+        "sha256": "b2846875b714fe36e4ab22992a477aeb9ee9b33452438b65ea79b080783dceb2"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageResultAwardStatusEffectComponentInfoFormatter.cs",
+        "sha256": "d38943f3d237555aa34a94d5cf9e36d70b23e095f787bc68044b802d64e6ddf0"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageResultModifyHpPercentComponentInfoFormatter.cs",
+        "sha256": "2f94587529c7b1bdd6b80157f57b0bad40938dd887e4ccbdb8f24d2c6c068b1a"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageResultPeriodicityRandomAwardComponentInfoFormatter.cs",
+        "sha256": "ccc5bd4f1e4d990b34d6924bcc592afc7e4199db5792246d79b542a0cbbeb346"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageRuinInfoFormatter.cs",
+        "sha256": "7f73df0ff5c4b5936e1977ddc5786575321d5f5a8c356d1dd7b8b0cd515d64b9"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageSingleAwardInfoFormatter.cs",
+        "sha256": "8d4b3c47d24001b7006f22f4f4327e708618b4fec21285f9ba8115f3af4189f8"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageStageInfoFormatter.cs",
+        "sha256": "01b7b9bacbd8c6e43c075c5df7ec571a65ec9e3de097095d0fc26bbc9f5b31a5"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageStoneCastleInfoFormatter.cs",
+        "sha256": "16030f94761a40460a0f5387afae27d32db5fb251238568aa66c94afce161bec"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageTouchInfoFormatter.cs",
+        "sha256": "75e5da3c1ffb901e22412830604773fde7bda9642767592c83c851355a2dd0f7"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StateMapStageFastForwardTypeFormatter.cs",
+        "sha256": "b76cb48f5a6c6c29c09604515f7ea7c272af9fde0fdb844726537005f99852fd"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/MessagePack.Resolvers/GeneratedStaticGSerializableFormatterResolver.cs",
+        "sha256": "f4106eeb910ca03d659b985445b03bbe4025e18516b348d110743aca6fdf4286"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/common-source/Properties/AssemblyInfo.cs",
+        "sha256": "38a3b839a5cfa40b8edb9557d4a3eb719f92d30235d8ff287936261127bb189d"
+      }
+    ],
+    "verifiedCurrentCode": {
+      ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+      ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+      ".tools/source-packages/current/official-code/common-source/Common/StageBehStageArrestComponent.cs": "6a93d5a7b656d9c31c428573ceed7c016725538a7d996864b679afd8336ab839",
+      ".tools/source-packages/current/official-code/common-source/Common/StageBehStageBattleSteleComponent.cs": "3825ca80536acdb3551eaea2e04aab49db282cb2cb8ad9b50a7a4452d2d1bedd",
+      ".tools/source-packages/current/official-code/common-source/Common/StageBehStageCampComponent.cs": "efc6b23b0658936f43fad5a2f096af4432207a5192af317af25394544435f16d",
+      ".tools/source-packages/current/official-code/common-source/Common/StageBehStageComponent.cs": "700606457409fc9022b9e5db40adac89f117a9042a9e1c5695128feab8dc7c23",
+      ".tools/source-packages/current/official-code/common-source/Common/StageBehStageConsumingRandomEventComponent.cs": "d36ae54fc9e8fbfef041da15488b5d6358ff8b4742b09d2a5e1f7b2423004019",
+      ".tools/source-packages/current/official-code/common-source/Common/StageBehStageDailyDungeonComponent.cs": "5f214ff38fe3a536508a4947b58614dfa4a5e0b0a9320567cef8fb95cdca2b82",
+      ".tools/source-packages/current/official-code/common-source/Common/StageBehStageDailyDungeonPrivateMapComponent.cs": "3d7c6fcd80f295f717754139f34e789fe941110f83896f20f8f23ccbcef81f16",
+      ".tools/source-packages/current/official-code/common-source/Common/StageBehStageNpcAssistBattleComponent.cs": "c7e3f2d2a6f760154840f4b116a5c6cfb0b692d73733ac6ec50fae43e7793b3f",
+      ".tools/source-packages/current/official-code/common-source/Common/StageBehStageRuinComponent.cs": "f4e53cb9754b44876f365faca2e8f8d1641bea89b779cce3ff33566a9bd5b914",
+      ".tools/source-packages/current/official-code/common-source/Common/StageBehStageStoneCastleComponent.cs": "0671ed1f0b9b5df6cd2aa9ba11c77d72c4ab2fd7309adb66419a158182c5cf69",
+      ".tools/source-packages/current/official-code/common-source/Common/StageBehStageTeamComponent.cs": "12785acb20b110490adbfb2f9015af8d00965434a5e1af6a1d8c0e62e87b1984",
+      ".tools/source-packages/current/official-code/common-source/Common/StageBehStageTimeLimitComponent.cs": "e05f2e3bd8ba018677c61c16123f5e4e013ad93bba809abaff537f18d15f3147",
+      ".tools/source-packages/current/official-code/common-source/Common/StageBehTouchComponent.cs": "4dd2e20f97232cd124d91d382a527e3d6d0d81fbd00882e20ef67f7658f3f32c",
+      ".tools/source-packages/current/official-code/common-source/Common/StageBehVoidFissureComponent.cs": "58e2af2a892ff6cd33201b9cccd25882a2c8ca0ea894022368bbdbeb2f43d1bf",
+      ".tools/source-packages/current/official-code/common-source/Common/StageConPlayerPeriodicityInteractionComponent.cs": "1b237a5860c8f6a5f16c7c0a889c705f019f060e1d219859d0230e29f447b75b",
+      ".tools/source-packages/current/official-code/common-source/Common/StageResultAwardComponent.cs": "98d46af6466eb397ef0f0ba36317f14b6e7bce5625d33e6bb646d45c4399a382",
+      ".tools/source-packages/current/official-code/common-source/Common/StageResultAwardExtraPropComponent.cs": "1e0c417701c3b83352f46afbe91eb3bafb72ca34cfb4a9b6a6a768cb2c1b69d3",
+      ".tools/source-packages/current/official-code/common-source/Common/StageResultAwardStatusEffectComponent.cs": "a0d7045e2ff574a803d438904aa8b78a01fc67e6027cbef9bd5cfd7ed84fb718",
+      ".tools/source-packages/current/official-code/common-source/Common/StageResultModifyHpPercentComponent.cs": "d7bfeb7763f3be26c1ab6d04e196ab7f2e9b52b3dc29f67d349289eccd895ec2",
+      ".tools/source-packages/current/official-code/common-source/Common/StageResultPeriodicityRandomAwardComponent.cs": "fbc9be77cc6bcf2b9f609f3c0a6cb036771affdea2f29c61a66b780c71176a13",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/AwardExtraPropFormatter.cs": "e0193e382fab0c9c5523c6ae2cbd76a64f0e40c7ea9142fe57b939e172cf31d7",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/AwardExtraPropInfoFormatter.cs": "1043e061ba7c39d6596365a15eb4708c7e3a694a2f5d33b8ff9623f1eeb6eafd",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/DailyDungeonDifficultyFormatter.cs": "73b911b6fdf13f0170f4cc7ed6d5aab16fad8c8e24af10a02db97d1b2338479d",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/MapStageFastForwardTypeFormatter.cs": "ddd45f39ba81ce6091e9734e3b69e9fd5a2f64842429c67545e02e916f759b25",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/OutputAdditionPropTypeFormatter.cs": "d43beb23df7dcdb258b0e8c34e2ba7942d49b4108fe90f2bb47e5cf1b7f2a035",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/PropTypeFormatter.cs": "139c97ed0ff65c426fd6d7e1bc4a85186275b0c0eb58fafff9f3ece905d946ec",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBattleSteleInfoFormatter.cs": "007ab82462424d6caa9aad744e027a9f89283a8dd3590484fdbe4a01b3066dba",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehStageBattleSteleComponentInfoFormatter.cs": "4b703b1c6ce1ff33cf8d34f65cc52482442ea003afd604b3e8a518d94180aec2",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehStageComponentInfoFormatter.cs": "88ef78afa9e446b06a3771572992e921ae3b11a7c4538e67aab8bb77eba0eb1e",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehStageDailyDungeonComponentInfoFormatter.cs": "d2449ce2ab1057e8b3399376f372ca9edac03d1b524d7060d34390d50725e6ca",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehStageDailyDungeonPrivateMapComponentInfoFormatter.cs": "a71dc3404eb87d9821193c5dca7873c7d152e33095f72136f5eb86256bf22f83",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehStageRuinComponentInfoFormatter.cs": "102026f357ba1ffdea76a9e3d118969301855cdd432f9e3eacc89af05bb3cf6c",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehStageStoneCastleComponentInfoFormatter.cs": "481156f2f0f53b8747b35657aa870fc10f22e8c6363c04b83ea60f377071452d",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehStageTeamComponentInfoFormatter.cs": "b95137888c16dba7729c054789ea6d33d287040e3e90b30210706555122964dd",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehStageTeamComponentSingleInfoFormatter.cs": "7a2aef17499acebd30ab3d8f66de37f0d8b06ce4e6755290f3b5b20e48541ed3",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehTouchComponentInfoFormatter.cs": "496f35028f6f6bd6f4bf6272f598fa237c7b8c73923dc70ec9e2d165452a5940",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageBehVoidFissureComponentInfoFormatter.cs": "2ffc266e292acb33393618da4cd05761fa97c590bcce5f9bba48df4707a74e03",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageConPlayerPeriodicityInteractionComponentInfoFormatter.cs": "04da91c6470eea11475dcaedf9435ae265f5111ccffadc9e016fa4782a2ea0f8",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageDailyDungeonInfoFormatter.cs": "e057f8dd27612ff7e77a6eea7d23cbecbd9bb8c0b85340ccf0f044b4307dcdfe",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageDailyDungeonPrivateMapInfoFormatter.cs": "9b6f77ce1fa118e02bc0a997c99bb118c857d39aac28fb7976bb546ae73dc38c",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageResultAwardComponentInfoFormatter.cs": "b8c05d7fbfceb5707b12aeef78aa54943b0f44664396f1e1ef245f6a676a266f",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageResultAwardExtraPropComponentInfoFormatter.cs": "835f9d4b7a569be1d88233a27dc26fd39048b7a11fc9c17dadacef7350cc2716",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageResultAwardStatusEffectComponentDataFormatter.cs": "b2846875b714fe36e4ab22992a477aeb9ee9b33452438b65ea79b080783dceb2",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageResultAwardStatusEffectComponentInfoFormatter.cs": "d38943f3d237555aa34a94d5cf9e36d70b23e095f787bc68044b802d64e6ddf0",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageResultModifyHpPercentComponentInfoFormatter.cs": "2f94587529c7b1bdd6b80157f57b0bad40938dd887e4ccbdb8f24d2c6c068b1a",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageResultPeriodicityRandomAwardComponentInfoFormatter.cs": "ccc5bd4f1e4d990b34d6924bcc592afc7e4199db5792246d79b542a0cbbeb346",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageRuinInfoFormatter.cs": "7f73df0ff5c4b5936e1977ddc5786575321d5f5a8c356d1dd7b8b0cd515d64b9",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageSingleAwardInfoFormatter.cs": "8d4b3c47d24001b7006f22f4f4327e708618b4fec21285f9ba8115f3af4189f8",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageStageInfoFormatter.cs": "01b7b9bacbd8c6e43c075c5df7ec571a65ec9e3de097095d0fc26bbc9f5b31a5",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageStoneCastleInfoFormatter.cs": "16030f94761a40460a0f5387afae27d32db5fb251238568aa66c94afce161bec",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageTouchInfoFormatter.cs": "75e5da3c1ffb901e22412830604773fde7bda9642767592c83c851355a2dd0f7",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StateMapStageFastForwardTypeFormatter.cs": "b76cb48f5a6c6c29c09604515f7ea7c272af9fde0fdb844726537005f99852fd",
+      ".tools/source-packages/current/official-code/common-source/MessagePack.Resolvers/GeneratedStaticGSerializableFormatterResolver.cs": "f4106eeb910ca03d659b985445b03bbe4025e18516b348d110743aca6fdf4286",
+      ".tools/source-packages/current/official-code/common-source/Properties/AssemblyInfo.cs": "38a3b839a5cfa40b8edb9557d4a3eb719f92d30235d8ff287936261127bb189d",
+      ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+    },
+    "apkFormatters": [
+      {
+        "path": ".tools/source-packages/current/official-code/apk/common-source/Common/StageBehStageArrestComponent.cs",
+        "sha256": "6a93d5a7b656d9c31c428573ceed7c016725538a7d996864b679afd8336ab839"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/apk/common-source/Common/StageBehStageCampComponent.cs",
+        "sha256": "0dceb38cde594516f967433163d67c5137da1d4220e1afb2cea3b416b68f5dbf"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/apk/common-source/Common/StageBehStageComponent.cs",
+        "sha256": "fc94fdbb29dd0704a260e47cd32b1e896d15fd2b2c3c4644d0e4ab2004b7fb71"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/apk/common-source/Common/StageBehStageTimeLimitComponent.cs",
+        "sha256": "e05f2e3bd8ba018677c61c16123f5e4e013ad93bba809abaff537f18d15f3147"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/apk/common-source/MessagePack.Formatters.Common/MapStageFastForwardTypeFormatter.cs",
+        "sha256": "ddd45f39ba81ce6091e9734e3b69e9fd5a2f64842429c67545e02e916f759b25"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/apk/common-source/MessagePack.Formatters.Common/OutputAdditionPropTypeFormatter.cs",
+        "sha256": "d43beb23df7dcdb258b0e8c34e2ba7942d49b4108fe90f2bb47e5cf1b7f2a035"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/apk/common-source/MessagePack.Formatters.Common/StageBehStageComponentInfoFormatter.cs",
+        "sha256": "c9a8c7ed2ffdb8efaa483ab0fe84c5244916b84602d53b987ec3b2d385a0d316"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/apk/common-source/MessagePack.Formatters.Common/StageStageInfoFormatter.cs",
+        "sha256": "01b7b9bacbd8c6e43c075c5df7ec571a65ec9e3de097095d0fc26bbc9f5b31a5"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/apk/common-source/MessagePack.Resolvers/GeneratedStaticGSerializableFormatterResolver.cs",
+        "sha256": "3686d5c301d4dec650b2a306466200eef022870ed9209ec759eba683adf57596"
+      },
+      {
+        "path": ".tools/source-packages/current/official-code/apk/common-source/Properties/AssemblyInfo.cs",
+        "sha256": "8e6743f52871c8b7ca1bff73bf014f660b23a2af7cae20b7d6060805b4a0cf24"
+      }
+    ],
+    "apkFormatterComponents": {
+      "StageBehStageTimeLimitComponent": 1,
+      "StageBehStageCampComponent": 2,
+      "StageBehStageComponent": 14,
+      "StageBehStageArrestComponent": 2
+    },
+    "stageFastTypesSha256": "db4b794a7cc86d35c9e44f39eebcce9a89adf4c25ca3dcf68fa719aefee718cd",
+    "tableConstructors": {
+      ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+      ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+      ".tools/source-packages/current/official-code/common-source/Common/CompositeCondition.cs": "7de24926c7cea6aae865e15c8876195bc06e198f3fee2049ec0be8da7db3da6b",
+      ".tools/source-packages/current/official-code/common-source/Common/CompositeOrCondition.cs": "b4d4f14990bcc59bb196a4bfcc360df4d38f1142e040ec9015c14211b6530aca",
+      ".tools/source-packages/current/official-code/common-source/Common/EntityExtendParameterInfo.cs": "574e01256562165a68d4a0c9710db1594890f3841374aef67e07da156da3a49b",
+      ".tools/source-packages/current/official-code/common-source/Common/HasItemCondition.cs": "d4f63cedfbf3e8d02a84476cdbe5293bcc0b9fdfb7e9191529a942f92348ba6f",
+      ".tools/source-packages/current/official-code/common-source/Common/HasStatusCondition.cs": "12ae605fdead4f26b35f15e59df20d49d4d6fe64fa88158748f30bc734958694",
+      ".tools/source-packages/current/official-code/common-source/Common/ICondition.cs": "60fa9a7988cc1b976cef01d606f36bacd936d7879949dae145f3674ae5e749cd",
+      ".tools/source-packages/current/official-code/common-source/Common/MapAreaInfo.cs": "8df8b663dd63a791c1f57de89510df9687759f0bc1697686524f8edddc13f719",
+      ".tools/source-packages/current/official-code/common-source/Common/MapPeriodicityRandomAwardInteractionInfo.cs": "140291ef6de443dbd6444a1f7d36612f0d14608e5a13869785512ee02b6d585f",
+      ".tools/source-packages/current/official-code/common-source/Common/MapRegionInfo.cs": "c98644f4854ff2f4c4e03b4e517d8d6799d323f6eabb7bbc6f64d281c2537a36",
+      ".tools/source-packages/current/official-code/common-source/Common/StageCostItem.cs": "d58df808f7c160cd8c58dea8d7fe50026536eeea06bcea70ea624408dcc86e39",
+      ".tools/source-packages/current/official-code/common-source/Common/StageCostItemSingle.cs": "79581fbff9c5175e38345a3a903c498bbf083af479909f413699dad8c844a1b6",
+      ".tools/source-packages/current/official-code/common-source/Common/StatusEffectInfo.cs": "c6f5f3dcb2aea2c06de59c8be67d6b2c9243a26dd8f1b7452e03adbb3e444853",
+      ".tools/source-packages/current/official-code/common-source/Common/TbEntityExtendParameterInfo.cs": "55e9736fd13d78290da60583f951f724c1c261831a2b02536e42e1f49ff0befb",
+      ".tools/source-packages/current/official-code/common-source/Common/TbMapAreaInfo.cs": "b98585353f0ed57d614bac2d2c1082785b9536e360b05d1da0d04cfe290ecf0d",
+      ".tools/source-packages/current/official-code/common-source/Common/TbMapPeriodicityRandomAwardInteractionInfo.cs": "9717d0749ae73c780c12dce173c857326761e7449be3256c90eaf8ee1fbcf25b",
+      ".tools/source-packages/current/official-code/common-source/Common/TbMapRegionInfo.cs": "258715211bf3d24f619622a6fecad7382f23541751266910be8a1e2b35402d71",
+      ".tools/source-packages/current/official-code/common-source/Common/TbStatusEffectInfo.cs": "7d42fee7ebdcabf06ca5abe6e6f05026fbf41b3c27ae9cce51110b0946c02de9",
+      ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+    },
+    "tableMetadata": {
+      "path": ".tools/source-packages/current/official-code/global-metadata.dat",
+      "sha256": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831"
+    },
+    "decoded_sha256": "43fc701cc5167c07e8a1af64d57757f20c1260fcbc906d662332df7010e5268e"
+  },
+  "tables": {
+    "status_effect": {
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+      "path_id": "5894786187494288708",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 2634707,
+      "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef",
+      "sha256": "968fea73e4fb787d40d1ec13677e5b05e511ddf8a16ba8544cf213e0cf5fa3b8"
+    },
+    "map_periodicity_random_award_interaction": {
+      "bundle": "defaultpackage_assets_config_luban_map.bundle",
+      "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+      "path_id": "-3461417643786305391",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 222861,
+      "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122",
+      "sha256": "045e4e2b98c2e0c694c1910f1623b05051211e8719c9af65af4ea1f42606188c"
+    },
+    "map_region": {
+      "bundle": "defaultpackage_assets_config_luban_map.bundle",
+      "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+      "path_id": "-475710695530452369",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 222861,
+      "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122",
+      "sha256": "14057a02e07c9df55e868d5855b92a21682ace1ba15050b47b74f9f92ea2a8ca"
+    },
+    "map_area": {
+      "bundle": "defaultpackage_assets_config_luban_map.bundle",
+      "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+      "path_id": "-4744098287204192872",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 222861,
+      "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122",
+      "sha256": "e2969b63efb762634d9cd34edcfa736f010629a35e5e2d003849b6c5dbab0b27"
+    },
+    "entity_extend_parameter": {
+      "bundle": "defaultpackage_assets_config_luban_map.bundle",
+      "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+      "path_id": "-957009542101312328",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 222861,
+      "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122",
+      "sha256": "cafd9ef9f25206638a9a701526dcd71adc3b9343a71cf2833a6e897b30330289"
+    }
+  },
+  "native_inputs": {
+    "stage": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-1310591482892603796",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "89afeea754f7c66e526931af6cc27836b20fb59b6aa7bd420ce3b83ee8c0f5c2",
+      "constructor": "TbStageInfo"
+    },
+    "reward_rule": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "7169546492845704538",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "7a2da753b8d9ad1e6c39a1349a5a322b15fa878fbf535c8ad2114363a815826d",
+      "constructor": "TbRewardRuleInfo"
+    },
+    "random_reward": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "3530266630744679519",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "ae26d48fd831e704adccd0dc73704b00f90b7ecfcbfbf57a9d0f70795d629322",
+      "constructor": "TbRandomRewardInfo"
+    },
+    "level_number": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-5102505721400995906",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "930be69350f1d2ac93d93fd2d2356080dae03ee6c7f1f956bb88a767ca1e8150",
+      "constructor": "TbLevelNumber"
+    },
+    "heroLevelProps": {
+      "source": {
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/71e7118d15c56b242497d4476e1c94c3.rawfile",
+        "manifest": "911_156995",
+        "size": 11712354,
+        "sha256": "b14c8b0f7d39840ae8a32ef64f1058f2e4d2e9b539a8281811b89c697785c77d"
+      },
+      "sha256": "b14c8b0f7d39840ae8a32ef64f1058f2e4d2e9b539a8281811b89c697785c77d",
+      "bytes": 11712354
+    }
+  },
+  "ignored_new_reward_rows": [
+    {
+      "Id": 82,
+      "Order": 15
+    },
+    {
+      "Id": 82,
+      "Order": 16
+    }
+  ],
+  "changed_areas": [
+    {
+      "mapClassId": 10,
+      "area": 0,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 10,
+      "area": 1,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 10,
+      "area": 2,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 10,
+      "area": 3,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 10,
+      "area": 4,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 10,
+      "area": 5,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 0,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 1,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 2,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 3,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 4,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 5,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 6,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 7,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 8,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 9,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 10,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 11,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 12,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 13,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 14,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 15,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 16,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 17,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 18,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 19,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 20,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 21,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 22,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 23,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 24,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 25,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 26,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 27,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 28,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 29,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 30,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 31,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 32,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 33,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 34,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 35,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 36,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 37,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 38,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 39,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 40,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 41,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 42,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 43,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 44,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 45,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 46,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 47,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 48,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 49,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 50,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 51,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 52,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 53,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 54,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 55,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 56,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 57,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 58,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 59,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 60,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 61,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 62,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 63,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 64,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 65,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 69,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 70,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 71,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 72,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 73,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 74,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 75,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 76,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 77,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 78,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 79,
+      "field": "AreaTag"
+    },
+    {
+      "mapClassId": 11,
+      "area": 80,
+      "field": "AreaTag"
+    }
+  ],
+  "output": {
+    "path": "unity/Assets/Game/Resources/World/Mainline/interactions.json",
+    "previous_sha256": "01d41e706a5ee3f99ca202d07d685289ef9363a56f8fdb1058a5eace1b8981e1",
+    "sha256": "59f6102ed11e4fc53414e7d47756f4f68e5c630cab9e662cd88aaee3f928c763",
+    "meta_sha256": "d20f1dc68eaa422b7f1cef5ad16929958c83bcc299b37fca84611a7a7fae76bf"
+  },
+  "validation_required": true,
+  "installed": true,
+  "operation": "Install only the already present shared interaction identities and existing level-number row from the fixed current source; preserve the Unity resource identity, official ordering and the other maps’ own version bindings.",
+  "format_changed": true,
+  "bindings": [
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineMapStaminaService.cs",
+      "before": "f3ade30bf328aa0c610831d95839a322bc2848945a2dab72d8c28f8e43d19f9b",
+      "sha256": "79c54cb2a47f9107bb22cbf896f04e34878e8859dcc1d4067a9c0e03603627cf",
+      "committed_before": "f3ade30bf328aa0c610831d95839a322bc2848945a2dab72d8c28f8e43d19f9b",
+      "committed_sha256": "79c54cb2a47f9107bb22cbf896f04e34878e8859dcc1d4067a9c0e03603627cf"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfficialHeroStatueProperties.cs",
+      "before": "4674ecbcd63eec162850837b173a359c0f1d2f4fa3deb225728ddc3f3cc59770",
+      "sha256": "4e24e74b5a19a2df3fa69557b00093b9f12e53995eb796a483684a9138e64107",
+      "committed_before": "11b415cb55f003c7b6fd6ebc4697853ae718fac2bde38a26dd176c2f28e7864c",
+      "committed_sha256": "4e24e74b5a19a2df3fa69557b00093b9f12e53995eb796a483684a9138e64107"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapProfile.cs",
+      "before": "5b650c9fb080e0589f0671ed42cba1ee59768728bb5b7407c120bd9bf42f8e7a",
+      "sha256": "c97ee799cbb9b948bdf9cc4f80f673f87021844fcdaf9b40f8372c96441a7c67",
+      "committed_before": "87ff38d3dc15d39369bf24513a027880ed1e1d8accda4087ef5237da1ebfa6e9",
+      "committed_sha256": "650cdfb8cc77ae30aea571efbd75fd7716bc0df9c132e3898b1a8ac6684851ee",
+      "scope": "Only the interaction version guard; preserve unrelated working-tree edits."
+    },
+    {
+      "path": "unity/Assets/Game/Editor/MainlineMapModuleValidation.cs",
+      "before": "c0736060e664c14d3484da656e36f7deb1909e3ed0be3887cff47f5dd2c513d3",
+      "sha256": "348db700810d293ddcda92c94c27910291f80de6afb5648a359dff2b9c089223",
+      "committed_before": "d961980d2f6208c6e5e49215dc61c6c36656a69d16f1bc9e3f9907da0d8c911e",
+      "committed_sha256": "f96d26c7583432dfe3dceadabaee146f064aae287888217cd3076c4380ab7990",
+      "scope": "Only the interaction version guard; preserve unrelated working-tree edits."
+    }
+  ],
+  "installer": {
+    "path": "scripts/install_current_shared_mainline_interactions.py",
+    "sha256": "dffd4f50a0d4606ee8570cdc01797fb5dd084f1f37223410d035a71bd548caba"
+  }
+}

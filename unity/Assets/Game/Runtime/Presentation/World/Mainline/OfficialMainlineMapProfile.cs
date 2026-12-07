@@ -98,7 +98,7 @@ namespace Zjcs.Presentation.World
         private OfficialMainlineMapProfile(int id, int stages, int stories, string nativeUiRoot, int[] conditions,
             bool runtimeEntryReady, int regionShadowCount = 0, int regionCount = 0, int defaultEntryPlacementId = 0,
             string visibilityResource = null, string bodiesResource = null, string fogResource = null,
-            string interactionResource = "World/Mainline/interactions", string interactionManifest = "884_156692",
+            string interactionResource = "World/Mainline/interactions", string interactionManifest = "911_156995",
             bool requiresMiniMapPrefab = true, string playerViewResource = null, string nativeGroundLabelResource = null,
             string nativeGroundPrefabResource = null, int localChannelCount = 1,
             string entityPrefabCatalogResource = null, string entityPrefabManifest = null,
