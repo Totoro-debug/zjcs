@@ -26,7 +26,7 @@ namespace Zjcs.Offline.ProfessionUI
             var asset = Resources.Load<TextAsset>("Combat/player-attachments");
             if (!asset) throw new InvalidOperationException("Original 3100 attachment data is missing.");
             var data = Obj(OfficialEquipmentJson.Parse(asset.text));
-            if (!Equals(data["manifest"], "884_156692") || Convert.ToInt32(data["entityId"]) != 3100)
+            if (!Equals(data["manifest"], "911_156995") || Convert.ToInt32(data["entityId"]) != 3100)
                 throw new InvalidOperationException("Original player attachment source differs.");
             var nodes = Arr(data["nodes"]).Select(Obj).ToArray();
             var objects = new Dictionary<string, GameObject>();
@@ -71,7 +71,17 @@ namespace Zjcs.Offline.ProfessionUI
                 if (!component.TryGetValue("fields", out var raw)) continue;
                 var fields = Obj(raw); var references = Obj(component["references"]);
                 var go = transforms[(string)row["sourceKey"]].gameObject;
-                if (Equals(component["type"], "AttachAgent"))
+                if (Equals(component["type"], "SortingGroup"))
+                {
+                    if (go.GetComponent<UnityEngine.Rendering.SortingGroup>())
+                        throw new InvalidOperationException("Original sorting group already exists.");
+                    var sorting = go.AddComponent<UnityEngine.Rendering.SortingGroup>();
+                    sorting.sortingLayerID = Convert.ToInt32(fields["m_SortingLayerID"]);
+                    sorting.sortingOrder = Convert.ToInt32(fields["m_SortingOrder"]);
+                    sorting.sortAtRoot = Flag(fields, "m_SortAtRoot");
+                    sorting.enabled = Flag(fields, "m_Enabled");
+                }
+                else if (Equals(component["type"], "AttachAgent"))
                 {
                     if (Agent || go != actor.Root) throw new InvalidOperationException("Original player attachment registry owner differs.");
                     Agent = go.AddComponent<AttachAgent>();
