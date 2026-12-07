@@ -1,0 +1,702 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/home-bottom-bar-native-source-manifest.json": "29eaeae9fda861cb7df146fda67e77aeaa5eded3ae357f6824eca85865981e58",
+    "assets/reference/current-home-tip-graph-snapshots-source-manifest.json": "c8290985766f85703d50cd53e89faceb57cc168c9cdca37f9752fa4e59c201e6",
+    "unity/Assets/Official/Home/UI/BottomBar/home-bottom-tip-source-objects.json": "620fb1d32851bd6fb76eaf3f4709419618eecb09d91bf3127cdb7827f91df7e2",
+    "unity/Assets/Official/Home/UI/BottomBar/home-bottom-tip-source-objects.json.meta": "1497e3b0f7edf7408fe0430e79e1ad1e4044b972e10ba92f3a154a9d7f6034db",
+    "unity/Assets/Official/Home/UI/BottomBar/TipAddresses/2135f994baf247c1.asset": "30d3f714e16f5b4627b8ad76f5fbf8803e48d7bea281178b8d2d40851160dba9",
+    "unity/Assets/Official/Home/UI/BottomBar/TipAddresses/2135f994baf247c1.asset.meta": "b431265cb00f3363279ae91c12720419f7a6b144117ee0376a5ea8aa16e4ea1a",
+    "unity/Assets/Official/Home/UI/BottomBar/TipAddresses/fb2b4a59e4f3577d.asset": "d537101229b874938e7a06673a2e3db521b7758f47b7d5e19c1e497084826bc0",
+    "unity/Assets/Official/Home/UI/BottomBar/TipAddresses/fb2b4a59e4f3577d.asset.meta": "2c25aeb94eabadbcc84fbd56e67ff6f6e1fa5bd1fadcd3102f6970a6cbd2a804",
+    "unity/Assets/Official/Home/UI/BottomBar/TipAddresses/d5cc246a571fd45e.asset": "13867594f47e2c46f631a763d2bfe29ff9188e04ee052102e231e9d21eb888c3",
+    "unity/Assets/Official/Home/UI/BottomBar/TipAddresses/d5cc246a571fd45e.asset.meta": "fea20b595146ba1d3c1f144484e1191b39aaf8f83b6738178e4b54d932f79e9e",
+    "unity/Assets/Official/Home/UI/BottomBar/TipAddresses/df0367f3549b43de.asset": "f15b4c888438ac3c4c250350d18159aacab9ce74d9a55b1956d30e9f2fa06b25",
+    "unity/Assets/Official/Home/UI/BottomBar/TipAddresses/df0367f3549b43de.asset.meta": "1bc0b574be88f57b963c12cd98bfd2e7cad03994dfaf46a68e6cfcb25e2db0f6",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/bind_current_home_bottom_tip_addresses.py": "d84225071dade6bac67f57428a858962193578cdd7e8bf28e8eba928633d7cb6",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53",
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Home/UI/BottomBar/TipAddresses/2135f994baf247c1.asset",
+      "sha256": "30d3f714e16f5b4627b8ad76f5fbf8803e48d7bea281178b8d2d40851160dba9",
+      "meta_sha256": "b431265cb00f3363279ae91c12720419f7a6b144117ee0376a5ea8aa16e4ea1a",
+      "identity": "cab-9dc472c663989556f2bfef39e5c143a9:5779681503907974082",
+      "original": {
+        "type": "TipDotNodeGraph",
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": -8529226852921705281
+          },
+          "m_Name": "Character",
+          "nodes": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -6756200591702062142
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -4819147928327255102
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -9064209135466214462
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 79944766279748546
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -4879519169307374654
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 3972576327734168514
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 8812275560263617474
+            }
+          ],
+          "Type": 0,
+          "Scope": 0
+        },
+        "original_sha256": "f108290877c6c63f02bc1244601d6b5f9b86171db6f31ee734f55e7f502e9ac8",
+        "source": {
+          "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_character.bundle",
+          "bundle_hash": "26e67765cacf4df8fb790c152488684a",
+          "path_id": "5779681503907974082",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/26e67765cacf4df8fb790c152488684a.bundle",
+          "raw_size": 7217,
+          "raw_sha256": "d01db86f50b409e6c7a7d9e929822c3ad4779c4ca686115bdd0f0e2ce596ead5"
+        }
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/BottomBar/TipAddresses/fb2b4a59e4f3577d.asset",
+      "sha256": "d537101229b874938e7a06673a2e3db521b7758f47b7d5e19c1e497084826bc0",
+      "meta_sha256": "2c25aeb94eabadbcc84fbd56e67ff6f6e1fa5bd1fadcd3102f6970a6cbd2a804",
+      "identity": "cab-9dc472c663989556f2bfef39e5c143a9:-6756200591702062142",
+      "original": {
+        "type": "TipDotGraphNode",
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 5724687058716032082
+          },
+          "m_Name": "[1][State]角色模块是否有提示",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 5779681503907974082
+          },
+          "position": {
+            "x": -296.0,
+            "y": -168.0
+          },
+          "ports": {
+            "keys": [
+              "Parents",
+              "Childs"
+            ],
+            "values": [
+              {
+                "_fieldName": "Parents",
+                "_node": {
+                  "m_FileID": 0,
+                  "m_PathID": -6756200591702062142
+                },
+                "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "connections": [],
+                "_direction": 0,
+                "_connectionType": 0,
+                "_typeConstraint": 0,
+                "_flowConnectionType": 0,
+                "_dynamic": 0
+              },
+              {
+                "_fieldName": "Childs",
+                "_node": {
+                  "m_FileID": 0,
+                  "m_PathID": -6756200591702062142
+                },
+                "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "connections": [
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": -4819147928327255102
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": -9064209135466214462
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": 79944766279748546
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": -4879519169307374654
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": 3972576327734168514
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": 8812275560263617474
+                    },
+                    "reroutePoints": []
+                  }
+                ],
+                "_direction": 1,
+                "_connectionType": 0,
+                "_typeConstraint": 0,
+                "_flowConnectionType": 0,
+                "_dynamic": 0
+              }
+            ]
+          },
+          "NodeId": 1,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Parents": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "Childs": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "IsBan": 0,
+          "NodeDesc": "角色模块是否有提示",
+          "SelectedType": "TipDotCommonNode",
+          "NodeName": "CharacterHasTip",
+          "TipDotNodeId": 1,
+          "TipDotNode": {
+            "rid": 4800079736338907709
+          },
+          "RuntimeTipDotNode": {
+            "rid": -2
+          },
+          "PresetData": {
+            "Priority": 1,
+            "PresetTipLevel": 0,
+            "NeedAllShow": 0,
+            "IsRoot": 0,
+            "IgnoreLevels": [
+              2
+            ],
+            "IsReverse": 0
+          },
+          "references": {
+            "version": 2,
+            "RefIds": [
+              {
+                "rid": -2,
+                "type": {
+                  "class": "",
+                  "ns": "",
+                  "asm": ""
+                }
+              },
+              {
+                "rid": 4800079736338907709,
+                "type": {
+                  "class": "TipDotCommonNode",
+                  "ns": "",
+                  "asm": "Assembly-CSharp"
+                },
+                "data": {
+                  "Parents": [],
+                  "Childs": [],
+                  "NodeKey": {
+                    "GraphName": "Character",
+                    "NodeName": "CharacterHasTip"
+                  },
+                  "TipDotInfo": {
+                    "TipLevel": 0,
+                    "Data": ""
+                  },
+                  "IsShowTip": 0
+                }
+              }
+            ]
+          }
+        },
+        "original_sha256": "673ecf36d4d4de098dd5bae23664d822918a5709f021424435efef9c5d763c54",
+        "source": {
+          "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_character.bundle",
+          "bundle_hash": "26e67765cacf4df8fb790c152488684a",
+          "path_id": "-6756200591702062142",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/26e67765cacf4df8fb790c152488684a.bundle",
+          "raw_size": 7217,
+          "raw_sha256": "d01db86f50b409e6c7a7d9e929822c3ad4779c4ca686115bdd0f0e2ce596ead5"
+        }
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/BottomBar/TipAddresses/d5cc246a571fd45e.asset",
+      "sha256": "13867594f47e2c46f631a763d2bfe29ff9188e04ee052102e231e9d21eb888c3",
+      "meta_sha256": "fea20b595146ba1d3c1f144484e1191b39aaf8f83b6738178e4b54d932f79e9e",
+      "identity": "cab-a5793799a60a3d47ab715c21c5c50156:-6306520663739525057",
+      "original": {
+        "type": "TipDotNodeGraph",
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": -8529226852921705281
+          },
+          "m_Name": "Home",
+          "nodes": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -2844877276182472641
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -7954422593359636417
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -6627882868843538369
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1355363393072207935
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -5778007119184193473
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 8640343214248433727
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 23814608248641599
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1092616960950736959
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -707500085348198337
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 6422516757787252799
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1212722632174213183
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -8886430893345269697
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 8492228410489575487
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -9145998268091721665
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -6406025016218740673
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 6536345980958283839
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -156228014039361473
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 8928371362126764095
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -8111346627878905793
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 7015408815104858175
+            }
+          ],
+          "Type": 0,
+          "Scope": 0
+        },
+        "original_sha256": "4cc1742c4b317b01873c4e40c3e993210346ec1fad914de4ec3af38c9a068a34",
+        "source": {
+          "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_home.bundle",
+          "bundle_hash": "557bf06326c0a3cf66db0bdd3d74322f",
+          "path_id": "-6306520663739525057",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/557bf06326c0a3cf66db0bdd3d74322f.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 56713,
+          "bundle_sha256": "9793286316bf8f54c3e1c131b7681da16479674b16e69a5ec3d594d08e7f57d3"
+        }
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/BottomBar/TipAddresses/df0367f3549b43de.asset",
+      "sha256": "f15b4c888438ac3c4c250350d18159aacab9ce74d9a55b1956d30e9f2fa06b25",
+      "meta_sha256": "1bc0b574be88f57b963c12cd98bfd2e7cad03994dfaf46a68e6cfcb25e2db0f6",
+      "identity": "cab-a5793799a60a3d47ab715c21c5c50156:-2844877276182472641",
+      "original": {
+        "type": "TipDotGraphNode",
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 5724687058716032082
+          },
+          "m_Name": "[1][State]家园模块是否有提示",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": -6306520663739525057
+          },
+          "position": {
+            "x": -184.0,
+            "y": -184.0
+          },
+          "ports": {
+            "keys": [
+              "Parents",
+              "Childs"
+            ],
+            "values": [
+              {
+                "_fieldName": "Parents",
+                "_node": {
+                  "m_FileID": 0,
+                  "m_PathID": -2844877276182472641
+                },
+                "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "connections": [],
+                "_direction": 0,
+                "_connectionType": 0,
+                "_typeConstraint": 0,
+                "_flowConnectionType": 0,
+                "_dynamic": 0
+              },
+              {
+                "_fieldName": "Childs",
+                "_node": {
+                  "m_FileID": 0,
+                  "m_PathID": -2844877276182472641
+                },
+                "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "connections": [
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": 8640343214248433727
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": -7954422593359636417
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": -6627882868843538369
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": 1355363393072207935
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": -5778007119184193473
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": 23814608248641599
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": 1092616960950736959
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": -707500085348198337
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": 6422516757787252799
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": 1212722632174213183
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": -9145998268091721665
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": -8886430893345269697
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": 8492228410489575487
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": -6406025016218740673
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": 6536345980958283839
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": -156228014039361473
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": 8928371362126764095
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": -8111346627878905793
+                    },
+                    "reroutePoints": []
+                  },
+                  {
+                    "fieldName": "Parents",
+                    "node": {
+                      "m_FileID": 0,
+                      "m_PathID": 7015408815104858175
+                    },
+                    "reroutePoints": []
+                  }
+                ],
+                "_direction": 1,
+                "_connectionType": 0,
+                "_typeConstraint": 0,
+                "_flowConnectionType": 1,
+                "_dynamic": 0
+              }
+            ]
+          },
+          "NodeId": 1,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Parents": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "Childs": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "IsBan": 0,
+          "NodeDesc": "家园模块是否有提示",
+          "SelectedType": "TipDotCommonNode",
+          "NodeName": "HomeHasTip",
+          "TipDotNodeId": 1,
+          "TipDotNode": {
+            "rid": 4800079736338907713
+          },
+          "RuntimeTipDotNode": {
+            "rid": -2
+          },
+          "PresetData": {
+            "Priority": 1,
+            "PresetTipLevel": 0,
+            "NeedAllShow": 0,
+            "IsRoot": 0,
+            "IgnoreLevels": [],
+            "IsReverse": 0
+          },
+          "references": {
+            "version": 2,
+            "RefIds": [
+              {
+                "rid": -2,
+                "type": {
+                  "class": "",
+                  "ns": "",
+                  "asm": ""
+                }
+              },
+              {
+                "rid": 4800079736338907713,
+                "type": {
+                  "class": "TipDotCommonNode",
+                  "ns": "",
+                  "asm": "Assembly-CSharp"
+                },
+                "data": {
+                  "Parents": [],
+                  "Childs": [],
+                  "NodeKey": {
+                    "GraphName": "Home",
+                    "NodeName": "HomeHasTip"
+                  },
+                  "TipDotInfo": {
+                    "TipLevel": 0,
+                    "Data": ""
+                  },
+                  "IsShowTip": 0
+                }
+              }
+            ]
+          }
+        },
+        "original_sha256": "f34318f7bf3d9859cce561b607a4ee2155164f184bb74ce22c26880550f5427a",
+        "source": {
+          "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_home.bundle",
+          "bundle_hash": "557bf06326c0a3cf66db0bdd3d74322f",
+          "path_id": "-2844877276182472641",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/557bf06326c0a3cf66db0bdd3d74322f.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 56713,
+          "bundle_sha256": "9793286316bf8f54c3e1c131b7681da16479674b16e69a5ec3d594d08e7f57d3"
+        }
+      }
+    }
+  ],
+  "snapshot": {
+    "path": "unity/Assets/Official/Home/UI/BottomBar/home-bottom-tip-source-objects.json",
+    "sha256": "620fb1d32851bd6fb76eaf3f4709419618eecb09d91bf3127cdb7827f91df7e2",
+    "receipt": "assets/reference/current-home-tip-graph-snapshots-source-manifest.json",
+    "receipt_sha256": "c8290985766f85703d50cd53e89faceb57cc168c9cdca37f9752fa4e59c201e6"
+  },
+  "operation": "Preserve the existing character and home selector serialization and GUIDs. Bind their exact names, graph identities, type, scope, node IDs and graph links to the current verified tip graph snapshot."
+}
