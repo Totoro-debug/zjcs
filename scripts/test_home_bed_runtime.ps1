@@ -99,6 +99,9 @@ try {
         '18-skin-4257-halloween.png','19-skin-4201-default.png')) {
         $frames += $skinFrame, ('restored-' + $skinFrame)
     }
+    foreach ($skinId in 4215,4222,4234,4244,4254,4257,4201) {
+        $frames += "skin-$skinId-sleep.png", "skin-$skinId-awake.png"
+    }
     }
     foreach ($frame in $frames) {
         if (-not (Test-Path -LiteralPath (Join-Path $work $frame))) { throw "Missing rendered bed frame: $frame" }
@@ -112,7 +115,7 @@ try {
         }
     } else {
         foreach ($id in $HouseItemIds) {
-            $houseFrames = @("house-$id.png", "restored-house-$id.png")
+            $houseFrames = @("house-$id.png", "restored-house-$id.png", "house-$id-sleep.png", "house-$id-awake.png")
             if ($id -ne 4700) { $houseFrames += "house-preview-$id.png", "house-preview-restored-$id.png" }
             foreach ($frame in $houseFrames) {
                 if (-not (Test-Path -LiteralPath (Join-Path $work $frame))) { throw "Missing rendered native room frame: $frame" }

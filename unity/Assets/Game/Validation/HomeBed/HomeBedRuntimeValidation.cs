@@ -1027,6 +1027,7 @@ public static partial class HomeBedRuntimeValidation
                 && home.Session.SkinOf(0, (int)EFurniture.Bed)?.SkinItemId == skinId,
                 "Cold reopen restores the bed skin selected through the decoration page: " + skinId);
             yield return Capture("restored-" + frameName);
+            yield return CheckNativeSleepInCurrentRoom("skin-" + skinId + "-sleep.png", "skin-" + skinId + "-awake.png");
         }
 
         yield return CheckNativeRoomThemes(slot, saveRoot, pointer);
@@ -1202,6 +1203,7 @@ public static partial class HomeBedRuntimeValidation
                 "Cold reload restores the real selected house: " + id);
             FocusBed(home);
             yield return Capture("restored-house-" + id + ".png");
+            yield return CheckNativeSleepInCurrentRoom("house-" + id + "-sleep.png", "house-" + id + "-awake.png");
         }
     }
 
