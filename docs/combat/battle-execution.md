@@ -18,6 +18,8 @@
 
 已用怪物的动画状态顺序及实际片段引用按[当前状态图来源](../../assets/reference/battle-animation/current-monster-animator-bindings-source-manifest.json)维护，动画资源本身继续分别核验。
 
+状态图已引用的原生怪物动画片段按[当前片段来源](../../assets/reference/battle-animation/current-monster-animation-clips-source-manifest.json)核对；原始对象字节相同且无对象引用时保留既有载荷与资源标识。
+
 职业效果见[技能目录](../character/skills.md)。
 
 <a id="自定义实现"></a>
