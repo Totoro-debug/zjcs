@@ -25,6 +25,8 @@
 
 怪物 3803 已用身体特效图保留原生粒子层级和既有资源身份，引用的材质、纹理、网格及着色器按固定来源维护。见[身体特效来源](../../assets/reference/battle-animation/current-monster-body-effects-source-manifest.json)。
 
+既有召唤物的出场和死亡表现图、角色视图字段及消失配置按[当前来源](../../assets/reference/battle-animation/current-summon-role-views-source-manifest.json)绑定，保留原生图和本地资源标识。
+
 既有怪物外观的图集、低清纹理加载器及本地纹理目录按[当前绑定来源](../../assets/reference/battle-animation/current-monster-appearance-bindings-source-manifest.json)核对完整官方字段和实际原生对象／本地 GUID，保持现有绑定格式；纹理、材质及骨骼载荷分别维护。
 
 ## 血条层数
