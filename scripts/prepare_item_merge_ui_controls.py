@@ -122,6 +122,38 @@ def adapt(name, text):
     return (HEADER + text + '\n}\n').encode('utf-8')
 
 
+def comparer(source):
+    path = source.prepared_path / 'official-code/common-source/ItemComparerBase.cs'
+    text = path.read_text('utf-8-sig')
+    members = []
+    for name in ('DefaultComparerPriorityList', 'CookingFormulaComparerPriorityList', 'RewardItemComparerPriorityList'):
+        match = re.search(r'\tprotected virtual List<[^\n]+> ' + name + r'[^\n]+\n\t\{.*?\n\t\};', text, re.S)
+        if not match:
+            raise ValueError('Original item-info comparer priority changed: ' + name)
+        members.append(match[0])
+    for signature in ('public static int ComparerResult(', 'public virtual int DefaultComparer(ItemInfo ',
+                      'public int CookingFormulaComparer(', 'public virtual int RewardItemComparer(ItemInfo ',
+                      'protected virtual long GetScore(ItemInfo ', 'protected int Comparer(ItemInfo ',
+                      'public static int ConvertLong2IntForSort('):
+        body = original_method(text, signature)
+        body = body.replace('Parsers.GameSettings.PlayerExpItemId', 'playerExpItemId')
+        body = body.replace('itemInfo.ItemType', 'itemType(itemInfo)').replace('itemInfo.Rank', 'rank(itemInfo)')
+        body = re.sub(r'\t\t\tGLoggerErrorInterpolatedStringHandler message = .*?\n\t\t\tLog.Error\([^\n]+\);',
+                      '\t\t\tDebug.LogError("unsupport comparerOrderType : " + type);', body, flags=re.S)
+        members.append(body)
+    return (HEADER + '''
+using ItemComparerType = Zjcs.Official.TreasurePanelData.ItemComparerType;
+public enum ComparerOrderType { Asc, Desc }
+public class ItemMergeViewComparer
+{
+    private readonly Func<ItemInfo, ItemType> itemType;
+    private readonly Func<ItemInfo, int> rank;
+    private readonly int playerExpItemId;
+    public ItemMergeViewComparer(Func<ItemInfo, ItemType> itemType, Func<ItemInfo, int> rank, int playerExpItemId)
+    { this.itemType = itemType; this.rank = rank; this.playerExpItemId = playerExpItemId; }
+''' + '\n\n'.join(members) + '\n}\n}\n').encode('utf-8')
+
+
 def prepare(check=False):
     source = OfficialSource()
     code = source.prepared_path / 'official-code/client-source'
@@ -131,15 +163,24 @@ def prepare(check=False):
     members = lambda path: re.findall(r'^\s*(\w+)\s*=\s*(-?\d+)', path.read_text('utf-8-sig'), re.M)
     if members(original_type) != members(shared_type):
         raise ValueError('Reconcile the current original shared item-type identities')
-    inputs = source.verify_code_files([*paths, original_type])
+    base_comparer = code.parent / 'common-source/ItemComparerBase.cs'
+    comparer_type = code.parent / 'common-source/ItemComparerType.cs'
+    comparer_order = code.parent / 'common-source/ComparerOrderType.cs'
+    icon_helper = code / 'ItemIconHelper.cs'
+    name_ending = code.parent / 'framework-firstpass-source/Framework/RightSubstringArg.cs'
+    inputs = source.verify_code_files([*paths, original_type, base_comparer, comparer_type, comparer_order, icon_helper, name_ending])
     inputs[shared_type.relative_to(ROOT).as_posix()] = sha(shared_type.read_bytes())
     inputs[Path(__file__).relative_to(ROOT).as_posix()] = sha(Path(__file__).read_bytes())
     services = DEST / 'IItemMergeViewServices.cs'
     outputs = {DEST / (path.stem + '.cs'): adapt(path.stem, path.read_text('utf-8-sig')) for path in paths}
+    outputs[DEST / 'ItemMergeViewComparer.cs'] = comparer(source)
+    ending = name_ending.read_text('utf-8-sig').replace('namespace Framework;',
+        'using Zjcs.Official.World.NativeLabelUI.Framework;\nnamespace Zjcs.Official.ItemMergeUI {')
+    outputs[DEST / 'RightSubstringArg.cs'] = (ending + '\n}\n').encode('utf8')
     assembly = DEST / 'Zjcs.Official.ItemMergeUI.asmdef'
     outputs[assembly] = (json.dumps(dict(name='Zjcs.Official.ItemMergeUI', references=[
         'Zjcs.Official.ItemMerge', 'Zjcs.Official.ProfessionUI', 'Zjcs.Official.WorldUI',
-        'Zjcs.Official.HomeCountControlsUI', 'Zjcs.Official.ItemFilterListUI',
+        'Zjcs.Official.HomeCountControlsUI', 'Zjcs.Official.ItemFilterListUI', 'Zjcs.Official.World.NativeLabelUI',
         'Zjcs.Official.TreasurePanelData', 'Unity.ugui']), indent=2) + '\n').encode()
     for path in [*outputs, services]:
         token = hashlib.md5(('zjcs:item-merge-ui:' + path.relative_to(ROOT).as_posix()).encode()).hexdigest()

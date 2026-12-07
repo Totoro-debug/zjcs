@@ -46,6 +46,8 @@ namespace Zjcs.Offline.Progression
             if (!asset) throw new InvalidOperationException("The original item-merge configuration is not installed.");
             return Parse(asset.text);
         }
+        public ItemMergeInfo[] CreateRecipes() => data.Recipes.Select(row => row.CopyRaw()).ToArray();
+
         public OfficialItemMergeRules CreateRules()
         {
             var types = data.ItemTypes.ToDictionary(row => row.ClassId, row => row.ItemType);

@@ -54,6 +54,14 @@ public static class ItemMergeSharedValidation
         var profiles = new ProfileSlotCatalog(root);
         var profile = OfflineMainlineProgressSession.OpenCharacter(profiles, slot);
         var catalog = OfflineItemMergeCatalog.LoadDefault();
+        var recipes = catalog.CreateRecipes();
+        Require(recipes.Length == data.Recipes.Length && recipes.Select(row => row.ProductId).SequenceEqual(data.Recipes.Select(row => row.ProductId)),
+            "Native target selection shares the complete original recipe order.");
+        int originalProduct = recipes[0].ProductId;
+        recipes[0].ProductId = -1;
+        Require(catalog.CreateRecipes()[0].ProductId == originalProduct,
+            "A native window cannot mutate the shared recipe catalog through its recipe view.");
+        if (Environment.GetEnvironmentVariable("ZJCS_ITEM_MERGE_NATIVE") == "1") CheckNativeAssets(catalog);
         bool blocked = false; int qualifications = 0;
         var merge = new OfflineItemMergeService(profile, catalog, (save, itemId) => { qualifications++; return blocked; });
         long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -121,5 +129,37 @@ public static class ItemMergeSharedValidation
         Require(typeof(Zjcs.Official.ItemMergeUI.MergeDetailPanel).GetMethod("Init") != null
             && typeof(Zjcs.Official.ItemMergeUI.ComposeTargetDialog).GetMethod("GuideToSelectItem") != null,
             "Complete original native merge controllers compile with the shared quantity, icon and loop-scroll controls.");
+    }
+    private static void CheckNativeAssets(OfflineItemMergeCatalog catalog)
+    {
+        var assets = Zjcs.Offline.ItemMergeUI.OfflineItemMergeAssets.LoadDefault();
+        Require(assets.Data.Manifest == "911_156995", "Native resources use the pinned official source.");
+        Require(assets.Panel.GetComponent<Zjcs.Official.ItemMergeUI.MergePanel>()
+            && assets.TargetDialog.GetComponent<Zjcs.Official.ItemMergeUI.ComposeTargetDialog>(),
+            "Unity imports both original native roots with their actual controllers.");
+        var ids = catalog.CreateRecipes().Select(row => row.ProductId).ToHashSet();
+        foreach (var recipe in catalog.CreateRecipes())
+            ids.UnionWith(catalog.CreateRules().GetMaterials(recipe.ProductId).Keys);
+        Require(ids.SetEquals(assets.Data.Items.Select(item => item.ClassId)), "Every original product and direct material has a view definition.");
+        foreach (int id in ids) {
+            var item = assets.Item(id);
+            Require(assets.IconPrefab(id).GetComponent<Zjcs.Official.ProfessionUI.ItemIcon>(), "Actual original icon controller imports: " + id);
+            Require(assets.Texts.ContainsKey(item.NameKey), "Original item name is present: " + id);
+            Require(item.GetFakeIcon() is Zjcs.Official.ItemMergeUI.RightSubstringArg ending && ending.Count == 4,
+                "Retain the original four-character item-name fallback: " + id);
+            Require(string.IsNullOrEmpty(item.RawIcon) || assets.Images.Entries.Any(entry => entry.Path == "Assets/Image/" + item.RawIcon && entry.Asset is Sprite),
+                "Original item sprite survives Unity import: " + id);
+        }
+        var comparer = new Zjcs.Official.ItemMergeUI.ItemMergeViewComparer(
+            item => (Zjcs.Official.TreasurePanelData.ItemType)assets.Item(item.ClassId).ItemType,
+            item => assets.Item(item.ClassId).Rank, assets.Data.PlayerExpItemId);
+        var all = assets.Data.Items;
+        foreach (var x in all) foreach (var y in all) {
+            int expected = y.ItemType.CompareTo(x.ItemType);
+            if (expected == 0) expected = y.Quality.CompareTo(x.Quality);
+            if (expected == 0) expected = y.ClassId.CompareTo(x.ClassId);
+            Require(Math.Sign(comparer.DefaultComparer(x, y)) == Math.Sign(expected),
+                "Original default priority sorts all actual material/product pairs: " + x.ClassId + "/" + y.ClassId);
+        }
     }
 }
