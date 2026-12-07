@@ -96,10 +96,13 @@
     ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
     ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
     ".tools/source-packages/current/official-code/managed/decoded/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
-    "scripts/prepare_home_actor_graph_runtime.py": "d882a2b4fa5899925f235b51bc37e4f292ab24c91f48d6fb5fc6333c53acad8e",
+    "scripts/prepare_home_actor_graph_runtime.py": "e2e8166f83f87ee9a6b218e0be3a2e685a09718f99c372955deed1c550aa9e74",
     "scripts/templates/home_actor_graphs/HomeGraphServices.cs": "168f37431e808938bc3134de4beb9061c6fd8bbc81a66dd582fa2a6770a507d3",
-    "scripts/templates/home_actor_graphs/HomeActorGraphCatalog.cs": "a5e112f43abbbf049bff3498a68dfbb58d2f3b4e3885950158480fb0fe5ef135",
+    "scripts/templates/home_actor_graphs/HomeActorGraphCatalog.cs": "b3d7aaaee592371faf3cd934e6722604ff82d3ded71dab3f853895670d2ca548",
     "scripts/templates/home_actor_graphs/HomeActorAnimationClipCatalog.cs": "d5125071cfc4202d951b2ebf1cdec5348ed1f5eb6be5f6b2744175ac4c81a899",
+    "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorPlayableAssets.cs": "16a6a74499d6a13527d95b614647bdd44eded743b0815a28ff197aa383a784e1",
+    "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorPlayableAssets.cs.meta": "e885957dbc553ad9d35da78082dbee36e1c58a9ef2d61b7bfc1b71209dd5d23a",
+    "assets/reference/home-actor-playables-native-source-manifest.json": "7286a2de6a3eb289c51a6e3cea5a711f864d82500bb3fd7f9a2ea87d15e1d2e5",
     "scripts/prepare_home_entity_bindings.py": "8cf6ace0460596bb91fd78648238ddc942fde3e5b12e220738c4c207b4021ba0",
     "scripts/prepare_unity_profession_appearance_resolver.py": "b7d2cb04e0a5b1564cd9f782183e01c14b51da14018adab1ac8f6885b1a345c7"
   },
@@ -276,7 +279,7 @@
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/NodeCommonUtils.cs.meta": "e3861b15e9bd94b0ed51b47be6325a387d32f81dd4266b02ba1c42f601d9f539",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeGraphServices.cs": "b0c8bc7580964f9dce94fe7e51f0f218a517111535511a85c841eea30b332ef0",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeGraphServices.cs.meta": "ce1d780097c3960dcefb86ca0a7658a883b4c4acdcd8d7ab6b65796d7501a9c1",
-    "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorGraphCatalog.cs": "4c7d489e2a5984c106adff7da61701638c2266538ed2d3a80cbecdaa2f3a1cf1",
+    "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorGraphCatalog.cs": "1879b64c99419ca08971c5b65088cbfe3e2b36c8aea16d16585ef835f85e9b4f",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorGraphCatalog.cs.meta": "dfe1d8afadcea584bb77d849ae6e3b79eecde9d670664b9680b21f3a574ec688",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorAnimationClipCatalog.cs": "0d6ba1bd455cc642731f409695b0ca4a64c1fb74f7252e0a978337e3c7c98f88",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorAnimationClipCatalog.cs.meta": "0fab33d87eaba393c9208fe02da4a758a299828a3b538526d17c749b2c94e486",
@@ -299,7 +302,7 @@
     "assets/reference/home-actor-graphs-source-manifest.json": "e7d8abebc5b4f9e5f62325b6bde9406f8d54ec460834b8794c7bde8fdc2070db",
     "assets/reference/home-actor-animation-clips-source-manifest.json": "570c144c98dd0baa2936ebb3fa8a8c75e42357ce4d3c130328227b7524710b4a"
   },
-  "scope": "Original complete node control flow, shared state, runners, orchestrator, navigation, local movement, channel actions and render-state restoration; explicit host/resource bindings and formal scene integration remain pending.",
+  "scope": "Original complete node control flow, shared state, runners, orchestrator, navigation, local movement, channel actions and render-state restoration; the native loader resolves selected animation clips and playable prefabs. Formal host and scene integration remain pending.",
   "adaptations": [
     "Shared binding, schedule and navigation types are reused; action graph descriptors retain the original GUID.",
     "Scene time, player data, random source, playables and events cross explicit mandatory host interfaces.",

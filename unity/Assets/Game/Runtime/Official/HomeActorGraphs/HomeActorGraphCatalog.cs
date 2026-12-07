@@ -27,6 +27,20 @@ public sealed class HomeActorGraphCatalog : IDisposable
     private readonly Func<string,Newtonsoft.Json.Linq.JObject,UnityEngine.Object> resolveResource;
     private readonly Dictionary<string,NodeGraph> graphs=new Dictionary<string,NodeGraph>(StringComparer.Ordinal);
     private bool disposed;
+    public static HomeActorGraphCatalog Load()
+    {
+        var data=Resources.Load<TextAsset>("Home/ActorGraphs/catalog");
+        if(!data) throw new InvalidOperationException("Original Home actor graphs are unavailable");
+        var clips=HomeActorAnimationClipCatalog.Load();
+        var playables=HomeActorPlayableAssets.Load();
+        return new HomeActorGraphCatalog(data.text,(identity,descriptor) => {
+            switch((string)descriptor["kind"]) {
+                case "AnimationClip": return clips.Resolve(identity,descriptor);
+                case "GameObject": return playables.Resolve(identity,descriptor);
+                default: throw new InvalidOperationException("Unsupported original Home graph resource: "+identity);
+            }
+        });
+    }
     public HomeActorGraphCatalog(string json, Func<string,Newtonsoft.Json.Linq.JObject,UnityEngine.Object> resolveResource)
     {
         source=Newtonsoft.Json.Linq.JObject.Parse(json);

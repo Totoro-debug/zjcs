@@ -201,7 +201,10 @@ def prepare():
         path=folder/(name+'.asmdef');write(path,(json.dumps(dict(name=name,references=refs),indent=2)+'\n').encode());meta(path)
     linker=GRAPH/'link.xml'
     write(linker,b'<linker>\n  <assembly fullname="Zjcs.Official.HomeActorGraphs" preserve="all" />\n  <assembly fullname="Zjcs.Official.NodeGraph" preserve="all" />\n</linker>\n');meta(linker)
-    for path in (Path(__file__),template,catalog_template,clip_template,ROOT/'scripts/prepare_home_entity_bindings.py',ROOT/'scripts/prepare_unity_profession_appearance_resolver.py'):
+    for path in (Path(__file__),template,catalog_template,clip_template,
+        GRAPH/'HomeActorPlayableAssets.cs', GRAPH/'HomeActorPlayableAssets.cs.meta',
+        ROOT/'assets/reference/home-actor-playables-native-source-manifest.json',
+        ROOT/'scripts/prepare_home_entity_bindings.py',ROOT/'scripts/prepare_unity_profession_appearance_resolver.py'):
         inputs[path.relative_to(ROOT).as_posix()]=sha(path.read_bytes())
     validation_inputs={path.relative_to(ROOT).as_posix():sha(path.read_bytes()) for path in (
         ROOT/'scripts/fixtures/home_actor_graph_runtime_validation.cs',ROOT/'scripts/test_home_actor_graph_runtime.ps1',
@@ -209,7 +212,7 @@ def prepare():
         ROOT/'scripts/prepare_home_navigation_validation.py',ROOT/'assets/reference/home-actor-graphs-source-manifest.json',
         ROOT/'assets/reference/home-actor-animation-clips-source-manifest.json')}
     proof=dict(manifest=source.version,inputs=inputs,outputs=outputs,validation_inputs=validation_inputs,
-        scope='Original complete node control flow, shared state, runners, orchestrator, navigation, local movement, channel actions and render-state restoration; explicit host/resource bindings and formal scene integration remain pending.',
+        scope='Original complete node control flow, shared state, runners, orchestrator, navigation, local movement, channel actions and render-state restoration; the native loader resolves selected animation clips and playable prefabs. Formal host and scene integration remain pending.',
         adaptations=['Shared binding, schedule and navigation types are reused; action graph descriptors retain the original GUID.',
             'Scene time, player data, random source, playables and events cross explicit mandatory host interfaces.',
             'The playable boundary retains the original prefab/source/target argument order and GameObject types.',
