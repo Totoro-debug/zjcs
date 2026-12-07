@@ -1,0 +1,4867 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/partner-native-skill-skeletons-source-manifest.json": "3bf59311a2b14fc7c43c9dd369a67d06ee6f509c3089c1be4c5a666a8aa1719a",
+    "assets/reference/battle-animation/current-remaining-combat-png-inputs-source-manifest.json": "c7e2bda4b4fdcdc80f6585c9183f3efe06571088bfb86f964dbb6799671e3e0e",
+    "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json": "512a95c43f10e80401277c73f492515cb34c4944b0cdccdb66bd0c9edda76255",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/58550/playable58550_Start.prefab": "22e319b3e2705aa1e1abfa561b844b3ca01bff3a6db54f4835c0a76c2adce069",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/58550/playable58550_Start.prefab.meta": "5ff0b5dd38af19d0330e581786b368e2da189ad96f93b9a06cecdf29a81a69d6",
+    "unity/Assets/Official/Combat/NativePartnerAssets/Resources/Combat/NativePartnerAssets/skill-skeleton-bindings.json": "52233d294a97dfef1599e2878108e84fc59358e4d710f4c38c733bf3537eeffe",
+    "unity/Assets/Official/Combat/NativePartnerAssets/Resources/Combat/NativePartnerAssets/skill-skeleton-bindings.json.meta": "9de51d5230a11e4314815b22415884cc62526bcab3a7a865a0334ba52444aa0d",
+    "unity/Assets/Official/Combat/NativePartnerAssets/Resources/Combat/NativePartnerAssets/npc-11007-skill-high.png": "b6d35769b38bacc2ba0343ebfb7edb82a1e92f6516034ea7fe912703ed680571",
+    "unity/Assets/Official/Combat/NativePartnerAssets/Resources/Combat/NativePartnerAssets/npc-11007-skill-high.png.meta": "ddd3f6ba499dfa8109cc0746d63d2bcb5e90a1db1491ec04b9dbb82bd9910142",
+    ".tools/source-packages/cloud/DefaultPackage/4c3f92e6ee328dd6dd96b09164321036.bundle": "65b143600e5330f6f622c17c05eaa42bd3e6c1630ab2ec7fdddd9ec3182a33b8",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53",
+    "scripts/bind_current_map14_environment_prefabs.py": "5dab28e4331ffc0ef38b08c78c7a4915eee9a6592c9516d045d9ce18a2359850",
+    "scripts/stage_current_partner_detail_prefab_components.py": "33a2752bf29302afb5af4b3516684338945ca56782fcfff9a9d1c7e7e48d9a3f",
+    "scripts/stage_current_partner_skill_skeleton.py": "d8ea7ee66e8b78c04837278ed37f7f1995168175b5018f1ae9a35721d03bd12f",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/PartnerNativeSkillSkeleton.cs": "55ae55fe2baedf7dcf76193c319bfedba760cc1d3e35854ad1d8090bc52db7ca"
+  },
+  "old_external": "archive:/cab-f580cf8cb74221e7e711c6c87b6c53ff/cab-f580cf8cb74221e7e711c6c87b6c53ff",
+  "new_external": "archive:/cab-f580cf8cb74221e7e711c6c87b6c53ff/cab-f580cf8cb74221e7e711c6c87b6c53ff",
+  "native_objects": [
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_58550.bundle",
+        "bundle_hash": "a89c7582e9bb85c5b95d9725b09b7433",
+        "path_id": "-3825347688684750359",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a89c7582e9bb85c5b95d9725b09b7433.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39478,
+        "bundle_sha256": "4eab257cbe209306791ff6fdf0015d915929a262860c2c9a05e52e274b36506b"
+      },
+      "object_sha256": "f53731781eb648cbe97f451e83fdf81194eb222a27197615b36f071e08485c72",
+      "historical_sha256": "bd7439b9a435bcf0baa204761df241084cba3cb022bf1a784cac561f4fa50603",
+      "type": "SkeletonAnimation"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_58550.bundle",
+        "bundle_hash": "a89c7582e9bb85c5b95d9725b09b7433",
+        "path_id": "-3781604943589901847",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a89c7582e9bb85c5b95d9725b09b7433.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39478,
+        "bundle_sha256": "4eab257cbe209306791ff6fdf0015d915929a262860c2c9a05e52e274b36506b"
+      },
+      "object_sha256": "83618fec93f6a775559cd88be06901f0fc4d58bab13bc3ae4627032acbc8e6df",
+      "historical_sha256": "83618fec93f6a775559cd88be06901f0fc4d58bab13bc3ae4627032acbc8e6df",
+      "type": "AppearanceCombineSkin"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_58550.bundle",
+        "bundle_hash": "a89c7582e9bb85c5b95d9725b09b7433",
+        "path_id": "3203124146481297897",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a89c7582e9bb85c5b95d9725b09b7433.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39478,
+        "bundle_sha256": "4eab257cbe209306791ff6fdf0015d915929a262860c2c9a05e52e274b36506b"
+      },
+      "object_sha256": "e44a50aa258021cfdcdb16e36004ec31b712a853fa543525713806d732b38644",
+      "historical_sha256": "0072a21ea276139bdb6e9e7b9729884a0c39876cc85de63af28ebff1373de7a0",
+      "type": "SkeletonRendererHighTexturePreview"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_58550.bundle",
+        "bundle_hash": "a89c7582e9bb85c5b95d9725b09b7433",
+        "path_id": "-8234668578162181655",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a89c7582e9bb85c5b95d9725b09b7433.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39478,
+        "bundle_sha256": "4eab257cbe209306791ff6fdf0015d915929a262860c2c9a05e52e274b36506b"
+      },
+      "object_sha256": "7137ad6ae078a23cdf0adf3153a56d7b391dd3d41386790569ce80cd62baaa90",
+      "historical_sha256": "7137ad6ae078a23cdf0adf3153a56d7b391dd3d41386790569ce80cd62baaa90",
+      "type": "DynamicSkeletonRenderSeparator"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_58550.bundle",
+        "bundle_hash": "a89c7582e9bb85c5b95d9725b09b7433",
+        "path_id": "-2495383374047315479",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a89c7582e9bb85c5b95d9725b09b7433.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39478,
+        "bundle_sha256": "4eab257cbe209306791ff6fdf0015d915929a262860c2c9a05e52e274b36506b"
+      },
+      "object_sha256": "b0503367f6167e1ef95a1c0bc5e0eaedc9422e29250eeb0d8584dfa549e90ede",
+      "historical_sha256": "b0503367f6167e1ef95a1c0bc5e0eaedc9422e29250eeb0d8584dfa549e90ede",
+      "type": "SkeletonPartsRenderer"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_58550.bundle",
+        "bundle_hash": "a89c7582e9bb85c5b95d9725b09b7433",
+        "path_id": "1654367965749017065",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a89c7582e9bb85c5b95d9725b09b7433.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39478,
+        "bundle_sha256": "4eab257cbe209306791ff6fdf0015d915929a262860c2c9a05e52e274b36506b"
+      },
+      "object_sha256": "71eb62ee764249c787cf3e9be570ecef89682b28a2714a19c20492c15ef7af61",
+      "historical_sha256": "71eb62ee764249c787cf3e9be570ecef89682b28a2714a19c20492c15ef7af61",
+      "type": "AttachmentFollower"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_58550.bundle",
+        "bundle_hash": "a89c7582e9bb85c5b95d9725b09b7433",
+        "path_id": "5296105364648720873",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a89c7582e9bb85c5b95d9725b09b7433.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39478,
+        "bundle_sha256": "4eab257cbe209306791ff6fdf0015d915929a262860c2c9a05e52e274b36506b"
+      },
+      "object_sha256": "e360682dbb9ef4c1204f34e47f56bc94b3aa9a781f2ffe6d457f40a6914f430e",
+      "historical_sha256": "a977bbff64ffa35773b1842e8d85151301d65f99485a0338f9715058b9150659",
+      "type": "MeshRenderer"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_58550.bundle",
+        "bundle_hash": "a89c7582e9bb85c5b95d9725b09b7433",
+        "path_id": "-8370971044184163863",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a89c7582e9bb85c5b95d9725b09b7433.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39478,
+        "bundle_sha256": "4eab257cbe209306791ff6fdf0015d915929a262860c2c9a05e52e274b36506b"
+      },
+      "object_sha256": "f90b4f028188dd068d661ce9036901e8e15faf3a0af991addcd866acc1d1717d",
+      "historical_sha256": "f90b4f028188dd068d661ce9036901e8e15faf3a0af991addcd866acc1d1717d",
+      "type": "GameObject"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_11007.bundle",
+        "bundle_hash": "8e49da2bed7cdd8bb6d6121c041dbb01",
+        "path_id": "-5923165582657390412",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8e49da2bed7cdd8bb6d6121c041dbb01.bundle",
+        "raw_size": 528751,
+        "raw_sha256": "c01c24ed9a6b3cc267ed8bd9c8e99090091d17c81f4013b321cb5743df581b17"
+      },
+      "object_sha256": "51d06e69e5219addd91746e0fd6d3523e2fad143143ca3b80c7df43014d8bff1",
+      "type": "skeleton_data_asset"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_11007.bundle",
+        "bundle_hash": "8e49da2bed7cdd8bb6d6121c041dbb01",
+        "path_id": "-3696490860046701759",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8e49da2bed7cdd8bb6d6121c041dbb01.bundle",
+        "raw_size": 528751,
+        "raw_sha256": "c01c24ed9a6b3cc267ed8bd9c8e99090091d17c81f4013b321cb5743df581b17"
+      },
+      "object_sha256": "29f8a8ff0148856193d4e46391a76d084d41e8bf2bad05d24d219da506d8c830",
+      "type": "texture_loader"
+    }
+  ],
+  "schemas": {
+    "GameFramework.Runtime:GameFramework.MyPlayableSequence": [
+      {
+        "level": 0,
+        "type": "MyPlayableSequence",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "Prefab",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mySource",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "myTarget",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Component>",
+        "name": "myApplyComponent",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "myEndDestroy",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "DestroyOnRemove",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "mySpeed",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "myFadeInDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "myFadeOutDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "myTriggerList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "MyPlayableTriggerTimeCfg",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "float",
+        "name": "myTime",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "PPtr<$MyPlayableTrigger>",
+        "name": "myTrigger",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "myFadeoutTrigerList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$MyPlayableTrigger>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "myEndTrigerList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$MyPlayableTrigger>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "myPlayables",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "MyPlayableTimeCfg",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "float",
+        "name": "myTime",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "PPtr<$MyPlayable>",
+        "name": "myPlayable",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:MyPlayableSound": [
+      {
+        "level": 0,
+        "type": "MyPlayableSound",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "Prefab",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mySource",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "myTarget",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Component>",
+        "name": "myApplyComponent",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "myEndDestroy",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "DestroyOnRemove",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "mySpeed",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "myFadeInDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "myFadeOutDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "myTriggerList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "MyPlayableTriggerTimeCfg",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "float",
+        "name": "myTime",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "PPtr<$MyPlayableTrigger>",
+        "name": "myTrigger",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "myFadeoutTrigerList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$MyPlayableTrigger>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "myEndTrigerList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$MyPlayableTrigger>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Event",
+        "name": "SoundEvent",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "idInternal",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "valueGuidInternal",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "UInt8",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "PPtr<$WwiseEventReference>",
+        "name": "WwiseObjectReference",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "LoopInterval",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "Duration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Event",
+        "name": "StopSoundEvent",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "idInternal",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "valueGuidInternal",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "UInt8",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "PPtr<$WwiseEventReference>",
+        "name": "WwiseObjectReference",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:MyPlayableFollowBone": [
+      {
+        "level": 0,
+        "type": "MyPlayableFollowBone",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "Prefab",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mySource",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "myTarget",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Component>",
+        "name": "myApplyComponent",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "myEndDestroy",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "DestroyOnRemove",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "mySpeed",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "myFadeInDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "myFadeOutDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "myTriggerList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "MyPlayableTriggerTimeCfg",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "float",
+        "name": "myTime",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "PPtr<$MyPlayableTrigger>",
+        "name": "myTrigger",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "myFadeoutTrigerList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$MyPlayableTrigger>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "myEndTrigerList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$MyPlayableTrigger>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "AttachPosRotCfg",
+        "name": "myAttach",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "AttachTo",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "myBoneName",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Vector3",
+        "name": "myOffset",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "z",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Quaternion",
+        "name": "myRotation",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "z",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "w",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "myScale",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsStatic",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsFollowPos",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsFollowRot",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsFollowScale",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsFollowShowHideNode",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "myFollowDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "myStopFollowWhileFadeout",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "myDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "ScaleByGridSizeType",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mIsOpenStateMutex",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "mStateMutexUniqueId",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mMutexAction",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsEnableFollowTargetActive",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mIsZEquipY",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mIsReset",
+        "flags": 16384
+      }
+    ],
+    "GameFramework.Runtime:GameFramework.ApplyEnableOnPlay": [
+      {
+        "level": 0,
+        "type": "ApplyEnableOnPlay",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      }
+    ],
+    "Assembly-CSharp:ApplyOnStopFadeOut": [
+      {
+        "level": 0,
+        "type": "ApplyOnStopFadeOut",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      }
+    ],
+    "Assembly-CSharp:AttachmentFollower": [
+      {
+        "level": 0,
+        "type": "AttachmentFollower",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SkeletonRenderer>",
+        "name": "SkeletonRenderer",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SkeletonGraphic>",
+        "name": "SkeletonGraphic",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "BoneName",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "SlotName",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "AttachmentName",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "Gos",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$GameObject>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "FollowZSpacing",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "ZFront",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "FollowLocalScale",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "FollowRotation",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "FollowSkeletonTransformFlipX",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "InitializeOnAwake",
+        "flags": 16384
+      }
+    ],
+    "spine-unity:Spine.Unity.SkeletonAnimation": [
+      {
+        "level": 0,
+        "type": "SkeletonAnimation",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SkeletonDataAsset>",
+        "name": "skeletonDataAsset",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "initialSkinName",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "initialFlipX",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "initialFlipY",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "updateWhenInvisible",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "separatorSlotNames",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "zSpacing",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "useClipping",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "immutableTriangles",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "pmaVertexColors",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "clearStateOnDisable",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "tintBlack",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "singleSubmesh",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "fixDrawOrder",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "addNormals",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "calculateTangents",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "maskInteraction",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "SpriteMaskInteractionMaterials",
+        "name": "maskMaterials",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "materialsMaskDisabled",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "PPtr<$Material>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "materialsInsideMask",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "PPtr<$Material>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "materialsOutsideMask",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "PPtr<$Material>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "disableRenderingOnOverride",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "Vector2",
+        "name": "physicsPositionInheritanceFactor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "physicsRotationInheritanceFactor",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Transform>",
+        "name": "physicsMovementRelativeTo",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "updateTiming",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "unscaledTime",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "_animationName",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "loop",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "timeScale",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:AppearanceCombineSkin": [
+      {
+        "level": 0,
+        "type": "AppearanceCombineSkin",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "WorkOnPlaying",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsUI",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "UseRandomSkin",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "CombineSkins",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:SkeletonRendererHighTexturePreview": [
+      {
+        "level": 0,
+        "type": "SkeletonRendererHighTexturePreview",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SkeletonRenderer>",
+        "name": "mSkeletonRenderer",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$YooAssetTextureLoader>",
+        "name": "mTextureLoader",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:AppearanceSystem.SpineExt.DynamicSkeletonRenderSeparator": [
+      {
+        "level": 0,
+        "type": "DynamicSkeletonRenderSeparator",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SkeletonRenderer>",
+        "name": "skeletonRenderer",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "copyPropertyBlock",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "copyMeshRendererFlags",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "partsRenderers",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$SkeletonPartsRenderer>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "OptimizeRender",
+        "flags": 16384
+      }
+    ],
+    "spine-unity:Spine.Unity.SkeletonPartsRenderer": [
+      {
+        "level": 0,
+        "type": "SkeletonPartsRenderer",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      }
+    ],
+    "Assembly-CSharp:MyPlayableAnimator": [
+      {
+        "level": 0,
+        "type": "MyPlayableAnimator",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "Prefab",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mySource",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "myTarget",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Component>",
+        "name": "myApplyComponent",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "myEndDestroy",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "DestroyOnRemove",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "mySpeed",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "myFadeInDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "myFadeOutDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "myTriggerList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "MyPlayableTriggerTimeCfg",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "float",
+        "name": "myTime",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "PPtr<$MyPlayableTrigger>",
+        "name": "myTrigger",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "myFadeoutTrigerList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$MyPlayableTrigger>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "myEndTrigerList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$MyPlayableTrigger>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "myBoolParam",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "myBoolValue",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "myFloatParam",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "myFloatValue",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "IntParam",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "IntValue",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "myTriggerParam",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "PreStateNameAllowList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "myDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "LayerName",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "LayerWeight",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "myEndResumeParam",
+        "flags": 16384
+      }
+    ],
+    "GameFramework.Runtime:GameFramework.ApplyBySource": [
+      {
+        "level": 0,
+        "type": "ApplyBySource",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "ApplyTargetOfNullAttr",
+        "flags": 16384
+      }
+    ]
+  },
+  "current_prefab": {
+    "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/58550/playable58550_Start.prefab",
+    "sha256": "22e319b3e2705aa1e1abfa561b844b3ca01bff3a6db54f4835c0a76c2adce069",
+    "root_path_id": "-7940238474317760023",
+    "objects": [
+      {
+        "path_id": "-7940238474317760023",
+        "type": "GameObject",
+        "historical_sha256": "2befdcdc298fe5d31c873a4ed74ac21cb0ab2101be7cc4beba26e90404910464",
+        "sha256": "2befdcdc298fe5d31c873a4ed74ac21cb0ab2101be7cc4beba26e90404910464"
+      },
+      {
+        "path_id": "5082665964052249065",
+        "type": "Transform",
+        "historical_sha256": "2cbe5efac6582d87ee55c6675df586c8586d490df73bf1bcef259a248e5f5bd3",
+        "sha256": "2cbe5efac6582d87ee55c6675df586c8586d490df73bf1bcef259a248e5f5bd3"
+      },
+      {
+        "path_id": "-8070116784571975191",
+        "type": "MonoBehaviour",
+        "historical_sha256": "35cc161b3fb9751fdb2aa1cf05529c9376274676cd7a215acd7b518e215af54a",
+        "sha256": "35cc161b3fb9751fdb2aa1cf05529c9376274676cd7a215acd7b518e215af54a"
+      },
+      {
+        "path_id": "-2449714287758181911",
+        "type": "GameObject",
+        "historical_sha256": "eb06253181276edaf9bc05ebd303d316adf5e12951b52b7762b21abc6da7c3de",
+        "sha256": "eb06253181276edaf9bc05ebd303d316adf5e12951b52b7762b21abc6da7c3de"
+      },
+      {
+        "path_id": "-2505542963845170711",
+        "type": "Transform",
+        "historical_sha256": "f869e8db895c7a2a54b163e549e8479a7023b865f5c0d943e26f99ae1eb7694e",
+        "sha256": "f869e8db895c7a2a54b163e549e8479a7023b865f5c0d943e26f99ae1eb7694e"
+      },
+      {
+        "path_id": "5849130595642997225",
+        "type": "MonoBehaviour",
+        "historical_sha256": "e9f0d0270a4c9666e6ffb1ca1f85b58fe04bbb6b1199b86a5de1de249344d436",
+        "sha256": "d5d1b0601ddf1fdb0ffda75eccdd7bade6f3f7b868f05bddd536f584df8ea811"
+      },
+      {
+        "path_id": "-3145297580299355671",
+        "type": "GameObject",
+        "historical_sha256": "4162bc35a0f2cc7345c7c623400718668e74c3281132ccde76249cba84cca1d1",
+        "sha256": "4162bc35a0f2cc7345c7c623400718668e74c3281132ccde76249cba84cca1d1"
+      },
+      {
+        "path_id": "-7430315701617985047",
+        "type": "Transform",
+        "historical_sha256": "46d10687fd62d7e33e4449fae76e1d89f0aa010dbe0551a3e141663975d7c94c",
+        "sha256": "46d10687fd62d7e33e4449fae76e1d89f0aa010dbe0551a3e141663975d7c94c"
+      },
+      {
+        "path_id": "-9139678187258218007",
+        "type": "MonoBehaviour",
+        "historical_sha256": "630cb1b65090024fb43f5779c0686ce91e27af51720deef9ea453ff09764997b",
+        "sha256": "630cb1b65090024fb43f5779c0686ce91e27af51720deef9ea453ff09764997b"
+      },
+      {
+        "path_id": "-3253658704336422423",
+        "type": "MonoBehaviour",
+        "historical_sha256": "1924580bbdde420efb349ca3f4f3696ca4f54253b02bde58dddcb3896fbf08d7",
+        "sha256": "1924580bbdde420efb349ca3f4f3696ca4f54253b02bde58dddcb3896fbf08d7"
+      },
+      {
+        "path_id": "1783894113275312617",
+        "type": "MonoBehaviour",
+        "historical_sha256": "5a6eb07e2f25cc3f4ef7835f4f99637615caca7b906b9e5fd3cdc31a13aa5617",
+        "sha256": "5a6eb07e2f25cc3f4ef7835f4f99637615caca7b906b9e5fd3cdc31a13aa5617"
+      },
+      {
+        "path_id": "-961837312706446871",
+        "type": "GameObject",
+        "historical_sha256": "f03deaa6bc4563ef2ecde61c594a06eb5c5d84c3d1c7d94f1c45767403b262ed",
+        "sha256": "f03deaa6bc4563ef2ecde61c594a06eb5c5d84c3d1c7d94f1c45767403b262ed"
+      },
+      {
+        "path_id": "4795668963777935849",
+        "type": "Transform",
+        "historical_sha256": "77b14567811aa546c9a664b93e1ba339b7350a8b48943be71cbe54f62649715e",
+        "sha256": "77b14567811aa546c9a664b93e1ba339b7350a8b48943be71cbe54f62649715e"
+      },
+      {
+        "path_id": "-7575667561267103255",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "70ed33f9bd90525c2b4a48615cb113a327e895b940ee06e31707bbc4f9fda33e",
+        "sha256": "70ed33f9bd90525c2b4a48615cb113a327e895b940ee06e31707bbc4f9fda33e"
+      },
+      {
+        "path_id": "-3111489504684246551",
+        "type": "GameObject",
+        "historical_sha256": "b78e08b752914f89d720a0e5662a073a5359699c30187574f545a0f7a6801416",
+        "sha256": "b78e08b752914f89d720a0e5662a073a5359699c30187574f545a0f7a6801416"
+      },
+      {
+        "path_id": "5935337424280844777",
+        "type": "Transform",
+        "historical_sha256": "6368b6dca12b7fa6624cb50802715756ff3dcbcb2770114676f54339ef4d496b",
+        "sha256": "6368b6dca12b7fa6624cb50802715756ff3dcbcb2770114676f54339ef4d496b"
+      },
+      {
+        "path_id": "-3595179559063881239",
+        "type": "ParticleSystem",
+        "historical_sha256": "79d7e0bf5fa64f7014d86ea211f293cab557ffa5d248e2fb6ef6e62d4a280c56",
+        "sha256": "79d7e0bf5fa64f7014d86ea211f293cab557ffa5d248e2fb6ef6e62d4a280c56"
+      },
+      {
+        "path_id": "7748913158273726953",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "6c42b6c1aa1d2553cbdd8c6f3f1137aebaed419f7712c13dec7a33b51ac3dfe0",
+        "sha256": "49fab6b659a51bafa0681d2b238e248cd44173a3a10c70b22f3a5664c9749ba7"
+      },
+      {
+        "path_id": "2647881545718790633",
+        "type": "GameObject",
+        "historical_sha256": "3570fd0d720eb11aa6257ef685ab9eda4cfa1322d77f38678023619576e44768",
+        "sha256": "3570fd0d720eb11aa6257ef685ab9eda4cfa1322d77f38678023619576e44768"
+      },
+      {
+        "path_id": "-2704648864904480279",
+        "type": "Transform",
+        "historical_sha256": "9aeeacf1471b31ce8d9f9375f2c0dcd002aa8adb7668944e60067470e33e8f0f",
+        "sha256": "9aeeacf1471b31ce8d9f9375f2c0dcd002aa8adb7668944e60067470e33e8f0f"
+      },
+      {
+        "path_id": "-3427496111292253719",
+        "type": "ParticleSystem",
+        "historical_sha256": "a1cefa33b12c917fac3eb5a4ecda59e37f324649119ef6dcd81df36ed621fa2c",
+        "sha256": "a1cefa33b12c917fac3eb5a4ecda59e37f324649119ef6dcd81df36ed621fa2c"
+      },
+      {
+        "path_id": "-7404253699431368215",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "dd84f92cfb54c6443802700bf54fd853b751425724a679aedf6c3b11c02f6812",
+        "sha256": "80288a36630b0832bbc7daa95d047abb87820ab3d354c0719034be02141fe8d6"
+      },
+      {
+        "path_id": "-5408068802396063255",
+        "type": "GameObject",
+        "historical_sha256": "91621bd233d8f091c507c72564b0218412e19fa6a62c8b17fe200726c543aca0",
+        "sha256": "91621bd233d8f091c507c72564b0218412e19fa6a62c8b17fe200726c543aca0"
+      },
+      {
+        "path_id": "8700076496744249833",
+        "type": "Transform",
+        "historical_sha256": "8cb23f6f9a345ec6b5d2481674a0d47f344ee113f7de003ff785845da69e4d88",
+        "sha256": "8cb23f6f9a345ec6b5d2481674a0d47f344ee113f7de003ff785845da69e4d88"
+      },
+      {
+        "path_id": "-4603615102416815639",
+        "type": "ParticleSystem",
+        "historical_sha256": "b9b7f5cde10e796d867e26d3dfdeccf25991fe9ca4d12966a105d8d2b360c85a",
+        "sha256": "b9b7f5cde10e796d867e26d3dfdeccf25991fe9ca4d12966a105d8d2b360c85a"
+      },
+      {
+        "path_id": "5249567065208027625",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "6cbe4d2c40f418bed766aea0f69938903ca98e4987a5df9f20f6773f1f1d64a6",
+        "sha256": "6cbe4d2c40f418bed766aea0f69938903ca98e4987a5df9f20f6773f1f1d64a6"
+      },
+      {
+        "path_id": "-5631757399152952855",
+        "type": "GameObject",
+        "historical_sha256": "ab2fa844f8b54b06db301e1cac85c6fb81e5e82ea692bd248d17a3a395a2ee66",
+        "sha256": "ab2fa844f8b54b06db301e1cac85c6fb81e5e82ea692bd248d17a3a395a2ee66"
+      },
+      {
+        "path_id": "432398108556229097",
+        "type": "Transform",
+        "historical_sha256": "daf4b5dcb456a34bc97c91e65fed60b9bccec5910c66dd5c4b9878f73d43d12d",
+        "sha256": "daf4b5dcb456a34bc97c91e65fed60b9bccec5910c66dd5c4b9878f73d43d12d"
+      },
+      {
+        "path_id": "-3089509911349855767",
+        "type": "ParticleSystem",
+        "historical_sha256": "94fe2cee303810a9e96bc29feb03cf2879613d26c0c2c213e1e6dd0d63ae03e7",
+        "sha256": "94fe2cee303810a9e96bc29feb03cf2879613d26c0c2c213e1e6dd0d63ae03e7"
+      },
+      {
+        "path_id": "-9016044015428077079",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "cc3d44b0567fa763add522121ee76d3f646ae58dfd9cb0eaf427f220ff453559",
+        "sha256": "cc3d44b0567fa763add522121ee76d3f646ae58dfd9cb0eaf427f220ff453559"
+      },
+      {
+        "path_id": "4998802286233680361",
+        "type": "GameObject",
+        "historical_sha256": "8f2547035f228a99538c4057d8a060a95ae66cf0eb16f4eeeff3bec0856af3ed",
+        "sha256": "8f2547035f228a99538c4057d8a060a95ae66cf0eb16f4eeeff3bec0856af3ed"
+      },
+      {
+        "path_id": "-2589077457238459927",
+        "type": "Transform",
+        "historical_sha256": "f174f16378218786bc88fbd52a57c5ef3b8c3aa4963fd4a8b6467a7e37d62296",
+        "sha256": "f174f16378218786bc88fbd52a57c5ef3b8c3aa4963fd4a8b6467a7e37d62296"
+      },
+      {
+        "path_id": "-1034583870629447191",
+        "type": "ParticleSystem",
+        "historical_sha256": "1770ab41a455185b60dc05af36fb29064c1b63c56eadb6e9d27ace7895c01fed",
+        "sha256": "1770ab41a455185b60dc05af36fb29064c1b63c56eadb6e9d27ace7895c01fed"
+      },
+      {
+        "path_id": "-4559526782988420631",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "375762eefd3f6ad282f6164d6951b8035875d734b797969fae6dbb01af9cddab",
+        "sha256": "5562c3ecff8d7cf9af03fb0d82386a91f3fe4421b8a3e71a21d71de95dc000ed"
+      },
+      {
+        "path_id": "1433078049539324393",
+        "type": "GameObject",
+        "historical_sha256": "24402fea6e6e27484a2b9867e9d5f7d0cef29e0b48e58f91773d145044567ae7",
+        "sha256": "24402fea6e6e27484a2b9867e9d5f7d0cef29e0b48e58f91773d145044567ae7"
+      },
+      {
+        "path_id": "-2650978768569402903",
+        "type": "Transform",
+        "historical_sha256": "7daec1f43122917358e42b136059187339ba7ab54fc9e2a26760b0fe8dcae0c7",
+        "sha256": "7daec1f43122917358e42b136059187339ba7ab54fc9e2a26760b0fe8dcae0c7"
+      },
+      {
+        "path_id": "1491393713211865577",
+        "type": "ParticleSystem",
+        "historical_sha256": "797908341e0bbaa05d8a570f5667acbbdffcd4fec966ee3c43d5e384421bf223",
+        "sha256": "797908341e0bbaa05d8a570f5667acbbdffcd4fec966ee3c43d5e384421bf223"
+      },
+      {
+        "path_id": "9103054277268896233",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "dc3f539170d22369028074e649028782457d52982575b5e8e22f150d4bd51fea",
+        "sha256": "8661f043c058293ee413bb955958ee8d5c3cbff5656fb06ccc4d9f8a35e36b3f"
+      },
+      {
+        "path_id": "-3787785042534237719",
+        "type": "GameObject",
+        "historical_sha256": "f396944aedcc6c0fda5feaab6de87eb74bda60afbd5865544da1a29323605bc3",
+        "sha256": "f396944aedcc6c0fda5feaab6de87eb74bda60afbd5865544da1a29323605bc3"
+      },
+      {
+        "path_id": "-7381213130400171543",
+        "type": "Transform",
+        "historical_sha256": "219ff8895e3677607bd8e87068037b1093e8c04afe14c0be0ad3e1c69b6e6c94",
+        "sha256": "219ff8895e3677607bd8e87068037b1093e8c04afe14c0be0ad3e1c69b6e6c94"
+      },
+      {
+        "path_id": "5561901963290442217",
+        "type": "ParticleSystem",
+        "historical_sha256": "56850a102662423bb05a1a13c842eafb46dcc516ad2e9ebe424ca746b1207941",
+        "sha256": "56850a102662423bb05a1a13c842eafb46dcc516ad2e9ebe424ca746b1207941"
+      },
+      {
+        "path_id": "-861992730012190231",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "1cd182f6f2b4f1060d7162858985c8bce7a7a140160c248f4ed1ba5039557b1b",
+        "sha256": "0b4c34bc3fc953586795d7b66cc79c7801affcf13cec23a2d1a9ba028dfa8319"
+      },
+      {
+        "path_id": "721757834633050601",
+        "type": "GameObject",
+        "historical_sha256": "70f0c1b3b1be010a1d5c38f84d31eb4da7690676b82af479a79c99f17b2f076e",
+        "sha256": "70f0c1b3b1be010a1d5c38f84d31eb4da7690676b82af479a79c99f17b2f076e"
+      },
+      {
+        "path_id": "7082562002650823145",
+        "type": "Transform",
+        "historical_sha256": "a1f7268a8e7a659e82b9e07f3e70b0ce939ff6222072243b47377e9dddade5b8",
+        "sha256": "a1f7268a8e7a659e82b9e07f3e70b0ce939ff6222072243b47377e9dddade5b8"
+      },
+      {
+        "path_id": "8479627196274670057",
+        "type": "MonoBehaviour",
+        "historical_sha256": "6e3a43b2ef8dc4bea9934af77e50678b7f271178ab2b3d607dbec77bd7ac40fa",
+        "sha256": "6e3a43b2ef8dc4bea9934af77e50678b7f271178ab2b3d607dbec77bd7ac40fa"
+      },
+      {
+        "path_id": "-6133082149538334231",
+        "type": "MonoBehaviour",
+        "historical_sha256": "5237fc96c6d880da058ce66f92c219a4f8a53afea0324bd45ca3e05019ed1eb4",
+        "sha256": "5237fc96c6d880da058ce66f92c219a4f8a53afea0324bd45ca3e05019ed1eb4"
+      },
+      {
+        "path_id": "-503844005650400791",
+        "type": "MonoBehaviour",
+        "historical_sha256": "8ec7a3afaafa0b6982d40c2b6de5abd3dc8d85d4ad1c0447ac1439ff14e979a8",
+        "sha256": "8ec7a3afaafa0b6982d40c2b6de5abd3dc8d85d4ad1c0447ac1439ff14e979a8"
+      },
+      {
+        "path_id": "-834485676099929623",
+        "type": "GameObject",
+        "historical_sha256": "16dc42875e34285c519e096b90c30994427ab75cdffdc18be597f6b89c8e412a",
+        "sha256": "16dc42875e34285c519e096b90c30994427ab75cdffdc18be597f6b89c8e412a"
+      },
+      {
+        "path_id": "-626492795306477079",
+        "type": "Transform",
+        "historical_sha256": "ba9a5b84b69cb1388bc5c4e4f604dca2a4e99d7230fb96ce4db2f974ee527f42",
+        "sha256": "ba9a5b84b69cb1388bc5c4e4f604dca2a4e99d7230fb96ce4db2f974ee527f42"
+      },
+      {
+        "path_id": "5802489421923973609",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "218c3318fb56fddad5ed9158ccd2f2dbad40b52f8aabd3ce48a8ea7c885efd01",
+        "sha256": "218c3318fb56fddad5ed9158ccd2f2dbad40b52f8aabd3ce48a8ea7c885efd01"
+      },
+      {
+        "path_id": "-2098026302296000023",
+        "type": "GameObject",
+        "historical_sha256": "c447aae1bb079f36a15937378046d2b7b8ff1d6a249fa69a5e4fdd21570d70ae",
+        "sha256": "c447aae1bb079f36a15937378046d2b7b8ff1d6a249fa69a5e4fdd21570d70ae"
+      },
+      {
+        "path_id": "2581673306425424361",
+        "type": "Transform",
+        "historical_sha256": "44b33ff21acbabe43f4bd2f7928dc5a8f7148477ed008e12fc8d8ccdd09bc9de",
+        "sha256": "44b33ff21acbabe43f4bd2f7928dc5a8f7148477ed008e12fc8d8ccdd09bc9de"
+      },
+      {
+        "path_id": "3762845693502126569",
+        "type": "ParticleSystem",
+        "historical_sha256": "8996aa0c4bdd00bc3150512e8ae22460df535c0bd5948b8c01c821b76d646f14",
+        "sha256": "8996aa0c4bdd00bc3150512e8ae22460df535c0bd5948b8c01c821b76d646f14"
+      },
+      {
+        "path_id": "-387322222789035543",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "e4db0e5900950e727897f1cb58228e701ebc9695458464a0d0408edc576a31be",
+        "sha256": "e4db0e5900950e727897f1cb58228e701ebc9695458464a0d0408edc576a31be"
+      },
+      {
+        "path_id": "-6333966725092640279",
+        "type": "GameObject",
+        "historical_sha256": "659b6b4413ba3bb7b4b53da9a68b736211bf4b724483838f6cb635fd0a4e2a1f",
+        "sha256": "659b6b4413ba3bb7b4b53da9a68b736211bf4b724483838f6cb635fd0a4e2a1f"
+      },
+      {
+        "path_id": "1505525666656319977",
+        "type": "Transform",
+        "historical_sha256": "063f57f175c16b1cf152a755e86685de0d5c72732101a5f8da254187b8dba39e",
+        "sha256": "063f57f175c16b1cf152a755e86685de0d5c72732101a5f8da254187b8dba39e"
+      },
+      {
+        "path_id": "5695767288864537065",
+        "type": "ParticleSystem",
+        "historical_sha256": "582b08eed8a7d7d6b5b79fc7cd65178f696bf2d4d150c28bcb189805b3881c57",
+        "sha256": "582b08eed8a7d7d6b5b79fc7cd65178f696bf2d4d150c28bcb189805b3881c57"
+      },
+      {
+        "path_id": "5944254353499978217",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "4dbd40cf544961a1f5dacc1668752db2621de03ec6acf601e50179d4d67c2d5c",
+        "sha256": "2da43e750a75666800419c8ad1ae7391f80c629f084940280af42ed24aa14e4c"
+      },
+      {
+        "path_id": "2523167787467504105",
+        "type": "GameObject",
+        "historical_sha256": "4c8380a82f2d5d79b95315b0c76ab08a68dcdfef229208d5848efcda712d3d84",
+        "sha256": "4c8380a82f2d5d79b95315b0c76ab08a68dcdfef229208d5848efcda712d3d84"
+      },
+      {
+        "path_id": "7748502133364521449",
+        "type": "Transform",
+        "historical_sha256": "3bee6bc56792da34e004910d468228f2775902a94b55c715f28ce5f8cf67209e",
+        "sha256": "3bee6bc56792da34e004910d468228f2775902a94b55c715f28ce5f8cf67209e"
+      },
+      {
+        "path_id": "-9185104784438232599",
+        "type": "ParticleSystem",
+        "historical_sha256": "d958a83c7287c7b82018c27eb1304db6360e16a117a8f87a926a70d3f439205d",
+        "sha256": "d958a83c7287c7b82018c27eb1304db6360e16a117a8f87a926a70d3f439205d"
+      },
+      {
+        "path_id": "5807730883988453865",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "75dee74b8c5d87569e171e9b4a557be8d21b76006dc95164f2119eb76afaad15",
+        "sha256": "0cf500deb2e4db5e70ea25823df893c74f3a2bbb84b2a678a24d0dbcbf2678ba"
+      },
+      {
+        "path_id": "-113115849991095831",
+        "type": "GameObject",
+        "historical_sha256": "455b4cdf11ea5258b95b3ebb37d806fd89cf5b54e1391da82bca3a9ee0f1abb3",
+        "sha256": "455b4cdf11ea5258b95b3ebb37d806fd89cf5b54e1391da82bca3a9ee0f1abb3"
+      },
+      {
+        "path_id": "-4514603029136508439",
+        "type": "Transform",
+        "historical_sha256": "920c1e5476904a8e912437ae8ac141905327875d20e0cc389bb6588fc6f5862a",
+        "sha256": "920c1e5476904a8e912437ae8ac141905327875d20e0cc389bb6588fc6f5862a"
+      },
+      {
+        "path_id": "-4129043363642115607",
+        "type": "ParticleSystem",
+        "historical_sha256": "e787f8969ee97163519333b42313432d8a22a30555d8196bb69083a7ecc8f0e9",
+        "sha256": "e787f8969ee97163519333b42313432d8a22a30555d8196bb69083a7ecc8f0e9"
+      },
+      {
+        "path_id": "7462336446938839529",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "8a32d078ad0ae3ac3d475fd30e0b8ac4b9d7fe48f65cbefb0a3cb57e29df6cb5",
+        "sha256": "8a32d078ad0ae3ac3d475fd30e0b8ac4b9d7fe48f65cbefb0a3cb57e29df6cb5"
+      },
+      {
+        "path_id": "5581448572798269929",
+        "type": "GameObject",
+        "historical_sha256": "1ad4c81724e8f24c8f6a642b7349d2d319afa10820f5fd5be71e20fa59ffa1a5",
+        "sha256": "1ad4c81724e8f24c8f6a642b7349d2d319afa10820f5fd5be71e20fa59ffa1a5"
+      },
+      {
+        "path_id": "-4547749912688231959",
+        "type": "Transform",
+        "historical_sha256": "e2d573331ed56fd03c2e5b042da2886c8efb7f17d0ee461b6bb81a2e1c10a1da",
+        "sha256": "e2d573331ed56fd03c2e5b042da2886c8efb7f17d0ee461b6bb81a2e1c10a1da"
+      },
+      {
+        "path_id": "8008419327013583337",
+        "type": "ParticleSystem",
+        "historical_sha256": "e5d685b171ee25915b2f7f62a72e10df70f7fa434d25af7e946973bdfd88adc9",
+        "sha256": "e5d685b171ee25915b2f7f62a72e10df70f7fa434d25af7e946973bdfd88adc9"
+      },
+      {
+        "path_id": "-7586518468834461207",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "be774f6851be6eefe0d094458cf672c79711d2c89b8778c4eea9ed83a0ba5688",
+        "sha256": "fe33d9b37b4b5e61e3feb26880785fe0e3348bca137d13076df4780423da4f28"
+      },
+      {
+        "path_id": "3887135823352068585",
+        "type": "GameObject",
+        "historical_sha256": "79136033739ddd7fc071fe77e6531ab2f8106cb785e861f632374703eaff6682",
+        "sha256": "79136033739ddd7fc071fe77e6531ab2f8106cb785e861f632374703eaff6682"
+      },
+      {
+        "path_id": "-2257884865987053079",
+        "type": "Transform",
+        "historical_sha256": "30b0cb0f23a2daa3c646a18b01d44e33642b12e19ab5ef07bda15d5b15743463",
+        "sha256": "30b0cb0f23a2daa3c646a18b01d44e33642b12e19ab5ef07bda15d5b15743463"
+      },
+      {
+        "path_id": "-4738839557405050391",
+        "type": "ParticleSystem",
+        "historical_sha256": "eebe5a3a3c30349afe48df6ecfc1f4fd82170f952c2e15a91079abba1a22410a",
+        "sha256": "eebe5a3a3c30349afe48df6ecfc1f4fd82170f952c2e15a91079abba1a22410a"
+      },
+      {
+        "path_id": "4085368406754753001",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "e87cddf4b672c329f449d93b2d318bc75901aec8b6f9837b280549140e591e7f",
+        "sha256": "ccfc22bd3984d294b1c282fa62cd68484c6b94f76c56875379f4c62c2c80c5ef"
+      },
+      {
+        "path_id": "-4872233116541814295",
+        "type": "GameObject",
+        "historical_sha256": "dee6890b6c089e1991458d93b538c1458dca5a1c06e923b86c9e08a67511d84d",
+        "sha256": "dee6890b6c089e1991458d93b538c1458dca5a1c06e923b86c9e08a67511d84d"
+      },
+      {
+        "path_id": "1671367939409345001",
+        "type": "Transform",
+        "historical_sha256": "233b1053be40ccce3ba2215f41b9d3dca00e93410dcc726682bdd82eab2f3865",
+        "sha256": "233b1053be40ccce3ba2215f41b9d3dca00e93410dcc726682bdd82eab2f3865"
+      },
+      {
+        "path_id": "1916524392662006249",
+        "type": "ParticleSystem",
+        "historical_sha256": "1e2d0e4eba61e75394c3db32e8b989c21165e4ad316f4e476f25180d604788cb",
+        "sha256": "1e2d0e4eba61e75394c3db32e8b989c21165e4ad316f4e476f25180d604788cb"
+      },
+      {
+        "path_id": "3377714936640141801",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "f82a2262e5f5e5477c6d5578be817d80e1421c55142e932368c11084c085166d",
+        "sha256": "f82a2262e5f5e5477c6d5578be817d80e1421c55142e932368c11084c085166d"
+      },
+      {
+        "path_id": "4094188610438003177",
+        "type": "GameObject",
+        "historical_sha256": "cd0f8d87220581a5930653d5c58c0b42b5d1bb436467ef3d0af51a0045e8ac85",
+        "sha256": "cd0f8d87220581a5930653d5c58c0b42b5d1bb436467ef3d0af51a0045e8ac85"
+      },
+      {
+        "path_id": "594775918107064809",
+        "type": "Transform",
+        "historical_sha256": "f9133cf9987c6cb860de0166f6cbbb8295147c3fa8c18e11c79e2a62e75ca363",
+        "sha256": "f9133cf9987c6cb860de0166f6cbbb8295147c3fa8c18e11c79e2a62e75ca363"
+      },
+      {
+        "path_id": "413854104008227305",
+        "type": "ParticleSystem",
+        "historical_sha256": "b40036e47f45519fb13119f4c612db19599392220d0d188e962b25baaeef40fc",
+        "sha256": "b40036e47f45519fb13119f4c612db19599392220d0d188e962b25baaeef40fc"
+      },
+      {
+        "path_id": "6316415800707873257",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "0db26ee8372432abaf33bb7342b28e2915ad14c622cfaed40b68cf86181c675b",
+        "sha256": "e0777f6a17f76d2e665a25ae9e12bb89a37fa08b7d643e804992669536e67bb4"
+      },
+      {
+        "path_id": "4357902316848445929",
+        "type": "GameObject",
+        "historical_sha256": "4489e21de48de2880cc522633394042f700e59b1b74e3192936c0d09b6ac0ff0",
+        "sha256": "4489e21de48de2880cc522633394042f700e59b1b74e3192936c0d09b6ac0ff0"
+      },
+      {
+        "path_id": "3705268399260137961",
+        "type": "Transform",
+        "historical_sha256": "65c5233faf5f4e63d492aecd3fef9ac0c40ce78561ae664ba0a6f408af561314",
+        "sha256": "65c5233faf5f4e63d492aecd3fef9ac0c40ce78561ae664ba0a6f408af561314"
+      },
+      {
+        "path_id": "3927558071717886441",
+        "type": "ParticleSystem",
+        "historical_sha256": "57851383764a8caa049667aefc50c93b324d3ad0d8f6a9d45601015f4269d880",
+        "sha256": "57851383764a8caa049667aefc50c93b324d3ad0d8f6a9d45601015f4269d880"
+      },
+      {
+        "path_id": "-2704724059473806871",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "65496a0896a2322c2b24cdd5235d07d06e3827a74e8668085ef97e9bd01ae7be",
+        "sha256": "b24e5070c727eb33c639d157f19f5b8b69341cac399c884ed5e49a7d57dae201"
+      },
+      {
+        "path_id": "-8105960453858100759",
+        "type": "GameObject",
+        "historical_sha256": "bc810a6d6dcdfbea1dd9dd9c7033bd2d0f04d66e8820c73fec56812cf2659d19",
+        "sha256": "bc810a6d6dcdfbea1dd9dd9c7033bd2d0f04d66e8820c73fec56812cf2659d19"
+      },
+      {
+        "path_id": "-4605196782292010519",
+        "type": "Transform",
+        "historical_sha256": "ae41e952f01cbc74d09b15ee42d0057d0bd80cb3d3865ecca6f25708b5ef409b",
+        "sha256": "ae41e952f01cbc74d09b15ee42d0057d0bd80cb3d3865ecca6f25708b5ef409b"
+      },
+      {
+        "path_id": "-1673342052505060887",
+        "type": "ParticleSystem",
+        "historical_sha256": "cbbcb5e534a3ea99dd438eb7681bc5bf86d6a99a947f00547a3386620305221f",
+        "sha256": "cbbcb5e534a3ea99dd438eb7681bc5bf86d6a99a947f00547a3386620305221f"
+      },
+      {
+        "path_id": "2998889991104854505",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "d0e916d28c70509014e438bfcdd1e90057102797ae545a6a3710429e8c0faec3",
+        "sha256": "0abe36d8e75438f698529725b8a846deb2e5f9b0eabc5db74582098e69b1352f"
+      },
+      {
+        "path_id": "-3705711909831083543",
+        "type": "GameObject",
+        "historical_sha256": "9bb763739d91072f94f835265fc05c495c406e59c3b4979181787ba6ff0d266f",
+        "sha256": "9bb763739d91072f94f835265fc05c495c406e59c3b4979181787ba6ff0d266f"
+      },
+      {
+        "path_id": "-6199658520481596951",
+        "type": "Transform",
+        "historical_sha256": "9c99d407e4a5caff919bd30447f1b9b832315c205aa735f6eceef3817cdaee74",
+        "sha256": "9c99d407e4a5caff919bd30447f1b9b832315c205aa735f6eceef3817cdaee74"
+      },
+      {
+        "path_id": "1931887241244015081",
+        "type": "ParticleSystem",
+        "historical_sha256": "dbf3c2b19c6c2056cc9950de0a798fc550aa69bc21c358a38185bc9082950625",
+        "sha256": "dbf3c2b19c6c2056cc9950de0a798fc550aa69bc21c358a38185bc9082950625"
+      },
+      {
+        "path_id": "7695101286421658089",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "8541e9f9efbaec8ede2b9bfb3ff569848af56fa790d1cb3f26c1c19b8b0845e4",
+        "sha256": "8541e9f9efbaec8ede2b9bfb3ff569848af56fa790d1cb3f26c1c19b8b0845e4"
+      },
+      {
+        "path_id": "1910860179083852265",
+        "type": "GameObject",
+        "historical_sha256": "59a042f14df11318eaf46796774409ac00480c04689070a16da52023c793a580",
+        "sha256": "59a042f14df11318eaf46796774409ac00480c04689070a16da52023c793a580"
+      },
+      {
+        "path_id": "57495138867050985",
+        "type": "Transform",
+        "historical_sha256": "3b731cc485104bf653c1bc918bb54215fbd43dc5c133d25cf0735a2ea0fb0b57",
+        "sha256": "3b731cc485104bf653c1bc918bb54215fbd43dc5c133d25cf0735a2ea0fb0b57"
+      },
+      {
+        "path_id": "-3078104945627792919",
+        "type": "ParticleSystem",
+        "historical_sha256": "26e9d724cc2bfa6937f2829a2fbe3447f773b6911f35069b5acfefb0cf962126",
+        "sha256": "26e9d724cc2bfa6937f2829a2fbe3447f773b6911f35069b5acfefb0cf962126"
+      },
+      {
+        "path_id": "-3256098544580658711",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "fb30f7a8df28d4b311aa495752591a11af8f700b5659f09af739b7cdf029f103",
+        "sha256": "cacce7ad9ef258b2323a534d0fcfb15875ea82b134c96158a21748784f76261d"
+      },
+      {
+        "path_id": "6548154838101228009",
+        "type": "GameObject",
+        "historical_sha256": "4a982571789e3bedc997d7336863a49647b0e45a326a0b55b53156ff1e81e160",
+        "sha256": "4a982571789e3bedc997d7336863a49647b0e45a326a0b55b53156ff1e81e160"
+      },
+      {
+        "path_id": "-4052663369529198103",
+        "type": "Transform",
+        "historical_sha256": "b2edafebb0e8291bf0252f42b0268f0d2f3fbf4d1c598b844afc17169d1813f0",
+        "sha256": "b2edafebb0e8291bf0252f42b0268f0d2f3fbf4d1c598b844afc17169d1813f0"
+      },
+      {
+        "path_id": "-5983045024521815575",
+        "type": "ParticleSystem",
+        "historical_sha256": "72ed578972bcac6daccca3adbbff8e9873ed8a2d256e998c38bfffb5c35cafbe",
+        "sha256": "72ed578972bcac6daccca3adbbff8e9873ed8a2d256e998c38bfffb5c35cafbe"
+      },
+      {
+        "path_id": "881117067599182313",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "f063454888ef4a2d5ff814b1a101e2ce14805bef952a3378dac1ca4ece9e850e",
+        "sha256": "a6d42a6813b99057fea858d74e291f87de7d584f766782b7fad7f04117743251"
+      },
+      {
+        "path_id": "-7229668842052748823",
+        "type": "GameObject",
+        "historical_sha256": "2fe84835333fff500d9a7a63c204462b0dbe54446e50e931baf28ed863a94a06",
+        "sha256": "2fe84835333fff500d9a7a63c204462b0dbe54446e50e931baf28ed863a94a06"
+      },
+      {
+        "path_id": "-5343781417854273047",
+        "type": "Transform",
+        "historical_sha256": "dc5f5831d0d55a14aca0f036ea2e37ac9e86d7d0e728537e0f0d255f15f09723",
+        "sha256": "dc5f5831d0d55a14aca0f036ea2e37ac9e86d7d0e728537e0f0d255f15f09723"
+      },
+      {
+        "path_id": "-8508116562455463447",
+        "type": "ParticleSystem",
+        "historical_sha256": "ee7a1aa431c9d6ab40d838866d10a94e5360d83705bc18cbd793fae4a505e8f5",
+        "sha256": "ee7a1aa431c9d6ab40d838866d10a94e5360d83705bc18cbd793fae4a505e8f5"
+      },
+      {
+        "path_id": "4638805116225419753",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "bfe55b6259b0be092cb6d8f91f25e8a17d351da9e3bf6e2f3a6d84378d519a1b",
+        "sha256": "893c42ce9a10bbf0efa7750b7eeb5fec35e19771b0bed4ccc87c568f51161325"
+      },
+      {
+        "path_id": "4191391163805825513",
+        "type": "GameObject",
+        "historical_sha256": "a64f6585dbabb121ba1ac132ffa118a3a2b4263d5e0ac38455b8034cf2d4483d",
+        "sha256": "a64f6585dbabb121ba1ac132ffa118a3a2b4263d5e0ac38455b8034cf2d4483d"
+      },
+      {
+        "path_id": "-8696970455599711767",
+        "type": "Transform",
+        "historical_sha256": "74303c449832e91590dac4da78820fad80c9cb63d291409e331384afe74ce55a",
+        "sha256": "74303c449832e91590dac4da78820fad80c9cb63d291409e331384afe74ce55a"
+      },
+      {
+        "path_id": "7652512384316439017",
+        "type": "ParticleSystem",
+        "historical_sha256": "5524535f3394c3880dbc686f1c248aecea80ef8d5ee9938086a8139c4ca54058",
+        "sha256": "5524535f3394c3880dbc686f1c248aecea80ef8d5ee9938086a8139c4ca54058"
+      },
+      {
+        "path_id": "-5522001558845752855",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "c8e0138478a7a01f17e54d229a65a1be9b933b4528df6130529cc42ddcf6fd5d",
+        "sha256": "409d6ece823476dc331d6a45eedc5293ecfbc0ed5f97afb1839623990df0a18d"
+      },
+      {
+        "path_id": "7526123157634775529",
+        "type": "GameObject",
+        "historical_sha256": "97dbe2b13db85e8794b2f74f4f62f99e730da06da925cb2205d7ab11b7473003",
+        "sha256": "97dbe2b13db85e8794b2f74f4f62f99e730da06da925cb2205d7ab11b7473003"
+      },
+      {
+        "path_id": "-4486857827761292823",
+        "type": "Transform",
+        "historical_sha256": "9e7b58cee7fecf3911855400ff9e2a92a9a21406ce5c131a9177da9287a7cc28",
+        "sha256": "9e7b58cee7fecf3911855400ff9e2a92a9a21406ce5c131a9177da9287a7cc28"
+      },
+      {
+        "path_id": "7911221351850408425",
+        "type": "ParticleSystem",
+        "historical_sha256": "2d1d396ea5b5449fb83394a8025f4131b1acdcc36f034f3473863e37190b70be",
+        "sha256": "2d1d396ea5b5449fb83394a8025f4131b1acdcc36f034f3473863e37190b70be"
+      },
+      {
+        "path_id": "-4203100972292933143",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "300b4000f66532d6ef0fb6cefaae56f589dd2cd4d6e7f56dfde0a207018ff914",
+        "sha256": "ef1e5ac0ab0a79e1816c20de03c4f624d89d6fc89bfac6c2c5a36fb95095dc04"
+      },
+      {
+        "path_id": "2464415744802191849",
+        "type": "GameObject",
+        "historical_sha256": "627b2e8eba1810d1c4ccb48e1201d157748204a0ed0dc78b0fe72de5354df2f3",
+        "sha256": "627b2e8eba1810d1c4ccb48e1201d157748204a0ed0dc78b0fe72de5354df2f3"
+      },
+      {
+        "path_id": "-2043370776042309143",
+        "type": "Transform",
+        "historical_sha256": "68034d39a3912acc163dcaea3e47f78f08a88ea28c99105aa3399f70da85895a",
+        "sha256": "68034d39a3912acc163dcaea3e47f78f08a88ea28c99105aa3399f70da85895a"
+      },
+      {
+        "path_id": "5649241586965641705",
+        "type": "ParticleSystem",
+        "historical_sha256": "153318d4fa5bf2f479c44f7358b974702548491b2d1dc47f800a6b8d47fafe80",
+        "sha256": "153318d4fa5bf2f479c44f7358b974702548491b2d1dc47f800a6b8d47fafe80"
+      },
+      {
+        "path_id": "8848128572767500777",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "a7fad876228e0fb1af43241f2cddb9c400c1781c8685309fc3ee05d965b71f0b",
+        "sha256": "d7494a0cd2392e53b064d3a9d31f2503342f9bb8f6294434b8c805779add8541"
+      },
+      {
+        "path_id": "7396627020015172073",
+        "type": "GameObject",
+        "historical_sha256": "3904b03af1a3f74a51462488872d09240e7bc93c7510da552f7d2b93835838ee",
+        "sha256": "3904b03af1a3f74a51462488872d09240e7bc93c7510da552f7d2b93835838ee"
+      },
+      {
+        "path_id": "-8301571927332128279",
+        "type": "Transform",
+        "historical_sha256": "740e4cb51b2f753941f603fea071d84da9d6c5b41e9ec6d13356a8f86edd543e",
+        "sha256": "740e4cb51b2f753941f603fea071d84da9d6c5b41e9ec6d13356a8f86edd543e"
+      },
+      {
+        "path_id": "1827977225268918761",
+        "type": "ParticleSystem",
+        "historical_sha256": "daf93faaddf82233bad9a7f71fa6f74f8c10a8dd81d47205b198f14972854c4b",
+        "sha256": "daf93faaddf82233bad9a7f71fa6f74f8c10a8dd81d47205b198f14972854c4b"
+      },
+      {
+        "path_id": "1161041054183946729",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "6d0c3b8d92c57e23d34f91ee2eeb38537b2a69b767f50b3f70f3c263ac56a842",
+        "sha256": "6d0c3b8d92c57e23d34f91ee2eeb38537b2a69b767f50b3f70f3c263ac56a842"
+      },
+      {
+        "path_id": "2691331761479055849",
+        "type": "GameObject",
+        "historical_sha256": "f98c0ff0c454a66f1a2d9198b05032389f31cf65b69865d8096f18736114c8b7",
+        "sha256": "f98c0ff0c454a66f1a2d9198b05032389f31cf65b69865d8096f18736114c8b7"
+      },
+      {
+        "path_id": "8885682427954690537",
+        "type": "Transform",
+        "historical_sha256": "95dc821a2418700ff5df8b17f48034082e2169017c3012608ecc151981cf6407",
+        "sha256": "95dc821a2418700ff5df8b17f48034082e2169017c3012608ecc151981cf6407"
+      },
+      {
+        "path_id": "-189076569255544343",
+        "type": "ParticleSystem",
+        "historical_sha256": "c5ee67eaff5db866f7c7335bd5046e8e4296ab3326d971abcb22b6ac098f8558",
+        "sha256": "c5ee67eaff5db866f7c7335bd5046e8e4296ab3326d971abcb22b6ac098f8558"
+      },
+      {
+        "path_id": "1728103530068867561",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "dd2cec8505ae9b93e841e666d14faae0aa8a6d6c36d83d6daa1ac2a98776837f",
+        "sha256": "aec8f8007dd9031b5bd82a695856336422926c348d1254ad8b92d6da36b3fb7f"
+      },
+      {
+        "path_id": "7295284065903344105",
+        "type": "GameObject",
+        "historical_sha256": "eb636b6f623ae465c1ccfab2646fa53ed6c80f0063b69c8c637d00daed05ae3b",
+        "sha256": "eb636b6f623ae465c1ccfab2646fa53ed6c80f0063b69c8c637d00daed05ae3b"
+      },
+      {
+        "path_id": "-5888507545996592663",
+        "type": "Transform",
+        "historical_sha256": "78d92ddf15ca8e185da8b5b49902f9e1c2e98898b9fb9737128248467d56be3e",
+        "sha256": "78d92ddf15ca8e185da8b5b49902f9e1c2e98898b9fb9737128248467d56be3e"
+      },
+      {
+        "path_id": "-1353990006649554455",
+        "type": "ParticleSystem",
+        "historical_sha256": "1d9a5d7edfc2e74a288e8cc808126b18c2687c8bc435a0c24600697a2f2faf22",
+        "sha256": "1d9a5d7edfc2e74a288e8cc808126b18c2687c8bc435a0c24600697a2f2faf22"
+      },
+      {
+        "path_id": "7706084726472014313",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "6d7d33d41f5e29e9f6c4cf834317d16b620ac0fa407b7d9a1e25b1d1d6dfac4a",
+        "sha256": "6c24e8bb392c0352de18ff9637847977fc7db67bfa0d983baeddda24f5dff49e"
+      },
+      {
+        "path_id": "-6861800851303663127",
+        "type": "GameObject",
+        "historical_sha256": "3dedea318e58f39e3468600aa6fb169c3e14c498301d630e892ae36c58d3ff4f",
+        "sha256": "3dedea318e58f39e3468600aa6fb169c3e14c498301d630e892ae36c58d3ff4f"
+      },
+      {
+        "path_id": "6877859507885996521",
+        "type": "Transform",
+        "historical_sha256": "49da335ebae80a5e1c5f53401cbf0baa07191f0e3d85d49ea41b4aabcb2927b0",
+        "sha256": "49da335ebae80a5e1c5f53401cbf0baa07191f0e3d85d49ea41b4aabcb2927b0"
+      },
+      {
+        "path_id": "4840980283096725993",
+        "type": "ParticleSystem",
+        "historical_sha256": "09f8b15e56ba5757fb384385d5d2089dbabf7668aec613a34fe2718ddc48b1f7",
+        "sha256": "09f8b15e56ba5757fb384385d5d2089dbabf7668aec613a34fe2718ddc48b1f7"
+      },
+      {
+        "path_id": "-8115573260340397591",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "83a6790c220f7f972bfc6c7a59effb8618ce3f3755efa27a5d8f6abfc99d2d39",
+        "sha256": "83a6790c220f7f972bfc6c7a59effb8618ce3f3755efa27a5d8f6abfc99d2d39"
+      },
+      {
+        "path_id": "-126438845798123031",
+        "type": "GameObject",
+        "historical_sha256": "a07f6692f381ed7e6bb46a1f0400182ab669099e9b12433e1a1646f99ec6e367",
+        "sha256": "a07f6692f381ed7e6bb46a1f0400182ab669099e9b12433e1a1646f99ec6e367"
+      },
+      {
+        "path_id": "3560941798888274409",
+        "type": "Transform",
+        "historical_sha256": "ba421349887ef390662283b92989ac302be52af1e91aff1466e629d53ac14b2e",
+        "sha256": "ba421349887ef390662283b92989ac302be52af1e91aff1466e629d53ac14b2e"
+      },
+      {
+        "path_id": "3848810569405004265",
+        "type": "ParticleSystem",
+        "historical_sha256": "eeee1b160531f5552ef23e5dea0400fdea4ce2781bae230582adb2dd050060c6",
+        "sha256": "eeee1b160531f5552ef23e5dea0400fdea4ce2781bae230582adb2dd050060c6"
+      },
+      {
+        "path_id": "7575644715987532265",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "ea3b6d5b40b369f25b40b36f1bfd69a160805dd51f0adec6e9c79be666b054cf",
+        "sha256": "ea3b6d5b40b369f25b40b36f1bfd69a160805dd51f0adec6e9c79be666b054cf"
+      },
+      {
+        "path_id": "-5192014562660288023",
+        "type": "GameObject",
+        "historical_sha256": "dbce70fe1e8464a75491f4b59daa53e48da655d60ca4c0b8cdfaa285a7be602b",
+        "sha256": "dbce70fe1e8464a75491f4b59daa53e48da655d60ca4c0b8cdfaa285a7be602b"
+      },
+      {
+        "path_id": "1009910970395228649",
+        "type": "Transform",
+        "historical_sha256": "ac3a86a9cfe04db0d9fce95b27b994e4e8ea1c21160a7e05165d58e50410a4e4",
+        "sha256": "ac3a86a9cfe04db0d9fce95b27b994e4e8ea1c21160a7e05165d58e50410a4e4"
+      },
+      {
+        "path_id": "-5719571322809583127",
+        "type": "ParticleSystem",
+        "historical_sha256": "3bb0215143b7ae77eef629f20ac0bf7be379676204b3fabc5eac3f860afc0b3a",
+        "sha256": "3bb0215143b7ae77eef629f20ac0bf7be379676204b3fabc5eac3f860afc0b3a"
+      },
+      {
+        "path_id": "-6979989825748829719",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "a30a8c1ab35b4650c240d1e66f41811577fca88aab1177a213551ec711d03420",
+        "sha256": "f77984e511d858304f7619f7b0b78b0072fed63cfba6407d8074ebc8b5500168"
+      },
+      {
+        "path_id": "8267300994364439017",
+        "type": "GameObject",
+        "historical_sha256": "665bd38aaf9bb4b8c00a697119759c3b77ab254f0397ce2a8d4ff5588b5fcdda",
+        "sha256": "665bd38aaf9bb4b8c00a697119759c3b77ab254f0397ce2a8d4ff5588b5fcdda"
+      },
+      {
+        "path_id": "-4871021449379939863",
+        "type": "Transform",
+        "historical_sha256": "af90391b9c6e5b97f9802b34e9d649aa82ba3c2f5301ee2ef823d5eccaf0ab02",
+        "sha256": "af90391b9c6e5b97f9802b34e9d649aa82ba3c2f5301ee2ef823d5eccaf0ab02"
+      },
+      {
+        "path_id": "-3282650658146256407",
+        "type": "ParticleSystem",
+        "historical_sha256": "ffcf8cd01179da49f0279e08ac55f5285eaed069198f7fccdf7e169e00c87501",
+        "sha256": "ffcf8cd01179da49f0279e08ac55f5285eaed069198f7fccdf7e169e00c87501"
+      },
+      {
+        "path_id": "3854886247362034153",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "025f8e8a3ebb25e3a5d27c2f9bf99a661d11da4ff9e9a39d88fdfcab1ff76b31",
+        "sha256": "98bbe038ada6040a68e8a640435a93f373a7ffd4e858db2641c70272a83539d8"
+      },
+      {
+        "path_id": "-5386780407450404375",
+        "type": "GameObject",
+        "historical_sha256": "357a228ede80d9f99e8bf1226d54935be3206efdef9fe87da432f9d4d38e6c6c",
+        "sha256": "357a228ede80d9f99e8bf1226d54935be3206efdef9fe87da432f9d4d38e6c6c"
+      },
+      {
+        "path_id": "3753148877378189801",
+        "type": "Transform",
+        "historical_sha256": "d9bc80f18ae380917fce3b2052ec85fa71b2fda2ba58f07c79e6e732566e8fa1",
+        "sha256": "d9bc80f18ae380917fce3b2052ec85fa71b2fda2ba58f07c79e6e732566e8fa1"
+      },
+      {
+        "path_id": "8719909091520903657",
+        "type": "MonoBehaviour",
+        "historical_sha256": "a7dc386c7e1f707681ce98e78df660d70ad213e24dedbd90f1c086bb8069337d",
+        "sha256": "a7dc386c7e1f707681ce98e78df660d70ad213e24dedbd90f1c086bb8069337d"
+      },
+      {
+        "path_id": "1802124101884279273",
+        "type": "MonoBehaviour",
+        "historical_sha256": "9318f98130e6ebf0be7bddb8a856c8686257dfd8a53e418662a2e96779670bfd",
+        "sha256": "9318f98130e6ebf0be7bddb8a856c8686257dfd8a53e418662a2e96779670bfd"
+      },
+      {
+        "path_id": "-3239369190249104919",
+        "type": "MonoBehaviour",
+        "historical_sha256": "484f124ad945350ce6f09291a703793325872b57a20277dd5d877ec2c3daceff",
+        "sha256": "484f124ad945350ce6f09291a703793325872b57a20277dd5d877ec2c3daceff"
+      },
+      {
+        "path_id": "9199742510472460777",
+        "type": "GameObject",
+        "historical_sha256": "bb402bc1d863e94dfbc0a8e8f2f1e24864160ab2f4f6edcd2297b9039ae37933",
+        "sha256": "bb402bc1d863e94dfbc0a8e8f2f1e24864160ab2f4f6edcd2297b9039ae37933"
+      },
+      {
+        "path_id": "2399179319959910889",
+        "type": "Transform",
+        "historical_sha256": "1f07ee0a5130674e0511443805aca57a7afc9a17f93b6c47bfcd909ed7dd1db9",
+        "sha256": "1f07ee0a5130674e0511443805aca57a7afc9a17f93b6c47bfcd909ed7dd1db9"
+      },
+      {
+        "path_id": "2522206960403839465",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "ab975dc61611a4a1315f3b1260516a0952387759468aa21daaae92fcf6c71c42",
+        "sha256": "ab975dc61611a4a1315f3b1260516a0952387759468aa21daaae92fcf6c71c42"
+      },
+      {
+        "path_id": "-7558292426535699991",
+        "type": "GameObject",
+        "historical_sha256": "a18943a8c85a00a5ef01ef6cf3c0d8ad4951447fdac487e9a1bc901ff328648c",
+        "sha256": "a18943a8c85a00a5ef01ef6cf3c0d8ad4951447fdac487e9a1bc901ff328648c"
+      },
+      {
+        "path_id": "4449620046333245929",
+        "type": "Transform",
+        "historical_sha256": "08764933838a08d20553c4ab0441c3052fedd0a89378f2982af77c131270b12c",
+        "sha256": "08764933838a08d20553c4ab0441c3052fedd0a89378f2982af77c131270b12c"
+      },
+      {
+        "path_id": "-7400678642961384983",
+        "type": "ParticleSystem",
+        "historical_sha256": "9e9fc3be72ce989a0aae6270ea9831c8db079172e597d0103429d134e4e44e86",
+        "sha256": "9e9fc3be72ce989a0aae6270ea9831c8db079172e597d0103429d134e4e44e86"
+      },
+      {
+        "path_id": "-7228627587463153175",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "9aa0049e58e338a489b10ef30731dae726182cdd52ccd65f5cecd328084f78e4",
+        "sha256": "b563dde6705a4310be14ad819798f5df4e4cbc891a245fc62089767334d67443"
+      },
+      {
+        "path_id": "4933168697946110441",
+        "type": "GameObject",
+        "historical_sha256": "7bece426014aba02a0b5a8bb8a45e2642da34c5425ee34e19a7970d9c81820ab",
+        "sha256": "7bece426014aba02a0b5a8bb8a45e2642da34c5425ee34e19a7970d9c81820ab"
+      },
+      {
+        "path_id": "-1162065985204815383",
+        "type": "Transform",
+        "historical_sha256": "765b777d3cca51121a0b144fa7ce32236a90a75a9139e08b7fab3f43abf4f0de",
+        "sha256": "765b777d3cca51121a0b144fa7ce32236a90a75a9139e08b7fab3f43abf4f0de"
+      },
+      {
+        "path_id": "4359366580582513129",
+        "type": "ParticleSystem",
+        "historical_sha256": "175bcbc1594324f9bd38891e8a8b04f04f389bf3188c6abd275653236c4f17b0",
+        "sha256": "175bcbc1594324f9bd38891e8a8b04f04f389bf3188c6abd275653236c4f17b0"
+      },
+      {
+        "path_id": "2483730411340528105",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "b6a06b7b4cef7cdd11d55789e6c19f2fc60bebda605dc81c5bba62d3e6f303c4",
+        "sha256": "b6a06b7b4cef7cdd11d55789e6c19f2fc60bebda605dc81c5bba62d3e6f303c4"
+      },
+      {
+        "path_id": "-344198433709590039",
+        "type": "GameObject",
+        "historical_sha256": "4b46fce3413f22c971bc6c2b238d01f9bc4c3aa5aa17d5dd61aa49292670bca9",
+        "sha256": "4b46fce3413f22c971bc6c2b238d01f9bc4c3aa5aa17d5dd61aa49292670bca9"
+      },
+      {
+        "path_id": "8142486655778912745",
+        "type": "Transform",
+        "historical_sha256": "694ab9742f60da389dc7d8249059e5c0b9aff252ada9e07f32aa282ea7c903e9",
+        "sha256": "694ab9742f60da389dc7d8249059e5c0b9aff252ada9e07f32aa282ea7c903e9"
+      },
+      {
+        "path_id": "-2855689578240312855",
+        "type": "ParticleSystem",
+        "historical_sha256": "ff7eada7cb863d579c675884675697c59921910768303d1f3b8e1dd62c25e2ca",
+        "sha256": "ff7eada7cb863d579c675884675697c59921910768303d1f3b8e1dd62c25e2ca"
+      },
+      {
+        "path_id": "-5593870152699250199",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "201011196a46a682d0bf4e93a2e7eb2565ab8a7da113abab6a95bd7d04215707",
+        "sha256": "df5a3c7688da0f738ae217cf8358debb3dc99ef356271cfa47a3f005d468561f"
+      },
+      {
+        "path_id": "-8089798986991437335",
+        "type": "GameObject",
+        "historical_sha256": "d3deb52c51e2cd2bee65776d6f12a84f29829c9869be961fc565f18fed095565",
+        "sha256": "d3deb52c51e2cd2bee65776d6f12a84f29829c9869be961fc565f18fed095565"
+      },
+      {
+        "path_id": "1447868948977711593",
+        "type": "Transform",
+        "historical_sha256": "471f103acacc93499a8ff050ff08163dc2184f1c6b754c3ec9a8400a86b78bc7",
+        "sha256": "471f103acacc93499a8ff050ff08163dc2184f1c6b754c3ec9a8400a86b78bc7"
+      },
+      {
+        "path_id": "-1315373115722728983",
+        "type": "ParticleSystem",
+        "historical_sha256": "2136f3890cf639cc65ad803fb4eb2b5531d9cd84e8ae948c76ccbfe7f9ca2760",
+        "sha256": "2136f3890cf639cc65ad803fb4eb2b5531d9cd84e8ae948c76ccbfe7f9ca2760"
+      },
+      {
+        "path_id": "2202588821447670249",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "5aa016d11b2689e656e72a059598ad390325352cb0db710eb9c11349f4960382",
+        "sha256": "5aa016d11b2689e656e72a059598ad390325352cb0db710eb9c11349f4960382"
+      },
+      {
+        "path_id": "-6045318915615655447",
+        "type": "GameObject",
+        "historical_sha256": "c0c2c8ac165c352ba973ef80fa156dfd9c318b0ae3947f0b0cc7c84ea0dd312a",
+        "sha256": "c0c2c8ac165c352ba973ef80fa156dfd9c318b0ae3947f0b0cc7c84ea0dd312a"
+      },
+      {
+        "path_id": "2267070838855989737",
+        "type": "Transform",
+        "historical_sha256": "fca87b9f02307e70a2e98b116d43f166f3ba88179bd0c4abaa0bb579795d1922",
+        "sha256": "fca87b9f02307e70a2e98b116d43f166f3ba88179bd0c4abaa0bb579795d1922"
+      },
+      {
+        "path_id": "-2854846434956314135",
+        "type": "ParticleSystem",
+        "historical_sha256": "970b15977cc5c092310a873d8e637299386f47c2265d84ec1a809b7d6929772f",
+        "sha256": "970b15977cc5c092310a873d8e637299386f47c2265d84ec1a809b7d6929772f"
+      },
+      {
+        "path_id": "-4170061095387104791",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "b2d4d4c0273df5475a014b55baa678e15cc5eaa71cf2a88a4ae4f0d734ef4080",
+        "sha256": "4eda2bacca01c7b0cf042c18e923d7815945d2bf33b111867d0f88bb67a3680c"
+      },
+      {
+        "path_id": "3319480281652165097",
+        "type": "GameObject",
+        "historical_sha256": "283206fb02f948bae60b14d74bfa3609dab8b8c99e726c6c2f5109b9aaa5c4a1",
+        "sha256": "283206fb02f948bae60b14d74bfa3609dab8b8c99e726c6c2f5109b9aaa5c4a1"
+      },
+      {
+        "path_id": "-6659490591833097751",
+        "type": "Transform",
+        "historical_sha256": "637108bf90984f2e5d91a7602d623dce42938a475e50f3e3c85249ea80d1c328",
+        "sha256": "637108bf90984f2e5d91a7602d623dce42938a475e50f3e3c85249ea80d1c328"
+      },
+      {
+        "path_id": "756760033734654441",
+        "type": "ParticleSystem",
+        "historical_sha256": "3a56e32ee26c3c9a11f1f9d66e1e9460cf8fa41440e831df997d32f23fa4932f",
+        "sha256": "3a56e32ee26c3c9a11f1f9d66e1e9460cf8fa41440e831df997d32f23fa4932f"
+      },
+      {
+        "path_id": "8340282802813368809",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "44813b5de1bcb4d2920cb44e4c85d373e3b2c95357beb124be97ab08fb9e7f67",
+        "sha256": "270121f11394897c48909d6fcb51cea8725f17bcd4898bc153503fb746364844"
+      },
+      {
+        "path_id": "-8332455413633353239",
+        "type": "GameObject",
+        "historical_sha256": "d298a7b86105ae7ad50e7a44d3f3e9724e3ddfe81995e357ba2f823a1e97c1e4",
+        "sha256": "d298a7b86105ae7ad50e7a44d3f3e9724e3ddfe81995e357ba2f823a1e97c1e4"
+      },
+      {
+        "path_id": "-1715769740465636887",
+        "type": "Transform",
+        "historical_sha256": "2c4224596f319c18583c37cc086e9db54eba83d9797972e98f0b78ffc6249361",
+        "sha256": "2c4224596f319c18583c37cc086e9db54eba83d9797972e98f0b78ffc6249361"
+      },
+      {
+        "path_id": "-4780120593722279447",
+        "type": "ParticleSystem",
+        "historical_sha256": "99a5cc09b16709c39b7d12161fb350f142e7211f47d617b720596e51914c043f",
+        "sha256": "99a5cc09b16709c39b7d12161fb350f142e7211f47d617b720596e51914c043f"
+      },
+      {
+        "path_id": "-1703279043877570071",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "9786c5f401537c810f8882c1ac4dd468f46fe25653968a6c8c2f701a507f7337",
+        "sha256": "2a5213851b26fdd3b2b6e6ab4823ebc479ce2a4430be458667447d863a604c73"
+      },
+      {
+        "path_id": "-3428917877878457879",
+        "type": "GameObject",
+        "historical_sha256": "85c3516665b9e3526fe6c6f0ae81fee19c1a675f415b08c8a7af66e0d3dc0a2f",
+        "sha256": "85c3516665b9e3526fe6c6f0ae81fee19c1a675f415b08c8a7af66e0d3dc0a2f"
+      },
+      {
+        "path_id": "-2372337921878296087",
+        "type": "Transform",
+        "historical_sha256": "7f823110c5628333d2f5b4721b941e45ef8c29c7e019884174d326aa4f36c7ee",
+        "sha256": "7f823110c5628333d2f5b4721b941e45ef8c29c7e019884174d326aa4f36c7ee"
+      },
+      {
+        "path_id": "-8811018692124640791",
+        "type": "ParticleSystem",
+        "historical_sha256": "2a6bf06476c679c59dc663adb88fc4ffd86e1cfd201d326ee71cb30564657704",
+        "sha256": "2a6bf06476c679c59dc663adb88fc4ffd86e1cfd201d326ee71cb30564657704"
+      },
+      {
+        "path_id": "6826441387557550569",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "673d043947a6ecd464c98346c6fedec41f796ca970b851d5ce4c67670aa61896",
+        "sha256": "728a1c1276f997c9566de4fe50f312961b9128929e205f9af51080d38b279bcb"
+      },
+      {
+        "path_id": "7111057921659075049",
+        "type": "GameObject",
+        "historical_sha256": "543dabb486ed1da0e3b9ee36d71f55efce523cf33c0b08a34b32613b3d25db57",
+        "sha256": "543dabb486ed1da0e3b9ee36d71f55efce523cf33c0b08a34b32613b3d25db57"
+      },
+      {
+        "path_id": "-8281481502113891863",
+        "type": "Transform",
+        "historical_sha256": "8084f45f07ea95bd4a27426e2202c9aa3ce4715b5a7202b2657fb98622027b63",
+        "sha256": "8084f45f07ea95bd4a27426e2202c9aa3ce4715b5a7202b2657fb98622027b63"
+      },
+      {
+        "path_id": "-3564804359131137559",
+        "type": "ParticleSystem",
+        "historical_sha256": "49bb56ae0111c07306f3980e9748b3ca8f3e8fc4af8e5fee5ee2f154b81c6bc2",
+        "sha256": "49bb56ae0111c07306f3980e9748b3ca8f3e8fc4af8e5fee5ee2f154b81c6bc2"
+      },
+      {
+        "path_id": "6906891877463587305",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "cca146d3629f294d5b6fda0d95b99b5c7bf10041beda5f16abab2b7f6ed7ef1d",
+        "sha256": "cca146d3629f294d5b6fda0d95b99b5c7bf10041beda5f16abab2b7f6ed7ef1d"
+      },
+      {
+        "path_id": "-7943091254456452631",
+        "type": "GameObject",
+        "historical_sha256": "afa26eaa1db2c2cf281ffc201b49a9f64c75389c11712b71a03367b004a9267e",
+        "sha256": "afa26eaa1db2c2cf281ffc201b49a9f64c75389c11712b71a03367b004a9267e"
+      },
+      {
+        "path_id": "-4635975569592256023",
+        "type": "Transform",
+        "historical_sha256": "f4e66e1492c3625ee123268f4f4e31208fa7ff6bc1e09a5c956dc589dff5deae",
+        "sha256": "f4e66e1492c3625ee123268f4f4e31208fa7ff6bc1e09a5c956dc589dff5deae"
+      },
+      {
+        "path_id": "-2568263667638634007",
+        "type": "ParticleSystem",
+        "historical_sha256": "df86ed6d6178178f2cc208079038c3ab73b4021747be2a660a003d2d73f1131f",
+        "sha256": "df86ed6d6178178f2cc208079038c3ab73b4021747be2a660a003d2d73f1131f"
+      },
+      {
+        "path_id": "4120726639996008937",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "09d07a7c37299c2ef6d2b103b4de9f29efb1e40197ef1b3cd897c66d0a2cf515",
+        "sha256": "09d07a7c37299c2ef6d2b103b4de9f29efb1e40197ef1b3cd897c66d0a2cf515"
+      },
+      {
+        "path_id": "-8726947172238525975",
+        "type": "GameObject",
+        "historical_sha256": "de41a379d29614cd3f2db9452a15cbfff849d64027974264ab59ebba5d5f1fa6",
+        "sha256": "de41a379d29614cd3f2db9452a15cbfff849d64027974264ab59ebba5d5f1fa6"
+      },
+      {
+        "path_id": "1105486252075612649",
+        "type": "Transform",
+        "historical_sha256": "cc6a8d325758d1d1543331e95389698e75295b43581a402e667f2d64131574de",
+        "sha256": "cc6a8d325758d1d1543331e95389698e75295b43581a402e667f2d64131574de"
+      },
+      {
+        "path_id": "3473184136013838825",
+        "type": "ParticleSystem",
+        "historical_sha256": "e6338d2db5cf2922a0fbf2b59f22461b10244f93152e5c6c4399e2c72c74c1a4",
+        "sha256": "e6338d2db5cf2922a0fbf2b59f22461b10244f93152e5c6c4399e2c72c74c1a4"
+      },
+      {
+        "path_id": "8000286537571006953",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "ddcdfd32324df432be4706ba51a04d6d7e2670749eab5f28ecd9f200699d9f89",
+        "sha256": "445cadfa04af57e3f86edd64cf9442ff4bbb95fe96045b0db4b3da071f71eaad"
+      },
+      {
+        "path_id": "-9086421037145163287",
+        "type": "GameObject",
+        "historical_sha256": "3b409f06de3c9a1fcf4358d77e434ad22a77e3647fc842a91aa6a6896e67e013",
+        "sha256": "3b409f06de3c9a1fcf4358d77e434ad22a77e3647fc842a91aa6a6896e67e013"
+      },
+      {
+        "path_id": "8141841764643011049",
+        "type": "Transform",
+        "historical_sha256": "665172aa6adf10e943c762c256f4654e00ada768394b82ce7d6de585f5229d1e",
+        "sha256": "665172aa6adf10e943c762c256f4654e00ada768394b82ce7d6de585f5229d1e"
+      },
+      {
+        "path_id": "-5158044588280808983",
+        "type": "ParticleSystem",
+        "historical_sha256": "79b18b81a5933f9ba1c851a3b1ee26af56d7fdbbfb37980e5afc1c302e09a125",
+        "sha256": "79b18b81a5933f9ba1c851a3b1ee26af56d7fdbbfb37980e5afc1c302e09a125"
+      },
+      {
+        "path_id": "-8252614392524342807",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "ab1dcc202ea973d1cfc6b07a0e50f3d4abb3d7e53e77ad1ed4c8f762e1805a77",
+        "sha256": "ab1dcc202ea973d1cfc6b07a0e50f3d4abb3d7e53e77ad1ed4c8f762e1805a77"
+      },
+      {
+        "path_id": "-2506697561186141719",
+        "type": "GameObject",
+        "historical_sha256": "3639db301e358a72438f0deb46f73fb542343530d904eab5b086898f7a951910",
+        "sha256": "3639db301e358a72438f0deb46f73fb542343530d904eab5b086898f7a951910"
+      },
+      {
+        "path_id": "-5089210976663733783",
+        "type": "Transform",
+        "historical_sha256": "70a24c38c242ce161622037fdfadb8840f28b9fd6f69d766b05c9db745ba09ad",
+        "sha256": "70a24c38c242ce161622037fdfadb8840f28b9fd6f69d766b05c9db745ba09ad"
+      },
+      {
+        "path_id": "-3289296151554983447",
+        "type": "ParticleSystem",
+        "historical_sha256": "a6b0c83fcd5149437129fe231b2e1fe53eef30cbcf923e32443a1c5d206de1de",
+        "sha256": "a6b0c83fcd5149437129fe231b2e1fe53eef30cbcf923e32443a1c5d206de1de"
+      },
+      {
+        "path_id": "3174192350848449001",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "d880ff0114766149defb36467ec795ead88e071d53eb085f69aaf3e12a7eea27",
+        "sha256": "34bda947e1ae5a329c615e0c02912cf9fd248d73a9f9c058be702891d1b01650"
+      },
+      {
+        "path_id": "8822270585615776233",
+        "type": "GameObject",
+        "historical_sha256": "022581c2e76f3d2c3396b4192264e55d6a983d941dc04a03424378d01d6bbb75",
+        "sha256": "022581c2e76f3d2c3396b4192264e55d6a983d941dc04a03424378d01d6bbb75"
+      },
+      {
+        "path_id": "-7250909286178260503",
+        "type": "Transform",
+        "historical_sha256": "cbc37c19379245dfb11661c3ff0e6bcb302c9ab343cf18730f5b59d3589d6f88",
+        "sha256": "cbc37c19379245dfb11661c3ff0e6bcb302c9ab343cf18730f5b59d3589d6f88"
+      },
+      {
+        "path_id": "-8547179074233140759",
+        "type": "ParticleSystem",
+        "historical_sha256": "9feac735bee64452a4109644707f4d10f68648cfb090b39e4a2447d6e2d05597",
+        "sha256": "9feac735bee64452a4109644707f4d10f68648cfb090b39e4a2447d6e2d05597"
+      },
+      {
+        "path_id": "-4005905826904114711",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "cb67e4c7ca0d2767e3229d3f21deeebe9da842487b5a57849e1bf207ca34a475",
+        "sha256": "07b938f3463224031d747a62390139d6f56e2762daf4a7c2cc69efbcfdab5015"
+      },
+      {
+        "path_id": "-3829467070537238039",
+        "type": "GameObject",
+        "historical_sha256": "0215dc13d6e859c5ce8c213176cdea5f83960caa026fd4ce75cf2c94788bdc4f",
+        "sha256": "0215dc13d6e859c5ce8c213176cdea5f83960caa026fd4ce75cf2c94788bdc4f"
+      },
+      {
+        "path_id": "852948388379851241",
+        "type": "Transform",
+        "historical_sha256": "c6db698969c5ececa0af9dba5b9be8febe2d3ef220be9459945465d5264f4f49",
+        "sha256": "c6db698969c5ececa0af9dba5b9be8febe2d3ef220be9459945465d5264f4f49"
+      },
+      {
+        "path_id": "-8569512734292608535",
+        "type": "ParticleSystem",
+        "historical_sha256": "f87559332e0c57b87a1c40e4702b7eaac29ee845d22dc88e23309fd1c87101e2",
+        "sha256": "f87559332e0c57b87a1c40e4702b7eaac29ee845d22dc88e23309fd1c87101e2"
+      },
+      {
+        "path_id": "3561889873549097449",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "7a4e5db7604d526ff56fb67f187428752c4f6fd3f53fa260ab7ace429892d88a",
+        "sha256": "0de78b16a305743263e30317c52f905089756b9fcd88602ba9c8865463cd8f78"
+      },
+      {
+        "path_id": "-5344838755734488599",
+        "type": "GameObject",
+        "historical_sha256": "d55e8257e7eecb53de84022dc76ff502f7d8a5b03256e115a0aa0a3154d56126",
+        "sha256": "d55e8257e7eecb53de84022dc76ff502f7d8a5b03256e115a0aa0a3154d56126"
+      },
+      {
+        "path_id": "5591338807452006889",
+        "type": "Transform",
+        "historical_sha256": "1d9553e421a539f4e4bd37f171301f7eb88def07bbf6a93046990f8a75f2802b",
+        "sha256": "1d9553e421a539f4e4bd37f171301f7eb88def07bbf6a93046990f8a75f2802b"
+      },
+      {
+        "path_id": "-4162690432988579351",
+        "type": "ParticleSystem",
+        "historical_sha256": "8a6cd66d08bd188b0643683500a7721b9285e586cbf9ef5cd5466374b17f18de",
+        "sha256": "83e27510030ce232c38350223b8a822246260976b95334bc7557611cd791458d"
+      },
+      {
+        "path_id": "2101074532683839977",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "66192c176cfbe99c477fc397c7adfe671eaf6e60106de98465a4f1ade8a77aaa",
+        "sha256": "d06a5ea207735432fb946a276ca417de09b744d22fbdfd87791ec8e7cc3dd59b"
+      },
+      {
+        "path_id": "2535263165537876457",
+        "type": "GameObject",
+        "historical_sha256": "b840ce9c892204e529bcc71d1608797efdb792736866023096ce023ffaaf7a3f",
+        "sha256": "b840ce9c892204e529bcc71d1608797efdb792736866023096ce023ffaaf7a3f"
+      },
+      {
+        "path_id": "5578599315206339049",
+        "type": "Transform",
+        "historical_sha256": "6bf306bc71408f6aa5c7f70644112c7c2d3c63903b49fd070c9aef75e2245761",
+        "sha256": "6bf306bc71408f6aa5c7f70644112c7c2d3c63903b49fd070c9aef75e2245761"
+      },
+      {
+        "path_id": "-2164426311762150935",
+        "type": "ParticleSystem",
+        "historical_sha256": "e8cb5465568d2b34ae75765f0834bf2bd888f68b00366a354bca248e18744c77",
+        "sha256": "e8cb5465568d2b34ae75765f0834bf2bd888f68b00366a354bca248e18744c77"
+      },
+      {
+        "path_id": "-4698146247657621015",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "256ae70366b1ad03a1f0937872a6de0f5413da08969dbc301f97d0c5725dc8b9",
+        "sha256": "93c412b6202782c9fd01754d7616f2b80e10c6f5c4502114175b36e4be3cadef"
+      },
+      {
+        "path_id": "7093618741856074217",
+        "type": "GameObject",
+        "historical_sha256": "0454174c4b4958cb945b7482e5f2e02b7d0842028687c7bdfa4c4475a7515085",
+        "sha256": "0454174c4b4958cb945b7482e5f2e02b7d0842028687c7bdfa4c4475a7515085"
+      },
+      {
+        "path_id": "-7066122132522436119",
+        "type": "Transform",
+        "historical_sha256": "96a0649ad831414655cf821b635d0001e29018670a5cfa28a764b9a2e4ba3e0d",
+        "sha256": "96a0649ad831414655cf821b635d0001e29018670a5cfa28a764b9a2e4ba3e0d"
+      },
+      {
+        "path_id": "-1088427496412513815",
+        "type": "ParticleSystem",
+        "historical_sha256": "59e1fa608eb00bab3241e570ade09ca15ba00446a589559151394f8c755a4fc0",
+        "sha256": "59e1fa608eb00bab3241e570ade09ca15ba00446a589559151394f8c755a4fc0"
+      },
+      {
+        "path_id": "-5429771843424519703",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "cf8387f8b6d9fe842e0a1d8cbeebaff1e73fa0277d636a217351336abef27665",
+        "sha256": "cf8387f8b6d9fe842e0a1d8cbeebaff1e73fa0277d636a217351336abef27665"
+      },
+      {
+        "path_id": "2103885295369877993",
+        "type": "GameObject",
+        "historical_sha256": "88f9ba87944a1ae5b5fb04b60f622c9360d23ad588619b6905e6d1e6fb1c1ed6",
+        "sha256": "88f9ba87944a1ae5b5fb04b60f622c9360d23ad588619b6905e6d1e6fb1c1ed6"
+      },
+      {
+        "path_id": "2919302522741291497",
+        "type": "Transform",
+        "historical_sha256": "f2fa58e7951b543340ae33c1b646f904e57ec574f1dab920be77661124d1436b",
+        "sha256": "f2fa58e7951b543340ae33c1b646f904e57ec574f1dab920be77661124d1436b"
+      },
+      {
+        "path_id": "752574877307795945",
+        "type": "ParticleSystem",
+        "historical_sha256": "3c773780cd42e01bc082218e3be7df2fec4e9c20be9aad80f414f3fa0fc17878",
+        "sha256": "3c773780cd42e01bc082218e3be7df2fec4e9c20be9aad80f414f3fa0fc17878"
+      },
+      {
+        "path_id": "4514727876659935721",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "0e6eefa1c226d2d2341ed4ade88982072b6e510a80b0b0e0ab9577e176316be4",
+        "sha256": "9d13461c12c222c4f87ade7641848f2a767fbf0b40e4ba7fea70b4e5db5c3acd"
+      },
+      {
+        "path_id": "-8872194698721330711",
+        "type": "GameObject",
+        "historical_sha256": "c8395d007c1740bdbf9d9a3df00ecb826d7713a2c70c44f4f680ccb93daa4ed7",
+        "sha256": "c8395d007c1740bdbf9d9a3df00ecb826d7713a2c70c44f4f680ccb93daa4ed7"
+      },
+      {
+        "path_id": "9201501790669404649",
+        "type": "Transform",
+        "historical_sha256": "f37b08845cb4cc4fb6cf3c20ca1f32ad82cec1803f7ed05a512b297318923a32",
+        "sha256": "f37b08845cb4cc4fb6cf3c20ca1f32ad82cec1803f7ed05a512b297318923a32"
+      },
+      {
+        "path_id": "103614599060486633",
+        "type": "MonoBehaviour",
+        "historical_sha256": "2938ed3174190fb8dd07f2455ae7949f8525cff3d70d0da64082822321372889",
+        "sha256": "2938ed3174190fb8dd07f2455ae7949f8525cff3d70d0da64082822321372889"
+      },
+      {
+        "path_id": "-521068921465832983",
+        "type": "MonoBehaviour",
+        "historical_sha256": "e8822ec5c3c44f5acabc23542745624c0adff51d65b9d9638d7bd1d172c82384",
+        "sha256": "e8822ec5c3c44f5acabc23542745624c0adff51d65b9d9638d7bd1d172c82384"
+      },
+      {
+        "path_id": "-8990381487299986967",
+        "type": "MonoBehaviour",
+        "historical_sha256": "4aa3b3c33aa5b04518205c39a08a36f9e7ab008732ca602acaec42ca040de6b8",
+        "sha256": "4aa3b3c33aa5b04518205c39a08a36f9e7ab008732ca602acaec42ca040de6b8"
+      },
+      {
+        "path_id": "4157268580540053993",
+        "type": "GameObject",
+        "historical_sha256": "e50266657768624b1c4e886d1efe11c38808d8204c1d7b8b454c92cd8314ce88",
+        "sha256": "e50266657768624b1c4e886d1efe11c38808d8204c1d7b8b454c92cd8314ce88"
+      },
+      {
+        "path_id": "-8250980511533270551",
+        "type": "Transform",
+        "historical_sha256": "a46952d6c74e8965a387ca91b7eb418b27d02bda4465a6144b983b3ee673d590",
+        "sha256": "a46952d6c74e8965a387ca91b7eb418b27d02bda4465a6144b983b3ee673d590"
+      },
+      {
+        "path_id": "947913852099721705",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "401515127949a08dad203dbf2caa669d148aaea74d6e7e0123340fc34f440750",
+        "sha256": "401515127949a08dad203dbf2caa669d148aaea74d6e7e0123340fc34f440750"
+      },
+      {
+        "path_id": "7202626855945796073",
+        "type": "GameObject",
+        "historical_sha256": "96bf260e9988b1edf1291cc0aefe0d41627bb88d2f00e778e776becfe9e3c6d9",
+        "sha256": "96bf260e9988b1edf1291cc0aefe0d41627bb88d2f00e778e776becfe9e3c6d9"
+      },
+      {
+        "path_id": "5944362670717106665",
+        "type": "Transform",
+        "historical_sha256": "e779128f9f7ec52ca8089ebfda7ce413e28250fcb02e95998b9610dc9fa7bf41",
+        "sha256": "e779128f9f7ec52ca8089ebfda7ce413e28250fcb02e95998b9610dc9fa7bf41"
+      },
+      {
+        "path_id": "-7980778337642907159",
+        "type": "ParticleSystem",
+        "historical_sha256": "d413e467ff496da956c55d0acddb9f4e49282c69621c42a60af76db440c953c3",
+        "sha256": "d413e467ff496da956c55d0acddb9f4e49282c69621c42a60af76db440c953c3"
+      },
+      {
+        "path_id": "3139482924973849065",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "8f4818c0ec56f4300c3409637d79a139bc9e10f044207914d5e1af92a789fd99",
+        "sha256": "8f4818c0ec56f4300c3409637d79a139bc9e10f044207914d5e1af92a789fd99"
+      },
+      {
+        "path_id": "-6523179152709420567",
+        "type": "GameObject",
+        "historical_sha256": "8468af6c483ba2d29017f3bbf22d9166f6642cb1ad29251cbc464190440f0054",
+        "sha256": "8468af6c483ba2d29017f3bbf22d9166f6642cb1ad29251cbc464190440f0054"
+      },
+      {
+        "path_id": "-9195209013944288791",
+        "type": "Transform",
+        "historical_sha256": "2e26c3a71781497d33eeaf4ff12850b77b3e4eeecd2ba46c1841ff18e799adf7",
+        "sha256": "2e26c3a71781497d33eeaf4ff12850b77b3e4eeecd2ba46c1841ff18e799adf7"
+      },
+      {
+        "path_id": "-8410379627414914583",
+        "type": "ParticleSystem",
+        "historical_sha256": "ef9fd19dfd01e1d43f1d3f4b31be49b703a2315f4437360d78698b2f51fb22d6",
+        "sha256": "ef9fd19dfd01e1d43f1d3f4b31be49b703a2315f4437360d78698b2f51fb22d6"
+      },
+      {
+        "path_id": "-7724028349229663767",
+        "type": "ParticleSystemRenderer",
+        "historical_sha256": "77730a22a7c682d3b3f5729351b63683dd352763b6c569572a281a07fa3e7c7b",
+        "sha256": "cebb1d4c9a3cd22725efc425b765040a909ca0bdc2c7e2ab074d583625223eab"
+      },
+      {
+        "path_id": "-9089105957710956055",
+        "type": "GameObject",
+        "historical_sha256": "466e046b3284c8ef3ceb7911d1a50be819418a295b5a5e783746f09132120792",
+        "sha256": "466e046b3284c8ef3ceb7911d1a50be819418a295b5a5e783746f09132120792"
+      },
+      {
+        "path_id": "-1233639731286541847",
+        "type": "Transform",
+        "historical_sha256": "f8c5aae7c6bd5a8d4c17fb75f607965d24fc1d9057c6c8b707aa7a5421347ed5",
+        "sha256": "f8c5aae7c6bd5a8d4c17fb75f607965d24fc1d9057c6c8b707aa7a5421347ed5"
+      },
+      {
+        "path_id": "-4988148967148979735",
+        "type": "MonoBehaviour",
+        "historical_sha256": "1aa56df7c4db391bb7d000c035ceda17191a67724d6e9b3e6b31a84e2d309b06",
+        "sha256": "1aa56df7c4db391bb7d000c035ceda17191a67724d6e9b3e6b31a84e2d309b06"
+      },
+      {
+        "path_id": "-2714115882110780951",
+        "type": "MonoBehaviour",
+        "historical_sha256": "d9891c2f35d7a6376b9c0d84362492bc7852e5ff3b90948a54d0d556fadbed66",
+        "sha256": "d9891c2f35d7a6376b9c0d84362492bc7852e5ff3b90948a54d0d556fadbed66"
+      },
+      {
+        "path_id": "696750157493533161",
+        "type": "MonoBehaviour",
+        "historical_sha256": "743479f09b6c39d2a1f9c258815dd21bfb65e6517d891850936e19c122508693",
+        "sha256": "743479f09b6c39d2a1f9c258815dd21bfb65e6517d891850936e19c122508693"
+      },
+      {
+        "path_id": "-2673584917142472215",
+        "type": "GameObject",
+        "historical_sha256": "750372ece9dcceaa29ed8f3cafb8b6b3134af8c1c4536f9c7dd1f9e40059d186",
+        "sha256": "750372ece9dcceaa29ed8f3cafb8b6b3134af8c1c4536f9c7dd1f9e40059d186"
+      },
+      {
+        "path_id": "847207295249775081",
+        "type": "Transform",
+        "historical_sha256": "f1cfbda9c23bd39ca928b6b76ac95f4f0cb7ba049c859505a8d590f17b3723aa",
+        "sha256": "f1cfbda9c23bd39ca928b6b76ac95f4f0cb7ba049c859505a8d590f17b3723aa"
+      },
+      {
+        "path_id": "4847439159811078633",
+        "type": "GameObject",
+        "historical_sha256": "456101667c6a97f071641b46b6d78639a98072b8c74d03e74b653cd4b56eca42",
+        "sha256": "456101667c6a97f071641b46b6d78639a98072b8c74d03e74b653cd4b56eca42"
+      },
+      {
+        "path_id": "-7012999100942157335",
+        "type": "Transform",
+        "historical_sha256": "711f99078588cf74ae0aaf005e50e47977776fa3fb07f0a3c63908113ef698e6",
+        "sha256": "711f99078588cf74ae0aaf005e50e47977776fa3fb07f0a3c63908113ef698e6"
+      },
+      {
+        "path_id": "1654367965749017065",
+        "type": "MonoBehaviour",
+        "historical_sha256": "71eb62ee764249c787cf3e9be570ecef89682b28a2714a19c20492c15ef7af61",
+        "sha256": "71eb62ee764249c787cf3e9be570ecef89682b28a2714a19c20492c15ef7af61"
+      },
+      {
+        "path_id": "1409911556390287849",
+        "type": "GameObject",
+        "historical_sha256": "5b087aa5aa350ee058c88a2feb919e10a58c19b821745fa9ac4a585a50c3a515",
+        "sha256": "5b087aa5aa350ee058c88a2feb919e10a58c19b821745fa9ac4a585a50c3a515"
+      },
+      {
+        "path_id": "1929906430924913129",
+        "type": "Transform",
+        "historical_sha256": "f6748651e73eb84643376f1b918c6eb8c832ac1fd15f1f0ad663b1ef23653f2a",
+        "sha256": "f6748651e73eb84643376f1b918c6eb8c832ac1fd15f1f0ad663b1ef23653f2a"
+      },
+      {
+        "path_id": "7440871668543683049",
+        "type": "SpriteRenderer",
+        "historical_sha256": "971c875c8344079bf8f56ab5c0ad0eb09a0f943a89615aff4bf82bb70063c24b",
+        "sha256": "5497c1d9689d5332bc42ef7ecef3513ff43db58f02ddab540a9e52223bda442a"
+      },
+      {
+        "path_id": "-8370971044184163863",
+        "type": "GameObject",
+        "historical_sha256": "f90b4f028188dd068d661ce9036901e8e15faf3a0af991addcd866acc1d1717d",
+        "sha256": "f90b4f028188dd068d661ce9036901e8e15faf3a0af991addcd866acc1d1717d"
+      },
+      {
+        "path_id": "-4086964607752242711",
+        "type": "Transform",
+        "historical_sha256": "710162f042482957673aa91e69c9e6039ada8913ce800bbb0c274d26e2e809a1",
+        "sha256": "710162f042482957673aa91e69c9e6039ada8913ce800bbb0c274d26e2e809a1"
+      },
+      {
+        "path_id": "8513261749666937321",
+        "type": "MeshFilter",
+        "historical_sha256": "7f74998f426c9bd422ad8a111f543571e83e425af50065ed1af6060fcaa77863",
+        "sha256": "7f74998f426c9bd422ad8a111f543571e83e425af50065ed1af6060fcaa77863"
+      },
+      {
+        "path_id": "5296105364648720873",
+        "type": "MeshRenderer",
+        "historical_sha256": "a977bbff64ffa35773b1842e8d85151301d65f99485a0338f9715058b9150659",
+        "sha256": "e360682dbb9ef4c1204f34e47f56bc94b3aa9a781f2ffe6d457f40a6914f430e"
+      },
+      {
+        "path_id": "-3825347688684750359",
+        "type": "MonoBehaviour",
+        "historical_sha256": "bd7439b9a435bcf0baa204761df241084cba3cb022bf1a784cac561f4fa50603",
+        "sha256": "f53731781eb648cbe97f451e83fdf81194eb222a27197615b36f071e08485c72"
+      },
+      {
+        "path_id": "-3781604943589901847",
+        "type": "MonoBehaviour",
+        "historical_sha256": "83618fec93f6a775559cd88be06901f0fc4d58bab13bc3ae4627032acbc8e6df",
+        "sha256": "83618fec93f6a775559cd88be06901f0fc4d58bab13bc3ae4627032acbc8e6df"
+      },
+      {
+        "path_id": "3203124146481297897",
+        "type": "MonoBehaviour",
+        "historical_sha256": "0072a21ea276139bdb6e9e7b9729884a0c39876cc85de63af28ebff1373de7a0",
+        "sha256": "e44a50aa258021cfdcdb16e36004ec31b712a853fa543525713806d732b38644"
+      },
+      {
+        "path_id": "-8234668578162181655",
+        "type": "MonoBehaviour",
+        "historical_sha256": "7137ad6ae078a23cdf0adf3153a56d7b391dd3d41386790569ce80cd62baaa90",
+        "sha256": "7137ad6ae078a23cdf0adf3153a56d7b391dd3d41386790569ce80cd62baaa90"
+      },
+      {
+        "path_id": "7746576770856876521",
+        "type": "GameObject",
+        "historical_sha256": "03ff1a00f053e7e562464e65cb316b5b9a32fa453c2b058aa0dcd004e3c4e247",
+        "sha256": "03ff1a00f053e7e562464e65cb316b5b9a32fa453c2b058aa0dcd004e3c4e247"
+      },
+      {
+        "path_id": "-3489822617106548247",
+        "type": "Transform",
+        "historical_sha256": "100e6aee3311bb80c24a2cc6c423a491ff646e5ec4404ec6749488500c3b96c6",
+        "sha256": "100e6aee3311bb80c24a2cc6c423a491ff646e5ec4404ec6749488500c3b96c6"
+      },
+      {
+        "path_id": "7140707536632052201",
+        "type": "MeshFilter",
+        "historical_sha256": "5a7fb0abb188821b01d499a87766e7a9f9ac5f9217c9438803dcbb18d59cfabc",
+        "sha256": "5a7fb0abb188821b01d499a87766e7a9f9ac5f9217c9438803dcbb18d59cfabc"
+      },
+      {
+        "path_id": "-2561914206223107607",
+        "type": "MeshRenderer",
+        "historical_sha256": "1bcff98a60a16d96565f94c15db282238fb356395ea628755751f62d849a39ad",
+        "sha256": "1bcff98a60a16d96565f94c15db282238fb356395ea628755751f62d849a39ad"
+      },
+      {
+        "path_id": "-2495383374047315479",
+        "type": "MonoBehaviour",
+        "historical_sha256": "b0503367f6167e1ef95a1c0bc5e0eaedc9422e29250eeb0d8584dfa549e90ede",
+        "sha256": "b0503367f6167e1ef95a1c0bc5e0eaedc9422e29250eeb0d8584dfa549e90ede"
+      },
+      {
+        "path_id": "-4738656515459286551",
+        "type": "GameObject",
+        "historical_sha256": "054fcb6cba4a67395d88d40c52c804c04c7c8b95ac7c70f9aa9d07bacbdff882",
+        "sha256": "054fcb6cba4a67395d88d40c52c804c04c7c8b95ac7c70f9aa9d07bacbdff882"
+      },
+      {
+        "path_id": "1971314584598510057",
+        "type": "Transform",
+        "historical_sha256": "084aad99e52b6fd040e16387182773f884c82e6549061233f3ba6a615bae3e57",
+        "sha256": "084aad99e52b6fd040e16387182773f884c82e6549061233f3ba6a615bae3e57"
+      },
+      {
+        "path_id": "-7667332818725930519",
+        "type": "GameObject",
+        "historical_sha256": "b0edd6de878be658a50a6333892e41f140ab03ee0cf487827cc7a2ee7826de9a",
+        "sha256": "b0edd6de878be658a50a6333892e41f140ab03ee0cf487827cc7a2ee7826de9a"
+      },
+      {
+        "path_id": "-1986684188341732887",
+        "type": "Transform",
+        "historical_sha256": "46c7a60fe561796d64241c06213e81e6a45447cb2f0ceb4d0826895d24dbea7a",
+        "sha256": "46c7a60fe561796d64241c06213e81e6a45447cb2f0ceb4d0826895d24dbea7a"
+      },
+      {
+        "path_id": "-5370211734684927511",
+        "type": "MonoBehaviour",
+        "historical_sha256": "717591a69419c1cdef4c1eb01609b110ab7ecb46f87129f495664ea4430f2ed0",
+        "sha256": "717591a69419c1cdef4c1eb01609b110ab7ecb46f87129f495664ea4430f2ed0"
+      },
+      {
+        "path_id": "-5135051090349622807",
+        "type": "MonoBehaviour",
+        "historical_sha256": "f055ee58cf342d52a5373c7099e150bce91122de85b1fa0e5aab17e94111a4c5",
+        "sha256": "f055ee58cf342d52a5373c7099e150bce91122de85b1fa0e5aab17e94111a4c5"
+      },
+      {
+        "path_id": "253768835108207081",
+        "type": "GameObject",
+        "historical_sha256": "a630cd80c1bea80ae8be27fcc77f765a89a92e72429180d6d39eb98abbadb94a",
+        "sha256": "a630cd80c1bea80ae8be27fcc77f765a89a92e72429180d6d39eb98abbadb94a"
+      },
+      {
+        "path_id": "7286538248799943145",
+        "type": "Transform",
+        "historical_sha256": "d910a59eee1559cc790cbfdb89b9d555a3a66e319a835ae72d61cdaa1b51d4df",
+        "sha256": "d910a59eee1559cc790cbfdb89b9d555a3a66e319a835ae72d61cdaa1b51d4df"
+      },
+      {
+        "path_id": "-2000260665265260055",
+        "type": "MonoBehaviour",
+        "historical_sha256": "e7b4bc9c2726b206a1a446fcc2843d802ebf90bf5b9f194ed65cbe4650f82bae",
+        "sha256": "e7b4bc9c2726b206a1a446fcc2843d802ebf90bf5b9f194ed65cbe4650f82bae"
+      },
+      {
+        "path_id": "835280386301786601",
+        "type": "MonoBehaviour",
+        "historical_sha256": "d6e762a18eb81c45bb4466e925d2f1239ede7f769b49993ddecc85899ef79492",
+        "sha256": "d6e762a18eb81c45bb4466e925d2f1239ede7f769b49993ddecc85899ef79492"
+      },
+      {
+        "path_id": "-8402132296775665175",
+        "type": "GameObject",
+        "historical_sha256": "a106c7d4341973816b2fc9299ac78021a67ea8830b593daeb614e2c1d9a9e0ed",
+        "sha256": "a106c7d4341973816b2fc9299ac78021a67ea8830b593daeb614e2c1d9a9e0ed"
+      },
+      {
+        "path_id": "-9204396762725123607",
+        "type": "Transform",
+        "historical_sha256": "4a1416ef3ce8ba1d9af60abb59aba16eaeee6f831db1e575559ee3b82ebd9b21",
+        "sha256": "4a1416ef3ce8ba1d9af60abb59aba16eaeee6f831db1e575559ee3b82ebd9b21"
+      },
+      {
+        "path_id": "-177915857597335063",
+        "type": "MonoBehaviour",
+        "historical_sha256": "12d0f02eecd4e8db49670e36d953866a4ac69165b244cab7c950a80c83b0a8cb",
+        "sha256": "12d0f02eecd4e8db49670e36d953866a4ac69165b244cab7c950a80c83b0a8cb"
+      },
+      {
+        "path_id": "873090851455597033",
+        "type": "MonoBehaviour",
+        "historical_sha256": "b251c8793cd529b41a1ffee66ad48c83c081056e4d39679df2ec6390c7dae939",
+        "sha256": "b251c8793cd529b41a1ffee66ad48c83c081056e4d39679df2ec6390c7dae939"
+      }
+    ],
+    "relocated_material": {
+      "source": {
+        "bundle": "defaultpackage_share_f1d2142178eee43d6c7f15717e76c48b.bundle",
+        "bundle_hash": "3d0ab836441eba8db505d0ba28c2679e",
+        "path_id": "7434865405979346833",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3d0ab836441eba8db505d0ba28c2679e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1668,
+        "bundle_sha256": "9ed0e2aeff18d736aaff274278278daa5d49f556b4a43df1fbfcede971f4f059"
+      },
+      "historical_sha256": "e734091b68d861ccacfa73e5999edc0f0dca6a514c3fa0a561e586096a0c68a2",
+      "sha256": "4638cc348f365d19080dfdc2aa08f00ad7f490d681dc269ae20f7e3209d58b44",
+      "renderer_path_ids": [
+        "7748913158273726953",
+        "5944254353499978217",
+        "4514727876659935721",
+        "-7724028349229663767"
+      ]
+    }
+  },
+  "output": {
+    "path": "unity/Assets/Official/Combat/NativePartnerAssets/Resources/Combat/NativePartnerAssets/skill-skeleton-bindings.json",
+    "previous_sha256": "52233d294a97dfef1599e2878108e84fc59358e4d710f4c38c733bf3537eeffe",
+    "sha256": "6a2285d84bc0ab68c1d94c4f27e2061c26f59a5687a8d412297cba50c1f341cb",
+    "meta_sha256": "9de51d5230a11e4314815b22415884cc62526bcab3a7a865a0334ba52444aa0d"
+  },
+  "format_changed": false,
+  "validation_required": false,
+  "installed": true,
+  "operation": "Bind existing embedded partner skeleton fields to the current installed skill prefab. Its 286 native hierarchy objects are equivalent after resolving references, including four references to the same relocated material. Preserve the JSON structure and historical source records."
+}
