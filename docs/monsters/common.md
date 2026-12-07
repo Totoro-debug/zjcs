@@ -23,6 +23,8 @@
 
 既有原生怪物控制器、动画片段及状态路径绑定与固定来源的原始对象逐项一致；已用控制器另核对完整原始资源包及实际状态、片段引用，保留已有 GUID 和本地加载身份。来源见[当前动画](../../assets/reference/battle-animation/current-monster-animator-assets-source-manifest.json)。骨骼、纹理及其他表现资源由各自清单维护，此绑定不表示整个怪物表现或玩法已完成。
 
+怪物 3803 已用身体特效图保留原生粒子层级和既有资源身份，引用的材质、纹理、网格及着色器按固定来源维护。见[身体特效来源](../../assets/reference/battle-animation/current-monster-body-effects-source-manifest.json)。
+
 既有怪物外观的图集、低清纹理加载器及本地纹理目录按[当前绑定来源](../../assets/reference/battle-animation/current-monster-appearance-bindings-source-manifest.json)核对完整官方字段和实际原生对象／本地 GUID，保持现有绑定格式；纹理、材质及骨骼载荷分别维护。
 
 ## 血条层数
