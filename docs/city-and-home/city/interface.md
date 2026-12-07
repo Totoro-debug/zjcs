@@ -10,6 +10,8 @@
 
 玩家信息、状态、顶栏父节点及部分菜单、任务控件的既有预制体按[当前原生对象来源](../../../assets/reference/current-884-additional-ui-prefabs-source-manifest.json)维护，玩家信息的父级布局按[当前布局来源](../../../assets/reference/current-home-player-parent-context-source-manifest.json)维护；活动入口、首充入口及底栏按[当前引用来源](../../../assets/reference/current-884-index-shifted-ui-prefabs-source-manifest.json)核对实际原生对象，保留资源标识和原生绑定。
 
+主城框架沿用[当前主画布来源](../../../assets/reference/current-home-hud-frame-source-manifest.json)中已使用的原生层级及既有图像依赖，保留游戏内引用标识。
+
 底栏角色和家园提示的既有图地址与节点按[当前来源](../../../assets/reference/current-home-bottom-tip-addresses-source-manifest.json)绑定已验证的提示图快照；底栏目录按[当前来源](../../../assets/reference/current-home-bottom-catalog-source-manifest.json)绑定窗口、文案、图标及音频。
 
 货币窗口沿用[当前官方购买配置](../../../assets/reference/home-currency-current-rules-source-manifest.json)中的既有物品范围；新版复合条件由共用家园条件模块求值，罗拉及既有部分材料快捷购买同时检查地图 11 解锁与等级 10。新增且原窗口未使用的购买条目不随资源更新导入。 [货币兑换窗口](../../../assets/reference/current-currency-exchange-prefab-source-manifest.json)同步当前原生组件和数量文本格式。

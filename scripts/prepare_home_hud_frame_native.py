@@ -11,6 +11,11 @@ from prepare_partner_card_native import ROOT,Dumper,guid,sha,script_id
 from validation_workspace import validation_directory
 
 class HomeHudFrameBinding(HomeScreenBinding):
+    def frame_ids(self, documents):
+        return {1709254077376921,1730242686860875,1724804207875695,
+            1618682377417806,1557543343976191,1695280048154070,
+            1466628476471728,1816378901845403,1730984962074643,1254416370816575}
+
     def register_scripts(self):
         super().register_scripts()
         name='StencilMask';path=ROOT/'unity/Assets/Game/Runtime/Official/HomeScreenUI/StencilMask.cs'
@@ -27,9 +32,7 @@ class HomeHudFrameBinding(HomeScreenBinding):
         panel = copy.deepcopy(original)
         # Exact original ancestors; feature prefabs retain their own local geometry.
         documents=panel['documents'];selected=set();root=panel['root'];by_name={}
-        frame_ids={1709254077376921,1730242686860875,1724804207875695,
-            1618682377417806,1557543343976191,1695280048154070,
-            1466628476471728,1816378901845403,1730984962074643,1254416370816575}
+        frame_ids=self.frame_ids(documents)
         allowed={'CanvasWidthAdjuster','CanvasScaler','GraphicRaycaster','RectMask2D','Image','SafeArea','StencilMask'}
         for go in frame_ids:
             obj=documents[go]['GameObject'];by_name[str(go)]=obj['m_Name'];selected.add(go)
