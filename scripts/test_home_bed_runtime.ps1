@@ -23,6 +23,7 @@ if (-not $RoomThemesOnly -and $PSBoundParameters.ContainsKey('HouseItemIds')) {
 $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 . (Join-Path $PSScriptRoot 'validation_workspace.ps1')
 . (Join-Path $PSScriptRoot 'unity_isolated_desktop.ps1')
+. (Join-Path $PSScriptRoot 'assert_unity_shader_log.ps1')
 . (Join-Path $PSScriptRoot 'windows_player_snapshot.ps1')
 $work = New-ZjcsValidationWorkspace -Name 'bed-runtime'
 if ($PSCmdlet.ParameterSetName -eq 'Editor') {
@@ -66,6 +67,7 @@ try {
             '-logFile',('"'+$importLog+'"'))
         Write-Output "Bed import worker PID=$($launch.WorkerId): $work"
         $importState = Wait-UnityOnIsolatedDesktop $launch $importLog $TimeoutMinutes
+        Assert-UnityShaderLog -Path $importLog
         if ($importState.ExitCode -ne 0 -or -not (Select-String -LiteralPath $importLog -SimpleMatch 'HOME_BED_IMPORT_PASSED' -Quiet)) {
             throw "Bed import failed: $importLog"
         }
@@ -81,6 +83,7 @@ try {
     $launch = Start-UnityOnIsolatedDesktop -Workspace $work -Editor $executable -ArgumentList $arguments
     Write-Output "Bed $($PSCmdlet.ParameterSetName) worker PID=$($launch.WorkerId): $work"
     $runtimeState = Wait-UnityOnIsolatedDesktop $launch $log $TimeoutMinutes
+    Assert-UnityShaderLog -Path $log
     $resultPath = Join-Path $work 'bed-result.json'
     if (-not (Test-Path -LiteralPath $resultPath)) { throw "Bed verification produced no result: $log" }
     $result = Get-Content -LiteralPath $resultPath -Raw | ConvertFrom-Json
