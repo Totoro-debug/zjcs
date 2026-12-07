@@ -61,7 +61,7 @@ def extract(apk, schemas, name, bundle):
             continue
         if component.read(check_read=False).m_Script.read().m_ClassName == "GraphicRaycaster":
             names = ("m_IgnoreReversedGraphics", "m_BlockingObjects", "m_BlockingMask")
-            code = ROOT / ".tools/source-packages/current" / VERSION
+            code = apk.source.prepared_path
             metadata = (code / "official-code/global-metadata.dat").read_bytes()
             if sha(metadata) != json.loads((code / "code-manifest.json").read_text())["metadata_sha256"]:
                 raise ValueError("Pinned APK metadata differs")

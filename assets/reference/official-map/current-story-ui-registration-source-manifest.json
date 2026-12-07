@@ -1,0 +1,1034 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/official-map/story-ui-registration-source-manifest.json": "55a8a406fb97b19228e53808e68f3e62420f29e792ef3366d7b3ac90e0829ba9",
+    "unity/Assets/Game/Resources/StoryUI/native-registrations.json": "456eca90eb39ac13e0b76528507a5f42992e21ff35a69887584a360f0917154a",
+    "unity/Assets/Game/Resources/StoryUI/native-registrations.json.meta": "d2531f76e956c663c8b8528b04ebac14bf1e293f8eeb2d9fd7ac968230d64494",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "scripts/bind_current_story_ui_registrations.py": "d011b2c63691d9be673ae56628a311b3e554c811dde68a69b6698c2b97e5ac46",
+    "scripts/prepare_story_ui_registrations.py": "dec88bc5728b547286b5a20cfe58302d6e0e2af5757fcd84d7d8ab773f95cfaf",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/official_unity_schema.py": "5cafca361f53d5fd56ef6259967c7aae7ff3118675bebb9ec941d41389d93d64",
+    "scripts/official_metadata.py": "4e8066a7300d2512ca6807d7bbbe7798c48fb4178aeaeb33fc8478140f722657",
+    "scripts/map13_native_schemas.py": "56f08340ec909b8d830031c00c935e16f8bdd795089401ce95e5812e2c8a8e06",
+    "unity/Assets/Game/Runtime/Presentation/World/NativeStoryUiBindings.cs": "4b7425c91adf7dbdf6a67fbec9d3e203fe1c4babc5580ac8f7e0990712d82c19"
+  },
+  "official_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/StoryNodeRegister.cs": "d9d2962f28780506e846013a93225a9ca7d6a0e286ea8d4b661ff9e13a646155",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/PopupWindow.cs": "10b8ac6305f45ec01dc6a0a66bb062cd4ff567d4d3a7b447570a2ca348b7873a",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09"
+  },
+  "schemas": {
+    "Framework.FirstPass.Runtime:PopupWindow": [
+      {
+        "level": 0,
+        "type": "PopupWindow",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$AnimationClip>",
+        "name": "mShowClip",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$AnimationClip>",
+        "name": "mHideClip",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$AnimationClip>",
+        "name": "mLoopClip",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mMaskType",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mWindowType",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mFullScreen",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mCloseByClickMask",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mAutoCloseWhenContainerDisable",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mIsDuplicate",
+        "flags": 16384
+      }
+    ],
+    "Assembly-CSharp.dll:MapGroundRoot": [
+      {
+        "level": 0,
+        "type": "MapGroundRoot",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "SInt64",
+        "name": "LastModifyTime",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "Sea",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$PartitionController>",
+        "name": "PartitionController",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$MapEnvEffect>",
+        "name": "EnvEffect",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:StoryNodeRegister": [
+      {
+        "level": 0,
+        "type": "StoryNodeRegister",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "StoryNodeKeys",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "StoryNodes",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$GameObject>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ]
+  },
+  "originals": [
+    {
+      "name": "DailyDungeonDialogPrivateMap",
+      "prefab": {
+        "bundle": "defaultpackage_assets_prefabs_ui_dailydungeon.bundle",
+        "bundle_hash": "abb9966a3d38ffdb188bccd6f4ca421e",
+        "path_id": "-4085529811871635229",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/abb9966a3d38ffdb188bccd6f4ca421e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 805869,
+        "bundle_sha256": "a1a8631c043a51d9ab954283c2e2c87ec8352101123e1ab1b2d9f109fcddf50f"
+      },
+      "components": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ui_dailydungeon.bundle",
+            "bundle_hash": "abb9966a3d38ffdb188bccd6f4ca421e",
+            "path_id": "2363037117553993955",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/abb9966a3d38ffdb188bccd6f4ca421e.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 805869,
+            "bundle_sha256": "a1a8631c043a51d9ab954283c2e2c87ec8352101123e1ab1b2d9f109fcddf50f"
+          },
+          "raw_sha256": "74e22ce73c4cc80132c64d56e4be740dc9878b833da1acd903770235f1ba39b2",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": -4085529811871635229
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -1020441917908962761
+            },
+            "m_Name": "",
+            "mShowClip": {
+              "m_FileID": 32,
+              "m_PathID": 9117691801936652234
+            },
+            "mHideClip": {
+              "m_FileID": 32,
+              "m_PathID": 8479375179708917281
+            },
+            "mLoopClip": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "mMaskType": 3,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 1,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 0
+          }
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ui_dailydungeon.bundle",
+            "bundle_hash": "abb9966a3d38ffdb188bccd6f4ca421e",
+            "path_id": "-7009726892046325533",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/abb9966a3d38ffdb188bccd6f4ca421e.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 805869,
+            "bundle_sha256": "a1a8631c043a51d9ab954283c2e2c87ec8352101123e1ab1b2d9f109fcddf50f"
+          },
+          "raw_sha256": "8e249270d1f1ea29283e442ef403bb62d82eedd16aa11677088c12c7bab06451",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": -4085529811871635229
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -313811669401408955
+            },
+            "m_Name": "",
+            "m_IgnoreReversedGraphics": true,
+            "m_BlockingObjects": 0,
+            "m_BlockingMask": {
+              "m_Bits": 4294967295
+            }
+          }
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ui_dailydungeon.bundle",
+            "bundle_hash": "abb9966a3d38ffdb188bccd6f4ca421e",
+            "path_id": "3825407910591752419",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/abb9966a3d38ffdb188bccd6f4ca421e.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 805869,
+            "bundle_sha256": "a1a8631c043a51d9ab954283c2e2c87ec8352101123e1ab1b2d9f109fcddf50f"
+          },
+          "raw_sha256": "77ea8edb8de71d4bb42ffd23f37bcce1fff998e91c988249686befa41bd254bf",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": -4085529811871635229
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -711665045149503606
+            },
+            "m_Name": "",
+            "StoryNodeKeys": [
+              "DailyDungeonDialogPrivateMap.TeamBtn",
+              "DailyDungeonDialogPrivateMap.BattleBtn"
+            ],
+            "StoryNodes": [
+              {
+                "m_FileID": 0,
+                "m_PathID": -6529036012058285853
+              },
+              {
+                "m_FileID": 0,
+                "m_PathID": 8356393510879783139
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TeamPanelPrivateMap",
+      "prefab": {
+        "bundle": "defaultpackage_assets_prefabs_ui_team.bundle",
+        "bundle_hash": "2055961b629b701e318e1a37143a222b",
+        "path_id": "979267852879776150",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2055961b629b701e318e1a37143a222b.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 752911,
+        "bundle_sha256": "bdb93686e076917aceea18d42aeffefeff4d50a14520c367f895d04154efd6cf"
+      },
+      "components": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ui_team.bundle",
+            "bundle_hash": "2055961b629b701e318e1a37143a222b",
+            "path_id": "-176272511746061930",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2055961b629b701e318e1a37143a222b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 752911,
+            "bundle_sha256": "bdb93686e076917aceea18d42aeffefeff4d50a14520c367f895d04154efd6cf"
+          },
+          "raw_sha256": "2481a2f2c1d902ee21181301722c8c60521d4be06bc141fd5692d1b3c7699c8f",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 979267852879776150
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -313811669401408955
+            },
+            "m_Name": "",
+            "m_IgnoreReversedGraphics": true,
+            "m_BlockingObjects": 0,
+            "m_BlockingMask": {
+              "m_Bits": 4294967295
+            }
+          }
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ui_team.bundle",
+            "bundle_hash": "2055961b629b701e318e1a37143a222b",
+            "path_id": "547434555553270166",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2055961b629b701e318e1a37143a222b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 752911,
+            "bundle_sha256": "bdb93686e076917aceea18d42aeffefeff4d50a14520c367f895d04154efd6cf"
+          },
+          "raw_sha256": "4dfba6373b152cc740039ddba2438d0e56f0e36f17a3582d0fa8bb81acb6c797",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 979267852879776150
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -1020441917908962761
+            },
+            "m_Name": "",
+            "mShowClip": {
+              "m_FileID": 16,
+              "m_PathID": -1795106007289147885
+            },
+            "mHideClip": {
+              "m_FileID": 16,
+              "m_PathID": -4017949286549292378
+            },
+            "mLoopClip": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "mMaskType": 1,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 1,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ui_team.bundle",
+            "bundle_hash": "2055961b629b701e318e1a37143a222b",
+            "path_id": "-5870135592693413482",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2055961b629b701e318e1a37143a222b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 752911,
+            "bundle_sha256": "bdb93686e076917aceea18d42aeffefeff4d50a14520c367f895d04154efd6cf"
+          },
+          "raw_sha256": "39b2191e32f9d50427d3fb63d742855289192d3dfbcde2249f5ac9db105253fa",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 979267852879776150
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -711665045149503606
+            },
+            "m_Name": "",
+            "StoryNodeKeys": [
+              "TeamPanelPrivateMap.InviteBtn"
+            ],
+            "StoryNodes": [
+              {
+                "m_FileID": 0,
+                "m_PathID": -7709599640449136234
+              }
+            ]
+          }
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ui_team.bundle",
+            "bundle_hash": "2055961b629b701e318e1a37143a222b",
+            "path_id": "7077541029639735702",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2055961b629b701e318e1a37143a222b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 752911,
+            "bundle_sha256": "bdb93686e076917aceea18d42aeffefeff4d50a14520c367f895d04154efd6cf"
+          },
+          "raw_sha256": "03141cd230417be8dfa5e7ee8a4752a3923b7e285f34110b40d5533b54cc09b2",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": -8015755317135226474
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -313811669401408955
+            },
+            "m_Name": "",
+            "m_IgnoreReversedGraphics": true,
+            "m_BlockingObjects": 0,
+            "m_BlockingMask": {
+              "m_Bits": 4294967295
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "TeamInvitePanelPrivateMap",
+      "prefab": {
+        "bundle": "defaultpackage_assets_prefabs_ui_team.bundle",
+        "bundle_hash": "2055961b629b701e318e1a37143a222b",
+        "path_id": "5601657973035289071",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2055961b629b701e318e1a37143a222b.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 752911,
+        "bundle_sha256": "bdb93686e076917aceea18d42aeffefeff4d50a14520c367f895d04154efd6cf"
+      },
+      "components": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ui_team.bundle",
+            "bundle_hash": "2055961b629b701e318e1a37143a222b",
+            "path_id": "90942813898721775",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2055961b629b701e318e1a37143a222b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 752911,
+            "bundle_sha256": "bdb93686e076917aceea18d42aeffefeff4d50a14520c367f895d04154efd6cf"
+          },
+          "raw_sha256": "6b85e564b5eb4ec0c8ce714c5301fe9c1b2a1887b460c9b6eb9aeb1323f46f2f",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 5601657973035289071
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -313811669401408955
+            },
+            "m_Name": "",
+            "m_IgnoreReversedGraphics": true,
+            "m_BlockingObjects": 0,
+            "m_BlockingMask": {
+              "m_Bits": 4294967295
+            }
+          }
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ui_team.bundle",
+            "bundle_hash": "2055961b629b701e318e1a37143a222b",
+            "path_id": "-9012854584365168145",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2055961b629b701e318e1a37143a222b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 752911,
+            "bundle_sha256": "bdb93686e076917aceea18d42aeffefeff4d50a14520c367f895d04154efd6cf"
+          },
+          "raw_sha256": "dbacae9f2a1289f5b2fb6822361179a8a554a78a6d284384b78efe6f76fde0ae",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 5601657973035289071
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -1020441917908962761
+            },
+            "m_Name": "",
+            "mShowClip": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "mHideClip": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "mLoopClip": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "mMaskType": 1,
+            "mWindowType": 1,
+            "mFullScreen": 1,
+            "mCloseByClickMask": 1,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ui_team.bundle",
+            "bundle_hash": "2055961b629b701e318e1a37143a222b",
+            "path_id": "-2155564285571839505",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2055961b629b701e318e1a37143a222b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 752911,
+            "bundle_sha256": "bdb93686e076917aceea18d42aeffefeff4d50a14520c367f895d04154efd6cf"
+          },
+          "raw_sha256": "963f1f9d19b7fc01de3b6472dc21f69f61075d0fd944c98ae381093994dfb68c",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 5601657973035289071
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -711665045149503606
+            },
+            "m_Name": "",
+            "StoryNodeKeys": [
+              "TeamInvitePanelPrivateMap.NPCBtn",
+              "TeamInvitePanelPrivateMap.ReturnBtn"
+            ],
+            "StoryNodes": [
+              {
+                "m_FileID": 0,
+                "m_PathID": -3836470138702935569
+              },
+              {
+                "m_FileID": 0,
+                "m_PathID": -3663061465432077841
+              }
+            ]
+          }
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ui_team.bundle",
+            "bundle_hash": "2055961b629b701e318e1a37143a222b",
+            "path_id": "3513920369596549615",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2055961b629b701e318e1a37143a222b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 752911,
+            "bundle_sha256": "bdb93686e076917aceea18d42aeffefeff4d50a14520c367f895d04154efd6cf"
+          },
+          "raw_sha256": "1dc3dd3ea68fbfaa1a30714fb18ab53aa2c17498732825faa40917ba0be90234",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 6170300234208233967
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -313811669401408955
+            },
+            "m_Name": "",
+            "m_IgnoreReversedGraphics": true,
+            "m_BlockingObjects": 0,
+            "m_BlockingMask": {
+              "m_Bits": 4294967295
+            }
+          }
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ui_team.bundle",
+            "bundle_hash": "2055961b629b701e318e1a37143a222b",
+            "path_id": "5149894319901166063",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2055961b629b701e318e1a37143a222b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 752911,
+            "bundle_sha256": "bdb93686e076917aceea18d42aeffefeff4d50a14520c367f895d04154efd6cf"
+          },
+          "raw_sha256": "d4e8df79c85e6ffeff6d2c694e7b0ca690b6be6a0ed210fe178d960b7e3c1038",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": -7698298608529192465
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -313811669401408955
+            },
+            "m_Name": "",
+            "m_IgnoreReversedGraphics": true,
+            "m_BlockingObjects": 0,
+            "m_BlockingMask": {
+              "m_Bits": 4294967295
+            }
+          }
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ui_team.bundle",
+            "bundle_hash": "2055961b629b701e318e1a37143a222b",
+            "path_id": "-2285678922581030417",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2055961b629b701e318e1a37143a222b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 752911,
+            "bundle_sha256": "bdb93686e076917aceea18d42aeffefeff4d50a14520c367f895d04154efd6cf"
+          },
+          "raw_sha256": "088fd2629d388b06bba06029722578d8817b33750baa8c15bfc6e575acdce674",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": -2535657159079441937
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -313811669401408955
+            },
+            "m_Name": "",
+            "m_IgnoreReversedGraphics": true,
+            "m_BlockingObjects": 0,
+            "m_BlockingMask": {
+              "m_Bits": 4294967295
+            }
+          }
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ui_team.bundle",
+            "bundle_hash": "2055961b629b701e318e1a37143a222b",
+            "path_id": "1403068813367036399",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2055961b629b701e318e1a37143a222b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 752911,
+            "bundle_sha256": "bdb93686e076917aceea18d42aeffefeff4d50a14520c367f895d04154efd6cf"
+          },
+          "raw_sha256": "5ecf9ed7e4aee7288c210767269ca675f5b6de2258f832bd50ca12699e8f18e6",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 8627945377564707311
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -313811669401408955
+            },
+            "m_Name": "",
+            "m_IgnoreReversedGraphics": true,
+            "m_BlockingObjects": 0,
+            "m_BlockingMask": {
+              "m_Bits": 4294967295
+            }
+          }
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ui_team.bundle",
+            "bundle_hash": "2055961b629b701e318e1a37143a222b",
+            "path_id": "-1220196627848246801",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2055961b629b701e318e1a37143a222b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 752911,
+            "bundle_sha256": "bdb93686e076917aceea18d42aeffefeff4d50a14520c367f895d04154efd6cf"
+          },
+          "raw_sha256": "4bd730fe94c57201debfea608d434e2279acc536ccc0be9a6ae741fb64705c58",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 3507702200558733807
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -313811669401408955
+            },
+            "m_Name": "",
+            "m_IgnoreReversedGraphics": true,
+            "m_BlockingObjects": 0,
+            "m_BlockingMask": {
+              "m_Bits": 4294967295
+            }
+          }
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ui_team.bundle",
+            "bundle_hash": "2055961b629b701e318e1a37143a222b",
+            "path_id": "-2120390332604691985",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2055961b629b701e318e1a37143a222b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 752911,
+            "bundle_sha256": "bdb93686e076917aceea18d42aeffefeff4d50a14520c367f895d04154efd6cf"
+          },
+          "raw_sha256": "f5018301a25e290ab4437335b706a74846954f44c5c5a7427f3a0e0781073d3f",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": -3626737793174418961
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -313811669401408955
+            },
+            "m_Name": "",
+            "m_IgnoreReversedGraphics": true,
+            "m_BlockingObjects": 0,
+            "m_BlockingMask": {
+              "m_Bits": 4294967295
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/StoryUI/native-registrations.json",
+      "sha256": "456eca90eb39ac13e0b76528507a5f42992e21ff35a69887584a360f0917154a",
+      "meta_sha256": "d2531f76e956c663c8b8528b04ebac14bf1e293f8eeb2d9fd7ac968230d64494",
+      "compatibility_manifest": "884_156692"
+    }
+  ],
+  "operation": "Read each selected current prefab and preserve complete registration, raycaster and window fields and resolved hierarchy addresses. The installed data and format are identical; retain its existing runtime compatibility manifest and metadata."
+}

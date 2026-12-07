@@ -14,6 +14,8 @@
 
 既有家园对白的语音停止事件、旁白角色与镜头配置按[当前对白设置来源](../../assets/reference/current-home-story-settings-source-manifest.json)维护，仅同步原有配置字段，保留资源路径、GUID 与数据格式；配置来源不代表所有对白宿主及镜头流程已完成接入。
 
+既有副本与组队窗口的剧情节点、射线检测和窗口类型按[当前原生注册来源](../../assets/reference/official-map/current-story-ui-registration-source-manifest.json)维护；字段及层级地址一致时保留既有数据格式和运行时兼容标识。
+
 ## 自定义实现
 
 用户要求移除对白背景黄色弧线上方的灰色渐变阴影，其余原图、布局和交互保持官方表现；该派生美术属于已确认差异，不标为官方原样。
