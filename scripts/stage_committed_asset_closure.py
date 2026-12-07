@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import posixpath
 import re
 import subprocess
 
@@ -52,6 +53,7 @@ def stage(work, head, roots):
             if token in index: raise ValueError('Duplicate committed asset GUID: ' + token)
             index[token] = path[:-5]
         cache.write_text(json.dumps(index, sort_keys=True), 'utf8')
+    assets = set(index.values())
     pending, visited, unresolved, outputs = set(roots), set(), set(), {}
     while pending:
         selected = sorted(pending - visited); pending.clear()
@@ -77,6 +79,14 @@ def stage(work, head, roots):
                 target.write_bytes(raw)
             outputs[path] = digest; visited.add(path)
             if not path.endswith('.meta'): pending.add(path + '.meta')
+            if path.endswith(('.shader', '.compute', '.cginc', '.hlsl', '.glslinc')):
+                # Shader includes are textual references, not serialized GUIDs.
+                # Engine/package headers remain supplied by the existing project.
+                for include in re.findall(rb'(?m)^\s*#\s*include(?:_with_pragmas)?\s*["<]([^">]+)[">]', raw):
+                    include = include.decode('utf8').replace('\\', '/')
+                    dependency = posixpath.normpath('unity/' + include if include.startswith('Assets/')
+                        else posixpath.join(posixpath.dirname(path), include))
+                    if dependency in assets: pending.add(dependency)
             if path.endswith(('.asset', '.prefab', '.mat', '.controller', '.anim', '.playable')):
                 # Keep the literal prefix available to Python's fast search;
                 # a leading word-boundary assertion scans huge texture hex
