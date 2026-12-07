@@ -123,7 +123,8 @@ namespace Zjcs.Editor.Combat
                 Material material = catalog.Find(binding.path);
                 if (material == null || material.shader != AssetDatabase.LoadAssetAtPath<Shader>(shader.path)
                     || ShaderUtil.ShaderHasError(material.shader) || material.renderQueue != (source.queue < 0 ? material.shader.renderQueue : source.queue)
-                    || !material.shaderKeywords.OrderBy(k => k).SequenceEqual(source.keywords.OrderBy(k => k)))
+                    || !material.enabledKeywords.Select(k => k.name).OrderBy(k => k)
+                        .SequenceEqual(source.keywords.OrderBy(k => k)))
                     throw new InvalidDataException("Original HUD material or shader did not bind: " + binding.path);
                 foreach (var value in source.floats)
                     if (material.HasProperty(value.name) && !Mathf.Approximately(material.GetFloat(value.name), value.value))

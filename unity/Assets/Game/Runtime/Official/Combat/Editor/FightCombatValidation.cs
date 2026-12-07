@@ -251,18 +251,24 @@ namespace Zjcs.Combat.Official.EditorTools
 
         private static void RunBossHudSpriteBindingTest()
         {
-            OfficialBattleHudCatalog catalog = OfficialBattleHudCatalog.LoadDefault();
-            BattleBossHpBarBinding binding = catalog.FindPrefab("boss_item")?.bossHpBar;
-            if (binding == null || binding.hpSpriteFiles == null || binding.hpSpriteFiles.Length != 5
-                || binding.shieldColors == null || binding.shieldColors.Length != 2
-                || !Mathf.Approximately(binding.moveSpeed, 0.1f))
+            GameObject prefab = Resources.Load<GameObject>("Combat/Boss/HpAndShieldBar");
+            Component binding = prefab == null ? null : prefab.GetComponent("FightBossHpAndShieldBar");
+            if (binding == null)
                 throw new InvalidOperationException("Official boss HP bar sprite and movement bindings are incomplete.");
-            foreach (string file in binding.hpSpriteFiles)
-                if (catalog.FindSprite(file) == null)
-                    throw new InvalidOperationException("Official boss HP layer sprite is not bound: " + file);
-            if (catalog.FindSprite(binding.shieldSpriteFile) == null
-                || catalog.FindSprite(binding.emptyBarSpriteFile) == null)
-                throw new InvalidOperationException("Official boss shield or empty layer sprite is not bound.");
+            var fields = new SerializedObject(binding);
+            SerializedProperty sprites = fields.FindProperty("HpSprites");
+            SerializedProperty colors = fields.FindProperty("ShieldColors");
+            SerializedProperty speed = fields.FindProperty("MoveSpeed");
+            if (sprites == null || sprites.arraySize != 5 || colors == null || colors.arraySize != 2
+                || speed == null || !Mathf.Approximately(speed.floatValue, 0.1f))
+                throw new InvalidOperationException("Official boss HP bar sprite and movement bindings are incomplete.");
+            for (int index = 0; index < sprites.arraySize; index++)
+                if (sprites.GetArrayElementAtIndex(index).objectReferenceValue == null)
+                    throw new InvalidOperationException("Official boss HP layer sprite is not bound.");
+            foreach (string name in new[] { "TopImg", "CenterImg", "BottomImg", "CurrentCountText",
+                "ShieldSprite", "EmptyBarSprite" })
+                if (fields.FindProperty(name)?.objectReferenceValue == null)
+                    throw new InvalidOperationException("Official boss HP bar binding is missing: " + name);
         }
 
         private static void RunMovementRulesTest()
