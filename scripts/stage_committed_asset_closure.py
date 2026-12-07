@@ -78,8 +78,13 @@ def stage(work, head, roots):
             outputs[path] = digest; visited.add(path)
             if not path.endswith('.meta'): pending.add(path + '.meta')
             if path.endswith(('.asset', '.prefab', '.mat', '.controller', '.anim', '.playable')):
-                for token in re.findall(rb'\bguid:\s*([a-f0-9]{32})', raw):
-                    token = token.decode()
+                # Keep the literal prefix available to Python's fast search;
+                # a leading word-boundary assertion scans huge texture hex
+                # payloads byte by byte. Preserve the original ASCII boundary.
+                for match in re.finditer(rb'guid:\s*([a-f0-9]{32})', raw):
+                    previous = raw[match.start() - 1:match.start()] if match.start() else b''
+                    if previous.isalnum() or previous == b'_': continue
+                    token = match[1].decode()
                     if token in index: pending.add(index[token])
                     elif not token.startswith('0000000000000000'): unresolved.add(token)
     print('Staged committed asset closure:', len(outputs), 'files;', len(unresolved), 'unmapped GUIDs', flush=True)
