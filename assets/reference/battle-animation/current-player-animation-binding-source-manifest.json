@@ -1,0 +1,1059 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/battle-animation/player-animation-binding-source-manifest.json": "9dee8e21f15b4c89c6d02b8a0cb3b1607e214d11c90fe79d5ecf7ebb2af09317",
+    "unity/Assets/Game/Resources/Combat/player-animation-binding.json": "a25d09c1d02d292b27a6620d59b7ac8df7e92c99e5308ce47d3c34ee1216cbce",
+    "unity/Assets/Game/Resources/Combat/player-animation-binding.json.meta": "c6877ca392808a115bcb29fc090cd8124dbab1a95a7f93eaccc6076385682f1a",
+    "scripts/prepare_battle_player_animation_binding.py": "ee0181974030447ed721be3dd37b185af6f49a8925b74f34aeb10191251e35ae",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/official_unity_schema.py": "5cafca361f53d5fd56ef6259967c7aae7ff3118675bebb9ec941d41389d93d64",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/bind_current_map14_environment_prefabs.py": "5dab28e4331ffc0ef38b08c78c7a4915eee9a6592c9516d045d9ce18a2359850",
+    "scripts/refresh_current_map13_ui_particles.py": "c6450cef1eb1b37981650ea94493b80d7864b45aa8fffdf2668e5f6705648e7e"
+  },
+  "historical_bundle": {
+    "source": {
+      "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+      "bundle_hash": "d9ab0a5f474bae3c43f40d039f23b412",
+      "path_id": "7713303701276717622",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/d9ab0a5f474bae3c43f40d039f23b412.bundle",
+      "manifest": "884_156692",
+      "bundle_size": 33770,
+      "bundle_sha256": "0c837b95583bf1ab22b21e59a5c3f8d79f5e67253002c161f76603b622f79aad"
+    },
+    "sha256": "0c837b95583bf1ab22b21e59a5c3f8d79f5e67253002c161f76603b622f79aad",
+    "bytes": 33770
+  },
+  "native_objects": [
+    {
+      "historical_source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "d9ab0a5f474bae3c43f40d039f23b412",
+        "path_id": "7713303701276717622",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/d9ab0a5f474bae3c43f40d039f23b412.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 33770,
+        "bundle_sha256": "0c837b95583bf1ab22b21e59a5c3f8d79f5e67253002c161f76603b622f79aad"
+      },
+      "historical_sha256": "1b775b9144016204712d36d6453e587b30445ca63650acd8de6d231ee0e44382",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "88260797cd4135be4f688dceee93cf63",
+        "path_id": "7713303701276717622",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/88260797cd4135be4f688dceee93cf63.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 33863,
+        "bundle_sha256": "0ed15f203a990097d4a2c4e1b42a2a317f06f7f68ea3aacbdd669636f0f5a51a"
+      },
+      "object_sha256": "1b775b9144016204712d36d6453e587b30445ca63650acd8de6d231ee0e44382",
+      "references": [
+        {
+          "field": "/m_GameObject",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7669644911584480714
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Script",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7068246151300635464
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/myAnimator",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7087258962153901514
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        }
+      ]
+    },
+    {
+      "historical_source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "d9ab0a5f474bae3c43f40d039f23b412",
+        "path_id": "-2149675590359190986",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/d9ab0a5f474bae3c43f40d039f23b412.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 33770,
+        "bundle_sha256": "0c837b95583bf1ab22b21e59a5c3f8d79f5e67253002c161f76603b622f79aad"
+      },
+      "historical_sha256": "4da669aed0694a6c5c54a8fecd23abbc1479fff4ef2df58593d78556236eb732",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "88260797cd4135be4f688dceee93cf63",
+        "path_id": "-2149675590359190986",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/88260797cd4135be4f688dceee93cf63.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 33863,
+        "bundle_sha256": "0ed15f203a990097d4a2c4e1b42a2a317f06f7f68ea3aacbdd669636f0f5a51a"
+      },
+      "object_sha256": "4da669aed0694a6c5c54a8fecd23abbc1479fff4ef2df58593d78556236eb732",
+      "references": [
+        {
+          "field": "/m_GameObject",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 894743827715715638
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Script",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8295443072082418994
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/AppearanceCharacter",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5254052578025599542
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/AnimController",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7713303701276717622
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        }
+      ]
+    },
+    {
+      "historical_source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "d9ab0a5f474bae3c43f40d039f23b412",
+        "path_id": "-7087258962153901514",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/d9ab0a5f474bae3c43f40d039f23b412.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 33770,
+        "bundle_sha256": "0c837b95583bf1ab22b21e59a5c3f8d79f5e67253002c161f76603b622f79aad"
+      },
+      "historical_sha256": "468853158a7b5a4943a8b915053dca5098cd1b572bb67b8db0675c008e1a448b",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "88260797cd4135be4f688dceee93cf63",
+        "path_id": "-7087258962153901514",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/88260797cd4135be4f688dceee93cf63.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 33863,
+        "bundle_sha256": "0ed15f203a990097d4a2c4e1b42a2a317f06f7f68ea3aacbdd669636f0f5a51a"
+      },
+      "object_sha256": "468853158a7b5a4943a8b915053dca5098cd1b572bb67b8db0675c008e1a448b",
+      "references": [
+        {
+          "field": "/m_GameObject",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 894743827715715638
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Controller",
+          "pointer": {
+            "m_FileID": 12,
+            "m_PathID": 1049759555230375551
+          },
+          "cab": "archive:/cab-306b82958d88f63c951852bab9c03844/cab-306b82958d88f63c951852bab9c03844"
+        }
+      ]
+    },
+    {
+      "historical_source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "d9ab0a5f474bae3c43f40d039f23b412",
+        "path_id": "4795462776269369910",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/d9ab0a5f474bae3c43f40d039f23b412.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 33770,
+        "bundle_sha256": "0c837b95583bf1ab22b21e59a5c3f8d79f5e67253002c161f76603b622f79aad"
+      },
+      "historical_sha256": "ceb5b2a0ca77b9e57eed750b1cc610ee14215bf46c9ff0f5bcaf08f99408840c",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "88260797cd4135be4f688dceee93cf63",
+        "path_id": "4795462776269369910",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/88260797cd4135be4f688dceee93cf63.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 33863,
+        "bundle_sha256": "0ed15f203a990097d4a2c4e1b42a2a317f06f7f68ea3aacbdd669636f0f5a51a"
+      },
+      "object_sha256": "ceb5b2a0ca77b9e57eed750b1cc610ee14215bf46c9ff0f5bcaf08f99408840c",
+      "references": [
+        {
+          "field": "/m_GameObject",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 894743827715715638
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/0",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1382928389484645834
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/1",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5926637018925764042
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/2",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6818872060727325238
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/3",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4000945694195387850
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/4",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5840268281445151286
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/5",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1549356328971079114
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/6",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5447604103576751562
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/7",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8829904613646987830
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/8",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4744580218337096246
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Father",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -986187199062871498
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        }
+      ]
+    },
+    {
+      "historical_source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "d9ab0a5f474bae3c43f40d039f23b412",
+        "path_id": "-986187199062871498",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/d9ab0a5f474bae3c43f40d039f23b412.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 33770,
+        "bundle_sha256": "0c837b95583bf1ab22b21e59a5c3f8d79f5e67253002c161f76603b622f79aad"
+      },
+      "historical_sha256": "97d6186d2ea983316966dd3bccfd6aad45331ae9de63555ba95f555028f3803a",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "88260797cd4135be4f688dceee93cf63",
+        "path_id": "-986187199062871498",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/88260797cd4135be4f688dceee93cf63.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 33863,
+        "bundle_sha256": "0ed15f203a990097d4a2c4e1b42a2a317f06f7f68ea3aacbdd669636f0f5a51a"
+      },
+      "object_sha256": "97d6186d2ea983316966dd3bccfd6aad45331ae9de63555ba95f555028f3803a",
+      "references": [
+        {
+          "field": "/m_GameObject",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 994997813862068790
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/0",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4795462776269369910
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/1",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1446046408796605898
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/2",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3796383143735070154
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/3",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8075105280777777718
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Father",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -9069736779095150026
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        }
+      ]
+    },
+    {
+      "historical_source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "d9ab0a5f474bae3c43f40d039f23b412",
+        "path_id": "-9069736779095150026",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/d9ab0a5f474bae3c43f40d039f23b412.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 33770,
+        "bundle_sha256": "0c837b95583bf1ab22b21e59a5c3f8d79f5e67253002c161f76603b622f79aad"
+      },
+      "historical_sha256": "ba8cfd6b478f1851c2d18621e4bcd9da31ade415450d962ab3269e13e08696cd",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "88260797cd4135be4f688dceee93cf63",
+        "path_id": "-9069736779095150026",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/88260797cd4135be4f688dceee93cf63.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 33863,
+        "bundle_sha256": "0ed15f203a990097d4a2c4e1b42a2a317f06f7f68ea3aacbdd669636f0f5a51a"
+      },
+      "object_sha256": "ba8cfd6b478f1851c2d18621e4bcd9da31ade415450d962ab3269e13e08696cd",
+      "references": [
+        {
+          "field": "/m_GameObject",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1294736940787823158
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/0",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -986187199062871498
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/1",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -8939155230875389386
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/2",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1292484993265300022
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/3",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -844589820626079178
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Father",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5101625185018376758
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        }
+      ]
+    },
+    {
+      "historical_source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "d9ab0a5f474bae3c43f40d039f23b412",
+        "path_id": "5101625185018376758",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/d9ab0a5f474bae3c43f40d039f23b412.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 33770,
+        "bundle_sha256": "0c837b95583bf1ab22b21e59a5c3f8d79f5e67253002c161f76603b622f79aad"
+      },
+      "historical_sha256": "e51439a1c8214eda5b1fad1d6e247e74d68180756aec4fdcaace16ac4bc6ddca",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "88260797cd4135be4f688dceee93cf63",
+        "path_id": "5101625185018376758",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/88260797cd4135be4f688dceee93cf63.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 33863,
+        "bundle_sha256": "0ed15f203a990097d4a2c4e1b42a2a317f06f7f68ea3aacbdd669636f0f5a51a"
+      },
+      "object_sha256": "e51439a1c8214eda5b1fad1d6e247e74d68180756aec4fdcaace16ac4bc6ddca",
+      "references": [
+        {
+          "field": "/m_GameObject",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7669644911584480714
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/0",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -9069736779095150026
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Children/1",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3542547185510642230
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        }
+      ]
+    },
+    {
+      "historical_source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "d9ab0a5f474bae3c43f40d039f23b412",
+        "path_id": "894743827715715638",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/d9ab0a5f474bae3c43f40d039f23b412.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 33770,
+        "bundle_sha256": "0c837b95583bf1ab22b21e59a5c3f8d79f5e67253002c161f76603b622f79aad"
+      },
+      "historical_sha256": "7f7f334a704070f354758f957ba1aa0782c30a94116d2f951ae09fb0fca4636f",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "88260797cd4135be4f688dceee93cf63",
+        "path_id": "894743827715715638",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/88260797cd4135be4f688dceee93cf63.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 33863,
+        "bundle_sha256": "0ed15f203a990097d4a2c4e1b42a2a317f06f7f68ea3aacbdd669636f0f5a51a"
+      },
+      "object_sha256": "7f7f334a704070f354758f957ba1aa0782c30a94116d2f951ae09fb0fca4636f",
+      "references": [
+        {
+          "field": "/m_Component/0/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4795462776269369910
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/1/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8857705628254073398
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/2/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6750250421886062026
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/3/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7087258962153901514
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/4/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8908807165058413110
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/5/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1513868864412061130
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/6/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5254052578025599542
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/7/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2149675590359190986
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/8/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -86153000818511306
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/9/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6402808263210044874
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/10/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1421711916580146634
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/11/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3193075891187872310
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/12/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3912702253541683766
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        }
+      ]
+    },
+    {
+      "historical_source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "d9ab0a5f474bae3c43f40d039f23b412",
+        "path_id": "994997813862068790",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/d9ab0a5f474bae3c43f40d039f23b412.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 33770,
+        "bundle_sha256": "0c837b95583bf1ab22b21e59a5c3f8d79f5e67253002c161f76603b622f79aad"
+      },
+      "historical_sha256": "474ab5d307525d0e8dd823fcd961addb1d4a6b94920a8b5e0a97d8b8b7aa71a7",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "88260797cd4135be4f688dceee93cf63",
+        "path_id": "994997813862068790",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/88260797cd4135be4f688dceee93cf63.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 33863,
+        "bundle_sha256": "0ed15f203a990097d4a2c4e1b42a2a317f06f7f68ea3aacbdd669636f0f5a51a"
+      },
+      "object_sha256": "474ab5d307525d0e8dd823fcd961addb1d4a6b94920a8b5e0a97d8b8b7aa71a7",
+      "references": [
+        {
+          "field": "/m_Component/0/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -986187199062871498
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/1/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2040905077746830794
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        }
+      ]
+    },
+    {
+      "historical_source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "d9ab0a5f474bae3c43f40d039f23b412",
+        "path_id": "1294736940787823158",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/d9ab0a5f474bae3c43f40d039f23b412.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 33770,
+        "bundle_sha256": "0c837b95583bf1ab22b21e59a5c3f8d79f5e67253002c161f76603b622f79aad"
+      },
+      "historical_sha256": "aadea780c0fcd1c05992123bf0b26c0fc101367dd9d98ac203323edcfbea7afa",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "88260797cd4135be4f688dceee93cf63",
+        "path_id": "1294736940787823158",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/88260797cd4135be4f688dceee93cf63.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 33863,
+        "bundle_sha256": "0ed15f203a990097d4a2c4e1b42a2a317f06f7f68ea3aacbdd669636f0f5a51a"
+      },
+      "object_sha256": "aadea780c0fcd1c05992123bf0b26c0fc101367dd9d98ac203323edcfbea7afa",
+      "references": [
+        {
+          "field": "/m_Component/0/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -9069736779095150026
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/1/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 109853421538505270
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/2/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -4571276490448244170
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/3/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1798591870244155958
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/4/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6489832178813301302
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        }
+      ]
+    },
+    {
+      "historical_source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "d9ab0a5f474bae3c43f40d039f23b412",
+        "path_id": "-7669644911584480714",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/d9ab0a5f474bae3c43f40d039f23b412.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 33770,
+        "bundle_sha256": "0c837b95583bf1ab22b21e59a5c3f8d79f5e67253002c161f76603b622f79aad"
+      },
+      "historical_sha256": "2ace6ca882a1fb7cfb8ca28f267158b8b17d015fbc9108c8a51db977f885c097",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightcharacter_3100.bundle",
+        "bundle_hash": "88260797cd4135be4f688dceee93cf63",
+        "path_id": "-7669644911584480714",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/88260797cd4135be4f688dceee93cf63.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 33863,
+        "bundle_sha256": "0ed15f203a990097d4a2c4e1b42a2a317f06f7f68ea3aacbdd669636f0f5a51a"
+      },
+      "object_sha256": "2ace6ca882a1fb7cfb8ca28f267158b8b17d015fbc9108c8a51db977f885c097",
+      "references": [
+        {
+          "field": "/m_Component/0/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5101625185018376758
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/1/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3977452817113477686
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/2/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -6256423081806466506
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/3/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -1531258656909299146
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/4/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -8946214543443627466
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/5/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 6869168949656416822
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/6/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2895871838988268086
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/7/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1201489240013664822
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/8/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -7294026346423782858
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/9/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8507676232989405750
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/10/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5510025630674259402
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/11/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2415698695657550390
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/12/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -3500529741462179274
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/13/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5090246961006710218
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/14/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 3546442206406373942
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/15/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -5995794883807677898
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/16/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 181597090344923702
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/17/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 831841387373130294
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/18/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1548736109746385462
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/19/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1366715228306403894
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/20/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4433291963454911030
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/21/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -500651654501174730
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/22/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -9122499935576329674
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/23/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7713303701276717622
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/24/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 8861557149577245238
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/25/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2480894565341393462
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/26/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 5493309188617859638
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/27/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 1519606846492439094
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/28/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7632417464021217846
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/29/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4855883506403766838
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/30/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4299759183653892662
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/31/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 7571431609430241846
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/32/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": 4587830723819467318
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        },
+        {
+          "field": "/m_Component/33/component",
+          "pointer": {
+            "m_FileID": 0,
+            "m_PathID": -2858450895035895242
+          },
+          "cab": "cab-1dbf418da3830aeb7cd62cee41ef09c4"
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Combat/player-animation-binding.json",
+      "previous_sha256": "a25d09c1d02d292b27a6620d59b7ac8df7e92c99e5308ce47d3c34ee1216cbce",
+      "sha256": "13dfec314bd6cdad42d70f99c25365a0d6b9163a3aaac574d7c58b2d458620da",
+      "meta_sha256": "c6877ca392808a115bcb29fc090cd8124dbab1a95a7f93eaccc6076385682f1a",
+      "format_change": false
+    }
+  ],
+  "generator": {
+    "path": "scripts/bind_current_player_animation.py",
+    "sha256": "fec8db4a8fd52166c49d7da1f8ff80f70d7a4a7b729b0880baa6d15e4970b1ef"
+  },
+  "operation": "Retain the existing player animation projection after verifying all 11 original native objects and their actual references against the current source. Update its version without changing the binding values or format; attachments retain separate provenance."
+}
