@@ -155,7 +155,8 @@ def load_fast_stage_templates(apk):
 
 def load_current_interaction_inputs():
     source = OfficialSource()
-    apk, constructors = Apk(), Constructors(source.prepared_path / "official-code")
+    code_root = source.prepared_path / "official-code"
+    apk, constructors = Apk(), Constructors(code_root)
     templates, stage_fast_types, template_evidence = load_fast_stage_templates(apk)
     input_records = {}
 
@@ -173,6 +174,21 @@ def load_current_interaction_inputs():
         "Map/map_area": table("map_area", "TbMapAreaInfo"),
         "Map/entity_extend_parameter": table("entity_extend_parameter", "TbEntityExtendParameterInfo"),
     }
+    code_receipt = json.loads((source.prepared_path / "code-manifest.json").read_bytes())
+    metadata = code_root / "global-metadata.dat"
+    if code_receipt["manifest"] != source.version or code_receipt["apk_sha256"] != source.apk_sha256 \
+            or sha256(metadata.read_bytes()) != code_receipt["metadata_sha256"]:
+        raise ValueError("Interaction table metadata differs from the active source")
+    constructor_paths = []
+    for name, content in constructors.sources.items():
+        if not content:
+            continue
+        candidates = (code_root / "common-source/Common" / (name + ".cs"),
+                      code_root / "common-source/Common.LubanGen" / (name + ".cs"))
+        constructor_paths.append(next(path for path in candidates if path.is_file()))
+    template_evidence["tableConstructors"] = source.verify_code_files(sorted(set(constructor_paths)))
+    template_evidence["tableMetadata"] = dict(path=metadata.relative_to(ROOT).as_posix(),
+                                              sha256=code_receipt["metadata_sha256"])
     template_evidence["decoded_sha256"] = sha256(json_bytes(templates))
     return apk.version, templates, tables, stage_fast_types, template_evidence, input_records
 
