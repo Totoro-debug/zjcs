@@ -203,10 +203,9 @@ def projected_batches(rows, native):
         if native and row['spine']:
             continue
         item = {k: deepcopy(row[k]) for k in ('metadata', 'positions', 'uvs', 'colors', 'indices')}
-        if native:
-            if row['sources'].get('unorm8'):
-                item['colors'] = [x / 255 for x in item['colors']]
-        else:
+        if row['sources'].get('unorm8'):
+            item['colors'] = [x / 255 for x in item['colors']]
+        if not native:
             item['positions'] = [v if i % 2 == 0 else -v for i, v in enumerate(item['positions'])]
             item['uvs'] = [v if i % 2 == 0 else 1 - v for i, v in enumerate(item['uvs'])]
             x, y, w, h = item['metadata']['bounds']
