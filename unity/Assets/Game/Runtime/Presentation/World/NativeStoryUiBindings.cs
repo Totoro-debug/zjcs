@@ -53,7 +53,7 @@ namespace Zjcs.Presentation.World
                 if (!source) throw new InvalidOperationException("Original story UI registration payload is missing.");
                 document = JsonUtility.FromJson<Document>(source.text);
             }
-            if (document.manifest != "884_156692") throw new InvalidOperationException("Story UI registration version differs.");
+            if (document.manifest != "911_156995") throw new InvalidOperationException("Story UI registration version differs.");
             Prefab prefab = Array.Find(document.prefabs, value => value.name == prefabName)
                 ?? throw new InvalidOperationException("Original story UI registrations are not bound: " + prefabName);
             foreach (Window source in prefab.windows ?? Array.Empty<Window>())
