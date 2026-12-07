@@ -18,6 +18,7 @@
 - 可选房屋外观及对应雪景已完成原生接线，并通过隔离 Unity 的原生预览、选用、天气切换、冷读恢复及逐套实际渲染核验。外观沿官方主题创建器替换，旧模型、实体数据和时间轴一同释放。[外观来源](../../../assets/reference/home-house-outside-native-source-manifest.json)
 - 可选庭院地面及雪景的原生资源与依赖已迁移，保留原层级、访客模板、拾取预制体及槽位引用；已通过隔离 Unity 的导入、组件引用和原提示图恢复检查。正式主城的地面主题替换、访客、本地拾取服务及完整场景渲染仍待接通验证。[地面来源](../../../assets/reference/home-ground-native-source-manifest.json)
 - 场景点击沿原射线命中及界面遮挡顺序，受主城和弹窗状态约束。床已从实际碰撞体贯通修复与存档恢复。完整原生场景、环境遮挡及 Windows Player 表现待核验。[建筑导航](../city-and-home.md#建筑)
+- 十种已用家具修复特效沿用原生层级、槽位和时间参数，材质及纹理按[当前来源](../../../assets/reference/current-home-repair-effects-source-manifest.json)维护。
 
 ## 自定义实现
 
