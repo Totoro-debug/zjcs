@@ -23,7 +23,7 @@ namespace Zjcs.Presentation.Combat
         {
             string scoped = assets?.PresentationResource("role-views");
             var selected = scoped != null ? Read(scoped, assets.SourceManifest)
-                : roles ?? (roles = Read("Combat/SummonRoleViews/role-views", "884_156692"));
+                : roles ?? (roles = Read("Combat/SummonRoleViews/role-views", "911_156995"));
             return selected.TryGetValue(entityId, out var role) ? role : null;
         }
 
