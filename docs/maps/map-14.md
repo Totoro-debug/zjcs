@@ -16,6 +16,8 @@
 
 元素门提示图的原生快照与运行配置按[当前图节点来源](../../assets/reference/npc-assistance/current-roadblock-tip-graph-source-manifest.json)同步，保留根节点、属性条件和地图阶段条件的连接关系。配置取当前完整预设与目标状态；字段格式和既有运行适配未覆盖的条件参数分别核对。
 
+既有元素门 8623 控制器及动画按[当前动画来源](../../assets/reference/npc-assistance/current-roadblock-controller-source-manifest.json)绑定，原生对象数据一致的资源保留现有文件与引用。
+
 路障文本目录按[当前复合界面配置来源](../../assets/reference/current-compound-ui-text-catalogs-source-manifest.json)维护简中条目和条件颜色，遮罩节点、按钮及 RawImage 的路径与 UV 参数按当前 WorldCanvas 原生对象核对，保留既有本地加载地址和 JSON 结构。
 
 交物界面复用的既有 Ogg 音效按[当前共享音频来源](../../assets/reference/official-map/current-handin-shared-audio-source-manifest.json)替换，保留编码格式、声道、采样率、码率及原有资源身份，并同步交物与商城目录中的对应文件哈希。
