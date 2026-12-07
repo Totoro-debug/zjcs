@@ -6,6 +6,7 @@ import re
 import subprocess
 
 from official_apk import ROOT
+from committed_unity_snapshot import reuse_lfs_payload
 
 
 def blobs(head, paths, objects=None):
@@ -58,9 +59,18 @@ def stage(work, head, roots):
         for path, raw in blobs(head, selected).items():
             if not path.startswith('unity/Assets/') or '..' in Path(path).parts:
                 raise ValueError('Asset is outside the committed Unity project: ' + path)
-            if raw.startswith(b'version https://git-lfs.github.com/spec/v1'):
-                raw = subprocess.check_output(['git', 'lfs', 'smudge'], cwd=ROOT, input=raw)
             target = project / path.removeprefix('unity/')
+            if raw.startswith(b'version https://git-lfs.github.com/spec/v1'):
+                pointer = raw
+                for candidate in (target, ROOT / path):
+                    if reuse_lfs_payload(candidate, pointer):
+                        raw = candidate.read_bytes()
+                        fields = dict(line.split(b' ', 1) for line in pointer.splitlines())
+                        if fields[b'oid'] != ('sha256:' + hashlib.sha256(raw).hexdigest()).encode():
+                            raise RuntimeError('LFS payload changed during staging: ' + str(candidate))
+                        break
+                else:
+                    raw = subprocess.check_output(['git', 'lfs', 'smudge'], cwd=ROOT, input=pointer)
             target.parent.mkdir(parents=True, exist_ok=True)
             digest = hashlib.sha256(raw).hexdigest()
             if not target.exists() or hashlib.sha256(target.read_bytes()).hexdigest() != digest:
