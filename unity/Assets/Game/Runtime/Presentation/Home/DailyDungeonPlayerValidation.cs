@@ -100,6 +100,8 @@ namespace Zjcs.Presentation.Home
             player.CharacterCreated = true; player.CharacterName = "副本验证";
             player.Level = 40; player.Experience = character.CumulativeLevelExperience[40];
             player.Rank = 1; player.Wardrobe.Sex = 1; player.Wardrobe.Profession = 1; player.InitialWeaponType = 200;
+            player.Wardrobe.BaseSkins = character.DefaultSkins(player.Wardrobe.Sex, player.Wardrobe.Profession)
+                .OrderBy(pair => pair.Key).Select(pair => new OfflineAppearanceSkin { Type = pair.Key, Id = pair.Value }).ToList();
             player.SubRank = character.LevelLimits.Where(row => row.PlayerLevel >= 40 && row.PlayerBlessLevel == 0)
                 .Min(row => row.SubRank);
             player.Skills.Skills.Add(new OfflineOwnedSkill { ClassId = 10014, Rank = 1 });
