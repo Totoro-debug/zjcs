@@ -169,7 +169,7 @@ namespace Zjcs.Offline.ProfessionUI
             slotIndices = cuts.Select(draw => State.SlotPose.DrawSlot(draw)).ToList();
             if (cuts.Count > 0 && backend == null) throw new InvalidOperationException("Initialize original separator parts before drawing split geometry.");
             if (sceneParts.Count > 0 && backend == null) throw new InvalidOperationException("Bind original separator slots before drawing independent scene parts.");
-            batches.Build(State.Pose, State.CreateDrawSlots(slotIndices), settings.UseClipping, settings.PmaVertexColors, settings.ZSpacing);
+            batches.Build(State.Pose, State.CreateDrawSlots(slotIndices), settings.UseClipping, settings.PmaVertexColors, settings.ZSpacing, skeletonAlpha: State.A);
             if (backend != null)
             {
                 if (backend.PartsRenderers.Count < cuts.Count + 1)

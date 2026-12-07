@@ -861,6 +861,7 @@ namespace Zjcs.Presentation.Home
             RecoverPendingFastForward();
             DrainHomeInventory();
             OpenNativeStorage();
+            storage.BindPlayerGraph();
             hud.BindNativeRebateActivities(storage, storage.NativeLanguageTypeService, storage.NativeLanguageGroupConfig);
             hud.BindStoryNodes();
             hud.RefreshAll();
@@ -2063,9 +2064,9 @@ namespace Zjcs.Presentation.Home
             TickAstrologicalCharge();
             naturalTimeLimit?.RefreshCommittedProfile();
             environment?.Tick(Time.unscaledDeltaTime);
+            storage?.Tick(environment != null ? environment.DayPhase : 0f);
             homePlayer?.Tick(Time.unscaledDeltaTime);
             homeNpc?.Tick(Time.unscaledDeltaTime);
-            storage?.Tick(environment != null ? environment.DayPhase : 0f);
             scene?.Tick(Time.unscaledDeltaTime);
             hangUpHud?.Tick();
             hud?.Tick();
@@ -2110,6 +2111,8 @@ namespace Zjcs.Presentation.Home
         private void OnDestroy()
         {
             DisposeInitialMainline();
+            homePlayer?.Dispose();
+            homePlayer = null;
             CloseNativeStorage();
             furnitureStories?.Dispose();
             furnitureStories = null;

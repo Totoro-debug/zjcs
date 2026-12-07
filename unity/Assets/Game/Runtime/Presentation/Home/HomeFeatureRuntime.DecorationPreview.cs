@@ -89,6 +89,7 @@ namespace Zjcs.Presentation.Home
         internal sealed partial class NativeFurniture
         {
             int decorationPreviewWeatherId;
+            int decorationPreviewGroundId;
             internal void PreviewDecorationFurniture(EFurniture type, int itemId)
             {
                 if (disposed || room == null) throw new ObjectDisposedException(nameof(NativeFurniture));
@@ -101,7 +102,12 @@ namespace Zjcs.Presentation.Home
             }
             internal void PreviewDecorationTheme(HomeThemeType type, int itemId)
             {
-                if (type == HomeThemeType.Ground) snowEffects?.Preview(itemId);
+                if (type == HomeThemeType.Ground)
+                {
+                    decorationPreviewGroundId = itemId;
+                    snowEffects?.Preview(itemId);
+                    home.homePlayer?.RefreshGraphBindings();
+                }
                 if (type == HomeThemeType.House) room.ChangeHouse(itemId);
                 if (type == HomeThemeType.HouseOutside) outdoorThemes.OnSkinChanged(type, itemId, this, out _);
             }
@@ -112,6 +118,7 @@ namespace Zjcs.Presentation.Home
                 outdoorThemes.ReCreateAll(this);
                 RefreshNativeFruitTree();
                 snowEffects?.Refresh();
+                home.homePlayer?.RefreshGraphBindings();
             }
         }
     }

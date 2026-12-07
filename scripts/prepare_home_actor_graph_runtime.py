@@ -197,7 +197,7 @@ def prepare():
     for folder,name,refs in ((NODE,'Zjcs.Official.NodeGraph',['Unity.Newtonsoft.Json']),
         (GRAPH,'Zjcs.Official.HomeActorGraphs',['Zjcs.Official.NodeGraph','Zjcs.Official.HomeEntityBindings',
         'Zjcs.Official.HomeNavigation','Zjcs.Official.HomeActorSchedule','Zjcs.Official.HomeEnvironmentTime',
-        'Zjcs.Official.HomeFurniture','Zjcs.Official.HomeModelEnvironment','Zjcs.Official.ProfessionUI','Unity.Newtonsoft.Json'])):
+        'Zjcs.Official.HomeFurniture','Zjcs.Official.HomeModelEnvironment','Zjcs.Official.HomeUI','Zjcs.Official.ProfessionUI','Unity.Newtonsoft.Json'])):
         path=folder/(name+'.asmdef');write(path,(json.dumps(dict(name=name,references=refs),indent=2)+'\n').encode());meta(path)
     linker=GRAPH/'link.xml'
     write(linker,b'<linker>\n  <assembly fullname="Zjcs.Official.HomeActorGraphs" preserve="all" />\n  <assembly fullname="Zjcs.Official.NodeGraph" preserve="all" />\n</linker>\n');meta(linker)

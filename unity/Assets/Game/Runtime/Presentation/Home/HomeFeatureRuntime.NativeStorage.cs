@@ -229,6 +229,20 @@ namespace Zjcs.Presentation.Home
                 fruitTreeOutputItem = new FruitTreeOutputItem(this);
             }
             internal IStoryNodeRegisterMgr StoryNodes => storyNodes;
+            internal void BindPlayerGraph()
+            {
+                home.homePlayer.InitializeGraph(home.environment, entityRegistry,
+                    PlayerGroundBindingName,
+                    type => home.HasFurnitureForSkin((int)type), () => home.naturalTimeLimit.IsLimited,
+                    PublishActionEvent, NotifyPlayerBehaviour, RegisterAnimator);
+            }
+            private string PlayerGroundBindingName()
+            {
+                int skin = decorationPreviewGroundId != 0 ? decorationPreviewGroundId : GetThemeSkinId(HomeThemeType.Ground);
+                var weather = tables.GetWeatherOverride(skin,
+                    PreviewWeatherId != 0 ? PreviewWeatherId : GetEnvironmentSkinId(HomeEnvironmentType.Weather));
+                return weather == null ? tables.GetThemeSkin(skin).PrefabName : weather.PrefabName;
+            }
 
             internal GameObject GetInstance(EFurniture type)
                 => type == EFurniture.FruitTree ? fruitTreeInstance
@@ -287,7 +301,7 @@ namespace Zjcs.Presentation.Home
                 textures = new NativeSpineAppearanceBindings(assets.WeaponAppearance, materials);
                 rackServices = new HomeNativeWeaponRackServices(() => appearance, () => appearance,
                     new ProfessionAppearanceResolver(professionTables), professionTables, changed.Subscribe, textures, this);
-                nativeTime = new OfflineHomeNativeTime(() => Time.deltaTime, () => Time.timeScale);
+                nativeTime = new OfflineHomeNativeTime(() => home.environment.PlayableDeltaTime, () => home.environment.PlayableTimeScale);
                 var timelineAssets = Resources.Load<HomeNativeEnvironmentAssets>("Home/HomeNativeEnvironmentAssets");
                 if (!timelineAssets || timelineAssets.Duration <= 0)
                     throw new InvalidOperationException("The original shared home timeline duration is missing.");
@@ -383,6 +397,7 @@ namespace Zjcs.Presentation.Home
                 }
                 RefreshNativeFruitTree();
                 snowEffects?.Refresh();
+                home.homePlayer?.RefreshGraphBindings();
             }
 
             private void RefreshNativeFruitTree()
@@ -753,6 +768,7 @@ namespace Zjcs.Presentation.Home
             public void OnEntityWillDestroy(GameObject go)
             {
                 entityRegistry?.Remove(go);
+                home.homePlayer?.RefreshGraphBindings();
                 bool isHouse = go && go.GetComponent<HomeSlotEntityData>();
                 if (isHouse) home.scene.BindNativeHouse(null);
                 if (IsHouseOutside(go)) BindNativeOutside(null);
@@ -770,6 +786,7 @@ namespace Zjcs.Presentation.Home
             public void OnEntityCreated(GameObject go)
             {
                 entityRegistry.Add(go);
+                home.homePlayer?.RefreshGraphBindings();
                 if (go.GetComponent<HomeSlotEntityData>() || IsHouseOutside(go)) {
                     var houseState = new EntityState { Instance = go, IsTheme = true, CreatedFrame = Time.frameCount };
                     instances[go] = houseState;

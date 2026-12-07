@@ -1,6 +1,9 @@
 using System;
 using System.IO;
-using Newtonsoft.Json.Linq;
+using Zjcs.Official.HomeActorGraphs;
+using Zjcs.Official.HomeEntityBindings;
+using Zjcs.Official.HomeUI;
+using Sex = Zjcs.Official.ProfessionUI.Sex;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Zjcs.Offline.ProfessionUI;
@@ -21,18 +24,21 @@ namespace Zjcs.Presentation.Home
         public string animation;
     }
 
-    public sealed class HomePlayerActorView : IDisposable
+    public sealed class HomePlayerActorView : IDisposable, IHomePlayerGraphView
     {
         private GameObject actor;
         private bool disposed;
         private readonly HomeSceneView scene;
-        private JObject actionSource;
-        private HomeForcedStoryActionPlayer storyActions;
+        private HomePlayerGraphRuntime graphRuntime;
+        private IDisposable animatorRegistration;
         private OfflineProfessionBattlePlayerResources nativeResources;
         private OfflineProfessionBattlePlayerResources.HomePlayer nativePlayer;
         private OfflineMainlineProgressSession profile;
 
         public Transform Transform => actor == null ? null : actor.transform;
+        public GameObject GameObject => actor;
+        public HomePlayerGraphHost GraphHost => graphRuntime?.Host;
+        internal string CurrentPlayerBehaviour => graphRuntime?.CurrentPlayerBehaviour;
 
         public HomePlayerActorView(HomeSceneView scene, string runtimePath, string slotId, string savesRoot)
         {
@@ -60,8 +66,8 @@ namespace Zjcs.Presentation.Home
                 actor.transform.localRotation = Quaternion.Euler(0f, 0f, runtime.rotation_z);
                 var sorting = actor.GetComponent<SortingGroup>();
                 if (sorting == null) sorting = actor.AddComponent<SortingGroup>();
-                sorting.sortingLayerName = "Default";
-                sorting.sortingOrder = scene.GetNextSortingOrder(runtime.sorting_layer, runtime.sorting_order);
+                sorting.sortingLayerName = runtime.sorting_layer_name;
+                sorting.sortingOrder = runtime.sorting_order;
             }
             catch
             {
@@ -83,72 +89,57 @@ namespace Zjcs.Presentation.Home
             nativePlayer.RefreshAppearance();
         }
 
+        public void InitializeGraph(HomeEnvironmentView environment, IHomeEntityDataAgent entities,
+            Func<string> groundName, Func<EFurniture, bool> furniture, Func<bool> limited,
+            Action<Zjcs.Official.HomeFurniture.ActionEventData> publish,
+            Action<string, Zjcs.Official.HomeModelEnvironment.BehaviourActTiming, bool> notify,
+            Func<Animator, IDisposable> registerAnimator)
+        {
+            if (graphRuntime != null) throw new InvalidOperationException("Original Home player graph is already initialized.");
+            animatorRegistration = registerAnimator(nativePlayer.Actor.Animator);
+            try
+            {
+                graphRuntime = new HomePlayerGraphRuntime(this, environment, entities, groundName,
+                    () => (Sex)ReadPlayer().Wardrobe.Sex, furniture, limited, publish, notify, null);
+            }
+            catch { animatorRegistration.Dispose(); animatorRegistration = null; throw; }
+        }
+        public void RefreshGraphBindings() => graphRuntime?.RefreshBindings();
         public void PlayStoryBehaviour(string behaviour)
         {
             if (disposed) throw new ObjectDisposedException(nameof(HomePlayerActorView));
-            actionSource ??= HomeForcedStoryActionPlayer.LoadSources("Home/forced-story-actions", "Home/Decoration/actor-actions");
-            storyActions ??= new HomeForcedStoryActionPlayer(actionSource, ExecuteStoryAction);
-            storyActions.Force("Player", behaviour);
-            nativePlayer.Actor.FlushTrigger();
+            if (graphRuntime == null || !graphRuntime.Host.ForceBehaviour(behaviour))
+                throw new InvalidOperationException("Original Home player behaviour could not start: " + behaviour);
         }
-
         public void FinishForcedBehaviour(string behaviour)
         {
             if (disposed) throw new ObjectDisposedException(nameof(HomePlayerActorView));
-            storyActions?.ForceFinish(behaviour);
+            graphRuntime?.Host.FinishForcedBehaviour(behaviour);
         }
-
         public void Tick(float unscaledDeltaTime)
         {
             if (disposed) return;
-            nativeResources.Update();
-            storyActions?.Tick(unscaledDeltaTime);
-            nativePlayer.Actor.FlushTrigger();
+            nativeResources.Update(); graphRuntime?.Tick();
         }
-
-        private void ExecuteStoryAction(JObject command)
+        public bool TryPlayAnimation(string trigger) => nativePlayer.Actor.TryPlayAnimation(trigger);
+        public bool TryPlayClip(AnimationClip clip) => nativePlayer.Actor.TryPlayClip(clip);
+        public void FlushTrigger() => nativePlayer.Actor.FlushTrigger();
+        public bool TrySetFadeAlpha(float alpha)
         {
-            switch ((string)command["_type"])
-            {
-                case "ActionSnapToAnchorNode":
-                    JObject anchor = actionSource["anchors"]?[(string)command["AnchorId"]] as JObject
-                        ?? throw new InvalidDataException("Original Home player anchor is missing.");
-                    JToken point = anchor["LocalPosition"];
-                    actor.transform.localPosition = new Vector3((float)point["x"], (float)point["y"], (float)point["z"]);
-                    ApplyStorySorting(anchor["Sorting"]);
-                    break;
-                case "ActionApplyRenderPresetNode":
-                    ApplyStorySorting(actionSource["renderPresets"]?[(string)command["PresetId"]]);
-                    break;
-                case "ActionPlayOverrideClipNode":
-                    nativePlayer.Actor.PlayMotion((string)command["_clipName"]);
-                    break;
-                case "ActionSetDirectionNode":
-                    // HomeActorMoveRuntime.SetDirection operates on ActorTransform.
-                    Vector3 scale = actor.transform.localScale;
-                    float width = Mathf.Abs(scale.x);
-                    scale.x = (int)command["Direction"] == 0 ? -width : width;
-                    actor.transform.localScale = scale;
-                    break;
-                default:
-                    throw new NotSupportedException("Original Home player action is not bound: " + (string)command["_type"]);
-            }
+            var skeleton = nativePlayer.Actor.Renderer.State;
+            if (skeleton == null) return false;
+            skeleton.A = alpha;
+            return true;
         }
-
-        private void ApplyStorySorting(JToken sorting)
-        {
-            string layer = (string)sorting?["SortingLayerName"];
-            int? originalLayer = (int?)actionSource["sortingLayers"]?[layer ?? string.Empty];
-            if (!originalLayer.HasValue) throw new InvalidDataException("Original Home player sorting layer is missing: " + layer);
-            var group = actor.GetComponent<SortingGroup>();
-            group.sortingLayerName = "Default";
-            group.sortingOrder = scene.GetNextSortingOrder(originalLayer.Value, (int)sorting["SortingOrder"]);
-        }
+        public bool SetSleepClothAppearance(bool isWear) => nativePlayer.SetSleepClothAppearance(isWear);
+        public bool IsWearingSleepCloth() => nativePlayer.IsWearingSleepCloth();
 
         public void Dispose()
         {
             if (disposed) return;
             disposed = true;
+            graphRuntime?.Dispose(); graphRuntime = null;
+            animatorRegistration?.Dispose(); animatorRegistration = null;
             nativePlayer?.Dispose();
             nativePlayer = null;
             nativeResources?.Dispose();

@@ -65,7 +65,8 @@ namespace Zjcs.Presentation.Home
             Zjcs.Official.HomeEnvironmentTime.HomeEnvironmentConfig IHomeModelEnvironmentServices.TimeConfiguration =>
                 ((IHomeEnvironmentManager)home.environment).Config.Value;
             HomeModelLightConfiguration IHomeModelEnvironmentServices.LightConfiguration => modelEnvironment.Lights;
-            string IHomeModelEnvironmentServices.CurrentPlayerBehaviour => currentPlayerBehaviour;
+            string IHomeModelEnvironmentServices.CurrentPlayerBehaviour =>
+                home.homePlayer?.CurrentPlayerBehaviour ?? currentPlayerBehaviour;
             float IHomeModelEnvironmentServices.PlayableDeltaTime => home.environment.PlayableDeltaTime;
             bool IHomeModelEnvironmentServices.IsHomeTimeLimit => home.naturalTimeLimit.IsLimited;
             IDisposable IHomeModelEnvironmentServices.SubscribePlayerBehaviour(Action<PlayerBehaviourNotifyData> callback)

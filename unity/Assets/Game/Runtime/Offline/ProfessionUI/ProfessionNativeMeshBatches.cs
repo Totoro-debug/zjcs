@@ -48,7 +48,7 @@ namespace Zjcs.Offline.ProfessionUI
             if(slotCount<=0)throw new ArgumentOutOfRangeException(nameof(slotCount));
             this.slotCount=slotCount;seen=new bool[slotCount];Batches=active.AsReadOnly();
         }
-        public void Build(ProfessionNativeBonePose pose,IReadOnlyList<Slot> drawOrder,bool useClipping=true,bool pmaVertexColors=false,float zSpacing=0,bool allowConcaveClipping=false,bool singleMaterial=false,bool mergePmaAdditive=false)
+        public void Build(ProfessionNativeBonePose pose,IReadOnlyList<Slot> drawOrder,bool useClipping=true,bool pmaVertexColors=false,float zSpacing=0,bool allowConcaveClipping=false,bool singleMaterial=false,bool mergePmaAdditive=false,float skeletonAlpha=1f)
         {
             if(disposed)throw new ObjectDisposedException(nameof(ProfessionNativeMeshBatches));
             if(float.IsNaN(zSpacing)||float.IsInfinity(zSpacing))throw new ArgumentOutOfRangeException(nameof(zSpacing));
@@ -102,6 +102,7 @@ namespace Zjcs.Offline.ProfessionUI
                             }
                             current.LastDrawIndex=draw;int offset=current.Vertices.Count;current.Vertices.AddRange(clippedVertices);current.Uvs.AddRange(clippedUvs);
                             Color32 color=slot.Color;
+                            if(skeletonAlpha!=1f)color.a=(byte)(color.a*skeletonAlpha);
                             if(pmaVertexColors)color=new Color32((byte)((color.r*color.a+127)/255),(byte)((color.g*color.a+127)/255),(byte)((color.b*color.a+127)/255),color.a);
                             if(mergePmaAdditive&&pmaVertexColors&&slot.Blend==1)color.a=0;
                             for(int i=0;i<clippedVertices.Count;i++)current.Colors.Add(color);

@@ -56,6 +56,8 @@ namespace Zjcs.Offline.ProfessionUI
         public IProfessionAppearanceSkeletonData Data => Source.SkinCatalog;
         public IProfessionAppearanceSkin Skin => attachments.Skin;
         public int SlotCount => slots.Length;
+        // Skeleton.A is independent of slot animation and survives setup poses.
+        public float A { get; set; } = 1f;
         public IReadOnlyList<int> SkinConstraints => attachments.Skin?.Constraints ?? (IReadOnlyList<int>)Array.Empty<int>();
         public IProfessionSkinClipSlot[] DrawOrder
         {

@@ -184,6 +184,15 @@ namespace Zjcs.Presentation.Home
         public bool IsFastCycling => timeState.StageHandleProxy.InFasting;
         internal HomeDayTime StageHomeDayTime => timeState.StageHandleProxy.HomeDayTime;
         public float PlayableDeltaTime => timeState.PlayableDeltaTime;
+        public float PlayableTimeScale => timeState.PlayableTimeScale;
+        public float HomeRuntimeSeconds => timeState.HomeRuntimeSeconds;
+        public HomeDateTime HomeDateTime => timeState.HomeDateTime;
+        public float HomeTimeScaleRuntime => timeState.Config.Value.HomeTimeScaleRuntime;
+        public event Action OnRefreshDay
+        {
+            add => timeState.OnRefreshDay += value;
+            remove => timeState.OnRefreshDay -= value;
+        }
         public bool IsPlayableDay => timeState.IsPlayableDay;
         HomeEnvironmentConfigValue IHomeEnvironmentManager.Config => timeState.Config;
         HomeDateTime IHomeEnvironmentManager.HomeDateTime => timeState.HomeDateTime;

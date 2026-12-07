@@ -1,0 +1,528 @@
+{
+  "DefaultSpace": "outdoor_ground",
+  "DefaultRoute": "player_init",
+  "PutOnSleepClothes": {
+    "Hour": 22,
+    "Minute": 0,
+    "Second": 0
+  },
+  "PutOffSleepClothes": {
+    "Hour": 8,
+    "Minute": 0,
+    "Second": 0
+  },
+  "ActorRenderPresets": [
+    {
+      "PresetId": "player_pass_door",
+      "SortingLayerName": "HomeMid02",
+      "SortingOrder": 10
+    },
+    {
+      "PresetId": "player_climb_ladder",
+      "SortingLayerName": "HomeMid02",
+      "SortingOrder": 10
+    },
+    {
+      "PresetId": "player_read",
+      "SortingLayerName": "HomeMid",
+      "SortingOrder": 10
+    },
+    {
+      "PresetId": "player_2f",
+      "SortingLayerName": "HomeMid",
+      "SortingOrder": 9
+    },
+    {
+      "PresetId": "player_init",
+      "SortingLayerName": "Mansion_Front01",
+      "SortingOrder": 10
+    },
+    {
+      "PresetId": "player_3f",
+      "SortingLayerName": "HomeFront01",
+      "SortingOrder": 5
+    },
+    {
+      "PresetId": "player_2f_left",
+      "SortingLayerName": "HomeFront",
+      "SortingOrder": 10
+    },
+    {
+      "PresetId": "player_bedsit",
+      "SortingLayerName": "HomeMid02",
+      "SortingOrder": 3
+    },
+    {
+      "PresetId": "player_stun",
+      "SortingLayerName": "Mansion_Front01",
+      "SortingOrder": 11
+    },
+    {
+      "PresetId": "pet_outside_idle2",
+      "SortingLayerName": "Mansion_Front01",
+      "SortingOrder": 11
+    },
+    {
+      "PresetId": "pet_outside_default",
+      "SortingLayerName": "Mansion_Front01",
+      "SortingOrder": 10
+    },
+    {
+      "PresetId": "pet_enterhouse",
+      "SortingLayerName": "HomeMid02",
+      "SortingOrder": 7
+    }
+  ],
+  "Grounds": [
+    {
+      "Name": "Ground",
+      "Bindings": [
+        {
+          "Fields": "{\"m_GameObject\": {\"m_FileID\": 0, \"m_PathID\": 8762738497585456353}, \"m_Enabled\": 1, \"m_Script\": {\"m_FileID\": 0, \"m_PathID\": 6980653579495241469}, \"m_Name\": \"\", \"Profile\": 0, \"Units\": [{\"UnitInstanceId\": \"Ground\", \"SpaceId\": \"outdoor_ground\", \"UnitDefinition\": {\"PointDefinitions\": [{\"PointId\": \"player_reset_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"PlayerReset\", \"ActionGraphProxy\": {\"mAssetGuid\": \"ae76bded6717c6d4f8e30fab3729740c\"}}], \"LocalPosition\": {\"x\": 4.457930564880371, \"y\": -5.354167461395264, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}, {\"PointId\": \"player_wake_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"StoryStun\", \"ActionGraphProxy\": {\"mAssetGuid\": \"9145962bb3870a248bb295842726caaf\"}}, {\"BehaviourId\": \"StoryWakeUp\", \"ActionGraphProxy\": {\"mAssetGuid\": \"9a522ab46248bab4c863048af36a403b\"}}], \"LocalPosition\": {\"x\": -4.666391849517822, \"y\": -5.577800750732422, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}, \"IsRouteNode\": true}, {\"PointId\": \"player_exercise_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"Exercise\", \"ActionGraphProxy\": {\"mAssetGuid\": \"3629cbca5955950469462de26c7cf666\"}}], \"LocalPosition\": {\"x\": -3.258441209793091, \"y\": -5.390708923339844, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}, {\"PointId\": \"player_training_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"Training\", \"ActionGraphProxy\": {\"mAssetGuid\": \"53b993df836d9bf4d8be4db44d19641f\"}}], \"LocalPosition\": {\"x\": -6.191259384155273, \"y\": -5.293853759765625, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}]}}, {\"UnitInstanceId\": \"Ground_pet\", \"SpaceId\": \"outdoor_ground\", \"UnitDefinition\": {\"PointDefinitions\": [{\"PointId\": \"pet_reset_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"EditHomeSkin\", \"ActionGraphProxy\": {\"mAssetGuid\": \"15cac2e3e4830154abd410b7526dfbea\"}}], \"LocalPosition\": {\"x\": 4.578406810760498, \"y\": -5.354111671447754, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}, \"IsRouteNode\": true}, {\"PointId\": \"pet_island1_entry\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"PetOutsideHomeIdle2\", \"ActionGraphProxy\": {\"mAssetGuid\": \"049afd071af4ecc48a1616bbcafc2c6d\"}}], \"LocalPosition\": {\"x\": -5.358775615692139, \"y\": -5.467249870300293, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 10}, \"IsRouteNode\": true}, {\"PointId\": \"pet_island2_entry\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"PetOutsideHomeIdle3\", \"ActionGraphProxy\": {\"mAssetGuid\": \"c27de89cadf146642b7101aa4a915e1c\"}}], \"LocalPosition\": {\"x\": -2.341907262802124, \"y\": -5.536258220672607, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}, {\"PointId\": \"pet_island3_entry\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"PetOutsideHomeIdle4\", \"ActionGraphProxy\": {\"mAssetGuid\": \"9b3b1095086651646bf4aaf880f8c185\"}}], \"LocalPosition\": {\"x\": 4.426871299743652, \"y\": -5.536258220672607, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}]}}], \"Spaces\": [{\"SpaceId\": \"outdoor_ground\", \"SpaceRoute\": {\"Nodes\": [{\"NodeId\": \"outdoor_ground_left\", \"LocalPosition\": {\"x\": -6.3825178146362305, \"y\": -5.445306777954102, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_mid\", \"LocalPosition\": {\"x\": -2.515045166015625, \"y\": -5.445306777954102, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_right\", \"LocalPosition\": {\"x\": 3.8139240741729736, \"y\": -5.380218505859375, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"player_init\", \"LocalPosition\": {\"x\": 4.444330215454102, \"y\": -5.356237888336182, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}}, {\"NodeId\": \"door_left\", \"LocalPosition\": {\"x\": 4.636359691619873, \"y\": -5.346590042114258, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"island1_1\", \"LocalPosition\": {\"x\": -9.13416576385498, \"y\": -6.04691743850708, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"island1_2\", \"LocalPosition\": {\"x\": -5.678934097290039, \"y\": -6.195915222167969, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"island1_3\", \"LocalPosition\": {\"x\": -4.46002721786499, \"y\": -6.100834369659424, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"island2_1\", \"LocalPosition\": {\"x\": -3.30307674407959, \"y\": -6.415177822113037, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"island2_2\", \"LocalPosition\": {\"x\": -2.0457396507263184, \"y\": -6.429466724395752, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"island2_3\", \"LocalPosition\": {\"x\": -0.8800184726715088, \"y\": -6.400888919830322, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"island3_1\", \"LocalPosition\": {\"x\": 4.260000228881836, \"y\": -6.400000095367432, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"island3_2\", \"LocalPosition\": {\"x\": 5.349999904632568, \"y\": -6.400000095367432, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"outdoor_ground_left_2\", \"LocalPosition\": {\"x\": -9.185564041137695, \"y\": -5.338079452514648, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_left_3\", \"LocalPosition\": {\"x\": -15.971138954162598, \"y\": -4.57240629196167, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"\", \"SortingOrder\": 0}}], \"Edges\": [{\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.8674726486206055}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_right\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.329303741455078}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_right\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"player_init\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.7264717817306519}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"player_init\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"door_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.7276110649108887}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 2, \"RouteNodeId\": \"\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island1_entry\"}, \"Cost\": 2.8438150882720947}, {\"EndpointA\": {\"EndpointKind\": 2, \"RouteNodeId\": \"player_init\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island1_entry\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island1_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.7958986163139343}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island1_1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island1_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.4584426879882812}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island1_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island1_3\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.2226096391677856}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island2_1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island2_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.2574182748794556}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island2_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island2_3\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.1660714149475098}, {\"EndpointA\": {\"EndpointKind\": 2, \"RouteNodeId\": \"\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island2_entry\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island2_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.9410296082496643}, {\"EndpointA\": {\"EndpointKind\": 2, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island2_entry\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.19557325541973114}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island3_1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island3_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.0899996757507324}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island3_1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 2, \"RouteNodeId\": \"\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island3_entry\"}, \"Cost\": 0.9176872968673706}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"player_init\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 2, \"RouteNodeId\": \"\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island3_entry\"}, \"Cost\": 0.18250297009944916}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island3_entry\"}, \"Cost\": 2.805096387863159}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_3\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.82863712310791}]}}], \"Channels\": []}",
+          "Chain": [
+            {
+              "Name": "Ground",
+              "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              }
+            }
+          ],
+          "Source": {
+            "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_ground.bundle",
+            "bundle_hash": "843dc5d3240529603057f01383eb3fdb",
+            "path_id": "2005336316254266593",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/843dc5d3240529603057f01383eb3fdb.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 3349032,
+            "bundle_sha256": "874431be0f2622b7eb93179b79242b5b188e83bc647ddb44194aa1058013b8f8"
+          },
+          "ObjectSha256": "f881acc0a5d44030893cfd3be00fc3d62a29349dd1c2a220784aa2505af78477"
+        },
+        {
+          "Fields": "{\"m_GameObject\": {\"m_FileID\": 0, \"m_PathID\": 8762738497585456353}, \"m_Enabled\": 1, \"m_Script\": {\"m_FileID\": 0, \"m_PathID\": 6980653579495241469}, \"m_Name\": \"\", \"Profile\": 1, \"Units\": [], \"Spaces\": [{\"SpaceId\": \"fly_outdoor\", \"SpaceRoute\": {\"Nodes\": [{\"NodeId\": \"outdoor_right_f2\", \"LocalPosition\": {\"x\": 4.5, \"y\": -1.655222773551941, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"window_left\", \"LocalPosition\": {\"x\": 6.0, \"y\": -1.6342620849609375, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"door_left\", \"LocalPosition\": {\"x\": 5.449999809265137, \"y\": -4.8793721199035645, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_right_f1\", \"LocalPosition\": {\"x\": 4.469357013702393, \"y\": -5.32727575302124, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_mid_f1\", \"LocalPosition\": {\"x\": -1.7221157550811768, \"y\": -5.281627655029297, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_mid_f2\", \"LocalPosition\": {\"x\": -1.5688883066177368, \"y\": -1.6577693223953247, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_left_f1\", \"LocalPosition\": {\"x\": -4.739999771118164, \"y\": -5.269999980926514, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_left_f2\", \"LocalPosition\": {\"x\": -4.739999771118164, \"y\": -1.3164546489715576, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}], \"Edges\": [{\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"window_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.5007429122924805}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"door_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.0018563270568848}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 4.218198299407959}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.2925825119018555}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.07143497467041}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_left_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.017906427383423}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_left_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.171111583709717}]}}], \"Channels\": []}",
+          "Chain": [
+            {
+              "Name": "Ground",
+              "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              }
+            }
+          ],
+          "Source": {
+            "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_ground.bundle",
+            "bundle_hash": "843dc5d3240529603057f01383eb3fdb",
+            "path_id": "-5132955337023642399",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/843dc5d3240529603057f01383eb3fdb.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 3349032,
+            "bundle_sha256": "874431be0f2622b7eb93179b79242b5b188e83bc647ddb44194aa1058013b8f8"
+          },
+          "ObjectSha256": "a349c9f5addf8b34cab3d46913aa4d71b869ace02a39b8ee858cd5ed1ddb7a4f"
+        }
+      ]
+    },
+    {
+      "Name": "GroundChineseOdyssey",
+      "Bindings": [
+        {
+          "Fields": "{\"m_GameObject\": {\"m_FileID\": 0, \"m_PathID\": -8010498405212811226}, \"m_Enabled\": 1, \"m_Script\": {\"m_FileID\": 0, \"m_PathID\": 6980653579495241469}, \"m_Name\": \"\", \"Profile\": 0, \"Units\": [{\"UnitInstanceId\": \"Ground\", \"SpaceId\": \"outdoor_ground\", \"UnitDefinition\": {\"PointDefinitions\": [{\"PointId\": \"player_reset_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"PlayerReset\", \"ActionGraphProxy\": {\"mAssetGuid\": \"ae76bded6717c6d4f8e30fab3729740c\"}}], \"LocalPosition\": {\"x\": 4.4675421714782715, \"y\": -5.206461429595947, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}, {\"PointId\": \"player_wake_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"StoryStun\", \"ActionGraphProxy\": {\"mAssetGuid\": \"9145962bb3870a248bb295842726caaf\"}}, {\"BehaviourId\": \"StoryWakeUp\", \"ActionGraphProxy\": {\"mAssetGuid\": \"9a522ab46248bab4c863048af36a403b\"}}], \"LocalPosition\": {\"x\": -4.666391849517822, \"y\": -5.411531925201416, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}, \"IsRouteNode\": true}, {\"PointId\": \"player_exercise_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"Exercise\", \"ActionGraphProxy\": {\"mAssetGuid\": \"3629cbca5955950469462de26c7cf666\"}}], \"LocalPosition\": {\"x\": -3.258441209793091, \"y\": -5.390708923339844, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}, {\"PointId\": \"player_training_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"Training\", \"ActionGraphProxy\": {\"mAssetGuid\": \"53b993df836d9bf4d8be4db44d19641f\"}}], \"LocalPosition\": {\"x\": -6.191259384155273, \"y\": -5.293853759765625, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}]}}, {\"UnitInstanceId\": \"Ground_pet\", \"SpaceId\": \"outdoor_ground\", \"UnitDefinition\": {\"PointDefinitions\": [{\"PointId\": \"pet_reset_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"EditHomeSkin\", \"ActionGraphProxy\": {\"mAssetGuid\": \"15cac2e3e4830154abd410b7526dfbea\"}}], \"LocalPosition\": {\"x\": 4.499917507171631, \"y\": -5.2057108879089355, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}, \"IsRouteNode\": true}]}}], \"Spaces\": [{\"SpaceId\": \"outdoor_ground\", \"SpaceRoute\": {\"Nodes\": [{\"NodeId\": \"outdoor_ground_left\", \"LocalPosition\": {\"x\": -6.3825178146362305, \"y\": -5.3187994956970215, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_mid\", \"LocalPosition\": {\"x\": -2.515045166015625, \"y\": -5.336245536804199, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_right\", \"LocalPosition\": {\"x\": 3.8139240741729736, \"y\": -5.207805633544922, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"player_init\", \"LocalPosition\": {\"x\": 4.444330215454102, \"y\": -5.206313133239746, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}}, {\"NodeId\": \"door_left\", \"LocalPosition\": {\"x\": 4.636359691619873, \"y\": -5.206313133239746, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_left_2\", \"LocalPosition\": {\"x\": -9.185564041137695, \"y\": -5.17408561706543, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"outdoor_ground_left_3\", \"LocalPosition\": {\"x\": -15.971138954162598, \"y\": -4.52556037902832, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}], \"Edges\": [{\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.8674726486206055}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_right\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.329303741455078}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_right\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"player_init\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.7264717817306519}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"player_init\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"door_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.7276110649108887}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island3_entry\"}, \"Cost\": 2.805096387863159}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_3\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.82863712310791}]}}], \"Channels\": []}",
+          "Chain": [
+            {
+              "Name": "GroundChineseOdyssey",
+              "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              }
+            }
+          ],
+          "Source": {
+            "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_ground.bundle",
+            "bundle_hash": "843dc5d3240529603057f01383eb3fdb",
+            "path_id": "-5651130803051884506",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/843dc5d3240529603057f01383eb3fdb.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 3349032,
+            "bundle_sha256": "874431be0f2622b7eb93179b79242b5b188e83bc647ddb44194aa1058013b8f8"
+          },
+          "ObjectSha256": "0ec766bc9261346f19f3b280ec31a128bc27fa9f6c7c5012e69beac135160b8f"
+        },
+        {
+          "Fields": "{\"m_GameObject\": {\"m_FileID\": 0, \"m_PathID\": -8010498405212811226}, \"m_Enabled\": 1, \"m_Script\": {\"m_FileID\": 0, \"m_PathID\": 6980653579495241469}, \"m_Name\": \"\", \"Profile\": 1, \"Units\": [], \"Spaces\": [{\"SpaceId\": \"fly_outdoor\", \"SpaceRoute\": {\"Nodes\": [{\"NodeId\": \"outdoor_right_f2\", \"LocalPosition\": {\"x\": 4.5, \"y\": -1.5454858541488647, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"window_left\", \"LocalPosition\": {\"x\": 6.0, \"y\": -1.5410211086273193, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"door_left\", \"LocalPosition\": {\"x\": 5.420825958251953, \"y\": -4.866111755371094, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_right_f1\", \"LocalPosition\": {\"x\": 4.469357013702393, \"y\": -5.32727575302124, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_mid_f1\", \"LocalPosition\": {\"x\": -1.7221157550811768, \"y\": -5.281627655029297, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_mid_f2\", \"LocalPosition\": {\"x\": -1.5688883066177368, \"y\": -1.6577693223953247, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_left_f1\", \"LocalPosition\": {\"x\": -4.739999771118164, \"y\": -5.269999980926514, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_left_f2\", \"LocalPosition\": {\"x\": -4.739999771118164, \"y\": -1.3164546489715576, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}], \"Edges\": [{\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"window_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.5007429122924805}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"door_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.0018563270568848}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 4.218198299407959}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.2925825119018555}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.07143497467041}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_left_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.017906427383423}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_left_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.171111583709717}]}}], \"Channels\": []}",
+          "Chain": [
+            {
+              "Name": "GroundChineseOdyssey",
+              "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              }
+            }
+          ],
+          "Source": {
+            "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_ground.bundle",
+            "bundle_hash": "843dc5d3240529603057f01383eb3fdb",
+            "path_id": "-7112651255937560538",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/843dc5d3240529603057f01383eb3fdb.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 3349032,
+            "bundle_sha256": "874431be0f2622b7eb93179b79242b5b188e83bc647ddb44194aa1058013b8f8"
+          },
+          "ObjectSha256": "1ad6b3c09469e0f4225aaddcfaf93cf3a0c559bed0bf347783b2a3a7128e055d"
+        }
+      ]
+    },
+    {
+      "Name": "GroundChineseOdysseySnow",
+      "Bindings": [
+        {
+          "Fields": "{\"m_GameObject\": {\"m_FileID\": 0, \"m_PathID\": 2365307232247084638}, \"m_Enabled\": 1, \"m_Script\": {\"m_FileID\": 0, \"m_PathID\": 6980653579495241469}, \"m_Name\": \"\", \"Profile\": 0, \"Units\": [{\"UnitInstanceId\": \"Ground\", \"SpaceId\": \"outdoor_ground\", \"UnitDefinition\": {\"PointDefinitions\": [{\"PointId\": \"player_reset_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"PlayerReset\", \"ActionGraphProxy\": {\"mAssetGuid\": \"ae76bded6717c6d4f8e30fab3729740c\"}}], \"LocalPosition\": {\"x\": 4.4675421714782715, \"y\": -5.206461429595947, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}, {\"PointId\": \"player_wake_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"StoryStun\", \"ActionGraphProxy\": {\"mAssetGuid\": \"9145962bb3870a248bb295842726caaf\"}}, {\"BehaviourId\": \"StoryWakeUp\", \"ActionGraphProxy\": {\"mAssetGuid\": \"9a522ab46248bab4c863048af36a403b\"}}], \"LocalPosition\": {\"x\": -4.666391849517822, \"y\": -5.411531925201416, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}, \"IsRouteNode\": true}, {\"PointId\": \"player_exercise_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"Exercise\", \"ActionGraphProxy\": {\"mAssetGuid\": \"3629cbca5955950469462de26c7cf666\"}}], \"LocalPosition\": {\"x\": -3.258441209793091, \"y\": -5.390708923339844, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}, {\"PointId\": \"player_training_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"Training\", \"ActionGraphProxy\": {\"mAssetGuid\": \"53b993df836d9bf4d8be4db44d19641f\"}}], \"LocalPosition\": {\"x\": -6.191259384155273, \"y\": -5.293853759765625, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}]}}, {\"UnitInstanceId\": \"Ground_pet\", \"SpaceId\": \"outdoor_ground\", \"UnitDefinition\": {\"PointDefinitions\": [{\"PointId\": \"pet_reset_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"EditHomeSkin\", \"ActionGraphProxy\": {\"mAssetGuid\": \"15cac2e3e4830154abd410b7526dfbea\"}}], \"LocalPosition\": {\"x\": 4.499917507171631, \"y\": -5.2057108879089355, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}, \"IsRouteNode\": true}]}}], \"Spaces\": [{\"SpaceId\": \"outdoor_ground\", \"SpaceRoute\": {\"Nodes\": [{\"NodeId\": \"outdoor_ground_left\", \"LocalPosition\": {\"x\": -6.3825178146362305, \"y\": -5.3187994956970215, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_mid\", \"LocalPosition\": {\"x\": -2.515045166015625, \"y\": -5.336245536804199, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_right\", \"LocalPosition\": {\"x\": 3.8139240741729736, \"y\": -5.207805633544922, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"player_init\", \"LocalPosition\": {\"x\": 4.444330215454102, \"y\": -5.206313133239746, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}}, {\"NodeId\": \"door_left\", \"LocalPosition\": {\"x\": 4.636359691619873, \"y\": -5.206313133239746, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_left_2\", \"LocalPosition\": {\"x\": -9.185564041137695, \"y\": -5.17408561706543, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"outdoor_ground_left_3\", \"LocalPosition\": {\"x\": -15.971138954162598, \"y\": -4.52556037902832, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}], \"Edges\": [{\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.8674726486206055}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_right\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.329303741455078}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_right\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"player_init\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.7264717817306519}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"player_init\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"door_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.7276110649108887}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island3_entry\"}, \"Cost\": 2.805096387863159}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_3\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.82863712310791}]}}], \"Channels\": []}",
+          "Chain": [
+            {
+              "Name": "GroundChineseOdysseySnow",
+              "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              }
+            }
+          ],
+          "Source": {
+            "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_ground.bundle",
+            "bundle_hash": "843dc5d3240529603057f01383eb3fdb",
+            "path_id": "-1079604900539730338",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/843dc5d3240529603057f01383eb3fdb.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 3349032,
+            "bundle_sha256": "874431be0f2622b7eb93179b79242b5b188e83bc647ddb44194aa1058013b8f8"
+          },
+          "ObjectSha256": "cd363784cb95f363a4d6793edc335a939a4c9be4fe93869218ace5a8ee8b35bd"
+        },
+        {
+          "Fields": "{\"m_GameObject\": {\"m_FileID\": 0, \"m_PathID\": 2365307232247084638}, \"m_Enabled\": 1, \"m_Script\": {\"m_FileID\": 0, \"m_PathID\": 6980653579495241469}, \"m_Name\": \"\", \"Profile\": 1, \"Units\": [], \"Spaces\": [{\"SpaceId\": \"fly_outdoor\", \"SpaceRoute\": {\"Nodes\": [{\"NodeId\": \"outdoor_right_f2\", \"LocalPosition\": {\"x\": 4.5, \"y\": -1.5454858541488647, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"window_left\", \"LocalPosition\": {\"x\": 6.0, \"y\": -1.5410211086273193, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"door_left\", \"LocalPosition\": {\"x\": 5.420825958251953, \"y\": -4.866111755371094, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_right_f1\", \"LocalPosition\": {\"x\": 4.469357013702393, \"y\": -5.32727575302124, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_mid_f1\", \"LocalPosition\": {\"x\": -1.7221157550811768, \"y\": -5.281627655029297, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_mid_f2\", \"LocalPosition\": {\"x\": -1.5688883066177368, \"y\": -1.6577693223953247, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_left_f1\", \"LocalPosition\": {\"x\": -4.739999771118164, \"y\": -5.269999980926514, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_left_f2\", \"LocalPosition\": {\"x\": -4.739999771118164, \"y\": -1.3164546489715576, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}], \"Edges\": [{\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"window_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.5007429122924805}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"door_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.0018563270568848}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 4.218198299407959}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.2925825119018555}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.07143497467041}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_left_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.017906427383423}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_left_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.171111583709717}]}}], \"Channels\": []}",
+          "Chain": [
+            {
+              "Name": "GroundChineseOdysseySnow",
+              "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              }
+            }
+          ],
+          "Source": {
+            "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_ground.bundle",
+            "bundle_hash": "843dc5d3240529603057f01383eb3fdb",
+            "path_id": "-418222536966539682",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/843dc5d3240529603057f01383eb3fdb.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 3349032,
+            "bundle_sha256": "874431be0f2622b7eb93179b79242b5b188e83bc647ddb44194aa1058013b8f8"
+          },
+          "ObjectSha256": "f79eccb80095c70f947c850f601d3ea5b890265b4d8d73aed26682ae5e4e20e3"
+        }
+      ]
+    },
+    {
+      "Name": "GroundHalloween",
+      "Bindings": [
+        {
+          "Fields": "{\"m_GameObject\": {\"m_FileID\": 0, \"m_PathID\": -5859748391549168218}, \"m_Enabled\": 1, \"m_Script\": {\"m_FileID\": 0, \"m_PathID\": 6980653579495241469}, \"m_Name\": \"\", \"Profile\": 0, \"Units\": [{\"UnitInstanceId\": \"Ground\", \"SpaceId\": \"outdoor_ground\", \"UnitDefinition\": {\"PointDefinitions\": [{\"PointId\": \"player_reset_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"PlayerReset\", \"ActionGraphProxy\": {\"mAssetGuid\": \"ae76bded6717c6d4f8e30fab3729740c\"}}], \"LocalPosition\": {\"x\": 4.452789306640625, \"y\": -5.406063079833984, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}, {\"PointId\": \"player_wake_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"StoryStun\", \"ActionGraphProxy\": {\"mAssetGuid\": \"9145962bb3870a248bb295842726caaf\"}}, {\"BehaviourId\": \"StoryWakeUp\", \"ActionGraphProxy\": {\"mAssetGuid\": \"9a522ab46248bab4c863048af36a403b\"}}], \"LocalPosition\": {\"x\": -4.666391849517822, \"y\": -5.577800750732422, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}, \"IsRouteNode\": true}, {\"PointId\": \"player_exercise_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"Exercise\", \"ActionGraphProxy\": {\"mAssetGuid\": \"3629cbca5955950469462de26c7cf666\"}}], \"LocalPosition\": {\"x\": -3.258441209793091, \"y\": -5.390708923339844, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}, {\"PointId\": \"player_training_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"Training\", \"ActionGraphProxy\": {\"mAssetGuid\": \"53b993df836d9bf4d8be4db44d19641f\"}}], \"LocalPosition\": {\"x\": -6.191259384155273, \"y\": -5.293853759765625, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}]}}, {\"UnitInstanceId\": \"Ground_pet\", \"SpaceId\": \"outdoor_ground\", \"UnitDefinition\": {\"PointDefinitions\": [{\"PointId\": \"pet_reset_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"EditHomeSkin\", \"ActionGraphProxy\": {\"mAssetGuid\": \"15cac2e3e4830154abd410b7526dfbea\"}}], \"LocalPosition\": {\"x\": 4.506040573120117, \"y\": -5.409158229827881, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}, \"IsRouteNode\": true}]}}], \"Spaces\": [{\"SpaceId\": \"outdoor_ground\", \"SpaceRoute\": {\"Nodes\": [{\"NodeId\": \"outdoor_ground_left\", \"LocalPosition\": {\"x\": -5.701821804046631, \"y\": -5.445306777954102, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_mid\", \"LocalPosition\": {\"x\": -2.515045166015625, \"y\": -5.445306777954102, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_right\", \"LocalPosition\": {\"x\": 3.8139240741729736, \"y\": -5.380218505859375, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"player_init\", \"LocalPosition\": {\"x\": 4.4160943031311035, \"y\": -5.41069221496582, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}}, {\"NodeId\": \"door_left\", \"LocalPosition\": {\"x\": 4.565485000610352, \"y\": -5.414012432098389, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_left_2\", \"LocalPosition\": {\"x\": -9.13416576385498, \"y\": -5.17408561706543, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"outdoor_ground_left_3\", \"LocalPosition\": {\"x\": -15.971138954162598, \"y\": -4.52556037902832, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}], \"Edges\": [{\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.8674726486206055}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_right\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.329303741455078}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_right\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"player_init\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.7264717817306519}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"player_init\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"door_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.7276110649108887}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island3_entry\"}, \"Cost\": 2.805096387863159}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_3\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.82863712310791}]}}], \"Channels\": []}",
+          "Chain": [
+            {
+              "Name": "GroundHalloween",
+              "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              }
+            }
+          ],
+          "Source": {
+            "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_ground.bundle",
+            "bundle_hash": "843dc5d3240529603057f01383eb3fdb",
+            "path_id": "-863660434129513050",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/843dc5d3240529603057f01383eb3fdb.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 3349032,
+            "bundle_sha256": "874431be0f2622b7eb93179b79242b5b188e83bc647ddb44194aa1058013b8f8"
+          },
+          "ObjectSha256": "f0a02788bf88c4c81a0bc3249885712d36cc6f8445b3cdc1155a8941c493d7e4"
+        },
+        {
+          "Fields": "{\"m_GameObject\": {\"m_FileID\": 0, \"m_PathID\": -5859748391549168218}, \"m_Enabled\": 1, \"m_Script\": {\"m_FileID\": 0, \"m_PathID\": 6980653579495241469}, \"m_Name\": \"\", \"Profile\": 1, \"Units\": [], \"Spaces\": [{\"SpaceId\": \"fly_outdoor\", \"SpaceRoute\": {\"Nodes\": [{\"NodeId\": \"outdoor_right_f2\", \"LocalPosition\": {\"x\": 4.5, \"y\": -1.5454858541488647, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"window_left\", \"LocalPosition\": {\"x\": 6.0, \"y\": -1.5410211086273193, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"door_left\", \"LocalPosition\": {\"x\": 5.420825958251953, \"y\": -4.866111755371094, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_right_f1\", \"LocalPosition\": {\"x\": 4.469357013702393, \"y\": -5.32727575302124, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_mid_f1\", \"LocalPosition\": {\"x\": -1.7221157550811768, \"y\": -5.281627655029297, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_mid_f2\", \"LocalPosition\": {\"x\": -1.5688883066177368, \"y\": -1.6577693223953247, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_left_f1\", \"LocalPosition\": {\"x\": -4.739999771118164, \"y\": -5.269999980926514, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_left_f2\", \"LocalPosition\": {\"x\": -4.739999771118164, \"y\": -1.3164546489715576, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}], \"Edges\": [{\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"window_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.5007429122924805}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"door_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.0018563270568848}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 4.218198299407959}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.2925825119018555}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.07143497467041}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_left_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.017906427383423}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_left_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.171111583709717}]}}], \"Channels\": []}",
+          "Chain": [
+            {
+              "Name": "GroundHalloween",
+              "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              }
+            }
+          ],
+          "Source": {
+            "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_ground.bundle",
+            "bundle_hash": "843dc5d3240529603057f01383eb3fdb",
+            "path_id": "-1227105863202794074",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/843dc5d3240529603057f01383eb3fdb.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 3349032,
+            "bundle_sha256": "874431be0f2622b7eb93179b79242b5b188e83bc647ddb44194aa1058013b8f8"
+          },
+          "ObjectSha256": "c78260de671131d0a3c8537abaf565a5488a111cc81ac9c915b89f933698e337"
+        }
+      ]
+    },
+    {
+      "Name": "GroundHalloweenSnow",
+      "Bindings": [
+        {
+          "Fields": "{\"m_GameObject\": {\"m_FileID\": 0, \"m_PathID\": 3484127664719592019}, \"m_Enabled\": 1, \"m_Script\": {\"m_FileID\": 0, \"m_PathID\": 6980653579495241469}, \"m_Name\": \"\", \"Profile\": 0, \"Units\": [{\"UnitInstanceId\": \"Ground\", \"SpaceId\": \"outdoor_ground\", \"UnitDefinition\": {\"PointDefinitions\": [{\"PointId\": \"player_reset_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"PlayerReset\", \"ActionGraphProxy\": {\"mAssetGuid\": \"ae76bded6717c6d4f8e30fab3729740c\"}}], \"LocalPosition\": {\"x\": 4.452789306640625, \"y\": -5.406063079833984, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}, {\"PointId\": \"player_wake_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"StoryStun\", \"ActionGraphProxy\": {\"mAssetGuid\": \"9145962bb3870a248bb295842726caaf\"}}, {\"BehaviourId\": \"StoryWakeUp\", \"ActionGraphProxy\": {\"mAssetGuid\": \"9a522ab46248bab4c863048af36a403b\"}}], \"LocalPosition\": {\"x\": -4.666391849517822, \"y\": -5.577800750732422, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}, \"IsRouteNode\": true}, {\"PointId\": \"player_exercise_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"Exercise\", \"ActionGraphProxy\": {\"mAssetGuid\": \"3629cbca5955950469462de26c7cf666\"}}], \"LocalPosition\": {\"x\": -3.258441209793091, \"y\": -5.390708923339844, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}, {\"PointId\": \"player_training_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"Training\", \"ActionGraphProxy\": {\"mAssetGuid\": \"53b993df836d9bf4d8be4db44d19641f\"}}], \"LocalPosition\": {\"x\": -6.191259384155273, \"y\": -5.293853759765625, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}]}}, {\"UnitInstanceId\": \"Ground_pet\", \"SpaceId\": \"outdoor_ground\", \"UnitDefinition\": {\"PointDefinitions\": [{\"PointId\": \"pet_reset_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"EditHomeSkin\", \"ActionGraphProxy\": {\"mAssetGuid\": \"15cac2e3e4830154abd410b7526dfbea\"}}], \"LocalPosition\": {\"x\": 4.506040573120117, \"y\": -5.409158229827881, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}, \"IsRouteNode\": true}]}}], \"Spaces\": [{\"SpaceId\": \"outdoor_ground\", \"SpaceRoute\": {\"Nodes\": [{\"NodeId\": \"outdoor_ground_left\", \"LocalPosition\": {\"x\": -5.701821804046631, \"y\": -5.445306777954102, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_mid\", \"LocalPosition\": {\"x\": -2.515045166015625, \"y\": -5.445306777954102, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_right\", \"LocalPosition\": {\"x\": 3.8139240741729736, \"y\": -5.380218505859375, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"player_init\", \"LocalPosition\": {\"x\": 4.4160943031311035, \"y\": -5.41069221496582, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}}, {\"NodeId\": \"door_left\", \"LocalPosition\": {\"x\": 4.565485000610352, \"y\": -5.414012432098389, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_left_2\", \"LocalPosition\": {\"x\": -9.13416576385498, \"y\": -5.17408561706543, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"outdoor_ground_left_3\", \"LocalPosition\": {\"x\": -15.971138954162598, \"y\": -4.52556037902832, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}], \"Edges\": [{\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.8674726486206055}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_right\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.329303741455078}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_right\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"player_init\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.7264717817306519}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"player_init\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"door_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.7276110649108887}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island3_entry\"}, \"Cost\": 2.805096387863159}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_3\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.82863712310791}]}}], \"Channels\": []}",
+          "Chain": [
+            {
+              "Name": "GroundHalloweenSnow",
+              "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              }
+            }
+          ],
+          "Source": {
+            "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_ground.bundle",
+            "bundle_hash": "843dc5d3240529603057f01383eb3fdb",
+            "path_id": "-1825131009153566125",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/843dc5d3240529603057f01383eb3fdb.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 3349032,
+            "bundle_sha256": "874431be0f2622b7eb93179b79242b5b188e83bc647ddb44194aa1058013b8f8"
+          },
+          "ObjectSha256": "0849bcab7b26611013c018fe3ccc728e7d827a14469a19af59a247d43bd3a428"
+        },
+        {
+          "Fields": "{\"m_GameObject\": {\"m_FileID\": 0, \"m_PathID\": 3484127664719592019}, \"m_Enabled\": 1, \"m_Script\": {\"m_FileID\": 0, \"m_PathID\": 6980653579495241469}, \"m_Name\": \"\", \"Profile\": 1, \"Units\": [], \"Spaces\": [{\"SpaceId\": \"fly_outdoor\", \"SpaceRoute\": {\"Nodes\": [{\"NodeId\": \"outdoor_right_f2\", \"LocalPosition\": {\"x\": 4.5, \"y\": -1.5454858541488647, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"window_left\", \"LocalPosition\": {\"x\": 6.0, \"y\": -1.5410211086273193, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"door_left\", \"LocalPosition\": {\"x\": 5.420825958251953, \"y\": -4.866111755371094, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_right_f1\", \"LocalPosition\": {\"x\": 4.469357013702393, \"y\": -5.32727575302124, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_mid_f1\", \"LocalPosition\": {\"x\": -1.7221157550811768, \"y\": -5.281627655029297, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_mid_f2\", \"LocalPosition\": {\"x\": -1.5688883066177368, \"y\": -1.6577693223953247, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_left_f1\", \"LocalPosition\": {\"x\": -4.739999771118164, \"y\": -5.269999980926514, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_left_f2\", \"LocalPosition\": {\"x\": -4.739999771118164, \"y\": -1.3164546489715576, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}], \"Edges\": [{\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"window_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.5007429122924805}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"door_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.0018563270568848}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 4.218198299407959}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.2925825119018555}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.07143497467041}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_left_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.017906427383423}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_left_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.171111583709717}]}}], \"Channels\": []}",
+          "Chain": [
+            {
+              "Name": "GroundHalloweenSnow",
+              "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              }
+            }
+          ],
+          "Source": {
+            "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_ground.bundle",
+            "bundle_hash": "843dc5d3240529603057f01383eb3fdb",
+            "path_id": "2655596216346475091",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/843dc5d3240529603057f01383eb3fdb.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 3349032,
+            "bundle_sha256": "874431be0f2622b7eb93179b79242b5b188e83bc647ddb44194aa1058013b8f8"
+          },
+          "ObjectSha256": "88df97cfcd3496ee9da8bcfc5410e1c4a8cfb33253bdd5897c5bef95cbfb3079"
+        }
+      ]
+    },
+    {
+      "Name": "GroundSnow",
+      "Bindings": [
+        {
+          "Fields": "{\"m_GameObject\": {\"m_FileID\": 0, \"m_PathID\": -4526742451351598271}, \"m_Enabled\": 1, \"m_Script\": {\"m_FileID\": 0, \"m_PathID\": 6980653579495241469}, \"m_Name\": \"\", \"Profile\": 0, \"Units\": [{\"UnitInstanceId\": \"Ground\", \"SpaceId\": \"outdoor_ground\", \"UnitDefinition\": {\"PointDefinitions\": [{\"PointId\": \"player_reset_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"PlayerReset\", \"ActionGraphProxy\": {\"mAssetGuid\": \"ae76bded6717c6d4f8e30fab3729740c\"}}], \"LocalPosition\": {\"x\": 4.457930564880371, \"y\": -5.354167461395264, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}, {\"PointId\": \"player_wake_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"StoryStun\", \"ActionGraphProxy\": {\"mAssetGuid\": \"9145962bb3870a248bb295842726caaf\"}}, {\"BehaviourId\": \"StoryWakeUp\", \"ActionGraphProxy\": {\"mAssetGuid\": \"9a522ab46248bab4c863048af36a403b\"}}], \"LocalPosition\": {\"x\": -4.666391849517822, \"y\": -5.577800750732422, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}, \"IsRouteNode\": true}, {\"PointId\": \"player_exercise_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"Exercise\", \"ActionGraphProxy\": {\"mAssetGuid\": \"3629cbca5955950469462de26c7cf666\"}}], \"LocalPosition\": {\"x\": -3.258441209793091, \"y\": -5.390708923339844, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}, {\"PointId\": \"player_training_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"Training\", \"ActionGraphProxy\": {\"mAssetGuid\": \"53b993df836d9bf4d8be4db44d19641f\"}}], \"LocalPosition\": {\"x\": -6.191259384155273, \"y\": -5.293853759765625, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}]}}, {\"UnitInstanceId\": \"Ground_pet\", \"SpaceId\": \"outdoor_ground\", \"UnitDefinition\": {\"PointDefinitions\": [{\"PointId\": \"pet_reset_point\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"EditHomeSkin\", \"ActionGraphProxy\": {\"mAssetGuid\": \"15cac2e3e4830154abd410b7526dfbea\"}}], \"LocalPosition\": {\"x\": 4.578406810760498, \"y\": -5.354111671447754, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}, \"IsRouteNode\": true}, {\"PointId\": \"pet_island1_entry\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"PetOutsideHomeIdle2\", \"ActionGraphProxy\": {\"mAssetGuid\": \"049afd071af4ecc48a1616bbcafc2c6d\"}}], \"LocalPosition\": {\"x\": -5.358775615692139, \"y\": -5.467249870300293, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 10}, \"IsRouteNode\": true}, {\"PointId\": \"pet_island2_entry\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"PetOutsideHomeIdle3\", \"ActionGraphProxy\": {\"mAssetGuid\": \"c27de89cadf146642b7101aa4a915e1c\"}}], \"LocalPosition\": {\"x\": -2.341907262802124, \"y\": -5.536258220672607, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}, {\"PointId\": \"pet_island3_entry\", \"BehaviourActionBindings\": [{\"BehaviourId\": \"PetOutsideHomeIdle4\", \"ActionGraphProxy\": {\"mAssetGuid\": \"9b3b1095086651646bf4aaf880f8c185\"}}], \"LocalPosition\": {\"x\": 4.426871299743652, \"y\": -5.536258220672607, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}, \"IsRouteNode\": true}]}}], \"Spaces\": [{\"SpaceId\": \"outdoor_ground\", \"SpaceRoute\": {\"Nodes\": [{\"NodeId\": \"outdoor_ground_left\", \"LocalPosition\": {\"x\": -6.3825178146362305, \"y\": -5.445306777954102, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_mid\", \"LocalPosition\": {\"x\": -2.515045166015625, \"y\": -5.445306777954102, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_right\", \"LocalPosition\": {\"x\": 3.8139240741729736, \"y\": -5.380218505859375, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"player_init\", \"LocalPosition\": {\"x\": 4.444330215454102, \"y\": -5.356237888336182, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 11}}, {\"NodeId\": \"door_left\", \"LocalPosition\": {\"x\": 4.636359691619873, \"y\": -5.346590042114258, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"island1_1\", \"LocalPosition\": {\"x\": -9.13416576385498, \"y\": -6.04691743850708, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"island1_2\", \"LocalPosition\": {\"x\": -5.678934097290039, \"y\": -6.195915222167969, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"island1_3\", \"LocalPosition\": {\"x\": -4.46002721786499, \"y\": -6.100834369659424, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"island2_1\", \"LocalPosition\": {\"x\": -3.30307674407959, \"y\": -6.415177822113037, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"island2_2\", \"LocalPosition\": {\"x\": -2.0457396507263184, \"y\": -6.429466724395752, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"island2_3\", \"LocalPosition\": {\"x\": -0.8800184726715088, \"y\": -6.400888919830322, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"island3_1\", \"LocalPosition\": {\"x\": 4.260000228881836, \"y\": -6.400000095367432, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"island3_2\", \"LocalPosition\": {\"x\": 5.349999904632568, \"y\": -6.400000095367432, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Mansion_Front01\", \"SortingOrder\": 21}}, {\"NodeId\": \"outdoor_ground_left_2\", \"LocalPosition\": {\"x\": -9.185564041137695, \"y\": -5.338079452514648, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_ground_left_3\", \"LocalPosition\": {\"x\": -15.971138954162598, \"y\": -4.57240629196167, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"\", \"SortingOrder\": 0}}], \"Edges\": [{\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.8674726486206055}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_right\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.329303741455078}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_right\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"player_init\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.7264717817306519}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"player_init\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"door_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.7276110649108887}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 2, \"RouteNodeId\": \"\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island1_entry\"}, \"Cost\": 2.8438150882720947}, {\"EndpointA\": {\"EndpointKind\": 2, \"RouteNodeId\": \"player_init\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island1_entry\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island1_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.7958986163139343}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island1_1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island1_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.4584426879882812}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island1_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island1_3\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.2226096391677856}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island2_1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island2_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.2574182748794556}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island2_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island2_3\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.1660714149475098}, {\"EndpointA\": {\"EndpointKind\": 2, \"RouteNodeId\": \"\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island2_entry\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island2_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.9410296082496643}, {\"EndpointA\": {\"EndpointKind\": 2, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island2_entry\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_mid\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 0.19557325541973114}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island3_1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island3_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.0899996757507324}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"island3_1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 2, \"RouteNodeId\": \"\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island3_entry\"}, \"Cost\": 0.9176872968673706}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"player_init\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 2, \"RouteNodeId\": \"\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island3_entry\"}, \"Cost\": 0.18250297009944916}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left\", \"UnitInstanceId\": \"Ground_pet\", \"PointId\": \"pet_island3_entry\"}, \"Cost\": 2.805096387863159}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_ground_left_3\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.82863712310791}]}}], \"Channels\": []}",
+          "Chain": [
+            {
+              "Name": "GroundSnow",
+              "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              }
+            }
+          ],
+          "Source": {
+            "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_ground.bundle",
+            "bundle_hash": "843dc5d3240529603057f01383eb3fdb",
+            "path_id": "-3914407676703880383",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/843dc5d3240529603057f01383eb3fdb.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 3349032,
+            "bundle_sha256": "874431be0f2622b7eb93179b79242b5b188e83bc647ddb44194aa1058013b8f8"
+          },
+          "ObjectSha256": "435faeb6c671f6eff4b16b6d5fdcefb3beb69f67de74b949eb20c60af2ed6bca"
+        },
+        {
+          "Fields": "{\"m_GameObject\": {\"m_FileID\": 0, \"m_PathID\": -4526742451351598271}, \"m_Enabled\": 1, \"m_Script\": {\"m_FileID\": 0, \"m_PathID\": 6980653579495241469}, \"m_Name\": \"\", \"Profile\": 1, \"Units\": [], \"Spaces\": [{\"SpaceId\": \"fly_outdoor\", \"SpaceRoute\": {\"Nodes\": [{\"NodeId\": \"outdoor_right_f2\", \"LocalPosition\": {\"x\": 4.5, \"y\": -1.655222773551941, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"window_left\", \"LocalPosition\": {\"x\": 6.0, \"y\": -1.6342620849609375, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"door_left\", \"LocalPosition\": {\"x\": 5.449999809265137, \"y\": -4.8793721199035645, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_right_f1\", \"LocalPosition\": {\"x\": 4.469357013702393, \"y\": -5.32727575302124, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_mid_f1\", \"LocalPosition\": {\"x\": -1.7221157550811768, \"y\": -5.281627655029297, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_mid_f2\", \"LocalPosition\": {\"x\": -1.5688883066177368, \"y\": -1.6577693223953247, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_left_f1\", \"LocalPosition\": {\"x\": -4.739999771118164, \"y\": -5.269999980926514, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}, {\"NodeId\": \"outdoor_left_f2\", \"LocalPosition\": {\"x\": -4.739999771118164, \"y\": -1.3164546489715576, \"z\": 0.0}, \"Sorting\": {\"SortingLayerName\": \"Default\", \"SortingOrder\": 0}}], \"Edges\": [{\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"window_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.5007429122924805}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"door_left\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 1.0018563270568848}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 4.218198299407959}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.2925825119018555}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_right_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 6.07143497467041}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_left_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f1\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.017906427383423}, {\"EndpointA\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_left_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"EndpointB\": {\"EndpointKind\": 1, \"RouteNodeId\": \"outdoor_mid_f2\", \"UnitInstanceId\": \"\", \"PointId\": \"\"}, \"Cost\": 3.171111583709717}]}}], \"Channels\": []}",
+          "Chain": [
+            {
+              "Name": "GroundSnow",
+              "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              }
+            }
+          ],
+          "Source": {
+            "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_ground.bundle",
+            "bundle_hash": "843dc5d3240529603057f01383eb3fdb",
+            "path_id": "3797848512727468865",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/843dc5d3240529603057f01383eb3fdb.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 3349032,
+            "bundle_sha256": "874431be0f2622b7eb93179b79242b5b188e83bc647ddb44194aa1058013b8f8"
+          },
+          "ObjectSha256": "72b21989baee71aaf4a09bfd78b56efa2fc811e7623c10167efa78f49fe9970c"
+        }
+      ]
+    }
+  ]
+}

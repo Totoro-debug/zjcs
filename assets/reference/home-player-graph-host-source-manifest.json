@@ -1,0 +1,84 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/Home/HomePlayerBehaviour.cs": "bbe5af5f70f8ca56a52e07a5fd75b3b5fc8e2db871b536aa46efa4f4193e63f4",
+    ".tools/source-packages/current/official-code/client-source/HomeEnvironmentManage.cs": "a81cb54adf00071fef4157ac3b7b3d14ee57a9adca7c2d3a40cbed5db51388db",
+    ".tools/source-packages/current/official-code/client-source/BaseTimeDriver.cs": "fb78c5480eff35c325b82611eef22f5960ec04b35aaea6e9d861e00d774166c1",
+    ".tools/source-packages/current/official-code/client-source/HomeEnvironmentConfig.cs": "19bb922b3f6d642ac40bcd6d071301e4fadb8edb159653b6e21f5051443855c0",
+    ".tools/source-packages/current/official-code/client-source/Home.ActorBehaviour/HomeActorRenderStateService.cs": "b0ffbae63146dad20dda00854bca582f0769e935835e4d192b3ac4c774d77b6e",
+    ".tools/source-packages/current/official-code/client-source/Home.ActorBehaviour/HomeRenderRuleAsset.cs": "1f79128b7e823f7488720ede5f10a9ee3e3574e4cb7af46904844b0deef488e7",
+    ".tools/source-packages/current/official-code/client-source/Home.ActorBehaviour/HomeActorRenderPresetDefinition.cs": "ffcf189f810cc3067227b5f76ef096fccc60e43082c5ce6814582e8788d92629",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "scripts/prepare_home_player_graph_runtime.py": "bc6de3baa0a74dbfc252a9a0dd7a15b370bb8a3a5cf9009ac2b01682ace7d554",
+    "assets/reference/home-actor-schedule-source-manifest.json": "9f1d3857825788cda21d02180f5482d1217ec02325b13d80ff3e804afb805305",
+    "assets/reference/home-ground-native-source-manifest.json": "e16e8842052b8a809fff3befb395b2edf282d79a9bd5a4fad6d77291fe932f14",
+    "assets/reference/home-actor-graph-runtime-source-manifest.json": "5917b7cb990b3b829a3bd4ab706f0f7e7de20700054219c5dd709d00c1c85507",
+    "assets/reference/home-sleep-appearance-source-manifest.json": "26e3f44cce125d4cfdb1b75f8f524d8c868ce6564a1c92c0d8dcda38afed0730",
+    "assets/reference/home-house-native-source-manifest.json": "f6b4922788c3c77b6b802d05027fa36fba0a7abe89bd3a4c047ee06a5403bd29",
+    "assets/reference/home-house-outside-native-source-manifest.json": "f6382fee46e69aa9987fc35b44a436e5521a441702919e29b9319f09ffbd0a4f",
+    "assets/reference/home-bed-native-source-manifest.json": "8c2d3ea99ad7e652c1f9a50e810f87293e9de95683c151c5516c18218e3610df",
+    "scripts/fixtures/home_player_graph_validation.cs": "42c7d56a7727097940bfaae72660777483622fc656088debd4f9e07d24c5523f",
+    "scripts/prepare_home_player_graph_validation.py": "504e6ed02e96817dd10a2b00731484f491e1e0b2771667ac462b3413515f5266",
+    "scripts/test_home_player_graph.ps1": "7226aaba979bff0be69a6c0f59da99513da9669c6ac1be558a90a1f8da1a93aa",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573"
+  },
+  "configuration": {
+    "HomeRenderRuleAsset.asset": {
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_modules_home.bundle",
+        "bundle_hash": "c240e1d1765498178678731287af2860",
+        "path_id": "377511765772818365",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/c240e1d1765498178678731287af2860.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 8492,
+        "bundle_sha256": "4d595fc4f522bfddd31c19444b8a35c78d80a17213352818dec0b9dc031e5c95"
+      },
+      "object_sha256": "a3af0285feadd0f70e357c5a491e9353392f1cfc2736433f709d22d8465cdccf"
+    },
+    "HomeEnvironmentConfig.asset": {
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_modules_home.bundle",
+        "bundle_hash": "c240e1d1765498178678731287af2860",
+        "path_id": "-7915154947845700194",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/c240e1d1765498178678731287af2860.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 8492,
+        "bundle_sha256": "4d595fc4f522bfddd31c19444b8a35c78d80a17213352818dec0b9dc031e5c95"
+      },
+      "object_sha256": "33749bb04d70cb0dc3d84268f10238e16a68c2cacbe15bd88c1a09f8f3ccca4c"
+    }
+  },
+  "outputs": {
+    "unity/Assets/Game/Resources/Home/ActorGraphs/player-host.json": "03067d098ecf3af0fa7324b347fc5ee200d1a086433b62625cab0586df293f60",
+    "unity/Assets/Game/Resources/Home/ActorGraphs/player-host.json.meta": "5f8c1cb06173e65bd7d4036f03f1f22c61d51b0392f59c1a38eb1ba292adfc5c",
+    "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomePlayerGraphHost.cs": "05b786117a9c8433aba573f2a7ce7b1f8e3b1ebb1023a276cbbf0aad16f1ba4f",
+    "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomePlayerGraphHost.cs.meta": "954a9b77dc7effdeb5177d7aa95ca3348f2cfc8265dbd3da52709f8bf46497cb",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomePlayerGraphRuntime.cs": "774ad2bf9c396e244e2781b66e03dcaed9ccc18e869f812749a105f1a73b5e4f",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomePlayerGraphRuntime.cs.meta": "3ffc5855f7a37cb486ba9f11b8b68dbd6411195cf02c5a50100690fd40079574",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomePlayerActorView.cs": "b10a1ff8513a0203963a7cf352063151bc8d51986d88b95a4b070cccfa3fb883",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomePlayerActorView.cs.meta": "632e974a6ef006bd8cf9734bcd4574227a7794941a18c8ab617bcc2568b12f1a",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeEnvironmentView.cs": "93669a2e66b88fe97b58919c18f89a8ac85dd48c7dafb8a941d8c26859433505",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeEnvironmentView.cs.meta": "14e357ea1f33d54a8e7d2a98de7632ba9f2894df57bf00598dbfeb2358e35e4b",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.cs": "7316dce44a31ef6e244b299c78ef008e1cffa90c1e0a75fc04b4d7ec159904a8",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.cs.meta": "8385bf708a9b671b7c144a1500b67601c9c0f5a8c61ce752281dcab08cf622af",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.NativeStorage.cs": "2cdab3a7c1b5bb20d2fa0c3518ece7e5e30a633e83e04b10b4541f6232452319",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.NativeStorage.cs.meta": "5f62306d8ba2be410a3eab633f9821f03286b9d198df09934ac29d461a82775b",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.DecorationPreview.cs": "8690dccfe0b23c06879d382edb8c4de5cbecd4d23c020098c2d85609e8371c6c",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.DecorationPreview.cs.meta": "9afdd83fd053f4e2a26a51d1513e4dc39e048b087175a2a52f7eae3fd685df91",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.RoomEnvironment.cs": "8491c4b17e5e4a1601a437cb954faf514537dfe7545fb5c6de93871ef52a99c6",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.RoomEnvironment.cs.meta": "8804ebb81fb022ae03ca303f780d5c9c4ca614a4f78c9958d0ed250424b61cfa",
+    "unity/Assets/Game/Runtime/Presentation/Home/Zjcs.Presentation.Home.asmdef": "8a36212acc49e4ef84adc342517b5af8e14408a7aff6d6215d530c4ddb33f098",
+    "unity/Assets/Game/Runtime/Presentation/Home/Zjcs.Presentation.Home.asmdef.meta": "71ec7cb0d4d5f69c837ad61318ac81ff19e626b0ba7bccb544b904df288261a1",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeAppearanceSkeleton.cs": "d5bbf745fd8118cbae0fd67fec6a4d3e4f1d77e02cd8edd9ad47fe6269fdda94",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeAppearanceSkeleton.cs.meta": "c66bb8dede110b60bdd01de35c3b1ece86979ca4bbf6f566352166ecee3e846e",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeMeshBatches.cs": "8606deabdb119413bb42323e9b3e958f0105df1a33e81e38fb177333b34f0b93",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeMeshBatches.cs.meta": "722a22bd6ee1a95be3786b8783a58bc7f9be1a00b1cc1ea5de24cf3757968d54",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeSceneRenderer.cs": "7d2a745d85b832e81f7f585b0fca05255572c91587310afa07f135906f4b0037",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeSceneRenderer.cs.meta": "7782124572671f703b0b22842ca8fbc1a57fd8df46a7c5d2ebd293a97c511188"
+  },
+  "adaptation": "Original player orchestration uses the shared native actor rendering boundary. Ground authoring is recovered as configuration with its complete original transform chain; actual room and furniture providers supply their own bindings."
+}
