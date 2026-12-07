@@ -63,7 +63,7 @@ namespace Zjcs.Presentation.Combat
                 var text = Resources.Load<TextAsset>("Combat/NativePartnerAssets/role-views");
                 if (!text) throw new InvalidOperationException("Original partner role views are unbound.");
                 var views = JsonUtility.FromJson<Views>(text.text);
-                if (views?.manifest != "884_156692") throw new InvalidOperationException("Original partner role view version differs.");
+                if (views?.manifest != "911_156995") throw new InvalidOperationException("Original partner role view version differs.");
                 Role role = views.partners.Single(row => row.npcId == state.NpcClassId);
                 actor = new PartnerNativeBattleActor(PartnerNativeBattleAssetCatalog.Load(), role.npcId,
                     parent, "BattleUnit_" + state.Id);

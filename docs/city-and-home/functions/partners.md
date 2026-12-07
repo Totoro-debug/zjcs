@@ -221,6 +221,8 @@
 
 伙伴技能中嵌入的角色骨骼按[当前技能资源来源](../../../assets/reference/battle-animation/current-partner-skill-skeleton-source-manifest.json)绑定，保留现有层级和材质，按原始资源引用调整序列化索引。
 
+既有伙伴生成及死亡视图按[当前角色视图来源](../../../assets/reference/battle-animation/current-partner-role-views-source-manifest.json)维护，沿用原生演出和延迟配置。
+
 详情页既有未分段模型包按[当前完整骨骼来源](../../../assets/reference/current-partner-detail-skeleton-packets-source-manifest.json)核对原始骨骼、图集区域及缩放，并确认本地数据资产到包文件的 GUID 绑定。内容相同时保留载荷与消费者兼容标签；分段动画及其他资源目录中的绑定分别核对，其他数据资产字段及渲染依赖继续按各自来源维护。
 
 [其他目录中的骨骼包绑定](../../../assets/reference/current-partner-detail-additional-skeleton-packets-source-manifest.json)沿相同完整内容约定处理。已有分段骨骼包按[实际共用分段表来源](../../../assets/reference/current-partner-detail-split-skeleton-packets-source-manifest.json)定位历史及当前原始对象，完整解析现有包已使用的动画与当前字符串池；新增未使用的片段不转换，完整骨骼或图集内容有变化的包另行替换。

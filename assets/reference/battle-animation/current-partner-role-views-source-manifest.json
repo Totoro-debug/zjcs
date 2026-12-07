@@ -1,0 +1,3068 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/partner-native-role-views-source-manifest.json": "c80aed110be301e8b828240ae3968a77025557ef56782a6e651a2a7b6d2962d8",
+    "unity/Assets/Official/Combat/NativePartnerAssets/Resources/Combat/NativePartnerAssets/role-views.json": "434c65c069355f58ed9135db9e20efe340c7be49b69406e5b02d4646770b4329",
+    "unity/Assets/Official/Combat/NativePartnerAssets/Resources/Combat/NativePartnerAssets/role-views.json.meta": "53fb05a5e1f2458c37e1bbc5c478da860a7602e0a9718175d4f124d17f38d267",
+    "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattlePartnerNativeModelView.cs": "8fb10f21200599adb619ea46c2acfdcbab31dfb30965f0f44f615d06ef361b13",
+    "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattlePartnerNativeModelView.cs.meta": "6a298f6a2dccd131acb176f442670fc6777e9cc52c692bd0ffbba9f581c91b9a",
+    "unity/Assets/Official/Combat/NativePartners/catalog.json": "16fb18038440cdbec323c9d727e3192bedec7fe47bf181633b1851e37747b918",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53",
+    "scripts/prepare_partner_native_role_views.py": "8a5cbd63fb01859720eabb0a206dcfa6698dd7d43d40c72d9c8b1b3ce1e3cd77",
+    "scripts/bind_current_partner_role_views.py": "89d7e6fd76efcfbae56a02d24d73cfacedba09dd522cfdd5d3a599360243ee86"
+  },
+  "original_views": [
+    {
+      "npcId": 11001,
+      "entityId": 4270,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_4270.bundle",
+        "bundle_hash": "b5d1d8b9ccca558932f90c9995f0c0c0",
+        "path_id": "-305190811703569614",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b5d1d8b9ccca558932f90c9995f0c0c0.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 25571,
+        "bundle_sha256": "fb6fb6d200970f1075df7ada06fa7e639d5622fa02856a3cf11008680e19326a"
+      },
+      "sha256": "a7de28349817d6f41e0644ab733b9a1e37cf37e23eb697ed5688bf310b315808",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11002,
+      "entityId": 4271,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_4271.bundle",
+        "bundle_hash": "cf13e1edc2a5cbbecf1079b9f72af696",
+        "path_id": "-5935854557369806482",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/cf13e1edc2a5cbbecf1079b9f72af696.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 32857,
+        "bundle_sha256": "830a8d30bd842b1666b3d98d2f1877d2e4f2891401d3d9b0f63b54d3240ed084"
+      },
+      "sha256": "a038a4689fff0758e3936626e19ceddefd51166d52f46bb58f08065635d49d2e",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11003,
+      "entityId": 4272,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_4272.bundle",
+        "bundle_hash": "4ae054a74ea4d9d851c908deade683a4",
+        "path_id": "2105274916415786775",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/4ae054a74ea4d9d851c908deade683a4.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 30422,
+        "bundle_sha256": "d67baaca9898906e8f7d5d368e7ef997221deb0785c34d49f24f225b9e99e99f"
+      },
+      "sha256": "1fd4f8bd681c645db226434a16932dc09812c30abcb191faa8a2c581606bb6da",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11004,
+      "entityId": 4273,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_4273.bundle",
+        "bundle_hash": "bcf525672b5f590bbf33aa156bbdf111",
+        "path_id": "4169395103183694630",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/bcf525672b5f590bbf33aa156bbdf111.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 37614,
+        "bundle_sha256": "e5ccf68ccbeb87a41c9d6d4129156dc8f6af0019057a469c5e2ea9281dbbea6a"
+      },
+      "sha256": "e6473b7789305b2614c163784cdf7af511d527341fe859d514cf5cb88b811242",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 10608,
+      "entityId": 4288,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_4288.bundle",
+        "bundle_hash": "fefb251b03b07b08d06cc287baf356fd",
+        "path_id": "-2458287959547521245",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/fefb251b03b07b08d06cc287baf356fd.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 49781,
+        "bundle_sha256": "0583a65e675a462bb5f13b4492de5b5fa3637de81de5f0912d502ca60651220e"
+      },
+      "sha256": "3f1c3e2ab74fdc68d9573b8116df99618b2130e1865eaab7d8f326e0316fadb2",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        },
+        "mGeneratePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_1dae284e1445fa1caeb299b80e856f28.bundle",
+            "bundle_hash": "f031efa197598c34a254eedad38896a0",
+            "path_id": "3512908897364267471",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/f031efa197598c34a254eedad38896a0.bundle",
+            "raw_size": 857,
+            "raw_sha256": "c89c50462ffcfa705a2a4276a3d0fb6ee52bab405a85e4fd8fdfe5b5044ba765"
+          },
+          "sha256": "0d2f911509ea73de6feec4c7aa81f747b1d861f5eaff2792f640ca5f7395ae14"
+        }
+      }
+    },
+    {
+      "npcId": 10708,
+      "entityId": 4298,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_4298.bundle",
+        "bundle_hash": "bab6d7034e73f17c08fdce6b6ab895fd",
+        "path_id": "3473069241409271905",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/bab6d7034e73f17c08fdce6b6ab895fd.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 36149,
+        "bundle_sha256": "3336e44535a205b64cfcf4aa0f7054b894e503d83fdb6ff877869a4706cd021a"
+      },
+      "sha256": "e1b28794c06406b68bdef29d1e9b556873b2e741a8d94124ae1bbc197fd33489",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        },
+        "mGeneratePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_1dae284e1445fa1caeb299b80e856f28.bundle",
+            "bundle_hash": "f031efa197598c34a254eedad38896a0",
+            "path_id": "3512908897364267471",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/f031efa197598c34a254eedad38896a0.bundle",
+            "raw_size": 857,
+            "raw_sha256": "c89c50462ffcfa705a2a4276a3d0fb6ee52bab405a85e4fd8fdfe5b5044ba765"
+          },
+          "sha256": "0d2f911509ea73de6feec4c7aa81f747b1d861f5eaff2792f640ca5f7395ae14"
+        }
+      }
+    },
+    {
+      "npcId": 11005,
+      "entityId": 32005,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32005.bundle",
+        "bundle_hash": "5b5e7d6b2d07c9c1e1188f3be82d1bad",
+        "path_id": "-907236383485838819",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/5b5e7d6b2d07c9c1e1188f3be82d1bad.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 31763,
+        "bundle_sha256": "91c9ed4837c5d5bd7d5f61282f087d5e3d6cf46994c16a32a064b284693d5e55"
+      },
+      "sha256": "a816ae6958dc5faba8f90b7c0bddd5b2a5278fb10cb1191e99af35116ee9df91",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11006,
+      "entityId": 32006,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32006.bundle",
+        "bundle_hash": "426613fcfb63b365d4cb8771d26cc0e5",
+        "path_id": "653578218600099865",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/426613fcfb63b365d4cb8771d26cc0e5.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 27359,
+        "bundle_sha256": "ae80e287ee2b4557d8e48a839dbc3b397c558e1cd4e5b996046bf3e8ae381e91"
+      },
+      "sha256": "20f83d720c617a1a76d9567b0315bf6d125f70cf6eb9f31dfcbd48c3d039ca61",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11007,
+      "entityId": 32007,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32007.bundle",
+        "bundle_hash": "8fbd733a7bfe563bb3f6ffebe416588f",
+        "path_id": "-8139288645283278970",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/8fbd733a7bfe563bb3f6ffebe416588f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 23061,
+        "bundle_sha256": "fff289b3b1f60e367d85944d700c64bf29f0c5f9f170cdd8b50f4bdb635ca77f"
+      },
+      "sha256": "f1342656ff0b055687715ac76ec53f5108d712a3f649b36e69089f36502c4280",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11008,
+      "entityId": 32008,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32008.bundle",
+        "bundle_hash": "aae18b975f198e458a624f8f47e1a8f1",
+        "path_id": "8943736856857433772",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/aae18b975f198e458a624f8f47e1a8f1.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 28799,
+        "bundle_sha256": "4df84ae890cff7dfbfb5a2b4fe0d7904fd31ebd8380fd1fdd645b3c66f06fb9d"
+      },
+      "sha256": "f04f21ce215b8656e4892892c5da77269d6e66e4b8d05da3dc520e49df9e41af",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11009,
+      "entityId": 32009,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32009.bundle",
+        "bundle_hash": "04e6d8a4e2b6117c5cbecaf01d637632",
+        "path_id": "-4996073347311826962",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/04e6d8a4e2b6117c5cbecaf01d637632.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 21319,
+        "bundle_sha256": "d1591825807800e658c2c5b051d6dba1732e2f858bc053d5a9c02b0c9fff99f2"
+      },
+      "sha256": "8f5f80f0087adb47612895040bded16de1059f49b4dd8e47da77eabe6dd8c9a6",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11010,
+      "entityId": 32010,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32010.bundle",
+        "bundle_hash": "b2baa68a30a7a96418ab85794ba070d7",
+        "path_id": "-923629464091425776",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b2baa68a30a7a96418ab85794ba070d7.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 27929,
+        "bundle_sha256": "2f51235ecab2a9c4c403a605cee8dccdf54c69ad486dc96bf951dd42b85c1a3a"
+      },
+      "sha256": "c8b943eaf0c8455f9754b24bf21d4adf1430ca3fcff1df8c4d459753cd631292",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11011,
+      "entityId": 32011,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32011.bundle",
+        "bundle_hash": "c2213d10c7cf7b2a02a74db9213449f9",
+        "path_id": "6638473350308562974",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/c2213d10c7cf7b2a02a74db9213449f9.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 25816,
+        "bundle_sha256": "33eaf9db8a20b2798cb7187834d6a157f52a540d233d7869490967874e698b9a"
+      },
+      "sha256": "cc9ed972f8ba16c0f3398c3116386ef878399540a44438a087184f60c1a8f9f7",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11012,
+      "entityId": 32012,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32012.bundle",
+        "bundle_hash": "51c5b59f462fec5b55316ab6cfe9a48a",
+        "path_id": "-7264146619940194711",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/51c5b59f462fec5b55316ab6cfe9a48a.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 22593,
+        "bundle_sha256": "60e18eddbdebfc8d549b0262b19f3776180c85ca401e1415620bbf3cc4f3a00f"
+      },
+      "sha256": "2cd60647f777651538f2c43ae7788c9e61aab6cf8e9751120abc6deeeab05043",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11013,
+      "entityId": 32013,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32013.bundle",
+        "bundle_hash": "c1b5b7b87e9dd81b84baccd2351497b2",
+        "path_id": "3423522258718202022",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/c1b5b7b87e9dd81b84baccd2351497b2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 22184,
+        "bundle_sha256": "44aeee204cacb67db84beb095434d61dffe3180301fa5b50550314ba8e5c3af6"
+      },
+      "sha256": "5229dd22f8c784d7cfb72e2de51868fb5efa2ac73ac618034613599523de5f1e",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11014,
+      "entityId": 32014,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32014.bundle",
+        "bundle_hash": "dce772a147e3c41a279b8362ca419224",
+        "path_id": "-2096402256132773305",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/dce772a147e3c41a279b8362ca419224.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 18153,
+        "bundle_sha256": "b0e60184a6b2296c47f634b0da284dbb6e298f4019e87af102c8facb482e4e14"
+      },
+      "sha256": "691d23514aba869d18d8d4123de1589ff0dd5198085e750dc488d2dab81949cd",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11015,
+      "entityId": 32015,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32015.bundle",
+        "bundle_hash": "4784a6d6e6035dc239fc94f96e8caaf0",
+        "path_id": "5862271174693019454",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/4784a6d6e6035dc239fc94f96e8caaf0.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 29910,
+        "bundle_sha256": "5eb3187bd395f6a0a8db0961488e3e5e5d7f915919b352d408bcc6281d4e3e0a"
+      },
+      "sha256": "c44836b1cd73c74c7f97c0c66ba8fb704985b7f3166684ba594b3b92a31e27e0",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11016,
+      "entityId": 32016,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32016.bundle",
+        "bundle_hash": "a7e7cff54080937ec01c4339b0e0975d",
+        "path_id": "6130057546852792367",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a7e7cff54080937ec01c4339b0e0975d.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 26821,
+        "bundle_sha256": "50aa35e5262c40715fd580e6f3cc118f984c031ebce484aa91b3dbd945babf32"
+      },
+      "sha256": "ce1dabe50a85ed3cda852f7b3e999442cfcb27aa03d218bf060cea32f1240172",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11017,
+      "entityId": 32017,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32017.bundle",
+        "bundle_hash": "98a332abc7808e058f3be3af3bed3aee",
+        "path_id": "-7292300207183518958",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/98a332abc7808e058f3be3af3bed3aee.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 30172,
+        "bundle_sha256": "76139523536cb86a6e31099e58a806f099857c15ab84891c903058f0c65ab92e"
+      },
+      "sha256": "3c56129a255248c37508227a476eebe401d953f0d2f200e17ec076b0b62a34d2",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11018,
+      "entityId": 32018,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32018.bundle",
+        "bundle_hash": "a01631e1e6a786f261bd46fdb36d87ad",
+        "path_id": "235509261583803466",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a01631e1e6a786f261bd46fdb36d87ad.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 32773,
+        "bundle_sha256": "8a3e87d15fe0518c8be64f67f771b435d8391a1328d2344568174d85db4bf9c6"
+      },
+      "sha256": "0aa21d8d0e4c6a33f8abccf149fba03c1ee89eec3293e9d9dbb964d93b5addc0",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11019,
+      "entityId": 32019,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32019.bundle",
+        "bundle_hash": "2d08c9e4a3f35c5bbfbd7f2bce04b02b",
+        "path_id": "6893583640082686737",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2d08c9e4a3f35c5bbfbd7f2bce04b02b.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 32627,
+        "bundle_sha256": "87a449e19c4178e682db3a6466029f39473b52800fba6e6f1a6f0af0d480035e"
+      },
+      "sha256": "8c0ef3e8ad7aab4b051a9fdc1bb2a77b44aa177a576b59aa818cbb1b14769fe0",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11020,
+      "entityId": 32020,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32020.bundle",
+        "bundle_hash": "ccd82b0b65083ff3e6577742a821d23c",
+        "path_id": "-3995363396652017652",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ccd82b0b65083ff3e6577742a821d23c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 28634,
+        "bundle_sha256": "89e1e616c06e3883aa65045a9b6ed51be9bae16ead60a025cbe6578bf6e4e7e8"
+      },
+      "sha256": "d552717b2c2212872d3af052ef46722588814a3e0b75e7a51e6adff96093abae",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11021,
+      "entityId": 32021,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32021.bundle",
+        "bundle_hash": "6ccf86fa46ee8225e72b0dc10f38190b",
+        "path_id": "3040898385988097707",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/6ccf86fa46ee8225e72b0dc10f38190b.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 22502,
+        "bundle_sha256": "aeaad45bc53b737c7efca668810e8d90f1b5e096263e81aadf116d48b4ea6643"
+      },
+      "sha256": "23146b8f341196bc3156b27b84d3e04e83b3e80c04d62caf74aff37dbd3deb0f",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11022,
+      "entityId": 32022,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32022.bundle",
+        "bundle_hash": "a9ff052c9f750cdf12d1cbb7b15a2152",
+        "path_id": "1142609074820907042",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a9ff052c9f750cdf12d1cbb7b15a2152.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 25097,
+        "bundle_sha256": "d2ee1e4dbf4cee7ef703784aa11a660ec2999b84fd9129d51abed05f25c5fc5f"
+      },
+      "sha256": "7c49222c0251e36de988ecf0b0615d0a58eaff8ca7d93a796fca34dd5c325873",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11024,
+      "entityId": 32024,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32024.bundle",
+        "bundle_hash": "40ad588135d3852e5d1d6bb7599818e0",
+        "path_id": "9210207284954433793",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/40ad588135d3852e5d1d6bb7599818e0.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 32478,
+        "bundle_sha256": "1e2beb149fa81c7b57eef47390aa2e8cc3700927a2b050a9286ba8db4762e4cd"
+      },
+      "sha256": "1856855c4cbcd8d55406bf8b758a164fdb33834d66ae4ac1d2748aeccfc8bb92",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11025,
+      "entityId": 32025,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32025.bundle",
+        "bundle_hash": "13c13ffd218895b8953574eecefaebb2",
+        "path_id": "-4997552732118997509",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/13c13ffd218895b8953574eecefaebb2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 36991,
+        "bundle_sha256": "66a3326fa51c4b5ac542ff12b2e386982edba17f24fb7bef013700b34af7429c"
+      },
+      "sha256": "059e00d2c488680c48e6bae3720eab4d8c47736f56fe473ea6436646f6648a5d",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11026,
+      "entityId": 32026,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32026.bundle",
+        "bundle_hash": "f0417779e9ed18ce9490e95f3650c1d6",
+        "path_id": "944648113663562438",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/f0417779e9ed18ce9490e95f3650c1d6.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 29419,
+        "bundle_sha256": "70abb6b1e56802710b712f096e0fe62367bf2d13db6f879899193e4c968ed9f6"
+      },
+      "sha256": "5489297e3696ecd6a54c3de6b691ab68cf21f772f1acdc762c2e635125e59785",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11027,
+      "entityId": 32027,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32027.bundle",
+        "bundle_hash": "4b38dc8021e46bd3a20337ed59bd71dd",
+        "path_id": "-325578113837524429",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/4b38dc8021e46bd3a20337ed59bd71dd.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 24096,
+        "bundle_sha256": "e8018804c5538c54949d8b30b23093d05c0adb7e47a68d8f9081441b09d41bcf"
+      },
+      "sha256": "46eb6174d5bb8c0d69f1aa7de881c6634b886c0f18214c918699acc7b33dbb8e",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11033,
+      "entityId": 32033,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32033.bundle",
+        "bundle_hash": "11ccbbb02203346b8280d7ac97a7172e",
+        "path_id": "-2191616685194507643",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/11ccbbb02203346b8280d7ac97a7172e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 36666,
+        "bundle_sha256": "ade1cd78e24419a4aae0b82f5af66459aad7fb13f6ac66265484ca0f06726400"
+      },
+      "sha256": "282bbe88c57e883a1a0d820c305dd1337fcd2389338fc0b17f91d1b888f34952",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11038,
+      "entityId": 32038,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32038.bundle",
+        "bundle_hash": "1a5c88af1ac5cb9fba06e128240b3dbd",
+        "path_id": "3289753369782751591",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1a5c88af1ac5cb9fba06e128240b3dbd.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 27429,
+        "bundle_sha256": "8f708ef8826e9200c44bf81d7abdd7133fd9006e4af6ae935c44ed0d9b1ca8e6"
+      },
+      "sha256": "c1081092c2c5096394d7144ac9910635a9469a22672d634b1d9010a427d9bf4a",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11039,
+      "entityId": 32039,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32039.bundle",
+        "bundle_hash": "720e7f499f02698b154545211b9cc7aa",
+        "path_id": "5925246016928454954",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/720e7f499f02698b154545211b9cc7aa.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 25547,
+        "bundle_sha256": "bd97abd06b75412e0838ccaf02541e453dcf2b1b0094005ccf7f59e00dadd378"
+      },
+      "sha256": "28b157688ab8bbf1a190ee91811cba4049c3ca7d28dc0800dff5dc5cff00440c",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11040,
+      "entityId": 32040,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32040.bundle",
+        "bundle_hash": "c9420ba4cab5bfc9c53d8998bdae97be",
+        "path_id": "-2655449861126895678",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/c9420ba4cab5bfc9c53d8998bdae97be.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 26058,
+        "bundle_sha256": "2ce0fa47144db10119b6ab3532aa909037e435ab1e2f2e8978443fa4074fa6a5"
+      },
+      "sha256": "5949ca00b8d82e53fe2e9e107246c48b79875c1894c1deb9515d0dbc9b7a0b07",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11041,
+      "entityId": 32041,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32041.bundle",
+        "bundle_hash": "31e76a1d7881c2dd8a3d9f2c64de7073",
+        "path_id": "-429091552997274026",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/31e76a1d7881c2dd8a3d9f2c64de7073.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 19818,
+        "bundle_sha256": "94a2bcdf8f58832751c0bddbd2f2e426977322a1faccb4fb004357d31386ead0"
+      },
+      "sha256": "20c89b13159279ef2a09fa48bdc9ddf37e07bb83db84dd8d12e1ec898ac32b78",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    },
+    {
+      "npcId": 11042,
+      "entityId": 32042,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightnpc_32042.bundle",
+        "bundle_hash": "3479c63d2f0bc3fbb4d18a7aff9043f9",
+        "path_id": "-3247911080738347541",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3479c63d2f0bc3fbb4d18a7aff9043f9.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 41861,
+        "bundle_sha256": "071efaed50523ffea6d09cbd888c94fac8dbd8388a8a5b5ce70b844827a916d5"
+      },
+      "sha256": "e8d45c93f2b38e61559d12543831cba4a7588f2483d403d5d19b3c89e4d6da55",
+      "fields": {
+        "mTryDiePlayableOnStart": 1,
+        "mGenerateDelayTime": 0.0,
+        "mGeneratePlayableNeedDelay": 0,
+        "mDelayVisibilityParts": []
+      },
+      "targets": {
+        "mDiePlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
+            "bundle_hash": "7554204e943bab5915c5e242d2408aef",
+            "path_id": "-8436422432579699079",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
+            "raw_size": 1034,
+            "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
+          },
+          "sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f"
+        },
+        "mDieOnStartPlayable": {
+          "source": {
+            "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
+            "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
+            "path_id": "-7700451267270321013",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
+            "raw_size": 1041,
+            "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
+          },
+          "sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd"
+        }
+      }
+    }
+  ],
+  "schemas": {
+    "Assembly-CSharp:ECViewDriver": [
+      {
+        "level": 0,
+        "type": "ECViewDriver",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mECViews",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "managedReference",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "ManagedReferencesRegistry",
+        "name": "references",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "version",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "RefIds",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "ReferencedObject",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "ReferencedManagedType",
+        "name": "type",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "class",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "ns",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "asm",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "ReferencedObjectData",
+        "name": "data",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECFightRoleCharacterView": [
+      {
+        "level": 0,
+        "type": "ECFightRoleCharacterView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SpriteRendererList>",
+        "name": "mSpriteList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GamePlayerHUD>",
+        "name": "mPlayerHUD",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$PlayerAnimatorAppearance>",
+        "name": "mPlayerAppearance",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mDieOnStartPlayable",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mDiePlayable",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mTryDiePlayableOnStart",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mGeneratePlayable",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "mGenerateDelayTime",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mGeneratePlayableNeedDelay",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mDelayVisibilityParts",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$GameObject>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECFightRoleHpView": [
+      {
+        "level": 0,
+        "type": "ECFightRoleHpView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$BattleHpSpriteSlider>",
+        "name": "mHpSlider",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECFightRoleStatusDisplayView": [
+      {
+        "level": 0,
+        "type": "ECFightRoleStatusDisplayView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$FightStatusItem>",
+        "name": "mStatusItem",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Transform>",
+        "name": "mStatusItemSlot",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mMaxCountOfRow",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mMaxRowCount",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECFightRoleTeamFlagView": [
+      {
+        "level": 0,
+        "type": "ECFightRoleTeamFlagView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$TeamMemberReadyBattleFlag>",
+        "name": "mReadyBattleFlag",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECFightRoleNpcCureView": [
+      {
+        "level": 0,
+        "type": "ECFightRoleNpcCureView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mCurePlayable",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECFightRoundGMDisplayView": [
+      {
+        "level": 0,
+        "type": "ECFightRoundGMDisplayView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Transform>",
+        "name": "mGMRoundSlot",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECFightDebugClickView": [
+      {
+        "level": 0,
+        "type": "ECFightDebugClickView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mClickObj",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECPrepareBattleDragView": [
+      {
+        "level": 0,
+        "type": "ECPrepareBattleDragView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mRaisePlayable",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mDownPlayable",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "StateSwitcher`1",
+        "name": "mFrameShowStateSwitcher",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "mStateConfigs",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "managedReference",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "PPtr<$GameObject>",
+        "name": "mOwner",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Framework.dll:StateGameObjectConfig": [
+      {
+        "level": 0,
+        "type": "StateGameObjectConfig",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "StateGameObjectData",
+        "name": "mStateGameObjectData",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "GoConfig",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "StateGameObjectKV",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "StateConfigValue",
+        "name": "State",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "mValue",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "vector",
+        "name": "GameObjects",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "PPtr<$GameObject>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ]
+  },
+  "format_changed": false,
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/NativePartnerAssets/Resources/Combat/NativePartnerAssets/role-views.json",
+      "previous_sha256": "434c65c069355f58ed9135db9e20efe340c7be49b69406e5b02d4646770b4329",
+      "sha256": "bb8411f0064816703c9403375a672fa60e7f9846995c34522281e88801b9cd95",
+      "meta_sha256": "53fb05a5e1f2458c37e1bbc5c478da860a7602e0a9718175d4f124d17f38d267"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattlePartnerNativeModelView.cs",
+      "previous_sha256": "8fb10f21200599adb619ea46c2acfdcbab31dfb30965f0f44f615d06ef361b13",
+      "sha256": "b96f82f14ef59c8bf9b0631637166a092f3e3e6d4952aa87f11c904675e2d99b",
+      "meta_sha256": "6a298f6a2dccd131acb176f442670fc6777e9cc52c692bd0ffbba9f581c91b9a"
+    }
+  ],
+  "operation": "Compare the 34 existing partner role views and their original lifecycle prefab objects against the current source. Preserve identical configuration and references while synchronizing its version gate."
+}
