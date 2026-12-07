@@ -132,6 +132,39 @@ namespace Zjcs.Editor
             ["Assets/Official/Home/Airship/Introductions/Converted/893dda98db004c56.shader"] = 16,
             ["Assets/Official/Home/Airship/Introductions/Converted/b29a473e62738eea.shader"] = 768,
             ["Assets/Game/Runtime/Official/World/NativeMap13Entities/Shaders/SkyboxProcedural_776bbedf.shader"] = 3,
+            ["Assets/Official/Home/ActorPlayables/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/Home/Ground/Current/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/Home/Ground/Current/Converted/b29a473e62738eea.shader"] = 768,
+            ["Assets/Official/Home/HouseOutside/Current/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/Home/RandomReward/Current/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/World/Map/10/NativeNpcPlayablesCurrent/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/World/Map/10/NativeNpcViewsCurrent/Converted/b29a473e62738eea.shader"] = 768,
+            ["Assets/Official/World/Map/10/NativeRootCurrent/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/World/Shared/ChatEmojiNativeCurrent/Converted/5dfd400a7875c92f.shader"] = 6,
+            ["Assets/Official/World/Shared/GatheringNativeCurrent/Dependencies/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/World/Shared/MapTrackingNativeCurrent/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/World/Shared/MapTrackingNativeCurrent/Converted/5dfd400a7875c92f.shader"] = 6,
+            ["Assets/Official/World/Shared/MonsterModelsCurrent/3204/Converted/b29a473e62738eea.shader"] = 768,
+            ["Assets/Official/World/Shared/MonsterModelsCurrent/3206/Converted/b29a473e62738eea.shader"] = 768,
+            ["Assets/Official/World/Shared/MonsterModelsCurrent/3207/Converted/b29a473e62738eea.shader"] = 768,
+            ["Assets/Official/World/Shared/MonsterModelsCurrent/3254/Converted/b29a473e62738eea.shader"] = 768,
+            ["Assets/Official/World/Shared/MonsterModelsCurrent/3255/Converted/b29a473e62738eea.shader"] = 768,
+            ["Assets/Official/World/Shared/MonsterModelsCurrent/3281/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/World/Shared/MonsterModelsCurrent/3281/Converted/b29a473e62738eea.shader"] = 768,
+            ["Assets/Official/World/Shared/MonsterModelsCurrent/3282/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/World/Shared/MonsterModelsCurrent/3282/Converted/b29a473e62738eea.shader"] = 768,
+            ["Assets/Official/World/Shared/MonsterModelsCurrent/3283/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/World/Shared/MonsterModelsCurrent/3283/Converted/b29a473e62738eea.shader"] = 768,
+            ["Assets/Official/World/Shared/MonsterModelsCurrent/3401/Converted/b29a473e62738eea.shader"] = 768,
+            ["Assets/Official/World/Shared/MonsterModelsCurrent/3411/Converted/b29a473e62738eea.shader"] = 768,
+            ["Assets/Official/World/Shared/MonsterModelsCurrent/3603/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/World/Shared/MonsterModelsCurrent/3603/Converted/b29a473e62738eea.shader"] = 768,
+            ["Assets/Official/World/Shared/MonsterViewsCurrent/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/World/Shared/NativeCharacterHonorsCurrent/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/World/Shared/NativeCharacterHonorsCurrent/Converted/6a51e3ded6b39a3c.shader"] = 12,
+            ["Assets/Official/World/Shared/NativeIslandPlayerCurrent/Resources/IslandPlayer/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/World/Shared/NativePlayerBubblesCurrent/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/World/Shared/NativePlayerBubblesCurrent/Converted/5dfd400a7875c92f.shader"] = 6,
         };
         private static readonly Dictionary<string, Selection> selections = new Dictionary<string, Selection>();
         public int callbackOrder => -100;
@@ -164,12 +197,12 @@ namespace Zjcs.Editor
                 stages += selection.PassCount * selection.Programs.Count * 2;
             }
             ValidateCoverage();
-            if (stages != 114850) throw new BuildFailedException("Original shader stage domain changed: " + stages);
+            if (stages != 152286) throw new BuildFailedException("Original shader stage domain changed: " + stages);
             Debug.Log("Original sparse shader domains validated: " + originalPrograms.Count + " assets / " + stages + " GPU stages.");
         }
 
         [MenuItem("Zjcs/Assets/Validate Original Sparse Shader Programs")]
-        public static void Validate() => ValidatePrograms(originalPrograms, 114850);
+        public static void Validate() => ValidatePrograms(originalPrograms, 152286);
 
         public static void ValidateCurrentSkillShaders()
         {
@@ -182,7 +215,7 @@ namespace Zjcs.Editor
 
         public static void ValidateHomeFurnitureShaders() => ValidatePrograms(originalPrograms.Where(row =>
             row.Key.StartsWith("Assets/Official/Home/", StringComparison.Ordinal))
-            .ToDictionary(row => row.Key, row => row.Value), 17272, validateProject: false);
+            .ToDictionary(row => row.Key, row => row.Value), 23160, validateProject: false);
 
         public static void ValidateDiningTableShaders()
         {
