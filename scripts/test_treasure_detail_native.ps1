@@ -49,7 +49,7 @@ if($LASTEXITCODE -ne 0){throw 'Original detail controls differ.'}
 & $Python (Join-Path $PSScriptRoot 'prepare_treasure_detail_configuration.py') --check
 if($LASTEXITCODE -ne 0){throw 'Original detail data differs.'}
 $wanted=@{}
-$receipts=@('treasure-suit-ui','treasure-detail-controls','treasure-detail-configuration','treasure-detail-native',
+$receipts=@('treasure-suit-ui','treasure-icon-controls','treasure-icon-native','treasure-detail-controls','treasure-detail-configuration','treasure-detail-native',
     'treasure-item-sources','treasure-source-rules','treasure-item-source-bindings','home-treasure-source-runtime','property-tooltip-native','workbench-item-details','home-income-item-detail-images','pet-item-detail-native')
 if($Family){$receipts+=@('treasure-promote-controls','treasure-promote-native')}
 if($Collection){$receipts+=@('treasure-window-native','treasure-element-native','treasure-panel-native','treasure-slots-native','treasure-page-native','home-treasure-runtime-assets')}

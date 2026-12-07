@@ -42,7 +42,15 @@ public static partial class TreasureDetailNativeValidation
         foreach(var key in new[]{TreasureTabCatalog.Wind,TreasureTabCatalog.Piece,TreasureTabCatalog.Summary}) {
             ClickFamilyTab(tabs[key]);yield return new WaitForSeconds(.7f);
             Require(Field<TreasureTabCatalog>(collection.Collection,"mCurrentCatalog")==key,"Real scene collection catalog responds to pointer: "+key);
+            Require(errors==0,"Switching the actual collection catalog produces no Unity errors: "+key);
         }
+        var catalog=Newtonsoft.Json.Linq.JObject.Parse(Resources.Load<TextAsset>("Treasure/treasure-panel-catalog").text);
+        int element=(int)catalog["Items"].Single(item=>(int)item["ClassId"]==ordinary)["ElementType"];
+        var ownedCatalog=Enum.GetValues(typeof(TreasureTabCatalog)).Cast<TreasureTabCatalog>()
+            .Single(key=>(int)key.ToElementType()==element);
+        ClickFamilyTab(tabs[ownedCatalog]);yield return new WaitForSeconds(.7f);
+        Require(Field<TreasureTabCatalog>(collection.Collection,"mCurrentCatalog")==ownedCatalog,
+            "Return to the owned treasure's configured element before opening its actual icon.");
         var row=collection.Content.GetComponentsInChildren<ItemIcon>(true).First(icon=>icon.gameObject.activeInHierarchy&&icon.myInfo?.ClassId==ordinary);
         Click(row.GetComponent<Button>());yield return new WaitForSeconds(.7f);
         if(home.Profile.Save.Player.CharacterProperties.Treasures.Single(item=>item.ClassId==ordinary).Active
