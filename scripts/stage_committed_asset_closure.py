@@ -54,6 +54,12 @@ def stage(work, head, roots):
             index[token] = path[:-5]
         cache.write_text(json.dumps(index, sort_keys=True), 'utf8')
     assets = set(index.values())
+    resources = {}
+    for path in assets:
+        _, directory, address = path.rpartition('/Resources/')
+        if directory:
+            address = posixpath.splitext(address)[0]
+            resources.setdefault(address, set()).add(path)
     pending, visited, unresolved, outputs = set(roots), set(), set(), {}
     while pending:
         selected = sorted(pending - visited); pending.clear()
@@ -88,6 +94,17 @@ def stage(work, head, roots):
                         else posixpath.join(posixpath.dirname(path), include))
                     if dependency in assets: pending.add(dependency)
             if path.endswith(('.asset', '.prefab', '.mat', '.controller', '.anim', '.playable')):
+                # Native texture catalogs pair original GUIDs with Resources
+                # addresses. Those original GUIDs are not Unity metadata GUIDs.
+                for match in re.finditer(rb'Guid:\s*[a-f0-9]{32},?\s+Resource:\s*([^\r\n}]+)', raw):
+                    previous = raw[match.start() - 1:match.start()] if match.start() else b''
+                    if previous.isalnum() or previous == b'_': continue
+                    address = match[1].decode('utf8').strip()
+                    if address.startswith('"'):
+                        address = json.loads(address)
+                    elif address.startswith("'") and address.endswith("'"):
+                        address = address[1:-1].replace("''", "'")
+                    pending.update(resources.get(address, ()))
                 # Keep the literal prefix available to Python's fast search;
                 # a leading word-boundary assertion scans huge texture hex
                 # payloads byte by byte. Preserve the original ASCII boundary.
