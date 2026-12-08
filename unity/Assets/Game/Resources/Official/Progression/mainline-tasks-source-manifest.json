@@ -1,5 +1,5 @@
 {
-  "manifest": "854_156383",
+  "manifest": "911_156995",
   "mountain_current_source": {
     "manifest_path": "assets/reference/official-map/map12-source-manifest.json",
     "manifest_sha256": "2ab3d830767e5d157b3f689e93679a1716a3c44e0dbc07af36622df90f747eda",
@@ -31,17 +31,17 @@
     ]
   },
   "npc_friendship_level_table": {
-    "bytes": 87373,
-    "constructor": "Console.dll/Common/TbNpcFriendshipLevelInfo.cs",
+    "bytes": 93498,
+    "constructor": ".tools/source-packages/current/official-code/common-source/Common/TbNpcFriendshipLevelInfo.cs",
     "constructor_sha256": "511d45817259feb84c7046dbaed20b3d00cc74ea249e4bf74de3b5677cbea779",
-    "consumed_bytes": 87373,
-    "sha256": "4724b8cd107af4d9835bb0a8f63f744eb5b86feb196c51d72eb03bd2ef62c3fb",
+    "consumed_bytes": 93498,
+    "sha256": "7cf2df6c139b5b17efd8a2b002d5323e132f8f1673da9e6b4a73e3f53b21dcbf",
     "text_asset": "npc_friendship_level.g"
   },
-  "output_sha256": "9b24edf1d45b8b65cb819b4e63f3f6a14a71036036be34101cf29fba00d34d8e",
-  "scope": "Only fixed-version mainline targets whose condition kinds and direct rewards are handled by OfflineMainlineProgressSession.",
-  "source_rules_manifest_sha256": "94a40cd3dd04702bd69327db1147b78abb7a012df32d9dba57f417c4ae4b6f03",
-  "source_rules_sha256": "f8c0f515d2f44c5d0847d5422b49d8823578d55de69f59f2d10ec5db83091256",
+  "output_sha256": "39ca7534893bf74b9eda4627fccbd874bb8465248d528cdbe77d7e0b69111bb0",
+  "scope": "Current official inputs for the existing mainline projection; the mountain source entry retains its historical verification.",
+  "source_rules_manifest_sha256": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+  "source_rules_sha256": "570e9ad783c50535e2a8bcfc8843e55fef6785ba980e21a1bf6d4bc182da542e",
   "supported_task_ids": [
     1000,
     1005,
@@ -100,11 +100,11 @@
     1270
   ],
   "task_table": {
-    "bytes": 349194,
-    "constructor": "Console.dll/Common/TbTaskInfo.cs",
-    "constructor_sha256": "0fd647d4ad775786df0c9eca1997822b4f6daf30824ecf929c0f3111c152cefb",
-    "consumed_bytes": 349194,
-    "sha256": "309a6731aae374c0ee7a0f1b69f3156fd3415021cdb5f1ecbd222e123a101d36",
+    "bytes": 404606,
+    "constructor": ".tools/source-packages/current/official-code/common-source/Common/TbTaskInfo.cs",
+    "constructor_sha256": "4557ff4cca45345d7ef1c32dfc23b61c3be510b9614ca59382dfe5120e086a09",
+    "consumed_bytes": 404606,
+    "sha256": "411718432c620bd576f9248ce7a30292f19fb84cc7cba2aa286a6623b18ecef8",
     "text_asset": "task.g"
   },
   "tasks": 55

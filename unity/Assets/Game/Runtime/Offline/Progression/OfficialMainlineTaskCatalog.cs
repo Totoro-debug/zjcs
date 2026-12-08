@@ -90,7 +90,7 @@ namespace Zjcs.Offline.Progression
 
     public sealed class OfficialMainlineTaskCatalog
     {
-        public const string ExpectedManifest = "854_156383";
+        public const string ExpectedManifest = "911_156995";
         public const string DefaultResourcePath = "Official/Progression/mainline-tasks";
         public const string DefaultSourceManifestResourcePath = "Official/Progression/mainline-tasks-source-manifest";
 
