@@ -94,11 +94,13 @@ namespace Zjcs.Presentation.Home
             {
                 if (disposed || room == null) throw new ObjectDisposedException(nameof(NativeFurniture));
                 if (type == EFurniture.FruitTree) {
+                    RewardPreviewFruitTree = itemId;
                     var weather = tables.GetWeatherOverride(itemId,
                         PreviewWeatherId != 0 ? PreviewWeatherId : GetEnvironmentSkinId(HomeEnvironmentType.Weather));
                     ReplaceNativeFruitTree(weather == null ? paths.GetFurniturePrefabPath(itemId)
                         : paths.GetFurniturePrefabPath(itemId, weather.PrefabName));
                 } else if (SupportedFurniture.Contains(type)) room.ChangeFurniture(type, itemId);
+                RefreshNativeRandomRewards();
             }
             internal void PreviewDecorationTheme(HomeThemeType type, int itemId)
             {
@@ -110,15 +112,19 @@ namespace Zjcs.Presentation.Home
                 }
                 if (type == HomeThemeType.House) room.ChangeHouse(itemId);
                 if (type == HomeThemeType.HouseOutside) outdoorThemes.OnSkinChanged(type, itemId, this, out _);
+                RefreshNativeRandomRewards();
             }
             internal void PreviewDecorationWeather(int previewId)
             {
                 decorationPreviewWeatherId = previewId;
+                decorationPreviewGroundId = 0;
+                RewardPreviewFruitTree = 0;
                 room.RefreshWeather();
                 outdoorThemes.ReCreateAll(this);
                 RefreshNativeFruitTree();
                 snowEffects?.Refresh();
                 home.homePlayer?.RefreshGraphBindings();
+                RefreshNativeRandomRewards();
             }
         }
     }

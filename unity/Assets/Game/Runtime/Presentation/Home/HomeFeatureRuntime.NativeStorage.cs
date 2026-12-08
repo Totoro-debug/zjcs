@@ -371,6 +371,7 @@ namespace Zjcs.Presentation.Home
                 OpenNativeFruitTree();
                 snowEffects = new HomeNativeSnowEffectView(home.scene.Root.transform, this, home.environment, this);
                 nativeTime.Enable();
+                OpenNativeRandomRewards(themeSlots.Find("GroundSlot"));
             }
 
             private void OpenNativeFruitTree()
@@ -531,6 +532,7 @@ namespace Zjcs.Presentation.Home
 
             private void Install(GameObject root)
             {
+                InstallNativeRandomRewards(root);
                 InstallRoomEnvironment(root);
                 InstallAirship(root);
                 foreach (var ui in root.GetComponentsInChildren<HomePlayerUIBase>(true))
@@ -692,6 +694,7 @@ namespace Zjcs.Presentation.Home
                     state.Timeline.Evaluate();
                 }
                 RefreshAirshipActivityAvailability();
+                RefreshNativeRandomRewards();
             }
 
             internal IDisposable RegisterAnimator(Animator animator)
@@ -709,6 +712,7 @@ namespace Zjcs.Presentation.Home
             {
                 if (disposed) return;
                 disposed = true;
+                DisposeNativeRandomRewards();
                 DisposeAirshipPresentations();
                 petTreeTips?.Dispose();
                 snowEffects?.Dispose();

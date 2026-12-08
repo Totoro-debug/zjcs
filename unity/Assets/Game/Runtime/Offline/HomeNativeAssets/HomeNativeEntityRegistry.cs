@@ -23,6 +23,7 @@ namespace Zjcs.Offline.HomeNativeAssets
         }
 
         public HomeEntityManagerMono Mono { get; private set; }
+        public event Action<HomeEntityData> DataAdded;
         public IHomeEntityDataAgent EntityDataAgent => this;
         public void BindMono(HomeEntityManagerMono mono) => Mono = mono;
 
@@ -31,7 +32,8 @@ namespace Zjcs.Offline.HomeNativeAssets
             if (!instance || !instance.TryGetComponent<HomeEntityDataProvider>(out var provider)) return;
             foreach (var pair in provider.DataDic) {
                 if (!data.TryGetValue(pair.Key, out var values)) data.Add(pair.Key, values = new HashSet<HomeEntityData>());
-                foreach (var value in pair.Value) values.Add(value);
+                foreach (var value in pair.Value)
+                    if (values.Add(value)) DataAdded?.Invoke(value);
             }
         }
 
@@ -64,6 +66,6 @@ namespace Zjcs.Offline.HomeNativeAssets
             return component ? component : instance.GetComponent<IFurnitureProxy<T>>()?.GetComponent(info.FurnitureType);
         }
 
-        public void Dispose() { data.Clear(); Mono = null; }
+        public void Dispose() { data.Clear(); Mono = null; DataAdded = null; }
     }
 }
