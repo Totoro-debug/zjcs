@@ -8,6 +8,8 @@
 
 已有地图交互和区域数据按[当前官方来源](../../assets/reference/official-map/current-map14-interactions-source-manifest.json)维护，保留现有交互身份、顺序和资源绑定。
 
+既有剧情实体标签、注册点及位置参数按[当前定位来源](../../assets/reference/official-map/current-map14-story-spatial-source-manifest.json)维护，保留已有实体范围和数据结构。
+
 既有对白、背景音乐与实体 Timeline 音频的版本及来源绑定见[当前音频清单](../../assets/reference/official-map/current-existing-map-audio-source-manifest.json)，共用处理约定见[官方来源](../../assets/reference/SOURCES.md)。
 
 已由当前 PCM 承接且无引用的旧 Vorbis 副本按[退役绑定](../../assets/reference/official-map/current-obsolete-map14-audio-source-manifest.json)清理，历史转换凭据保留原身份。
