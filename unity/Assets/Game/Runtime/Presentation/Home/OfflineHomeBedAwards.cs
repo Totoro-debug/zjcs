@@ -173,7 +173,13 @@ namespace Zjcs.Presentation.Home
                 imageCatalog = ScriptableObject.CreateInstance<OfflineProfessionImageCatalog>();
                 imageCatalog.Entries = incomeAssets.images.Select(image => new OfflineProfessionImageCatalog.Entry {
                     Path = "Assets/Image/" + image.path, AssetGuid = image.assetGuid, Asset = image.sprite })
-                    .Concat(additionalImages?.Entries ?? Array.Empty<OfflineProfessionImageCatalog.Entry>()).ToArray();
+                    .Concat(additionalImages?.Entries ?? Array.Empty<OfflineProfessionImageCatalog.Entry>())
+                    .GroupBy(image => image.Path, StringComparer.Ordinal).Select(group => {
+                        var first = group.First();
+                        if (group.Any(image => image.AssetGuid != first.AssetGuid))
+                            throw new InvalidOperationException("Selected reward image sources disagree: " + group.Key);
+                        return first;
+                    }).ToArray();
                 BindRewardItems(additionalRewardItemIds);
                 foreach (var item in incomeItems.Values)
                     if (string.IsNullOrEmpty(item.IconEffect) && !imageCatalog.Entries.Any(image =>

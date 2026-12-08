@@ -93,14 +93,17 @@ public static partial class TreasureDetailNativeValidation
         public void ShareItem(IProfessionItemData data,int type)=>throw new InvalidOperationException("Confirmed offline mode has no real-player chat.");
     }
     private static void Click(Button button)
+        => Click(button,new Vector2(.5f,.5f));
+    private static void Click(Button button,Vector2 normalized)
     {
         Require(button&&button.gameObject.activeInHierarchy&&button.interactable,"Original detail button is active: "+(button?button.name:"null"));
         Canvas.ForceUpdateCanvases();var rect=(RectTransform)button.transform;var canvas=button.GetComponentInParent<Canvas>();
-        var point=RectTransformUtility.WorldToScreenPoint(canvas&&canvas.renderMode!=RenderMode.ScreenSpaceOverlay?canvas.worldCamera:null,rect.TransformPoint(rect.rect.center));
+        var local=new Vector2(Mathf.Lerp(rect.rect.xMin,rect.rect.xMax,normalized.x),Mathf.Lerp(rect.rect.yMin,rect.rect.yMax,normalized.y));
+        var point=RectTransformUtility.WorldToScreenPoint(canvas&&canvas.renderMode!=RenderMode.ScreenSpaceOverlay?canvas.worldCamera:null,rect.TransformPoint(local));
         var data=new PointerEventData(EventSystem.current){position=point,button=PointerEventData.InputButton.Left};
         var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(data,hits);
         Require(hits.Count>0&&ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject)==button.gameObject,
-            "Actual full-window button wins raycasts: "+button.name+" at "+point+", hits="+string.Join(",",hits.Select(hit=>hit.gameObject.name))+
+            "Actual full-window button wins raycasts: "+button.name+" at "+point+", hits="+string.Join(",",hits.Select(hit=>string.Join("/",hit.gameObject.GetComponentsInParent<Transform>().Reverse().Select(parent=>parent.name))))+
             ", canvases="+string.Join(",",button.GetComponentsInParent<Canvas>(true).Select(row=>row.name+":"+row.sortingOrder+":"+row.overrideSorting))+
             ", groups="+string.Join(",",button.GetComponentsInParent<CanvasGroup>(true).Select(row=>row.name+":"+row.alpha+":"+row.blocksRaycasts+":"+row.interactable)));
         ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,data,ExecuteEvents.pointerDownHandler);
@@ -175,6 +178,9 @@ public static partial class TreasureDetailNativeValidation
         }
         for(int i=0;i<12;i++)yield return null;
         profile=home.Profile;
+        if(Environment.GetEnvironmentVariable("ZJCS_HOME_ITEM_MERGE")=="1") {
+            yield return CheckItemMerge(profiles,slot,saveRoot);yield break;
+        }
         if(Environment.GetEnvironmentVariable("ZJCS_HOME_ORDINARY_DETAILS")=="1") {
             yield return CheckOrdinaryItemDetails(profiles,slot);yield break;
         }

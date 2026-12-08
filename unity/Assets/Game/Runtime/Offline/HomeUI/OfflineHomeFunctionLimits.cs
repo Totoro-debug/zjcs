@@ -28,5 +28,19 @@ namespace Zjcs.Offline.HomeUI
 
         public bool IsLimited(int type, int key0 = 0, int key1 = 0)
             => conditions.TryGetValue((type, key0, key1), out var condition) && !rules.IsMet(condition, player());
+
+        // Window descriptions and candidate transactions resolve the same tuple
+        // and predicate owner as the live scene. The table nodes are read-only inputs.
+        public Dictionary<string, object> GetCondition(int type, int key0 = 0, int key1 = 0)
+            => conditions.TryGetValue((type, key0, key1), out var condition) ? condition : null;
+
+        public bool IsMet(Dictionary<string, object> condition, IHomeConditionPlayer current)
+            => current != null && rules.IsMet(condition, current);
+
+        public bool IsLimited(IHomeConditionPlayer current, int type, int key0 = 0, int key1 = 0)
+        {
+            var condition = GetCondition(type, key0, key1);
+            return condition != null && !IsMet(condition, current);
+        }
     }
 }

@@ -1,0 +1,472 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/FunctionLimitInfoParser.cs": "77f31a1cbb6033a1ce2647523357c11a34b554b87981392222a87d73ba6852de",
+    ".tools/source-packages/current/official-code/common-source/Common/LanguageUtils.cs": "9247a48d4b6bc6616ca676576ffdc7898e4c74b44aace89fb36f000a910d24b3",
+    ".tools/source-packages/current/official-code/client-source/ClientCompositeOrCondition.cs": "3217511dbdafe359889a6d979041ba53ee73a6b1e9a9e4ca4b279dfe78429803",
+    ".tools/source-packages/current/official-code/common-source/Common/FunctionType.cs": "c677ecc14e0a27e510f944eef0af870dab0a93bde4818faa20a1f7614a06ed3f",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "unity/Assets/Official/Home/home-rules-current.json": "75263bf1eaa4a98deb923ce306c757b842be24df806cd9b4099e727bb285ca0c",
+    "assets/reference/home-rules-current-source-manifest.json": "e9dfac0a10bec4344642b7b1a8f782ec4f73f34e7abb90d6951c9a02605fd06e",
+    "unity/Assets/Game/Resources/ItemMerge/item-merge-rules.json": "728b8cefcc9a29443b72ffd6aa1a69cf355628b98da491fc3142281518fff9f4",
+    "assets/reference/item-merge-rules-source-manifest.json": "d990c7bb641ec78cc97481fabd5361c4b6effc9e84fa7799106753e9e7178592",
+    "unity/Assets/Game/Resources/Treasure/workbench-item-details.json": "c14a59542ca704ede4406be3785af491cf87836e7ec2e9c324abe25b86e5ab10",
+    "assets/reference/workbench-item-details-source-manifest.json": "cefb1cc4022c145750bf728d771f6cabc835c9efca12e7886cfb6b5d10950801",
+    "unity/Assets/Game/Resources/Treasure/workbench-map-sources.json": "78f13ae021b5e90d7ed7b0460ecf8a8fb703d83ecb6568293fe065b91fea3b9e",
+    "assets/reference/workbench-map-sources-source-manifest.json": "79d4c0143b1ccce1289407a4112a023035495bb1a8033cb8675a634af83755a9"
+  },
+  "methods": {
+    "common-source/Common/FunctionLimitInfoParser.cs": {
+      "public FunctionLimitInfo Get(": "c35511ced14be9f13fcce433e1d3b89d1be637924d056d0b5d8d90d4434a1fa5",
+      "public bool IsLimit(Player player, FunctionType": "5cab67abd25b5bc278b14dcebebb05f0202b10b71bb0fb1e4ffd324198ccb7de"
+    },
+    "common-source/Common/LanguageUtils.cs": {
+      "public static TextKeyArgWrap GetConditionTextWrap(": "d729823710ad44945d02dfeeb6b47b0e63bf7687e17f5cd35afd55c81a1995f7",
+      "public static TextKeyArgWrap GetLimitTextWrap(": "a7faba4eab9c299309f7738ee4c491866adbde74d87d59b30dc0a206d7f963d3",
+      "public static string GetMapNameKey(": "cdc4dc00c6da5e38bba2dd20c908178b978c7868908fed2acf6df1c70be52200"
+    },
+    "client-source/ClientCompositeOrCondition.cs": {
+      "public bool TryGetLimitDescribable(": "d9e888320a8dfbd2578c5a62da2f6a1ea9592713bfeb4ce8aa220dedd19b4b7d"
+    }
+  },
+  "runtime_bindings": {
+    "scripts/prepare_item_merge_view_services.py": "1bcc4a361709e3e5897ab5aeb31d3fac0b1c0f678298fa7f11e37b45d7888326",
+    "scripts/test_item_merge_shared.ps1": "cfaa3eef15b658983d12cd9e7773b2e3330068584548a355fcdcb58bb6de11c4",
+    "scripts/fixtures/item_merge_shared_validation.cs": "a2164d1a3e995535bbcc13a586bb136f76047a928a1e981f2dbbc8ed1bc1dab2",
+    "scripts/test_treasure_detail_native.ps1": "7fa8bd8370fefe1dacb44fb13166315e8199347ffed27943f62563cf3c34c0ce",
+    "scripts/fixtures/treasure_detail_native_validation.cs": "ec226b6191532d5c7a2822f212dacfe92ea76aa755f22be97f98b522c8999a11",
+    "scripts/fixtures/home_item_merge_native_validation.cs": "e5d054bfa0cd240f0dddd2223c15a8edae36f7bc48f54d5c069b98e8f0a4fcd4",
+    "unity/Assets/Game/Runtime/Offline/ItemMergeUI/OfflineItemMergeAssets.cs": "d5bb2633570b954edabf221c40ab5490cc139f2ef01464ed6e63e7ede315c920",
+    "unity/Assets/Game/Runtime/Offline/ItemMergeUI/OfflineItemMergeAssets.cs.meta": "2a6edab68cfc3eff3c0aa13d770d95db5ab85502252fa5ce4a4e32558fc58144",
+    "unity/Assets/Game/Runtime/Offline/ItemMergeUI/OfflineItemMergePageView.cs": "f707321058f0fa17ff12e0eac4815bd1c491fa178b702f8b0484dd650570df00",
+    "unity/Assets/Game/Runtime/Offline/ItemMergeUI/OfflineItemMergePageView.cs.meta": "90374898e592540b9fadbbaafa307de1663829d831e24292b7d4b50770ec2b2d",
+    "unity/Assets/Game/Runtime/Offline/ItemMergeUI/OfflineItemMergeViewLimits.cs": "3c44166ec0000e4693d47be84be41195eb50d9772dcfc0c40ed2c9210575b326",
+    "unity/Assets/Game/Runtime/Offline/ItemMergeUI/OfflineItemMergeViewLimits.cs.meta": "4ece170f4d6b88ddd5c3b1ac5a1481b69893deb991dd43e09dcb26d8c789d8d2",
+    "unity/Assets/Game/Runtime/Offline/ItemMergeUI/OfflineItemMergeViewServices.cs": "29765998421e517700bb32f6148ce493722f659f380c5111338ca872f0dfb028",
+    "unity/Assets/Game/Runtime/Offline/ItemMergeUI/OfflineItemMergeViewServices.cs.meta": "ac541f4c5892748c86c74f14ba5d23418ad6382e63bd80dcdf69fc2c9e0221f3",
+    "unity/Assets/Game/Runtime/Offline/ItemMergeUI/Zjcs.Offline.ItemMergeUI.asmdef": "d5f5bb9989ea4272ae4ca8503023216ebbd2a0fc0ca7b45ff942b7cffc7c7cbb",
+    "unity/Assets/Game/Runtime/Offline/ItemMergeUI/Zjcs.Offline.ItemMergeUI.asmdef.meta": "b10bf95c354b88da92f49136622446ebece84e8a9b40916241adf67b920b1c85",
+    "unity/Assets/Game/Runtime/Offline/HomeUI/OfflineHomeFunctionLimits.cs": "dac623d42c496288e20c344617db0ebd80c7eaca5ce801546ab9ee728eed82d9",
+    "unity/Assets/Game/Runtime/Offline/HomeUI/OfflineHomeFunctionLimits.cs.meta": "14d7c606ff2fc22e2dcfd65804f82262f3ad0b3e1d14743db26a0a5096783161",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionAwardManager.cs": "cb4bda92e5d06ea5d912c4bb2d173d233a57923e7957171f773100b0b5bb2862",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionAwardManager.cs.meta": "5d8fed8b39bdefaa8381bf1095ee664b1a4f87a25376989b95a61dcd847d7d27",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineNativeUseItemBindings.cs": "1b53c1720322d031df3550742d9de3e2c0b1656d253085505dfcf791a41550ad",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineNativeUseItemBindings.cs.meta": "fcc593284b3d38f024ae12f6ed27ad62c68c9e5d0a899af04f1752c3fcfd2a39",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.ItemMerge.cs": "6666581aaab0f6f701889b8306f00c67a081bde513aaa494d8162731142e6793",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.ItemMerge.cs.meta": "862bc4b38a1e514cd56b89fc5ff4c0e3e8daa675b6079096bc81b5be8936a2d8",
+    "unity/Assets/Game/Runtime/Presentation/Home/Zjcs.Presentation.Home.asmdef": "c0c40f6397afd70d5641fcc9f69d09d2fe1156c9f93e78e0d4bd2b9f3db6e182",
+    "unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeBedAwards.cs": "9106b6a927072940ffecbd0352139e7e56fc1d2ae6beb32eb6a9c0ad882a4b3a",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineSceneItemIconContext.cs": "b731058faf1851a2784c74177317f3ed14f148b989127a474122123deafbc8f8"
+  },
+  "function_type": 0,
+  "products": [
+    731,
+    732,
+    733,
+    1531,
+    1532,
+    1541,
+    1542,
+    1551,
+    1552,
+    8001,
+    8002,
+    8003,
+    41401,
+    41402,
+    43001,
+    43004,
+    43007,
+    43010,
+    43013,
+    43016,
+    43019,
+    43022,
+    43025,
+    43028,
+    43031,
+    43034,
+    43037,
+    43040,
+    43043,
+    43046,
+    43049,
+    43052,
+    43055,
+    43058,
+    43061,
+    43064,
+    43067,
+    43070
+  ],
+  "limit_rows": [
+    {
+      "Type": 0,
+      "Key0": 0,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "Level": 11,
+        "Op": ">=",
+        "_type": "LevelCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 41401,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "Ids": [
+          7000,
+          3030
+        ],
+        "_type": "CompositeOrCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 41402,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "Ids": [
+          7000,
+          3030
+        ],
+        "_type": "CompositeOrCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 1531,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "Level": 41,
+        "Op": ">=",
+        "_type": "LevelCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 1532,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "Level": 41,
+        "Op": ">=",
+        "_type": "LevelCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 1541,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "Level": 41,
+        "Op": ">=",
+        "_type": "LevelCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 1542,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "Level": 41,
+        "Op": ">=",
+        "_type": "LevelCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 1551,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "Level": 41,
+        "Op": ">=",
+        "_type": "LevelCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 1552,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "Level": 41,
+        "Op": ">=",
+        "_type": "LevelCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 8002,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 11,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43001,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 11,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43004,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 11,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43007,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 11,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43010,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 11,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43013,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 11,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43016,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 11,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43031,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 11,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43019,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 12,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43022,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 12,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43025,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 12,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43028,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 12,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43034,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 12,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43037,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 13,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43040,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 13,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43043,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 13,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43046,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 14,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43049,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 14,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43052,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 14,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43055,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 14,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43058,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 17,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43061,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 17,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43064,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 17,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43067,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 17,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "Type": 0,
+      "Key0": 43070,
+      "Key1": 0,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 17,
+        "_type": "MapUnlockCondition"
+      }
+    }
+  ],
+  "condition_types": [
+    "CompositeOrCondition",
+    "HasItemTypeCondition",
+    "LevelCondition",
+    "MapUnlockCondition"
+  ],
+  "adaptations": [
+    "The shared current home predicates read the same durable player and explicit candidate snapshot.",
+    "Original CompositeOr client descriptions inspect only the first child and retain unsupported empty text diagnostics.",
+    "Local direct merge commits precede inventory notifications and original award presentation; UI completion is dispatched asynchronously.",
+    "The original page is injected before activation inside its parent; the complete furnace parent and remaining pages have separate owners."
+  ]
+}

@@ -6,6 +6,8 @@ param(
     [switch]$Collection,
     [switch]$SceneSources,
     [switch]$SceneWorkbench,
+    [switch]$ItemMerge,
+    [string]$ItemMergeNativeWork='',
     [switch]$PropertyTooltips,
     [switch]$OrdinaryDetails,
     [switch]$OrdinaryLifetime,
@@ -17,6 +19,7 @@ if($OrdinaryLifetime){$OrdinaryDetails=[switch]::new($true)}
 $focusedSuites=@{
     SceneSources=[bool]$SceneSources
     SceneWorkbench=[bool]$SceneWorkbench
+    ItemMerge=[bool]$ItemMerge
     PropertyTooltips=[bool]$PropertyTooltips
     OrdinaryDetails=[bool]$OrdinaryDetails
 }
@@ -46,6 +49,11 @@ if($PreparedWork){
 }
 & $Python (Join-Path $PSScriptRoot 'prepare_treasure_detail_controls.py') --check
 if($LASTEXITCODE -ne 0){throw 'Original detail controls differ.'}
+if($ItemMerge){
+    if(-not $ItemMergeNativeWork){throw 'Bind the verified original merge resource staging directory.'}
+    & (Join-Path $PSScriptRoot 'test_item_merge_shared.ps1') -ProjectPath $project -NativeWork $ItemMergeNativeWork -StageOnly -Python $Python
+    $ItemMergeNativeWork|Set-Content -LiteralPath (Join-Path $work 'item-merge-native-work.txt') -Encoding utf8
+}
 & $Python (Join-Path $PSScriptRoot 'prepare_treasure_detail_configuration.py') --check
 if($LASTEXITCODE -ne 0){throw 'Original detail data differs.'}
 $wanted=@{}
@@ -67,7 +75,7 @@ foreach($suffix in @('','.meta')){
     $wanted[$key]=(Get-FileHash -LiteralPath (Join-Path $repository $key) -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 $native=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/treasure-detail-native-source-manifest.json') -Raw|ConvertFrom-Json
-foreach($folder in @('Official/TreasureDetailUI','Official/TreasurePromoteUI','Official/ItemDetailUI','Official/ItemSources','Offline/TreasureUI','Official/MainlandUI','Offline/MainlandUI','Official/PropertyTooltipUI','Offline/PropertyTooltipUI')){
+foreach($folder in @('Official/TreasureDetailUI','Official/TreasurePromoteUI','Official/ItemDetailUI','Official/ItemSources','Offline/TreasureUI','Official/MainlandUI','Offline/MainlandUI','Official/PropertyTooltipUI','Offline/PropertyTooltipUI','Official/ItemMergeUI','Offline/ItemMergeUI')){
     foreach($file in Get-ChildItem -LiteralPath (Join-Path $repository ('unity/Assets/Game/Runtime/'+$folder)) -File -Recurse){
         $key=$file.FullName.Substring($repository.Length+1).Replace('\','/');$wanted[$key]=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
     }
@@ -80,7 +88,7 @@ foreach($file in @('Presentation/Home/OfflineHomeTreasureAssets.cs','Offline/Hom
 }
 foreach($file in @('Official/PartnersUI/Detail/PartnerAdventureUiUtils.cs','Official/WorldUI/WorldPopupWindow.cs','Official/WorldUI/WorldWindowBlurMask.cs','Presentation/Home/PartnerWindowBlurCapture.cs','Presentation/World/OfficialDungeonPopupMask.cs','Presentation/Home/HomeHudView.PropertyTooltips.cs','Presentation/Home/OfflineNativeItemDetails.cs','Presentation/Home/OfflineNativeItemDetailWindows.cs','Presentation/Home/OfflineHomeIncomeItemDetails.cs','Offline/HomePlayerHealthUI/OfflineHomePlayerHealthConfiguration.cs','Official/WorldUI/WorldNativeGradientData.cs','Official/ProfessionUI/ProfessionPlayerPropItem.cs','Official/ProfessionUI/ProfessionImageResourceBridge.cs',
     'Offline/ProfessionUI/OfflineProfessionGradientPresets.cs','Offline/ProfessionUI/OfflineProfessionPropertyScope.cs','Offline/ProfessionUI/OfflineSceneItemIconContext.cs','Offline/Progression/OfflineTreasureTipService.cs','Offline/HomeCurrencyUI/OfflineHomeCurrencyWindows.cs',
-    'Offline/ProfessionUI/ProfessionNativeSceneRenderer.Parts.cs','Offline/ProfessionUI/OfflineNativeMaterialIcons.cs','Official/ProfessionUI/BaseSkeletonFollower.cs','Official/ProfessionUI/SkeletonRendererFollower.cs',
+    'Offline/ProfessionUI/ProfessionNativeSceneRenderer.Parts.cs','Offline/ProfessionUI/OfflineNativeMaterialIcons.cs','Offline/ProfessionUI/OfflineNativeUseItemBindings.cs','Official/ProfessionUI/ProfessionAwardManager.cs','Official/ProfessionUI/BaseSkeletonFollower.cs','Official/ProfessionUI/SkeletonRendererFollower.cs',
     'Presentation/Home/HomeHudView.NativeMainland.cs',
     'Presentation/Home/HomeFeatureRuntime.MainlandEntry.cs','Presentation/Home/HomeFeatureRuntime.MainlandState.cs',
     'Presentation/Home/HomeFeatureRuntime.MainlandStory.cs','Presentation/Home/HomeFeatureRuntime.MainlandTips.cs',
@@ -93,7 +101,7 @@ foreach($file in @('Official/PartnersUI/Detail/PartnerAdventureUiUtils.cs','Offi
     'Offline/Progression/OfflineCharacterPropertyProgress.cs','Offline/Progression/OfflineInventoryOperations.cs',
     'Offline/Progression/OfflineMainlineProgressSession.cs','Offline/Progression/OfflineFruitTreeService.cs',
     'Official/TreasureCultivation/OfficialTreasureTaskQueries.cs',
-    'Presentation/Home/HomeFeatureRuntime.NativeStorage.cs','Presentation/Home/HomeFeatureRuntime.TreasureSources.cs','Presentation/Home/Zjcs.Presentation.Home.asmdef',
+    'Presentation/Home/HomeFeatureRuntime.NativeStorage.cs','Presentation/Home/HomeFeatureRuntime.TreasureSources.cs','Presentation/Home/HomeFeatureRuntime.ItemMerge.cs','Presentation/Home/Zjcs.Presentation.Home.asmdef',
     'Offline/Progression/OfflineItemSourceCatalog.cs','Offline/Progression/OfflineArenaRewardSeason.cs','Offline/Progression/Zjcs.Offline.Progression.asmdef',
     'Official/ItemSources/ItemSourceRulePorts.cs','Offline/HomeUI/OfflineCurrentHomeFurniture.cs',
     'Offline/HomeUI/OfflineHomeFunctionLimits.cs','Official/HomeConditions/HomeConditionRules.cs','Offline/Progression/OfficialTreasureGachaCatalog.cs',
@@ -225,6 +233,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_workbench_unlock_
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_collection_native_validation.cs') -Destination (Join-Path $fixture 'TreasureCollectionNativeValidation.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_ordinary_item_detail_validation.cs') -Destination (Join-Path $fixture 'HomeOrdinaryItemDetailValidation.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_workbench_map_hint_validation.cs') -Destination (Join-Path $fixture 'HomeWorkbenchMapHintValidation.cs') -Force
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_item_merge_native_validation.cs') -Destination (Join-Path $fixture 'HomeItemMergeNativeValidation.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_property_tooltip_validation.cs') -Destination (Join-Path $fixture 'HomePropertyTooltipValidation.cs') -Force
 @{name='TreasureDetailNativeValidation';includePlatforms=@('Editor');references=@(
     'Zjcs.Validation.HomeCommon','Zjcs.Official.HomeFurniture','Zjcs.Official.HomeUI','Zjcs.Official.HomeDecorationUI',
@@ -233,7 +242,8 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_property_tooltip_
     'Zjcs.Offline.ProfessionUI','Zjcs.Offline.TreasureUI','Zjcs.Offline.Progression','Zjcs.Offline.State','Zjcs.Offline.CharacterCreation','Zjcs.Offline.HomeTaskUI',
     'Zjcs.Official.TreasurePanelUI','Zjcs.Official.TreasureSlots','Zjcs.Official.ItemFilterListUI',
     'Zjcs.Official.HomeTaskUI','Zjcs.Official.TreasurePanelData','Zjcs.Official.BattlePlanUI',
-    'Zjcs.Official.HomePetGachaUI','Zjcs.Official.ItemSources',
+    'Zjcs.Official.HomePetGachaUI','Zjcs.Official.ItemSources','Zjcs.Offline.ItemMergeUI','Zjcs.Official.ItemMergeUI','Zjcs.Official.ItemMerge',
+    'Zjcs.Official.HomeAwardUI','Zjcs.Official.HomeCartWindowsUI','Zjcs.Official.HomeConditions','Zjcs.Official.HomeCountControlsUI',
     'Zjcs.Official.ProfessionUI','Zjcs.Official.TreasureUI','Zjcs.Official.TreasureIconUI','Zjcs.Official.TreasureDetailUI','Zjcs.Official.TreasurePromoteUI','Zjcs.Official.TreasureSlotsUI',
     'Zjcs.Official.TreasureCultivation','Zjcs.Official.ItemDetailUI','Zjcs.Official.HomeCurrencyWindowsUI',
     'Zjcs.Official.HomePlayerInfoUI','Zjcs.Official.HomeHudUI','Zjcs.Official.HomeExperienceRules','Zjcs.Official.HomeSceneInput','Zjcs.Official.HomeMainUiControls',
@@ -249,6 +259,7 @@ $wanted['scripts/fixtures/treasure_collection_native_validation.cs']=(Get-FileHa
 $wanted['scripts/fixtures/home_property_tooltip_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_property_tooltip_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted['scripts/fixtures/home_ordinary_item_detail_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_ordinary_item_detail_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted['scripts/fixtures/home_workbench_map_hint_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_workbench_map_hint_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
+$wanted['scripts/fixtures/home_item_merge_native_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_item_merge_native_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $work 'staged-source.json') -Encoding utf8
 . (Join-Path $PSScriptRoot 'unity_isolated_desktop.ps1')
 . (Join-Path $PSScriptRoot 'assert_unity_shader_log.ps1')
@@ -258,6 +269,7 @@ $oldFamily=$env:ZJCS_TREASURE_FAMILY
 $oldCollection=$env:ZJCS_TREASURE_COLLECTION
 $oldSceneSources=$env:ZJCS_HOME_TREASURE_SOURCES
 $oldSceneWorkbench=$env:ZJCS_HOME_TREASURE_WORKBENCH
+$oldItemMerge=$env:ZJCS_HOME_ITEM_MERGE
 $oldTooltips=$env:ZJCS_HOME_PROPERTY_TOOLTIPS
 $oldTooltipFocus=$env:ZJCS_PROPERTY_TOOLTIPS_FOCUSED
 $oldOrdinary=$env:ZJCS_HOME_ORDINARY_DETAILS
@@ -269,6 +281,7 @@ try{
     $env:ZJCS_TREASURE_COLLECTION=if($Collection){'1'}else{'0'}
     $env:ZJCS_HOME_TREASURE_SOURCES=if($SceneSources){'1'}else{'0'}
     $env:ZJCS_HOME_TREASURE_WORKBENCH=if($SceneWorkbench){'1'}else{'0'}
+    $env:ZJCS_HOME_ITEM_MERGE=if($ItemMerge){'1'}else{'0'}
     $env:ZJCS_HOME_PROPERTY_TOOLTIPS=if($PropertyTooltips){'1'}else{'0'}
     $env:ZJCS_HOME_ORDINARY_DETAILS=if($OrdinaryDetails){'1'}else{'0'}
     $env:ZJCS_ORDINARY_LIFETIME_FOCUSED=if($OrdinaryLifetime){'1'}else{'0'}
@@ -278,7 +291,7 @@ $log|Set-Content -LiteralPath (Join-Path $work 'current-unity-log.txt') -Encodin
     if(Test-Path -LiteralPath $result){Remove-Item -LiteralPath $result}
     $launch=Start-UnityOnIsolatedDesktop -Workspace $work -Editor $Editor -ArgumentList @('-muteAudio','-job-worker-count','2','-gc-helper-count','2',
         '-projectPath',('"'+$project+'"'),'-executeMethod','TreasureDetailNativeValidation.Run','-logFile',('"'+$log+'"'))
-}finally{$env:ZJCS_TREASURE_DETAIL_PROJECT=$oldProject;$env:ZJCS_TREASURE_DETAIL_OUTPUT=$oldOutput;$env:ZJCS_BATTLE_INPUT_AUTOMATION=$oldAutomation;$env:ZJCS_TREASURE_PIECE=$oldPiece;$env:ZJCS_TREASURE_FAMILY=$oldFamily;$env:ZJCS_TREASURE_COLLECTION=$oldCollection;$env:ZJCS_HOME_TREASURE_SOURCES=$oldSceneSources;$env:ZJCS_HOME_TREASURE_WORKBENCH=$oldSceneWorkbench;$env:ZJCS_HOME_PROPERTY_TOOLTIPS=$oldTooltips;$env:ZJCS_PROPERTY_TOOLTIPS_FOCUSED=$oldTooltipFocus;$env:ZJCS_HOME_ORDINARY_DETAILS=$oldOrdinary;$env:ZJCS_ORDINARY_LIFETIME_FOCUSED=$oldOrdinaryLifetime}
+}finally{$env:ZJCS_HOME_ITEM_MERGE=$oldItemMerge;$env:ZJCS_TREASURE_DETAIL_PROJECT=$oldProject;$env:ZJCS_TREASURE_DETAIL_OUTPUT=$oldOutput;$env:ZJCS_BATTLE_INPUT_AUTOMATION=$oldAutomation;$env:ZJCS_TREASURE_PIECE=$oldPiece;$env:ZJCS_TREASURE_FAMILY=$oldFamily;$env:ZJCS_TREASURE_COLLECTION=$oldCollection;$env:ZJCS_HOME_TREASURE_SOURCES=$oldSceneSources;$env:ZJCS_HOME_TREASURE_WORKBENCH=$oldSceneWorkbench;$env:ZJCS_HOME_PROPERTY_TOOLTIPS=$oldTooltips;$env:ZJCS_PROPERTY_TOOLTIPS_FOCUSED=$oldTooltipFocus;$env:ZJCS_HOME_ORDINARY_DETAILS=$oldOrdinary;$env:ZJCS_ORDINARY_LIFETIME_FOCUSED=$oldOrdinaryLifetime}
 Write-Output ('Treasure detail worker '+$launch.WorkerId+', output: '+$work)
 $state=Wait-UnityOnIsolatedDesktop $launch $log 25
 Assert-UnityShaderLog -Path $log
