@@ -1,0 +1,48 @@
+{
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "entries": 25,
+  "format": 1,
+  "format_changed": false,
+  "language_sources": [
+    {
+      "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "bytes": 5556,
+      "manifest": "911_156995",
+      "md5": "495eff606d09ccff377d3b54ba4c1bc4",
+      "name": "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile",
+      "origin": "apk_zip",
+      "payload_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "raw_size": 5556
+    },
+    {
+      "bytes": 5862572,
+      "manifest": "911_156995",
+      "md5": "70b7320eb60b7ed662804cf712d4ea53",
+      "name": "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile",
+      "origin": "official_cdn",
+      "payload_sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f",
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f",
+      "size": 5862572,
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile"
+    }
+  ],
+  "manifest": "911_156995",
+  "operation": "Compare every existing report text with current Chinese language payloads; preserve entries and resource identity.",
+  "outputs": [
+    {
+      "meta_sha256": "dca91572e4d09335de0cc2433880de010cbc96741313aae378b1f8fe3afd9e3d",
+      "path": "unity/Assets/Game/Resources/Combat/BattleReport/report-texts.json",
+      "previous_sha256": "e0b38993093cfc67a2981693f13140596a5f0fc0deb440c0f8996ecc3b2fd66a",
+      "sha256": "0d014e85f9193b1c2be9a60bddb61e0c6ec2551e5de536a57519ae3c87ead23b"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldBattleReportTextService.cs",
+      "previous_sha256": "3fb0fbfd2a75ff175e16255c9b67b83fee54c28f477f5a2cb3cfaa88c6c13c43",
+      "sha256": "7bcc53c1eac0b96a6413f0599ebf0b61e93215b294b0a2c1251fb54c9e3e84f1"
+    }
+  ],
+  "tool_sha256": "eab6a1a7400c388dff88fa08f666d9a77749715d1d28ee7555e91a5b0937b137"
+}

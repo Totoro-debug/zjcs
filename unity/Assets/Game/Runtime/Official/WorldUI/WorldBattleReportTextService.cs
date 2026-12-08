@@ -20,7 +20,7 @@ namespace Zjcs.Official.WorldUI
                 var asset = Resources.Load<TextAsset>("Combat/BattleReport/report-texts");
                 if (asset == null) throw new InvalidOperationException("Original report language data is missing.");
                 var catalog = JsonUtility.FromJson<Catalog>(asset.text);
-                if (catalog == null || catalog.manifest != "854_156383" || catalog.texts == null)
+                if (catalog == null || catalog.manifest != "911_156995" || catalog.texts == null)
                     throw new InvalidOperationException("Original report language manifest is invalid.");
                 entries = new Dictionary<string, string>(StringComparer.Ordinal);
                 foreach (Entry entry in catalog.texts) entries.Add(entry.key, ProcessText(entry.text));
