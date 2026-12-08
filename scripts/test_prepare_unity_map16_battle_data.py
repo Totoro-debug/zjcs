@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "unity/Assets/Official/World/Map/16/Source"
 OUTPUT = ROOT / "unity/Assets/Official/World/Map/16/map16-battles-source.json"
-RECEIPT = ROOT / "assets/reference/official-map/map16-battles-source-manifest.json"
+RECEIPT = ROOT / "assets/reference/official-map/current-map16-battles-source-manifest.json"
 
 
 def read_json(path: Path):
@@ -25,7 +25,7 @@ class Map16BattleSourceTests(unittest.TestCase):
         cls.output = json.loads(cls.output_bytes)
 
     def test_receipts_pin_current_output_and_generator(self):
-        self.assertEqual("884_156692", self.receipt["manifest"])
+        self.assertEqual("911_156995", self.receipt["manifest"])
         self.assertEqual(16, self.receipt["mapClassId"])
         self.assertEqual(self.receipt["output"]["sha256"],
                          hashlib.sha256(self.output_bytes).hexdigest())

@@ -10,8 +10,8 @@ import prepare_unity_map16_battle_runtime as builder
 def test_runtime_matches_source():
     source = json.loads(builder.SOURCE.read_bytes())
     runtime = json.loads(builder.OUTPUT.read_bytes())
-    receipt = json.loads(builder.RECEIPT.read_bytes())
-    assert runtime["manifest"] == "884_156692"
+    receipt = json.loads((ROOT / "assets/reference/official-map/current-map16-battle-runtime-source-manifest.json").read_bytes())
+    assert runtime["manifest"] == "911_156995"
     assert runtime["mapClassId"] == 16
     assert runtime["sourceSha256"] == builder.sha(builder.SOURCE.read_bytes())
     assert len(runtime["stages"]) == 70

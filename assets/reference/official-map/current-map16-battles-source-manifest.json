@@ -1,0 +1,293 @@
+{
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "counts": {
+    "arrays": 46,
+    "entityStageBindings": 237,
+    "scenes": 9,
+    "stages": 70
+  },
+  "format_changed": false,
+  "generator": {
+    "path": "scripts/stage_current_map16_battle_data.py",
+    "sha256": "8cb609d67f486b349ed170984de8bd47615f74b5c4abd8f2868487a85026514d"
+  },
+  "inputs": {
+    "assets/reference/official-map/current-map16-definition-source-manifest.json": "33e4084d6d0b18081f8d301a6efb55a8b313812cc033ec1537d0e8957c43d81f",
+    "assets/reference/official-map/current-map16-story-source-manifest.json": "f69a23edc860d0614ca6356c8ce6716ed4bb0a43a533f2234cf99304b0f2500d",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/official_ec_codec.py": "f430b6cc67b49a2b18bf8ee239e43ca3545e162a68841c91712db2f28b155e88",
+    "scripts/official_map_codec.py": "8d9cf134c73783bd78643361bc4133b747ec77bfabe8278ff78b244f37a684d2",
+    "scripts/official_tables.py": "df2b357649272fd7883707e1f490d6e7e98ff664224f2e3fecabfd50ce894372",
+    "scripts/prepare_unity_map10_battle_data.py": "43bcee0f0edbabee871ca3816b416281fa463eddf98ee7a25ec8057eaea466be",
+    "scripts/stage_current_map16_battle_data.py": "8cb609d67f486b349ed170984de8bd47615f74b5c4abd8f2868487a85026514d",
+    "unity/Assets/Official/World/Map/16/Source/entities.json": "5a5cea121e5b7641946315f1ff27682e63de5cb27240c869ebce8489c01c23a5",
+    "unity/Assets/Official/World/Map/16/Source/placement.json": "0363896cb87f40394163fffeeed3a5f203be3f2f8bf8c2bd8d1f7127e1ace898",
+    "unity/Assets/Official/World/Map/16/Source/story-source.json": "7e7b3f874d8279f3c769a80a9ddcfdc092df145cebf5490bc0ca324279dfc683",
+    "unity/Assets/Official/World/Map/16/Source/tables.json": "f235d7e9b5ee6d5eb71675097b719d1e1ee7a4f833b3a8632182c98ee1222141",
+    "unity/Assets/Official/World/Map/16/Source/templates.json": "bd38387931b8dd370eabeb60df75024b65fcf04d5d3bb891b1e24b7c92236fa5",
+    "unity/Assets/Official/World/Map/16/map16-battles-source.json.meta": "680548f6970bc79cc529d1f519e60c97a664ae8ea8c6c1f154bca026d0b9a30f"
+  },
+  "installed": true,
+  "installer": {
+    "path": "scripts/install_current_map16_battles.py",
+    "sha256": "b3790e14dc00109d7cff026ba8cc1807a8ea309b231dd695c901353aa04e3d3b"
+  },
+  "manifest": "911_156995",
+  "mapClassId": 16,
+  "operation": "Re-extract the installed stage, formation, scene, monster-property and skill closure from the selected latest APK and current resources. The entire installed JSON payload is identical except manifest and source digest; replace directly and retain resource metadata.",
+  "original_code": {
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/official-code/common-source/Common/FightComponent.cs": "a11a02f4b62422bc42760bd9ab4e751b6b2f1795ae819729eb2a349332c731dc",
+    ".tools/source-packages/current/official-code/common-source/Common/FightGridGroundComponent.cs": "176cb02a705693062e6906da23a6a0962bf848b9a59eae9202c1ff47cf7d2285",
+    ".tools/source-packages/current/official-code/common-source/Common/FightRoleGuardSpawnerComponent.cs": "c4d5494f840b14c6281c5166345cc85b8862a4585b8cfda3b37b7fd755f82db2",
+    ".tools/source-packages/current/official-code/common-source/Common/FightRoleMonsterNormalComponent.cs": "6c8c4886b94e933d45af6a52b62e0524916e79c68872301781f37d8d64de7eb6",
+    ".tools/source-packages/current/official-code/common-source/Common/FightRolePlayerSpawnerComponent.cs": "c18158640c0c052f052bf6d31dfba4b5289a966a06e8e79061af62206be202aa",
+    ".tools/source-packages/current/official-code/common-source/Common/FightTransferConfigComponent.cs": "fef54333300d176485c33899d448494ecd1dd08633e7ff4e7e2331f488dc5693",
+    ".tools/source-packages/current/official-code/common-source/Common/GameArrayMonsterInfo.cs": "5132b042d1fde5e8b862d111c898611b8353baf8b76c8393a425ead003254ff4",
+    ".tools/source-packages/current/official-code/common-source/Common/GameArrayMonsterPosInfo.cs": "1cd3734c72ab6265059e1039ad578b3ac60525c22ed34c42a326ba04d06da38c",
+    ".tools/source-packages/current/official-code/common-source/Common/GridGroundComponent.cs": "a8e44045530a11a6ede8b42e8eb70657faa5fb608ddef66cb685506601580af8",
+    ".tools/source-packages/current/official-code/common-source/Common/Pos2d.cs": "758ca83bbeb038896bb0307d65f81caabbb772338d322a54b82423303d7b6716",
+    ".tools/source-packages/current/official-code/common-source/Common/StageInfo.cs": "2e74b84021e43ae63af965c3d05502bb0676d241f3bd6c09926541a9939ea1fb",
+    ".tools/source-packages/current/official-code/common-source/Common/StageMonsterArrayInfo.cs": "f7a630b6ce6c5476c9d2659a1b52d8efda3a054fc97bb1d1dbdacba62ac1a71d",
+    ".tools/source-packages/current/official-code/common-source/Common/TbStageInfo.cs": "910e20cad04b3274093926c9382c671af0cf4b89df649d0839ce0962db7cc1f9",
+    ".tools/source-packages/current/official-code/common-source/Common/TbStageMonsterArrayInfo.cs": "60b9de8c8ba05fb2febaab35c4ac99fd3d70797ea79da83c4e5937e68b9014c2",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/DirectionFormatter.cs": "baeb424b8215f6df8d00696f458eb6622fa91b8ef4bc5d15ab5b190dddfe7982",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/FactionInfoFormatter.cs": "81e0cb512beb1ac03e00121f68e684bb010444b4b0953e6c3b754871ae1c0d94",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/FightComponentInfoFormatter.cs": "1e46e3bd11afca400e917d5c0e5dbcfb446893eba974c7e1ea2b559378dba735",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/FightRoleGuardSpawnerComponentInfoFormatter.cs": "454f638d364dc225140152c94f35a8959513bbdbf71e03f405e16661ac660251",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/FightRoleMonsterNormalComponentInfoFormatter.cs": "67143448e1a4a3f3769028699e2747d96cb55b1e3f2bc6dfb8d03a4e28f69097",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/FightRolePlayerSpawnerComponentInfoFormatter.cs": "a4c853fbf77ec6e09a8cb0c5592013a9a5e364bcc94d07eb1f7ab2033244eb08",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/FightTransferConfigComponentInfoFormatter.cs": "c561c4a47fc4d9da68105ce2f7764ed84446774e74a5e19f0df81261977e676e",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/GamePosInfoFormatter.cs": "d00695ddabfd64ef1de8a2ddf27ad845916a69b8238758eb4498129f9bbd1fcd",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/GridGroundComponentInfoFormatter.cs": "ec595fa82c5fffc7b669c45390ab5684ad2c4fbcc80dd99c586271ff5550eaf6",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/GroundTypeFormatter.cs": "48f32fbc167d3a9f69f0824c14d864bc77ee00abfc9e44cb1b05100077a4ae20",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/Pos2dFormatter.cs": "7625a36013d02ba1732aa27c15ad8b131f41b56ffff72095b93781fe47d3fd4c",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Resolvers/GeneratedStaticGSerializableFormatterResolver.cs": "f4106eeb910ca03d659b985445b03bbe4025e18516b348d110743aca6fdf4286",
+    ".tools/source-packages/current/official-code/common-source/Properties/AssemblyInfo.cs": "38a3b839a5cfa40b8edb9557d4a3eb719f92d30235d8ff287936261127bb189d",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "original_inputs": [
+    {
+      "asset": "stage.g.bytes",
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+      "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef",
+      "bundle_size": 2634707,
+      "manifest": "911_156995",
+      "object_sha256": "a2322b314fa8aa90a2a9676332362b06e34a0eadbe041a80d7097ecc05246570",
+      "origin": "official_cdn",
+      "path_id": "-1310591482892603796",
+      "payload_sha256": "89afeea754f7c66e526931af6cc27836b20fb59b6aa7bd420ce3b83ee8c0f5c2",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle"
+    },
+    {
+      "asset": "stage_monster_array.g.bytes",
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+      "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef",
+      "bundle_size": 2634707,
+      "manifest": "911_156995",
+      "object_sha256": "db7f73922dd2ee729dd8cebb566032c85594071e2743b111149128cf5bb6232b",
+      "origin": "official_cdn",
+      "path_id": "-7935355260723495236",
+      "payload_sha256": "d55afa7dc69899f769ec78e6050f4b3e575b6591f41cedaffc1068444aea3f96",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part1.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "bundle_size": 7692508,
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "path_id": "4940227153020382904",
+      "payload_sha256": "9043ab31f7bbaf7b9faedd6b4946f80ef496308ef21171b8ba6a87e7926a36eb",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part10.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "bundle_size": 7692508,
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "path_id": "2893065243783568105",
+      "payload_sha256": "b4947c15ff6f2a32a06a1ab910676045c23f1785bac8fa3c04899bb08eed58b8",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part11.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "bundle_size": 7692508,
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "path_id": "-6566414054011723655",
+      "payload_sha256": "92820b55e79f8ff40f2013c24771ed05dfaf4d9af3efeab3dc822eb6d0bd9406",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part12.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "bundle_size": 7692508,
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "path_id": "-1136493237172329226",
+      "payload_sha256": "d007a9cbd5f9bb03e0fabfa63b7a585d191912303420ec3c8bf6d71307f860d0",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part13.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "bundle_size": 7692508,
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "path_id": "6282237233616855607",
+      "payload_sha256": "28ec7a173bddfc515690365425bbadd586a584deebcd7068e035cec9472272f6",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part14.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "bundle_size": 7692508,
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "path_id": "-7877268275767213958",
+      "payload_sha256": "1beff289c00052288396136953d6814b91e6086ba903e037c5c2caea41e632c7",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part15.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "bundle_size": 7692508,
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "path_id": "44889225760355554",
+      "payload_sha256": "64ba05f25412b167eab756720debd5f540f5b74c1aa31247526c3d8a60929000",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part2.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "bundle_size": 7692508,
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "path_id": "-7069871342267104353",
+      "payload_sha256": "de21dc425ffb41a498623996511058e9403d6caf37f24840b46de5c22b2e719a",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part3.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "bundle_size": 7692508,
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "path_id": "4901750596114662385",
+      "payload_sha256": "c89f6a7ad1a714ddee3e2c8bdde69f420f913b1c0fb4fb11d7aedfa702e1b8e0",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part4.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "bundle_size": 7692508,
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "path_id": "-2434998425902886696",
+      "payload_sha256": "7b0ae4001114f70df614c8740e1e2c17212cb09ce1038ec144c9f871b7afdf61",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part5.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "bundle_size": 7692508,
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "path_id": "-2055565368900133839",
+      "payload_sha256": "fd3ee1ac92e17e025f809327ae2028142776ecb7c46e4fea4d77e1708d2fd23e",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part6.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "bundle_size": 7692508,
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "path_id": "-8006415799593597027",
+      "payload_sha256": "707172cf262a44bfd0a9a364ed31dd2048c3e18b75b96bc4c31f00d1ce41a294",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part7.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "bundle_size": 7692508,
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "path_id": "-593364201757795274",
+      "payload_sha256": "81c9252eb3a90dc3e70d776d3bc4660811840fc026e5360a045724cb8e1f4da4",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part8.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "bundle_size": 7692508,
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "path_id": "4604197317403280079",
+      "payload_sha256": "42cab3101238014c061f54602692cb0d43e344716425e36b759bf269b2057390",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part9.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "bundle_size": 7692508,
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "path_id": "-6498808850228420386",
+      "payload_sha256": "7feb368aceddeefc1fefd647344a627ab00eaaa21ceb453810d945c0f5a7fc7a",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle"
+    }
+  ],
+  "output": {
+    "path": "unity/Assets/Official/World/Map/16/map16-battles-source.json",
+    "sha256": "9641e5cd27282720fc2db3e00b3c48289ec022c359349cd80d1a96d211fb059f",
+    "size": 1016665
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/16/map16-battles-source.json",
+      "sha256": "9641e5cd27282720fc2db3e00b3c48289ec022c359349cd80d1a96d211fb059f"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/16/map16-battles-source.json.meta",
+      "sha256": "680548f6970bc79cc529d1f519e60c97a664ae8ea8c6c1f154bca026d0b9a30f"
+    }
+  ]
+}
