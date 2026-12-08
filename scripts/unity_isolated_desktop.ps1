@@ -112,6 +112,19 @@ namespace Zjcs {
 '@
 }
 
+function Write-UnityIsolatedDesktopState([string]$Path, $State) {
+    $json = $State | ConvertTo-Json -Depth 4
+    for ($attempt = 0; ; $attempt++) {
+        try {
+            [IO.File]::WriteAllText($Path, $json, [Text.UTF8Encoding]::new($false))
+            return
+        } catch [IO.IOException] {
+            if ($attempt -ge 99) { throw }
+            Start-Sleep -Milliseconds 50
+        }
+    }
+}
+
 function Start-UnityOnIsolatedDesktop {
     [CmdletBinding(DefaultParameterSetName = 'Run')]
     param(
@@ -148,7 +161,7 @@ $ErrorActionPreference = 'Stop'
 $config = [IO.File]::ReadAllText($ConfigPath) | ConvertFrom-Json
 $state = @{ Phase = 'checking'; WorkerId = $PID; Desktop = $config.Desktop }
 function Save-State {
-    [IO.File]::WriteAllText($config.Status, ($state | ConvertTo-Json -Depth 4), [Text.UTF8Encoding]::new($false))
+    Write-UnityIsolatedDesktopState -Path $config.Status -State $state
 }
 try {
     . $config.Helper
