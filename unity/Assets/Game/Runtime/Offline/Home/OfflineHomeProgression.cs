@@ -334,8 +334,8 @@ namespace Zjcs.Offline.Home
                     if (rewards.Count > 0) break;
                 }
                 if (rewards.Count == 0) continue;
-                bool unlocked = slot.furnitureLimit <= 0 || slot.furnitureLimit >= 10000
-                    || (context?.ItemCount(slot.furnitureLimit) ?? 0) > 0;
+                bool unlocked = slot.furnitureLimit == 10000
+                    || rules.HasFurniture(slot.furnitureLimit, session.OwnsFurniture(slot.furnitureLimit));
                 result.Add(new OfflineHomeRandomRewardDefinition
                 {
                     Slot = slot.slotId,

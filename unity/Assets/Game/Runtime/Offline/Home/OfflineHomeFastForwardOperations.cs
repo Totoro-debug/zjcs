@@ -109,8 +109,11 @@ namespace Zjcs.Offline.Home
             // OperPlayerFastHangUpCallback uses AddSeconds(-FastHangUpHours),
             // without converting hours to seconds. Preserve that original unit.
             if (operation.RewindRandomRewards)
+            {
                 foreach (var slot in next.RandomRewards)
                     slot.NextRefreshUnixSeconds = Math.Max(0, slot.NextRefreshUnixSeconds - operation.Hours);
+                OfflineHomeRandomRewardCycles.Rewind(next, operation.Hours);
+            }
             next.PendingFastForwardJson = null;
             AddReceipt(next, receipt);
             return Commit(next) ? new OfflineHomeFastForwardResult(total, rewards) : null;

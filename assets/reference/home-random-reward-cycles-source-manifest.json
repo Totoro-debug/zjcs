@@ -1,0 +1,51 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerHomeRandomRewardData.cs": "1a7dc9782803cdb3c4d425debbda8926db9f1d63e2e6222b3176c8456e09321e",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerHomeRandomRewardDataExt.cs": "2cdbe1e685238ced47aff535d30f2a43ed387126b8fca94ee6291722d481b93c",
+    ".tools/source-packages/current/official-code/common-source/Common/RandomUtils.cs": "dd4683292be529f6e1d95e7b118405940d68bd9461135d2ca1c319657045f93c",
+    ".tools/source-packages/current/official-code/common-source/Common/HomeRandomRewardSlotInfo.cs": "52e922e866813a8bad860c6ac62ddae154cf19c9866407dbdfccde54e4a4b13a",
+    ".tools/source-packages/current/official-code/common-source/Common/HomeRandomRewardTypeInfo.cs": "507ad8ddad95b27dd60b059a3f9d18a820f6dd83c8f062922b9ae423a6e25343",
+    ".tools/source-packages/current/official-code/common-source/Common/EFurniture.cs": "247a13067ec06ff9dc25dfb450866d365815e3c6ac7a99d0325751ab9f54db1f",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "unity/Assets/Official/Home/home-rules-current.json": "75263bf1eaa4a98deb923ce306c757b842be24df806cd9b4099e727bb285ca0c",
+    "unity/Assets/StreamingAssets/Home/rewards.json": "e8b3f237ae83eb9d74554908bbdb2f6022e5c7e9a95d46b4f2fbee258c921d65",
+    "unity/Assets/Game/Runtime/Official/HomeActorSchedule/HomeSchedulePorts.cs": "10efb8f0c9423dcda2a733fcfa5194a2edc4436e539fb74cf953815cb27be593"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Offline/Home/OfflineHomeIncomeSession.cs": "13ba28742f8f4daf1c28060175b97a5bcd33141dfdcb5337513ec213dc55e5f5",
+    "unity/Assets/Game/Runtime/Offline/Home/OfflineHomeRandomRewardCycles.cs": "7edcde07854f1ff488a4ddd772815b896686177c6ff1c3fa5af5f57f3f51148e",
+    "unity/Assets/Game/Runtime/Offline/Home/OfflineHomeRandomRewardCycles.cs.meta": "cbc84a348400ca67d771f7dd8a7fcd511275b9ae873f5278f9fa0a9043935c2d",
+    "unity/Assets/Game/Runtime/Offline/Home/OfflineHomeProgression.cs": "caa61f1e091e0104547d78700f21b32f517eeeef7ce21616c8e5c0c2d150c137",
+    "unity/Assets/Game/Runtime/Offline/Home/OfflineHomeFastForwardOperations.cs": "d13a85a1fa85f5a9728bc82f104f91d65c50903b3320a09d6f65a2012eec8bfb",
+    "unity/Assets/Game/Runtime/Offline/Home/Zjcs.Offline.Home.asmdef": "f212ee2be557151f638a92cde7b1c997cd7aef37779fcb04e49dbb24c4863ba8",
+    "unity/Assets/Game/Runtime/Offline/HomeRandomRewards.meta": "20d8a6f470e6d1951874f44b4f0b3f9652d6a4bb09d986a4d2b9912929d9cd6c",
+    "unity/Assets/Game/Runtime/Offline/HomeRandomRewards/OfflineHomeRandomRewardBindings.cs": "ea4648802d700fba8a38bc6eeb4e7f49cae0ef891bf1e906b5f17373a2c98ba6",
+    "unity/Assets/Game/Runtime/Offline/HomeRandomRewards/OfflineHomeRandomRewardBindings.cs.meta": "c06a6aea3c1e2d24e037060e505c10b18182a9afb36b54688749e150fa47a58a",
+    "unity/Assets/Game/Runtime/Offline/HomeRandomRewards/Zjcs.Offline.HomeRandomRewards.asmdef": "23cb75037d02bac4d3e6d73fd6825da584dcad31a722fa14e19e5f42f0e4f37f",
+    "unity/Assets/Game/Runtime/Offline/HomeRandomRewards/Zjcs.Offline.HomeRandomRewards.asmdef.meta": "3af575de395e56a9dca8f626210e128294bdc11bff99aa4cf13f824713a25753"
+  },
+  "validation_inputs": {
+    "scripts/prepare_home_random_reward_cycles.py": "d7624f44ee762ef687b8a78ecdf6b0ccf2542f6ce66c4d9dfb289f443b38a39d",
+    "scripts/test_home_random_reward_cycles.ps1": "028eb519110b5d69cda05adf20ca796e7e2abc19a2b2518359c51db8ae2c95b2",
+    "scripts/fixtures/home_random_reward_cycles_validation.cs": "525ed6c674f0c80a134f329928c6231314f86c6fb6c292b708c6a3ba551b56eb",
+    "scripts/test_home_random_reward_save_native.ps1": "a5c01e7769109f78ca4663dbcbfa03e59f9539a7b067c49b03faa383bdfcd8da",
+    "scripts/fixtures/home_random_reward_save_native_validation.cs": "1150e2dd9a84c4dc2f52f804809e8212444f9915ed98b4c5fd38ee97aa03a8e6",
+    "scripts/assert_home_validation_project.ps1": "1175535815ba89694d21b864344177d564c03e6cbeee67a3372e0f8e3854171c",
+    "scripts/validation_workspace.ps1": "9e6bbe59f06dc23128371969bd310b09e50b14a4589211419d25efdb85b4e480",
+    "scripts/unity_isolated_desktop.ps1": "4031fd843174c3819a677d34fe86debb303df0622c70cdf11160876b741f8ac2",
+    "scripts/unity_internal_display.ps1": "220fba8bcbb802d63e891aec7059729562a904af060c714846f69f0e6fe92887",
+    "scripts/assert_unity_shader_log.ps1": "701a3dc5cff2a2108fceb04c15530fe0133dbdd85f8f98b497d274aafccc852f"
+  },
+  "slot_selection": "uniform-random",
+  "adaptations": [
+    "Original per-type last-refresh/interval state initializes from the current local checkpoint.",
+    "The original shared float-range port supplies the next interval; local persisted RNG replaces the unavailable server RNG.",
+    "Confirmed single-player cycles generate one reward per type/period, replay offline to the original caps and retain no debt at capacity.",
+    "Legacy mature rewards and receipts remain intact; the earliest pending future empty-slot deadline starts the migrated type clock.",
+    "Furniture qualification reuses the actual furniture predicate, and the original fast-hang-up seconds adjustment reaches the type clock."
+  ],
+  "scope": "Type-clock, local save, eligibility and original-host save binding. Production city ownership, complete scene and Windows Player remain separate."
+}

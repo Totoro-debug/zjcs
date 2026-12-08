@@ -18,6 +18,8 @@ namespace Zjcs.Offline.Home
         public List<OfflineHomeIncomeEntry> Income = new List<OfflineHomeIncomeEntry>();
         public List<OfflineHomeItemStack> Inventory = new List<OfflineHomeItemStack>();
         public List<OfflineHomeRandomRewardSlot> RandomRewards = new List<OfflineHomeRandomRewardSlot>();
+        public int RandomRewardClockVersion;
+        public List<OfflineHomeRandomRewardClock> RandomRewardClocks = new List<OfflineHomeRandomRewardClock>();
         public List<OfflineHomeFastForwardUsage> FastForwardUsage = new List<OfflineHomeFastForwardUsage>();
         public int FastForwardCalendarVersion;
         public List<OfflineHomeMail> Mail = new List<OfflineHomeMail>();
@@ -358,6 +360,7 @@ namespace Zjcs.Offline.Home
 
         void AdvanceIncome(OfflineHomeSave next, long nowUnixSeconds, double subsecond)
         {
+            double rewardCheckpoint = next.LastLocalUnixSeconds + next.LastIncomeSubsecond;
             long previousCheckpoint = next.LastLocalUnixSeconds;
             long fromTicks = CheckpointTicks(next);
             double elapsed = OfflineHangUpIncome.AdvanceCheckpoint(ref next.LastLocalUnixSeconds, nowUnixSeconds);
@@ -381,25 +384,40 @@ namespace Zjcs.Offline.Home
                     AdvanceIncomeEntry(entry, definition, additions, fromTicks, CheckpointTicks(next), elapsed);
                 }
             }
-            AdvanceRandomRewards(next, next.LastLocalUnixSeconds);
+            OfflineHomeRandomRewardCycles.Advance(next, randomRewardDefinitions, rewardCheckpoint,
+                next.LastLocalUnixSeconds + next.LastIncomeSubsecond);
         }
 
         public IReadOnlyList<OfflineHomeRandomRewardSlot> RandomRewards => Save.RandomRewards;
 
         public bool CollectRandomReward(int slot, string receipt)
+            => CollectRandomRewards(new[] { slot }, receipt);
+
+        public bool CollectRandomRewards(IReadOnlyList<int> slots, string receipt)
         {
-            if (string.IsNullOrWhiteSpace(receipt) || Save.AppliedReceipts.Contains(receipt)) return false;
-            OfflineHomeRandomRewardSlot reward = Save.RandomRewards.FirstOrDefault(value => value.Slot == slot);
-            OfflineHomeRandomRewardDefinition definition = randomRewardDefinitions.FirstOrDefault(value => value.Slot == slot);
-            if (reward == null || definition == null || !definition.Unlocked || reward.ItemId <= 0 || reward.Count <= 0)
-                return false;
+            if (slots == null || slots.Count == 0 || slots.Distinct().Count() != slots.Count
+                || string.IsNullOrWhiteSpace(receipt) || Save.AppliedReceipts.Contains(receipt)) return false;
+            var selected = new List<OfflineHomeRandomRewardDefinition>();
+            foreach (int slot in slots)
+            {
+                var reward = Save.RandomRewards.FirstOrDefault(value => value.Slot == slot);
+                var definition = randomRewardDefinitions.FirstOrDefault(value => value.Slot == slot);
+                if (reward == null || definition == null || !definition.Unlocked || reward.ItemId <= 0 || reward.Count <= 0)
+                    return false;
+                selected.Add(definition);
+            }
             OfflineHomeSave next = Clone(Save);
-            OfflineHomeRandomRewardSlot stored = next.RandomRewards.First(value => value.Slot == slot);
-            if (!Grant(next, stored.ItemId, stored.Count)) return false;
-            stored.ItemId = 0;
-            stored.Count = 0;
-            stored.NextRefreshUnixSeconds = AddSaturated(Save.LastLocalUnixSeconds,
-                RandomInterval(definition, next));
+            foreach (int slot in slots)
+            {
+                var stored = next.RandomRewards.First(value => value.Slot == slot);
+                if (!Grant(next, stored.ItemId, stored.Count)) return false;
+                stored.ItemId = 0;
+                stored.Count = 0;
+                stored.NextRefreshUnixSeconds = 0;
+            }
+            foreach (int type in selected.Select(value => value.Type).Distinct())
+                OfflineHomeRandomRewardCycles.ReleaseCapacity(next, randomRewardDefinitions, type,
+                    next.LastLocalUnixSeconds + next.LastIncomeSubsecond);
             AddReceipt(next, receipt);
             return Commit(next);
         }
@@ -815,61 +833,6 @@ namespace Zjcs.Offline.Home
             return Commit(next);
         }
 
-        private void AdvanceRandomRewards(OfflineHomeSave save, long nowUnixSeconds)
-        {
-            foreach (OfflineHomeRandomRewardDefinition definition in randomRewardDefinitions)
-            {
-                if (!definition.Unlocked) continue;
-                int activeOfType = save.RandomRewards.Count(value => value.ItemId > 0
-                    && randomRewardDefinitions.Any(candidate => candidate.Slot == value.Slot && candidate.Type == definition.Type));
-                if (activeOfType >= definition.MaximumCount) continue;
-                OfflineHomeRandomRewardSlot slot = save.RandomRewards.FirstOrDefault(value => value.Slot == definition.Slot);
-                if (slot != null && slot.ItemId > 0) continue;
-                double due = slot?.NextRefreshUnixSeconds ?? nowUnixSeconds;
-                if (due > nowUnixSeconds) continue;
-                OfflineHomeRewardChoice choice = ChooseReward(definition, save);
-                if (choice == null) continue;
-                if (slot == null)
-                {
-                    slot = new OfflineHomeRandomRewardSlot { Slot = definition.Slot };
-                    save.RandomRewards.Add(slot);
-                }
-                slot.ItemId = choice.ItemId;
-                slot.Count = choice.Count;
-                slot.NextRefreshUnixSeconds = AddSaturated(nowUnixSeconds,
-                    RandomInterval(definition, save));
-            }
-        }
-
-        private static OfflineHomeRewardChoice ChooseReward(OfflineHomeRandomRewardDefinition definition, OfflineHomeSave save)
-        {
-            int total = definition.Rewards.Sum(value => value.Weight);
-            if (total <= 0) return null;
-            ulong state = (ulong)save.RandomState;
-            if (state == 0) state = 0x9e3779b97f4a7c15UL;
-            state ^= state << 13;
-            state ^= state >> 7;
-            state ^= state << 17;
-            save.RandomState = (long)state;
-            int roll = (int)(state % (uint)total);
-            foreach (OfflineHomeRewardChoice reward in definition.Rewards)
-            {
-                roll -= reward.Weight;
-                if (roll < 0) return reward;
-            }
-            return definition.Rewards[definition.Rewards.Count - 1];
-        }
-
-        private static long RandomInterval(OfflineHomeRandomRewardDefinition definition, OfflineHomeSave save)
-        {
-            long span = definition.MaximumIntervalSeconds - definition.MinimumIntervalSeconds;
-            if (span <= 0) return definition.MinimumIntervalSeconds;
-            ulong state = (ulong)save.RandomState;
-            state = state * 6364136223846793005UL + 1442695040888963407UL;
-            save.RandomState = (long)state;
-            return definition.MinimumIntervalSeconds + (long)(state % (ulong)(span + 1));
-        }
-
         private static long AddSaturated(long left, long right)
         {
             return left > long.MaxValue - right ? long.MaxValue : left + right;
@@ -885,6 +848,7 @@ namespace Zjcs.Offline.Home
                 save.Tutorial = new OfflineHomeTutorialProgress();
             }
             if (save.RandomRewards == null) save.RandomRewards = new List<OfflineHomeRandomRewardSlot>();
+            if (save.RandomRewardClocks == null) save.RandomRewardClocks = new List<OfflineHomeRandomRewardClock>();
             if (save.FastForwardUsage == null) save.FastForwardUsage = new List<OfflineHomeFastForwardUsage>();
             if (save.FastForwardCalendarVersion == 0)
             {
@@ -1051,6 +1015,11 @@ namespace Zjcs.Offline.Home
                     || !slots.Add(entry.Slot) || entry.Rewards == null
                     || entry.Rewards.Any(value => value == null || value.ItemId <= 0 || value.Count <= 0 || value.Weight <= 0))
                     throw new ArgumentException("The official home random reward catalog is invalid.", nameof(catalog));
+            foreach (var group in catalog.GroupBy(value => value.Type))
+                if (group.Any(value => value.MaximumCount != group.First().MaximumCount
+                    || value.MinimumIntervalSeconds != group.First().MinimumIntervalSeconds
+                    || value.MaximumIntervalSeconds != group.First().MaximumIntervalSeconds))
+                    throw new ArgumentException("A home reward type must share its cap and interval.", nameof(catalog));
         }
 
         private static bool IsValidJson(string json)
@@ -1070,6 +1039,7 @@ namespace Zjcs.Offline.Home
             if (save == null || save.Schema != 2 || save.LastLocalUnixSeconds < 0
                 || !IsFinite(save.LastIncomeSubsecond) || save.LastIncomeSubsecond < 0 || save.LastIncomeSubsecond >= 1
                 || save.Income == null || save.Inventory == null || save.RandomRewards == null
+                || save.RandomRewardClocks == null || save.RandomRewardClockVersion < 0 || save.RandomRewardClockVersion > 1
                 || save.FastForwardUsage == null || save.Mail == null || save.Tutorial == null || save.Tutorial.Step < 0
                 || save.Tutorial.PendingGuideIds == null || save.AppliedReceipts == null
                 || save.Furniture == null || save.HangUps == null || save.Skins == null
@@ -1109,6 +1079,12 @@ namespace Zjcs.Offline.Home
                     || entry.Count < 0 || (entry.ItemId == 0) != (entry.Count == 0)
                     || !IsFinite(entry.NextRefreshUnixSeconds) || entry.NextRefreshUnixSeconds < 0) return false;
             var fastHangUpIds = new HashSet<int>();
+            var rewardTypes = new HashSet<int>();
+            foreach (var clock in save.RandomRewardClocks)
+                if (clock == null || clock.Type < 0 || !rewardTypes.Add(clock.Type)
+                    || !IsFinite(clock.NextRefreshUnixSeconds) || clock.NextRefreshUnixSeconds < 0
+                    || !IsFinite(clock.IntervalSeconds) || clock.IntervalSeconds <= 0
+                    || clock.WaitingForSlot && clock.NextRefreshUnixSeconds != 0) return false;
             foreach (OfflineHomeFastForwardUsage entry in save.FastForwardUsage)
                 if (entry == null || entry.FastHangUpId <= 0 || !fastHangUpIds.Add(entry.FastHangUpId)
                     || string.IsNullOrWhiteSpace(entry.LocalDate) || entry.FreeUses < 0) return false;
