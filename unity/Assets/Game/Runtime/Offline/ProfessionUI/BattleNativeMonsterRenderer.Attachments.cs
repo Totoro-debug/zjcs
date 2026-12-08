@@ -45,7 +45,7 @@ namespace Zjcs.Offline.ProfessionUI
             var asset = Resources.Load<TextAsset>("Combat/monster-body-effects");
             if (!asset) throw new FileNotFoundException("Original monster body effects are not packaged.");
             var catalog = Obj(OfficialEquipmentJson.Parse(asset.text));
-            if (!Equals(catalog["manifest"], "884_156692")) throw new InvalidDataException("Original body-effect version differs.");
+            if (!Equals(catalog["manifest"], "911_156995")) throw new InvalidDataException("Original body-effect version differs.");
             foreach (var effect in Arr(catalog["graphs"]).Select(Obj))
             {
                 var prefab = Resources.Load<GameObject>((string)effect["resource"]);

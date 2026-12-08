@@ -18,6 +18,8 @@
 
 战斗主角的既有挂点按[当前挂点来源](../../assets/reference/battle-animation/current-player-attachments-source-manifest.json)维护，状态容器沿用原生排序组及其层级配置。
 
+既有怪物挂点按[当前怪物挂点来源](../../assets/reference/battle-animation/current-monster-attachments-source-manifest.json)维护，3803 沿用原生排序组；身体特效加载与当前资源版本一致。
+
 既有战斗演出镜头按[当前镜头来源](../../assets/reference/battle-scenes/current-performance-camera-source-manifest.json)维护，保留场景选择、镜头参数和层级格式。
 
 既有战斗角色、怪物和场景的层级及渲染配置按[当前场景来源](../../assets/reference/battle-scenes/current-layout-source-manifest.json)维护，保留原有资源身份和配置格式。
