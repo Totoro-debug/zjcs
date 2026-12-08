@@ -1,0 +1,96 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "sources": {
+    "treasure_gacha": {
+      "constructor": "TbTreasureGachaInfo",
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "2668533331533088631",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "e524a4f58fe3b18f439f8de06277e211d665dff566e10fa083e758eb3a676412"
+    },
+    "level_number": {
+      "constructor": "TbLevelNumber",
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-5102505721400995906",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "930be69350f1d2ac93d93fd2d2356080dae03ee6c7f1f956bb88a767ca1e8150"
+    }
+  },
+  "official_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeAndCondition.cs": "1a7d5ccf8f1dcf8401e1a46aeb4596bd464f5c8774edc50adcdb4d55b111571c",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeCondition.cs": "7de24926c7cea6aae865e15c8876195bc06e198f3fee2049ec0be8da7db3da6b",
+    ".tools/source-packages/current/official-code/common-source/Common/ICondition.cs": "60fa9a7988cc1b976cef01d606f36bacd936d7879949dae145f3674ae5e749cd",
+    ".tools/source-packages/current/official-code/common-source/Common/LevelNumber.cs": "8d2aa22c4bae5bc7ab0ac33fe7a879b8353f6a54b52e20ba829570cb4f73b227",
+    ".tools/source-packages/current/official-code/common-source/Common/MapUnlockCondition.cs": "4967a1cb05b4d1029b1590501eb1fb6e0957193c9c7827626eed5368dde779f8",
+    ".tools/source-packages/current/official-code/common-source/Common/TbLevelNumber.cs": "a41e708e6e973c5755bde0879ca32492e64902be51aac2c41120e2c287c7f1cd",
+    ".tools/source-packages/current/official-code/common-source/Common/TbTreasureGachaInfo.cs": "f256c65dca796aab5ce5f5b8d1af32109d22e2bfa1bd127fe435ccbc7cbc7651",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureGachaInfo.cs": "b76a759ace70da1a852b2745e8be09d0197a916c45c855d1b764c60e0e7171e1",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "gacha_fields": [
+    "ChestGachaId",
+    "MapClassId",
+    "ChestGachaItems",
+    "Condition"
+  ],
+  "gacha_ids": [
+    11,
+    21,
+    31,
+    41,
+    42,
+    51,
+    52,
+    53,
+    61,
+    62,
+    63,
+    71,
+    72,
+    73,
+    81,
+    82,
+    83
+  ],
+  "multiplier_prefixes": {
+    "1": {
+      "selected_values": 351,
+      "source_values": 351
+    },
+    "6": {
+      "selected_values": 26,
+      "source_values": 29
+    }
+  },
+  "loader": {
+    "path": "unity/Assets/Game/Runtime/Offline/Progression/OfficialWorldExplorationCatalog.cs",
+    "sha256": "a1c4a1d9b1d17ab461bb8efbf2cda79dbec10165236b093660455c22e3568dcf"
+  },
+  "binding_tool": {
+    "path": "scripts/bind_current_exploration_gacha_inputs.py",
+    "sha256": "cbcac72ebce07320bb28008cd8d3a33bd9ae736047852aad109ec449cf1a0075"
+  },
+  "operation": "Verify only existing exploration gacha fields consumed by the runtime and existing multiplier entries; retain the mixed-source payload and compatibility identity.",
+  "output": {
+    "path": "unity/Assets/Game/Resources/World/Mainline/exploration.json",
+    "sha256": "84448ac4269c05f3ab919886dcb2f0c7051deaa2f46c7540c9199094206d2b67",
+    "meta_sha256": "6bee31cabfb586a0479d4f9167df67778edefb5f10429d4b4704b7b2d1868469"
+  }
+}
