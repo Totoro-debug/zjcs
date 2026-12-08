@@ -1,0 +1,39 @@
+{
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "binding_tool": {
+    "path": "scripts/bind_current_monster_hp_plies.py",
+    "sha256": "ed707d1a013bbe71de6f671eb86decb0d9f37513c7764f32fa470fee78e27058"
+  },
+  "formatter_sources": {
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/official-code/common-source/Common/MonsterHpPliesInfo.cs": "a39256e774b3e57210588a86190494c1b4a024176723546da607641a0bc13b14",
+    ".tools/source-packages/current/official-code/common-source/Common/TbMonsterHpPliesInfo.cs": "a176f23ec123ae14b249d0d74997bc476a41da46e34eaa6c16a075d10d80d2af",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "manifest": "911_156995",
+  "meta_sha256": {
+    "unity/Assets/Official/Combat/monster-hp-plies-source-manifest.json": "61bcc2c48ac152cf275b19d5a4cfe8290328463b372d2734e514138814e266d2",
+    "unity/Assets/Official/Combat/monster-hp-plies.json": "d0818f676df6d9497f4ba1d50ac7e80b42c708018c1d4f4381891468df57da39"
+  },
+  "operation": "Bind the existing HP layer rows to the current source; all rows and fields match.",
+  "output_sha256": "6f2f8648885099c8f840cbdc84cbe250eaf2c1fbc6f19f54091e7df635becb32",
+  "previous_sha256": "0bc7f7108590dda3790d9a4b5b2f600e2fe50c6eb364aa13ab24adb33a2383b8",
+  "previous_sidecar_sha256": "d96a295550e1e640027bf97a2458261f7c1cc105282aa6fbb29f32060e9549e2",
+  "rows": 164,
+  "source": {
+    "asset": "monster_hp_plies.g.bytes",
+    "constructor": "TbMonsterHpPliesInfo",
+    "payload_sha256": "66b6496732f115b7370bc4fa3114d76c66f552de1fa73f70c06fa59b485e342e",
+    "provenance": {
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+      "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef",
+      "bundle_size": 2634707,
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "path_id": "273476814174491785",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle"
+    }
+  }
+}
