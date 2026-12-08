@@ -10,6 +10,8 @@
 
 既有[剧情输入](../../assets/reference/official-map/current-map16-story-source-manifest.json)与[运行数据](../../assets/reference/official-map/current-map16-story-runtime-source-manifest.json)使用当前官方来源；选项文字由同版本地化表解析，原节点字段及子图连接完整保留。剧情数据格式验证不代表本图完整游玩验证。
 
+既有[交互运行数据](../../assets/reference/official-map/current-map16-interactions-source-manifest.json)沿当前官方表与模板更新，保留既有实体和快进规则范围；历史原始提取数据继续单独维护来源。
+
 ## 自定义实现
 
 - 地区时限从首次达到位阶 4 起算，保留各地区原偏移；高于位阶 4 免除该时限，绳索、等级及其他原条件保留，不使用合服加速。

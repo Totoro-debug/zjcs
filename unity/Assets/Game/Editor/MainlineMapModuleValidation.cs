@@ -18,7 +18,7 @@ namespace Zjcs.Editor
         {
             string[] battle = { "854_156383", "854_156383", "854_156383", "854_156383", "871_156598", "854_156383", "884_156692" };
             string[] story = { "854_156383", "911_156995", "854_156383", "871_156598", "871_156598", "871_156598", "911_156995" };
-            string[] interaction = { "911_156995", "911_156995", "911_156995", "911_156995", "911_156995", "911_156995", "884_156692" };
+            string[] interaction = { "911_156995", "911_156995", "911_156995", "911_156995", "911_156995", "911_156995", "911_156995" };
             for (int mapId = 10; mapId <= 16; mapId++)
             {
                 OfficialMainlineMapProfile profile = OfficialMainlineMapProfile.Get(mapId);
@@ -34,7 +34,7 @@ namespace Zjcs.Editor
                 || whaleIsland.GridBodiesResource != "World/Mainline/Visibility/Map16/bodies"
                 || whaleIsland.GridFogResource != "World/Mainline/Fog/Map16"
                 || whaleIsland.InteractionResource != "Map16/interactions"
-                || whaleIsland.InteractionManifest != "884_156692")
+                || whaleIsland.InteractionManifest != "911_156995")
                 throw new InvalidDataException("Whale Island data profile or entry readiness differs from its migrated inputs.");
             if (whaleIsland.RequiredAccessConditions.Count != 0
                 || Resources.Load<TextAsset>(whaleIsland.GridVisibilityResource) == null

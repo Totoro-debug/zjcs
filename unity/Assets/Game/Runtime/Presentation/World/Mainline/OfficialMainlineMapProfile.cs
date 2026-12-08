@@ -60,7 +60,7 @@ namespace Zjcs.Presentation.World
                     visibilityResource: "World/Mainline/Visibility/Map16/visibility",
                     bodiesResource: "World/Mainline/Visibility/Map16/bodies",
                     fogResource: "World/Mainline/Fog/Map16",
-                    interactionResource: "Map16/interactions", interactionManifest: "884_156692",
+                    interactionResource: "Map16/interactions", interactionManifest: "911_156995",
                     localChannelCount: 1, battleDataManifest: "884_156692", storyDataManifest: "911_156995")
             });
 

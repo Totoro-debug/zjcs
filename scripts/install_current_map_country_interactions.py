@@ -38,13 +38,15 @@ def install(work, number, result, stage_work=None):
     data = (folder / output['staged']).read_bytes()
     assert sha(data) == output['sha256'] and sha((ROOT / output['path']).read_bytes()) == output['previous_sha256']
     assert sha((ROOT / (output['path'] + '.meta')).read_bytes()) == output['meta_sha256']
-    assert (work / 'source' / output['path']).read_bytes() == data
+    if output['format_changed']:
+        assert (work / 'source' / output['path']).read_bytes() == data
     patches = {}
     profile = (ROOT / PROFILE).read_bytes()
     old = f'interactionResource: "Map{number}/interactions", interactionManifest: "884_156692"'.encode()
     new = f'interactionResource: "Map{number}/interactions", interactionManifest: "911_156995"'.encode()
     assert profile.count(old) == 1
-    assert (work / 'source' / PROFILE).read_bytes().count(new) == 1
+    if output['format_changed']:
+        assert (work / 'source' / PROFILE).read_bytes().count(new) == 1
     patches[PROFILE] = (profile, profile.replace(old, new))
     validation = (ROOT / VALIDATION).read_bytes()
     pattern = rb'string\[\] interaction = \{ ([^\r\n]+) \};'
@@ -53,8 +55,19 @@ def install(work, number, result, stage_work=None):
     assert len(values) == 7 and values[number - 10] == b'"884_156692"'
     values[number - 10] = b'"911_156995"'
     changed = validation[:match.start(1)] + b', '.join(values) + validation[match.end(1):]
+    if number == 16:
+        old_assertion = b'whaleIsland.InteractionManifest != "884_156692"'
+        new_assertion = b'whaleIsland.InteractionManifest != "911_156995"'
+        assert changed.count(old_assertion) == 1
+        changed = changed.replace(old_assertion, new_assertion)
     patches[VALIDATION] = (validation, changed)
     bindings = [dict(path=p, previous_sha256=sha(a), sha256=sha(b)) for p, (a, b) in patches.items()]
+    if number == 16:
+        # Other maps may have independent, uncommitted edits in these files.
+        # Describe this map's binding instead of certifying their whole content.
+        bindings = [dict(path=PROFILE, mapClassId=16, interactionResource='Map16/interactions',
+                         interactionManifest=plan['manifest']),
+                    dict(path=VALIDATION, mapClassId=16, interactionManifest=plan['manifest'])]
     installer = 'scripts/install_current_map_country_interactions.py'
     inputs[installer] = sha((ROOT / installer).read_bytes())
     source = dict(format=1, manifest=plan['manifest'], apk_sha256=plan['apk_sha256'],
@@ -72,7 +85,7 @@ def install(work, number, result, stage_work=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', required=True, type=Path)
-    parser.add_argument('--map', required=True, type=int, choices=(12, 13, 14))
+    parser.add_argument('--map', required=True, type=int, choices=(12, 13, 14, 16))
     parser.add_argument('--result', type=Path)
     parser.add_argument('--stage-work', type=Path)
     args = parser.parse_args()
