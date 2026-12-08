@@ -1035,6 +1035,7 @@ namespace Zjcs.Presentation.Home
                     npcIconLoader = new OfflineProfessionImageResourceLoader(catalog);
                 }
                 string location = OfflinePartnerNpcIconBindings.IconLocation(iconPath);
+                if (string.IsNullOrEmpty(location)) return null;
                 using var request = npcIconLoader.LoadAsset<Sprite>(location);
                 if (!request.Result) throw new InvalidOperationException("Official NPC icon is not bound: " + location);
                 return request.Result;

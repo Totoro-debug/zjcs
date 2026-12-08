@@ -138,6 +138,20 @@ public static class HomeDiningTableRuntimeValidation
     {
         ValidateOwnedProject();
         AssetDatabase.Refresh();
+        var icons = Resources.Load<Zjcs.Offline.ProfessionUI.OfflineProfessionImageCatalog>("Partners/OfficialPartnerNpcIconImages");
+        Require(icons, "The canonical original NPC image catalog is packaged");
+        foreach (var npc in OfficialPartnerAssetCatalog.LoadDefault().Rows("npc"))
+        {
+            int id = Convert.ToInt32(npc["Id"]);
+            if (id >= 11015 && id <= 11022) continue; // Confirmed closed collaboration partners.
+            string original = Convert.ToString(npc["Icon"]);
+            if (!string.IsNullOrEmpty(original)
+                && !(npc["Dialogues"] is List<object> dialogues && dialogues.Count > 0)) continue;
+            string location = OfflinePartnerNpcIconBindings.IconLocation(original);
+            Require(string.IsNullOrEmpty(original) ? location == original
+                : icons.Entries.Any(entry => entry.Path == location && entry.Asset is Sprite),
+                "The original conversation NPC icon resolves, preserving intentionally empty icons: " + id);
+        }
         Debug.Log("HOME_DININGTABLE_IMPORT_PASSED");
     }
 
@@ -772,6 +786,7 @@ public static class HomeDiningTableRuntimeValidation
         }
         Require(diagItem != null, "Unread dialogue item renders in Dialogue list");
         yield return WaitFrames(2);
+        long rewardBefore = home.ItemCount(110);
         ClickUiButton(Field<Button>(diagItem, "mButton"));
         yield return WaitFrames(6);
 
@@ -835,6 +850,27 @@ public static class HomeDiningTableRuntimeValidation
         Require(rewardIcon.GetComponentsInChildren<ItemIconAttachmentCell>(false).Any(),
             "Final dialogue reward ItemIcon mounts official GotGrayObj attachment");
         yield return Capture("12b-partner-dialogue-completed.png");
+
+        profile.Reload();
+        var savedDialogue = profile.Save.Player.CharacterProperties.NpcConversations.Records
+            .Single(record => record.DialogueId == seededDialogueId);
+        long expectedReward = savedDialogue.DialogueNodes.Skip(1)
+            .Select(node => conversations.Playback.Configuration.Get(savedDialogue.DialogueClassId, node))
+            .Sum(node => node.RewardItem != null && node.RewardItem.TryGetValue(110, out long count) ? count : 0L);
+        Require(expectedReward > 0 && home.ItemCount(110) == checked(rewardBefore + expectedReward),
+            "Native conversation input grants exactly the selected original nodes' item rewards");
+        Require(savedDialogue.DialogueStatus == PartnerConversationStatus.End
+            && savedDialogue.CurrentNode == finishedDialogue.CurrentNode,
+            "An independently reloaded profile preserves completed conversation history and status");
+        Require(profile.InventoryCount(110) == checked(rewardBefore + expectedReward),
+            "Conversation reward quantity survives an independent profile cold read");
+        int savedNodeCount = savedDialogue.DialogueNodes.Count;
+        conversations.Playback.Acknowledge(seededDialogueId, savedDialogue.CurrentNode, false);
+        profile.Reload();
+        Require(profile.InventoryCount(110) == checked(rewardBefore + expectedReward)
+            && profile.Save.Player.CharacterProperties.NpcConversations.Records
+                .Single(record => record.DialogueId == seededDialogueId).DialogueNodes.Count == savedNodeCount,
+            "Retrying the completed native acknowledgement preserves reward quantity and history exactly once");
 
         home.Hud.CloseDialog();
         yield return WaitFrames(5);

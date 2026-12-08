@@ -2,6 +2,7 @@
 param(
     [Parameter(Mandatory,ParameterSetName='Editor')][string]$ProjectPath,
     [Parameter(Mandatory,ParameterSetName='Player')][string]$Player,
+    [Parameter(ParameterSetName='Editor')][switch]$ImportOnly,
     [string]$Editor = 'D:/Tool/Unity/Editor/Unity.exe',
     [ValidateRange(1,180)][int]$TimeoutMinutes = 30,
     [switch]$KeepOutput
@@ -61,7 +62,9 @@ try {
     $log = Join-Path $work 'unity.log'
     $arguments = @('-muteAudio','-force-d3d11','-job-worker-count','2','-gc-helper-count','2','-logFile',('"'+$log+'"'))
     if ($PSCmdlet.ParameterSetName -eq 'Editor') {
-        $arguments += @('-projectPath',('"'+$project+'"'),'-executeMethod','HomeDiningTableRuntimeValidation.Run')
+        $method = if ($ImportOnly) { 'HomeDiningTableRuntimeValidation.Import' } else { 'HomeDiningTableRuntimeValidation.Run' }
+        $arguments += @('-projectPath',('"'+$project+'"'),'-executeMethod',$method)
+        if ($ImportOnly) { $arguments += @('-batchmode','-nographics','-quit') }
     } else {
         $arguments += @('-screen-fullscreen','0','-screen-width','675','-screen-height','1463',
             '--zjcs-validate-home-diningtable',('"'+$work+'"'))
@@ -74,6 +77,13 @@ try {
         if ((Get-FileHash -LiteralPath (Join-Path $project $relative) -Algorithm SHA256).Hash -ne $hashes[$relative]) {
             throw ('Validated dining-table source changed: ' + $relative)
         }
+    }
+    if ($ImportOnly) {
+        if ($state.ExitCode -ne 0 -or -not (Select-String -LiteralPath $log -SimpleMatch 'HOME_DININGTABLE_IMPORT_PASSED' -Quiet)) {
+            throw ('Dining-table import verification failed: ' + $work)
+        }
+        Write-Output ('HOME_DININGTABLE_IMPORT_PASSED: ' + $work)
+        return
     }
     $result = Get-Content -LiteralPath (Join-Path $work 'diningtable-result.json') -Raw | ConvertFrom-Json
     if ($state.ExitCode -ne 0 -or -not $result.passed) { throw ('Dining-table verification failed: ' + $result.error + ' (' + $work + ')') }

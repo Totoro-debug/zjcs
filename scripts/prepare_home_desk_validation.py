@@ -39,7 +39,7 @@ def prepare(project, work):
     prepare_tip_rules(oracle=fixture/'OriginalTreasureTips.cs')
     references = ['Zjcs.Validation.HomeCommon', 'Zjcs.Official.HomeDecorationUI', 'Launch', 'Zjcs.Editor', 'Zjcs.Presentation.Home', 'Zjcs.Presentation.World',
         'Zjcs.Offline.Progression', 'Zjcs.Offline.State', 'Zjcs.Offline.CharacterCreation', 'Zjcs.Official.TreasureCultivation',
-        'Zjcs.Offline.Home', 'Zjcs.Offline.HomeSceneInput', 'Zjcs.Offline.PartnersUI', 'Zjcs.Offline.HomeTipDots',
+        'Zjcs.Offline.Home', 'Zjcs.Offline.HomeSceneInput', 'Zjcs.Offline.PartnersUI', 'Zjcs.Offline.ProfessionUI', 'Zjcs.Offline.HomeTipDots',
         'Zjcs.Official.HomeFurniture', 'Zjcs.Official.HomeHudUI', 'Zjcs.Official.HomeUI', 'Zjcs.Official.HomeSceneInput',
         'Zjcs.Official.HomeMainUiControls', 'Zjcs.Official.HomeStoryDialog', 'Zjcs.Official.HomeTipDots',
         'Zjcs.Official.BattleSkillPlayables', 'Zjcs.Official.Partners',

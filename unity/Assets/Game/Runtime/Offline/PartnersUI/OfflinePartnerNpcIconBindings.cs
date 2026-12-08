@@ -22,8 +22,8 @@ namespace Zjcs.Offline.PartnersUI
 
         public static string IconLocation(string path)
         {
-            if (string.IsNullOrEmpty(path)) throw new ArgumentException("Original NPC icon path is empty.", nameof(path));
-            return path.StartsWith("Assets/", StringComparison.Ordinal) ? path : "Assets/Image/" + path;
+            return string.IsNullOrEmpty(path) || path.StartsWith("Assets/", StringComparison.Ordinal)
+                ? path : "Assets/Image/" + path;
         }
 
         public OfflinePartnerNpcIconBindings(OfflinePartnerNpcRuntime runtime, ITeamIconServices players, ITeamPlayerHpServices hp,
