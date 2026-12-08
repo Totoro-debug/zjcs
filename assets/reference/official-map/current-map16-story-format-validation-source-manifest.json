@@ -1,0 +1,1254 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "passed": true,
+  "operation": "Unity play-mode import of the installed seven-graph closure with production story DTOs; validate the removed option Text field through current localization, every source node and port, dialogue roles, the new disabled subgraph shady flag, and five-rope hand-in binding. This is data-format validation, not full map gameplay acceptance.",
+  "format_changed": true,
+  "result_sha256": "389934b67a2e238539441b5cd28794a6aaf519ed4dd9605096b364016bc955cb",
+  "fixture_inputs": {
+    "unity/Assets/Game/Runtime/Presentation/World/OfficialMap10RuntimeData.cs": "dd16ad1cfab72b8f432e65c57baf7d2d6608db3ad4e5d1787464c52616b46b23",
+    "scripts/fixtures/current_map16_story_validation.cs": "d81b7a2e0ef42b4e966e77fbd12cfbc8586c71ff6e3be5e5056a6416f797d82f",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineInteractionCatalog.cs": "c96114d1b45ec2780b63eac9330f9050260f1d2b2dc9288703ed6e640cfc79df",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapProfile.cs": "8ee33bbb73ce8dd9a6fc9f4239ab435b13b35a199676c84ff79ae1ca89d45ff8",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/IMainlineMapModule.cs": "5a345bcfec44417b3e8994781d05c52d5354c64c602a72263a9b50bbefccae87",
+    "unity/Assets/Game/Runtime/Official/AchievementRules/OfficialAchievementRewardRecord.cs": "d40785a81295038a1da51513e0dd6c038729e948c4c3c5f368d3420fb7c6e076",
+    "unity/Assets/Game/Runtime/Official/AchievementRules/OfficialAchievementRewards.cs": "8f15e794ffeb7e2b1502b2229f0e3681b2c1c4413b60e217de064bbd18ccc93f",
+    "unity/Assets/Game/Runtime/Official/AchievementRules/OfficialAchievementSegments.cs": "acee9f39a77f05910a52dd11542616a32a3f481dc1d134fb3a78da02e0805b71",
+    "unity/Assets/Game/Runtime/Official/BattlePlanRules/BattlePlanNames.cs": "8d0cedd7100b83ba05d3712396c5b71a206b2d104125aae976ba20d7c710e088",
+    "unity/Assets/Game/Runtime/Official/Combat/CharacterDamageUIManager.cs": "f8a47bd40726412f137e8b9a071220a4c1f4d308f6f8135c26914127c0e0662a",
+    "unity/Assets/Game/Runtime/Official/Combat/CustomDamageUITypeFilter.cs": "a8ebe53f89cbdbada2f03418af38ba32310c42169329310dedde24deea1073ef",
+    "unity/Assets/Game/Runtime/Official/Combat/EEntityMoveCause.cs": "40fb37c9a1d0d8473c6f878312cb7e17b62366fc7a15cb9919d0b4be645744ae",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleBossDamage.cs": "998d305ee763427345b067a6f4e9f86e5a10d1a5f85769a18b1bfd8bb04f3f13",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleCheckpointSerializer.cs": "9a4741edaef4421bd325d894bedb6aa09110cd03e6d952862a248f793f85fcbb",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleExecutor.AccumulatedDamage.cs": "2eba79987c313852856489266fb22b3775d9dd6ce2c1df900184770201e44f6a",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleExecutor.cs": "3711b8d1c767e465973156d9b4b9070f27c436f1bf0bebdf8124a21b8dc03bf7",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleExecutor.MissingStatusComponents.cs": "56e24dc5cf882be30cd6c2fe24b7bc69bba0f5e20866e1610b71778f93026d92",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleExecutor.Resilience.cs": "9594b03998a545f6cb228a5b143fa9d172815239534523931aca6609626139bf",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleGrid.cs": "d24b0f2b27bdc8cc711eb15f33c43d493c1193abd245b361015a2c266750f842",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleHitCollector.cs": "a9a00a38d3991113c1fa3a914f35d75e34049b45755b024b9625313cb1eff94f",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleHitComponentRuntime.cs": "6797ade446003455923e2e79503019170053128989b9b8ffba26e56982d6bb6d",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleHitExecutor.cs": "71b5cb58b8a1d63b36a2f305a4d0659466a30a1f72046bf715e292386c667350",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleImpactGate.cs": "5041f1379505d4023b33ff5c1b1962d8aee0c16d93682838d18b5574ae9692c7",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleLeaveRules.cs": "ba93474506cc88806682005e270e21ce484b98d08b8396e5f799741aa8ee33b7",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattlePetEnergyRuntime.cs": "32aee179c9c3fccc9517616459ad35503aaf09cf2fdf44325d90c8f435b91572",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattlePhaseMachine.cs": "450f2b589c074a81c3a81d6eacb602afecd2a144531e9c0445eca99688edd586",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattlePreparationRange.cs": "ea84a6e07bf8d32b5028208ae199f257a5e0228421ab8569f4c305d6c6abf8b4",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleReportBuilder.cs": "538abe4e915955cf6be7045c371c1e8e01198eb1da260a96524fb97c7ce93c6a",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleReportGrouping.cs": "65d6dcc01ded00e83a750755afc972d8678c41b981d00867a65365286203b9bb",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleReportScoreSettings.cs": "c80d0efe2cb2976d000caa609d3760a4bde721a53f5495ced845f106e1ed1d02",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleSkillCastPresentation.cs": "2b8696ab1c8637c78510a1ce2ef5dcfbbed5d572b5fea787e5421224fa8c86e4",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleSpeedSettings.cs": "173f17366721f5e6295c3b8889fe8122eeace482000c49d07a8cae4a109887dc",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleState.cs": "71bd4c7af8ce79bbe219cac6d31c702325cee43fefea7af3ca6c3a81517b2197",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleStatistics.cs": "26d5f577df0f1b1baf52c29b7aa0d7850e6c1c618f38550784c3337ea5c19de0",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleStatusDamageReduceBeforeFinalRuntime.cs": "7371c0e16d01447a6a514361cb1f410333ab3190c9f459ae13ac22d09577284b",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleStatusDamageReducePerRuntime.cs": "2c7675e4b3af3810c322156fc19d9f636cb72ef526b0530e0fe9ed97d75b8c58",
+    "unity/Assets/Game/Runtime/Official/Combat/FightBattleTargeting.cs": "bf2be13badb3a5d4c6a61b5c9c13a345cb67fad7360ced092831db9281415df5",
+    "unity/Assets/Game/Runtime/Official/Combat/FightDamageFalloff.cs": "f74be6777ef8cc3344a7b7341d27ce08f19dfaa4354644a77ce061792ade4f58",
+    "unity/Assets/Game/Runtime/Official/Combat/FightDamageFormula.cs": "2329530fe6ad31d31366758462a33653405ac991f01dc2d48c82de5fe5c687d2",
+    "unity/Assets/Game/Runtime/Official/Combat/FightDamageFormula.DamageTypes.cs": "a1529d78360a4406458305f312f19072a25236f3d0c54a3e47c304e1f454900a",
+    "unity/Assets/Game/Runtime/Official/Combat/FightDamageFormula.SkillCost.cs": "f3eb441fdf91810bcf34f2d84ebfa2160d54ab9a252ac681d6980e66fb30383c",
+    "unity/Assets/Game/Runtime/Official/Combat/FightDamageFormula.StatusDamage.cs": "7dff919c9b595391a78b962b7ab27fd355b8af5da5676d11f19b5fe63db908a5",
+    "unity/Assets/Game/Runtime/Official/Combat/FightDamageFormula.SuckHp.cs": "699eb359401706c59d0616a8214c2fe34a368e2e1a4028b34199d945d98653d2",
+    "unity/Assets/Game/Runtime/Official/Combat/FightDamageFormula.TrueDamage.cs": "7d0d1e2a5822b2f9b8890500d9879e664928325c9e264e958b390b00ed10b820",
+    "unity/Assets/Game/Runtime/Official/Combat/FightDamageSettlement.cs": "61d6aa7a3b1d617816000f3c8d47520658e0eba36ba559881af081fc7580cffd",
+    "unity/Assets/Game/Runtime/Official/Combat/FightGridTransformMath.cs": "f738c9e97a0de0c3738a31a11307c670f8b99e539a4277c41275d1583a6c3571",
+    "unity/Assets/Game/Runtime/Official/Combat/FightHitAnchor.cs": "eb371ea004dca08e501d90cdaa161e38f20f59da4de1f34b45bfa6e27f64706a",
+    "unity/Assets/Game/Runtime/Official/Combat/FightKillDamageContext.cs": "9398466ca58a0e304b953dcf6d9fb8ef26a3635d174a59bdc802204450d670fa",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.AccumulatedDamage.cs": "73f5b43620188147c81b5b0cf372cc83b02aa87b054a3e94be6cad43832409a2",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.BattleSkillProperties.cs": "18e29aa122f80638440d02ebcb09522f1422845bf6aa838532d11ddf676642b5",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.cs": "1323313a3a89826e96969fea31a7d8d653cacfdfcbcd35c7aee495c9f86064f5",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.ElementConfrontation.cs": "0f2b427fb7b794d8034bb03391b7858dc4edb2a3c4ea52283e108b7740bbd6d9",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.KillSkills.cs": "caf245b4bb97ff206d9497cef3d201a3ac468fc43779752568f0c6e8cee5117c",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.MissingComponents.cs": "1ef830de19a872ebf9712befb77a6e74afefd93dd2718532b103ab0de27d1555",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.Movement.cs": "0b3b4cad7de061356311fadbf742d16e2ab8360c53e374d8d191eab72b83ed77",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.OrdinaryMovement.cs": "5ccf2380ef282a5429f3ab657887b51d90c1484dfeff0f7941ee01e5f2cb54e0",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.PassiveRulePacks.cs": "9e53953f9140cfae6d9211db61c37c11790d4d7353b2c0182a7d28826be686a0",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.Recorded.cs": "a0d1ad15d6420cdedf5214cdd77216cda744d96b4f45cc625775f58aecd2653b",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.SharedStacks.cs": "d6a8fa376a95f052230cf4761c6fa54770a46b6c5d15820eb39431299345aa8c",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.SkillActionFilters.cs": "5bc32f1843867801a832e5d62024df68f5870354d65ea936c35cde61fd8a9204",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.SkillPropertyInput.cs": "2a90e462f6608d36179159a7a134df7868d6418829c6ca971b702f5ba21c63ee",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.SkillRulePacks.cs": "901db69477c9e67658569b9023666446f3e584035747ee98376e9e0017a5e755",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.StatusMutex.cs": "2e21c9d875f7af866d179a644835bec05c6b766d27bea0f65a90b324b01bf0ea",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.StatusParameterFields.cs": "1fa0c8c044b253560e49700346b69c70bad35e3fb77eb63d3e69681efb72e19d",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.StatusParameters.cs": "670de9013fb0a6f319182f0c3d89b02ef323a3639bc2c62e316edeaad1f7a371",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.StatusReplay.cs": "e8ddbe0a876ea2c34e5e7512b4909a3faac49b7bf3097db87faf81792f65c4aa",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.SummonProperties.cs": "ba4483fd16118fa14de1d2c75a575eaada90d9f73f19abd10155230fa5b07f53",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.VoodooDoll.cs": "1317d7453937ea2531310cd7be8b54ad60b40317afdd8514d674b3d4ba27ff00",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialGridItemRules.cs": "e275eca9d8505e7abdf5a1d4047dc75209a0336052ea50bc95a067a8e20ff46a",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialLevelPropDefaults.cs": "67d2fb2273f8bb17b776d00a229681942c26bcadf71f6e5b00952235a14c1336",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialNpcAssistanceCatalog.cs": "c650f6b4f4e5e8a949fc14666172eb6221f1a273328617006e929ff16592caf5",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialSkillItemCatalog.cs": "b080afca5f136ce4d88596e0c211a8827c94dbce63edec358cf86c3170544eb9",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOfficialVoodooGridRules.cs": "d6d46ae2791b046daa02f35671d78fb979fbd4a4ef00521c1cd43790c3555e1e",
+    "unity/Assets/Game/Runtime/Official/Combat/FightOrdinaryMovementTiming.cs": "2d265e5b9e5bf94cf4f22c07cabfe3c3c7c07e142f63db57e3dc308b601c4ab2",
+    "unity/Assets/Game/Runtime/Official/Combat/FightProcessPlayback.cs": "403e675d55508296d349e9cb8e5cc8a42f39ad48bbedb3cc3425f11a2a3b057b",
+    "unity/Assets/Game/Runtime/Official/Combat/FightRandomStream.cs": "0c8df5427076a86b433d65588c6521bad3e155cb1982f35a6e9a1e33a4c99e42",
+    "unity/Assets/Game/Runtime/Official/Combat/FightResilienceFormula.cs": "46b78d2176cff4b7c12c0026f9a8649c725d50d939b283e5b59e3cac374b7c82",
+    "unity/Assets/Game/Runtime/Official/Combat/FightSkillState.cs": "879bf9fbfb485f4f5cbb332364cf6d6c02f46d8ed5aba964de5b6f291e32babb",
+    "unity/Assets/Game/Runtime/Official/Combat/FightStageStatusCatalog.cs": "8d6364da5f7e3c7642a891db711149d7f896277e25da8919505fe551cff17c4b",
+    "unity/Assets/Game/Runtime/Official/Combat/FightStageStatusRuntime.cs": "0a4c3ac9faa7ae7629ec08eaa8422548be299c6c81f0425c4437881fae7729de",
+    "unity/Assets/Game/Runtime/Official/Combat/FightStatusAccumulatedDamageRuntime.cs": "08bcdf7a3c3c5d4a3904077a9f38a97e5d501a2ad3f1a93c8a8011d2d15eaf34",
+    "unity/Assets/Game/Runtime/Official/Combat/FightStatusApplicationRules.cs": "e27a5275237f4ed3a74bd201a9cd2ec4df695c95a992ecc3a899b1410b93397d",
+    "unity/Assets/Game/Runtime/Official/Combat/FightStatusCooldownRuntime.cs": "aec2e1600c8cf3673b442860d5707a32d1aa98d78a16468dd2beca15b8a596cc",
+    "unity/Assets/Game/Runtime/Official/Combat/FightStatusCreatorDamageBoostRuntime.cs": "50ec949a63610d02340be309a9c450bb590effceb6dcaf382f8c21ae5060a68b",
+    "unity/Assets/Game/Runtime/Official/Combat/FightStatusLifecycle.cs": "13b05d2c86cd55a65f95c91d498a50e6adf7b16e963a49765abac5359053009f",
+    "unity/Assets/Game/Runtime/Official/Combat/FightStatusLogicRuntime.cs": "7d0e731748ac4ce079efbcc3ebe9249437cd7763bf09861d43891637278b1b03",
+    "unity/Assets/Game/Runtime/Official/Combat/FightStatusPropertyRuntime.cs": "58fc7795dcccca1a30b8e3598b2e29a6d730ceac8fd812802e81b356b1b42f49",
+    "unity/Assets/Game/Runtime/Official/Combat/FightStatusPropertyRuntime.Initialization.cs": "7ff3a2d2abf96a4ae3b0ccf2a442b56d478993f883a89dc548769b535bd5a7dc",
+    "unity/Assets/Game/Runtime/Official/Combat/FightStatusSharedStacks.cs": "207c9a9eb5db3a3f337ace3b81d2ab5011b67dc7472ea62e48081bf16faec237",
+    "unity/Assets/Game/Runtime/Official/Combat/FightStatusSkillDamageMark.cs": "d804b62c01c26c23dbafd6129a75c30e11cf3a5258f00813576de33a128ac2a4",
+    "unity/Assets/Game/Runtime/Official/Combat/FightStatusTriggerRuntime.cs": "e44f540f9e619c16cd9341d80404b593748b2f3049a54db1ee9bc4cdf3c3e2ec",
+    "unity/Assets/Game/Runtime/Official/Combat/FightStatusTriggerRuntime.KillSkills.cs": "75ee41b5e1f9806643b8e6cb9687947897f38d10036989f8175cda8f212cd4e9",
+    "unity/Assets/Game/Runtime/Official/Combat/FightStatusTriggerRuntime.StackCount.cs": "e023fe23935f17631e1dd0606aaad57d252a7d76009fd24660b895a50555b546",
+    "unity/Assets/Game/Runtime/Official/Combat/FightTurnQueue.cs": "997314b4143e400218872188f72dac55874035f3521c8cb6c7dc3edfd799e296",
+    "unity/Assets/Game/Runtime/Official/Cooking/OfficialCookingEffects.cs": "072422e73171cba7bb910abf0c49cd42b14037f21ae4a118beaf3055eded8104",
+    "unity/Assets/Game/Runtime/Official/Cooking/OfficialCookingQueries.cs": "f3b624e742015d0ee368eef1f84c387d0db34f911c0751334415be6f6fb7deb3",
+    "unity/Assets/Game/Runtime/Official/HomeAutoIncrease/AutoIncreaseItemHangUpRewardHandler.cs": "7eae56801e0ca924bd3e3582b0f02352f03af7a8ad02dc6653fc4e5362fae591",
+    "unity/Assets/Game/Runtime/Official/HomeAutoIncrease/AutoIncreaseItemPropUtils.cs": "830987f4a1a7a8c248bb0707c3d3c680691a21c65b2bc584af94da42d49d1768",
+    "unity/Assets/Game/Runtime/Official/HomeAutoIncrease/AutoIncreaseItemUtils.cs": "2240d34bfb7f1aa4210bdd6a9dd5510409154609c1a5eb1cdb6708959988f0a4",
+    "unity/Assets/Game/Runtime/Official/HomeAutoIncrease/Formula.cs": "b099be2ccc89f756f605fa08841025ca1973a854cefac65d43f23b6b8185b92e",
+    "unity/Assets/Game/Runtime/Official/HomeAutoIncrease/HomeAutoIncreaseClock.cs": "b0ce2a160258719b657a49f09fce8b0beb961da9ec2ef06b315aa65755a566e8",
+    "unity/Assets/Game/Runtime/Official/HomeAutoIncrease/HomeAutoIncreaseItem.cs": "106cc361cc299a5270f9ef285fb11f39254ee38d8c09ee94443e14eedb9eb990",
+    "unity/Assets/Game/Runtime/Official/HomeAutoIncrease/ItemParamAutoIncrease.cs": "e6f791588f08769153a1d87b2a02ca44f83f6acfd9714c376284011aa05763a9",
+    "unity/Assets/Game/Runtime/Official/HomeAutoIncrease/MathUtils.cs": "42c5efc4833f2200c5365e058e1fe70c179156bf740fdbb89dfe65490aa57e91",
+    "unity/Assets/Game/Runtime/Official/HomeAutoIncrease/SegmentedIncreaseData.cs": "1c383d900d59de9bf2661ae7e97b44f07edbc9a4e183c255d27012303314887d",
+    "unity/Assets/Game/Runtime/Official/HomeAutoIncrease/TimeUtils.cs": "b2613cd56c381438bd0b624c09084329c000c48e0735074a560da967f2906bd7",
+    "unity/Assets/Game/Runtime/Official/HomeExperienceRules/AstrologicalSeasonConfig.cs": "e958a54913b5ea521c5a8aaee273ed428010215ed801ccf27666fd6bf627e108",
+    "unity/Assets/Game/Runtime/Official/HomeExperienceRules/AstrologicalSeasonConfigParser.cs": "74b4dbb15205ac5d0023a25656d4173c98725280b454f46dbe9241bd704f4a0d",
+    "unity/Assets/Game/Runtime/Official/HomeExperienceRules/EnumExt.cs": "a820924c150ce407dc7748a258327d0afa4b992b45e287c6c222c4ef757a77f8",
+    "unity/Assets/Game/Runtime/Official/HomeExperienceRules/HomeExperiencePlayer.cs": "9d5ed03640a2e3e80c7f4845a5b651768abae863138fed1e22ff060d267defa2",
+    "unity/Assets/Game/Runtime/Official/HomeExperienceRules/LevelBlessInfo.cs": "5e333b01e4de7a2378a376e7c5c24229e0e161dd547dfa512dcc4d1ee5346221",
+    "unity/Assets/Game/Runtime/Official/HomeExperienceRules/LevelBlessInfoParser.cs": "64e959f4865c621cd710aca0a1668b20e1538a945505064ef0c53362235c4971",
+    "unity/Assets/Game/Runtime/Official/HomeExperienceRules/LevelExp.cs": "ce1eded1b1a4a1817fa94f0ad4cbf325d738fb3b1cc68a44cec36b80aa9db0ec",
+    "unity/Assets/Game/Runtime/Official/HomeExperienceRules/LevelExpParser.cs": "f6b6df8530b5d2ad9e4e5e94b49a01b6bd4fc06fdb8d5a005825983d8dae78a7",
+    "unity/Assets/Game/Runtime/Official/HomeExperienceRules/PlayerBlessLevelUtils.cs": "74c297a85e802e9420a16f2809cb722b27488bae15aaf85f1ebf5aad1426d7e3",
+    "unity/Assets/Game/Runtime/Official/HomeExperienceRules/Rank.cs": "0e6a746fc6fabb1b13fcade7d2cfb3cd3e2bf1184c965e6acd177c6a54ec2cd7",
+    "unity/Assets/Game/Runtime/Official/HomeExperienceRules/SubRank.cs": "65db5f039d3c4ca6eb641d70ce47e0d201e187423d4913770407d567c8c53b80",
+    "unity/Assets/Game/Runtime/Official/HomeExperienceRules/SystemLevelLimitInfo.cs": "ea5a4b4a6384200c3ce2f6636b552a26d54186370d58cb28e3f31d65c6298bd3",
+    "unity/Assets/Game/Runtime/Official/HomeExperienceRules/SystemLevelLimitInfoParser.cs": "c730eda72dd5029ad120f73c845287b7e40efa6b9dee466fb1e2bf12f69fee58",
+    "unity/Assets/Game/Runtime/Official/HomeNoBlessRules/EquipResonanceInfo.cs": "cfe93edf5bb89f16009f4588c48065dc92fde2a22dc26b074afd6a069d3c68ad",
+    "unity/Assets/Game/Runtime/Official/HomeNoBlessRules/EquipResonanceInfoParser.cs": "54d6b6716a597d07719e2125e7847db6d3fd0ba11d8665f59d18bcb2548af0d4",
+    "unity/Assets/Game/Runtime/Official/HomeNoBlessRules/INoBlessPlayerInput.cs": "d53f1fa07289cb91d0888f7992d79bcf85244e786787a96dcb2abd1de8053fc1",
+    "unity/Assets/Game/Runtime/Official/HomeNoBlessRules/NoBlessPlayerInfoProvider.cs": "5d9ba6a45e9b977ac5decb793eb2c79faa71174ac9de3231753fc8711e017425",
+    "unity/Assets/Game/Runtime/Official/HomeNoBlessRules/SystemLevelLimitInfo.cs": "9d58a8f6fde078db230ea4006313c09af47f4ac7883d949f7b5c50eb23f3b4b4",
+    "unity/Assets/Game/Runtime/Official/HomeNoBlessRules/SystemLevelLimitInfoParser.cs": "7431ae3025a2a5f657cd903a1f353869c8e0dabb47e174c187da4ffa0bec65ce",
+    "unity/Assets/Game/Runtime/Official/HomePlayerStatusRules/EStatusSourceType.cs": "626d9ff4179652c57e4badb8355574a196fd8b206c7472d9b717faa8413b4f8f",
+    "unity/Assets/Game/Runtime/Official/HomePlayerStatusRules/PlayerStatusEffectData.cs": "d37424b460cfd7ef6cfb8d1d1d92139a791a38345685dc5c6a44196bfe049126",
+    "unity/Assets/Game/Runtime/Official/HomePlayerStatusRules/PlayerStatusEffectDataWrap.cs": "8fe3166c5b3987358288181769a16d95479f15053370fcdc7969863c161ef725",
+    "unity/Assets/Game/Runtime/Official/HomePlayerStatusRules/PlayerStatusEffectManager.cs": "f811219db8c6a3f98c716148b6f4d42f5b9f310487739d0e6de01dab154d4694",
+    "unity/Assets/Game/Runtime/Official/HomePlayerStatusRules/StatusEffectIconType.cs": "30554874a3c9a6b28e6c80dcf95e40ec04cd6d8054d99c31adff3b87b1deb505",
+    "unity/Assets/Game/Runtime/Official/HomePlayerStatusRules/StatusEffectInfo.cs": "2a8b410357e930589cbffec3d86fc9429f3572fcfe75a6c7363bd1a46c60d9d1",
+    "unity/Assets/Game/Runtime/Official/ItemMerge/ItemMergeServices.cs": "31d25b7b03ce1492a46e44049ed1ccc3f5235992956b5b254b84b3dbe4f47a41",
+    "unity/Assets/Game/Runtime/Official/ItemMerge/OfficialItemMergeRules.cs": "c8c6aa4a7531114e4e8e9e4e9aefd3df469b86e3f1ddab8cb6602b49f6bf6efe",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ArenaSeasonAwardSlot.cs": "cebc272e13d8774a750d0d7c2dcd3ccd4999e27525eef5e209b38256b8caf923",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ArenaSeasonLimitedTreasureInfoParser.cs": "78906dc10bd68782efcda02c56038908e20cd62a0d6b4dc67bf2c58ec5e8e609",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceArenaSeasonLimitedTreasureHandler.cs": "ba47c16be2fee427eac93f78e971b6c3a5f7cc3bf075c4296ff8551c3315b5e0",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceBlockData.cs": "90a26829c4a5535e6bdb6f71f79ad31a9e9f305a890c8dc4c27d98bd984bd1a9",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceChestGachaHandler.cs": "a9b43807eea612d5bd243a6fb80d66a319ea249ecfb3a11caa5bdca49d3da9ae",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceConditionDataType.cs": "0e5f190a3c064c4190a54ee9fba90c97144e6ed1837c9df5284149e2e520191c",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceData.cs": "765bc62a26b0d5f314a0c4be82c85b7c6f406331b764b21e2f2f698e2813d353",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceDelegateTaskHandler.cs": "a13bade33fb3f2b85d9bf3ae59a8341db75ce2c7299dc8a4e21f23717f7f29ed",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceElementChestGachaHandler.cs": "0cd3f58347c84be3911e452194d28dbf95f3900e2a17fcc34d783a40156b88c9",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceFantasyLadderHandler.cs": "77e617eb5ba41f6c757ca313b2cc93f6ea5e5def249dde441cff8d7858784f83",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceFunctionType.cs": "7ef4a6231322326fd23d4f1e1b00adf08da3e95d1e6834b308bc8691a91fbb4d",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceFurnitureHangUpHandler.cs": "673c43f6183aa2fea47b74ec7e916c7ae8c8bc773299e5ed8e0f3aae1283cfda",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceHandler.cs": "a9e1c5da17a11e796c714bbcb1efe29f454d77ad8f6f2143f766c5501ff74fb3",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceItemMergeHandler.cs": "20bf53767b5798a791bb47e571a5d275220eec8e975da46c88ab7543c8acdb33",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceLimitCode.cs": "c543274e1ef909188d48de0f7ebc46e9a2b0c0bdeecbbe571fdf45a9b5e4be53",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceMapQueries.cs": "913a79ee2695e9e319938ad2c91903011d45c0e086370e4de1b32586a10db1c8",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceMapRegionStatus.cs": "7ffd7f5e77265dac5b570c02523a069eff8ca6e36cf6b9fedb00141995709013",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceMapResourceHandler.cs": "4658438ab6cc34c7206286e68394a5d4328513be7fe4068f1c4834db63818895",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceMaterialDungeonType.cs": "43a134024dd30979353a86e4d66b74c53028845dc2a27a0a098d1d11f9e6445a",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceNavigateHandler.cs": "da21b1bd79a49aeba37ad5bc0669fdb8a58110e8ec725a2fc6efed204ed78f51",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceNormalMaterialHandler.cs": "97a965aa386664653637b155dcec5590297a23134a7f0c8b6f4059e866009da4",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceOrdinaryPorts.cs": "d2022e83ca12acb91604a797c12d3837a35742747bbfa92249582e3022aa9c68",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourcePreciousChestGachaHandler.cs": "4f361ef121a1c06d476b7d12e9abbb40c1a3087005665a498ad7e1b298a6f53a",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceQuickBuyHandler.cs": "c9469ae98330229571ae52cf10a11d371e04839f33b3f5c76f50ef6b0628a8cd",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceRewardPorts.cs": "e1651c4dd13c94e7c750173b039b7d315ee4a3821b8439308aa5bd18a030162f",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceRewardProbabilities.cs": "7194a4d3b757d66c24055b2f61cd14b8c67e77b06dd43773b3f61a2c7b6ebce5",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceRulePorts.cs": "afd5533d5a85b777e0eaf8ee5540dbdeb24f9b8263cefdc03802c6759bdd0af8",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceType.cs": "a150511cbcc8e4f502df9de2f05bfdbf47a7bd0b4ab46b7cfc639a5346bcaf0d",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceWorldExploreTreasureHandler.cs": "f1ddd736a10cf82aec3861855574f25a4776f6a0b9fd6d4df33aafe1d415664d",
+    "unity/Assets/Game/Runtime/Official/Partners/NpcGiftRules.cs": "879827f31cca059fdc95b15682bc957579d8416cfbb6b9efd24e60f38320b7c8",
+    "unity/Assets/Game/Runtime/Official/Partners/NpcRosterRules.cs": "1cb9ff62f8b3dcf64ef36a0e7315c57fde1689356063b6f7675e7c73be582a18",
+    "unity/Assets/Game/Runtime/Official/Partners/PartnerConditionHandler.cs": "439baa6d5b952623dac4951938bb861244f2d4500c9ed71aa259de287041f453",
+    "unity/Assets/Game/Runtime/Official/Partners/PartnerConditionRules.cs": "b60dbfbfac661fd48cf92a8fc07ad72f7d5fccb6520a1b9151c4efeccc0aaedb",
+    "unity/Assets/Game/Runtime/Official/Partners/PartnerConversationConditionRules.cs": "e75187ce4b2f842c61fa867c911760cf380b0f4afdb4f825fd7db33673c74883",
+    "unity/Assets/Game/Runtime/Official/Partners/PartnerConversationDayLimitRules.cs": "31dd3172a158a824e509cb17f9c9122aba9180239b01edc76f2389d898994255",
+    "unity/Assets/Game/Runtime/Official/Partners/PartnerConversationRules.cs": "529bb58790eea8e8e0fd664a12a4c21dfa30c1ae36ccccb3798050f9388cbd88",
+    "unity/Assets/Game/Runtime/Official/Partners/PartnerFriendshipAchievementRules.cs": "1cd28645c3e6e13ce7157b728945944c3845d4cea56527c0545f16ca5abe14b5",
+    "unity/Assets/Game/Runtime/Official/Partners/PartnerProfileRules.cs": "c96c6d20c0bb695c45ef4feb684c6a2f537d144865b2fa1fd57b2b26b2c5a6f8",
+    "unity/Assets/Game/Runtime/Official/Partners/PartnerTalentRules.cs": "b5b49bd506e621e7e1e07d47c5306ac27f465453ffd27ba46fda85f88f464bcd",
+    "unity/Assets/Game/Runtime/Official/PlayerHealth/PlayerHealthRules.cs": "dbb0eb4dbd616ba94186daf99fdc3463c82ccee1f84862b3d180423b781486a7",
+    "unity/Assets/Game/Runtime/Official/SkillRules/CJK.cs": "445d6d8f5528b5572adf35fd3e636110b74dda3ba8307c562c9c71db7081a3e9",
+    "unity/Assets/Game/Runtime/Official/SkillRules/OfficialSkillPlanName.cs": "09aad59590e80e5786bac67ce33a151511295ef59122766d268fc15b99cc1c1b",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/OfficialTreasureBatchResponses.cs": "2b9637577f80e1856c22a7257a51076de9abe17e528671b5be90efb0514662f2",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/OfficialTreasureCultivationRules.cs": "cc880dbf40aa9eec8e5f6a71ae70efce50a11ce1a971f6daf0003ad4d7cf8983",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/OfficialTreasureDescriptions.cs": "9115b2ad180017634121735736bfd2748eb4190271c6eda30a9aa221b281422a",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/OfficialTreasurePlans.cs": "3bb42e2fe591ba31d0717ade614631617f3e58767666298c1caf62a487f1b422",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/OfficialTreasureProperties.cs": "bc588c3c5c496a6a0d22c19a74de06fa993b33f3d38e34151b7203c1f3d55c82",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/OfficialTreasureSlotLevels.cs": "aa09da79f0346993cd2bc66f010f9d4882348b0d0e264b6de2330afef81800cf",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/OfficialTreasureSlots.cs": "607ffd39f7d39440ee97468a52f54b72f0f92b4a7a4913092f72bcfdd480283d",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/OfficialTreasureStateTransitions.cs": "d2ffd56835b43dc8e37fd5b047df860ecec4e9f293ba22e72de400b0b6bbafe0",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/OfficialTreasureTaskQueries.cs": "0c810fbeb45ee8942fc6dab98e48e1899f23285b56f09cbeedadfcb129a8bc5a",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/OfficialTreasureTipRules.cs": "b613b5ccd838a8e022b24456a0797610a2d9caf19f416522cb98e68ffecd7dbb",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/TreasureBatchServices.cs": "f26d1922739038e817a6cd1ce88c8e38471f4c863f9588fbf94a675d8d437282",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/TreasureCultivationServices.cs": "c962db0d1c8ac4b10961d7449fddcd91674886d77dff3e3d7695077265fc5b94",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/TreasureOperationType.cs": "d19747fd5463c9889963db3ec7773b8d46dcc5fd784f92934c99abaf859b1a26",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/TreasureTipPorts.cs": "aef407453e97bdfae23f751402e1cd798786ec7a54f74f55f5c8b3a5aceaaf53",
+    "unity/Assets/Game/Runtime/Official/World/OfficialMapDefinition.cs": "a4a412bcc47a0ef9ad21cce523cea6dfa6ca70a9beeeb41a743a2e9a1feb3725",
+    "unity/Assets/Game/Runtime/Official/World/OfficialStageStateInfo.cs": "554eb243127cdaff4de33f5d68397b280e49024f93e2b4cecec3710f982f8ec8",
+    "unity/Assets/Game/Runtime/Official/World/WorldStageInteractionOperation.cs": "d7904246c3c3847f819e097a4688cbf7b74874150916d2e747b20f2fa4e9c1a3",
+    "unity/Assets/Game/Runtime/Official/World/SelectedMapConfiguration/SelectedMapConfiguration.cs": "b65dba8266ff6ccfb4d08f3e0c50b8b421530560afba38033eb7f3f69739680a",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleDamageSharingRuntime.cs": "8e90568519b1b0b109fe54032ca7e6d1d3eff78836f65e9a88c17d6201fb115c",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.AttachedSkills.cs": "8bc073ab55fe78dcb47bc777e4e55e973b9134c16d4bb0400d85a7657854b88c",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.AutoStartSkills.cs": "060e620c00fa5420ceff8bdf425bedf0669eaa4a7bb791efb7fbaaa0c17ded29",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.Combo.cs": "8cf05f030582cef76c5005ac68aae9f6d58799807dccfb848f23028a01111755",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.ConditionalHitProperties.cs": "5ebd8c366fcad49089c7cb36266e6ef4bf90219b233710ec4a3d82ac9dc7d909",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.CureReduce.cs": "f7f276c5383f37f822a1c798ed5bb46a6966145ab6989dcac798e558e5d6bd33",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.DamageSharing.cs": "3739c24c4bc8f44cf458401228833ddcd848150d11aa78240a41dfee0c134244",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.DeathForbidden.cs": "c265410c010a01e1fb659fe8d2d5a4da3d8736d8a42f85fca1f43b9e59086ce5",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.ElementHarmony.cs": "16804d4e1abb1222aacced86988aa0393061f78d1e0594b1eb99f015cbf7a73a",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.ExistingStatusTriggers.cs": "05d290fcf4fd319c59fe3d89789bbda519ec0acbf3d1eecb6693eeb9d912ef08",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.ExtraSkillChain.cs": "2e55c2e8d372db0cd1007bce0adfa9612f6364b99f1cc614e5a5031987446fab",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.GlobalRoundStatuses.cs": "237895c4614602d97022534868ffad7e2c583b3766f1646ce982b66264ec3f2e",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.GridItems.cs": "8a2134048ac7b0367578b6c86bcb1a275686325cf9b8d6a6d835ac30f58fd75a",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.GridViewEvents.cs": "616a80e106c46602d0c0bf4d55bf4d6b1458481536e3626780c1e1389521ba21",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.Hemophagia.cs": "00fc0dc25814b1a8fc60186a58d0ca9b185dace82b869cf3f83a4dd90c783430",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.HitPatterns.cs": "018a7795d7535be1367430343a4b3514c0bfcedf9a42c624c06d398753c64c43",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.HpIncrease.cs": "36dc7f5c40b94b5ad3edcb975c0a3e45dd5c27dd3986825da374f6ea84d46e42",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.HpStartup.cs": "c34537cf7a6f8637a1aed7d8bed468e17862d61d7ebb04d5e8b023675a5dc6b7",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.ImmediateRoundInterval.cs": "8bece1a64ef6be8ddfab6458cb75297ec82fb5709e8259a6571e3b2c25bdfae9",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.Indomitable.cs": "1f8fb4cbb3ddcc121829065f7839b333b418a14c85c1495fb2585dbb900aae7e",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.Knockback.cs": "74dfd53644e39708e68cf57acf6d387a8a468360d1315362c9d8db7522ec7960",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.LightningDash.cs": "465091f0bef195d681a81474f314ab328d63d38e3543aef749524d2818f10fca",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.PetEntities.cs": "563089736d0055b4d9b6fe06f23ddd4cf0ff47db61079fa90e004a22764e68ae",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.PetSupport.cs": "4a3a1d75080d7d4cac2a27028259dc0ebde594ccdba3f94699705ee3c8546ed0",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.PortableFlameMovement.cs": "a6dbad711196da205ff921ed53c2f044793b1a92a091147387062bd53ffa34aa",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.Replay.cs": "ff735707949e9f49189d788735af34381c0aec4aab2fa4b2b2baf5d8c672ea92",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.RoleRemoval.cs": "1b258c34054675a1708d304e802228a035affa0e4161b24624aee9db963b3a09",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.RoundBeforeEnd.cs": "f2fe862370a9e01bf5193e7ad5f2126308fbdd6878bff2a2161a274b3df304cf",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.RoundCheckSkills.cs": "c2dc18a1764d1090ad0a31f69178a60e4fdcb587d58cff1678d330cf8920809b",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.RoundEnd.cs": "26e192bfcf88ab8027ed7edff61fef9dccef29a6856f47164727b568addf6448",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.RoundStartup.cs": "6f71225acf6c2e71c095c0bbe079fd602761e1aed85901f58c2824fdd070262c",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.ScheduledSkills.cs": "849dc9014a9992013e08a5519549702932696557bdf40c2e936272100ab75bd9",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.ShieldAttack.cs": "dc25d76e19b8af7c10a6ec3231c6b4850cdd033ef673327c01862baeb2b54f43",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.SkillAvailability.cs": "d13c8cdd13c38e014770e05f78d58232854e9ce3646373a4dfab270ecc8f7a57",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.SkillCasts.cs": "c19cf733982e33f0fa82c907183421a16b3193664eea556c9bd7c6689dedd5d7",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.SkillLogic.cs": "89b36c1847ff1601489958e2d9976efc81e28260fe52feb63d1af638fbed36ad",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.StackCount.cs": "2096860e9e995dd9270a00ce6c88a34ed6a80fbbd8f3abada713e41f7775bba8",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.StatusActionEvents.cs": "94f38d968dda5c0243fb2d4d4cec7830c21d5317948a1ccec4c37e96cac3c913",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.StatusEndActions.cs": "1a2f8926de8615cceb66b4a40e9747fd1a7725a8a19132fcec613e6c22d3c468",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.StatusOnly.cs": "88ec4fb103b293668523b8ff873d17e78b3f37d793ecdefa50344cd6ed587028",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.StatusReactions.cs": "4350edf8f0b3940333987ef82bce50a61b90fe0a36437fd0b63067f0a65a82ba",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.StatusSeconds.cs": "156899d96aa09d06228e23627740ea29c380adca1b684d6a643293d61b631170",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.StatusStart.cs": "d3ff225569db30e9f0e05d78a50226b4720a789fb996073a9d65ee9a3f424d01",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.StatusStartup.cs": "d6c7d1891207cfcf92eab4b3196decec01f2a85425338d1b22e14db9ea3571f7",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.StatusViewEvents.cs": "bd576d5f74406f14f3aad2e4e9c93d0624eb40adebd17c0a8da7651b30ac0536",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.TurnSpeed.cs": "119f96e83a5563c684adc687cc9c3399d26d09d1a27996d8ae13823966f216be",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.UniqueEffects.cs": "1b891942f653c75572a4e0685381aefe709f671a7e59bc125cfa02be9195bc70",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.UnitEndEvents.cs": "820778185ff9f73a2c24e5ff84058d7efb1d0df1c16dbe2512038867ce95aa2b",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.UnitLifeEvents.cs": "8a8323af00ecc959971af5b4676387837c920a4255808bde7f0f539bbd360649",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.VoodooDoll.cs": "7bf4de5fa6c05d5f844daf54fba4e5c42ba1ab427381634b1c0f6f7fdc80983e",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleGridViewEvent.cs": "7d9eb6acf9aff9e28bc5babc69da50cf8975f1eea21a795b87865094554da8c9",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleHitExecutor.DamageTypes.cs": "0705237ee460d00c8790f63b5686becaaa7958445bc24a6298aef51b325c852b",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleHitExecutor.Indomitable.cs": "6bec7d9d3796e562c4cdb6f836cf063b97ee7a44835bc352062713385fa3dcd4",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleHitExecutor.Knockback.cs": "6e5b2566dbb62ded06907593727170df766df22a90a45bab5ff1584a72d3371c",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleHitPatterns.cs": "7ca24675a62ce534282a9f236ce04f3cb262ab88ff1a4f2d8df690194eff52e9",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleHitSelectionSnapshot.cs": "61856463bbec855493ebf63072cbac1fddc491a226fa24ee9094f0d793f0287b",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleHitTiming.cs": "c05fec30f534f4f26964f00e5f557c76838ff485461a4383a343d3a384d8a7aa",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleHitTiming.StatusStack.cs": "2c27f52aeb5382e8ae96d03bdeed579e4f2587b150c9ae4153339dd907cf0028",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleImpactLatch.cs": "34a54f20e86791139d75c71bb331f61b0c885634f909501ee3abd6347b0e8d3e",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleIsolatedStep.cs": "b3a91ea6f5d11581da7f076111ef072b109c08a4065a1452fa8b091e328f7d47",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleLiveHealthProjection.cs": "d6d5ff6d96075f1bd8a6562ba832bace931c1e86e446c3dd1d747536df7bfbe6",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattlePreparationPositions.cs": "3434b4e73486d104fdc925cc3888cb82148ca0579279d751b1ade03e6ac43c16",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleResultRules.cs": "a479231bb1dbce13cccae07e02f948796b2bb80a4fa5eca01eff018d74c7dc65",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleStatusCureReduceState.cs": "f2d239fd198c2023eda4fe3dcfcbecfb90e76d09093e5bb08ed792732d093793",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleStatusReplayState.cs": "cb5f888f42b8305f1c5592f498d993775012a4b6912ff7ee0f0d78ad2a41a05c",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleStatusSeconds.cs": "6a74e0cc58766ce33ac29276b87540fa3f6a8fafae9caf4d2322467906ec4578",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleStatusViewEvent.cs": "8fe2dc63eb2275c7a8af73e2379cf5c539f7bd1c1ca7117da99a8a5b05fe0646",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleTargeting.Fear.cs": "d0ac57f3c38f2b18db02c7726077dd2484e2c2f58480e6980fb98979e9dadb2f",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleTargeting.Invisible.cs": "610c8a7002027bca576e6591de44fe96e02c6f820e03737d4fd05810052eb663",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleTargeting.Jump.cs": "276caca9d34917e387553517f2fde80472466c9714b5588f1d27afeacadf248c",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightBattleTargeting.Movement.cs": "651e925c4c3f7fcc71252eae4926105eac93dd3364ca9d93cd5750009734d5fb",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightConditionalApplyProperties.cs": "c8f15ef60cea54dc9b48363c52f084b2cfb5cd0159b97e8337f7be9a42c3ae68",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightConditionalHitProperties.cs": "e8d1eaed22d61a04551b94bced918e1cb1d3c82b3dff7963e1b7efc0ee2ce1f3",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightDamageFalloffRules.cs": "54cd863c79b0c6b208c5b397e6d632c1bf384a77c66d6bffa9f539d1042d9057",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightDamageStatusValueLimit.cs": "b86fb6f97703ba2df837275e338afad5bb951207e899e302229039f8c3de24cd",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightDamageTestRules.cs": "ebc904a4144cf8f1526e0420beecb3e618b9b32818c11d5948a3f7601b118e38",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightGridItemRuntime.cs": "b502f8497edad6f82d70ccb89c45f64212f37531dcbca99adb4fb187e274087b",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightHealingStackReduction.cs": "4c507143edad3b30a9db3655175e5885784a9c10d7855853057bab253fb12630",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightHitChainExecution.cs": "f86887d370bcbbd1fb4a5287c5ea0f8497c00970ad4f62da040524901dfbe9b1",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightHitChainExecution.CustomTargets.cs": "2310edafcece8c47ff59d4aac2c1409fadc4efa5c5f725079bbf41415ca17143",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightHitMovementRules.cs": "e26b0ed646827ec2f29c9762a4536309e3ca0bbf45d15f3831e22b03ab9e965f",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightHitTargetSelectors.cs": "b3ab42250bba8d12543af5c824d6d1a44a45e35965b8479f0df8805a679a51b3",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightKnockbackCollision.cs": "4ae5f3601752cf6ebdc39c6cd901930f4e5e7f6ab7b7e28ba91416698218950d",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightOfficialCombatCatalog.CureReduce.cs": "3d79ee99c859b1f8789e8efea48bdfd74274267ff8651b30617230db383670ba",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightOfficialCombatCatalog.Disperse.cs": "d363f1a0074957820575c80326a79a82ffed3185d2986b1c7e12f78962d04219",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightOfficialCombatCatalog.Knockback.cs": "bc9788a754b819a0da2688fb252975f36f92345c89fbe7f869150145210dd4d5",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightOfficialCombatCatalog.LifeReduction.cs": "3c9f68230d8ad316a46c3cdb66c298c10487d48da10af004d39c0c655954f1cb",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightOfficialCombatCatalog.ReportParents.cs": "f2dcbba56e273f8ef1315b0e25efe569c52f47e0fc57ebd141f0d6c05a24b06b",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightPortableFlameRules.cs": "adca8221874d281bb5f7e50e2988817663315e86f1c1f62049cb97dff9686c55",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightReturnStrikeStatus.cs": "cab65a0c1f4419897f5cbb82caf9d42827a5ebe1acc885e167b814ed68f0cb92",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightSkillCastModule.cs": "62f1da40f4870d95a8f5a0421c7f434a6f94a87a347cdd27c9cd248b5908d081",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightSkillHitPolicy.cs": "d77ae3994bfe753756b4bef0b59d486312442354fc244cc07ceba26b20b2e425",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightSkillJumpPolicy.cs": "1b58f35914fc4ae08ce27feeec3c987e93ce196f6bd844922af616a141ec0171",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightSkillLogicRuntime.ChildSkills.cs": "50fa85d38cb865bd78c9029fe913a38ab918366489a58a5f5b1be4adee12f028",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightSkillLogicRuntime.ConditionalScales.cs": "0aed6b10152ceb13aec87bc312e4dc874ebf374b7db7cc6c4b2e3439a8df5023",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightSkillLogicRuntime.cs": "262c8cd5e98a89ccf4614865dc1269d255d96fdabb69f7aa351c15d9e5e3e942",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightSkillLogicRuntime.DamageScales.cs": "1ebb1b7dca275ef7ad2f8d8999106c3a626e5bdc10b77bde9f68af08b2ef4a9e",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightSkillLogicRuntime.HitFinish.cs": "fed14ad0981fc2c893d4a1db1476d8f349523aa8f3b78747975a3fab2f07f988",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightSkillLogicRuntime.LowestHp.cs": "c427ac09e397789030c9df7bfc078345d6777ff1f7f7890e91b4fc7050768859",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightSkillLogicRuntime.MasterRecovery.cs": "36bc0f562adb098c0bea9aed59da070b3362d0eb614bb7fad814f948f1293d66",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightSkillLogicRuntime.StatusEffects.cs": "88dc60da130fd3023de3bfaf798ff877f3d0e6cf98863a40bb88452c9a3f21fe",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightSkillStartStatuses.cs": "79db7c9dbd81ba8b9cbc3616c0d7ae24c64900ce95b100b476a12d1b2dd3013a",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightSkillTriggerPolicy.cs": "2bd8efe4b956ba3858f22656ea4df6349497c0112a982d64a790fd9e01f28bbc",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusApplyCondition.cs": "d2a6a8b9359776f8a1d33261d18eb600311dc42284911c127272c8a0a40fc36e",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusDarkHit.cs": "fa8e8512cd26238feef8b3c1a91123952e48874bc898fe6063e3ecf2e9e86f9b",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusHitCustomCure.cs": "b64d4b2b54ceee1b80eed7fce130575d54bce6b461c79d69183d4e65ac9207a7",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusHitScope.cs": "a8cff23c01c6a669135e318fcdcdfdb904c0f9886f876eb91fe32177dd80b3ec",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusLifeReduction.cs": "99a2bee8ac5deea78b80fc97043bf58a18609d7196f061ec6d5a529a6556c9cf",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusLogicRuntime.AfterDamage.cs": "66830e358d8b32a14b7eefef2707ee232dc4d3ddef0ef5932dadcba705c964b6",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusLogicRuntime.DamageTriggers.cs": "4670d5e401355e67d02682471bf16e77d373c115251ea96ed653274b7aa967a7",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusLogicRuntime.ReflectionArmor.cs": "e484297d22814f525605c8d152d0b42b39d3888f1fccca28bc741976e65b5a16",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusLogicRuntime.SwordCounterattack.cs": "a7bbf4a7006e6d116d51979420f868279293cc62d1a9baaf37a2d4abd333c2db",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusLogicRuntime.VectorReflection.cs": "bf254c38fe1d90a789b2d4351c2bc85237de18acc33f7ed75a1dde35c013bc7b",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusMoveScope.cs": "374f51169b1aa8a90f4bdc45d3cdfce5f6b3bc31a493219e9e0df4095225d702",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusMutexRuntime.cs": "275768066354aa08c57e86ae9774e2563578ddeebbb754ded0d8b04e6eddc56e",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusPropertyModifiers.cs": "d86c426f45ce94d07c8f26ccc3b1934cdb1c637da89980c64e4938b11750a905",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusPropertyPairs.cs": "8aa00877a7e87899651604012148c2aeca2e3aa147325e086708503edcc9e381",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusShieldExpiry.cs": "9fd702ac1614857c00cef746d5331c0f8f622269856c8481646e9145417976de",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusTriggerRuntime.CreatorSource.cs": "867f4fc067c9ce45ba19918c75dc6b2fc12fff7af8a7a64ad80d11dccd1fb857",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusTriggerRuntime.CurrentHpStacks.cs": "a3bb8e3ab3c6e0e1f1a6fd1b2217e3f466b4e62b94826dfcb9f6737bc3488837",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusTriggerRuntime.HpIncrease.cs": "c65ef958fb61dd702e6df572ef444444f8b08f24bfb61781133d24b2a17feb30",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusTriggerRuntime.Revival.cs": "2d3d8e1075e831ba8417221ea7a584a85815221f0dd7686f14a10a89d8ec5b71",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusTriggerRuntime.RippleImpact.cs": "227bb741908c73c0ae8cf1d1bce77d5a3f289336cbd19e09644654dd9b4673e5",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightStatusTriggerTargets.cs": "1de8b03d857b24a152561260fc1187c40634ec80e92789fc972e79ee08253151",
+    "unity/Assets/Game/Runtime/Offline/Combat/FightVoodooDollRules.cs": "6e5cafaeaeaf35982a4dbe11d51bd07116e6e7f8eee8494ddade08d8a2cdbd69",
+    "unity/Assets/Game/Runtime/Offline/Combat/OfflineBattleForfeit.cs": "0c175cc131f3feda8518f5195067668c5da3e5e2751a8eacbab50f766ef4c952",
+    "unity/Assets/Game/Runtime/Offline/Combat/OfflineBattlePartEnd.cs": "bb6d214a41448ef2b749ff6c47870a523002fb4c71915799fa18dda9b5f37fa5",
+    "unity/Assets/Game/Runtime/Offline/Equipment/OfficialEquipmentAssetCatalog.cs": "938367f661ae30d5039d407a425cbb8f6c83374e313eeb047f9cea8de75639cd",
+    "unity/Assets/Game/Runtime/Offline/Equipment/OfficialEquipmentCatalog.cs": "c1716ad3658b239066ceea00a40fa6ae5a2a9419c0c0a0563b9fced86e93af83",
+    "unity/Assets/Game/Runtime/Offline/Equipment/OfficialEquipmentCatalog.TermReplacement.cs": "4e883922e2e1927072661825f812231f7aaf53fd3c113111fcf2136a5d363445",
+    "unity/Assets/Game/Runtime/Offline/Equipment/OfficialEquipmentGenerator.cs": "1d34396daab97fbebb72eaee6d810e426ec9dcb76eec098f2bf03a28f9f52bc7",
+    "unity/Assets/Game/Runtime/Offline/Equipment/OfficialEquipmentJson.cs": "bfe8d1dbcb5476693d25a7c7b266b808df7d35fb8ea751887e4c2b9b8d8507c7",
+    "unity/Assets/Game/Runtime/Offline/Equipment/OfflineEquipmentItemNewMarks.cs": "d5c5ad45b9cec45687e66b3097af5c9ee9525b9cc6eb4f0f8bf489ba5daa4fe1",
+    "unity/Assets/Game/Runtime/Offline/Equipment/OfflineEquipmentProfile.cs": "fe911a06b14d25e08ba91fb6d0c15ea870c98841c4a917e9c892fff182883c1a",
+    "unity/Assets/Game/Runtime/Offline/Progression/CharacterExperienceState.cs": "9d050d2e36f63aca5aa69ab7fbd512c4aea91e295242e9327c877fe4391ebc45",
+    "unity/Assets/Game/Runtime/Offline/Progression/CharacterProgressionInputs.cs": "ff41117d4958ad68f4c8d51d2c8f29da023ef7fcd864d055c74645d280a34356",
+    "unity/Assets/Game/Runtime/Offline/Progression/CharacterPropCalculator.cs": "7e3a1be75ebc82398476f7114186ef9f3e5c64a82dfb227248312b054eb99846",
+    "unity/Assets/Game/Runtime/Offline/Progression/DailyDungeonSettlementRecord.cs": "6d4af4f3d83aa937a7d88918f91cfd729a6c962b5fd0ab59a9aebae1af4e2d34",
+    "unity/Assets/Game/Runtime/Offline/Progression/IOfflineInventoryItemIndicators.cs": "a5316ff14b6271e3073543f4e5ddb5df6ddfb6c179d90667f2e926ff6bff7e74",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialCharacterAssetCatalog.cs": "145eee0faba069967939e98f1f9757427ef831e88e2d4570e5b3b6211669aa5f",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialCharacterCatalog.BattlePets.cs": "100339aa59aa9d2fb8242f4b8ad9c2024e86b328fce1ac62ad2b93828b5c9362",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialCharacterCatalog.HomeProperties.cs": "bbfbf26937199a942045d444e387eee54597993afa1b7cd6aa8a713674aec626",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialCharacterCatalog.Partners.cs": "4acc36624040a680f0f01cf757d698f4f7cebf44df20a3b255f30356877373a1",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialCharacterCatalog.SkillPieceTypes.cs": "51d68767010ebfebf679bff3c5bfded6d5e6590bbc6d4d036b51d3fc64a35d4c",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialCharacterCatalog.Skills.cs": "d35c2d9864be8b3f100dc79c1378ebfca32c6798e4692e8ffda19cd42d7a0fb3",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialChestUsePreviewRules.cs": "4d7da5d61ca4023fefb421eff54fc92b27989ac04f8014629c0a1a08d4f8142c",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialDailyChallengeCatalog.cs": "0bbc7648c7d85dcc1e7cd3ed0ae2d89a52a3d4fb93c22844793a420deb033401",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialDailyChallengeCatalog.RewardPreview.cs": "5a8c5656699a4af1cb9e9986967d8eb69bf032bd7343d5718d88fa89261757f5",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialHeroStatueProperties.cs": "4e24e74b5a19a2df3fa69557b00093b9f12e53995eb796a483684a9138e64107",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialMainlineMonsterLevelCatalog.cs": "c1e18ea0fc198fef96768ad8e29495c8d95550df027ac60586b9ee39c76d379d",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialMainlineMonsterRewardCatalog.cs": "0e48a0748a77de80eb9d5bb5409dbfbc8c69af37988be28a66a10e2b71d07901",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialMainlineTaskCatalog.cs": "87ca968b4415f1f13c97e102fefa01c7903c307b37dcdf3115abc42949b641c7",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialMaterialGatheringCatalog.cs": "3a1c26e6999a73b93393fa86065826fea96f1685c882a831bc663b4e6f6db0ab",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialNpcTravelCatalog.cs": "3b7d5fae45ebff1e52784f1c17abeb79c2d034fc17767fc4f3eac5f1bbde4b72",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialPartnerAssetCatalog.cs": "a7798c70e557e0cfd64cca97d9a8af062d42c72aedfc63ce51750b67f6be8d19",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialPartnerConversationAssetCatalog.cs": "501a3924692925da7d80c7bb7bbedd73555d90776011fb4cfbcd8c7dddf85313",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialPartnerConversationCatalog.cs": "44b8abf7afdb5a99c02f435c6030345aaee274aea83f28e771e2c7428d2c36b8",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialPartnerConversationWorldAssetCatalog.cs": "45ba1db25d2f2454da78ca81cd185a4c188c8783b81a1984db386592132a50ee",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialPassiveSkillPropertyPacks.cs": "94fbba0ad2fa6c7d947fd81bda3498351fbbfa07a3c7db79fb45a08d55172257",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialPetGachaAssetCatalog.cs": "6f9c99ac0c056ac21e49ae3bf3c217462d3f3fcba58d5580d1febc94573af7f2",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialPetGachaCatalog.cs": "63171b318c26ef478688e6c7f6c0a1a02ca240818ba77904425d167491b4e538",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialProfessionAchievementRules.cs": "80c17f30cbcdc52459203182f82825e2de71ddc05a0c8afe8a7ae2eb3ecee048",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialPropCatalog.cs": "6bd80054908268bbb651dda63a539df9dbc5b4bc3e093537583aa03dfc9893f2",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialPropFormat.cs": "fd34668f6d0008e8e957f2475252c7af8b10f2901c3b14b923b09951728570e1",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialSkillRecommendation.cs": "7e51aa0a196e46b6856e69b08ff5cd014fc7778fdba39853cdcc4a0a2bc7b91f",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialTreasureGachaCatalog.cs": "9cc16c1408f2d4c8a9af50085b3aecfb73f4912134620530acc9f35edbffe2f1",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialWishRules.cs": "3d79f083e0ac2fdef0707ec2dc4df01a72a6d306deece2849d25224ceba35e4f",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialWorldExplorationCatalog.cs": "a1c4a1d9b1d17ab461bb8efbf2cda79dbec10165236b093660455c22e3568dcf",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineAchievementGroupProgress.cs": "4d6f7f7e497c7f6764c6b77019015622cf2b50b285819b9f5c55833ff484e2cf",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineAppearanceAvailability.cs": "7c266befbd3a07beb35c59e0496163cdac6cc999ef97f548cf40ed7fde76ea9a",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineArenaRewardSeason.cs": "fc7d9ee9aa703e113edf039146dde9452defc1175ce2dbfe47624378cef24d7b",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineAstrologicalService.cs": "08a493018b1d8522d4c8ea557655143645bdc3651a2f9b77cf3a50d8986b3578",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineBattleSpeedProgress.cs": "748b2c6af02c01966d1ea24f1dafcdb459bb1f9f01aafdfd64db6000fa372eb0",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCharacterConfiguredPropSource.cs": "75064d76d7f9947a2555e9abdfcf1a41da2b5fc7719938615ac7733e7cd18930",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCharacterExperience.cs": "8084648a7c9992db2375428a05c3850c9c69cfbc14d6d95f4d3ccea220b79a78",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCharacterProgressionService.BattleTerms.cs": "2ea4086ce35897c818c0d97801c878c4726db614c02d0b741aa800d17dc5ade8",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCharacterProgressionService.cs": "774216a8b7a9c6365eb365d0a54cb70f2bdcfa2def531dd242f9e7a5c32211e3",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCharacterProgressionService.EquipmentNewMarks.cs": "aa8dcf69f430de75c5de83240c6228924d08a7e44bb27b94ae73b2cc08907c60",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCharacterProgressionService.Partners.cs": "9143a1448033fb9b079b78e855ad715a6568c1c7c9ebbd1a6e734743aef9d7bf",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCharacterPropertyProgress.cs": "6ec1ae0f10a4f22563185931ab9bb38c19b0c4f2d6b2c06e9580c8a48d876d18",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCookingEffectCatalog.cs": "97190080e0b2086368f49cd5a08c5f332a27fcf4a6f925ba7fa493e15a7e759f",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCookingUseHistory.cs": "f6a0a0b4e6b8785ce5a8e74157ef3e84697e44820e6555b070d1ac6b1dca4371",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCumulativeCounters.cs": "d8b2cc7b7bd868cba33747b5e4f1931cca2d561683540b5b09ff5a3a41cf9d0c",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineDailyChallengeService.cs": "6c1ededed5b25aec4205d4797a0b1f05c4359a0f311ddca68d716aa26aff6069",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineDailyChallengeService.DomainBossPage.cs": "86312569e555fa962e6660fffeda3330e074e1c04690fd9e94bd253afaa17702",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineDailyChallengeService.DomainBossRanking.cs": "c54fdcbcdda21c3c03af687bce9b083b4d349e1112fb4bce78d1bfd802038f0f",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineEquipmentOperations.cs": "d5b5f00c3af0dcc0b4818e117507e81c8767a6eb038c69b6bf5b65ded1e7b3dd",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineEquipmentPropSource.BattleTerms.cs": "410a82181dd4d0a726de235022376260e72af11413bc219902e37790c5cecd3c",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineEquipmentPropSource.cs": "d16e247ae11c844db69f3f50bdad9781b6c4bf8a7eba7718d48ac7daf5fec452",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineEquipmentPropSource.ItemScore.cs": "40a46bb86cd898fb5de5c38c2b63274d52799898b559c330f9ae267501540c74",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineEquipmentPropSource.Values.cs": "0f9ad1da6b10d39366ae5f905f61d62a4f96739bd5cad9f79e6c94435ac9c837",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineFruitTreeProgress.cs": "367ab8c75830840e74a8b93bdeee367364aeb3f796bc03fe0cb83b7c98708a7b",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineFruitTreeService.cs": "450ad646e556247a860918bf76dba7ee5ac41821f39175acd48b9f362d21b7de",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineGemForgeService.cs": "d8b71443c59d47073ee910b6327b886cd89f228884551fc15a7d4c84ad67f9ca",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineGemPropSource.cs": "d9590a8865c8639ac5b57ccc353e49c97524b71b02de0361ac9d4177428a3234",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineGoddessPropSource.cs": "ae18e6a90f4845c2681dbed15b0193851800394487045aadb42fed39ed494f35",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineHomeShopService.cs": "50e53a80a29054730a04f28fe3104870f9054e2437c99c8de3b9c8f0c0a630b5",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineInventoryCatalog.cs": "e15e61e9f87752a26f8421c7ea4205d5fc2976279176161e735a03b11b47af19",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineInventoryOperations.cs": "d76e1c1c01f6268a5612d901183b249d9523fa6e97ea883a23d28e1554b6496f",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineItemAutoIncreaseProgress.cs": "ca2344582d34c1d802b6dbdcc42a4513409747d030cdd20bbd1bacc7a4dca0fe",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineItemMergeCatalog.cs": "4a539f2ec50ed213646f3ec58caee733a0a75f1904004774f0176dc9293fe8f6",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineItemMergeService.cs": "9c2211a559f6797c97ff73354255047dd5501f4f422ed437a0af24d64bcde6d3",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineItemSourceCatalog.cs": "d44f534d07a4d273a9f6c502d5ac4b807d45082709631626cf7ba16356665a60",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineItemSourceMapTables.cs": "31963ee0f334bca45b2b46ae6b4fac529a65eb740ddc92bfeb1287ca864867ea",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineLegionBuildingProgressionService.cs": "6061ce036620fa7d8df7b9723c5a058ac9ba9630c3d0e0b287ab55e778500d6b",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineLocalActorIdentities.cs": "440b218cde44dfc4239031c54ab19ee46d510cc92b60932e014f52df8cfddac3",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineProgressSession.CharacterInitialization.cs": "cca37c3d15899067b05d60d9f9a0fcebabc60d7147db023d8941536c0a7a2445",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineProgressSession.cs": "0a41b736657ee887e729a8435dee59d9512d56d49754f5c40c2e6ae8d634843d",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineProgressSession.Exploration.cs": "26f4c2a77f4b13ea04577206d6bcbafa3ba9b4f91192c257f92e3a0dbe949499",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineProgressSession.HeroStatues.cs": "a5b8f4e2ff432847860d48c0243b623055673478921495d0075ed8d3207f575b",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineProgressSession.ItemNewMarks.cs": "00846fbb3db396e4f8c55e7fc4c705e46aa8bcbeed24a284de66c7f70432a42c",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineProgressSession.Map16Preparation.cs": "06fecc0d27635d12b8ea620ff684a5fbec17d4ac8473f9e4bb174c9e8d77eea0",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineProgressSession.Ownership.cs": "33fd04eda918469d3b0c221b8bebfcd4896f2c216a9ab1ef8b4c3e906a3b119a",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineProgressSession.Statues.cs": "02caa51545a512f674a5b596968a69872ff56b54704362bb7448924dddbea2ef",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineTaskStates.cs": "0f5705cd52450bf77d82dbee3acb13de16c282f587196a4c4761442a3225905e",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineMapStaminaService.cs": "79c54cb2a47f9107bb22cbf896f04e34878e8859dcc1d4067a9c0e03603627cf",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineMaterialGatheringProgress.cs": "766b46cd0f91fff2794497cfe2e3e67d9b5a8bd0a6ee393cda8c92718c525dd7",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineMaterialGatheringService.cs": "6a46fe5e7e39de46fd9a1f5e383e1bec23cead4ee504c420e159d2b30644d31b",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineNpcAdventureProgress.cs": "0bd28823e170d8d777d26be9c4960021b8a05f0b34f8ab5925aca757fa07902c",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineNpcConversationDayLimit.cs": "b135089f5d2c845157d0aca2351c899e24487f618f1ddaccee8d32886c008820",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineNpcConversationProgress.cs": "5657c78d1bfb20d694ae9eeefb7194bb280394d74479755fd4c8820614b84d0b",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineNpcTravelProgress.cs": "3457e9a7d41c0527128084102be96042b0d6b99b183b6217a5f2be1fc7083722",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineNpcTravelPropertyCalculator.cs": "59c40da80ae7e694260bbe91e71def40e84cbb0f5b5f3761f377398ed7f79aea",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineNpcTravelService.cs": "fa2be54fc925f3e5ddc4ab5fd9d87a019d0f205ec5134082ffd9db19cab466f7",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineOptionalChestService.cs": "2e9f4ac1a9e9e805f0b4453fa1facc792d9d84bb7c3a68c1923cd108664c1df5",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflinePartnerAchievementRecord.cs": "2a7ae7664b23f98648998d08d756a01bf4e31ae50b6a6b384e7d3143a105329c",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflinePartnerAchievementService.cs": "35787c0f3791f38b874d8e000fa4f38e66630ebc963fcf7d735644e94ab5f51b",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflinePartnerConversationPlayer.cs": "ad8d702c17e0bebb7faf0872f16fd342f90b21595395d9621a5403b11146becb",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflinePartnerConversationService.cs": "ea1f7a4bbb87b84fc7e00e505e16254572cee4c3fa2aa155615236e29a700059",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflinePartnerConversationWorld.cs": "166f8193fabcac0c4f364b4e5dd37e91e0ca18a9c0cfa77fef56c0f350219d08",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflinePartnerProfileService.cs": "ebad0fd52c7020c5cbdc0ab5b2e4874c913ce37839d72f8372e4c2ae86f12732",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflinePetGachaProgress.cs": "79ac81792e333d3ffacfae7767cff4d4547f7f2ce2ee03030b3dfd86a7196eda",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflinePetGachaService.cs": "ba3d13e4956d804086ba989502a773ad4224d453503a050bcc3aaabb6391e712",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflinePetProgress.cs": "e0801b839d1ed79d2cacd471f982d3d5e797c670214f2376ad8b083bf23f0039",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflinePetProgressionService.cs": "988bfab66851820684127638b0ebd86691d89e2c4ef8b630e6fd113fbf782388",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflinePetPropSource.cs": "b02af9e8cae390a817956baa5c5a6ebcee40ddc3d94a288fac9df8ccd65c8a51",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflinePlayerHealth.cs": "b96c7b48d9c131c3137381ed68a1694c11f1cb637e3c1c1076758907de351497",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflinePlayerSessionNotifications.cs": "3d9465891bdeb0d7eab898cedec26a40add364ab3369e51a2d9d14aa8ad42c98",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflinePlayerStatusProgress.cs": "86fb9d6bb3f5ceacfc0f2e2f072adbced32c7c04f721ce17271d75d22fb13f75",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineQuickBuyProgress.cs": "02c8ae75d5b100c4ec3f1454e0569d6b80e1f82838ee12bdc08c2caca8b63ffc",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineRefreshClock.cs": "bfdb55fdbd99cf5e9d460cf256f587706e7d3dd81e6e3457f8049c1e28b704cf",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineRewardDropPreview.cs": "49300fbccafb88bec42dd60ebc79e36a4de6d30a0d2d0c64897f7b32541276bd",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineSkillPropSource.cs": "3203db77764617d3195dab7cc83827eb8d1c3f800801f03c7f5c3dc4e0876d70",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTaskParameters.cs": "9c191d0a922abbb1021a8f3b39227765969b737a53e20953e28146f884fbc99d",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTransactionRandom.cs": "38425a8de59cb9bf92bc910fb38ea5c2fbeb8e67e53424f2bae9ef95f0bf6e32",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureAutoSetup.cs": "fe689fffe5eee3c86d9423a00aa76382998d40f5044ffa6ce2bb7741aa4517c4",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureCatalog.cs": "b5cabfb46040d377a69466679fa3eabe595519553da5e1fa43e5623536640060",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureCostRules.cs": "1ecc97085ffeff49eb2ece1654008f7492d2500a0ebba957cde2a1361de2b5a1",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureGachaPoolConditions.cs": "ce59d11c3fb1a7b18f7642b4ba957fb4a5253bb1b46c31f095046b9b924c27f6",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureGachaProgress.cs": "c6bc7b075e4ba6ed3088a7eb8bdeb6c2c8a8e20ff326bdb3bdb2e1a7aaff4215",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureGachaService.cs": "f320b7b9cd1b0f5c17e43d27a9fa5a55affd80cfd864140a403e8209ac851aeb",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureGiftCatalog.cs": "6a94afe487867de7ab0035d5b456a631fd3d37e1d8c5cb0abb177e42549112c0",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureGiftService.cs": "cd4c36b34b5ca55d5de60c3d9cc795a402d8133f0ac36f41c52d03071b75fc47",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasurePlanNameService.cs": "cae763830de5d67b46113b4b05923cfafa5047cf32eeb946fbbb9177326e1281",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasurePropertyCatalog.cs": "9528fe6d6c6ff64456f072467a78a4ee81a13ad8fbfcdd402abdbcd277d90522",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasurePropertyPlayer.cs": "d3a4cbd99d4b04eb0e522f9f36fb31111fac7d3e07527bae51be32511a71c587",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureService.Batch.cs": "b3ac5103a8c9a3c2b24824a955040abdce0e352f9deb2cdfe18a6962c8e3de53",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureService.cs": "4963156e9d022095c54df05cf2083ccd45ec25b05f4953dc7962175da7941770",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureService.Transactions.cs": "b2b31ceb734dbd4596b3924763b944c538ac846864d8e7b2fff0fd3b1dc4cf81",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureSlotProgress.cs": "29858b56f2cff4399fb65e28e9306a49f73c04e63e220b2f4af412d8d5d244d0",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureSlotService.cs": "973564387e49bd13504f7cc294201f1e6a122e79cdd360bb28c0d0dc23a7f40d",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureSlotService.Levels.cs": "94fbe91bae909c888a8b9e18e316a86660f43300235c37e60d72d4f36df4d10c",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureSlotService.Plans.cs": "43178ce202c317e291a61d7493b01f3182d4822e281072caa3e8ce90ccc0b993",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureTaskCatalog.cs": "c42b20aaaeec147400c300376595b8983b02d9f5777ad24bdc1d0b84b7843294",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureTaskProgress.cs": "f4353ae7a4b5e6fe5913d0df82374431e0b85459f005c4b18319b0361360d83b",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureTipService.cs": "c8523e749b2fbce4d911eef33f73ea5ac679354d663bc93485867af408a44699",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineWardrobeRules.cs": "b455b8a2b72a045de49c0a2a70d1d47a41f93d0242bdfaf831d2149cedaad9ec",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineWeeklyChallengeSession.cs": "4c232b275b6e279003306aa58d48dcb8d27fcf1cc30232fc6c39380a243cc3fb",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineWishProgress.cs": "c48ab7a82765aaca309d42713f16f8bcf017e18a6aea6a8ce0e80cf27bf6382e",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineWishService.cs": "fc1fbc5b738364192cdfe984a77d1303996767be8195ed45a39f30f64086ed5e",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineWorldExplorationService.cs": "a663c37e11b1b0043ebad17557c81104c9cbf455559d9073f043ec9c474d6055",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineWorldExplorationService.Gathering.cs": "4889058deae55b1853690ef77d1d403642e3a4aa3ef6f5d1012cb39b47fc9339",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineWorldExplorationService.LostGoddess.cs": "ee57c4c9b45c8f7e18975f9c982ed62d452dc3a4d4a89b1a5b1556f82c2ed13e",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineWorldExplorationService.Map12Chests.cs": "19e76ca77af2ef50807cde0c2fdc3411bb1384690e959a02259ba71f2bdbbfa4",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineWorldExplorationService.Map12Steles.cs": "86d1a3d79930a58e94bde857e482f155947c6d4cd52614bec3c2640252aefb1c",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineWorldExplorationService.MonsterRewards.cs": "5225c4da755b7291c20ccb2657da18e4529467ad1c37379d5ee26d68a356e64a",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineWorldExplorationService.Rewards.cs": "8bf2682287031618e6808be0a12d608978d6618e24478946870edce270ff12b4",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineWorldRegionVisibility.cs": "6257e8594d348e1508a70d1fede7efa53d95ae0606e46c0d86a5ff3d73f49c48",
+    "unity/Assets/Game/Runtime/Offline/SkillAssets/OfficialSkillUiData.cs": "79e86ed386c5ce542b4102ff6c5ab0fb35d929bdb615ddaef61c1140739e7c0b",
+    "unity/Assets/Game/Runtime/Offline/SkillAssets/OfficialSkillUiData.Identity.cs": "5d5c7331eb8b221a9f29eff80d868a29d2aedd284475465c85ac4c2358eb9a43",
+    "unity/Assets/Game/Runtime/Offline/Skills/OfficialSkillAchievementRules.cs": "1fc27d106290be183bf5a44df34b85e2b490210c282e056ba04430538540b77f",
+    "unity/Assets/Game/Runtime/Offline/Skills/OfflineSkillItemNewMarks.cs": "356a79560ad15893ca505d99bed1c1dfe68132a6739d0db7aa51cb57b9ae4432",
+    "unity/Assets/Game/Runtime/Offline/Skills/OfflineSkillProfile.cs": "1772163b14c1f7f3e39fc8b0c08e97a2e106d68fbad1c80d82ec484b3155fdc0",
+    "unity/Assets/Game/Runtime/Offline/Skills/OfflineSkillProgression.cs": "6618e716cb375b6ae648756948626feef62c04e0f2db96d51ad9f44a03c0f3bd",
+    "unity/Assets/Game/Runtime/Offline/State/LocalJsonSaveFile.cs": "6f0ebf066dd0c09dd76bd5453bf4371ee9de36b643141e3e23d58b3fab6b3055",
+    "unity/Assets/Game/Runtime/Offline/State/OfflineConditionAdapter.cs": "2c329ce9c2d8b2ce889563086390a9481622567cc9821e7e5266226bf17623eb",
+    "unity/Assets/Game/Runtime/Offline/State/OfflineIncomeTimeSegments.cs": "c82396fa1d647d047d253ff544f018c503128e087b5aef61b0d90043061dfd4d",
+    "unity/Assets/Game/Runtime/Offline/State/OfflineOpeningPolicy.cs": "ad192967908321d6775b215f99891226616b4cf38cc68e49b99ae8c4a2515030",
+    "unity/Assets/Game/Runtime/Offline/State/ProfileSelectionPreference.cs": "cfd2bc6a1aa8cf047d3d0c9b58cb6b9e320503712b593035028aebcb1069df14",
+    "unity/Assets/Game/Runtime/Offline/State/ProfileSlotCatalog.cs": "1b1b9c3617e8553d11ccd4f95b9fdb7d8d2c13b6dc0858d44b92ace9760f280e",
+    "unity/Assets/Game/Runtime/Offline/State/UserDataStorage.cs": "c5dddf1f92e025fd83c5a263bdfa27d3e201abb1eb555b498a8e834c17d40fb6",
+    "unity/Assets/Game/Runtime/Offline/World/DailyDungeonAchievementRules.cs": "71d6e4cebfde22125bfb584e1830bdd95a62bf7e0afae96fa41869130910a20a",
+    "unity/Assets/Game/Runtime/Offline/World/DailyDungeonBattleEntryModule.cs": "c58378ac1fa51ce72847a94a13754fb830d51c54a980efe3be337ca61fc75221",
+    "unity/Assets/Game/Runtime/Offline/World/DailyDungeonModule.cs": "3abd091f7081c996ec0f974a951afa6a130269dc30d7f9c9e991d5103fa74c11",
+    "unity/Assets/Game/Runtime/Offline/World/DailyDungeonModule.LeaderboardGifts.cs": "88e2e69062f05a7e94e2b6658280ecdcf538ca9f50d18bcf118510fca633f543",
+    "unity/Assets/Game/Runtime/Offline/World/DailyDungeonSettlementHudModel.cs": "259128d1008f9b19e94c276cc0a4d057e95d3387205811a0a77c2eb390fe3cd3",
+    "unity/Assets/Game/Runtime/Offline/World/MainlineEntitySpriteBinding.cs": "9ef0ba9a919c2ae944791dfed2d735b3aed19370e5b3b53890b8e0a5c7182fc1",
+    "unity/Assets/Game/Runtime/Offline/World/MainlineEntitySpriteLibrary.cs": "b3e632623a4f42a93bc4fb47c58e5e883834ccb2f18dc9e1be73bdaaa37a1f74",
+    "unity/Assets/Game/Runtime/Offline/World/Map13WaterDefinition.cs": "446fbd3ba96ce0b2d4467e8c6e5e67c23e9df75d4e541f2e9317b34aa14b497a",
+    "unity/Assets/Game/Runtime/Offline/World/Map14PuzzleAssets.cs": "1683ac3de63f9bf5792021001308981b212ac51380eedc5029d3071a3cf75453",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMap12InviteAnimations.cs": "a5158ece60c3642066f7b0541b0ab32e5af215a2c014f9c91d383a4c5e855891",
+    "unity/Assets/Game/Runtime/Offline/World/OfficialMapExplorationProgress.cs": "40cdb7ac3df5be3d44ce49e97e3c98efc73506284084a2e5a09753720c12dd5e",
+    "unity/Assets/Game/Runtime/Offline/World/OfficialMapGroundRules.cs": "26f725d128cad72cee19e2509f543b8133a1da2de03f794d2c23e1d0e7956c8c",
+    "unity/Assets/Game/Runtime/Offline/World/OfficialMapNavigationView.cs": "8301dcec2500bd62f7ce6c51d750eee22d34fea478d76e36103fff1253a26646",
+    "unity/Assets/Game/Runtime/Offline/World/OfficialMapPathfinder.cs": "0a328eb423bd937502741f6161d8467a82c5cea9dfba451c669d558d7febf8f5",
+    "unity/Assets/Game/Runtime/Offline/World/OfficialMapProgressCalculator.cs": "c3a71d56d2a49be14eac7fefd4e360a93d643b79c00a59baf30f4814ae81f0e0",
+    "unity/Assets/Game/Runtime/Offline/World/OfflineArenaSession.cs": "31c72330f5059825ef903b0ed975cd19c3563d1f9cb819ea13382017883c0f08",
+    "unity/Assets/Game/Runtime/Offline/World/OfflineDailyChallengeBattleCatalog.cs": "230b66d401c8e45a00633fe93dcf7f93710bee8b2d48821132a3cca31a186857",
+    "unity/Assets/Game/Runtime/Offline/World/OfflineDailyDungeonModule.cs": "884a554383d2ec0970b4517392ef797e9a1d2e473f37fd77373f0cac1ff6b18b",
+    "unity/Assets/Game/Runtime/Offline/World/OfflineDailyDungeonSession.cs": "af79f2ec90818cf2a3da12c071931b6386dc89821d718ca4d0ca1b5c8e0cf0ba",
+    "unity/Assets/Game/Runtime/Offline/World/OfflineDailyDungeonSettlementModule.cs": "e33613f3fed392ac7e82b5316ffefeff6fdb1044db298e1f416de7ca24e82835",
+    "unity/Assets/Game/Runtime/Offline/World/OfflineDomainBossBattleHealth.cs": "78ca1c861801af31481cfbd3ce0dbeb7047c2ee5a1510f4d3080669cdbcee77c",
+    "unity/Assets/Game/Runtime/Offline/World/OfflineFantasyTowerSession.cs": "1a32280548efdfb72cf41a64c3fe1060e5a582404ba1bee0e6d284b7c460a8b3",
+    "unity/Assets/Game/Runtime/Offline/World/OfflineMap13WaterSession.cs": "f6d7df3705f3c3e2429c058d8b5a2ab2a7341705d081d709b26777070c29d389",
+    "unity/Assets/Game/Runtime/Offline/World/OfflineMapPuzzleMovement.cs": "b080c47442336362fefb1fdabddd27cc2114c8d5e88bddb3f97f542fff015bdb",
+    "unity/Assets/Game/Runtime/Offline/World/OfflineMapPuzzleSession.cs": "365fa609ae05ea295c90b7065d2bfbdef798723578ae6a7e3948a759e5b75938",
+    "unity/Assets/Game/Runtime/Offline/World/OfflineNpcAssistanceCandidates.cs": "fdbb1cb0dcc1d9fdf14ad25b95fca80a00bf83d4b5855875ebcf6debeda44580",
+    "unity/Assets/Game/Runtime/Offline/World/OfflineNpcAssistanceProgress.cs": "ef228c51cf4503cf255215ef5c8a2ef3a6c208a5a65695c432c8cef0de05fc90",
+    "unity/Assets/Game/Runtime/Offline/World/MainlineEntityAssets/IMainlineEntityPrefabProvider.cs": "a6a4fdd6d1d18beed69c0ec2321620f58d83d1af5f033329335c3689ee1e6447",
+    "unity/Assets/Game/Runtime/Offline/World/MainlineEntityAssets/MainlineEntityPrefabVisualFactory.cs": "b5076c0376b86457ab86302673cb3b18861d72155a661d23958186ea139fa85c",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMap14/NativeMap14ButterflyData.cs": "421b68fc9f4221606a86b62720b445480874adf12fc22081b0233146a0cad5a8",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMap14/NativeMap14ButterflyMesh.cs": "09c49c6c676ca51c1aa8e2b92477e109f27e5607099e4b707661798856588e19",
+    "scripts/prepare_current_map16_story_validation.py": "04fba5017c5b144524ea0e4d73d45de517b94cc765641d0d7691fd1fcb0e2c6b",
+    "scripts/validation_assemblies.py": "fc5afa5cc1e8b22cda126af14396598c1c024de0a2fd7e3335dede7f171b5965"
+  },
+  "tool_checkout_representations": [
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineInteractionCatalog.cs",
+      "executed_sha256": "c96114d1b45ec2780b63eac9330f9050260f1d2b2dc9288703ed6e640cfc79df",
+      "repository_lf_sha256": "b17d8014142d64e72c82fe74ce81d0874943513f11a5f4a32b6c60ba4a57eebb",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightBattleExecutor.AccumulatedDamage.cs",
+      "executed_sha256": "2eba79987c313852856489266fb22b3775d9dd6ce2c1df900184770201e44f6a",
+      "repository_lf_sha256": "881523bd2b06daff3390271408b25c76d05727ae8315478fb410fb984188c484",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightBattleGrid.cs",
+      "executed_sha256": "d24b0f2b27bdc8cc711eb15f33c43d493c1193abd245b361015a2c266750f842",
+      "repository_lf_sha256": "4050c007b0e6db510be0ff243484e9773579680033845766492c937ec0b4eb47",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightBattlePhaseMachine.cs",
+      "executed_sha256": "450f2b589c074a81c3a81d6eacb602afecd2a144531e9c0445eca99688edd586",
+      "repository_lf_sha256": "dc22943913f92a578943b11eca2fccaaa102c8776e2ffa602714c77a7bdde948",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightBattlePreparationRange.cs",
+      "executed_sha256": "ea84a6e07bf8d32b5028208ae199f257a5e0228421ab8569f4c305d6c6abf8b4",
+      "repository_lf_sha256": "d9a48192fb21a6283fa0a01e30c06f2b58e33cdbc2ddf12d8b0d3411ccca9326",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightBattleSpeedSettings.cs",
+      "executed_sha256": "173f17366721f5e6295c3b8889fe8122eeace482000c49d07a8cae4a109887dc",
+      "repository_lf_sha256": "5f1e88de27b4417e2d36f7bf52f61ba7f3e48e78118043078162ac597a60ce87",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightBattleStatusDamageReducePerRuntime.cs",
+      "executed_sha256": "2c7675e4b3af3810c322156fc19d9f636cb72ef526b0530e0fe9ed97d75b8c58",
+      "repository_lf_sha256": "6e789252953268063fc257e277edd3294e5f71fde5f6d0bba935a1c343b23dcd",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightDamageSettlement.cs",
+      "executed_sha256": "61d6aa7a3b1d617816000f3c8d47520658e0eba36ba559881af081fc7580cffd",
+      "repository_lf_sha256": "f463b22846e5b4bf67613ae0f77ead1d18ec3a2de465038f1e4edfd4748878b2",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.AccumulatedDamage.cs",
+      "executed_sha256": "73f5b43620188147c81b5b0cf372cc83b02aa87b054a3e94be6cad43832409a2",
+      "repository_lf_sha256": "87d23bd4970fd2226ca5bdcd9a318ed25dafaf27a75db31ed997ea8b2fd3bf12",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightOfficialCombatCatalog.VoodooDoll.cs",
+      "executed_sha256": "1317d7453937ea2531310cd7be8b54ad60b40317afdd8514d674b3d4ba27ff00",
+      "repository_lf_sha256": "3fd7f594eb6fe26495008f3421199420802df7133a03329e2eb0ff6f48029140",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightOfficialNpcAssistanceCatalog.cs",
+      "executed_sha256": "c650f6b4f4e5e8a949fc14666172eb6221f1a273328617006e929ff16592caf5",
+      "repository_lf_sha256": "af9e56cc7b159a303e6515cdf8e44037d0cd0c0de0aa4f4407184c1daf7f8385",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightOfficialSkillItemCatalog.cs",
+      "executed_sha256": "b080afca5f136ce4d88596e0c211a8827c94dbce63edec358cf86c3170544eb9",
+      "repository_lf_sha256": "3906778758283e9a4449d331c97df4b0b6f43e88a1b53cb2362dc9d2c2cc235e",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightProcessPlayback.cs",
+      "executed_sha256": "403e675d55508296d349e9cb8e5cc8a42f39ad48bbedb3cc3425f11a2a3b057b",
+      "repository_lf_sha256": "adec6f607b7c459b6978a820657df39e80df10abe029475bcb96c9063256af47",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightRandomStream.cs",
+      "executed_sha256": "0c8df5427076a86b433d65588c6521bad3e155cb1982f35a6e9a1e33a4c99e42",
+      "repository_lf_sha256": "5e2f4807acf9b6c3a737dc6a23f0e76eccd9d25f7d37eb7b80c658bbe43e6935",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightResilienceFormula.cs",
+      "executed_sha256": "46b78d2176cff4b7c12c0026f9a8649c725d50d939b283e5b59e3cac374b7c82",
+      "repository_lf_sha256": "abb67842b323c9f97ddb76d161d4b79b3e3ecae87a73ac44f8a7a70a87006dc4",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightStageStatusCatalog.cs",
+      "executed_sha256": "8d6364da5f7e3c7642a891db711149d7f896277e25da8919505fe551cff17c4b",
+      "repository_lf_sha256": "5a31e7dae583d051f06006ac8693a0b99f5ab6590aa835bbcbb881d63c4089d8",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightStageStatusRuntime.cs",
+      "executed_sha256": "0a4c3ac9faa7ae7629ec08eaa8422548be299c6c81f0425c4437881fae7729de",
+      "repository_lf_sha256": "3e2f0f384ad31144c9e0308b53f5842e80c8981d2167fed067636e3dcebbf15b",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightStatusAccumulatedDamageRuntime.cs",
+      "executed_sha256": "08bcdf7a3c3c5d4a3904077a9f38a97e5d501a2ad3f1a93c8a8011d2d15eaf34",
+      "repository_lf_sha256": "6f683c852411a7a1dc2c8e17b6eee9af15b185c92ded96cbc0777634142729de",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightStatusCooldownRuntime.cs",
+      "executed_sha256": "aec2e1600c8cf3673b442860d5707a32d1aa98d78a16468dd2beca15b8a596cc",
+      "repository_lf_sha256": "7862976e1eba2f0f4be12beb24891958eaf2fe2b3a5f3c9e762435a3c4ea157b",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightStatusCreatorDamageBoostRuntime.cs",
+      "executed_sha256": "50ec949a63610d02340be309a9c450bb590effceb6dcaf382f8c21ae5060a68b",
+      "repository_lf_sha256": "db2aaf1bf20b0a4b11e646591cf7166e2a723a78abe38afa04bfb7ccd666f1e5",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Combat/FightStatusLifecycle.cs",
+      "executed_sha256": "13b05d2c86cd55a65f95c91d498a50e6adf7b16e963a49765abac5359053009f",
+      "repository_lf_sha256": "d3af3d02fd27bca9a330bdaf526d3bc1ae5817a1f48b9db6deecdfbff8dec6ec",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/Partners/NpcGiftRules.cs",
+      "executed_sha256": "879827f31cca059fdc95b15682bc957579d8416cfbb6b9efd24e60f38320b7c8",
+      "repository_lf_sha256": "ef1b27d845a757721b4a798f1f1b373793321756e0c290833267fd985a92835b",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/SkillRules/CJK.cs",
+      "executed_sha256": "445d6d8f5528b5572adf35fd3e636110b74dda3ba8307c562c9c71db7081a3e9",
+      "repository_lf_sha256": "41f967691295b64b5230fec9b8617918aa44a8ecf6f373e71ce702262134b6a1",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/SkillRules/OfficialSkillPlanName.cs",
+      "executed_sha256": "09aad59590e80e5786bac67ce33a151511295ef59122766d268fc15b99cc1c1b",
+      "repository_lf_sha256": "e5896467a745e619f81b6bc11bffd44bafd296dfdcc1679fe307f12c2557c3cf",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/OfficialMapDefinition.cs",
+      "executed_sha256": "a4a412bcc47a0ef9ad21cce523cea6dfa6ca70a9beeeb41a743a2e9a1feb3725",
+      "repository_lf_sha256": "2b37406c6717eb29076f47384354350a2611a5c34691e5e521b6face510803bc",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/OfficialStageStateInfo.cs",
+      "executed_sha256": "554eb243127cdaff4de33f5d68397b280e49024f93e2b4cecec3710f982f8ec8",
+      "repository_lf_sha256": "6d97f219bf4be3ee14c7db56d95ab01fb581f05eb1aeb354a00485d40877cac5",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.RoundStartup.cs",
+      "executed_sha256": "6f71225acf6c2e71c095c0bbe079fd602761e1aed85901f58c2824fdd070262c",
+      "repository_lf_sha256": "f1069b0bbbeff068d9c93db89c5abec849759406d41b866e1f510842c328fe30",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Combat/FightBattleExecutor.SkillCasts.cs",
+      "executed_sha256": "c19cf733982e33f0fa82c907183421a16b3193664eea556c9bd7c6689dedd5d7",
+      "repository_lf_sha256": "5121a913437fe6115006be78efebcb83176076c13a4dbcda06e2e5bb2ba6bea3",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Combat/FightBattlePreparationPositions.cs",
+      "executed_sha256": "3434b4e73486d104fdc925cc3888cb82148ca0579279d751b1ade03e6ac43c16",
+      "repository_lf_sha256": "1cbd03aff1fbe2f78c6f7851927a69ad0c5dc0ec3e6e061f9807e2b055c379c9",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Combat/FightBattleResultRules.cs",
+      "executed_sha256": "a479231bb1dbce13cccae07e02f948796b2bb80a4fa5eca01eff018d74c7dc65",
+      "repository_lf_sha256": "0de0fee80a06ebbdcc84223871ab1fbe1ae34ceb68e545b28283ef6b975c7fad",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Combat/FightDamageTestRules.cs",
+      "executed_sha256": "ebc904a4144cf8f1526e0420beecb3e618b9b32818c11d5948a3f7601b118e38",
+      "repository_lf_sha256": "479cc3e89d7708ec2cdb82de0e1b4e5d4f1b807ecf4f911e57f52cf8c478291d",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Combat/FightHitTargetSelectors.cs",
+      "executed_sha256": "b3ab42250bba8d12543af5c824d6d1a44a45e35965b8479f0df8805a679a51b3",
+      "repository_lf_sha256": "6b54787236799f0b6a8a3c96383b5f529c7dbe3163b8e8fdf3183ee5a3aa1ee3",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Combat/FightSkillCastModule.cs",
+      "executed_sha256": "62f1da40f4870d95a8f5a0421c7f434a6f94a87a347cdd27c9cd248b5908d081",
+      "repository_lf_sha256": "ddd70872d7e5d6835de4f5f6ec9c8ef78a119e5a43cf4a206f6ffcab9fd58570",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Combat/FightVoodooDollRules.cs",
+      "executed_sha256": "6e5cafaeaeaf35982a4dbe11d51bd07116e6e7f8eee8494ddade08d8a2cdbd69",
+      "repository_lf_sha256": "c62986c68f96b46de68481cf5767df8c7d5b720a7c3188f80df1f876e8ac0daa",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Equipment/OfficialEquipmentAssetCatalog.cs",
+      "executed_sha256": "938367f661ae30d5039d407a425cbb8f6c83374e313eeb047f9cea8de75639cd",
+      "repository_lf_sha256": "4a6c6cbb68a52f6f5cf0e3d9d22c8618b1398ecc95553f3061fdface2a7486eb",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Equipment/OfficialEquipmentGenerator.cs",
+      "executed_sha256": "1d34396daab97fbebb72eaee6d810e426ec9dcb76eec098f2bf03a28f9f52bc7",
+      "repository_lf_sha256": "3753a231567b5b9ec4bd788564661fd7b6f80d0d883a132b9a7353ff4939281a",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Equipment/OfficialEquipmentJson.cs",
+      "executed_sha256": "bfe8d1dbcb5476693d25a7c7b266b808df7d35fb8ea751887e4c2b9b8d8507c7",
+      "repository_lf_sha256": "45112dc35deadc8b55b64f71442eaa964463e28d76af91a8707b932a99d22ea9",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Equipment/OfflineEquipmentProfile.cs",
+      "executed_sha256": "fe911a06b14d25e08ba91fb6d0c15ea870c98841c4a917e9c892fff182883c1a",
+      "repository_lf_sha256": "ce93f7840d75ed479b613214c87fe7e60c3ff44712fa2188076232e09d6753ad",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/CharacterPropCalculator.cs",
+      "executed_sha256": "7e3a1be75ebc82398476f7114186ef9f3e5c64a82dfb227248312b054eb99846",
+      "repository_lf_sha256": "556db0ede9825d5dcc5982bcb2baf57f40d1af5ce50ed63b5bbed3f0e1edc203",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/DailyDungeonSettlementRecord.cs",
+      "executed_sha256": "6d4af4f3d83aa937a7d88918f91cfd729a6c962b5fd0ab59a9aebae1af4e2d34",
+      "repository_lf_sha256": "e61624a78085e10f1e30d5f22d6a407285b987d8ea5422a3837da8cba93bfbf3",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfficialDailyChallengeCatalog.cs",
+      "executed_sha256": "0bbc7648c7d85dcc1e7cd3ed0ae2d89a52a3d4fb93c22844793a420deb033401",
+      "repository_lf_sha256": "94b32bdc4606001b7389a465132bd8d33c0f093fcc2a7c5be76f202ea8681560",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfficialMainlineTaskCatalog.cs",
+      "executed_sha256": "87ca968b4415f1f13c97e102fefa01c7903c307b37dcdf3115abc42949b641c7",
+      "repository_lf_sha256": "ba176c05581b032d13d4d4eb1a041f3a53a36ceb4fdc6e8e5b56550fb60b400c",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfficialMaterialGatheringCatalog.cs",
+      "executed_sha256": "3a1c26e6999a73b93393fa86065826fea96f1685c882a831bc663b4e6f6db0ab",
+      "repository_lf_sha256": "3f11e9a58dba20e85406e388d34f61c2d0c9a78e64fc5fd58885bdef7bd7d96e",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfficialPetGachaAssetCatalog.cs",
+      "executed_sha256": "6f9c99ac0c056ac21e49ae3bf3c217462d3f3fcba58d5580d1febc94573af7f2",
+      "repository_lf_sha256": "896b92a9306e3f963b18629d8579d78e9ebe06a03358e4e2b715d3434087a89d",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfficialPetGachaCatalog.cs",
+      "executed_sha256": "63171b318c26ef478688e6c7f6c0a1a02ca240818ba77904425d167491b4e538",
+      "repository_lf_sha256": "285a14103b2cf802e220068bf450bab401e26ca12dc35a7796822897c9e5bbe1",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfficialProfessionAchievementRules.cs",
+      "executed_sha256": "80c17f30cbcdc52459203182f82825e2de71ddc05a0c8afe8a7ae2eb3ecee048",
+      "repository_lf_sha256": "e4fc4da910031986b5b6ffb740820f98bdb67665103d2ac6dca2b0910e7ba529",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfficialPropCatalog.cs",
+      "executed_sha256": "6bd80054908268bbb651dda63a539df9dbc5b4bc3e093537583aa03dfc9893f2",
+      "repository_lf_sha256": "d328e9fa2a0105032d380087b3f0594fef0612ab3f5814abb32be751eab8de4b",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfficialPropFormat.cs",
+      "executed_sha256": "fd34668f6d0008e8e957f2475252c7af8b10f2901c3b14b923b09951728570e1",
+      "repository_lf_sha256": "1b7242840301952fec30ef0271dc5cb9162312347a42c71be11a58398d7c2c4c",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfficialSkillRecommendation.cs",
+      "executed_sha256": "7e51aa0a196e46b6856e69b08ff5cd014fc7778fdba39853cdcc4a0a2bc7b91f",
+      "repository_lf_sha256": "b24e42e21187e3f220eadab63cb575f1102b288bfab2520fb4b21ce298e067db",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfficialWishRules.cs",
+      "executed_sha256": "3d79f083e0ac2fdef0707ec2dc4df01a72a6d306deece2849d25224ceba35e4f",
+      "repository_lf_sha256": "75e2e2e9fbac8934106a8182d5a49587eb2b368f693afab493ac690d5178980a",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfficialWorldExplorationCatalog.cs",
+      "executed_sha256": "a1c4a1d9b1d17ab461bb8efbf2cda79dbec10165236b093660455c22e3568dcf",
+      "repository_lf_sha256": "dc2fa17c34daab83b5819893f4f5f9347048ed5d1c87ade1f3dcb560743c1280",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineAstrologicalService.cs",
+      "executed_sha256": "08a493018b1d8522d4c8ea557655143645bdc3651a2f9b77cf3a50d8986b3578",
+      "repository_lf_sha256": "d502740ddff8f3bd31dbc4b261f93447d1634a2b6914f6bc9c89dbd638e5b206",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineBattleSpeedProgress.cs",
+      "executed_sha256": "748b2c6af02c01966d1ea24f1dafcdb459bb1f9f01aafdfd64db6000fa372eb0",
+      "repository_lf_sha256": "e2f04971980aa500d9a2ad04815f8b82ef459f3a0099761b7a150509fed5fba3",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineCharacterExperience.cs",
+      "executed_sha256": "8084648a7c9992db2375428a05c3850c9c69cfbc14d6d95f4d3ccea220b79a78",
+      "repository_lf_sha256": "7a3ec109b0f0059b8924c7968cbf09be0bd183c6f6c92ea1bd96c9634271d652",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineCharacterProgressionService.cs",
+      "executed_sha256": "774216a8b7a9c6365eb365d0a54cb70f2bdcfa2def531dd242f9e7a5c32211e3",
+      "repository_lf_sha256": "b8ab96a4ad1f4d47adf0af784d5bddddefab33b92fa82ed187850e8340b30606",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineDailyChallengeService.cs",
+      "executed_sha256": "6c1ededed5b25aec4205d4797a0b1f05c4359a0f311ddca68d716aa26aff6069",
+      "repository_lf_sha256": "289d35218830cca2ed4ca79dc4ec155d0dd2906ce822144ab4839038a1958e09",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineEquipmentOperations.cs",
+      "executed_sha256": "d5b5f00c3af0dcc0b4818e117507e81c8767a6eb038c69b6bf5b65ded1e7b3dd",
+      "repository_lf_sha256": "7ad040680d76843b8e067924bf905560176b46e6d3efdc6c40c3118a16c2dce2",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineFruitTreeProgress.cs",
+      "executed_sha256": "367ab8c75830840e74a8b93bdeee367364aeb3f796bc03fe0cb83b7c98708a7b",
+      "repository_lf_sha256": "09192f47b8d33783c98c401dad58a5ade12c373213155a123148af6df06624d9",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineFruitTreeService.cs",
+      "executed_sha256": "450ad646e556247a860918bf76dba7ee5ac41821f39175acd48b9f362d21b7de",
+      "repository_lf_sha256": "4b66283cf478e335ece46b7fc78e2d27a6e4d16d4fc1da97147cfe2d7c8d7f25",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineGemForgeService.cs",
+      "executed_sha256": "d8b71443c59d47073ee910b6327b886cd89f228884551fc15a7d4c84ad67f9ca",
+      "repository_lf_sha256": "524f2d32c1c5e0eb49013531f9da07e161dd415b6aad65ccf4db38457da057f7",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineGoddessPropSource.cs",
+      "executed_sha256": "ae18e6a90f4845c2681dbed15b0193851800394487045aadb42fed39ed494f35",
+      "repository_lf_sha256": "f5ec7f5eb355aeb52b9271056e3d715c502b305b4960a6a0945b644a6957a83a",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineHomeShopService.cs",
+      "executed_sha256": "50e53a80a29054730a04f28fe3104870f9054e2437c99c8de3b9c8f0c0a630b5",
+      "repository_lf_sha256": "b3fc4359e083c9abd2be746e616470780ae59b392babbed5c3434a5bf598fcba",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineInventoryCatalog.cs",
+      "executed_sha256": "e15e61e9f87752a26f8421c7ea4205d5fc2976279176161e735a03b11b47af19",
+      "repository_lf_sha256": "c6b0ff69cbeea12d9f323977800c345626d096ced1205fad04a15e8304b4d98e",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineLegionBuildingProgressionService.cs",
+      "executed_sha256": "6061ce036620fa7d8df7b9723c5a058ac9ba9630c3d0e0b287ab55e778500d6b",
+      "repository_lf_sha256": "d364323ce6a565675a4cea3b1ecc72db1760d368f9ed44c3a7f50bd76ce35481",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineProgressSession.cs",
+      "executed_sha256": "0a41b736657ee887e729a8435dee59d9512d56d49754f5c40c2e6ae8d634843d",
+      "repository_lf_sha256": "3f0a7ba4038b66fc5a663b881813f3bb161916617590378680c9184ffcc0b97a",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineProgressSession.Exploration.cs",
+      "executed_sha256": "26f4c2a77f4b13ea04577206d6bcbafa3ba9b4f91192c257f92e3a0dbe949499",
+      "repository_lf_sha256": "7dceb5a824b6ffc9c62e8e3a865065b9b544f18c530a6d14b9b3336a5d6d18a3",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineProgressSession.HeroStatues.cs",
+      "executed_sha256": "a5b8f4e2ff432847860d48c0243b623055673478921495d0075ed8d3207f575b",
+      "repository_lf_sha256": "bee0afb8382f83a31f42fcfefd14b9bd4d51638281b4f6feb42306ef339bad5c",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineProgressSession.Statues.cs",
+      "executed_sha256": "02caa51545a512f674a5b596968a69872ff56b54704362bb7448924dddbea2ef",
+      "repository_lf_sha256": "64dc5c75d0fee1be710e9dca637144da3f5d83c94a941e7320436ffd230e6b7b",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineMaterialGatheringProgress.cs",
+      "executed_sha256": "766b46cd0f91fff2794497cfe2e3e67d9b5a8bd0a6ee393cda8c92718c525dd7",
+      "repository_lf_sha256": "07485a46ae9d100e251bfa246d9ddc047d21813c190f510993c6415c7f6639d1",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineMaterialGatheringService.cs",
+      "executed_sha256": "6a46fe5e7e39de46fd9a1f5e383e1bec23cead4ee504c420e159d2b30644d31b",
+      "repository_lf_sha256": "b7fbfa43d572eb7c8ed0626b037c848f4a8ec10e82ae6a1e9d8a4db83bb86ed2",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineNpcAdventureProgress.cs",
+      "executed_sha256": "0bd28823e170d8d777d26be9c4960021b8a05f0b34f8ab5925aca757fa07902c",
+      "repository_lf_sha256": "7f57a96a45584146e8ee720e21777d679724bea5f3e01491af9a0cae9b40ca6c",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineNpcTravelProgress.cs",
+      "executed_sha256": "3457e9a7d41c0527128084102be96042b0d6b99b183b6217a5f2be1fc7083722",
+      "repository_lf_sha256": "d19b1c2ff48f55137a4ca1f406f4216a9b8b86f0da30bc0a36342ccef4e41d9c",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineNpcTravelPropertyCalculator.cs",
+      "executed_sha256": "59c40da80ae7e694260bbe91e71def40e84cbb0f5b5f3761f377398ed7f79aea",
+      "repository_lf_sha256": "ccb268ba7161a4263a1f207131f1a11cf37c697220d1c05947c0663ae0b460bb",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineNpcTravelService.cs",
+      "executed_sha256": "fa2be54fc925f3e5ddc4ab5fd9d87a019d0f205ec5134082ffd9db19cab466f7",
+      "repository_lf_sha256": "50cf81fdb5d5de0cf3f80009cc118d6ecd8288e3540080359956b71cfb9e9771",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflinePartnerConversationService.cs",
+      "executed_sha256": "ea1f7a4bbb87b84fc7e00e505e16254572cee4c3fa2aa155615236e29a700059",
+      "repository_lf_sha256": "dc1ca6fe4820384e76d0582faf3523a6172c29debe230d2102fd8e3d4e81b119",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflinePetGachaProgress.cs",
+      "executed_sha256": "79ac81792e333d3ffacfae7767cff4d4547f7f2ce2ee03030b3dfd86a7196eda",
+      "repository_lf_sha256": "6cc7859f91f7140b72491b1b7782782da0911d2850cec4cea1860c6c4b04d6e2",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflinePetGachaService.cs",
+      "executed_sha256": "ba3d13e4956d804086ba989502a773ad4224d453503a050bcc3aaabb6391e712",
+      "repository_lf_sha256": "4abe87eef9694d84bef29fb4ce8a622ba60f3d273b168ca1af0e01c17dd9bdf7",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflinePetProgress.cs",
+      "executed_sha256": "e0801b839d1ed79d2cacd471f982d3d5e797c670214f2376ad8b083bf23f0039",
+      "repository_lf_sha256": "15452d6d590490e0dc392f9f388ddec10894a3d8e2f1b61835a1d46dcb67cd26",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflinePetProgressionService.cs",
+      "executed_sha256": "988bfab66851820684127638b0ebd86691d89e2c4ef8b630e6fd113fbf782388",
+      "repository_lf_sha256": "1506762ba64f85bb62d22d4134ca34fb447cc0d832c0d3c7619ff219aca79872",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflinePetPropSource.cs",
+      "executed_sha256": "b02af9e8cae390a817956baa5c5a6ebcee40ddc3d94a288fac9df8ccd65c8a51",
+      "repository_lf_sha256": "872bf6f4c46f2559e5002f0bef34e723ea602b832b9027ccfc687894ad74a239",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineRefreshClock.cs",
+      "executed_sha256": "bfdb55fdbd99cf5e9d460cf256f587706e7d3dd81e6e3457f8049c1e28b704cf",
+      "repository_lf_sha256": "a0eb8d157d49c1c850b69dada8b7d3806afde0662b5ac0008774b5795d34f85a",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineSkillPropSource.cs",
+      "executed_sha256": "3203db77764617d3195dab7cc83827eb8d1c3f800801f03c7f5c3dc4e0876d70",
+      "repository_lf_sha256": "9d6912965a81827af778844df48e69234e2cfff7079583ea7fc25c700d0babc6",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureGachaProgress.cs",
+      "executed_sha256": "c6bc7b075e4ba6ed3088a7eb8bdeb6c2c8a8e20ff326bdb3bdb2e1a7aaff4215",
+      "repository_lf_sha256": "776118dfe1a46a77dc9171e69d6b851474bcc931dfb68306bc2980e29a1128e9",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureGachaService.cs",
+      "executed_sha256": "f320b7b9cd1b0f5c17e43d27a9fa5a55affd80cfd864140a403e8209ac851aeb",
+      "repository_lf_sha256": "e545237e3a5022db9830b07881b52446b8b254b597eeba3ade777b35cec0128c",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineWardrobeRules.cs",
+      "executed_sha256": "b455b8a2b72a045de49c0a2a70d1d47a41f93d0242bdfaf831d2149cedaad9ec",
+      "repository_lf_sha256": "3ec3bf4fd44a2d6a1e32b53e6c2a14a9759cd78ed9a028029014343f3995051e",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineWeeklyChallengeSession.cs",
+      "executed_sha256": "4c232b275b6e279003306aa58d48dcb8d27fcf1cc30232fc6c39380a243cc3fb",
+      "repository_lf_sha256": "cdbc12d1707ddb4842480329445e6f6a5a69331213e3f764adb3e4c95f7de3a7",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineWishProgress.cs",
+      "executed_sha256": "c48ab7a82765aaca309d42713f16f8bcf017e18a6aea6a8ce0e80cf27bf6382e",
+      "repository_lf_sha256": "6060b45f77aa5964cb79606243ff20205241e873cdb56eeff65425115c0e8c4c",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineWishService.cs",
+      "executed_sha256": "fc1fbc5b738364192cdfe984a77d1303996767be8195ed45a39f30f64086ed5e",
+      "repository_lf_sha256": "d8dd1ab745040dfce0b53ae388e9d0a17e99cd445eb7b4ebbe83f0fdf0e37247",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineWorldExplorationService.cs",
+      "executed_sha256": "a663c37e11b1b0043ebad17557c81104c9cbf455559d9073f043ec9c474d6055",
+      "repository_lf_sha256": "c097cdd11f307a0624e5a67a1a35c04206885ae5111b7483d0f8b69f0d18ad33",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineWorldExplorationService.LostGoddess.cs",
+      "executed_sha256": "ee57c4c9b45c8f7e18975f9c982ed62d452dc3a4d4a89b1a5b1556f82c2ed13e",
+      "repository_lf_sha256": "1ac534dc4a65b2657ccf24dbd735ded8f24201df9f9001fd0bbe01f5a14f9ca2",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Skills/OfficialSkillAchievementRules.cs",
+      "executed_sha256": "1fc27d106290be183bf5a44df34b85e2b490210c282e056ba04430538540b77f",
+      "repository_lf_sha256": "9ddd418754827fb726f9d0a39b4ecbb907cd3c06a75b60527fbe740631e5408c",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Skills/OfflineSkillItemNewMarks.cs",
+      "executed_sha256": "356a79560ad15893ca505d99bed1c1dfe68132a6739d0db7aa51cb57b9ae4432",
+      "repository_lf_sha256": "01f2197327e1d2dcef68d196c14d9bd9ca423fbc76a117b857a8c2b740b2cfc8",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Skills/OfflineSkillProfile.cs",
+      "executed_sha256": "1772163b14c1f7f3e39fc8b0c08e97a2e106d68fbad1c80d82ec484b3155fdc0",
+      "repository_lf_sha256": "1b4602579003e6f882639abe6f27a7a377a1f8b6ed1ef92d6603964fb7a9dde3",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/Skills/OfflineSkillProgression.cs",
+      "executed_sha256": "6618e716cb375b6ae648756948626feef62c04e0f2db96d51ad9f44a03c0f3bd",
+      "repository_lf_sha256": "3ba32ce754fe6fb3a23ada5440befb258a25fb36f0e3c63c6c45dda760a643dc",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/State/LocalJsonSaveFile.cs",
+      "executed_sha256": "6f0ebf066dd0c09dd76bd5453bf4371ee9de36b643141e3e23d58b3fab6b3055",
+      "repository_lf_sha256": "bf4cd733716343c2297202cf5433cf7232e307b1d48114731b0277cbc6b875d4",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/State/OfflineConditionAdapter.cs",
+      "executed_sha256": "2c329ce9c2d8b2ce889563086390a9481622567cc9821e7e5266226bf17623eb",
+      "repository_lf_sha256": "22d398d8625a0ad6dc3d0a43b32adcef376487ccec1092b7e5f059e1ef870abc",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/State/OfflineIncomeTimeSegments.cs",
+      "executed_sha256": "c82396fa1d647d047d253ff544f018c503128e087b5aef61b0d90043061dfd4d",
+      "repository_lf_sha256": "8caa9001ea31ff242f05167febd1362072c016587b0136968ae81ef79a6afc01",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/State/OfflineOpeningPolicy.cs",
+      "executed_sha256": "ad192967908321d6775b215f99891226616b4cf38cc68e49b99ae8c4a2515030",
+      "repository_lf_sha256": "3d4ba856498ba23dc92014f13e775087dab786733209fb96fb07cc8bb866f75f",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/State/ProfileSlotCatalog.cs",
+      "executed_sha256": "1b1b9c3617e8553d11ccd4f95b9fdb7d8d2c13b6dc0858d44b92ace9760f280e",
+      "repository_lf_sha256": "d37f787993b1885bd9a95bc8675bb9bb67d37306f2a155e4644fa22f06f9fce0",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/DailyDungeonAchievementRules.cs",
+      "executed_sha256": "71d6e4cebfde22125bfb584e1830bdd95a62bf7e0afae96fa41869130910a20a",
+      "repository_lf_sha256": "ccbccefbd08880979f77a17fc999dc3dbb2789152085709c73bbf01396941e75",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/DailyDungeonModule.LeaderboardGifts.cs",
+      "executed_sha256": "88e2e69062f05a7e94e2b6658280ecdcf538ca9f50d18bcf118510fca633f543",
+      "repository_lf_sha256": "dd2d226c94d973c82f9d16a3f79f6eb8fbff13fcde769dbeaa1d2b5263ed22e1",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/Map14PuzzleAssets.cs",
+      "executed_sha256": "1683ac3de63f9bf5792021001308981b212ac51380eedc5029d3071a3cf75453",
+      "repository_lf_sha256": "b879974e143dee8ed3af079ce6305e6f3d9c7bebf527d2b0c0b05f0101b1ea82",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/OfficialMapExplorationProgress.cs",
+      "executed_sha256": "40cdb7ac3df5be3d44ce49e97e3c98efc73506284084a2e5a09753720c12dd5e",
+      "repository_lf_sha256": "2737fc1bbef03e19de8d76f7b715e6b8b44a1b50312f454e3578f76f1c79e2ef",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/OfficialMapGroundRules.cs",
+      "executed_sha256": "26f725d128cad72cee19e2509f543b8133a1da2de03f794d2c23e1d0e7956c8c",
+      "repository_lf_sha256": "b266f8f9347ab046004c115517d6f03a38d6612438a804cbdf40c44445422c11",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/OfficialMapNavigationView.cs",
+      "executed_sha256": "8301dcec2500bd62f7ce6c51d750eee22d34fea478d76e36103fff1253a26646",
+      "repository_lf_sha256": "7eb74fec3690dbe4c43b3591a03f40c64a535cee729a0a5f8051dddc82677191",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/OfficialMapPathfinder.cs",
+      "executed_sha256": "0a328eb423bd937502741f6161d8467a82c5cea9dfba451c669d558d7febf8f5",
+      "repository_lf_sha256": "26e0ed8142f4e6c437b525b36ac17cfb3f629745fcc0be9437ce8a2a3f3e6f59",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/OfficialMapProgressCalculator.cs",
+      "executed_sha256": "c3a71d56d2a49be14eac7fefd4e360a93d643b79c00a59baf30f4814ae81f0e0",
+      "repository_lf_sha256": "61da9cd5cb0a5031694c37e7242866f4018995653bb7f5a987566adc0f227eb8",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/OfflineArenaSession.cs",
+      "executed_sha256": "31c72330f5059825ef903b0ed975cd19c3563d1f9cb819ea13382017883c0f08",
+      "repository_lf_sha256": "2d5bd0f80c8ac743485721619d3ab43fa917aaed4cd888310f7890a53784422b",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/OfflineDailyChallengeBattleCatalog.cs",
+      "executed_sha256": "230b66d401c8e45a00633fe93dcf7f93710bee8b2d48821132a3cca31a186857",
+      "repository_lf_sha256": "18d351e5149166967c648a7410851db7405bdc3506fd7dd9326260150b47d87a",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/OfflineDailyDungeonModule.cs",
+      "executed_sha256": "884a554383d2ec0970b4517392ef797e9a1d2e473f37fd77373f0cac1ff6b18b",
+      "repository_lf_sha256": "c6208743f46377a64f1fc2229d42f71b074f0f43e5072175ac7923a304b35c52",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/OfflineDailyDungeonSettlementModule.cs",
+      "executed_sha256": "e33613f3fed392ac7e82b5316ffefeff6fdb1044db298e1f416de7ca24e82835",
+      "repository_lf_sha256": "0a084342cfc8b3365889691fd462a11581d49187a76ebaf6e7d066b80781aa48",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/OfflineFantasyTowerSession.cs",
+      "executed_sha256": "1a32280548efdfb72cf41a64c3fe1060e5a582404ba1bee0e6d284b7c460a8b3",
+      "repository_lf_sha256": "d50f05e71bd4cd6d5345f112a76e16fbfdbe2cfd3a89a464c1b28fb9c113a7fc",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/OfflineMapPuzzleMovement.cs",
+      "executed_sha256": "b080c47442336362fefb1fdabddd27cc2114c8d5e88bddb3f97f542fff015bdb",
+      "repository_lf_sha256": "361f5c04c071af5e8d7260513c2cab84b3925d6ef381a8d6a89e1f025d95bedf",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/OfflineMapPuzzleSession.cs",
+      "executed_sha256": "365fa609ae05ea295c90b7065d2bfbdef798723578ae6a7e3948a759e5b75938",
+      "repository_lf_sha256": "b225460f3e11e099cff250188d7db06b514a3015696e4a877d07a1260ad6e917",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/OfflineNpcAssistanceProgress.cs",
+      "executed_sha256": "ef228c51cf4503cf255215ef5c8a2ef3a6c208a5a65695c432c8cef0de05fc90",
+      "repository_lf_sha256": "2a8c8550c91594233acb942e855a97c4280650c69cd5f27089556795619ab365",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/NativeMap14/NativeMap14ButterflyData.cs",
+      "executed_sha256": "421b68fc9f4221606a86b62720b445480874adf12fc22081b0233146a0cad5a8",
+      "repository_lf_sha256": "fc867c00fcd7962b480fb23cad99272bf7e4717903a9a5ba3de7035606bffe96",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/NativeMap14/NativeMap14ButterflyMesh.cs",
+      "executed_sha256": "09c49c6c676ca51c1aa8e2b92477e109f27e5607099e4b707661798856588e19",
+      "repository_lf_sha256": "2a8f5f8942a99acc46b32850c388123e54af5078094d49e866bf07548190a2b1",
+      "reconstruction": "Replace LF with CRLF in the repository LF representation to reproduce executed bytes."
+    }
+  ],
+  "files": [
+    {
+      "path": "Assets/Resources/Map16/story-source.json",
+      "sha256": "7e7b3f874d8279f3c769a80a9ddcfdc092df145cebf5490bc0ca324279dfc683"
+    },
+    {
+      "path": "Assets/Resources/Map16/stories.json",
+      "sha256": "09039973472d935eccea2639e600fc00b14a65065e98ea6f369ff3a17cbbe35a"
+    }
+  ],
+  "previous_outputs": {
+    "unity/Assets/Official/World/Map/16/Source/story-source.json": "734100292801536dcb6365da73721311a4c0983fed8cde7c43d0f03358a96671",
+    "unity/Assets/Game/Resources/Map16/stories.json": "bc48167275950cd5c8a19b346de3745da0c2ca1b87404305e74c6d57888377e8"
+  },
+  "generator": {
+    "path": "scripts/install_current_map16_stories.py",
+    "sha256": "08945cad3560cc5475911423967296ecc375a39093953e0fd2bdeb7139255d35"
+  },
+  "profile_binding": {
+    "mapClassId": 16,
+    "storyResource": "Map16/stories",
+    "storyDataManifest": "911_156995"
+  }
+}

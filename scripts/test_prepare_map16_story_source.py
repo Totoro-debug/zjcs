@@ -46,17 +46,17 @@ class Map16StorySourceTests(unittest.TestCase):
 
         root = Path(__file__).resolve().parents[1]
         source_path = root / "unity/Assets/Official/World/Map/16/Source/story-source.json"
-        receipt = json.loads((root / "assets/reference/official-map/map16-story-source-manifest.json").read_bytes())
+        receipt = json.loads(MODULE.RECEIPT.read_bytes())
         source_bytes = source_path.read_bytes()
         source = json.loads(source_bytes)
-        self.assertEqual("884_156692", receipt["manifest"])
+        self.assertEqual(MODULE.VERSION, receipt["manifest"])
         self.assertEqual(hashlib.sha256(source_bytes).hexdigest(), receipt["outputs"][0]["sha256"])
         table_sources = {row["table"]: row for row in receipt["tables"] if row.get("table")}
         self.assertEqual("defaultpackage_assets_config_luban_dialog.bundle",
                          table_sources["Dialog/dialog_role"]["bundle"])
         self.assertEqual("defaultpackage_assets_config_luban_map.bundle",
                          table_sources["Map/map_logic_entity_tag"]["bundle"])
-        self.assertTrue(all(row["manifest"] == "884_156692" and row["origin"] == "apk_zip"
+        self.assertTrue(all(row["manifest"] == MODULE.VERSION and row["origin"] in ("apk_zip", "official_cdn")
                             for row in table_sources.values()))
         roles = {row["RoleId"] for row in source["dialogRoles"]}
         dialogue_roles = {row["RoleId"] for groups in source["dialogues"].values()

@@ -3,14 +3,17 @@ from __future__ import annotations
 
 import hashlib
 import json
+import argparse
+import shutil
 from pathlib import Path
+from official_source import OfficialSource
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "unity/Assets/Official/World/Map/16/Source/story-source.json"
-SOURCE_RECEIPT = ROOT / "assets/reference/official-map/map16-story-source-manifest.json"
+SOURCE_RECEIPT = ROOT / "assets/reference/official-map/current-map16-story-source-manifest.json"
 OUTPUT = ROOT / "unity/Assets/Game/Resources/Map16/stories.json"
-OUTPUT_RECEIPT = ROOT / "assets/reference/official-map/map16-story-runtime-source-manifest.json"
-VERSION = "884_156692"
+OUTPUT_RECEIPT = ROOT / "assets/reference/official-map/current-map16-story-runtime-source-manifest.json"
+VERSION = OfficialSource().version
 MAP_ID = 16
 
 import sys
@@ -27,21 +30,30 @@ def read_json(path: Path):
     return json.loads(path.read_bytes())
 
 
-def source_record(path: Path) -> dict:
-    raw = path.read_bytes()
+def source_record(path: Path, payload_path=None) -> dict:
+    raw = (payload_path or path).read_bytes()
     return {"path": path.relative_to(ROOT).as_posix(), "bytes": len(raw), "sha256": sha(raw)}
 
 
-def build() -> dict:
-    receipt = read_json(SOURCE_RECEIPT)
+def build(work=None) -> dict:
+    source_file, source_receipt = SOURCE, SOURCE_RECEIPT
+    output_file, output_receipt = OUTPUT, OUTPUT_RECEIPT
+    if work is not None:
+        work = Path(work).resolve()
+        assert work.parent == ROOT / 'output/validation'
+        assert Path(json.loads((work / '.zjcs-validation.json').read_text(encoding='utf-8-sig'))['repository']).resolve() == ROOT
+        folder = work / 'map16-story-current'
+        source_file, source_receipt = folder / SOURCE.name, folder / 'source-receipt.json'
+        output_file, output_receipt = folder / OUTPUT.name, folder / 'runtime-receipt.json'
+    receipt = read_json(source_receipt)
     if receipt.get("manifest") != VERSION or receipt.get("mapClassId") != MAP_ID:
         raise ValueError("Map16 story source receipt does not match the selected official version.")
     expected = {row["path"]: row["sha256"] for row in receipt.get("outputs", [])}
     source_key = SOURCE.relative_to(ROOT).as_posix()
-    if not SOURCE.is_file() or sha(SOURCE.read_bytes()) != expected.get(source_key):
+    if not source_file.is_file() or sha(source_file.read_bytes()) != expected.get(source_key):
         raise ValueError("Pinned Map16 story source is missing or changed.")
 
-    source = read_json(SOURCE)
+    source = read_json(source_file)
     if source.get("manifest") != VERSION or source.get("mapClassId") != MAP_ID:
         raise ValueError("Map16 story source payload does not match its receipt.")
     graphs = source.get("graphs") or {}
@@ -74,14 +86,15 @@ def build() -> dict:
     tags = [row for row in source.get("mapLogicTags", []) if row.get("MapClass") == MAP_ID]
     if len(tags) != len(source.get("mapLogicTags", [])):
         raise ValueError("Map16 source contains a map logic tag for another map.")
-    option_rows = [row for row in source.get("storyOptions", []) if row.get("StoryName") in graphs]
+    option_rows = [dict(row, Text=source['localization'][f"story_{row['StoryName']}_{row['Id']}_option"])
+                   for row in source.get("storyOptions", []) if row.get("StoryName") in graphs]
     hand_in_rows = source.get("handInItems", [])
     fixed_rows = source.get("fixedRewards", [])
 
     runtime = {
         "manifest": VERSION,
         "mapClassId": MAP_ID,
-        "sourceSha256": sha(SOURCE.read_bytes()),
+        "sourceSha256": sha(source_file.read_bytes()),
         "dialogRoles": [{"RoleId": row["RoleId"], "EntityClassId": row["EntityClassId"],
                          "RoleName": row["RoleName"], "PortraitPath": row["PortraitPath"]}
                         for row in roles],
@@ -110,15 +123,20 @@ def build() -> dict:
         "puzzleRules": [],
         "quickBuys": [],
     }
-    write_json(OUTPUT, runtime)
-    json_meta(OUTPUT)
+    write_json(output_file, runtime)
+    if output_file == OUTPUT:
+        json_meta(OUTPUT)
+    else:
+        shutil.copyfile(Path(str(OUTPUT) + '.meta'), Path(str(output_file) + '.meta'))
     result = {
         "manifest": VERSION,
         "mapClassId": MAP_ID,
         "operation": "Normalize the pinned Whale Island story graphs, subgraph closure, localized dialogue, roles, options, and hand-in item rules for the shared offline runtime.",
-        "inputs": [source_record(path) for path in (SOURCE_RECEIPT, SOURCE, Path(__file__),
-                                                     ROOT / "scripts/prepare_unity_map13_story_runtime.py")],
-        "outputs": [source_record(OUTPUT), source_record(OUTPUT.with_name(OUTPUT.name + ".meta"))],
+        "apk_sha256": receipt['apk_sha256'],
+        "inputs": [source_record(SOURCE_RECEIPT, source_receipt), source_record(SOURCE, source_file),
+                   source_record(Path(__file__)), source_record(ROOT / "scripts/prepare_unity_map13_story_runtime.py")],
+        "outputs": [source_record(OUTPUT, output_file),
+                    source_record(OUTPUT.with_name(OUTPUT.name + ".meta"), Path(str(output_file) + '.meta'))],
         "counts": {
             "graphs": len(records), "mainStories": len(main_stories), "subgraphs": len(subgraphs),
             "nodes": sum(len(row["nodes"]) for row in records),
@@ -129,10 +147,12 @@ def build() -> dict:
         },
         "pendingRuntimeBindings": ["official playables", "Map16 battle-runtime", "mainline map host"],
     }
-    write_json(OUTPUT_RECEIPT, result)
+    write_json(output_receipt, result)
     print(json.dumps(result["counts"], ensure_ascii=False, sort_keys=True))
     return result
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--work', type=Path)
+    build(parser.parse_args().work)

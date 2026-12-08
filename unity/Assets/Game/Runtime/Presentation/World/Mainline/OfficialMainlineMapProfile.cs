@@ -61,7 +61,7 @@ namespace Zjcs.Presentation.World
                     bodiesResource: "World/Mainline/Visibility/Map16/bodies",
                     fogResource: "World/Mainline/Fog/Map16",
                     interactionResource: "Map16/interactions", interactionManifest: "884_156692",
-                    localChannelCount: 1, battleDataManifest: "884_156692", storyDataManifest: "884_156692")
+                    localChannelCount: 1, battleDataManifest: "884_156692", storyDataManifest: "911_156995")
             });
 
         public int MapClassId { get; }

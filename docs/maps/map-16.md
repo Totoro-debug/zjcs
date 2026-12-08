@@ -8,6 +8,8 @@
 
 既有地图定义与实体配置以[当前官方配置](../../assets/reference/official-map/current-map16-definition-source-manifest.json)为准，[实体目录](../../assets/reference/official-map/current-map16-entity-catalog-source-manifest.json)保留既有资源绑定；地图表现、剧情及单机规则继续分别维护来源。
 
+既有[剧情输入](../../assets/reference/official-map/current-map16-story-source-manifest.json)与[运行数据](../../assets/reference/official-map/current-map16-story-runtime-source-manifest.json)使用当前官方来源；选项文字由同版本地化表解析，原节点字段及子图连接完整保留。剧情数据格式验证不代表本图完整游玩验证。
+
 ## 自定义实现
 
 - 地区时限从首次达到位阶 4 起算，保留各地区原偏移；高于位阶 4 免除该时限，绳索、等级及其他原条件保留，不使用合服加速。

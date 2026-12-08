@@ -11,7 +11,7 @@ def test_runtime_matches_pinned_source():
     source = json.loads(builder.SOURCE.read_bytes())
     runtime = json.loads(builder.OUTPUT.read_bytes())
     receipt = json.loads(builder.OUTPUT_RECEIPT.read_bytes())
-    assert runtime["manifest"] == "884_156692"
+    assert runtime["manifest"] == builder.VERSION
     assert runtime["mapClassId"] == 16
     assert runtime["sourceSha256"] == builder.sha(builder.SOURCE.read_bytes())
     assert len(runtime["stories"]) == 6
@@ -27,6 +27,8 @@ def test_runtime_matches_pinned_source():
     assert runtime["playables"] == []
     assert {row["StoryName"] for row in source["storyOptions"]} <= {
         story["key"] for story in runtime["stories"] + runtime["subgraphs"]}
+    for option in runtime["storyOptions"]:
+        assert option["Text"] == source["localization"][f"story_{option['StoryName']}_{option['Id']}_option"]
     assert receipt["outputs"][0]["sha256"] == builder.sha(builder.OUTPUT.read_bytes())
     assert receipt["counts"] == {
         "dialogRoles": 2, "dialogueGroups": 17, "dialogueLines": 45, "fixedRewards": 0,

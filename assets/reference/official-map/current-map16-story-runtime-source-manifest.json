@@ -1,0 +1,58 @@
+{
+  "manifest": "911_156995",
+  "mapClassId": 16,
+  "operation": "Normalize the pinned Whale Island story graphs, subgraph closure, localized dialogue, roles, options, and hand-in item rules for the shared offline runtime.",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": [
+    {
+      "path": "assets/reference/official-map/current-map16-story-source-manifest.json",
+      "bytes": 333423,
+      "sha256": "f69a23edc860d0614ca6356c8ce6716ed4bb0a43a533f2234cf99304b0f2500d"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/16/Source/story-source.json",
+      "bytes": 224420,
+      "sha256": "7e7b3f874d8279f3c769a80a9ddcfdc092df145cebf5490bc0ca324279dfc683"
+    },
+    {
+      "path": "scripts/prepare_unity_map16_story_runtime.py",
+      "bytes": 7763,
+      "sha256": "1af49a7fd4ed7f480473837e903933ffa3ba04a46cf625ed0aa8e1ee5e4fa725"
+    },
+    {
+      "path": "scripts/prepare_unity_map13_story_runtime.py",
+      "bytes": 21530,
+      "sha256": "a59c27ae117324221fb0265d4fe483659527343fe8dea25248cf25c5f823d545"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Map16/stories.json",
+      "bytes": 304103,
+      "sha256": "09039973472d935eccea2639e600fc00b14a65065e98ea6f369ff3a17cbbe35a"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map16/stories.json.meta",
+      "bytes": 155,
+      "sha256": "43590942e4afe9942c0e90738384d6d436384171ef167017ed41173eb590c7f7"
+    }
+  ],
+  "counts": {
+    "graphs": 7,
+    "mainStories": 6,
+    "subgraphs": 1,
+    "nodes": 94,
+    "dialogueGroups": 17,
+    "dialogueLines": 45,
+    "dialogRoles": 2,
+    "mapLogicTags": 3,
+    "storyOptions": 6,
+    "fixedRewards": 0,
+    "handInItems": 1
+  },
+  "pendingRuntimeBindings": [
+    "official playables",
+    "Map16 battle-runtime",
+    "mainline map host"
+  ]
+}

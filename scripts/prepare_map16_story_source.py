@@ -5,6 +5,8 @@ import hashlib
 import json
 import re
 import struct
+import argparse
+import shutil
 from pathlib import Path
 
 import xxhash
@@ -13,15 +15,18 @@ from UnityPy.classes.PPtr import PPtr
 from official_apk import Apk, ROOT
 from official_tables import Constructors
 from official_unity_schema import ScriptSchemas
+from current_component_schemas import CurrentSchemas
+from current_native_apk import CurrentNativeApk
+from official_source import OfficialSource
 from prepare_unity_map13_sources import encode, meta
 
 
-VERSION = "884_156692"
+VERSION = OfficialSource().version
 MAP_ID = 16
 STORY_PREFIX = "Map13Story/WhaleIsland/"
 GRAPH_BUNDLE = "defaultpackage_assets_scriptableconfig_story_map13story_whaleisland.bundle"
 DESTINATION = ROOT / "unity/Assets/Official/World/Map/16/Source/story-source.json"
-RECEIPT = ROOT / "assets/reference/official-map/map16-story-source-manifest.json"
+RECEIPT = ROOT / "assets/reference/official-map/current-map16-story-source-manifest.json"
 Wwise_NAMES = (
     "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile",
     "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile",
@@ -51,12 +56,13 @@ def select_story_graphs(graphs: dict[str, dict], rows: list[dict]) -> dict[str, 
     return {name: graphs[name] for name in sorted(expected)}
 
 
-def decode_graphs(apk: Apk, schemas: ScriptSchemas) -> tuple[dict, dict, set[str]]:
+def decode_graphs(apk: Apk, schemas: ScriptSchemas, selected_names=None) -> tuple[dict, dict, set[str]]:
     if GRAPH_BUNDLE not in apk.index:
         raise FileNotFoundError("Selected APK is missing the whale-island story bundle")
     pending = [obj for obj in apk.objects(GRAPH_BUNDLE)
                if obj.type.name == "MonoBehaviour"
-               and obj.read(check_read=False).m_Script.read().m_ClassName == "StoryGraph"]
+               and obj.read(check_read=False).m_Script.read().m_ClassName == "StoryGraph"
+               and (selected_names is None or obj.peek_name() in selected_names)]
     graphs, inputs, node_types = {}, {}, set()
     while pending:
         graph = pending.pop(0)
@@ -140,17 +146,34 @@ def decode_localization(apk: Apk, keys: set[str], required_keys: set[str]) -> tu
     return localized, inputs
 
 
-def build() -> dict:
-    apk = Apk.current()
+def build(work: Path) -> dict:
+    work = work.resolve()
+    assert work.parent == ROOT / 'output/validation'
+    assert Path(json.loads((work / '.zjcs-validation.json').read_text(encoding='utf-8-sig'))['repository']).resolve() == ROOT
+    official = OfficialSource()
+    with CurrentNativeApk(official.prepared_path / 'native-conversion', official.version) as apk:
+        return extract(apk, work)
+
+
+def extract(apk, work) -> dict:
     if apk.version != VERSION:
         raise ValueError("Map16 story source differs from the selected official version")
-    code_root = ROOT / ".tools/source-packages/current" / VERSION / "official-code"
+    code_root = apk.source.prepared_path / 'official-code'
     code_manifest_path = code_root.parent / "code-manifest.json"
     code_manifest = json.loads(code_manifest_path.read_bytes())
     if code_manifest.get("manifest") != VERSION:
         raise ValueError("Map16 story schemas do not belong to the selected source version")
     constructors = Constructors(code_root)
-    schemas = ScriptSchemas(code_root=code_root)
+    assert code_manifest['apk_sha256'] == apk.source.apk_sha256
+    managed = apk.source.prepared_path / 'native-conversion/inputs/Managed'
+    schema_inputs = {}
+    for name, row in code_manifest['assemblies'].items():
+        path = managed / name
+        assert sha(path.read_bytes()) == row['decoded_sha256']
+        schema_inputs[source_path(path)] = row['decoded_sha256']
+    schemas = CurrentSchemas(managed)
+    previous = json.loads(DESTINATION.read_bytes())
+    selected_names = set(previous['graphs'])
     inputs = []
 
     def table(name: str, constructor: str, package: str = "config_luban") -> list[dict]:
@@ -161,8 +184,8 @@ def build() -> dict:
         return constructors.table(raw, constructor)
 
     all_story_rows = table("story", "TbStoryInfo")
-    selected_rows = story_table_rows(all_story_rows)
-    graph_data, graph_inputs, node_types = decode_graphs(apk, schemas)
+    selected_rows = story_table_rows([row for row in all_story_rows if row['StoryName'] in selected_names])
+    graph_data, graph_inputs, node_types = decode_graphs(apk, schemas, selected_names)
     graphs = select_story_graphs(graph_data, selected_rows)
     dialogue_names = set(graphs)
     dialogs = [row for row in table("dialog", "TbDialogInfo") if row.get("StoryName") in dialogue_names]
@@ -249,12 +272,24 @@ def build() -> dict:
         "serverRecords": server_records,
     }
     output = encode(story_source)
-    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
-    DESTINATION.write_bytes(output)
-    meta(DESTINATION)
+    destination = work / 'map16-story-current'
+    destination.mkdir(exist_ok=True)
+    staged = destination / DESTINATION.name
+    staged.write_bytes(output)
+    shutil.copyfile(Path(str(DESTINATION) + '.meta'), Path(str(staged) + '.meta'))
+    code_paths = set()
+    for name in constructors.sources:
+        code_paths.add(next(path for path in (code_root / 'common-source' / directory / (name + '.cs')
+            for directory in ('Common', 'Common.LubanGen')) if path.is_file()))
+    code_paths.update(code_root / 'client-source' / (name + '.cs') for name in node_types
+                      if (code_root / 'client-source' / (name + '.cs')).is_file())
+    code_paths.add(code_root / 'client-source/StoryGraph.cs')
+    original_code = apk.source.verify_code_files(sorted(code_paths))
     record = dict(format=1, manifest=VERSION, mapClassId=MAP_ID,
         operation="Decode official Map16 whale-island story graphs, dialogue, roles, map logic tags, options, referenced rewards and hand-in configuration, Chinese text and paired server records; no story runtime or server execution is inferred.",
         codeManifestSha256=sha(code_manifest_path.read_bytes()),
+        apk_sha256=apk.source.apk_sha256, original_code=original_code, schema_inputs=schema_inputs,
+        generator=dict(path=source_path(Path(__file__)), sha256=sha(Path(__file__).read_bytes())),
         tables=inputs,
         localizationInputs=localization_inputs,
         graphs=[dict(name=name, **graph_inputs[name]) for name in sorted(graph_inputs)],
@@ -270,11 +305,12 @@ def build() -> dict:
             dialogRoles=len(dialog_roles), mapLogicTags=len(map_logic_tags), options=len(options),
             fixedRewards=len(fixed_rewards), handInItems=len(hand_in_items),
             localizationKeys=len(localized), serverRecords=len(server_records)))
-    RECEIPT.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
-    apk.archive.close()
+    (destination / 'source-receipt.json').write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
     print(json.dumps(record["counts"], ensure_ascii=False, sort_keys=True))
     return record
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--work', type=Path, required=True)
+    build(parser.parse_args().work)
