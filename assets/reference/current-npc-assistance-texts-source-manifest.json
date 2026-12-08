@@ -1,0 +1,50 @@
+{
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "format": 1,
+  "format_changed": false,
+  "language_sources": [
+    {
+      "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "bytes": 5556,
+      "manifest": "911_156995",
+      "md5": "495eff606d09ccff377d3b54ba4c1bc4",
+      "name": "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile",
+      "origin": "apk_zip",
+      "payload_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "raw_size": 5556
+    },
+    {
+      "bytes": 5862572,
+      "manifest": "911_156995",
+      "md5": "70b7320eb60b7ed662804cf712d4ea53",
+      "name": "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile",
+      "origin": "official_cdn",
+      "payload_sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f",
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f",
+      "size": 5862572,
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile"
+    }
+  ],
+  "manifest": "911_156995",
+  "operation": "Compare every existing NPC name and invitation text with current Chinese language payloads; preserve entries and resource identities.",
+  "outputs": [
+    {
+      "entries": 85,
+      "meta_sha256": "95dc7937471a9cb6101502eacf174c2f0c98b05adfb9930dcead28402eb5d347",
+      "path": "unity/Assets/Game/Resources/Map12/Team/npc-assistance-texts.json",
+      "previous_sha256": "06abdfc219e7683be4dfe679af5d28f6b4b8e06b9b07ddd589c5dd746dfd8458",
+      "sha256": "82245cd1b9fb09179c23439a776786b68bdaab237a7362df858bcffe6d24c5e3"
+    },
+    {
+      "entries": 110,
+      "meta_sha256": "d8e1e332a74b361ecf235fc34a6ba7484cb06c9d98770ba0d6fc2306d7430d5f",
+      "path": "unity/Assets/Game/Resources/Map12/Team/invite-texts.json",
+      "previous_sha256": "c6b91fcf46e08c5974f593c435eb9f57167b5f7e6d6315dc7cc7b414507dab9d",
+      "sha256": "701abf489db4e3f3a1eeb497ffd528aeee3c3a28499036f073926611447df8bb"
+    }
+  ],
+  "tool_sha256": "2370e966dfafa344816d76927bf7f336c5b0d6e48fcd17b2b98595b27d8185be"
+}
