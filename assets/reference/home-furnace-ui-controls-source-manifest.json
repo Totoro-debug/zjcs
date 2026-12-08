@@ -1,0 +1,38 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/BagualuPanel.cs": "c6372d458ba617f62c4f42d34c7fdce5a3e598636ed545f5f06719e1f6d66f47",
+    ".tools/source-packages/current/official-code/client-source/BagualuFunctionType.cs": "a0e3569cb881ff3b0fcd3b64627c7add5603da6c51dd2d302a57e7a67c4ac1bb",
+    ".tools/source-packages/current/official-code/common-source/Common/FunctionType.cs": "c677ecc14e0a27e510f944eef0af870dab0a93bde4818faa20a1f7614a06ed3f",
+    ".tools/source-packages/current/official-code/client-source/PlayerUIBase.cs": "75c025c1a350a752d92962887fa9d978ce7258f5854df6b968145c5420a89a81",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionPlayerUIBase.cs": "25f54a8fd42db3fb9402ca4026e45ac9a4e9260ed404a203629bad45ea19af77",
+    "scripts/prepare_home_furnace_ui_controls.py": "785b4dd6eda6a9ca7dede3e851b17d45fed905ee614268aa00089c031d158178"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/HomeFurnaceUI/BagualuPanel.cs": "7063bd7a5a2b8947b9c1a48ad9253c7ac34ec40ab5568a4301bacbc18c934e45",
+    "unity/Assets/Game/Runtime/Official/HomeFurnaceUI/BagualuPanel.cs.meta": "4e9a936bf588171aa90551026704da3a41251959a25c445abf2ec6b020c63650",
+    "unity/Assets/Game/Runtime/Official/HomeFurnaceUI/BagualuFunctionType.cs": "5dbf65c4fb0426ca1fd75fe77716f9808a9c6da523ec06688d08650efb94cbfa",
+    "unity/Assets/Game/Runtime/Official/HomeFurnaceUI/BagualuFunctionType.cs.meta": "8fc05f8561f364f4cebb4d6cf2e45d66956715267fc72a775c345bd060c08025",
+    "unity/Assets/Game/Runtime/Official/HomeFurnaceUI/FurnaceFunctionType.cs": "bbe2c1441cf317c06381863546edd51ddb6cafba96b1e3a5e210c134a4dd773c",
+    "unity/Assets/Game/Runtime/Official/HomeFurnaceUI/FurnaceFunctionType.cs.meta": "f418ba0d682bc46fc6047672bb96e87820cf49046e50beb66789127ee33c9630",
+    "unity/Assets/Game/Runtime/Official/HomeFurnaceUI/IHomeFurnaceViewServices.cs": "7da629b187b2e86feec70a97ff3c964067f3d605edc7bf0141fc427e152721a6",
+    "unity/Assets/Game/Runtime/Official/HomeFurnaceUI/IHomeFurnaceViewServices.cs.meta": "d39d0a8f9e03d1611642162f40e8625b18940230828e464a8b775da05c774fca",
+    "unity/Assets/Game/Runtime/Official/HomeFurnaceUI/Zjcs.Official.HomeFurnaceUI.asmdef": "3beec3dbc6fc6ca049dbb4d64dcae3e167b4ee1e54994b78544a8286ae92eb5b",
+    "unity/Assets/Game/Runtime/Official/HomeFurnaceUI/Zjcs.Official.HomeFurnaceUI.asmdef.meta": "d160da1db953774d5ac4d39c096de1b86a7d88064724aaf090e3831a62a9db97"
+  },
+  "validation_inputs": {
+    "scripts/test_home_furnace_controls.ps1": "edc3e3026735e6d691d0e4a83ba8167fcd4d0b931d27e9538df34a75df318bd8",
+    "scripts/fixtures/home_furnace_controls_validation.cs": "426b191164606542abb9f1184b2712882ba72c40bca304e742e3ac7d367e5d20",
+    "scripts/fixtures/home_furnace_oracle_services.cs": "501f0c9a973eb79991f1d8b7059a1b1f4867f3f11c26631fe416eecc7c9f2878"
+  },
+  "adaptations": [
+    "Reuse the verified original player UI lifecycle and native tab/state controls.",
+    "Keep parser and player function-limit queries separate, with exact original function IDs.",
+    "Inject role services while inactive; preserve every original tab, selection, reset and child-page call."
+  ],
+  "scope": "Original furnace host controller module only. Native window resources, all four child pages, scene entry and Windows Player flow remain separate."
+}
