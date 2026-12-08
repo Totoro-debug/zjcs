@@ -16,15 +16,16 @@ $native=[IO.Path]::GetFullPath($NativeWork)
 $record=Get-Content -LiteralPath (Join-Path $native 'source-manifest.json') -Raw|ConvertFrom-Json
 $validationRoot=[IO.Path]::GetFullPath((Join-Path $repository 'output/validation'))
 if((Split-Path $native -Parent) -ne $validationRoot -or $record.manifest -ne '911_156995'){throw 'Use the owned fixed-source cooking native stage.'}
-foreach($entry in $record.inputs.PSObject.Properties){
-    if((Get-FileHash -LiteralPath (Join-Path $repository $entry.Name) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Value){throw ('Original cooking native input differs: '+$entry.Name)}
-}
+& $Python (Join-Path $PSScriptRoot 'verify_home_native_inputs.py') (Join-Path $native 'source-manifest.json')
+if($LASTEXITCODE -ne 0){throw 'Original cooking native inputs differ.'}
 $work=Join-Path $validationRoot ('cooking-ui-controls-'+[guid]::NewGuid().ToString('N'))
 [void](New-Item -ItemType Directory -Path $work)
 @{format=1;repository=$repository;ownerPid=$PID}|ConvertTo-Json|Set-Content (Join-Path $work '.zjcs-validation.json') -Encoding utf8
 $proof=@{}
 $paths=@('unity/Assets/Game/Runtime/Official/CookingUI.meta')
 $paths+=Get-ChildItem -LiteralPath (Join-Path $repository 'unity/Assets/Game/Runtime/Official/CookingUI') -File|ForEach-Object {$_.FullName.Substring($repository.Length+1).Replace('\','/')}
+$paths+='unity/Assets/Game/Runtime/Offline/CookingUI.meta'
+$paths+=Get-ChildItem -LiteralPath (Join-Path $repository 'unity/Assets/Game/Runtime/Offline/CookingUI') -File|ForEach-Object {$_.FullName.Substring($repository.Length+1).Replace('\','/')}
 foreach($relative in @('ProfessionUI/ProfessionItemIconReuse.cs','EquipmentUI/LoopScrollRecyclable.cs','EquipmentUI/ILoopScrollItemRecyclable.cs')){
     $paths+='unity/Assets/Game/Runtime/Official/'+$relative;$paths+='unity/Assets/Game/Runtime/Official/'+$relative+'.meta'
 }
@@ -50,7 +51,7 @@ $fixture=Join-Path $project 'Assets/Editor/CookingUIControlsValidation'
 $sourceFixture=Join-Path $PSScriptRoot 'fixtures/cooking_ui_controls_validation.cs'
 Copy-Item -LiteralPath $sourceFixture -Destination (Join-Path $fixture 'CookingUIControlsValidation.cs') -Force
 $proof['scripts/fixtures/cooking_ui_controls_validation.cs']=(Get-FileHash -LiteralPath $sourceFixture -Algorithm SHA256).Hash.ToLowerInvariant()
-@{name='CookingUIControlsValidation';includePlatforms=@('Editor');references=@('Zjcs.Official.CookingUI','Zjcs.Official.ProfessionUI','Zjcs.Official.WorldUI','Zjcs.Official.HomeCountControlsUI','Unity.ugui','Unity.TextMeshPro')}|ConvertTo-Json|Set-Content (Join-Path $fixture 'CookingUIControlsValidation.asmdef') -Encoding utf8
+@{name='CookingUIControlsValidation';includePlatforms=@('Editor');references=@('Zjcs.Official.CookingUI','Zjcs.Official.ProfessionUI','Zjcs.Official.WorldUI','Zjcs.Official.HomeCountControlsUI','Zjcs.Offline.CookingUI','Zjcs.Offline.Cooking','Zjcs.Offline.ItemMergeUI','Zjcs.Offline.ProfessionUI','Unity.ugui','Unity.TextMeshPro')}|ConvertTo-Json|Set-Content (Join-Path $fixture 'CookingUIControlsValidation.asmdef') -Encoding utf8
 $proof|ConvertTo-Json|Set-Content (Join-Path $work 'staged-source.json') -Encoding utf8
 $names=@('ZJCS_COOKING_UI_PROJECT','ZJCS_COOKING_UI_OUTPUT','ZJCS_BATTLE_INPUT_AUTOMATION');$prior=@{}
 foreach($name in $names){$prior[$name]=[Environment]::GetEnvironmentVariable($name)}

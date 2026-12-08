@@ -159,6 +159,38 @@ public static class ProfessionItemIconReuse {
     ''' + body.replace('{', '{\n        var info = readItem(classId);', 1) + '\n}\n}\n').encode()
 
 
+def cooking_icon(original):
+    text = re.sub(r'\bDisposableBag\b', 'ProfessionResourceOperationBag', clean(original))
+    text = text.replace('private IResourceLoader ResourceLoader { get; set; }',
+                        'private IProfessionImageResourceLoader ResourceLoader => ProfessionImageResourceBridge.Resolve(EffectIcon);')
+    text = text.replace('mDisposableBag = default;', 'mDisposableBag = new ProfessionResourceOperationBag();')
+    text = text.replace('mDisposableBag.Dispose();', 'mDisposableBag?.Dispose();')
+    text = text.replace('CookingInfo cookingInfo = myInfo.PartInfo as CookingInfo;',
+                        'CookingIconEffect cookingInfo = (readEffect ?? throw new InvalidOperationException("Bind the original cooking icon data."))(myInfo.ClassId);')
+    text = text.replace('Disposable.AddTo<AssetOperationHandle<Sprite>>(ResourceLoader.LoadSprite(effectIcon), ref mDisposableBag).Result',
+                        'mDisposableBag.Add(ResourceLoader.LoadAsset<Sprite>("Assets/Image/" + effectIcon)).Result')
+    text = text.replace('TryParseHtmlString(cookingInfo.EffectIconColor, ref color)', 'TryParseHtmlString(cookingInfo.EffectIconColor, out color)')
+    for token in ('Disposable.', 'AssetOperationHandle<', '.LoadSprite(', 'IResourceLoader ', 'mDisposableBag = default;'):
+        if token in text:
+            raise ValueError('Unbound original cooking icon dependency: ' + token)
+    at = text.index('\n{') + 2
+    text = text[:at] + '''
+    private Func<int, CookingIconEffect> readEffect;
+    public void ConfigureCooking(Func<int, CookingIconEffect> value) {
+        if (gameObject.activeInHierarchy) throw new InvalidOperationException("Bind original cooking icon data while inactive.");
+        readEffect = value ?? throw new ArgumentNullException(nameof(value));
+    }
+''' + text[at:]
+    value = '''[Serializable]
+public struct CookingIconEffect {
+    public int Id;
+    public string EffectIcon;
+    public string EffectIconColor;
+}
+'''
+    return (HEADER + value + text + '\n}\n').encode()
+
+
 def prepare(check=False):
     prepare_shared_comparer(True)
     source = OfficialSource()
@@ -168,9 +200,12 @@ def prepare(check=False):
         ('ICookingNewMarkManager', 'client-source'), ('CookingItemComparer', 'common-source'),
         ('CookingMakeItemComparer', 'common-source'), ('IItemIconManagerExtensions', 'client-source'),
         ('LoopScrollRecyclable', 'client-source'), ('ILoopScrollItemRecyclable', 'client-source'),
-        ('TMPFloatEffect', 'client-source'), ('StateAnimatorConfig', 'framework-source'),
+        ('TMPFloatEffect', 'client-source'), ('ItemIconCooking', 'client-source'), ('StateAnimatorConfig', 'framework-source'),
         ('StateAnimatorData', 'framework-source'))}
-    inputs = source.verify_code_files(list(originals.values()))
+    original_loader = code / 'framework-firstpass-source/ResourceLoaderExtensions.cs'
+    if '"Assets/Image/" + spriteName' not in original_loader.read_text('utf-8-sig'):
+        raise ValueError('Reconcile the original cooking effect sprite address prefix')
+    inputs = source.verify_code_files([*originals.values(), original_loader])
     for path in (ROOT / 'assets/reference/item-merge-ui-controls-source-manifest.json',
                  DEST.parent / 'ItemMergeUI/ItemMergeViewComparer.cs'):
         inputs[path.relative_to(ROOT).as_posix()] = digest(path.read_bytes())
@@ -198,6 +233,7 @@ def prepare(check=False):
     outputs.update({DEST / (name + '.cs'): comparer(name, originals[name].read_text('utf-8-sig'))
                     for name in ('CookingItemComparer', 'CookingMakeItemComparer')})
     outputs[DEST / 'ICookingNewMarkManager.cs'] = (HEADER + originals['ICookingNewMarkManager'].read_text('utf-8-sig') + '\n}\n').encode()
+    outputs[DEST / 'ItemIconCooking.cs'] = cooking_icon(originals['ItemIconCooking'].read_text('utf-8-sig'))
     outputs[DEST.parent / 'ProfessionUI/ProfessionItemIconReuse.cs'] = icon_reuse(originals['IItemIconManagerExtensions'].read_text('utf-8-sig'))
     assembly = dict(name='Zjcs.Official.CookingUI', autoReferenced=False, references=[
         'Unity.TextMeshPro', 'Unity.ugui', 'Zjcs.Official.ProfessionUI', 'Zjcs.Official.WorldUI',
