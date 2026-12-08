@@ -68,7 +68,8 @@ def prepare(check=False):
     runtime = ROOT / 'unity/Assets/Game/Runtime'
     paths.extend(path for path in (runtime / 'Offline/ItemMergeUI').iterdir() if path.is_file())
     for name in ('Offline/HomeUI/OfflineHomeFunctionLimits.cs', 'Official/ProfessionUI/ProfessionAwardManager.cs',
-                 'Offline/ProfessionUI/OfflineNativeUseItemBindings.cs', 'Presentation/Home/HomeFeatureRuntime.ItemMerge.cs'):
+                 'Offline/ProfessionUI/OfflineNativeUseItemBindings.cs', 'Offline/ProfessionUI/OfflineNativeInventoryView.cs',
+                 'Presentation/Home/HomeFeatureRuntime.ItemMerge.cs'):
         paths.extend((runtime / name, runtime / (name + '.meta')))
     paths.append(runtime / 'Presentation/Home/Zjcs.Presentation.Home.asmdef')
     paths.append(runtime / 'Presentation/Home/OfflineHomeBedAwards.cs')
@@ -78,6 +79,7 @@ def prepare(check=False):
         function_type=function, products=sorted(products), limit_rows=limits, condition_types=sorted(kinds),
         adaptations=['The shared current home predicates read the same durable player and explicit candidate snapshot.',
             'Original CompositeOr client descriptions inspect only the first child and retain unsupported empty text diagnostics.',
+            'Native item wrappers share the owning role inventory; cached counts only produce ordered post-commit notifications and never create another save.',
             'Local direct merge commits precede inventory notifications and original award presentation; UI completion is dispatched asynchronously.',
             'The original page is injected before activation inside its parent; the complete furnace parent and remaining pages have separate owners.'])
     raw = (json.dumps(record, ensure_ascii=False, indent=2) + '\n').encode()

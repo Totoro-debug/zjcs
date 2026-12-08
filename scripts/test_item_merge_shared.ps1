@@ -21,7 +21,7 @@ $paths=@('unity/Assets/Game/Runtime/Official/ItemMergeUI.meta',
     'unity/Assets/Game/Runtime/Offline/Progression/OfflineItemMergeService.cs',
     'unity/Assets/Game/Runtime/Offline/Progression/OfflineItemMergeService.cs.meta')
 foreach($relative in @('Official/ProfessionUI/ProfessionAwardManager.cs','Offline/HomeUI/OfflineHomeFunctionLimits.cs',
-    'Offline/ProfessionUI/OfflineNativeUseItemBindings.cs')){
+    'Offline/ProfessionUI/OfflineNativeUseItemBindings.cs','Offline/ProfessionUI/OfflineNativeInventoryView.cs')){
     $paths+='unity/Assets/Game/Runtime/'+$relative
     $paths+='unity/Assets/Game/Runtime/'+$relative+'.meta'
 }

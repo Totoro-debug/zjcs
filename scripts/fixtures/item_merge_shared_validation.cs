@@ -62,7 +62,7 @@ public static class ItemMergeSharedValidation
         recipes[0].ProductId = -1;
         Require(catalog.CreateRecipes()[0].ProductId == originalProduct,
             "A native window cannot mutate the shared recipe catalog through its recipe view.");
-        if (Environment.GetEnvironmentVariable("ZJCS_ITEM_MERGE_NATIVE") == "1") CheckNativeAssets(catalog);
+        if (Environment.GetEnvironmentVariable("ZJCS_ITEM_MERGE_NATIVE") == "1") { CheckNativeAssets(catalog); CheckLiveInventory(profile, profiles, slot); }
         bool blocked = false; int qualifications = 0;
         var merge = new OfflineItemMergeService(profile, catalog, (save, itemId) => { qualifications++; return blocked; });
         long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -130,6 +130,51 @@ public static class ItemMergeSharedValidation
         Require(typeof(Zjcs.Official.ItemMergeUI.MergeDetailPanel).GetMethod("Init") != null
             && typeof(Zjcs.Official.ItemMergeUI.ComposeTargetDialog).GetMethod("GuideToSelectItem") != null,
             "Complete original native merge controllers compile with the shared quantity, icon and loop-scroll controls.");
+    }
+    private static void CheckLiveInventory(OfflineMainlineProgressSession profile, ProfileSlotCatalog profiles, string slot)
+    {
+        var assets = Zjcs.Offline.ItemMergeUI.OfflineItemMergeAssets.LoadDefault();
+        int first = assets.Data.Items[0].ClassId, second = assets.Data.Items[1].ClassId;
+        using var live = new Zjcs.Offline.ProfessionUI.OfflineNativeInventoryView(profile, assets.Item,
+            () => assets.Data.Items.Select(item => item.ClassId), id => id == first, location => Equals(location, "native-map"));
+        var wrapper = live.GetItemData(first);
+        Require(ReferenceEquals(wrapper, live.GetItemData(first)) && ReferenceEquals(wrapper.Info, assets.Item(first))
+            && (int)wrapper.GetQuality() == assets.Item(first).Quality && wrapper.CanExpire()
+            && live.CanGetItemFromMapLocation("native-map") && !live.CanGetItemFromMapLocation("unavailable"),
+            "Shared native wrappers retain actual item metadata and owner-specific expiry/map qualification.");
+        var notices = new System.Collections.Generic.List<int>();
+        long previous = wrapper.Count;
+        object source = new object();
+        live.OnItemCountUpdate += (item, before, origin) => {
+            notices.Add(item.Id);
+            Require(item.Count == profile.InventoryCount(item.Id) && before != item.Count,
+                "Every notification observes committed inventory with its previous count.");
+            if (ReferenceEquals(origin, source) && item.Id == first) Require(before == previous, "The first commit retains its previous count.");
+        };
+        string unchanged = JsonUtility.ToJson(profile.Save);
+        live.Synchronize(); live.PublishCounts(new[] { first, first }, source);
+        Require(notices.Count == 0 && unchanged == JsonUtility.ToJson(profile.Save), "Read-only synchronization emits no phantom change and never writes role state.");
+        Require(profile.ApplyInventoryTransaction("native-inventory:local", save => {
+            foreach (int id in new[] { first, second })
+                if (!OfflineInventoryOperations.Grant(save.Player, id, 2, DateTimeOffset.UtcNow.ToUnixTimeSeconds()).IsApplied)
+                    throw new InvalidOperationException("Cannot fund shared native inventory.");
+        }).IsApplied, "Commit through the actual owning profile.");
+        live.PublishCounts(new[] { second, first, second }, source);
+        Require(notices.SequenceEqual(new[] { second, first }) && wrapper.Count == previous + 2,
+            "Shared notifications preserve original transaction order, deduplicate IDs and keep existing wrappers live.");
+        notices.Clear();
+        var other = OfflineMainlineProgressSession.OpenCharacter(profiles, slot);
+        Require(other.ApplyInventoryTransaction("native-inventory:external", save => {
+            if (!OfflineInventoryOperations.Grant(save.Player, first, 3, DateTimeOffset.UtcNow.ToUnixTimeSeconds()).IsApplied)
+                throw new InvalidOperationException("Cannot commit external role inventory.");
+        }).IsApplied, "Commit an external owner update to the same isolated role.");
+        live.Synchronize();
+        Require(notices.SequenceEqual(new[] { first }) && wrapper.Count == previous + 5,
+            "Save reload propagates an external commit into an already-bound native item wrapper.");
+        unchanged = JsonUtility.ToJson(OfflineMainlineProgressSession.OpenCharacter(profiles, slot).Save);
+        live.Dispose(); notices.Clear(); live.PublishCounts(new[] { first }, source); live.Synchronize();
+        Require(notices.Count == 0 && unchanged == JsonUtility.ToJson(OfflineMainlineProgressSession.OpenCharacter(profiles, slot).Save),
+            "Closing the native owner releases callbacks without touching the saved inventory.");
     }
     private static void CheckNativeAssets(OfflineItemMergeCatalog catalog)
     {

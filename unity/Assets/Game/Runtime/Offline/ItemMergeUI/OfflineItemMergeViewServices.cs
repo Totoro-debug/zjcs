@@ -6,6 +6,7 @@ using Zjcs.Official.HomeConditions;
 using Zjcs.Official.ItemMerge;
 using Zjcs.Official.ItemMergeUI;
 using Zjcs.Official.ProfessionUI;
+using Zjcs.Offline.ProfessionUI;
 using ItemType = Zjcs.Official.TreasurePanelData.ItemType;
 using SourceOperate = Zjcs.Official.TreasureTaskRules.SourceOperate;
 
@@ -38,10 +39,7 @@ namespace Zjcs.Offline.ItemMergeUI
         private readonly Action<Action<ComposeTargetDialog>> popup;
         private readonly Action close;
         private readonly Action<string, object[]> broadcast;
-        private readonly Func<int, bool> canExpire;
-        private readonly Func<object, bool> canGetFromMap;
-        private readonly Dictionary<int, long> counts = new Dictionary<int, long>();
-        private readonly Dictionary<int, Item> items = new Dictionary<int, Item>();
+        private readonly OfflineNativeInventoryView inventory;
         private readonly List<Func<object, bool>> handlers = new List<Func<object, bool>>();
         private bool disposed;
         public IHomeConditionPlayer Conditions { get; }
@@ -50,7 +48,10 @@ namespace Zjcs.Offline.ItemMergeUI
         public bool AwardManagerAvailable => true;
         public OfficialItemMergeRules Rules => merge.Rules;
         public ItemMergeInfo[] Recipes => catalog.CreateRecipes();
-        public event Action<IProfessionItemData, long, object> OnItemCountUpdate;
+        public event Action<IProfessionItemData, long, object> OnItemCountUpdate {
+            add => inventory.OnItemCountUpdate += value;
+            remove => inventory.OnItemCountUpdate -= value;
+        }
 
         public OfflineItemMergeViewServices(OfflineMainlineProgressSession profile, OfflineItemMergeAssets assets,
             OfflineItemMergeCatalog catalog, OfflineItemMergeViewLimits limits, IHomeConditionPlayer conditions,
@@ -71,29 +72,22 @@ namespace Zjcs.Offline.ItemMergeUI
             this.popup = popup ?? throw new ArgumentNullException(nameof(popup));
             this.close = close ?? throw new ArgumentNullException(nameof(close));
             this.broadcast = broadcast ?? throw new ArgumentNullException(nameof(broadcast));
-            this.canExpire = canExpire ?? throw new ArgumentNullException(nameof(canExpire));
-            this.canGetFromMap = canGetFromMap ?? throw new ArgumentNullException(nameof(canGetFromMap));
             merge = new OfflineItemMergeService(profile, catalog, limits.IsTransactionLimited);
             comparer = new ItemMergeViewComparer(item => (ItemType)assets.Item(item.ClassId).ItemType,
                 item => assets.Item(item.ClassId).Rank, assets.Data.PlayerExpItemId);
-            profile.Reload();
-            foreach (var item in assets.Data.Items) counts.Add(item.ClassId, GetItemAmount(item.ClassId));
+            inventory = new OfflineNativeInventoryView(profile, GetItem, () => assets.Data.Items.Select(item => item.ClassId),
+                canExpire, canGetFromMap);
         }
 
-        public long GetItemAmount(int itemId) => profile.InventoryCount(itemId);
+        public long GetItemAmount(int itemId) => inventory.GetItemAmount(itemId);
         public IProfessionItemInfo GetItem(int itemId) => assets.Item(itemId);
         public ItemType GetItemType(IProfessionItemInfo item) => (ItemType)assets.Item(item.ClassId).ItemType;
         public bool IsFunctionLimited(int itemId) => limits.IsLimited(this, itemId);
         public IItemMergeViewLimit GetLimit(int itemId) => limits.GetLimit(itemId);
         public bool ShowCanMergeRedDot(ItemType type) => assets.Data.ShowCanMergeRedDotItemTypes.Contains((int)type);
         public int CompareItems(IProfessionItemInfo left, IProfessionItemInfo right) => comparer.DefaultComparer(left, right);
-        public bool CanGetItemFromMapLocation(object location) => canGetFromMap(location);
-        public IProfessionItemData GetItemData(int id)
-        {
-            assets.Item(id);
-            if (!items.TryGetValue(id, out var value)) items.Add(id, value = new Item(this, id));
-            return value;
-        }
+        public bool CanGetItemFromMapLocation(object location) => inventory.CanGetItemFromMapLocation(location);
+        public IProfessionItemData GetItemData(int id) => inventory.GetItemData(id);
         public void RegisterRewardHandler(Func<object, bool> handler)
         { EnsureAlive(); handlers.Add(handler); awards.RegisterHandler(handler); }
         public void RemoveRewardHandler(Func<object, bool> handler)
@@ -127,17 +121,11 @@ namespace Zjcs.Offline.ItemMergeUI
         public void Synchronize()
         {
             if (disposed) return;
-            profile.Reload();
-            PublishCounts(assets.Data.Items.Select(item => item.ClassId), null);
+            inventory.Synchronize();
         }
         private void PublishCounts(IEnumerable<int> ids, object source)
         {
-            foreach (int id in ids.Distinct()) {
-                counts.TryGetValue(id, out long before);
-                long after = GetItemAmount(id);
-                counts[id] = after;
-                if (after != before) OnItemCountUpdate?.Invoke(GetItemData(id), before, source);
-            }
+            inventory.PublishCounts(ids, source);
         }
         private void EnsureAlive()
         { if (disposed) throw new ObjectDisposedException(nameof(OfflineItemMergeViewServices)); }
@@ -145,17 +133,7 @@ namespace Zjcs.Offline.ItemMergeUI
         {
             if (disposed) return;
             foreach (var handler in handlers) awards.RemoveHandler(handler);
-            handlers.Clear(); OnItemCountUpdate = null; disposed = true;
-        }
-        private sealed class Item : IProfessionItemData
-        {
-            private readonly OfflineItemMergeViewServices owner;
-            public int Id { get; }
-            public Item(OfflineItemMergeViewServices owner, int id) { this.owner = owner; Id = id; }
-            public long Count => owner.GetItemAmount(Id);
-            public IProfessionItemInfo Info => owner.GetItem(Id);
-            public Quality GetQuality() => Info.Quality;
-            public bool CanExpire() => owner.canExpire(Id);
+            handlers.Clear(); inventory.Dispose(); disposed = true;
         }
     }
 }

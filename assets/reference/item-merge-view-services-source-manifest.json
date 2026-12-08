@@ -33,9 +33,9 @@
     }
   },
   "runtime_bindings": {
-    "scripts/prepare_item_merge_view_services.py": "1bcc4a361709e3e5897ab5aeb31d3fac0b1c0f678298fa7f11e37b45d7888326",
-    "scripts/test_item_merge_shared.ps1": "cfaa3eef15b658983d12cd9e7773b2e3330068584548a355fcdcb58bb6de11c4",
-    "scripts/fixtures/item_merge_shared_validation.cs": "a2164d1a3e995535bbcc13a586bb136f76047a928a1e981f2dbbc8ed1bc1dab2",
+    "scripts/prepare_item_merge_view_services.py": "3526fc66c162a9aa3f72277297f5b8b93d4218e8fb1ec19cb1f9504e080e3c19",
+    "scripts/test_item_merge_shared.ps1": "17e3c19b0f6e89dc896023fad05637bb7410e2cb2f546c68c88ba337e5256be5",
+    "scripts/fixtures/item_merge_shared_validation.cs": "1737a1f4dc4a405f54de66d5666c38ba1eac091526d5bceb928872439cbdb727",
     "scripts/test_treasure_detail_native.ps1": "7fa8bd8370fefe1dacb44fb13166315e8199347ffed27943f62563cf3c34c0ce",
     "scripts/fixtures/treasure_detail_native_validation.cs": "ec226b6191532d5c7a2822f212dacfe92ea76aa755f22be97f98b522c8999a11",
     "scripts/fixtures/home_item_merge_native_validation.cs": "e5d054bfa0cd240f0dddd2223c15a8edae36f7bc48f54d5c069b98e8f0a4fcd4",
@@ -45,7 +45,7 @@
     "unity/Assets/Game/Runtime/Offline/ItemMergeUI/OfflineItemMergePageView.cs.meta": "90374898e592540b9fadbbaafa307de1663829d831e24292b7d4b50770ec2b2d",
     "unity/Assets/Game/Runtime/Offline/ItemMergeUI/OfflineItemMergeViewLimits.cs": "3c44166ec0000e4693d47be84be41195eb50d9772dcfc0c40ed2c9210575b326",
     "unity/Assets/Game/Runtime/Offline/ItemMergeUI/OfflineItemMergeViewLimits.cs.meta": "4ece170f4d6b88ddd5c3b1ac5a1481b69893deb991dd43e09dcb26d8c789d8d2",
-    "unity/Assets/Game/Runtime/Offline/ItemMergeUI/OfflineItemMergeViewServices.cs": "29765998421e517700bb32f6148ce493722f659f380c5111338ca872f0dfb028",
+    "unity/Assets/Game/Runtime/Offline/ItemMergeUI/OfflineItemMergeViewServices.cs": "2281a2c7e96cd0758030426707ee77dbf653b1c978372bb97a62a881f4de9ebd",
     "unity/Assets/Game/Runtime/Offline/ItemMergeUI/OfflineItemMergeViewServices.cs.meta": "ac541f4c5892748c86c74f14ba5d23418ad6382e63bd80dcdf69fc2c9e0221f3",
     "unity/Assets/Game/Runtime/Offline/ItemMergeUI/Zjcs.Offline.ItemMergeUI.asmdef": "d5f5bb9989ea4272ae4ca8503023216ebbd2a0fc0ca7b45ff942b7cffc7c7cbb",
     "unity/Assets/Game/Runtime/Offline/ItemMergeUI/Zjcs.Offline.ItemMergeUI.asmdef.meta": "b10bf95c354b88da92f49136622446ebece84e8a9b40916241adf67b920b1c85",
@@ -55,6 +55,8 @@
     "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionAwardManager.cs.meta": "5d8fed8b39bdefaa8381bf1095ee664b1a4f87a25376989b95a61dcd847d7d27",
     "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineNativeUseItemBindings.cs": "1b53c1720322d031df3550742d9de3e2c0b1656d253085505dfcf791a41550ad",
     "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineNativeUseItemBindings.cs.meta": "fcc593284b3d38f024ae12f6ed27ad62c68c9e5d0a899af04f1752c3fcfd2a39",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineNativeInventoryView.cs": "5c3ab4fd07840df3ef58470acd24512cfad6baa577fe58fbed09aa369d48a6f8",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineNativeInventoryView.cs.meta": "bc854d7824ca6d7b1930ddcc142943bf944c87104217a6afc898b5b3381b04db",
     "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.ItemMerge.cs": "6666581aaab0f6f701889b8306f00c67a081bde513aaa494d8162731142e6793",
     "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.ItemMerge.cs.meta": "862bc4b38a1e514cd56b89fc5ff4c0e3e8daa675b6079096bc81b5be8936a2d8",
     "unity/Assets/Game/Runtime/Presentation/Home/Zjcs.Presentation.Home.asmdef": "c0c40f6397afd70d5641fcc9f69d09d2fe1156c9f93e78e0d4bd2b9f3db6e182",
@@ -466,6 +468,7 @@
   "adaptations": [
     "The shared current home predicates read the same durable player and explicit candidate snapshot.",
     "Original CompositeOr client descriptions inspect only the first child and retain unsupported empty text diagnostics.",
+    "Native item wrappers share the owning role inventory; cached counts only produce ordered post-commit notifications and never create another save.",
     "Local direct merge commits precede inventory notifications and original award presentation; UI completion is dispatched asynchronously.",
     "The original page is injected before activation inside its parent; the complete furnace parent and remaining pages have separate owners."
   ]
