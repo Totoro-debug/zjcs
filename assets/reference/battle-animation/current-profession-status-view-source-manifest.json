@@ -1,0 +1,1118 @@
+{
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "catalog_sha256": "fe502e3510d8d341af7fbc5ed360aa6235c24638464053bc8ba54f2c17f5a9b5",
+  "format": 1,
+  "format_changed": true,
+  "historical_compatible_schemas": {},
+  "inputs": {
+    ".tools/source-packages/cloud/DefaultPackage/c34755d802f92d5386bf1372fc91982d.bundle": "a020b6df431185be590eba1819dcb0294dab543111161aade99a5eaba3634088",
+    ".tools/source-packages/current/apk-code-manifest.json": "c52f0cccb0d62e9a9e241c9f2648ec02c98309fd0734557f59c3cfe59c5bd0c7",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/source-packages/current/official-code/apk/managed/decoded/Assembly-CSharp.dll": "3398823e7624ac49ff0e71592f8d7bcb2ba06c6a3ecb36b370dbf07ed9a69a1c",
+    ".tools/source-packages/current/official-code/apk/managed/decoded/Console.dll": "10537ed2b3154bfe10997f5a803f91c783b9f21ff6ab7f71ba5bbab41099b2f3",
+    ".tools/source-packages/current/official-code/apk/managed/decoded/CustomWater.dll": "2502330f332da4dbf9593c8beb193c71129893254a83a2cb5124546a2a9490b5",
+    ".tools/source-packages/current/official-code/apk/managed/decoded/Framework.FirstPass.Runtime.dll": "703d784be3b24c9c17654f5c8cc410b3405152e8d904c7ded7485177b1631019",
+    ".tools/source-packages/current/official-code/apk/managed/decoded/Framework.dll": "acbde3ef32b5321834f4a9eb85f51ea1ea434f5bd087240b59a87bc921080d76",
+    ".tools/source-packages/current/official-code/apk/managed/decoded/GFrameCore.Extensions.Cloneable.dll": "ca192aac91b530e725ecc56d15399cfc0acdbb5a90c86ac8ad23557956704c12",
+    ".tools/source-packages/current/official-code/apk/managed/decoded/GameFramework.Runtime.dll": "d4fab6fbe2c43eecade206bc28781ea315fbcc3f6d890a4a37f406675c4fa18b",
+    ".tools/source-packages/current/official-code/apk/managed/decoded/Launch.dll": "dfb8d1a4fd473b55eab550b55dd9881fb94dcbfb2ccada846ac1f155adbb7be7",
+    ".tools/source-packages/current/official-code/apk/managed/decoded/LoopScrollRect.Runtime.dll": "476f752b6e9bd393a4d3ffa9d1171385c386d51baa3e68038b1106beda491f29",
+    ".tools/source-packages/current/official-code/apk/managed/decoded/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/official-code/client-source/ECFightStatusPlayableView.cs": "34c998a47abc2cb5815e3d543e95c9219e2d4132c39f9f340d4806eaa6baf6a2",
+    ".tools/source-packages/current/official-code/client-source/PlayPlayableByIndexData.cs": "a2391fe167210dbb7edc13d3299ece2f7329006ab7e6ea4c2270ccd212fd047a",
+    ".tools/source-packages/current/official-code/client-source/ShieldRemainDataUpdateArgs.cs": "81adfe6f7e6d8bd1c2782e156fae84750651e43d45ddc94974c1044981dd9aec",
+    ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
+    "assets/reference/battle-animation/profession-status-assets-source-manifest.json": "a1eff5cb4c75671e724c44cc2dc2f656eda80591efbb4ac8d44785b8e1a92b3e",
+    "scripts/current_battle_entity_views.py": "d59d6871d55d1f658477815f27f96b0f74c45d88123a4257a43ff054c9fdf229",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/install_current_profession_status_view.py": "9719569f2383b92b0d68908a310c1e558d1cce52e048bcd9334c0531cb24727d",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/official_unity_schema.py": "5cafca361f53d5fd56ef6259967c7aae7ff3118675bebb9ec941d41389d93d64",
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4",
+    "scripts/refresh_current_battle_bgm_assets.py": "82f834d3d2f33940eb10df77506671d7fbbdbe8d6d51a9a2456fd6660b5bb1d3",
+    "scripts/stage_current_first_promotion_status_views.py": "9ed7e6039708069f21da439bed819daf81b457d8464249a28d98bf459ac9f6a3",
+    "scripts/stage_current_partner_detail_prefab_components.py": "33a2752bf29302afb5af4b3516684338945ca56782fcfff9a9d1c7e7e48d9a3f",
+    "scripts/stage_current_profession_status_views.py": "576d73e9d3a69ade46508b602ca0d2d7a593b908979f9fad273b68c73d64e57b",
+    "unity/Assets/Game/Resources/Combat/profession-statuses.json": "bee35d149f56e30d681a1d104c555d6b5cda21494b5f6cf788ff8e7b669ae5aa",
+    "unity/Assets/Game/Runtime/Official/BattleStatusPlayables/ECFightStatusPlayableView.cs": "af94c000557177325d294523a795040b5400eaec6d3faf9c359abb15aee73d8c",
+    "unity/Assets/Game/Runtime/Official/BattleStatusPlayables/ECFightStatusPlayableView.cs.meta": "7fee9c95856487e36db1e481e4f2440b110ace70b810ef5d396b2d1d494a2f8a",
+    "unity/Assets/Game/Runtime/Official/EntityViews/ECViewDriver.cs": "50005bf41df35ab989c891c6c04655ea04678864bbdd4b7f275d65e6c58ea5dd",
+    "unity/Assets/Game/Runtime/Official/EntityViews/ECViewDriver.cs.meta": "626ea46d38a919d2d9707696b2a6597398e3ff197685a71a5c849cb14e17e80b",
+    "unity/Assets/Official/Combat/ProfessionStatuses/Resources/Combat/ProfessionStatuses/Prefabs/EcEntity/Fight/FightSkill/24378/24378.prefab.meta": "44032d5fb69a62738c4ba2404743dab3f3d8754b086c593d403c5d0a85095bbb"
+  },
+  "installed": true,
+  "manifest": "911_156995",
+  "operation": "Install the existing profession status view from the pinned current native hierarchies after isolated battle, rendering and checkpoint-recovery validation.",
+  "outputs": [
+    {
+      "added": {
+        "-5839557831857715353": {
+          "file_id": -5839557831857715353,
+          "sha256": "0f3231b7a8ec6266e196fcca07d1409c32115b3037e6fb7c3f1f3338c0001e4a",
+          "type": "Transform"
+        },
+        "-6509116480345847961": {
+          "file_id": -6509116480345847961,
+          "sha256": "e3572a328baed5778a127209b38ede0b0fb7a8cfd97525b5affa81bcc7bc1a34",
+          "type": "GameObject"
+        },
+        "5721857961705162599": {
+          "file_id": 5721857961705162599,
+          "sha256": "c3986e1a73689838ee6bcad2c53c06f02b152da3b8ed978964f96823e3f8d716",
+          "type": "MonoBehaviour"
+        }
+      },
+      "format": "Current original child hierarchy and complete managed view registry; existing IDs/GUIDs and native dependency aliases retained. Actual formal battle lifecycle/rendering validation required.",
+      "historical": {
+        "input": ".tools/source-packages/cloud/DefaultPackage/c34755d802f92d5386bf1372fc91982d.bundle",
+        "input_sha256": "a020b6df431185be590eba1819dcb0294dab543111161aade99a5eaba3634088",
+        "receipt": "assets/reference/battle-animation/profession-status-assets-source-manifest.json"
+      },
+      "id": 24378,
+      "meta_sha256": "44032d5fb69a62738c4ba2404743dab3f3d8754b086c593d403c5d0a85095bbb",
+      "native_driver": {
+        "fields": {
+          "mECViews": [
+            {
+              "rid": 7308968681059909637
+            }
+          ],
+          "m_Enabled": 1,
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": -6509116480345847961
+          },
+          "m_Name": "",
+          "m_Script": {
+            "m_FileID": 0,
+            "m_PathID": 2491674463829926342
+          },
+          "references": {
+            "RefIds": [
+              {
+                "data": {
+                  "mMasterCastPlayable": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                  },
+                  "mPlayablePrefab": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                  },
+                  "mStackPlayable": {
+                    "m_FileID": 0,
+                    "m_PathID": 918528491326014021
+                  },
+                  "mStackPlayableMap": [],
+                  "mStackedPlayable": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                  }
+                },
+                "rid": 7308968681059909637,
+                "type": {
+                  "asm": "Assembly-CSharp",
+                  "class": "ECFightStatusPlayableView",
+                  "ns": ""
+                }
+              }
+            ],
+            "version": 2
+          }
+        },
+        "sha256": "c3986e1a73689838ee6bcad2c53c06f02b152da3b8ed978964f96823e3f8d716",
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_24378.bundle",
+          "bundle_hash": "a39510a8967205ab7304bb6ac7b4ec2f",
+          "bundle_sha256": "13a4b63acf84bd9daf5c42da8991db596e50b4d089e23bc09384967f5b31d4d7",
+          "bundle_size": 5087,
+          "manifest": "911_156995",
+          "origin": "official_cdn",
+          "path_id": "5721857961705162599",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a39510a8967205ab7304bb6ac7b4ec2f.bundle"
+        }
+      },
+      "obsolete_empty_fields": {},
+      "path": "unity/Assets/Official/Combat/ProfessionStatuses/Resources/Combat/ProfessionStatuses/Prefabs/EcEntity/Fight/FightSkill/24378/24378.prefab",
+      "previous_sha256": "d497ae259b294d8bbd313d4ac75d401f7b133854bed382083cbc0897e2cae726",
+      "replaced_references": {},
+      "sha256": "57ddf6cb2900b69cacbbd676ccf282d48427edcbbf32e7a3804fbc15f663c835",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_24378.bundle",
+        "bundle_hash": "a39510a8967205ab7304bb6ac7b4ec2f",
+        "bundle_sha256": "13a4b63acf84bd9daf5c42da8991db596e50b4d089e23bc09384967f5b31d4d7",
+        "bundle_size": 5087,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-6713142946645391513",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a39510a8967205ab7304bb6ac7b4ec2f.bundle"
+      }
+    }
+  ],
+  "pending": [],
+  "schemas": {
+    "Assembly-CSharp.dll:ECFightStatusPlayableView": [
+      {
+        "flags": 0,
+        "level": 0,
+        "name": "Base",
+        "type": "ECFightStatusPlayableView"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_GameObject",
+        "type": "PPtr<GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Enabled",
+        "type": "UInt8"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Script",
+        "type": "PPtr<MonoScript>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Name",
+        "type": "string"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "mPlayablePrefab",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "mStackedPlayable",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "mStackPlayableMap",
+        "type": "vector"
+      },
+      {
+        "flags": 16384,
+        "level": 2,
+        "name": "Array",
+        "type": "Array"
+      },
+      {
+        "flags": 0,
+        "level": 3,
+        "name": "size",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 3,
+        "name": "data",
+        "type": "StackCountPlayableMap"
+      },
+      {
+        "flags": 0,
+        "level": 4,
+        "name": "StackCount",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 4,
+        "name": "MaxStackCount",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 4,
+        "name": "PlayablePrefab",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 5,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 5,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 0,
+        "level": 4,
+        "name": "BeginPlayable",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 5,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 5,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 0,
+        "level": 4,
+        "name": "EndPlayable",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 5,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 5,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "mStackPlayable",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "mMasterCastPlayable",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      }
+    ],
+    "Assembly-CSharp:ECViewDriver": [
+      {
+        "flags": 0,
+        "level": 0,
+        "name": "Base",
+        "type": "ECViewDriver"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_GameObject",
+        "type": "PPtr<GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Enabled",
+        "type": "UInt8"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Script",
+        "type": "PPtr<MonoScript>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Name",
+        "type": "string"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "mECViews",
+        "type": "vector"
+      },
+      {
+        "flags": 16384,
+        "level": 2,
+        "name": "Array",
+        "type": "Array"
+      },
+      {
+        "flags": 0,
+        "level": 3,
+        "name": "size",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 3,
+        "name": "data",
+        "type": "managedReference"
+      },
+      {
+        "flags": 0,
+        "level": 4,
+        "name": "rid",
+        "type": "SInt64"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "references",
+        "type": "ManagedReferencesRegistry"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "version",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "RefIds",
+        "type": "vector"
+      },
+      {
+        "flags": 16384,
+        "level": 3,
+        "name": "Array",
+        "type": "Array"
+      },
+      {
+        "flags": 0,
+        "level": 4,
+        "name": "size",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 4,
+        "name": "data",
+        "type": "ReferencedObject"
+      },
+      {
+        "flags": 0,
+        "level": 5,
+        "name": "rid",
+        "type": "SInt64"
+      },
+      {
+        "flags": 0,
+        "level": 5,
+        "name": "type",
+        "type": "ReferencedManagedType"
+      },
+      {
+        "flags": 0,
+        "level": 6,
+        "name": "class",
+        "type": "string"
+      },
+      {
+        "flags": 16384,
+        "level": 7,
+        "name": "Array",
+        "type": "Array"
+      },
+      {
+        "flags": 0,
+        "level": 8,
+        "name": "size",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 8,
+        "name": "data",
+        "type": "char"
+      },
+      {
+        "flags": 0,
+        "level": 6,
+        "name": "ns",
+        "type": "string"
+      },
+      {
+        "flags": 16384,
+        "level": 7,
+        "name": "Array",
+        "type": "Array"
+      },
+      {
+        "flags": 0,
+        "level": 8,
+        "name": "size",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 8,
+        "name": "data",
+        "type": "char"
+      },
+      {
+        "flags": 0,
+        "level": 6,
+        "name": "asm",
+        "type": "string"
+      },
+      {
+        "flags": 16384,
+        "level": 7,
+        "name": "Array",
+        "type": "Array"
+      },
+      {
+        "flags": 0,
+        "level": 8,
+        "name": "size",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 8,
+        "name": "data",
+        "type": "char"
+      },
+      {
+        "flags": 0,
+        "level": 5,
+        "name": "data",
+        "type": "ReferencedObjectData"
+      }
+    ],
+    "Assembly-CSharp:MyAction": [
+      {
+        "flags": 0,
+        "level": 0,
+        "name": "Base",
+        "type": "MyAction"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_GameObject",
+        "type": "PPtr<GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Enabled",
+        "type": "UInt8"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Script",
+        "type": "PPtr<MonoScript>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Name",
+        "type": "string"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "myEffect",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "myEffectStopOnDestroy",
+        "type": "UInt8"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "myEndEffect",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "myEndEffectStopOnDestroy",
+        "type": "UInt8"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "PlayOnStart",
+        "type": "UInt8"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "Duration",
+        "type": "float"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "LoopEffectPlayable",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "LoopEffectPlayableIsMutext",
+        "type": "UInt8"
+      }
+    ],
+    "Assembly-CSharp:MyEntity": [
+      {
+        "flags": 0,
+        "level": 0,
+        "name": "Base",
+        "type": "MyEntity"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_GameObject",
+        "type": "PPtr<GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Enabled",
+        "type": "UInt8"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Script",
+        "type": "PPtr<MonoScript>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Name",
+        "type": "string"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "myContainer",
+        "type": "PPtr<$MyContainer>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      }
+    ],
+    "Assembly-CSharp:MyFightStatus": [
+      {
+        "flags": 0,
+        "level": 0,
+        "name": "Base",
+        "type": "MyFightStatus"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_GameObject",
+        "type": "PPtr<GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Enabled",
+        "type": "UInt8"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Script",
+        "type": "PPtr<MonoScript>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Name",
+        "type": "string"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "myPlayablePrefab",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "StackedPlayablePrefab",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "StackPlayableMap",
+        "type": "vector"
+      },
+      {
+        "flags": 16384,
+        "level": 2,
+        "name": "Array",
+        "type": "Array"
+      },
+      {
+        "flags": 0,
+        "level": 3,
+        "name": "size",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 3,
+        "name": "data",
+        "type": "StackCountPlayableMap"
+      },
+      {
+        "flags": 0,
+        "level": 4,
+        "name": "StackCount",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 4,
+        "name": "MaxStackCount",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 4,
+        "name": "PlayablePrefab",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 5,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 5,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 0,
+        "level": 4,
+        "name": "BeginPlayable",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 5,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 5,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 0,
+        "level": 4,
+        "name": "EndPlayable",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 5,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 5,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "ShowSpriteAbovePlayer",
+        "type": "UInt8"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "InvokePlayable",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "StackPlayable",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "MasterCastPlayable",
+        "type": "PPtr<$GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "IsIconShowStatusRoundReplaceStack",
+        "type": "UInt8"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "IsIconShowCustomCount",
+        "type": "UInt8"
+      }
+    ],
+    "Assembly-CSharp:MyFightStatusLogic": [
+      {
+        "flags": 0,
+        "level": 0,
+        "name": "Base",
+        "type": "MyFightStatusLogic"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_GameObject",
+        "type": "PPtr<GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Enabled",
+        "type": "UInt8"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Script",
+        "type": "PPtr<MonoScript>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Name",
+        "type": "string"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "Component",
+        "type": "FightStatusLogicComponent"
+      }
+    ]
+  },
+  "validation_required": true
+}
