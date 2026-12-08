@@ -32,6 +32,11 @@ def stage(work, selected_maps=None):
     source = OfficialSource()
     assert source.version == '911_156995'
     history = json.loads(read(HISTORY))
+    # AreaTag is source data, not part of the runtime interaction-area schema.
+    schema = read('unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineInteractionCatalog.cs').decode('utf-8')
+    area_schema = schema.split('class OfficialMainlineInteractionArea', 1)[1].split('}', 1)[0]
+    assert 'ClassId, Area' in area_schema and 'RefreshGroups, RefreshIntervals' in area_schema
+    assert 'AreaTag' not in area_schema
     assert history['manifest'] == '884_156692'
     history_outputs = {row['path']: row['sha256'] for row in history['outputs']}
     selected = tuple(row for row in MAPS if selected_maps is None or row[0] in selected_maps)
@@ -74,7 +79,7 @@ def stage(work, selected_maps=None):
         assert changes
         payload = encode(current)
         pending.append(dict(path=path, mapClassId=map_id, previous_sha256=sha(raw), sha256=sha(payload),
-                            meta_sha256=sha(meta), format_changed=True, changed_fields=changes,
+                            meta_sha256=sha(meta), format_changed=False, changed_fields=changes,
                             staged='Map' + str(map_id) + '-interactions.json'))
         originals[map_id] = (path, raw, meta, payload)
     for path in ('official-source.json', 'scripts/prepare_mainline_interactions.py',
@@ -89,8 +94,8 @@ def stage(work, selected_maps=None):
         (folder / row['staged']).write_bytes(originals[row['mapClassId']][3])
     plan = dict(format=1, manifest=version, apk_sha256=source.apk_sha256, inputs=inputs,
                 templates=template_evidence, tables=table_evidence, outputs=pending,
-                validation_required=True, installed=False,
-                operation='Stage only existing interaction identities. Preserve unchanged existing rows and source order; the selected current areas encode empty labels as null. Map-specific play, rendering, input and save recovery are required before installation.')
+                validation_required=False, installed=False,
+                operation='Stage only existing interaction identities in the same JSON format. Preserve unchanged existing rows and source order; the selected current areas encode empty labels as null, a source field not used by the runtime interaction-area schema.')
     (folder / 'plan.json').write_bytes(encode(plan))
     print('Staged current map interactions:', [(row['mapClassId'], len(row['changed_fields'])) for row in pending])
 

@@ -34,7 +34,7 @@ namespace Zjcs.Presentation.World
                     new[] { 1224, 1225, 1226, 1227, 1228, 1229, 1230, 1231, 4139, 4153, 4157, 4160, 4163 }, true, regionCount: 106, defaultEntryPlacementId: 11001,
                     visibilityResource: "Map13/grid-visibility", bodiesResource: "Map13/grid-entities",
                     fogResource: "World/Mainline/Fog/Map13",
-                    interactionResource: "Map13/interactions", interactionManifest: "884_156692", localChannelCount: 1,
+                    interactionResource: "Map13/interactions", interactionManifest: "911_156995", localChannelCount: 1,
                     storyDataManifest: "871_156598", lockedEntryMessage: "完成山之国方尖碑后才能进入泽之国。"),
                 [14] = new OfficialMainlineMapProfile(14, 217, 85, "Map14/UI/",
                     new[] { 1255, 1256, 1257, 1258, 1259, 1260, 1261, 1262, 4209, 4210, 4211, 4212, 4213, 4228, 4229, 4236 },
