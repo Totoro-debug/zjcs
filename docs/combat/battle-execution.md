@@ -139,6 +139,8 @@
 
 一转已有状态的当前层级复用正式 EC 状态视图，保留原节点身份和已用依赖；浮空动画使用真实角色控制器，骨骼跟随特效接入角色原生骨骼。目录按条目标记已迁移视图的来源，未迁移条目继续保留原来源。[当前状态层级来源](../../assets/reference/battle-animation/current-first-promotion-status-view-hierarchies-source-manifest.json)
 
+既有浮空连击演出预制体的完整原生对象与当前来源一致，按[浮空演出来源](../../assets/reference/battle-animation/current-air-combo-playable-source-manifest.json)保留既有资源身份；状态预制体分别维护来源。
+
 护盾耗尽表现使用当前原生事件视图时，旧组件停止订阅重复的播放回调；余量判定、替换播放和释放时是否停止沿官方事件及处理器配置执行。[护盾状态视图来源](../../assets/reference/battle-animation/current-first-promotion-shield-status-views-source-manifest.json)
 
 状态的原生特效引用移到独立图时，只补齐已有状态所需的当前图，保留原共享图及其他引用；材质、网格和脚本绑定按实际对象及现有来源逐项匹配。[状态引用迁移来源](../../assets/reference/battle-animation/current-first-promotion-rebound-status-view-source-manifest.json)
