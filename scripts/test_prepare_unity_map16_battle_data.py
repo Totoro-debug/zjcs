@@ -55,7 +55,7 @@ class Map16BattleSourceTests(unittest.TestCase):
         self.assertEqual([], self.output["storyStageBindings"])
 
     def test_original_whale_island_stories_have_no_stage_start_nodes(self):
-        source_receipt = read_json(ROOT / "assets/reference/official-map/map16-story-source-manifest.json")
+        source_receipt = read_json(ROOT / "assets/reference/official-map/current-map16-story-source-manifest.json")
         story_path = SOURCE / "story-source.json"
         source_output = next(row for row in source_receipt["outputs"]
                              if row["path"] == story_path.relative_to(ROOT).as_posix())
