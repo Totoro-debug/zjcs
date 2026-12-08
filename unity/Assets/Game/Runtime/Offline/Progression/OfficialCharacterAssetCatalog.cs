@@ -883,8 +883,8 @@ namespace Zjcs.Offline.Progression
             Dictionary<string, object> rules = Object(progression, "rules");
             Dictionary<string, object> fidelity = Object(progression, "tables");
             Dictionary<string, object> timed = Object(OfficialEquipmentJson.Parse(timedItemsJson), "timed appearances");
-            if (Text(timed, "manifest") != "854_156383")
-                throw new FormatException("Timed appearance data are not pinned to 854_156383.");
+            if (Text(timed, "manifest") != "911_156995")
+                throw new FormatException("Timed appearance data are not pinned to 911_156995.");
             Dictionary<string, object> wardrobe = Object(OfficialEquipmentJson.Parse(wardrobeJson), "wardrobe items");
             Dictionary<string, object> appearanceRules = Object(OfficialEquipmentJson.Parse(wardrobeRulesJson), "wardrobe rules");
             Dictionary<string, object> overview = Object(OfficialEquipmentJson.Parse(overviewJson), "character overview");

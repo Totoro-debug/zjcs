@@ -1,0 +1,45 @@
+{
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "binding_tool": {
+    "path": "scripts/bind_current_timed_appearance_rules.py",
+    "sha256": "dc41cb969a4eaf7204d94ad24cf9c4d47e49d9c440d625c1aa1e88b61fdd8676"
+  },
+  "formatter_sources": {
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemPartInfo.cs": "685012dc0b4db06adf6b1b5f4d37e04ac1197b2391763694badfdbf1ae278cea",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemTimeLimitInfo.cs": "76edf2984687bb869c766eaeba4a1d03e480004e86a798962fcb354e8db32db4",
+    ".tools/source-packages/current/official-code/common-source/Common/TbItemTimeLimitInfo.cs": "e43dd979af0ccd5e97ad35196c4e229762d26fe4133a10e770df73c858021b5e",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "manifest": "911_156995",
+  "meta_sha256": "d333f730f66eee096ae5dc6bf8267082459f0fa455284414385b790a009ffd3d",
+  "operation": "Bind only the existing timed appearance rows to the current table; all selected fields match.",
+  "outputs": {
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialCharacterAssetCatalog.cs": "145eee0faba069967939e98f1f9757427ef831e88e2d4570e5b3b6211669aa5f",
+    "unity/Assets/Official/Character/item-time-limits.json": "28dac71d090af1a6d1f2e897d97c9868e5deff2973b574210ed028096c588278",
+    "unity/Assets/Official/Character/source-manifest.json": "a469a28f86964ca24e637ed544be02ff200da917be72de55f880575085e6cfe1"
+  },
+  "previous_outputs": {
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialCharacterAssetCatalog.cs": "467174103e44dff76f50034861b41f405d318fc627f62f0a54842c3fe4d3d289",
+    "unity/Assets/Official/Character/item-time-limits.json": "4fa59e0a6ce92bd782200dcb5d142ee22f6f69fd9834a81b222aea0e5327434d",
+    "unity/Assets/Official/Character/source-manifest.json": "a7c0d59bb02abf22ce608c464486055946007b121ab47c993d5d2905c95e117e"
+  },
+  "selected_rows": 66,
+  "source": {
+    "asset": "item_time_limit.g.bytes",
+    "constructor": "TbItemTimeLimitInfo",
+    "payload_sha256": "4cd6c93c872b2029b2550d3f41b5b3388036200591a598bb76d25ca135687615",
+    "provenance": {
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+      "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef",
+      "bundle_size": 2634707,
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "path_id": "-6245241748959581171",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle"
+    }
+  },
+  "source_rows": 67
+}

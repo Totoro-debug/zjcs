@@ -10,6 +10,8 @@
 
 ## 获取与完成状态
 
+已有装扮时效配置按[当前时效来源](../../assets/reference/character/current-timed-appearance-rules-source-manifest.json)维护，仅保留原有道具范围和表结构。
+
 获取来源取固定来源 `911_156995` 的客户端配置。活动、商店、星眷、奖励组和礼盒均按配置中的实际发放条目追查。关联装备条目记录装备外观绑定，获得独立衣柜道具的条件以对应发放配置为准。部分外观只有试穿或表现配置，领取条件暂记待核实。[官方来源约定](../../assets/reference/SOURCES.md) · [外观表来源凭据](../../assets/reference/profession-ui/appearance-tables-source-manifest.json)
 
 逐件完成需要验证其单机获取或生效条件、预览、穿脱、实际表现和存档恢复。现有本地衣柜数据可用于核对接入情况。官方活动来源的单机开放以已确认方案为准。[离线开放条件](../common/offline-access.md) · [商城规则](../settings/commerce/commerce.md) · [月卡与星眷](../settings/commerce/monthly-card.md)
