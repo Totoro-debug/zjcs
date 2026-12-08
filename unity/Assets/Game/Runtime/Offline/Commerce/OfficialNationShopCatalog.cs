@@ -107,7 +107,7 @@ namespace Zjcs.Offline.Commerce
 
         private static void Validate(OfficialNationShopCatalogData data)
         {
-            if (data == null || data.manifest != "871_156598" || data.groups == null || data.levels == null
+            if (data == null || data.manifest != "911_156995" || data.groups == null || data.levels == null
                 || data.shops == null || data.goods == null || data.groups.Length == 0)
                 throw new InvalidOperationException("The pinned official nation-shop catalog is incomplete.");
             var groupIds = new HashSet<int>();
