@@ -18,7 +18,7 @@ $work = New-ZjcsValidationWorkspace -Name 'diningtable-runtime'
 $hashes = @{}
 if ($PSCmdlet.ParameterSetName -eq 'Editor') {
     $project = [IO.Path]::GetFullPath($ProjectPath)
-    Assert-HomeValidationProject -Repository $repository -Project $project
+    Assert-HomeValidationProject -Repository $repository -Project $project -RequireRuntimeInputs
     if (@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object {
         $_.CommandLine -and $_.CommandLine.Replace('\','/').Contains($project.Replace('\','/'))
     }).Count) { throw 'Do not stage inputs into a running Unity project.' }
@@ -72,6 +72,9 @@ try {
     $launch = Start-UnityOnIsolatedDesktop -Workspace $work -Editor $executable -ArgumentList $arguments
     Write-Output ('Dining-table ' + $PSCmdlet.ParameterSetName + ' verification: ' + $work)
     $state = Wait-UnityOnIsolatedDesktop $launch $log -TimeoutMinutes $TimeoutMinutes
+    if ($PSCmdlet.ParameterSetName -eq 'Editor') {
+        Assert-HomeValidationProject -Repository $repository -Project $project -RequireRuntimeInputs
+    }
     Assert-UnityShaderLog -Path $log
     foreach ($relative in $hashes.Keys) {
         if ((Get-FileHash -LiteralPath (Join-Path $project $relative) -Algorithm SHA256).Hash -ne $hashes[$relative]) {

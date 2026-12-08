@@ -27,7 +27,7 @@ def prepare(project, work):
     # invalidates the entire independent project's otherwise reusable cache.
     text = text.replace('AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);',
         'AssetDatabase.Refresh();')
-    text = text.replace('states, notice, UnlockCommunication story, mask, repair effect, persistence, NPC bubble tip, dialogue acknowledge, TipDots, FunctionLimit 57, and all 6 skins verified.',
+    text = text.replace('native unlock, dialogue, reward, persistence and decoration verified.',
         'native Desk unlock branches, repair notice, free repair, cold ownership restoration, shared graph contract and six skins verified; cultivation panel remains separate work.')
     fixture = project / 'Assets/Editor/HomeDeskValidation'
     fixture.mkdir(parents=True, exist_ok=True)

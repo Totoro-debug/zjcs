@@ -8,7 +8,6 @@ using Spine.Unity;
 using TMPro;
 #if UNITY_EDITOR
 using UnityEditor;
-using UnityEditor.SceneManagement;
 #endif
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -40,13 +39,10 @@ public static class HomeDiningTableRuntimeValidation
 {
     private const string Active = "Zjcs.HomeDiningTableRuntimeValidation.Active";
 
-    private static int errors;
     private static HomeFeatureRuntime home;
     public const string Argument = "--zjcs-validate-home-diningtable";
     private static string work;
-    private static bool finished;
     private static int soundChecks;
-    [Serializable] private sealed class Result { public bool passed; public string error; public int checks; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Boot()
@@ -58,81 +54,15 @@ public static class HomeDiningTableRuntimeValidation
     private static void BeginRunner()
     {
         work = HomeValidationWorkspace.Require(work ?? Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"));
-        errors = checksCount = soundChecks = 0; finished = false;
-        Application.runInBackground = true;
-        AudioListener.volume = 0f;
-        Environment.SetEnvironmentVariable("ZJCS_BATTLE_INPUT_AUTOMATION", "1");
-        Application.logMessageReceived += OnLog;
-        var runner = new GameObject("HomeDiningTableValidationRunner", typeof(AudioListener));
-        Object.DontDestroyOnLoad(runner);
-        runner.AddComponent<Runner>();
-    }
-
-    private sealed class Runner : MonoBehaviour
-    {
-        private float deadline;
-        private void Update()
-        {
-            if (deadline > 0 && Time.realtimeSinceStartup > deadline)
-                Finish(new TimeoutException("DiningTable runtime E2E validation timed out."));
-        }
-        private IEnumerator Start()
-        {
-            deadline = Time.realtimeSinceStartup + 900f;
-            var stack = new Stack<IEnumerator>();
-            stack.Push(RunChecks());
-            while (stack.Count > 0)
-            {
-                IEnumerator current = stack.Peek();
-                bool hasNext;
-                try
-                {
-                    hasNext = current.MoveNext();
-                }
-                catch (Exception error)
-                {
-                    Finish(error);
-                    yield break;
-                }
-                if (!hasNext)
-                {
-                    stack.Pop();
-                    continue;
-                }
-                if (current.Current is IEnumerator nested)
-                {
-                    stack.Push(nested);
-                }
-                else
-                {
-                    yield return current.Current;
-                }
-            }
-            Finish(errors == 0 ? null : new Exception("Unexpected Unity errors during DiningTable validation: " + errors));
-        }
+        checksCount = soundChecks = 0;
+        HomeValidationRuntime.Begin(work, Active, "diningtable-result.json",
+            "HOME_DININGTABLE_RUNTIME_PASSED: native unlock, dialogue, reward, persistence and decoration verified.",
+            RunChecks, () => checksCount, () => { try { home?.Close(); } finally { home = null; } });
     }
 
 #if UNITY_EDITOR
     static HomeDiningTableRuntimeValidation()
-    {
-        EditorApplication.playModeStateChanged += state =>
-        {
-            if (state == PlayModeStateChange.EnteredPlayMode && SessionState.GetBool(Active, false))
-            {
-                ConfigurePortraitView();
-                BeginRunner();
-            }
-        };
-
-        EditorApplication.update += () =>
-        {
-            if (SessionState.GetBool(Active, false)
-                && EditorApplication.timeSinceStartup > SessionState.GetFloat(Active + ".Deadline", float.MaxValue))
-            {
-                Finish(new TimeoutException("DiningTable runtime E2E validation timed out."));
-            }
-        };
-    }
+        => HomeValidationRuntime.RegisterEditor(Active, "diningtable-result.json", BeginRunner);
 
     public static void Import()
     {
@@ -155,24 +85,7 @@ public static class HomeDiningTableRuntimeValidation
         Debug.Log("HOME_DININGTABLE_IMPORT_PASSED");
     }
 
-    public static void Run()
-    {
-        ValidateOwnedProject();
-        work = HomeValidationWorkspace.Require(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"));
-        Environment.SetEnvironmentVariable("ZJCS_BATTLE_INPUT_AUTOMATION", "1");
-        ConfigurePortraitView();
-        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-        SessionState.SetBool(Active, true);
-        SessionState.SetFloat(Active + ".Deadline", (float)EditorApplication.timeSinceStartup + 900f);
-        EditorApplication.EnterPlaymode();
-    }
-
-    private static void ConfigurePortraitView()
-    {
-        Type.GetType("Zjcs.Editor.Home.HomeAcceptanceLauncher, Zjcs.Editor", true)
-            .GetMethod("ConfigurePortraitGameView", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)
-            .Invoke(null, new object[] { 675, 1463 });
-    }
+    public static void Run() => HomeValidationRuntime.StartEditor(Active, "ZJCS_DINING_PROJECT");
 
     private static void ValidateOwnedProject()
     {
@@ -185,43 +98,6 @@ public static class HomeDiningTableRuntimeValidation
     }
 
 #endif
-
-    private static void OnLog(string text, string stack, LogType type)
-    {
-        if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert)
-        {
-            errors++;
-            Debug.LogWarning("[CapturedError] " + text + "\n" + stack);
-        }
-    }
-
-    private static void Finish(Exception error)
-    {
-        if (finished) return;
-        finished = true;
-#if UNITY_EDITOR
-        SessionState.SetBool(Active, false);
-#endif
-        try { home?.Close(); } catch (Exception closeError) { error ??= closeError; }
-        home = null;
-        Application.logMessageReceived -= OnLog;
-        if (error == null && errors > 0) error = new Exception("Unexpected Unity errors including cleanup: " + errors);
-        if (error == null)
-        {
-            Debug.Log("HOME_DININGTABLE_RUNTIME_PASSED: states, notice, UnlockCommunication story, mask, repair effect, persistence, NPC bubble tip, dialogue acknowledge, TipDots, FunctionLimit 57, and all 6 skins verified.");
-        }
-        else
-        {
-            Debug.LogException(error);
-        }
-        File.WriteAllText(Path.Combine(Work, "diningtable-result.json"), JsonUtility.ToJson(new Result {
-            passed = error == null, error = error?.ToString(), checks = checksCount }, true));
-#if UNITY_EDITOR
-        EditorApplication.Exit(error == null ? 0 : 1);
-#else
-        Application.Quit(error == null ? 0 : 1);
-#endif
-    }
 
     private sealed class NativePointer : IHomeSceneClickPointer
     {
@@ -336,17 +212,7 @@ public static class HomeDiningTableRuntimeValidation
                 : Field<AudioSource>(home.Hud, "partnerUiAudioSource"), Require);
     }
 
-    private static IEnumerator Capture(string filename)
-    {
-        yield return new WaitForEndOfFrame();
-        Texture2D tex = ScreenCapture.CaptureScreenshotAsTexture();
-        Require(tex != null && tex.height > tex.width && tex.width >= 500 && tex.height >= 900,
-            "Rendered Game View screenshot must be portrait: " + (tex ? (tex.width + "x" + tex.height) : "null"));
-        File.WriteAllBytes(Path.Combine(Work, filename), tex.EncodeToPNG());
-        int magenta = tex.GetPixels32().Count(p => p.r > 230 && p.b > 230 && p.g < 25);
-        Debug.Log("FRAME " + filename + ": " + tex.width + "x" + tex.height + " magenta=" + magenta);
-        Object.Destroy(tex);
-    }
+    private static IEnumerator Capture(string filename) => HomeValidationRuntime.Capture(Work, filename, Require);
 
     private static IEnumerator AdvanceCurrentStoryDialog(string screenshotName)
     {

@@ -29,7 +29,7 @@ $work = New-ZjcsValidationWorkspace -Name 'bed-runtime'
 if ($PSCmdlet.ParameterSetName -eq 'Editor') {
     $project = [IO.Path]::GetFullPath($ProjectPath)
     . (Join-Path $PSScriptRoot 'assert_home_validation_project.ps1')
-    Assert-HomeValidationProject -Repository $repository -Project $project
+    Assert-HomeValidationProject -Repository $repository -Project $project -RequireRuntimeInputs
     if (@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object {
         $_.CommandLine -and $_.CommandLine.Replace('\','/').Contains($project.Replace('\','/'))
     }).Count) { throw 'The validation project is already running.' }
@@ -83,6 +83,9 @@ try {
     $launch = Start-UnityOnIsolatedDesktop -Workspace $work -Editor $executable -ArgumentList $arguments
     Write-Output "Bed $($PSCmdlet.ParameterSetName) worker PID=$($launch.WorkerId): $work"
     $runtimeState = Wait-UnityOnIsolatedDesktop $launch $log $TimeoutMinutes
+    if ($PSCmdlet.ParameterSetName -eq 'Editor') {
+        Assert-HomeValidationProject -Repository $repository -Project $project -RequireRuntimeInputs
+    }
     Assert-UnityShaderLog -Path $log
     $resultPath = Join-Path $work 'bed-result.json'
     if (-not (Test-Path -LiteralPath $resultPath)) { throw "Bed verification produced no result: $log" }

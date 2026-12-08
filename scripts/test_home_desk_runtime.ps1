@@ -9,7 +9,7 @@ $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $validation=Join-Path $repository 'output/validation'
 $project=(Get-Item -LiteralPath $ProjectPath).FullName.TrimEnd('\','/')
 . (Join-Path $PSScriptRoot 'assert_home_validation_project.ps1')
-Assert-HomeValidationProject -Repository $repository -Project $project
+Assert-HomeValidationProject -Repository $repository -Project $project -RequireRuntimeInputs
 if (@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object {
     $_.CommandLine -and $_.CommandLine.Replace('\','/').Contains($project.Replace('\','/'))
 }).Count) { throw 'Do not stage into a running source project.' }
@@ -20,6 +20,7 @@ $work=Join-Path $validation ('desk-runtime-'+[Guid]::NewGuid().ToString('N'))
 (Get-Item -LiteralPath (Split-Path $project)).LastWriteTime=Get-Date
 $staged=@{}
 foreach($relative in @(
+    'Assets/Game/Validation/HomeCommon',
     'Assets/Game/Runtime/Official/HomeTipDots', 'Assets/Game/Runtime/Offline/HomeTipDots',
     'Assets/Game/Runtime/Official/TreasureCultivation',
     'Assets/Game/Runtime/Offline/Progression/OfflineTreasureTipService.cs',
