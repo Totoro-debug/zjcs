@@ -191,7 +191,7 @@ namespace Zjcs.Editor
                 Combat.OfficialBattleSourceValidation.Run();
                 OfficialSparseShaderVariants.ValidateProgramDomains();
                 Skills.OfficialSkillRuntimeShaderBuild.Prepare();
-                string workspace = Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
+                string workspace = NativeResourcePacks.NativeResourcePackBuild.WorkspaceFromEnvironment();
                 byte[] uiPack = string.IsNullOrEmpty(workspace) ? null : Skills.OfficialSkillUiPackBuild.PrepareForDelivery(workspace);
                 OfficialBattleWwisePackageBuild.Validate();
                 if (Environment.GetEnvironmentVariable("ZJCS_NATIVE_RESOURCE_PACKS") == "1") {

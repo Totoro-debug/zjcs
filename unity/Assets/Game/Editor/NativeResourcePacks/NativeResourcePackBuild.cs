@@ -52,9 +52,15 @@ namespace Zjcs.Editor.NativeResourcePacks
 
         public static void RecoverInterruptedBuild()
         {
-            string workspace = Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
+            string workspace = WorkspaceFromEnvironment();
             if (!string.IsNullOrEmpty(workspace) && File.Exists(Path.Combine(workspace, StateName)))
                 using (new NativeResourcePackBuild(workspace)) { }
+        }
+
+        public static string WorkspaceFromEnvironment()
+        {
+            string workspace = Environment.GetEnvironmentVariable("ZJCS_BUILD_WORKSPACE");
+            return string.IsNullOrEmpty(workspace) ? Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR") : workspace;
         }
 
         private void Build()

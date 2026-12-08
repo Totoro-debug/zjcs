@@ -36,7 +36,7 @@ if ((Test-Path -LiteralPath $output) -and
 New-Item -ItemType Directory -Path $output -Force | Out-Null
 $lock = [IO.File]::Open((Join-Path $output 'windows-release.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
 $workspaceLease = $null
-$environmentNames = @('ZJCS_VALIDATION_DIR','ZJCS_REPOSITORY_ROOT','ZJCS_WINDOWS_RELEASE_EXE','ZJCS_CLEAN_BUILD_CACHE')
+$environmentNames = @('ZJCS_VALIDATION_DIR','ZJCS_REPOSITORY_ROOT','ZJCS_WINDOWS_RELEASE_EXE','ZJCS_CLEAN_BUILD_CACHE','ZJCS_BUILD_WORKSPACE')
 $previousEnvironment = @{}
 foreach ($name in $environmentNames) { $previousEnvironment[$name] = [Environment]::GetEnvironmentVariable($name) }
 try {
@@ -88,6 +88,7 @@ try {
     $editor = $config.editorExecutable
     if (-not [IO.Path]::IsPathRooted($editor)) { $editor = Join-Path $repository $editor }
     $env:ZJCS_VALIDATION_DIR = $workspace
+    $env:ZJCS_BUILD_WORKSPACE = $workspace
     $env:ZJCS_REPOSITORY_ROOT = $source
     $env:ZJCS_WINDOWS_RELEASE_EXE = Join-Path $workspace 'Player/Zjcs.exe'
     $env:ZJCS_CLEAN_BUILD_CACHE = if ($CleanBuildCache) { '1' } else { $null }
