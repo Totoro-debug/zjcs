@@ -464,3 +464,5 @@
 [地图 10 至 14 既有小地图区域目录](official-map/current-minimap-region-catalogs-source-manifest.json)沿当前官方区域表、资源清单和已接入预制体的当前来源维护，保留区域顺序、对象引用、目录载荷及元数据。
 
 [既有小地图标记目录](official-map/current-minimap-marker-catalog-source-manifest.json)按当前资源清单与预制体来源逐项对应，保留既有逻辑路径、对象引用和载荷，不新增尚未使用的标记。
+
+[伙伴通话奖励灰色标记附件](current-partner-got-gray-prefab-source-manifest.json)的完整原生层级和对象内容与当前来源一致；外部引用表变化仅涉及未使用项，保留原有载荷、图片绑定和资源身份。

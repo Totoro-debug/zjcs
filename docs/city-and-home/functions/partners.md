@@ -19,6 +19,7 @@
 - 伙伴详情与好感界面的既有属性条目按[当前原生引用来源](../../../assets/reference/current-884-index-shifted-ui-prefabs-source-manifest.json)维护；完整字段与引用对象一致，保留已有资源标识。
 - 详情的[区域立绘配置](../../../assets/reference/current-partner-region-images-source-manifest.json)与伙伴表统一使用固定来源，保留原资源引用与区域选择顺序，避免配置来源版本不一致导致初始化失败。
 - 既有名册、档案、通话、好感及送礼界面使用[当前官方中文目录](../../../assets/reference/current-partner-text-catalogs-source-manifest.json)，保留已有文本键与读取格式；通话读取器的来源检查与目录版本同步。
+- 通话奖励使用的[灰色标记附件](../../../assets/reference/current-partner-got-gray-prefab-source-manifest.json)完整原生层级和字段与当前来源一致，外部依赖变化已排除实际引用，保留本地载荷、图片引用与 GUID。
 - 伙伴界面已使用的共用红点图按[当前原生配置](../../../assets/reference/current-partner-tipdot-graphs-source-manifest.json)维护；完整节点内容与图内引用均一致时保留本地载荷、类型映射和资源身份，节点的运行规则仍归相应功能模块。
 - 既有送礼、好感及输入弹窗图片按固定来源替换，保留序列化格式与引用身份。见[送礼图片](../../../assets/reference/current-partner-gift-controller-source-manifest.json)、[好感图片](../../../assets/reference/current-partner-friendship-dialog-source-manifest.json)、[输入弹窗图片](../../../assets/reference/current-partner-input-dialog-source-manifest.json)及[主题 NPC 图片](../../../assets/reference/battle-animation/current-theme-npc-images-source-manifest.json)。图片来源不代表对应控制逻辑和完整交互已迁移。
 - 既有伙伴原生战斗动画片段与当前来源一致，保留原有 GUID、路径及消费方式；见[动画来源](../../../assets/reference/current-partner-animations-source-manifest.json)和[同名片段的对象绑定](../../../assets/reference/current-partner-shared-animations-source-manifest.json)。此范围不包含骨骼和控制器的整体替换。
