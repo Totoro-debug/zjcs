@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 114946936116752871}
   - component: {fileID: 95711914853252429}
   - component: {fileID: 114918264173551851}
-  - component: {fileID: 114587397909062814}
   m_Layer: 5
   m_Name: ArenaSeasonUpdateDialog
   m_TagString: Untagged
@@ -618,22 +617,6 @@ MonoBehaviour:
   mRankText: {fileID: 114344419225485095}
   mAwardSlot: {fileID: 224801075752484240}
   mConfirmBtn: {fileID: 114094320201520353}
---- !u!114 &114587397909062814
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1709254077376921}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -1878802300, guid: 06dd3d5416bf43ea368cc39ff96e6d5a, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  Masks:
-  - {fileID: 114320256170494724}
-  IsOverrideMask: 0
-  OccluderCount: 0
 --- !u!224 &224875609422105747
 RectTransform:
   serializedVersion: 2

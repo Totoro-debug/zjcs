@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 114632457200066912}
   - component: {fileID: 114634108722742392}
   - component: {fileID: 95302127217294661}
-  - component: {fileID: 114969106005120503}
   m_Layer: 5
   m_Name: DailyDungeonBattleDataPanel
   m_TagString: Untagged
@@ -519,22 +518,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &114969106005120503
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1709254077376921}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -1878802300, guid: 06dd3d5416bf43ea368cc39ff96e6d5a, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  Masks:
-  - {fileID: 114694121525821480}
-  IsOverrideMask: 1
-  OccluderCount: 0
 --- !u!224 &224642988549198181
 RectTransform:
   serializedVersion: 2
