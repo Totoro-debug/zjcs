@@ -24,6 +24,8 @@
 
 已有伙伴的应用动画控制器及其 Animator 引用按[当前绑定来源](../../assets/reference/battle-animation/current-partner-application-animation-bindings-source-manifest.json)维护，保留原有伙伴范围和绑定格式。
 
+伙伴既有挂点层级按[当前挂点来源](../../assets/reference/battle-animation/current-partner-attachments-source-manifest.json)维护，状态容器使用原生排序组及其配置。
+
 [材质与纹理记录](../../assets/reference/battle-animation/current-partner-material-records-source-manifest.json)沿当前真实引用维护。既有 PNG 以[完整像素来源](../../assets/reference/battle-animation/current-partner-texture-pixels-source-manifest.json)核对，格式和像素相同则保留载荷及导入设置。旧共用图片在新版分离时，仅为已有材质补齐各自必需的图片绑定，保留其他消费者仍需的旧文件；尺寸变化按当前原始像素及采样参数检查 Unity 导入和实际 GPU 渲染。
 
 ## 完整还原部分

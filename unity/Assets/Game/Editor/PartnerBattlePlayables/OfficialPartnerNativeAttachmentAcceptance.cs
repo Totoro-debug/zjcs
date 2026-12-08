@@ -92,6 +92,15 @@ namespace Zjcs.Editor.ProfessionUI
                         Near(rect.pivot, Vec2(data["m_Pivot"])); Near(rect.sizeDelta, Vec2(data["m_SizeDelta"]));
                         Near(rect.anchoredPosition, Vec2(data["m_AnchoredPosition"]));
                     }
+                    foreach (var component in Arr(row["components"]).Select(Obj).Where(value => Equals(value["type"], "SortingGroup")))
+                    {
+                        var original = Obj(component["fields"]);
+                        var sorting = node.GetComponent<SortingGroup>();
+                        Require(sorting && sorting.sortingLayerID == Int(original, "m_SortingLayerID")
+                            && sorting.sortingOrder == Int(original, "m_SortingOrder")
+                            && sorting.sortAtRoot == Convert.ToBoolean(original["m_SortAtRoot"])
+                            && sorting.enabled == Convert.ToBoolean(original["m_Enabled"]), "Original partner status sorting group differs.");
+                    }
                     nodes++;
                 }
                 var agentSource = sourceNodes.SelectMany(row => Arr(row["components"]).Select(Obj)).Single(row => Equals(row["type"], "AttachAgent"));

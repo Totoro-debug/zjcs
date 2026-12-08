@@ -98,7 +98,17 @@ namespace Zjcs.Offline.ProfessionUI
                     if (!component.TryGetValue("fields", out object fieldsValue)) continue;
                     var fields = Obj(fieldsValue); var references = Obj(component["references"]);
                     var go = transforms[(string)row["sourceKey"]].gameObject;
-                    if (Equals(component["type"], "AttachAgent"))
+                    if (Equals(component["type"], "SortingGroup"))
+                    {
+                        if (go.GetComponent<UnityEngine.Rendering.SortingGroup>())
+                            throw new InvalidOperationException("Original sorting group already exists.");
+                        var sorting = go.AddComponent<UnityEngine.Rendering.SortingGroup>();
+                        sorting.sortingLayerID = Convert.ToInt32(fields["m_SortingLayerID"]);
+                        sorting.sortingOrder = Convert.ToInt32(fields["m_SortingOrder"]);
+                        sorting.sortAtRoot = Flag(fields, "m_SortAtRoot");
+                        sorting.enabled = Flag(fields, "m_Enabled");
+                    }
+                    else if (Equals(component["type"], "AttachAgent"))
                     {
                         if (Agent) throw new InvalidDataException("Multiple original partner attachment registries.");
                         Agent = go.AddComponent<AttachAgent>();
