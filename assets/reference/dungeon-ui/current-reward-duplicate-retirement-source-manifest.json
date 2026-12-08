@@ -1,0 +1,132 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/retire_current_dungeon_reward_duplicates.py",
+    "sha256": "2de3aaa13d9b92085f8fbf517c7518776f3b44a2f4177c59940a07626138df2d"
+  },
+  "inputs": {
+    "assets/reference/dungeon-ui/current-reward-prefab-graphs-source-manifest.json": "2dc780e88acdbf0b81cb6a4350a016dcce36f3e6a24a5ff5253ba79e7996bda9",
+    "assets/reference/dungeon-ui/current-effects-source-manifest.json": "9c22272011af2fdca4714d96ab521ba671232823800a352269aac824e59b87a5",
+    "unity/Assets/Game/Resources/Dungeons/Effects/catalog.json": "afee179b86470d8834d7537f50aed8a98036b924537a743c9d1cb0c364830aeb",
+    "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_drop_normal.prefab": "a9ed77e663abcdc40fdfec5f672d23813eb702a003195ec39c68b4b42505e396",
+    "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_drop_normal.prefab.meta": "a34297f3d685bbfa165a5974a355736f15ee3288c979a0b7dc1f1beafde1b560",
+    "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_gold.prefab": "2fddd8210e05cdeaf21289faf5ca6d51c3a2e759dec768a7e8cd0ddb52966124",
+    "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_gold.prefab.meta": "6035bebab595f6231f1b658dbd0a95cd0712990e49d334c898f17f99275f923f",
+    "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_orange.prefab": "fed301e0ed513feb0ff6325d289ccc65bdfbf21070377bd89a32913f268b878a",
+    "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_orange.prefab.meta": "0e26fa4e050a98105f78a7528e3a4f11dfb1d615a6606f0ee549d92731ff0c84",
+    "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_purple.prefab": "35eddded69cd1b7eb18bd8be2914a70088f28afb0f918bb512f1ed67f88a0240",
+    "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_purple.prefab.meta": "210412fcdf1720f09eb7541728c1e3fa0b0bb748820ece7aa0761baa78fd7607"
+  },
+  "retired": [
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_drop_normal.prefab",
+      "sha256": "4102e008f9d4655b9429c77530bb3a2e24782a96351ee6c6c2ee591381c5be35",
+      "replacement": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_drop_normal.prefab"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_drop_normal.prefab.meta",
+      "sha256": "0818a69afc6604557a59b4a420662bbf34cc99f5246af8c1d41dcfd7b6fea3e3",
+      "replacement": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_drop_normal.prefab"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_gold.prefab",
+      "sha256": "4815fb071459b474a713e64be11c6f39aa7a0d97b5ca8a1720d7812cbceb9caf",
+      "replacement": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_gold.prefab"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_gold.prefab.meta",
+      "sha256": "052fa50846474a1e34ed80dad53bcd1db5ba39cbff3bdae59bbf9062428d1e92",
+      "replacement": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_gold.prefab"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_orange.prefab",
+      "sha256": "ce48b39bab17d279e74d2e9f2ed4532085d6748eb921ed40decd30b119c5f1ea",
+      "replacement": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_orange.prefab"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_orange.prefab.meta",
+      "sha256": "239bddadd93bc59a932226d174345e9b3d6fa5ca5700ffdf3e505c8505bce816",
+      "replacement": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_orange.prefab"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_purple.prefab",
+      "sha256": "8f1a883dac9604645cbe76e819ae79c3289d35e6f738d8a36ef8faadaf6e2f94",
+      "replacement": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_purple.prefab"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_purple.prefab.meta",
+      "sha256": "3a58e27e8ae69061bbe2cf8c79d6748f57c5664d095f801cf881524fc6a2ae7a",
+      "replacement": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_purple.prefab"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_drop_normal.prefab",
+      "sha256": "a9ed77e663abcdc40fdfec5f672d23813eb702a003195ec39c68b4b42505e396"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_drop_normal.prefab.meta",
+      "sha256": "a34297f3d685bbfa165a5974a355736f15ee3288c979a0b7dc1f1beafde1b560"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_gold.prefab",
+      "sha256": "2fddd8210e05cdeaf21289faf5ca6d51c3a2e759dec768a7e8cd0ddb52966124"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_gold.prefab.meta",
+      "sha256": "6035bebab595f6231f1b658dbd0a95cd0712990e49d334c898f17f99275f923f"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_orange.prefab",
+      "sha256": "fed301e0ed513feb0ff6325d289ccc65bdfbf21070377bd89a32913f268b878a"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_orange.prefab.meta",
+      "sha256": "0e26fa4e050a98105f78a7528e3a4f11dfb1d615a6606f0ee549d92731ff0c84"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_purple.prefab",
+      "sha256": "35eddded69cd1b7eb18bd8be2914a70088f28afb0f918bb512f1ed67f88a0240"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_purple.prefab.meta",
+      "sha256": "210412fcdf1720f09eb7541728c1e3fa0b0bb748820ece7aa0761baa78fd7607"
+    }
+  ],
+  "configuration": {
+    "path": "unity/Assets/Game/Resources/Dungeons/Effects/catalog.json",
+    "sha256": "afee179b86470d8834d7537f50aed8a98036b924537a743c9d1cb0c364830aeb"
+  },
+  "reference_scan": {
+    "command": [
+      "rg",
+      "-l",
+      "84f3956ad61fdf449b0a06a3d6a75f74|Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_drop_normal|55be6e3d71b41304185fd11010d97003|Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_gold|ea9b4b11115775045bb30223f19fba00|Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_orange|aea54d6b03b75574298d2216bf217e4a|Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_purple",
+      "unity/Assets",
+      "scripts",
+      "-g",
+      "*.prefab",
+      "-g",
+      "*.unity",
+      "-g",
+      "*.json",
+      "-g",
+      "*.cs",
+      "-g",
+      "*.asset",
+      "-g",
+      "*.py",
+      "-g",
+      "*.controller",
+      "-g",
+      "*.anim",
+      "-g",
+      "*.playable",
+      "-g",
+      "*.mat"
+    ],
+    "exit_code": 1
+  },
+  "operation": "Retire only four unreferenced historical reward prefab copies and their metadata after authenticating complete current native graphs, installed replacements and the active effects catalog. Keep referenced dependencies. No new conversion or backup."
+}

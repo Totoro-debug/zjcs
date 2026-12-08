@@ -446,3 +446,5 @@
 [既有副本与竞技场控件](dungeon-ui/current-identical-prefab-graphs-source-manifest.json)按历史资源地址、原始包和对象编号对照当前完整原生层级，并核对引用表变化；原始对象一致的控件保留已有载荷、GUID 和节点编号。依赖素材及其他预制体继续分别核实。
 
 [战报分隔控件](battle-hud/current-result-report-split-source-manifest.json)沿历史记录的组件定位所属预制体根节点，比较完整原生层级及引用表；内容一致时保留已安装载荷和资源标识。
+
+[每日副本奖励掉落的完整原生对象](dungeon-ui/current-reward-prefab-graphs-source-manifest.json)按历史安装身份核对当前对象图与引用表；已由当前演出目录接管的旧副本，沿[替代资源与引用清理凭据](dungeon-ui/current-reward-duplicate-retirement-source-manifest.json)核实实际配置、安装载荷及引用后删除。共享依赖继续按各自来源维护。

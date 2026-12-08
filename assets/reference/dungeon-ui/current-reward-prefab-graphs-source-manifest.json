@@ -1,0 +1,1987 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/dungeon-ui/884_156692/daily-dungeon-result-ui-source-manifest.json": "29ff4e115531ad575f700d970379cd141d1257bc4f4a4dade9465e9b3d554066",
+    ".tools/source-packages/extracted/defaultpackage_assets_prefabs_ui_fight_gameendpaneldailydungeon.bundle": "4935373874beb2fd5d4c8644833a93bd57cb43a0e9dca4a8757dabfb3005fe3c",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_drop_normal.prefab": "4102e008f9d4655b9429c77530bb3a2e24782a96351ee6c6c2ee591381c5be35",
+    "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_drop_normal.prefab.meta": "0818a69afc6604557a59b4a420662bbf34cc99f5246af8c1d41dcfd7b6fea3e3",
+    "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_gold.prefab": "4815fb071459b474a713e64be11c6f39aa7a0d97b5ca8a1720d7812cbceb9caf",
+    "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_gold.prefab.meta": "052fa50846474a1e34ed80dad53bcd1db5ba39cbff3bdae59bbf9062428d1e92",
+    "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_orange.prefab": "ce48b39bab17d279e74d2e9f2ed4532085d6748eb921ed40decd30b119c5f1ea",
+    "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_orange.prefab.meta": "239bddadd93bc59a932226d174345e9b3d6fa5ca5700ffdf3e505c8505bce816",
+    "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_purple.prefab": "8f1a883dac9604645cbe76e819ae79c3289d35e6f738d8a36ef8faadaf6e2f94",
+    "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_purple.prefab.meta": "3a58e27e8ae69061bbe2cf8c79d6748f57c5664d095f801cf881524fc6a2ae7a",
+    "scripts/bind_current_dungeon_reward_prefabs.py": "20faaf4dc668aab19d220ebfa9dc50cca3dab307fb866a00fecc24260cb411c9",
+    "scripts/bind_current_884_shifted_ui_prefabs.py": "c525b56cfb0029cf87b74468e0e01d2182ce98c3012cd6f6f7b72d5fea7c27a0",
+    "scripts/bind_current_region_label_graphs.py": "73c9562f4ee5cfddb166a0814024dd02ca2fe94fb3ea67d1c952e91db70bdd66",
+    "scripts/bind_current_unchanged_map14_prefab_graphs.py": "01156171c0333ccda13c8564fc5fe9ab8d31bda74941e737b483909bec375f60",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_drop_normal.prefab",
+      "sha256": "4102e008f9d4655b9429c77530bb3a2e24782a96351ee6c6c2ee591381c5be35",
+      "meta_sha256": "0818a69afc6604557a59b4a420662bbf34cc99f5246af8c1d41dcfd7b6fea3e3",
+      "guid": "84f3956ad61fdf449b0a06a3d6a75f74",
+      "historical_source": {
+        "bundle": {
+          "name": "defaultpackage_assets_prefabs_ui_fight_gameendpaneldailydungeon.bundle",
+          "path": ".tools/source-packages/extracted/defaultpackage_assets_prefabs_ui_fight_gameendpaneldailydungeon.bundle",
+          "sha256": "4935373874beb2fd5d4c8644833a93bd57cb43a0e9dca4a8757dabfb3005fe3c"
+        },
+        "source": "GameObject/playable_dailydungeon_reward_drop_normal.prefab",
+        "cab": "CAB-324a994370f06c7ba73ffa5e9aff6702",
+        "path_id": "6314318155804458167"
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_fight_gameendpaneldailydungeon.bundle",
+        "bundle_hash": "12d2446ecaadea3af78fe08327f12330",
+        "path_id": "6314318155804458167",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/12d2446ecaadea3af78fe08327f12330.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 79041,
+        "bundle_sha256": "e25b809c77af728ee988d440adec9070ebba8d333a206a53530ba0214f637a63"
+      },
+      "native_objects": {
+        "6314318155804458167": {
+          "type": "GameObject",
+          "sha256": "f20a71075e56ca8d06fedf4db2d4cee42761d69231a9ceed229e726a9735590e"
+        },
+        "-7076745687837557577": {
+          "type": "RectTransform",
+          "sha256": "097f7ec4d6fefaa353a5fc7a3028bcc98d8c7aface23363d60828cfae9dbddc1"
+        },
+        "-8068115791317615433": {
+          "type": "MonoBehaviour",
+          "sha256": "68bf872001617dbe3c44ff61d748f38176a805fdb7fdac51c53d9314c90a2dcf"
+        },
+        "2985366718298078391": {
+          "type": "GameObject",
+          "sha256": "1e55138bbdd715ddb20993ae417da842f3e03766d08dc1367de677081dc3ac12"
+        },
+        "4563032798203493559": {
+          "type": "RectTransform",
+          "sha256": "895532ff8fb4f6b6c687ca3bc43746d3136cef126d49e218aa8c7b08ddaa0d3a"
+        },
+        "2483204470551231671": {
+          "type": "MonoBehaviour",
+          "sha256": "d7c5903f771d780c4fc64667500ef8b458a7407e1047316f2bb20db8f59c725f"
+        },
+        "6860538610020793527": {
+          "type": "MonoBehaviour",
+          "sha256": "dd980fb15d744648883942a1491aa5fd70303bd0964e0c298b50d00fdef9b860"
+        },
+        "-2900268279382917961": {
+          "type": "MonoBehaviour",
+          "sha256": "790f24e5bf8f3f6fec08963e027cc172e635017edbeae65f14116fb2849a247a"
+        },
+        "3633858117550161079": {
+          "type": "GameObject",
+          "sha256": "642d5aeb5624c370b5571ef338359305da29012a899ff8a223d5a3688cb85578"
+        },
+        "7929477155771661495": {
+          "type": "RectTransform",
+          "sha256": "9991b4858801a208b3bc9a592c828aa28c9565d9e681eb788b5452bae3929d4e"
+        },
+        "-5624293493890990921": {
+          "type": "SortingGroup",
+          "sha256": "3abc944988b3330929fd5ba7f506b4cce94583885fa7318e31d7bc07bc202fe1"
+        },
+        "-1170613212619129673": {
+          "type": "MonoBehaviour",
+          "sha256": "4dc7d37c47dd620e44469661cdcd4e9870da4ae7f26da472209f9e52533cd92d"
+        },
+        "4324212284807199927": {
+          "type": "CanvasRenderer",
+          "sha256": "22ad71e6de658084903d9e6d9fedcc4c1cc3dd123a1a18da294f9fed4e25a0ed"
+        },
+        "-7459567086506656585": {
+          "type": "MonoBehaviour",
+          "sha256": "17cf28c3dd0d977ff2f76dcd93b568c67862ec79c8df4b8bc2691701737c8fbb"
+        },
+        "1117426520271830199": {
+          "type": "GameObject",
+          "sha256": "c4aa1e1cd0a3e4b4e591a04b7667045a4fb5a426b243405a097f5d6c2719b853"
+        },
+        "-3633402904582538057": {
+          "type": "Transform",
+          "sha256": "aca6c6c629a56d88d75a53e7f919a05e46ff14b63f637e833591d0e3c9b00b96"
+        },
+        "5052724245867412663": {
+          "type": "ParticleSystem",
+          "sha256": "71d0e6b23f11920f4b1fdb1b9cf03431521183c1472a34b4e05d8c1eac6e0b87"
+        },
+        "8687562246376864951": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "0c9cdaea7eb53edfbec572e15e119a80920af189a22538ed9714577f5e412a1b"
+        },
+        "8879957698639051959": {
+          "type": "GameObject",
+          "sha256": "150a89ae90e50b9ceee87b7a3033eb58a7fc5374165bb8c8a4efbbfddb3b7941"
+        },
+        "-1778107564356518729": {
+          "type": "Transform",
+          "sha256": "cbfe30b89a609fcf66a727cb8f8625ffdfd42a7801bf57549b92be20c5f2cfb1"
+        },
+        "4216323066457177271": {
+          "type": "ParticleSystem",
+          "sha256": "a0d362d7b20322b1127d9b5f7232a1ec9e04eb70ae7fad5aa900697f966b3411"
+        },
+        "-7910997624310055753": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "7a871cfe41b5a724fc010c02cf9a1384d6c56cc634595122b5003366805a1993"
+        },
+        "3307905620099873975": {
+          "type": "GameObject",
+          "sha256": "5d58c096f65d1a08dea4e98c882a2b51416a68dcf975452aaaa1b9361ff80ea9"
+        },
+        "7743329631332089015": {
+          "type": "Transform",
+          "sha256": "0f0c44624cac9780e8e46b655fad1a2610314e13d7022ea68464ca24d9fe9005"
+        },
+        "-1687699418310820681": {
+          "type": "ParticleSystem",
+          "sha256": "9666452df32edc5a06ffd9699f6309f75f99f236830239c0cdcfd57c3504cd8a"
+        },
+        "-6009933892232659785": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "d0cd4db90af4b720240451274255abecccc48ca4cf37dbf2555e60028b4eafd9"
+        },
+        "-774691431384728393": {
+          "type": "GameObject",
+          "sha256": "b7631d79ecf58165992aaaa5c6db24f518f1704207abe592f1c8449ccad5b007"
+        },
+        "5017953138947210423": {
+          "type": "Transform",
+          "sha256": "4461000b4438956278cbd48627f4e034e664b646cb8f62ba368ab7ecf562ec5f"
+        },
+        "-1346982775618650953": {
+          "type": "ParticleSystem",
+          "sha256": "384c681dd1ce973860534a8785022132eb9df71e6d4b7abb0abee5548eb304a7"
+        },
+        "7419048154958740663": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "c6746d23b2fc2cde64a772051ce531be9a61a23e2b001f5c3eed0bb72d46b713"
+        },
+        "-3684966745551061833": {
+          "type": "GameObject",
+          "sha256": "1fdce7290bb44c41e7489ea1578eb55fcfcd5da5f72e0d6f872bdcc61cc31838"
+        },
+        "322595679245712567": {
+          "type": "Transform",
+          "sha256": "b70e3a1de45caa9964bf8b93ca97b54fca589a452c3c272c0b06df19555118a1"
+        },
+        "5275771301706939575": {
+          "type": "ParticleSystem",
+          "sha256": "b7720505689d0b7bc717f7e895e6ed8ba7b60f75172ab000f5022adbf7829e9b"
+        },
+        "-5454964539421672265": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "dba9003c9c387b509347fd1a664b5a6e9a99587370e2ac37649b46415cbb2fcd"
+        },
+        "-221854213410767689": {
+          "type": "GameObject",
+          "sha256": "328098083e678b753e109984a5b8eccd91d27172df3cc2f3cd28f8397841535c"
+        },
+        "681188265300212919": {
+          "type": "RectTransform",
+          "sha256": "f2594b15db75cb9d30bb8c4b1dae6d80c978db629dbe19764b81d116962b72ec"
+        },
+        "1003660836370267319": {
+          "type": "MonoBehaviour",
+          "sha256": "1ceaf152abfefa088a916a75237c969a108fb1e842d6b50dc87f77b267bb8fd1"
+        }
+      },
+      "previous_external": [
+        "archive:/CAB-de95aac315346986b5f6db51f3deb43b/CAB-de95aac315346986b5f6db51f3deb43b",
+        "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-394f3fbafbee14835ddce53e45abe069/CAB-394f3fbafbee14835ddce53e45abe069",
+        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
+        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
+        "archive:/CAB-ca3b0062853f1d85f69b9fc476db4e84/CAB-ca3b0062853f1d85f69b9fc476db4e84",
+        "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+        "archive:/CAB-8ccb887645bffe290e2564cc447c7fe4/CAB-8ccb887645bffe290e2564cc447c7fe4",
+        "archive:/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd",
+        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
+        "archive:/CAB-bc1d08d357de5710ae8decdd1a2377f6/CAB-bc1d08d357de5710ae8decdd1a2377f6",
+        "archive:/CAB-c4600feeeeea502891ae9111c15633c6/CAB-c4600feeeeea502891ae9111c15633c6",
+        "archive:/CAB-6a51449ea20d16feace8a614104e2ada/CAB-6a51449ea20d16feace8a614104e2ada",
+        "archive:/CAB-c43ef7fea7413382d755a62077e3913a/CAB-c43ef7fea7413382d755a62077e3913a",
+        "archive:/CAB-cb2a010a9cbc935a648c9a32867ef2d4/CAB-cb2a010a9cbc935a648c9a32867ef2d4",
+        "archive:/CAB-5a4b57e6d51da760e71d28a1393e877c/CAB-5a4b57e6d51da760e71d28a1393e877c",
+        "archive:/CAB-6b7ab6f5a3d5180b9cd460d6b4008edd/CAB-6b7ab6f5a3d5180b9cd460d6b4008edd",
+        "archive:/CAB-d01d5e499c29b1269d5158887007a75e/CAB-d01d5e499c29b1269d5158887007a75e",
+        "archive:/CAB-f9879941fc6f4278b11182d0febc22c8/CAB-f9879941fc6f4278b11182d0febc22c8",
+        "archive:/CAB-75f3d7739c2d0c7a2b153ea3d045d92a/CAB-75f3d7739c2d0c7a2b153ea3d045d92a",
+        "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc",
+        "archive:/CAB-76f71266978b8f3f8e88e7e8879079ed/CAB-76f71266978b8f3f8e88e7e8879079ed",
+        "archive:/CAB-a58175eb8a0ab58b9a7ebfe1544a291d/CAB-a58175eb8a0ab58b9a7ebfe1544a291d",
+        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
+        "archive:/CAB-f751e9b591a2891524c1d10e68a91be2/CAB-f751e9b591a2891524c1d10e68a91be2",
+        "archive:/CAB-07136e27d88859a275a0225e9fc0aa75/CAB-07136e27d88859a275a0225e9fc0aa75",
+        "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
+        "archive:/CAB-263b0a5ad5b8ada96940f9a82cf4c953/CAB-263b0a5ad5b8ada96940f9a82cf4c953",
+        "archive:/CAB-37f3c4001c7b2b7ab88c3211e39c59f9/CAB-37f3c4001c7b2b7ab88c3211e39c59f9",
+        "archive:/CAB-3ecda1a0ebefe3422b3d1c1043aeaf88/CAB-3ecda1a0ebefe3422b3d1c1043aeaf88",
+        "archive:/CAB-598256735c54e575b55d9518970cc2cb/CAB-598256735c54e575b55d9518970cc2cb",
+        "archive:/CAB-6ede48b460c1bf425b23d71cd951ed70/CAB-6ede48b460c1bf425b23d71cd951ed70",
+        "archive:/CAB-82d23b85b0bcf142fec6421d13000785/CAB-82d23b85b0bcf142fec6421d13000785",
+        "archive:/CAB-96513a97fbc025763fa1a0d15aa9e593/CAB-96513a97fbc025763fa1a0d15aa9e593",
+        "archive:/CAB-d442d20fb7c95bf0c18d5440fbcbac42/CAB-d442d20fb7c95bf0c18d5440fbcbac42",
+        "archive:/CAB-d7e727864aa05c727128e4d33d0c569c/CAB-d7e727864aa05c727128e4d33d0c569c",
+        "archive:/CAB-d8ba10181a537f2e3511a3f508fbbeea/CAB-d8ba10181a537f2e3511a3f508fbbeea",
+        "archive:/CAB-df2aeaaf7d1990adb45e7207b2a8e825/CAB-df2aeaaf7d1990adb45e7207b2a8e825",
+        "archive:/CAB-e8dc41dc056eedd633cb409f4dcd12f8/CAB-e8dc41dc056eedd633cb409f4dcd12f8",
+        "archive:/CAB-eb30f0f80acf04453b4e427a998e6e7d/CAB-eb30f0f80acf04453b4e427a998e6e7d",
+        "archive:/CAB-ef431e792feef60426158d175490fa71/CAB-ef431e792feef60426158d175490fa71",
+        "archive:/CAB-f3c173e48d43e7deb31e92463ef0aa01/CAB-f3c173e48d43e7deb31e92463ef0aa01",
+        "archive:/CAB-f898ae43300df7282a42f2aef28980df/CAB-f898ae43300df7282a42f2aef28980df",
+        "Library/unity default resources"
+      ],
+      "current_external": [
+        "archive:/CAB-de95aac315346986b5f6db51f3deb43b/CAB-de95aac315346986b5f6db51f3deb43b",
+        "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-394f3fbafbee14835ddce53e45abe069/CAB-394f3fbafbee14835ddce53e45abe069",
+        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
+        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
+        "archive:/CAB-ca3b0062853f1d85f69b9fc476db4e84/CAB-ca3b0062853f1d85f69b9fc476db4e84",
+        "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+        "archive:/CAB-8ccb887645bffe290e2564cc447c7fe4/CAB-8ccb887645bffe290e2564cc447c7fe4",
+        "archive:/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd",
+        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
+        "archive:/CAB-bc1d08d357de5710ae8decdd1a2377f6/CAB-bc1d08d357de5710ae8decdd1a2377f6",
+        "archive:/CAB-c4600feeeeea502891ae9111c15633c6/CAB-c4600feeeeea502891ae9111c15633c6",
+        "archive:/CAB-6a51449ea20d16feace8a614104e2ada/CAB-6a51449ea20d16feace8a614104e2ada",
+        "archive:/CAB-c43ef7fea7413382d755a62077e3913a/CAB-c43ef7fea7413382d755a62077e3913a",
+        "archive:/CAB-cb2a010a9cbc935a648c9a32867ef2d4/CAB-cb2a010a9cbc935a648c9a32867ef2d4",
+        "archive:/CAB-5a4b57e6d51da760e71d28a1393e877c/CAB-5a4b57e6d51da760e71d28a1393e877c",
+        "archive:/CAB-6b7ab6f5a3d5180b9cd460d6b4008edd/CAB-6b7ab6f5a3d5180b9cd460d6b4008edd",
+        "archive:/CAB-d01d5e499c29b1269d5158887007a75e/CAB-d01d5e499c29b1269d5158887007a75e",
+        "archive:/CAB-f9879941fc6f4278b11182d0febc22c8/CAB-f9879941fc6f4278b11182d0febc22c8",
+        "archive:/CAB-75f3d7739c2d0c7a2b153ea3d045d92a/CAB-75f3d7739c2d0c7a2b153ea3d045d92a",
+        "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc",
+        "archive:/CAB-76f71266978b8f3f8e88e7e8879079ed/CAB-76f71266978b8f3f8e88e7e8879079ed",
+        "archive:/CAB-a58175eb8a0ab58b9a7ebfe1544a291d/CAB-a58175eb8a0ab58b9a7ebfe1544a291d",
+        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
+        "archive:/CAB-f751e9b591a2891524c1d10e68a91be2/CAB-f751e9b591a2891524c1d10e68a91be2",
+        "archive:/CAB-07136e27d88859a275a0225e9fc0aa75/CAB-07136e27d88859a275a0225e9fc0aa75",
+        "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
+        "archive:/CAB-263b0a5ad5b8ada96940f9a82cf4c953/CAB-263b0a5ad5b8ada96940f9a82cf4c953",
+        "archive:/CAB-37f3c4001c7b2b7ab88c3211e39c59f9/CAB-37f3c4001c7b2b7ab88c3211e39c59f9",
+        "archive:/CAB-3ecda1a0ebefe3422b3d1c1043aeaf88/CAB-3ecda1a0ebefe3422b3d1c1043aeaf88",
+        "archive:/CAB-598256735c54e575b55d9518970cc2cb/CAB-598256735c54e575b55d9518970cc2cb",
+        "archive:/CAB-6ede48b460c1bf425b23d71cd951ed70/CAB-6ede48b460c1bf425b23d71cd951ed70",
+        "archive:/CAB-82d23b85b0bcf142fec6421d13000785/CAB-82d23b85b0bcf142fec6421d13000785",
+        "archive:/CAB-96513a97fbc025763fa1a0d15aa9e593/CAB-96513a97fbc025763fa1a0d15aa9e593",
+        "archive:/CAB-d442d20fb7c95bf0c18d5440fbcbac42/CAB-d442d20fb7c95bf0c18d5440fbcbac42",
+        "archive:/CAB-d7e727864aa05c727128e4d33d0c569c/CAB-d7e727864aa05c727128e4d33d0c569c",
+        "archive:/CAB-d8ba10181a537f2e3511a3f508fbbeea/CAB-d8ba10181a537f2e3511a3f508fbbeea",
+        "archive:/CAB-df2aeaaf7d1990adb45e7207b2a8e825/CAB-df2aeaaf7d1990adb45e7207b2a8e825",
+        "archive:/CAB-e8dc41dc056eedd633cb409f4dcd12f8/CAB-e8dc41dc056eedd633cb409f4dcd12f8",
+        "archive:/CAB-eb30f0f80acf04453b4e427a998e6e7d/CAB-eb30f0f80acf04453b4e427a998e6e7d",
+        "archive:/CAB-ef431e792feef60426158d175490fa71/CAB-ef431e792feef60426158d175490fa71",
+        "archive:/CAB-f3c173e48d43e7deb31e92463ef0aa01/CAB-f3c173e48d43e7deb31e92463ef0aa01",
+        "archive:/CAB-f898ae43300df7282a42f2aef28980df/CAB-f898ae43300df7282a42f2aef28980df",
+        "Library/unity default resources"
+      ],
+      "changed_external_indices": [],
+      "normalized_reference_changes": [],
+      "fully_decoded_candidates": []
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_gold.prefab",
+      "sha256": "4815fb071459b474a713e64be11c6f39aa7a0d97b5ca8a1720d7812cbceb9caf",
+      "meta_sha256": "052fa50846474a1e34ed80dad53bcd1db5ba39cbff3bdae59bbf9062428d1e92",
+      "guid": "55be6e3d71b41304185fd11010d97003",
+      "historical_source": {
+        "bundle": {
+          "name": "defaultpackage_assets_prefabs_ui_fight_gameendpaneldailydungeon.bundle",
+          "path": ".tools/source-packages/extracted/defaultpackage_assets_prefabs_ui_fight_gameendpaneldailydungeon.bundle",
+          "sha256": "4935373874beb2fd5d4c8644833a93bd57cb43a0e9dca4a8757dabfb3005fe3c"
+        },
+        "source": "GameObject/playable_dailydungeon_reward_surprisedrop_gold.prefab",
+        "cab": "CAB-324a994370f06c7ba73ffa5e9aff6702",
+        "path_id": "393299089255700891"
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_fight_gameendpaneldailydungeon.bundle",
+        "bundle_hash": "12d2446ecaadea3af78fe08327f12330",
+        "path_id": "393299089255700891",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/12d2446ecaadea3af78fe08327f12330.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 79041,
+        "bundle_sha256": "e25b809c77af728ee988d440adec9070ebba8d333a206a53530ba0214f637a63"
+      },
+      "native_objects": {
+        "393299089255700891": {
+          "type": "GameObject",
+          "sha256": "cac3078ae9e19aec2f83de6c188363cfc7f9a1d6ed009833b8f68cc0c69bccf1"
+        },
+        "2104573270553598363": {
+          "type": "RectTransform",
+          "sha256": "fa4e5b4c1536ed182f5a34e68e3a3ded1415d51a2374b68b68a908de3a303d1e"
+        },
+        "659378459978242459": {
+          "type": "MonoBehaviour",
+          "sha256": "fce80bad8e3c04f8256fe23be70c2522fe7290924c64c83010f685542bc2c5c6"
+        },
+        "1295141843280402843": {
+          "type": "GameObject",
+          "sha256": "161f2400cdcc9a43c3c4ac9e5f87d8855d2dc7a298ebda2d5795ff96afcac7a9"
+        },
+        "-3582598130719319653": {
+          "type": "RectTransform",
+          "sha256": "893fa3805dfa1747c3fc12c0b881bae8b356f3c52a913f0bde473759b30599de"
+        },
+        "-607118521109964389": {
+          "type": "MonoBehaviour",
+          "sha256": "a856f13bc38c853d925fb4a2ca09d07aaab7d73be3dd514a1ef84e8d47abe980"
+        },
+        "3841705330895559067": {
+          "type": "MonoBehaviour",
+          "sha256": "244993faa8a39466b01f7eefcd2a5094e4b470d9a965d922ac935b31ac8c44ff"
+        },
+        "5319573903100156315": {
+          "type": "MonoBehaviour",
+          "sha256": "db2dbd2c78781e67e64c22764b5c1c075766f38dff25eb03d8ad4f03861fd01a"
+        },
+        "-7665757179754636901": {
+          "type": "GameObject",
+          "sha256": "87ddcd392a7dc51b0a0f63739a8edc059f6d0b554cc5e775f1925fa53f45d784"
+        },
+        "7055186369858640283": {
+          "type": "RectTransform",
+          "sha256": "02788268ca468793bef5f36c92590e766fd1ec9e4eeb906acca99a215ace9113"
+        },
+        "647002696589515163": {
+          "type": "SortingGroup",
+          "sha256": "38a03cc4df12fb8f6ca16f19d4ce48b075eba339f39a3088eaeb4e47e47e554b"
+        },
+        "4359055888724072859": {
+          "type": "MonoBehaviour",
+          "sha256": "f1bec2a2e0f5111d9f8c41944bf43827ad89144a05f0d88ed8b7ae291a785a06"
+        },
+        "2239985184411031963": {
+          "type": "CanvasRenderer",
+          "sha256": "5ad8472f81e7dc530d592b39cbde42534c13386e986cf6653f155c4b9bfa7434"
+        },
+        "-3087498830625367653": {
+          "type": "MonoBehaviour",
+          "sha256": "6aaaff88558298b73ac0424e37b405baadc9a3796193705f6f8aff98d0e4ed84"
+        },
+        "5363449593268803995": {
+          "type": "GameObject",
+          "sha256": "33cee15ad674e44ce00c320a449985968b484678e5de026482ce3203959677c9"
+        },
+        "-3994779697643644517": {
+          "type": "Transform",
+          "sha256": "cecaed6ec21c5ae9bd22882cadf02c6f8b1ff1ab835ab1a69f2989102341a1e6"
+        },
+        "-952206098758493797": {
+          "type": "ParticleSystem",
+          "sha256": "eebe1b421bc6aad84c29f73f694a07e436054d9cf7e89e52af0fa9675d092c76"
+        },
+        "-5062618652754634341": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "224defc47dce5e32fc38bd8be1b47c2a088f0f01105d4bccf47006698969b683"
+        },
+        "-3824284194995103333": {
+          "type": "GameObject",
+          "sha256": "681bf3d715912e70ef39325c8186b48b67e6deb29ee04cd630742ac6a3abcecc"
+        },
+        "-6621439755545601637": {
+          "type": "Transform",
+          "sha256": "00d220c4d8de2997782d06c6d64bb8769ffcd5727b9fde99c3e38a802ede02ce"
+        },
+        "997624540773751195": {
+          "type": "ParticleSystem",
+          "sha256": "d172d9a4100cf4114eceea6c991d639b929744c464b7ac6a81c41dbc696520c4"
+        },
+        "-6747058251679786597": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "156199e1745a9bf47870338ec6e220eb8f2e5bfe1b3f54f69032e25061e7c5de"
+        },
+        "1237857137808841115": {
+          "type": "GameObject",
+          "sha256": "fa91ee0a7af23d48e8aa889448fb2f22e4153b6e3cdac05bcd95f049ba68e4f5"
+        },
+        "6861185205368986011": {
+          "type": "Transform",
+          "sha256": "5a252c2aa7538874fffcc3fa12468262653ffb954cdb5baf5dca1ee480b7e8fc"
+        },
+        "6179715502050384283": {
+          "type": "ParticleSystem",
+          "sha256": "aa4cb3f11884e7cd11b09af12cf1b5f69536b49abb3f1df0743b14beeb22aafa"
+        },
+        "-5173442116927350373": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "970eb2dae8dbb849057bf6e975cb2f2c8dac1e4f03f1d7c595c46c21e15ad82b"
+        },
+        "2447653077371132315": {
+          "type": "GameObject",
+          "sha256": "350ed3f012c7218a0579323d3e9d627c29ddc08c48324dda8b64291956bb8c05"
+        },
+        "2511167683779107227": {
+          "type": "Transform",
+          "sha256": "575ba7b0c28eda9bafc6af9750c68eff574b3537e11e6706b6c0f99bc4a07f55"
+        },
+        "-6938078475528431205": {
+          "type": "ParticleSystem",
+          "sha256": "a4c87060a99ac2362d20937064bdf7fdaa84332669472a6bcd938ab1d52f4a2d"
+        },
+        "5569204599139146139": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "815da78025ea649c0df7c979233f5143f86f3df751a900e9ff0df9bfa54fc513"
+        },
+        "-2361568074246645349": {
+          "type": "GameObject",
+          "sha256": "5f449122ac959685e376f956f9b2b8eedbfd2660bc94b7f428b2db40c9bd23f6"
+        },
+        "8015308250642389403": {
+          "type": "Transform",
+          "sha256": "2427a558162d43aaf1edb84d4c8557ca5537b8b01c3d22190493ebcef3d24932"
+        },
+        "861971352379988379": {
+          "type": "ParticleSystem",
+          "sha256": "0210a3214ce855940a0367810a7b96371e5713c5e36591f72f94f354af9ce3da"
+        },
+        "-3646360979620554341": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "6671a7d2fe0ecb8176eca8663c75e8f275511d9787928b232a6a0adbf304a15b"
+        },
+        "-5440580192390342245": {
+          "type": "GameObject",
+          "sha256": "7796b71d42605f8875f394d7f09e8e185d0b085b1a21d76f2df880ca53175dec"
+        },
+        "-8584696232579229285": {
+          "type": "Transform",
+          "sha256": "3c439d1e8392cbccda0e11f9b35d8a7e3ac7fe7b97aa2c4d6be791662361ecae"
+        },
+        "2264882888651184539": {
+          "type": "ParticleSystem",
+          "sha256": "71ec621e72c194088cd8edd21c785d9981d0538c0091d5a0904d43ff997aed7f"
+        },
+        "456751042751830427": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "86564495890ff346d7147857b0a3e7a9103c5f2190fa35557301aa7fb5623c5f"
+        },
+        "-7082685069357606501": {
+          "type": "GameObject",
+          "sha256": "cca6e26ae8f609bb2f79510b67debaee56fc4b0b2a24fdfe41f4f4fa7b5b9a6c"
+        },
+        "-3584528534426871397": {
+          "type": "Transform",
+          "sha256": "1c51671379164f7d99268f4b5d2409cf6e367e63971ecc991aeec84bb461d5aa"
+        },
+        "230271173347776923": {
+          "type": "ParticleSystem",
+          "sha256": "97b3182720d6d362f31bb705968c486ffee3b22efd45bd1d502c5adfa34055fe"
+        },
+        "404898501334931867": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "7c6e64ed42e5504a34128b79f996eb9a8ba0e80b6861b5416540e90e53a857c9"
+        },
+        "-3853656089637414501": {
+          "type": "GameObject",
+          "sha256": "ba57d4d1fb544157ccde2ac480c4b89bdda1a2d5989525aa3f3a4ae96d98428c"
+        },
+        "-1927619236892501605": {
+          "type": "Transform",
+          "sha256": "610af199091a350563c37435c7a63f0ed0fcf9932192ede2764d9052e61fa17a"
+        },
+        "4233302373299984795": {
+          "type": "ParticleSystem",
+          "sha256": "7bd9ee34f4f420bf473ebdbcaab5af14e9bf40fab641af1072c97959500322a6"
+        },
+        "3453801000024873371": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "93de90d31db6388beebdd1e5ad930279b0ef70e75701bcb1f2961268a0ab7a15"
+        },
+        "-6732732291847546469": {
+          "type": "GameObject",
+          "sha256": "1256a3042844a257307936b871a5d9d70f3097a6adb975be5bed4db204d2143d"
+        },
+        "7028910868605966747": {
+          "type": "Transform",
+          "sha256": "05db6b283e7377b5a508705a997564f04de894b24af621fd707b23468dd19d05"
+        },
+        "-6583148124377441893": {
+          "type": "ParticleSystem",
+          "sha256": "1ea276c14337cf12b0b70bb7c51f043c25d706e5fcca8200d832ef6eaa4f13e3"
+        },
+        "4984722029318183323": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "a5bff486a33318ad8d8170ee50f130f59f885d1df92d13a5beb4027b94288d06"
+        },
+        "7611060775466768795": {
+          "type": "GameObject",
+          "sha256": "1b6c14194a4d12537c1152d3dc867ce006028455a6bc295f4fd28799766cecf9"
+        },
+        "9093486045585480091": {
+          "type": "Transform",
+          "sha256": "638b26f894cb4789188fef0d1cf0bb413125f730a90fa9ec8a5e5e595c61f9c6"
+        },
+        "3277011500582050203": {
+          "type": "ParticleSystem",
+          "sha256": "36f48777516e35bc2acbfff0e9515a99c78dffb65a04a54f5f83b7503e06c23a"
+        },
+        "849894700565207451": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "428e439f3fbab90806bc0af37dc598b96e0d230c41685537a97aedffd0464efe"
+        },
+        "-1039955576734344805": {
+          "type": "GameObject",
+          "sha256": "1706ced6afcfcce0952f7c1bb0d7990079fdf4bec04e1852907615be00558c6b"
+        },
+        "-3477075066903127653": {
+          "type": "Transform",
+          "sha256": "8a898126af0bc091a7fc4e81f9e0e178fd7d22209f96f617146d88b2e9596bee"
+        },
+        "-6124735632392578661": {
+          "type": "ParticleSystem",
+          "sha256": "2264f5ade59c6befaab9a67fc19f6ec5b2f56b613b40a0a4f7e2a1a4cdb39285"
+        },
+        "371773566163622299": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "7c05a1b801a235da6820497f2d90ff9a68dd4e229a5baf2760898fd87a9e2db7"
+        },
+        "3930248207405095323": {
+          "type": "GameObject",
+          "sha256": "e1a98e0439ffbd586f3d85597de23f551cd14642611f9aed0002d6132531ce3e"
+        },
+        "-5157721645952984677": {
+          "type": "RectTransform",
+          "sha256": "ad1a5a270d5c85beb4674e1a1d489e0ceb9965aa5d6e394fbb3e31c4babab9f8"
+        },
+        "-7937399841396942437": {
+          "type": "MonoBehaviour",
+          "sha256": "471ae5cd615de7aac35dd2698874320b627bb5476b2eda606de4e4122dd68b38"
+        },
+        "-1417316813128197733": {
+          "type": "GameObject",
+          "sha256": "a566e4b19f28b6bb588e9d258036e47580bb825a8f2f3aae7eff8354e68bfb99"
+        },
+        "-425492442447930981": {
+          "type": "RectTransform",
+          "sha256": "29e84c19bf16182e54c0a57dd6698a10b35137d0ead2e6156a98c1a608e88c65"
+        },
+        "-6344743788281456229": {
+          "type": "MonoBehaviour",
+          "sha256": "0d3f6f68baf89c2895e1ae0223e98bd2997df8e1c1f62441ce8ca0ce3f4d7f2d"
+        },
+        "-2886062142804452965": {
+          "type": "MonoBehaviour",
+          "sha256": "559215888b2905b9c301395fdb8ed08e36060497d5696595bb92381adab74079"
+        },
+        "7040639815390206363": {
+          "type": "MonoBehaviour",
+          "sha256": "0aaed621e10ecb8540d4353a4e6774bb4e233a1e5a0647f002a1f06a1348a81e"
+        },
+        "-4956524722697791077": {
+          "type": "GameObject",
+          "sha256": "a06214b9c84cdd3ae465ec33ea786f9bc749c67b6e6d6cf4d0425fda004d890d"
+        },
+        "3830289885719959963": {
+          "type": "RectTransform",
+          "sha256": "cbc5b476ba176184c0e04e5d45d2207001aba77d77c6d9e2d04899d9b702c6ce"
+        },
+        "-8682778947832047205": {
+          "type": "SortingGroup",
+          "sha256": "3178886902ce6d5ff348045d34a7cf320fdeb9874756e207fab99741960f1c1c"
+        },
+        "-7462788033274504805": {
+          "type": "MonoBehaviour",
+          "sha256": "9135741bc0e965459c787fe72bca1c116420e7c70deca8c6a4ab7d5d2a92114d"
+        },
+        "-1989050306478204517": {
+          "type": "CanvasRenderer",
+          "sha256": "d9a339fe1f769083db9682a41492fe763893eebc57727c55a982de4dc8d14876"
+        },
+        "-9196353438859519589": {
+          "type": "MonoBehaviour",
+          "sha256": "2d5ed379bbe1f17b10766cd45e920cd0cc6a21d770b72e8531e210a6a1313377"
+        },
+        "2608251761900853659": {
+          "type": "GameObject",
+          "sha256": "d6d5f2a58c22fdb31cb26d8dcce33105dafeca6ca233c323c8ad7c5e1b8179b6"
+        },
+        "-7147698255208441445": {
+          "type": "Transform",
+          "sha256": "2ee0b6743199aec6dede2b57ff4f48dc46120e7fb8c079d697e904f722ca891e"
+        },
+        "8872004649975028123": {
+          "type": "ParticleSystem",
+          "sha256": "a0def63688ad35fed84f995e0dfa8cc072a9a5f7f9c081c9fc76bb22c909ba76"
+        },
+        "2261652938985904539": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "6d7514dffc35c0d8b53e4613c60f52daf25f2c451a661224510e867941861bd3"
+        },
+        "6753565462911195547": {
+          "type": "GameObject",
+          "sha256": "b15fcb28a7a010395682e825a6b3544a3d9d283ed3fa1ed51bef0ce4f5b710f9"
+        },
+        "-7300170234989831781": {
+          "type": "Transform",
+          "sha256": "2d2467b286c0fe1fb4f3ed15102fc617c10d241951fff681e2c3800e88fb87db"
+        },
+        "-6144700717398615653": {
+          "type": "ParticleSystem",
+          "sha256": "d53a8f18d4a6fdb85b21217ea2323e6edad1748fb40f0dd685608cb432fcffc3"
+        },
+        "5325759671496677787": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "916bea79d579f425456613f7d6735bde4fa260ecb34aa1ebf9b2bfa1043e659c"
+        },
+        "3789493661332478363": {
+          "type": "GameObject",
+          "sha256": "eee96e114e64c29b253c325d604ba8173976a2754f2d712370d5a65259beee68"
+        },
+        "-7717764447257814629": {
+          "type": "Transform",
+          "sha256": "810ad2a0091e0b964d9b99f6dbe0a442908bbf5748e80c1e92418f486d02aa16"
+        },
+        "-7589362417582925413": {
+          "type": "ParticleSystem",
+          "sha256": "00bfc7b568e3fd85e4c2034fcf971d352a6a86ff8226c814abc565ea2819b0c3"
+        },
+        "4561234388999870875": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "d627a4e26bd2bbc48b4c608ee54ceec312b68c17015450b9c82f7d0092f911a6"
+        },
+        "-1904700527712527973": {
+          "type": "GameObject",
+          "sha256": "32fc5044a4eb760417ea39ba6c2f387c5378848a1448e8cfa12b1b8779eb5c73"
+        },
+        "7185829732951595419": {
+          "type": "Transform",
+          "sha256": "ac410ac98534cc28816753092cdcb6eff61bdbbfd5bc1d9d577e1b99ff1b4b69"
+        },
+        "-2713074058044040805": {
+          "type": "ParticleSystem",
+          "sha256": "4605acdf5170a1a617242091870d6ec8769b5050c15235604e9ea6d3870d7ad8"
+        },
+        "837255189647595931": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "6b5e5db4a747379650be1a5fec0c39c0788bef5f906bdd4deea3bb1a20b83c84"
+        },
+        "5945604471298464155": {
+          "type": "GameObject",
+          "sha256": "4e0935056ca20ed6b781bdb883459f7c5d1cf3bf2d8cf0dc51c02c1d951ce062"
+        },
+        "4412819411227842971": {
+          "type": "Transform",
+          "sha256": "470c50c45b7c4c15e07ea7823205ba3396a5d61cf8c1911bdd2378e776f8c6ce"
+        },
+        "-6345673045318690405": {
+          "type": "ParticleSystem",
+          "sha256": "dba49498f0179893da9c64a7e7eeec976efd42616ed5cd5fc162fe784f94e115"
+        },
+        "-5543803506718795365": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "65a096fe6601864e3dc573ecc5721a67b62e34685e79220897ebc49356c6c8a7"
+        },
+        "2970412234654882203": {
+          "type": "GameObject",
+          "sha256": "36c5c02bcf6d1f93722f52b451a034077a8c28763f6f4aff080a4c55dd62a621"
+        },
+        "-401889954055906917": {
+          "type": "Transform",
+          "sha256": "64bd26d4f3d09bf9fa6cadfe48f93c3f29fd9e20da4327ea1de1edc195126726"
+        },
+        "-1082903693807117925": {
+          "type": "ParticleSystem",
+          "sha256": "c6ab8a8458375dfbe5b0527e785304acca63b758739cf23d7fb663c2c708ac53"
+        },
+        "-5762751635276097125": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "0a09233e34692901714795b7296fcd86f0ba0a0c51340893209b5e3bdd530d55"
+        },
+        "-2054673557441865317": {
+          "type": "GameObject",
+          "sha256": "ca905658be0a543661b2bde1a605ad78623fedd72fe86ce930c05e87b8b96948"
+        },
+        "2922066563453753755": {
+          "type": "Transform",
+          "sha256": "6d8404eebcbd7e7aad751067ca48dfe0405bf16db4dec08c11b21601560e8c60"
+        },
+        "-5707982219888289381": {
+          "type": "ParticleSystem",
+          "sha256": "77c17483281f001a76a85f6c761b30340c3c076357ae511d45c32f8cc14c42df"
+        },
+        "-887731798784009829": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "f68386942d805fc95a0d466049a35e5935ff97b3032524c7921d556f038c3686"
+        },
+        "-228309215963768421": {
+          "type": "GameObject",
+          "sha256": "6c9ca46328583cacc55ec15edca69bec41c9126afc2c0c4118175ed88d2a1812"
+        },
+        "1519283335564695963": {
+          "type": "RectTransform",
+          "sha256": "7ef0ebb0c4e59807bc7fb405add7fe7147b017e297bab8fb8c02dad5c8a58dc8"
+        },
+        "4743047952522549659": {
+          "type": "ParticleSystem",
+          "sha256": "9cd8fea8b038a37036f2c2aaa8d9f86c59516c78e18311a5838e01e59ac79cf6"
+        },
+        "-6877704056551761509": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "df17391fe32fa3e675f5442aa7edf45d353d1417a8cd444dfcad0c827c7b5231"
+        },
+        "8234087707653511579": {
+          "type": "GameObject",
+          "sha256": "5d296035d6ae3506ff79766a7bf56033c1d14d9febb1c414dc9351b338239c8c"
+        },
+        "-734473065950602853": {
+          "type": "Transform",
+          "sha256": "e5f863e4e010d24f42e325a6e66c5aed21d11c9c7ed7459d7de89d065e31a98d"
+        },
+        "3015021237556943259": {
+          "type": "ParticleSystem",
+          "sha256": "693d4eac9c8750c5750daf93556370a0e0e32fcd143071f78e35d6a15d5e50b4"
+        },
+        "-239122232222082661": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "55129006ac956593d418b0bf4f37f0e816b21eaf98e39c34fbd50ca3f7894109"
+        },
+        "-2191396259273238117": {
+          "type": "GameObject",
+          "sha256": "ffbed8ad26b02ccd9943db1edbea9de79ab5946f801c8bf4d8aae29b2ef94210"
+        },
+        "-7296413208714995301": {
+          "type": "Transform",
+          "sha256": "9b4460dba5070cb52706f8633c3db0d5bb3bd077bcb453d54e09701064ea69b5"
+        },
+        "-3515633939348579941": {
+          "type": "ParticleSystem",
+          "sha256": "41de7e99e842af0cafc9cb109c5ef80b0605887fd7ab9f53f38a40de0ac01175"
+        },
+        "7668451228427426203": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "1d18f4460c6b3854cab19b89502ec99fe2e0cf00836b98e64cc76b5a59d1d5de"
+        },
+        "-4273423791594595941": {
+          "type": "GameObject",
+          "sha256": "2cc3c9f29d78577497247a90544ded80c7ea45bcd1b80b5e60892705e0b1583b"
+        },
+        "-8031330725140358757": {
+          "type": "RectTransform",
+          "sha256": "297c0a94d21cf01208ee1dddd79d53badb74060346a1fdc15faf9fb426675a64"
+        },
+        "-5066004187110499941": {
+          "type": "MonoBehaviour",
+          "sha256": "651347a3fea8adc68fc0b6f2761996d51bc7e837f56fae32ee229ddb3caa2f0a"
+        }
+      },
+      "previous_external": [
+        "archive:/CAB-de95aac315346986b5f6db51f3deb43b/CAB-de95aac315346986b5f6db51f3deb43b",
+        "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-394f3fbafbee14835ddce53e45abe069/CAB-394f3fbafbee14835ddce53e45abe069",
+        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
+        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
+        "archive:/CAB-ca3b0062853f1d85f69b9fc476db4e84/CAB-ca3b0062853f1d85f69b9fc476db4e84",
+        "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+        "archive:/CAB-8ccb887645bffe290e2564cc447c7fe4/CAB-8ccb887645bffe290e2564cc447c7fe4",
+        "archive:/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd",
+        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
+        "archive:/CAB-bc1d08d357de5710ae8decdd1a2377f6/CAB-bc1d08d357de5710ae8decdd1a2377f6",
+        "archive:/CAB-c4600feeeeea502891ae9111c15633c6/CAB-c4600feeeeea502891ae9111c15633c6",
+        "archive:/CAB-6a51449ea20d16feace8a614104e2ada/CAB-6a51449ea20d16feace8a614104e2ada",
+        "archive:/CAB-c43ef7fea7413382d755a62077e3913a/CAB-c43ef7fea7413382d755a62077e3913a",
+        "archive:/CAB-cb2a010a9cbc935a648c9a32867ef2d4/CAB-cb2a010a9cbc935a648c9a32867ef2d4",
+        "archive:/CAB-5a4b57e6d51da760e71d28a1393e877c/CAB-5a4b57e6d51da760e71d28a1393e877c",
+        "archive:/CAB-6b7ab6f5a3d5180b9cd460d6b4008edd/CAB-6b7ab6f5a3d5180b9cd460d6b4008edd",
+        "archive:/CAB-d01d5e499c29b1269d5158887007a75e/CAB-d01d5e499c29b1269d5158887007a75e",
+        "archive:/CAB-f9879941fc6f4278b11182d0febc22c8/CAB-f9879941fc6f4278b11182d0febc22c8",
+        "archive:/CAB-75f3d7739c2d0c7a2b153ea3d045d92a/CAB-75f3d7739c2d0c7a2b153ea3d045d92a",
+        "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc",
+        "archive:/CAB-76f71266978b8f3f8e88e7e8879079ed/CAB-76f71266978b8f3f8e88e7e8879079ed",
+        "archive:/CAB-a58175eb8a0ab58b9a7ebfe1544a291d/CAB-a58175eb8a0ab58b9a7ebfe1544a291d",
+        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
+        "archive:/CAB-f751e9b591a2891524c1d10e68a91be2/CAB-f751e9b591a2891524c1d10e68a91be2",
+        "archive:/CAB-07136e27d88859a275a0225e9fc0aa75/CAB-07136e27d88859a275a0225e9fc0aa75",
+        "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
+        "archive:/CAB-263b0a5ad5b8ada96940f9a82cf4c953/CAB-263b0a5ad5b8ada96940f9a82cf4c953",
+        "archive:/CAB-37f3c4001c7b2b7ab88c3211e39c59f9/CAB-37f3c4001c7b2b7ab88c3211e39c59f9",
+        "archive:/CAB-3ecda1a0ebefe3422b3d1c1043aeaf88/CAB-3ecda1a0ebefe3422b3d1c1043aeaf88",
+        "archive:/CAB-598256735c54e575b55d9518970cc2cb/CAB-598256735c54e575b55d9518970cc2cb",
+        "archive:/CAB-6ede48b460c1bf425b23d71cd951ed70/CAB-6ede48b460c1bf425b23d71cd951ed70",
+        "archive:/CAB-82d23b85b0bcf142fec6421d13000785/CAB-82d23b85b0bcf142fec6421d13000785",
+        "archive:/CAB-96513a97fbc025763fa1a0d15aa9e593/CAB-96513a97fbc025763fa1a0d15aa9e593",
+        "archive:/CAB-d442d20fb7c95bf0c18d5440fbcbac42/CAB-d442d20fb7c95bf0c18d5440fbcbac42",
+        "archive:/CAB-d7e727864aa05c727128e4d33d0c569c/CAB-d7e727864aa05c727128e4d33d0c569c",
+        "archive:/CAB-d8ba10181a537f2e3511a3f508fbbeea/CAB-d8ba10181a537f2e3511a3f508fbbeea",
+        "archive:/CAB-df2aeaaf7d1990adb45e7207b2a8e825/CAB-df2aeaaf7d1990adb45e7207b2a8e825",
+        "archive:/CAB-e8dc41dc056eedd633cb409f4dcd12f8/CAB-e8dc41dc056eedd633cb409f4dcd12f8",
+        "archive:/CAB-eb30f0f80acf04453b4e427a998e6e7d/CAB-eb30f0f80acf04453b4e427a998e6e7d",
+        "archive:/CAB-ef431e792feef60426158d175490fa71/CAB-ef431e792feef60426158d175490fa71",
+        "archive:/CAB-f3c173e48d43e7deb31e92463ef0aa01/CAB-f3c173e48d43e7deb31e92463ef0aa01",
+        "archive:/CAB-f898ae43300df7282a42f2aef28980df/CAB-f898ae43300df7282a42f2aef28980df",
+        "Library/unity default resources"
+      ],
+      "current_external": [
+        "archive:/CAB-de95aac315346986b5f6db51f3deb43b/CAB-de95aac315346986b5f6db51f3deb43b",
+        "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-394f3fbafbee14835ddce53e45abe069/CAB-394f3fbafbee14835ddce53e45abe069",
+        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
+        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
+        "archive:/CAB-ca3b0062853f1d85f69b9fc476db4e84/CAB-ca3b0062853f1d85f69b9fc476db4e84",
+        "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+        "archive:/CAB-8ccb887645bffe290e2564cc447c7fe4/CAB-8ccb887645bffe290e2564cc447c7fe4",
+        "archive:/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd",
+        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
+        "archive:/CAB-bc1d08d357de5710ae8decdd1a2377f6/CAB-bc1d08d357de5710ae8decdd1a2377f6",
+        "archive:/CAB-c4600feeeeea502891ae9111c15633c6/CAB-c4600feeeeea502891ae9111c15633c6",
+        "archive:/CAB-6a51449ea20d16feace8a614104e2ada/CAB-6a51449ea20d16feace8a614104e2ada",
+        "archive:/CAB-c43ef7fea7413382d755a62077e3913a/CAB-c43ef7fea7413382d755a62077e3913a",
+        "archive:/CAB-cb2a010a9cbc935a648c9a32867ef2d4/CAB-cb2a010a9cbc935a648c9a32867ef2d4",
+        "archive:/CAB-5a4b57e6d51da760e71d28a1393e877c/CAB-5a4b57e6d51da760e71d28a1393e877c",
+        "archive:/CAB-6b7ab6f5a3d5180b9cd460d6b4008edd/CAB-6b7ab6f5a3d5180b9cd460d6b4008edd",
+        "archive:/CAB-d01d5e499c29b1269d5158887007a75e/CAB-d01d5e499c29b1269d5158887007a75e",
+        "archive:/CAB-f9879941fc6f4278b11182d0febc22c8/CAB-f9879941fc6f4278b11182d0febc22c8",
+        "archive:/CAB-75f3d7739c2d0c7a2b153ea3d045d92a/CAB-75f3d7739c2d0c7a2b153ea3d045d92a",
+        "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc",
+        "archive:/CAB-76f71266978b8f3f8e88e7e8879079ed/CAB-76f71266978b8f3f8e88e7e8879079ed",
+        "archive:/CAB-a58175eb8a0ab58b9a7ebfe1544a291d/CAB-a58175eb8a0ab58b9a7ebfe1544a291d",
+        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
+        "archive:/CAB-f751e9b591a2891524c1d10e68a91be2/CAB-f751e9b591a2891524c1d10e68a91be2",
+        "archive:/CAB-07136e27d88859a275a0225e9fc0aa75/CAB-07136e27d88859a275a0225e9fc0aa75",
+        "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
+        "archive:/CAB-263b0a5ad5b8ada96940f9a82cf4c953/CAB-263b0a5ad5b8ada96940f9a82cf4c953",
+        "archive:/CAB-37f3c4001c7b2b7ab88c3211e39c59f9/CAB-37f3c4001c7b2b7ab88c3211e39c59f9",
+        "archive:/CAB-3ecda1a0ebefe3422b3d1c1043aeaf88/CAB-3ecda1a0ebefe3422b3d1c1043aeaf88",
+        "archive:/CAB-598256735c54e575b55d9518970cc2cb/CAB-598256735c54e575b55d9518970cc2cb",
+        "archive:/CAB-6ede48b460c1bf425b23d71cd951ed70/CAB-6ede48b460c1bf425b23d71cd951ed70",
+        "archive:/CAB-82d23b85b0bcf142fec6421d13000785/CAB-82d23b85b0bcf142fec6421d13000785",
+        "archive:/CAB-96513a97fbc025763fa1a0d15aa9e593/CAB-96513a97fbc025763fa1a0d15aa9e593",
+        "archive:/CAB-d442d20fb7c95bf0c18d5440fbcbac42/CAB-d442d20fb7c95bf0c18d5440fbcbac42",
+        "archive:/CAB-d7e727864aa05c727128e4d33d0c569c/CAB-d7e727864aa05c727128e4d33d0c569c",
+        "archive:/CAB-d8ba10181a537f2e3511a3f508fbbeea/CAB-d8ba10181a537f2e3511a3f508fbbeea",
+        "archive:/CAB-df2aeaaf7d1990adb45e7207b2a8e825/CAB-df2aeaaf7d1990adb45e7207b2a8e825",
+        "archive:/CAB-e8dc41dc056eedd633cb409f4dcd12f8/CAB-e8dc41dc056eedd633cb409f4dcd12f8",
+        "archive:/CAB-eb30f0f80acf04453b4e427a998e6e7d/CAB-eb30f0f80acf04453b4e427a998e6e7d",
+        "archive:/CAB-ef431e792feef60426158d175490fa71/CAB-ef431e792feef60426158d175490fa71",
+        "archive:/CAB-f3c173e48d43e7deb31e92463ef0aa01/CAB-f3c173e48d43e7deb31e92463ef0aa01",
+        "archive:/CAB-f898ae43300df7282a42f2aef28980df/CAB-f898ae43300df7282a42f2aef28980df",
+        "Library/unity default resources"
+      ],
+      "changed_external_indices": [],
+      "normalized_reference_changes": [],
+      "fully_decoded_candidates": []
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_orange.prefab",
+      "sha256": "ce48b39bab17d279e74d2e9f2ed4532085d6748eb921ed40decd30b119c5f1ea",
+      "meta_sha256": "239bddadd93bc59a932226d174345e9b3d6fa5ca5700ffdf3e505c8505bce816",
+      "guid": "ea9b4b11115775045bb30223f19fba00",
+      "historical_source": {
+        "bundle": {
+          "name": "defaultpackage_assets_prefabs_ui_fight_gameendpaneldailydungeon.bundle",
+          "path": ".tools/source-packages/extracted/defaultpackage_assets_prefabs_ui_fight_gameendpaneldailydungeon.bundle",
+          "sha256": "4935373874beb2fd5d4c8644833a93bd57cb43a0e9dca4a8757dabfb3005fe3c"
+        },
+        "source": "GameObject/playable_dailydungeon_reward_surprisedrop_orange.prefab",
+        "cab": "CAB-324a994370f06c7ba73ffa5e9aff6702",
+        "path_id": "55015584128665435"
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_fight_gameendpaneldailydungeon.bundle",
+        "bundle_hash": "12d2446ecaadea3af78fe08327f12330",
+        "path_id": "55015584128665435",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/12d2446ecaadea3af78fe08327f12330.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 79041,
+        "bundle_sha256": "e25b809c77af728ee988d440adec9070ebba8d333a206a53530ba0214f637a63"
+      },
+      "native_objects": {
+        "55015584128665435": {
+          "type": "GameObject",
+          "sha256": "80c24ed876587fedb5aa37fbce050c33491e8fc710368217737c995131159c56"
+        },
+        "-2040946719413270693": {
+          "type": "RectTransform",
+          "sha256": "fc5b265193f7d923d68e0118a8181ccc3870a368920052cbd3f6599cc03193d1"
+        },
+        "1791877114667370331": {
+          "type": "MonoBehaviour",
+          "sha256": "9baeaa2c56d131b4cea587224ca407332a5cd3b71a89bd987129b141dca12f0e"
+        },
+        "3413299901265446747": {
+          "type": "GameObject",
+          "sha256": "2fa3036900c66f78b52387f3c3747c8e77f9eddc8b172a564dfc8dfeb192b0d8"
+        },
+        "-313997705701521573": {
+          "type": "RectTransform",
+          "sha256": "299d260557036971d1293c248f073d5be5f062a367efef242e9a351788f6cf46"
+        },
+        "7410665244220163931": {
+          "type": "MonoBehaviour",
+          "sha256": "746e9dd441182fdd2311e3dedbf7c54c4747d1f42956cb9dfd5e3ceba538e369"
+        },
+        "4057176010552805211": {
+          "type": "MonoBehaviour",
+          "sha256": "5c48b1398354974f4c8b36e97ec763273de65193752d7b41fd98ebcd5a750f2e"
+        },
+        "1089153434905380699": {
+          "type": "MonoBehaviour",
+          "sha256": "36654e8e4fa1c1b8aabe9a324943410af676a97d72d9f5e2606ca68660ba1c15"
+        },
+        "3692957971740526427": {
+          "type": "GameObject",
+          "sha256": "c828481013a17b0c04c60d615b799850c751c7f781a62e8816cbf6e020635bac"
+        },
+        "4626366923667375963": {
+          "type": "RectTransform",
+          "sha256": "cbc0efef78fd177bacbe800da8a7ae5f07f5ee7f898f76579a85edcd12bb4148"
+        },
+        "303674717780346715": {
+          "type": "SortingGroup",
+          "sha256": "3f42d203bebebf8501fce1052b9fb8abef8d0fcbb2d80a18efe155c213a87701"
+        },
+        "5855808008096614235": {
+          "type": "MonoBehaviour",
+          "sha256": "4b13eed8f236830e083bce6c12bc8f299d60c4cf397201e922e5456a7a4149f2"
+        },
+        "-7688834845001414821": {
+          "type": "CanvasRenderer",
+          "sha256": "b4ea67e5348bb16192024b7ac3aa0fa4fc4cf05a0df8c7f48bfe51ed28c77973"
+        },
+        "-1237018919772190885": {
+          "type": "MonoBehaviour",
+          "sha256": "fd6febf105e2a02cdc008323d2c1fcf06fcd4deb3bb618efbd8d2f102256cfc5"
+        },
+        "2135370819094021979": {
+          "type": "GameObject",
+          "sha256": "5f2dbd1187bc8627c556642b11e0023ce1f4ead646d18c567c20674cc55c791b"
+        },
+        "-2702101187230791845": {
+          "type": "Transform",
+          "sha256": "0b01a086448040880a26dd12db4aedca6e6e77fa08565eb543970510fd4b832b"
+        },
+        "-6709639624528394405": {
+          "type": "ParticleSystem",
+          "sha256": "83ad2586586182f5404d8cc40d6df23eb7ce20e6003f17e844761b0a8665a326"
+        },
+        "-3132200212785363109": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "d42235f3e781f1cd8c32164bdde808b9ece88c98cf1ea7975d9cdd73e93f4f8c"
+        },
+        "-7148542115907664037": {
+          "type": "GameObject",
+          "sha256": "7aa603f068fbb91df02c880fa2102f2f74947e90215c434131e8462dbb9341b3"
+        },
+        "3317736562586126171": {
+          "type": "Transform",
+          "sha256": "6544642698da2e2ef791a7778e2c83d4fb77f57aefdd45055a712983d3f1b001"
+        },
+        "-7849269376640186533": {
+          "type": "ParticleSystem",
+          "sha256": "c53d94a3ff41a20655968b08453cd08bfb7b0cf02501d672d3abe00ade93a65b"
+        },
+        "-7435208948360640677": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "4b12a72a625266820f5f3a39a90d9c900a8278d2fd5018b8fcc7bbb1c05bacd4"
+        },
+        "-4496764450477865125": {
+          "type": "GameObject",
+          "sha256": "43a9ac81643449fe7a2f09b6da0c3738658595496523a01c706dd98d3a097bd8"
+        },
+        "6129850531209119579": {
+          "type": "Transform",
+          "sha256": "d6d8634bc97b755aa9c9e25773327a2fdfe96145d40bbfb7d8673e5876dfde08"
+        },
+        "4213227121285498715": {
+          "type": "ParticleSystem",
+          "sha256": "87a555ca9b84c31684196e607d8a66a367fe5f92b041489209cc14bd347f0c3e"
+        },
+        "7914461855667881819": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "ea0b98654dda58ea4673ddeb8b888934802b05c0497f62e3c2b5bf38c278e551"
+        },
+        "3720682862645774171": {
+          "type": "GameObject",
+          "sha256": "d2b29fb84bcc8e6ee21377a7ec9d50bc10b23818ee88fb2115f0cd600ce05f10"
+        },
+        "-1478942259628767397": {
+          "type": "Transform",
+          "sha256": "9289dcd051a7aa019190e7af20d969cd8dc920a3bbd6d84d785aa37f01a11406"
+        },
+        "-6416522139423766693": {
+          "type": "ParticleSystem",
+          "sha256": "9af13014b2086c2c9f434dfb6f78728aea0a8952437504d0d71f5b7c3a6b2a1e"
+        },
+        "8567928946410227547": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "0860f5709fea158600be47e36fa6253435da3df260852c721084aa0c3308367d"
+        },
+        "6919411183305656155": {
+          "type": "GameObject",
+          "sha256": "6902d4e68b3a59336ab78302235067d7519bf88f4f625b5b801b53f6d76c8496"
+        },
+        "6995412806507530075": {
+          "type": "Transform",
+          "sha256": "36654f7a3c027a205f8ebc149de1c65f7f5d79dfd65b4ede08686732a26e9024"
+        },
+        "-6570986873931135141": {
+          "type": "ParticleSystem",
+          "sha256": "d4357937b20c0fb3b1d24e23110bb9405fb532db7e6ae81512362e134c724b73"
+        },
+        "-2285619124810709157": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "3cffd80b6461efa821a664758cf988aa56fef21c956a6d4eee2d6f95af41b061"
+        },
+        "-3038872730030733477": {
+          "type": "GameObject",
+          "sha256": "d13fc01b75c557a3f857559ef2c738ad48b294e2e21f110dbd5b3e3b0eef649a"
+        },
+        "-4479114507091998885": {
+          "type": "Transform",
+          "sha256": "f439078a4fb5b5419c36357bb04e888ed9c53f922509745e3a5d82ec3b0c7c28"
+        },
+        "8108799794069669723": {
+          "type": "ParticleSystem",
+          "sha256": "a039d8d7c3e59e2c6d4fc29a3e3f593547b2f7417b7c8f31981a8b04ec5ba641"
+        },
+        "1569466725574870875": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "fe82adc6117c2b5011fe99ecc7baa8c505cc6149fc337a0b060de537a814d9c2"
+        },
+        "-7966689462705551525": {
+          "type": "GameObject",
+          "sha256": "281d148425e7bf2baa10049faa2dfd2b54d0e6a787b9d5781396f459afc476bc"
+        },
+        "-4950822179226482853": {
+          "type": "Transform",
+          "sha256": "ddc198d295ce3820aca30088cb5c2cfb82fa63b540168da6948f222e067b3d85"
+        },
+        "6186012846800144219": {
+          "type": "ParticleSystem",
+          "sha256": "0c57bdd3ff052356be0571ad18910c413183f9ea5db214f4d424e13810404101"
+        },
+        "-971797098393139365": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "302e5574f0693d1f199bda892d03a1ba85b24b04ce8efab73839997b1ce60ab7"
+        },
+        "-759626759125366949": {
+          "type": "GameObject",
+          "sha256": "4fdf52da3ba819fb6eed4fbefe7c385ed4232147b438b1a25fa11d951885b31e"
+        },
+        "-2878277749488711845": {
+          "type": "Transform",
+          "sha256": "e1142ff130b09da26ba55cf80e827f1b69b335c10f77066d9b08cc315f38406b"
+        },
+        "7920138986667411291": {
+          "type": "ParticleSystem",
+          "sha256": "9476b7f4c65370ad304bb89bbcc1953d0b6339eb148cd85be78fafc7fce3c8ea"
+        },
+        "1536393537925384027": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "3c326948f358cf136f954b436f9fbfa85e45f4d5ec061bbcd6dbe9d8ac28f19b"
+        },
+        "2586820800099747675": {
+          "type": "GameObject",
+          "sha256": "5ae119130fb89c35d8929c834d5c393fabc45bd12b0de2087d0529cf31b4052b"
+        },
+        "-1813495614780897445": {
+          "type": "Transform",
+          "sha256": "adebc3c4c41db85f9a824da88e010b3debc8db4b78a2c61df51822743529d4f4"
+        },
+        "-8094147111157725349": {
+          "type": "ParticleSystem",
+          "sha256": "1d2b7205177bd4a19f0de1ed5b94b21063657f4cf93efcf4fe63349fcd82c6e7"
+        },
+        "8208871004496627547": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "d738bc8de5b8f9036472ebeab7449976a7773f13d0e954f2fda9375007204c3d"
+        },
+        "6483323099431077723": {
+          "type": "GameObject",
+          "sha256": "683d4a98f85b3c8fba013e5dff7cc31a0abe6a4029bd3881d728e019a592d082"
+        },
+        "6280401706599417691": {
+          "type": "Transform",
+          "sha256": "b935ad81fdea56a1694c6a91b662b0252466f49981ee0cbca5da57d5fe7128b1"
+        },
+        "-4917117591578048677": {
+          "type": "ParticleSystem",
+          "sha256": "9fdb97d233469d889546e856ae16480aa0413bfb0ab044ac5e7d90a47e24700b"
+        },
+        "4305815488410781531": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "ae07a54415e2c1b63833d298316f320b04a2e4d808df681a00094a472950d534"
+        },
+        "-5321690347104073893": {
+          "type": "GameObject",
+          "sha256": "dda1dcf9eacc2ac7ef801675457a106b0a73ba0478aa88b83652e32f1f4e6c08"
+        },
+        "1000288618084992859": {
+          "type": "Transform",
+          "sha256": "172a65f7a7a2fab6c3c8c3cfdaf01062d34aa82b2b08c44073bb345ae2464cc2"
+        },
+        "2587112641569654619": {
+          "type": "ParticleSystem",
+          "sha256": "3374d7ec21392401335f6ce968f582cb997d68f8f79b28deed9f02e25df426a5"
+        },
+        "2583540248536909659": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "c083a4487d9ddc55af7685dcd9f037264ee6b0fb79f844eb59d2b823382c74e6"
+        },
+        "-1315048350953535653": {
+          "type": "GameObject",
+          "sha256": "b8485b332cd70400a25140fa61cd3c7d739569532e728b635afe26980399f315"
+        },
+        "7512230085828839259": {
+          "type": "RectTransform",
+          "sha256": "a07b4e362e137663ad2785abe8380967ed20c96424606d5b60be17e2dfffdfeb"
+        },
+        "3249685861705287515": {
+          "type": "MonoBehaviour",
+          "sha256": "fb7a7cd765d54344fb551f7ffcdf4523c86c35f4434439b818c6ddd902d163c9"
+        },
+        "-2441801779475413157": {
+          "type": "GameObject",
+          "sha256": "28d71829637e65446bd2a27d73a1ec406f69ed5911f764a73cc6bd6c7800b933"
+        },
+        "3846592960545654619": {
+          "type": "RectTransform",
+          "sha256": "f008d0644137e7c518e8336c69be1c54ff1116fb484e48f225aaf57fd7f4def0"
+        },
+        "-2476011567590963365": {
+          "type": "MonoBehaviour",
+          "sha256": "a7c612904077bc52885c4f50f1f3e2d23df2f60ffed12e769db9e63bd9467973"
+        },
+        "-4049966542985197733": {
+          "type": "MonoBehaviour",
+          "sha256": "eed8068010205d0b84796ec1263f096f97a2ffe3dc601155bdb7e999818b120d"
+        },
+        "3523790162709350235": {
+          "type": "MonoBehaviour",
+          "sha256": "b94b99000f93b21c34fd9606da994885e9a9a4d7c21ae2b63c3294e927a86b0f"
+        },
+        "3679020733755852635": {
+          "type": "GameObject",
+          "sha256": "f0d9655539a81918d4300ca7e4d557a960ae70aeaa43d5498573539995d4473b"
+        },
+        "-8398139394275440805": {
+          "type": "RectTransform",
+          "sha256": "6f42d8860d99edbb8ff8940895532c453087d1191a0b95fe48860eb6fd11965d"
+        },
+        "-4403412559079635109": {
+          "type": "SortingGroup",
+          "sha256": "34ce3879fca30794c8612daa7fa9bf06cbefc3aa307156c0cc0a09101c72b58d"
+        },
+        "7023823844112435035": {
+          "type": "MonoBehaviour",
+          "sha256": "400a1170917520955099f4b6a4ed1725ed1625a72dd7d5641f7044d265d2e3e0"
+        },
+        "-7203331061132589221": {
+          "type": "CanvasRenderer",
+          "sha256": "eb68a2cce11e8a307a53bed55e36ca4b1bab7aac88b5c392f2ed67c4b64078c6"
+        },
+        "-4117436937261512869": {
+          "type": "MonoBehaviour",
+          "sha256": "368f61b2b1c21ae2da9ab0422e4b5e14d911c600e82b0e150ceaa564033f8024"
+        },
+        "-57636422128662693": {
+          "type": "GameObject",
+          "sha256": "1db37937fea80ed6680605ec4f76e0aa3530e2d3099be3783cac86795446b680"
+        },
+        "2521070615528179547": {
+          "type": "Transform",
+          "sha256": "955644c27442b16556985914127f1cb5a891b94fbab9d96812adf861108995f4"
+        },
+        "5542031763519932251": {
+          "type": "ParticleSystem",
+          "sha256": "9de6aec93e5164c5ad9ba6656d7c047d5bf32c2c121e7408bd7ac86439123f15"
+        },
+        "2563489965605422939": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "7bead1ec47ced41c961bb304c0b59274483495f765fd0a0ba8327a05829fe5c0"
+        },
+        "1239051543165962075": {
+          "type": "GameObject",
+          "sha256": "af4702ccd046896085dfe951c6953a07724343c798ff313330c8acc0ebd7ee35"
+        },
+        "5414698377653159771": {
+          "type": "Transform",
+          "sha256": "dab76d13b838555d279a7e108f11dc1c9f78edf822ff68f5799a61bed51759dd"
+        },
+        "-4150892835372628133": {
+          "type": "ParticleSystem",
+          "sha256": "7a0dfed3703016096e14c8fbd3fa334afeea0ed3b1396562bcb77cb670bfde6b"
+        },
+        "7347931164650538843": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "a0227cf70c43b582dcf3a4a1b4fb6df39dcd12bbb11a71d42bbcb39a068ec9d4"
+        },
+        "3916256906476881755": {
+          "type": "GameObject",
+          "sha256": "5099d97cbd76c805d5314e0b27406e2ed8e9833eed1a95b1717ef6ef4de725a4"
+        },
+        "-3736954021373245605": {
+          "type": "Transform",
+          "sha256": "0b50d3d647ea46c4246014dae3209187c0b06f4fb5c6eab845a1b9ea379aa25e"
+        },
+        "-1280674376444967077": {
+          "type": "ParticleSystem",
+          "sha256": "0c573fa03253c1d0d43321c53cc82e428d9de9999055d082b41d66c5c8290cf7"
+        },
+        "3897483682365802331": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "096943b16e046318df62f206140ba9a41990894b9a0e9c1d5e4c4885a4d43a76"
+        },
+        "-3681513400943802533": {
+          "type": "GameObject",
+          "sha256": "b73e4939b39c924f54868121656859f1c9eb4f4fc333c4f470b5fb487c519297"
+        },
+        "7902723344399107931": {
+          "type": "Transform",
+          "sha256": "c4f474b7e1ce6745d8f8142f55597a6e3ee93385d08020a3bd88484916ed82af"
+        },
+        "-5755721214791153829": {
+          "type": "ParticleSystem",
+          "sha256": "5f9ca60aaa8f9f4473962e845892d3e3a4c99dd9b7691c7e7dc07a1ce8417361"
+        },
+        "6409320408323360603": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "dcafc458a1a09f96face2a9e5b1e5ae825dc0ea16d14f1bf9115f36b8574b848"
+        },
+        "-4502410023997241509": {
+          "type": "GameObject",
+          "sha256": "f9e3d9ecc7f09b3a74e9e7416e73aec749e3bdc484864eeb24a7cdb312f4798b"
+        },
+        "297190019164702555": {
+          "type": "Transform",
+          "sha256": "e8eae5f832229a39b17938a4a870c04ef86329dbf2dd4134b948d8040a88d1f7"
+        },
+        "-7248476790494754981": {
+          "type": "ParticleSystem",
+          "sha256": "1d7501596ce75ee4c3d33d26e9a1fd6c90aaabd22eda24fac7cee24c4cd3f837"
+        },
+        "-4445913152710473893": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "0f21a40af33d57bc0228d375f5c775f7f904ba5598945fbdc0366ab2284fde61"
+        },
+        "-499627805704419493": {
+          "type": "GameObject",
+          "sha256": "2f995b2a4e93399f140d8690ca10ddf6b332746d6ea42dd5c8caa0e004c0a849"
+        },
+        "5376575011209316187": {
+          "type": "Transform",
+          "sha256": "8ab28ba7774cb6273cfe201504d9b8c12f9eec50b4335402c1afa6005b52ca5c"
+        },
+        "-5983987161982466213": {
+          "type": "ParticleSystem",
+          "sha256": "ceff7637482c101c3a6ba2dde1ffe6439a28ea3824faa5c93084685bae8480c7"
+        },
+        "8379362173818734427": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "5e9ccc554840399d788efdde85b5b4c1c1f2f03988c086681ca0e224470da05f"
+        },
+        "-6557939714927392933": {
+          "type": "GameObject",
+          "sha256": "0c668aa27484a309c661636741ee2c4f975335a89696a64c71218721c18cb8fd"
+        },
+        "7611849660158543707": {
+          "type": "Transform",
+          "sha256": "4345aaa9e22f7b4bd3951c09a32022ddcf19292277eb133329d0ccf425d83284"
+        },
+        "5538355160325326683": {
+          "type": "ParticleSystem",
+          "sha256": "4b746b80b2a13628f545dd6c17a875e48d93a1b85c30021222ff6f7bc73e77a9"
+        },
+        "-4756512721772312741": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "173f50ac485d871f18d399efd2a3577157e866e8351ebcd2b2ba140b0d812cab"
+        },
+        "2536983836855797595": {
+          "type": "GameObject",
+          "sha256": "490b75b156a806e5db325ef1caf9f085eff4a98ad397a70626eb7f142c864e0e"
+        },
+        "-1655399544910936229": {
+          "type": "Transform",
+          "sha256": "59436d6328086a60e4bccc30d88637d70fdf62265d8557c9c0bc939036b53f4b"
+        },
+        "-8583623829138864293": {
+          "type": "ParticleSystem",
+          "sha256": "8ddd811d2711525a0921d7805268f7f5a088ec9d873f30b73e90cf535353e488"
+        },
+        "-6275121561968867493": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "a493c015c5b24597f17dbb62c6c43db3833516797350bd33070ec5536f945ab2"
+        },
+        "1655109988669097819": {
+          "type": "GameObject",
+          "sha256": "c98d7be782e2652293f8f7573b4628c4bb10047cb4460cb774c196d8721f38e4"
+        },
+        "-3023318156480706725": {
+          "type": "Transform",
+          "sha256": "4bce8d3a2bd09968538a8d05850a11162b8df7a815069e758f2abf3a815962ec"
+        },
+        "-194727693718550693": {
+          "type": "ParticleSystem",
+          "sha256": "9d2bac23423f8b424e7b878f0c3a9499cf507675164b2003157720b9861e9ec9"
+        },
+        "8012587276573247323": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "ed1c11e770ab6d033b8755e0f52b730cbfb9bbce188cc1a1b00a77e0644dd3e5"
+        },
+        "-5599442104431573157": {
+          "type": "GameObject",
+          "sha256": "a790768c186ae31dd2fa1ffca00850183ce20e975d427cb827c1dd5b2950a975"
+        },
+        "-4684179664931092645": {
+          "type": "RectTransform",
+          "sha256": "54c5b30272c940274617fe8412192f0c7fc1cbbf2da1f3b4131f1768554b322e"
+        },
+        "-7914597406930335909": {
+          "type": "MonoBehaviour",
+          "sha256": "14ce6e722817aef62f83ca63e6289a1d5d873dbbdf643a1e1cff599fafd50cac"
+        }
+      },
+      "previous_external": [
+        "archive:/CAB-de95aac315346986b5f6db51f3deb43b/CAB-de95aac315346986b5f6db51f3deb43b",
+        "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-394f3fbafbee14835ddce53e45abe069/CAB-394f3fbafbee14835ddce53e45abe069",
+        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
+        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
+        "archive:/CAB-ca3b0062853f1d85f69b9fc476db4e84/CAB-ca3b0062853f1d85f69b9fc476db4e84",
+        "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+        "archive:/CAB-8ccb887645bffe290e2564cc447c7fe4/CAB-8ccb887645bffe290e2564cc447c7fe4",
+        "archive:/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd",
+        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
+        "archive:/CAB-bc1d08d357de5710ae8decdd1a2377f6/CAB-bc1d08d357de5710ae8decdd1a2377f6",
+        "archive:/CAB-c4600feeeeea502891ae9111c15633c6/CAB-c4600feeeeea502891ae9111c15633c6",
+        "archive:/CAB-6a51449ea20d16feace8a614104e2ada/CAB-6a51449ea20d16feace8a614104e2ada",
+        "archive:/CAB-c43ef7fea7413382d755a62077e3913a/CAB-c43ef7fea7413382d755a62077e3913a",
+        "archive:/CAB-cb2a010a9cbc935a648c9a32867ef2d4/CAB-cb2a010a9cbc935a648c9a32867ef2d4",
+        "archive:/CAB-5a4b57e6d51da760e71d28a1393e877c/CAB-5a4b57e6d51da760e71d28a1393e877c",
+        "archive:/CAB-6b7ab6f5a3d5180b9cd460d6b4008edd/CAB-6b7ab6f5a3d5180b9cd460d6b4008edd",
+        "archive:/CAB-d01d5e499c29b1269d5158887007a75e/CAB-d01d5e499c29b1269d5158887007a75e",
+        "archive:/CAB-f9879941fc6f4278b11182d0febc22c8/CAB-f9879941fc6f4278b11182d0febc22c8",
+        "archive:/CAB-75f3d7739c2d0c7a2b153ea3d045d92a/CAB-75f3d7739c2d0c7a2b153ea3d045d92a",
+        "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc",
+        "archive:/CAB-76f71266978b8f3f8e88e7e8879079ed/CAB-76f71266978b8f3f8e88e7e8879079ed",
+        "archive:/CAB-a58175eb8a0ab58b9a7ebfe1544a291d/CAB-a58175eb8a0ab58b9a7ebfe1544a291d",
+        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
+        "archive:/CAB-f751e9b591a2891524c1d10e68a91be2/CAB-f751e9b591a2891524c1d10e68a91be2",
+        "archive:/CAB-07136e27d88859a275a0225e9fc0aa75/CAB-07136e27d88859a275a0225e9fc0aa75",
+        "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
+        "archive:/CAB-263b0a5ad5b8ada96940f9a82cf4c953/CAB-263b0a5ad5b8ada96940f9a82cf4c953",
+        "archive:/CAB-37f3c4001c7b2b7ab88c3211e39c59f9/CAB-37f3c4001c7b2b7ab88c3211e39c59f9",
+        "archive:/CAB-3ecda1a0ebefe3422b3d1c1043aeaf88/CAB-3ecda1a0ebefe3422b3d1c1043aeaf88",
+        "archive:/CAB-598256735c54e575b55d9518970cc2cb/CAB-598256735c54e575b55d9518970cc2cb",
+        "archive:/CAB-6ede48b460c1bf425b23d71cd951ed70/CAB-6ede48b460c1bf425b23d71cd951ed70",
+        "archive:/CAB-82d23b85b0bcf142fec6421d13000785/CAB-82d23b85b0bcf142fec6421d13000785",
+        "archive:/CAB-96513a97fbc025763fa1a0d15aa9e593/CAB-96513a97fbc025763fa1a0d15aa9e593",
+        "archive:/CAB-d442d20fb7c95bf0c18d5440fbcbac42/CAB-d442d20fb7c95bf0c18d5440fbcbac42",
+        "archive:/CAB-d7e727864aa05c727128e4d33d0c569c/CAB-d7e727864aa05c727128e4d33d0c569c",
+        "archive:/CAB-d8ba10181a537f2e3511a3f508fbbeea/CAB-d8ba10181a537f2e3511a3f508fbbeea",
+        "archive:/CAB-df2aeaaf7d1990adb45e7207b2a8e825/CAB-df2aeaaf7d1990adb45e7207b2a8e825",
+        "archive:/CAB-e8dc41dc056eedd633cb409f4dcd12f8/CAB-e8dc41dc056eedd633cb409f4dcd12f8",
+        "archive:/CAB-eb30f0f80acf04453b4e427a998e6e7d/CAB-eb30f0f80acf04453b4e427a998e6e7d",
+        "archive:/CAB-ef431e792feef60426158d175490fa71/CAB-ef431e792feef60426158d175490fa71",
+        "archive:/CAB-f3c173e48d43e7deb31e92463ef0aa01/CAB-f3c173e48d43e7deb31e92463ef0aa01",
+        "archive:/CAB-f898ae43300df7282a42f2aef28980df/CAB-f898ae43300df7282a42f2aef28980df",
+        "Library/unity default resources"
+      ],
+      "current_external": [
+        "archive:/CAB-de95aac315346986b5f6db51f3deb43b/CAB-de95aac315346986b5f6db51f3deb43b",
+        "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-394f3fbafbee14835ddce53e45abe069/CAB-394f3fbafbee14835ddce53e45abe069",
+        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
+        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
+        "archive:/CAB-ca3b0062853f1d85f69b9fc476db4e84/CAB-ca3b0062853f1d85f69b9fc476db4e84",
+        "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+        "archive:/CAB-8ccb887645bffe290e2564cc447c7fe4/CAB-8ccb887645bffe290e2564cc447c7fe4",
+        "archive:/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd",
+        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
+        "archive:/CAB-bc1d08d357de5710ae8decdd1a2377f6/CAB-bc1d08d357de5710ae8decdd1a2377f6",
+        "archive:/CAB-c4600feeeeea502891ae9111c15633c6/CAB-c4600feeeeea502891ae9111c15633c6",
+        "archive:/CAB-6a51449ea20d16feace8a614104e2ada/CAB-6a51449ea20d16feace8a614104e2ada",
+        "archive:/CAB-c43ef7fea7413382d755a62077e3913a/CAB-c43ef7fea7413382d755a62077e3913a",
+        "archive:/CAB-cb2a010a9cbc935a648c9a32867ef2d4/CAB-cb2a010a9cbc935a648c9a32867ef2d4",
+        "archive:/CAB-5a4b57e6d51da760e71d28a1393e877c/CAB-5a4b57e6d51da760e71d28a1393e877c",
+        "archive:/CAB-6b7ab6f5a3d5180b9cd460d6b4008edd/CAB-6b7ab6f5a3d5180b9cd460d6b4008edd",
+        "archive:/CAB-d01d5e499c29b1269d5158887007a75e/CAB-d01d5e499c29b1269d5158887007a75e",
+        "archive:/CAB-f9879941fc6f4278b11182d0febc22c8/CAB-f9879941fc6f4278b11182d0febc22c8",
+        "archive:/CAB-75f3d7739c2d0c7a2b153ea3d045d92a/CAB-75f3d7739c2d0c7a2b153ea3d045d92a",
+        "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc",
+        "archive:/CAB-76f71266978b8f3f8e88e7e8879079ed/CAB-76f71266978b8f3f8e88e7e8879079ed",
+        "archive:/CAB-a58175eb8a0ab58b9a7ebfe1544a291d/CAB-a58175eb8a0ab58b9a7ebfe1544a291d",
+        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
+        "archive:/CAB-f751e9b591a2891524c1d10e68a91be2/CAB-f751e9b591a2891524c1d10e68a91be2",
+        "archive:/CAB-07136e27d88859a275a0225e9fc0aa75/CAB-07136e27d88859a275a0225e9fc0aa75",
+        "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
+        "archive:/CAB-263b0a5ad5b8ada96940f9a82cf4c953/CAB-263b0a5ad5b8ada96940f9a82cf4c953",
+        "archive:/CAB-37f3c4001c7b2b7ab88c3211e39c59f9/CAB-37f3c4001c7b2b7ab88c3211e39c59f9",
+        "archive:/CAB-3ecda1a0ebefe3422b3d1c1043aeaf88/CAB-3ecda1a0ebefe3422b3d1c1043aeaf88",
+        "archive:/CAB-598256735c54e575b55d9518970cc2cb/CAB-598256735c54e575b55d9518970cc2cb",
+        "archive:/CAB-6ede48b460c1bf425b23d71cd951ed70/CAB-6ede48b460c1bf425b23d71cd951ed70",
+        "archive:/CAB-82d23b85b0bcf142fec6421d13000785/CAB-82d23b85b0bcf142fec6421d13000785",
+        "archive:/CAB-96513a97fbc025763fa1a0d15aa9e593/CAB-96513a97fbc025763fa1a0d15aa9e593",
+        "archive:/CAB-d442d20fb7c95bf0c18d5440fbcbac42/CAB-d442d20fb7c95bf0c18d5440fbcbac42",
+        "archive:/CAB-d7e727864aa05c727128e4d33d0c569c/CAB-d7e727864aa05c727128e4d33d0c569c",
+        "archive:/CAB-d8ba10181a537f2e3511a3f508fbbeea/CAB-d8ba10181a537f2e3511a3f508fbbeea",
+        "archive:/CAB-df2aeaaf7d1990adb45e7207b2a8e825/CAB-df2aeaaf7d1990adb45e7207b2a8e825",
+        "archive:/CAB-e8dc41dc056eedd633cb409f4dcd12f8/CAB-e8dc41dc056eedd633cb409f4dcd12f8",
+        "archive:/CAB-eb30f0f80acf04453b4e427a998e6e7d/CAB-eb30f0f80acf04453b4e427a998e6e7d",
+        "archive:/CAB-ef431e792feef60426158d175490fa71/CAB-ef431e792feef60426158d175490fa71",
+        "archive:/CAB-f3c173e48d43e7deb31e92463ef0aa01/CAB-f3c173e48d43e7deb31e92463ef0aa01",
+        "archive:/CAB-f898ae43300df7282a42f2aef28980df/CAB-f898ae43300df7282a42f2aef28980df",
+        "Library/unity default resources"
+      ],
+      "changed_external_indices": [],
+      "normalized_reference_changes": [],
+      "fully_decoded_candidates": []
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_purple.prefab",
+      "sha256": "8f1a883dac9604645cbe76e819ae79c3289d35e6f738d8a36ef8faadaf6e2f94",
+      "meta_sha256": "3a58e27e8ae69061bbe2cf8c79d6748f57c5664d095f801cf881524fc6a2ae7a",
+      "guid": "aea54d6b03b75574298d2216bf217e4a",
+      "historical_source": {
+        "bundle": {
+          "name": "defaultpackage_assets_prefabs_ui_fight_gameendpaneldailydungeon.bundle",
+          "path": ".tools/source-packages/extracted/defaultpackage_assets_prefabs_ui_fight_gameendpaneldailydungeon.bundle",
+          "sha256": "4935373874beb2fd5d4c8644833a93bd57cb43a0e9dca4a8757dabfb3005fe3c"
+        },
+        "source": "GameObject/playable_dailydungeon_reward_surprisedrop_purple.prefab",
+        "cab": "CAB-324a994370f06c7ba73ffa5e9aff6702",
+        "path_id": "-4735339355710878979"
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_fight_gameendpaneldailydungeon.bundle",
+        "bundle_hash": "12d2446ecaadea3af78fe08327f12330",
+        "path_id": "-4735339355710878979",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/12d2446ecaadea3af78fe08327f12330.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 79041,
+        "bundle_sha256": "e25b809c77af728ee988d440adec9070ebba8d333a206a53530ba0214f637a63"
+      },
+      "native_objects": {
+        "-4735339355710878979": {
+          "type": "GameObject",
+          "sha256": "33ae2965b0f0f71af8e62d88308f65616ca1f233e9270c1f9f9cd6de4c728e80"
+        },
+        "5289846272457575165": {
+          "type": "RectTransform",
+          "sha256": "c6dc2ed56566163af9ead61f64a4335c54fade76205c3e1f0e18c983ef9affc6"
+        },
+        "-4547687924832531715": {
+          "type": "MonoBehaviour",
+          "sha256": "33ab241d958d208b32bf43809bb36d5096ae50f1903116e3bf7ae2416a02e5bd"
+        },
+        "5945920646299060989": {
+          "type": "GameObject",
+          "sha256": "f242b9e9fd0b2de1a66b9c5b6a90c374ef8903f81cdc283180e06a1d2c90ccc9"
+        },
+        "7264938614330100477": {
+          "type": "RectTransform",
+          "sha256": "fb35d43825969b401bf0ad39ca5d85b8fc1b7fb670e93cffc4d50a182766883c"
+        },
+        "8343740595723700989": {
+          "type": "MonoBehaviour",
+          "sha256": "a2bc0fd57df96c9b8fee52a4f9f06fd3d974225acecd197cae82f49acbd68406"
+        },
+        "7531146345531443965": {
+          "type": "MonoBehaviour",
+          "sha256": "0181b2aa24afb6eeff5586798540d220873dd026eb2b7bb0ce8296335c469cdb"
+        },
+        "7371049937497361149": {
+          "type": "MonoBehaviour",
+          "sha256": "8b7cee7e6f8c5f7408d298511eceacec7a7691d6ea2d71779ecaf0d1333c4e19"
+        },
+        "7832874115930917629": {
+          "type": "GameObject",
+          "sha256": "9ad084d680178f8c38a6fae82eb46e13398a43b2e74dada8033383400579d167"
+        },
+        "-3553802767700129027": {
+          "type": "RectTransform",
+          "sha256": "7d3d6d5fd1b0aea7e1496fb6d348edd25d2a1633f015aa1ecedd03c1d517aa75"
+        },
+        "6319005313340541693": {
+          "type": "SortingGroup",
+          "sha256": "9ce4ca683f5bac60c2ba53d6ece14367d2b9fb4e2dde0cebbf04748bd423d5d6"
+        },
+        "7496873320454032125": {
+          "type": "MonoBehaviour",
+          "sha256": "7f4234e127d1f8ebfbd550c5c0f1327e29eb543c1ab34dede02dc2c31a67c1cd"
+        },
+        "-8574099449964393731": {
+          "type": "CanvasRenderer",
+          "sha256": "eb83c197d7ef184d23c27a6d34fcae9fe20e58a772739ce8f849077817ab060b"
+        },
+        "5149547320821484285": {
+          "type": "MonoBehaviour",
+          "sha256": "c027b15d147cb2258691a87aa8400f6deaeeeb0f48bca2ceff9a639cc019a071"
+        },
+        "-3852492193952953603": {
+          "type": "GameObject",
+          "sha256": "eb0e4000b9ae0ed689236fd0c33ea4f9d2ca676af9984c0e6e44070af299c19e"
+        },
+        "-1015274537433822467": {
+          "type": "Transform",
+          "sha256": "14587aa0ff81f71c12333bd148666cd95bb8b35d106a9cb1f76cc2589e5cf9f0"
+        },
+        "-5286742069097919747": {
+          "type": "ParticleSystem",
+          "sha256": "82a6882cf1d809dd2d28c11205e4dd848cb0a340658bdf61a027f04631393454"
+        },
+        "-4311391949198652675": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "5436aea764a137a341fb159aaa581853cf3a4bf85a4e0315879a2eeeced75b87"
+        },
+        "-7379693277308187907": {
+          "type": "GameObject",
+          "sha256": "9c2348b2b1090c2e6142675e5be4611fc20d39484835557ac2436a20a1643e4b"
+        },
+        "-885104601251312899": {
+          "type": "Transform",
+          "sha256": "c6c4d5dec537a38fdf68c06bcd974ab51dee0634a44744ef919bc6e5d63a91cf"
+        },
+        "5737303700202654461": {
+          "type": "ParticleSystem",
+          "sha256": "1b05823d6b91650d84400003794362ce9e3fe4981e64b563ce995b60e4f4af64"
+        },
+        "8279638302594566909": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "4ac719d83f560473052639e0a7bf553f0a86ccf65e5de7b07266a250da93b8fb"
+        },
+        "-7131959499911197955": {
+          "type": "GameObject",
+          "sha256": "80f051d16db6bd97328bfb4975daf0497a6388dd8e2fdf61d8489bc575a47ec6"
+        },
+        "-7609340715147392259": {
+          "type": "Transform",
+          "sha256": "ff84a115bd3b52463d3db1abecc14155c35b596cd95107b242ac4b19922980db"
+        },
+        "1025926136180771581": {
+          "type": "ParticleSystem",
+          "sha256": "0cdebb9c278b2707711c615c770cd21bf8d03e4e19b0d321f9256a7722f239c9"
+        },
+        "1724499451399768829": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "866a1b1b904556fbf8085c151198749b8cc69af49bce077900778dc4da5476b1"
+        },
+        "6042543988545227517": {
+          "type": "GameObject",
+          "sha256": "efc2ad56f7b95639a0a07d813a4c16c6f22a1ca9acf9533fa906e6fe66f67cb9"
+        },
+        "-8535337589450732803": {
+          "type": "Transform",
+          "sha256": "f577a6e2ac4fa13633c2dcecb88a5c4bd3da31a017201ebe7d7d0bb8c1a87458"
+        },
+        "-4805630225974162691": {
+          "type": "ParticleSystem",
+          "sha256": "ac70ea116f346cb42ae725a44f0406045e7f83b701da77b315c6ca2576448384"
+        },
+        "880716961625541373": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "4870f95702f034e629de65a93229f3ed4e89a4c15a9fe9b7cbe677e6cacb0d47"
+        },
+        "-681547656689677571": {
+          "type": "GameObject",
+          "sha256": "f0e4ffd4927c244ad51df29b92df5b3ffadcb7f3a33f32e1374c47438ff25845"
+        },
+        "-6119033887101089027": {
+          "type": "Transform",
+          "sha256": "84d5335766371478e5fb563ab4ef4b5580c5e47034db57d0cc463511a0cf2012"
+        },
+        "2968001110910044925": {
+          "type": "ParticleSystem",
+          "sha256": "47f1a85f7d0dc69379239fd8fbbdfb7efa4c93deaa531aadbf7a6af366dc173a"
+        },
+        "5788283059136432893": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "c6df5cb9fc3ee9bfd3db689be8b0031da019fb82b33183cbca1223b8ea8f4539"
+        },
+        "4022983696194079485": {
+          "type": "GameObject",
+          "sha256": "5d80785be7f5435fc58bb69112097785ca360730b6e1110869d6c68ac3f034e0"
+        },
+        "-1327984157511906563": {
+          "type": "Transform",
+          "sha256": "a2fdf946451fd2a5fbd6b7eb6192fd381c2a39a08d2aef240db40d93282b1227"
+        },
+        "-1824816096366490883": {
+          "type": "ParticleSystem",
+          "sha256": "5dd7eb16ce293f608fa21c6edb819d5fc18a65ddf5c363a49d6300e7e6599baf"
+        },
+        "-3589505292303987971": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "e79612793cceeacd743044f4668114f0b546b13b8ea8ce26c0ddc8db2cab7883"
+        },
+        "5524288532616776445": {
+          "type": "GameObject",
+          "sha256": "a452d98741ce1e9dd9084bdcd10c4cefe76e4b62fa4ad7876bee0158054ac26c"
+        },
+        "-1364991498817434883": {
+          "type": "Transform",
+          "sha256": "1f086d9f5d5a50af621b20953f633dd92481ea6b403abe16f69a3b96634f92a5"
+        },
+        "-7692403587801543939": {
+          "type": "ParticleSystem",
+          "sha256": "a3f2f4dd0ee48b893c58a1275e1ad4984fb0930088380a69f765ae9d1d97e648"
+        },
+        "-7074393004945241347": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "e92f561db45beeb077571efb65bcc836768e3344dc57420113261e9f1e52f7f1"
+        },
+        "5021358742154644221": {
+          "type": "GameObject",
+          "sha256": "ee888b10c086099ffa29eba46ad0a342d971324cbc694ad068c8580b543c88f5"
+        },
+        "1074101685817051901": {
+          "type": "Transform",
+          "sha256": "bb6fe62a3bf92ba35f98db02abd8a8c5dee7cc2cda2789c9dbdcbe2ba0aaacd6"
+        },
+        "213191746668464893": {
+          "type": "ParticleSystem",
+          "sha256": "938210119cd460ba99cc514e20d5eece13c43a53170e0321b8bb3a68f7f5ff6f"
+        },
+        "-4561684509854528771": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "1e8906cf396f4120f8e9aca740a189f3b1aae8f2682c131160619485b174c5c4"
+        },
+        "8921626316113513213": {
+          "type": "GameObject",
+          "sha256": "85ba6c6d06510f7cb2eee9f32b759b176a0921038f0e8ee7134927918ccdfc70"
+        },
+        "5586690500782918397": {
+          "type": "Transform",
+          "sha256": "71772f7f86d38214bff5d2ff874b46419954b3cc5deb5ed329e3e4c8c7a51e4d"
+        },
+        "5638765655029517053": {
+          "type": "ParticleSystem",
+          "sha256": "dacb6a2617b47c79af2fec48733fc6951823f4f5ee5cb1ab1d5dd1281fc59008"
+        },
+        "8994034641322314493": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "e5ff4646fc063b5e00629a9ac53ea47c1e863a70c0f2aede0d5227ddc6f8b74a"
+        },
+        "-347667607528666371": {
+          "type": "GameObject",
+          "sha256": "1672dab1b5aac552f3745883f93d74491281d6437eeaffe6d29063e253b27d1a"
+        },
+        "-8620531441720620291": {
+          "type": "RectTransform",
+          "sha256": "77ad6de29b0855277c801359c3c10c2f137a34610b7302c8011d7c9b42b34637"
+        },
+        "-3112229188212815107": {
+          "type": "MonoBehaviour",
+          "sha256": "56629a96d4a153707de25222c75c308390ee8b936d58731c3ce0c5658e8e557a"
+        },
+        "3647245174291368701": {
+          "type": "GameObject",
+          "sha256": "2440892c251b1484ab305cf9ae3a62ff0b5efd33089bcb01dbe92a081bc125fc"
+        },
+        "8991626557660465917": {
+          "type": "RectTransform",
+          "sha256": "4f7fa6229ca599a1433d740203205aa854e025384dc558ceea8f237f63ac1b1e"
+        },
+        "7631767719512443645": {
+          "type": "MonoBehaviour",
+          "sha256": "d98213a6b1319085d5fc32bacff2a5c653021ce036ae20f397706592bbc80420"
+        },
+        "6651212216516348669": {
+          "type": "MonoBehaviour",
+          "sha256": "aafb09d29a5fb7a95735419e25d222fb5fcc32fa35505185a171bb4e4c1df90d"
+        },
+        "9210973970420337405": {
+          "type": "MonoBehaviour",
+          "sha256": "a52fec4b00645f03200c51606c7ed193f366eb8c2b4704ce6dc4dfd2d8803c34"
+        },
+        "-3890365762995942659": {
+          "type": "GameObject",
+          "sha256": "a93a594e6fd77dbbc822b10d6e0be052535b15dfa544e272acba12e6510b3de6"
+        },
+        "-3344435895546475779": {
+          "type": "RectTransform",
+          "sha256": "49a2b7740b84e7f5803993be2010cf605a6f61c6a4552b658048f9dcc14692fb"
+        },
+        "3848676407303211773": {
+          "type": "SortingGroup",
+          "sha256": "da4a547b8d71106ffd7153ff9ac200440bb25f56390941e55ff29513cde02425"
+        },
+        "-4948992040638543107": {
+          "type": "MonoBehaviour",
+          "sha256": "2b07ac39ae948042ec5273eb86c9b29d78860d9b786e05c9996d60089ea55b7b"
+        },
+        "8839305335638854397": {
+          "type": "CanvasRenderer",
+          "sha256": "d93e767ec96e4b943122191b3cda06296b75be0e738fda89115cec963d65d81d"
+        },
+        "-5998866641188549891": {
+          "type": "MonoBehaviour",
+          "sha256": "175b26977f6ece8b28507c46e169d7403cbe98ad028ec004317833bcef96831e"
+        },
+        "-4822078663561770243": {
+          "type": "GameObject",
+          "sha256": "4cee91981293148c1b5826ed7e75537207cdfcc567ea1c0dcb9e39269d798444"
+        },
+        "-4782811476082881795": {
+          "type": "Transform",
+          "sha256": "fdc70505ceb00c24bd7af39f3fa3ec5e128aedea7304de7b11e173363ad3230e"
+        },
+        "-702387978869470467": {
+          "type": "ParticleSystem",
+          "sha256": "c040f47405a905fb18b95f00df2a9361e656bfe3be3ca35291e2bedf59e74002"
+        },
+        "4420321855362108157": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "66f5216e9b09a3dacb0916a989b932707eaaab4f1a0433c0dd0f78b72cf269b7"
+        },
+        "-3683460762431321347": {
+          "type": "GameObject",
+          "sha256": "c1c0419089cf8859a72ff650f8a8d3faecbbc48f82217044f72e1c44278bae14"
+        },
+        "4345529827178253053": {
+          "type": "Transform",
+          "sha256": "eb30fcc6b3285f9df3cc9a08ef492f32d9a07ff24ea2b0e01dd20d53082ea418"
+        },
+        "-4628014806733288707": {
+          "type": "ParticleSystem",
+          "sha256": "a42dcc652bc639ffa897e432824a8e8f3f2ad308898906666d30d30e7ca32e31"
+        },
+        "-5622536642040231171": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "dc98e7b67cfb290e7fe6c34edeab0eca02e62709907df5635d9e8c7f68c524c3"
+        },
+        "1617068255595465469": {
+          "type": "GameObject",
+          "sha256": "2e74e3ef2966c94f1247c477cbb305f7f3ea0d194fd31de4a5c53835e6ff2706"
+        },
+        "299783084180310781": {
+          "type": "Transform",
+          "sha256": "94cdc8b2dad99e3ea18c9c4789cfdfb86977fac7c869c1072f66ce32d30b7225"
+        },
+        "6057190982688770813": {
+          "type": "ParticleSystem",
+          "sha256": "5387359a823f6bb4e523595b39cf633a49bdde03d5f26a4d615a942391d05e84"
+        },
+        "-5086335199245038851": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "87c7948f94838e54e2b1539a37300c277c801def6b2408ed1119d66303e35c87"
+        },
+        "815286890013592317": {
+          "type": "GameObject",
+          "sha256": "f755f625a09d312dd6c325a94048db1dffc18f3e5f7deb77090ea3329ac1f785"
+        },
+        "1314765983642356477": {
+          "type": "Transform",
+          "sha256": "521426110a7b9b5cf100de26a41d1af86566d83954025c85c4507cdc34ad710c"
+        },
+        "4440000813436111613": {
+          "type": "ParticleSystem",
+          "sha256": "d08742fe0989be95cd20675de1c303a5516383e31095bbfa78dbca6de126117c"
+        },
+        "-2041326861890024707": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "43b912af51722ed80b90a88788be3b36e96fb1d4e9ec2d4cb3a09c3efef86b36"
+        },
+        "-3822839124905424131": {
+          "type": "GameObject",
+          "sha256": "1c9d311520e1f3125388fa7e20383aeebe3c216ccc91fdfe9c0f154ab9eba991"
+        },
+        "-8185084542074942723": {
+          "type": "Transform",
+          "sha256": "23aed07d6071c0e5a7a609335de06f2c37896f3a508b3d24671602fb450c6a24"
+        },
+        "4479915960903404285": {
+          "type": "ParticleSystem",
+          "sha256": "46824e6d777858e8848412206dbc5386be25b34453236d2206c0d9d844e269f2"
+        },
+        "6535219902411574013": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "1945def4b1fc22020cb1ca569f83132093627393907f026360b77bc3a5300bb2"
+        },
+        "8119215613306866429": {
+          "type": "GameObject",
+          "sha256": "e6695eb46643e36dca75839672dd617c3709ba74d06d8aeda9c7f0094dcf2813"
+        },
+        "7167789901344082685": {
+          "type": "Transform",
+          "sha256": "a4570dd6e636928d8e8319cc8d4a7e0adc768f8a7fa6cb31d9f4a5f9e55fdd4e"
+        },
+        "-4462049526915921155": {
+          "type": "ParticleSystem",
+          "sha256": "3cf2382fd72a435c8de7c1a7375844111fc063fbb03281fa6dabad4b7fd63786"
+        },
+        "8996176870337612541": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "84897d5c8151c50aa0a20027edf989962e5a78b84bc15984ef2bc96f9b22d0ce"
+        },
+        "-8951539260050961667": {
+          "type": "GameObject",
+          "sha256": "62e72414c65e76281d9ef7116e2eca3ce5ca45a6729d69a02d297042d06bb92a"
+        },
+        "4322522747799407357": {
+          "type": "Transform",
+          "sha256": "f52d82fdf3ac0b2ca21a92f4aa31d2a6a87318420a5079ff10224d527a5297c7"
+        },
+        "8307017752557914877": {
+          "type": "ParticleSystem",
+          "sha256": "1c7b50bccd70c3414acf26ed503258fcad6c33e4e1d01a5d7a4cbebcc2be3066"
+        },
+        "5069184172862540541": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "a330e62ce0b69e41e49005f1c1cc270ffa8dfffc21462aca713687e8cbed6a41"
+        },
+        "6884442524368374525": {
+          "type": "GameObject",
+          "sha256": "5fcc03dcf96c93d120dc3c64c089782422fa6adb04af91c381f2296af1102138"
+        },
+        "-6148761270484399363": {
+          "type": "Transform",
+          "sha256": "30fb109c03597a324999a6932bca3eca736f2809e553e579264f0d6befe006a3"
+        },
+        "6724203619939584765": {
+          "type": "ParticleSystem",
+          "sha256": "16179c82e5f632468b62e06e4069bbbae5eea4885fab64bb76c9848f9c79cd92"
+        },
+        "-6256159279946724611": {
+          "type": "ParticleSystemRenderer",
+          "sha256": "ac656e72441e6d20fa90e9adcb60ed7262af30418bde09515cb241b15bc9559f"
+        },
+        "2758551453024586493": {
+          "type": "GameObject",
+          "sha256": "af0856cf27d493248347a35b32f07425177960543c92b7bc2cc8dc127e949d8c"
+        },
+        "3771058968297802493": {
+          "type": "RectTransform",
+          "sha256": "c243d3cdce2c35c2cbf0b7adb985ba58b365987d568d032b1db19f1a4a5c8176"
+        },
+        "6003242145943325437": {
+          "type": "MonoBehaviour",
+          "sha256": "6c3a5e8143b1aa611f0f142841d256917545f850c264a99f0a8649028b645b5d"
+        }
+      },
+      "previous_external": [
+        "archive:/CAB-de95aac315346986b5f6db51f3deb43b/CAB-de95aac315346986b5f6db51f3deb43b",
+        "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-394f3fbafbee14835ddce53e45abe069/CAB-394f3fbafbee14835ddce53e45abe069",
+        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
+        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
+        "archive:/CAB-ca3b0062853f1d85f69b9fc476db4e84/CAB-ca3b0062853f1d85f69b9fc476db4e84",
+        "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+        "archive:/CAB-8ccb887645bffe290e2564cc447c7fe4/CAB-8ccb887645bffe290e2564cc447c7fe4",
+        "archive:/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd",
+        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
+        "archive:/CAB-bc1d08d357de5710ae8decdd1a2377f6/CAB-bc1d08d357de5710ae8decdd1a2377f6",
+        "archive:/CAB-c4600feeeeea502891ae9111c15633c6/CAB-c4600feeeeea502891ae9111c15633c6",
+        "archive:/CAB-6a51449ea20d16feace8a614104e2ada/CAB-6a51449ea20d16feace8a614104e2ada",
+        "archive:/CAB-c43ef7fea7413382d755a62077e3913a/CAB-c43ef7fea7413382d755a62077e3913a",
+        "archive:/CAB-cb2a010a9cbc935a648c9a32867ef2d4/CAB-cb2a010a9cbc935a648c9a32867ef2d4",
+        "archive:/CAB-5a4b57e6d51da760e71d28a1393e877c/CAB-5a4b57e6d51da760e71d28a1393e877c",
+        "archive:/CAB-6b7ab6f5a3d5180b9cd460d6b4008edd/CAB-6b7ab6f5a3d5180b9cd460d6b4008edd",
+        "archive:/CAB-d01d5e499c29b1269d5158887007a75e/CAB-d01d5e499c29b1269d5158887007a75e",
+        "archive:/CAB-f9879941fc6f4278b11182d0febc22c8/CAB-f9879941fc6f4278b11182d0febc22c8",
+        "archive:/CAB-75f3d7739c2d0c7a2b153ea3d045d92a/CAB-75f3d7739c2d0c7a2b153ea3d045d92a",
+        "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc",
+        "archive:/CAB-76f71266978b8f3f8e88e7e8879079ed/CAB-76f71266978b8f3f8e88e7e8879079ed",
+        "archive:/CAB-a58175eb8a0ab58b9a7ebfe1544a291d/CAB-a58175eb8a0ab58b9a7ebfe1544a291d",
+        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
+        "archive:/CAB-f751e9b591a2891524c1d10e68a91be2/CAB-f751e9b591a2891524c1d10e68a91be2",
+        "archive:/CAB-07136e27d88859a275a0225e9fc0aa75/CAB-07136e27d88859a275a0225e9fc0aa75",
+        "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
+        "archive:/CAB-263b0a5ad5b8ada96940f9a82cf4c953/CAB-263b0a5ad5b8ada96940f9a82cf4c953",
+        "archive:/CAB-37f3c4001c7b2b7ab88c3211e39c59f9/CAB-37f3c4001c7b2b7ab88c3211e39c59f9",
+        "archive:/CAB-3ecda1a0ebefe3422b3d1c1043aeaf88/CAB-3ecda1a0ebefe3422b3d1c1043aeaf88",
+        "archive:/CAB-598256735c54e575b55d9518970cc2cb/CAB-598256735c54e575b55d9518970cc2cb",
+        "archive:/CAB-6ede48b460c1bf425b23d71cd951ed70/CAB-6ede48b460c1bf425b23d71cd951ed70",
+        "archive:/CAB-82d23b85b0bcf142fec6421d13000785/CAB-82d23b85b0bcf142fec6421d13000785",
+        "archive:/CAB-96513a97fbc025763fa1a0d15aa9e593/CAB-96513a97fbc025763fa1a0d15aa9e593",
+        "archive:/CAB-d442d20fb7c95bf0c18d5440fbcbac42/CAB-d442d20fb7c95bf0c18d5440fbcbac42",
+        "archive:/CAB-d7e727864aa05c727128e4d33d0c569c/CAB-d7e727864aa05c727128e4d33d0c569c",
+        "archive:/CAB-d8ba10181a537f2e3511a3f508fbbeea/CAB-d8ba10181a537f2e3511a3f508fbbeea",
+        "archive:/CAB-df2aeaaf7d1990adb45e7207b2a8e825/CAB-df2aeaaf7d1990adb45e7207b2a8e825",
+        "archive:/CAB-e8dc41dc056eedd633cb409f4dcd12f8/CAB-e8dc41dc056eedd633cb409f4dcd12f8",
+        "archive:/CAB-eb30f0f80acf04453b4e427a998e6e7d/CAB-eb30f0f80acf04453b4e427a998e6e7d",
+        "archive:/CAB-ef431e792feef60426158d175490fa71/CAB-ef431e792feef60426158d175490fa71",
+        "archive:/CAB-f3c173e48d43e7deb31e92463ef0aa01/CAB-f3c173e48d43e7deb31e92463ef0aa01",
+        "archive:/CAB-f898ae43300df7282a42f2aef28980df/CAB-f898ae43300df7282a42f2aef28980df",
+        "Library/unity default resources"
+      ],
+      "current_external": [
+        "archive:/CAB-de95aac315346986b5f6db51f3deb43b/CAB-de95aac315346986b5f6db51f3deb43b",
+        "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-394f3fbafbee14835ddce53e45abe069/CAB-394f3fbafbee14835ddce53e45abe069",
+        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
+        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
+        "archive:/CAB-ca3b0062853f1d85f69b9fc476db4e84/CAB-ca3b0062853f1d85f69b9fc476db4e84",
+        "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+        "archive:/CAB-8ccb887645bffe290e2564cc447c7fe4/CAB-8ccb887645bffe290e2564cc447c7fe4",
+        "archive:/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd",
+        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
+        "archive:/CAB-bc1d08d357de5710ae8decdd1a2377f6/CAB-bc1d08d357de5710ae8decdd1a2377f6",
+        "archive:/CAB-c4600feeeeea502891ae9111c15633c6/CAB-c4600feeeeea502891ae9111c15633c6",
+        "archive:/CAB-6a51449ea20d16feace8a614104e2ada/CAB-6a51449ea20d16feace8a614104e2ada",
+        "archive:/CAB-c43ef7fea7413382d755a62077e3913a/CAB-c43ef7fea7413382d755a62077e3913a",
+        "archive:/CAB-cb2a010a9cbc935a648c9a32867ef2d4/CAB-cb2a010a9cbc935a648c9a32867ef2d4",
+        "archive:/CAB-5a4b57e6d51da760e71d28a1393e877c/CAB-5a4b57e6d51da760e71d28a1393e877c",
+        "archive:/CAB-6b7ab6f5a3d5180b9cd460d6b4008edd/CAB-6b7ab6f5a3d5180b9cd460d6b4008edd",
+        "archive:/CAB-d01d5e499c29b1269d5158887007a75e/CAB-d01d5e499c29b1269d5158887007a75e",
+        "archive:/CAB-f9879941fc6f4278b11182d0febc22c8/CAB-f9879941fc6f4278b11182d0febc22c8",
+        "archive:/CAB-75f3d7739c2d0c7a2b153ea3d045d92a/CAB-75f3d7739c2d0c7a2b153ea3d045d92a",
+        "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc",
+        "archive:/CAB-76f71266978b8f3f8e88e7e8879079ed/CAB-76f71266978b8f3f8e88e7e8879079ed",
+        "archive:/CAB-a58175eb8a0ab58b9a7ebfe1544a291d/CAB-a58175eb8a0ab58b9a7ebfe1544a291d",
+        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
+        "archive:/CAB-f751e9b591a2891524c1d10e68a91be2/CAB-f751e9b591a2891524c1d10e68a91be2",
+        "archive:/CAB-07136e27d88859a275a0225e9fc0aa75/CAB-07136e27d88859a275a0225e9fc0aa75",
+        "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
+        "archive:/CAB-263b0a5ad5b8ada96940f9a82cf4c953/CAB-263b0a5ad5b8ada96940f9a82cf4c953",
+        "archive:/CAB-37f3c4001c7b2b7ab88c3211e39c59f9/CAB-37f3c4001c7b2b7ab88c3211e39c59f9",
+        "archive:/CAB-3ecda1a0ebefe3422b3d1c1043aeaf88/CAB-3ecda1a0ebefe3422b3d1c1043aeaf88",
+        "archive:/CAB-598256735c54e575b55d9518970cc2cb/CAB-598256735c54e575b55d9518970cc2cb",
+        "archive:/CAB-6ede48b460c1bf425b23d71cd951ed70/CAB-6ede48b460c1bf425b23d71cd951ed70",
+        "archive:/CAB-82d23b85b0bcf142fec6421d13000785/CAB-82d23b85b0bcf142fec6421d13000785",
+        "archive:/CAB-96513a97fbc025763fa1a0d15aa9e593/CAB-96513a97fbc025763fa1a0d15aa9e593",
+        "archive:/CAB-d442d20fb7c95bf0c18d5440fbcbac42/CAB-d442d20fb7c95bf0c18d5440fbcbac42",
+        "archive:/CAB-d7e727864aa05c727128e4d33d0c569c/CAB-d7e727864aa05c727128e4d33d0c569c",
+        "archive:/CAB-d8ba10181a537f2e3511a3f508fbbeea/CAB-d8ba10181a537f2e3511a3f508fbbeea",
+        "archive:/CAB-df2aeaaf7d1990adb45e7207b2a8e825/CAB-df2aeaaf7d1990adb45e7207b2a8e825",
+        "archive:/CAB-e8dc41dc056eedd633cb409f4dcd12f8/CAB-e8dc41dc056eedd633cb409f4dcd12f8",
+        "archive:/CAB-eb30f0f80acf04453b4e427a998e6e7d/CAB-eb30f0f80acf04453b4e427a998e6e7d",
+        "archive:/CAB-ef431e792feef60426158d175490fa71/CAB-ef431e792feef60426158d175490fa71",
+        "archive:/CAB-f3c173e48d43e7deb31e92463ef0aa01/CAB-f3c173e48d43e7deb31e92463ef0aa01",
+        "archive:/CAB-f898ae43300df7282a42f2aef28980df/CAB-f898ae43300df7282a42f2aef28980df",
+        "Library/unity default resources"
+      ],
+      "changed_external_indices": [],
+      "normalized_reference_changes": [],
+      "fully_decoded_candidates": []
+    }
+  ],
+  "operation": "Bind installed same-format dungeon UI prefabs to current official native graphs after resolving external reference table changes; preserve installed payloads and metadata. Referenced assets retain separate provenance."
+}
