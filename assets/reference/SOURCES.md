@@ -462,3 +462,5 @@
 [鲸背岛既有地面与小地图目录](official-map/current-map16-ground-source-manifest.json)逐项对应完整原生层级与当前区域地址，仅投影当前瓦片调色板的颜色变化；其余原生字段及外部引用不变，依赖保留各自的当前来源凭据，沿用原有 GUID。
 
 [地图 10 至 14 既有小地图区域目录](official-map/current-minimap-region-catalogs-source-manifest.json)沿当前官方区域表、资源清单和已接入预制体的当前来源维护，保留区域顺序、对象引用、目录载荷及元数据。
+
+[既有小地图标记目录](official-map/current-minimap-marker-catalog-source-manifest.json)按当前资源清单与预制体来源逐项对应，保留既有逻辑路径、对象引用和载荷，不新增尚未使用的标记。
