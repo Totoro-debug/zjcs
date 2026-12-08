@@ -458,3 +458,5 @@
 [鲸背岛已接入的消失演出](official-map/current-map16-native-story-playables-source-manifest.json)按完整原生层级、外部引用表、材质和网格逐项对应当前输入；内容一致的预制体与目录沿用原 GUID，其他依赖引用各自的当前来源凭据，仅同步演出配置中的版本。
 
 [地图 15/16 既有玩家视图](official-map/current-map15-map16-player-views-source-manifest.json)完整描述对应当前公共玩家和世界相机预制体；模型、排序、投影、适配及跟随参数一致时保留原载荷与元数据，分别记录当前对象及解码来源。
+
+[鲸背岛既有地面与小地图目录](official-map/current-map16-ground-source-manifest.json)逐项对应完整原生层级与当前区域地址，仅投影当前瓦片调色板的颜色变化；其余原生字段及外部引用不变，依赖保留各自的当前来源凭据，沿用原有 GUID。

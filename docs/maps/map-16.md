@@ -18,6 +18,8 @@
 
 已接入的[离岛消失演出](../../assets/reference/official-map/current-map16-native-story-playables-source-manifest.json)完整原生层级、材质及网格与当前来源一致，沿用既有载荷、引用和 GUID；演出配置同步当前来源版本。
 
+既有[地面及小地图目录](../../assets/reference/official-map/current-map16-ground-source-manifest.json)沿当前原生来源同步瓦片颜色；小地图地面、区域地址与目录绑定一致，保留原有层级、图块和资源身份。
+
 ## 自定义实现
 
 - 地区时限从首次达到位阶 4 起算，保留各地区原偏移；高于位阶 4 免除该时限，绳索、等级及其他原条件保留，不使用合服加速。
