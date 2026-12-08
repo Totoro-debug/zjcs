@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
     [string]$NativeWork='',
+    [switch]$StageOnly,
     [string]$Editor='D:/Tool/Unity/Editor/Unity.exe',
     [string]$Python='D:/miniconda3/envs/comm/python.exe'
 )
@@ -19,6 +20,11 @@ $paths=@('unity/Assets/Game/Runtime/Official/ItemMergeUI.meta',
     'unity/Assets/Game/Runtime/Offline/ItemMergeUI.meta',
     'unity/Assets/Game/Runtime/Offline/Progression/OfflineItemMergeService.cs',
     'unity/Assets/Game/Runtime/Offline/Progression/OfflineItemMergeService.cs.meta')
+foreach($relative in @('Official/ProfessionUI/ProfessionAwardManager.cs','Offline/HomeUI/OfflineHomeFunctionLimits.cs',
+    'Offline/ProfessionUI/OfflineNativeUseItemBindings.cs')){
+    $paths+='unity/Assets/Game/Runtime/'+$relative
+    $paths+='unity/Assets/Game/Runtime/'+$relative+'.meta'
+}
 foreach($directory in @('Official/ItemMergeUI','Official/ItemMerge','Offline/ItemMergeUI')){
     $paths+=Get-ChildItem -LiteralPath (Join-Path $repository ('unity/Assets/Game/Runtime/'+$directory)) -File |
         ForEach-Object {$_.FullName.Substring($repository.Length+1).Replace('\','/')}
@@ -88,6 +94,7 @@ $proof['scripts/fixtures/item_merge_shared_validation.cs']=(Get-FileHash -Litera
     'Zjcs.Offline.ItemMergeUI','Zjcs.Offline.ProfessionUI','Zjcs.Official.World.NativeLabelUI'
 )}|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $fixture 'ItemMergeSharedValidation.asmdef') -Encoding utf8
 $proof|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $work 'staged-source.json') -Encoding utf8
+if($StageOnly){Write-Output ('ITEM_MERGE_STAGE_ONLY: '+$work);return}
 $priorProject=$env:ZJCS_ITEM_MERGE_PROJECT;$priorOutput=$env:ZJCS_ITEM_MERGE_OUTPUT
 $priorNative=$env:ZJCS_ITEM_MERGE_NATIVE
 try {

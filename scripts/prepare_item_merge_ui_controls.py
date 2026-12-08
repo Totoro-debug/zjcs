@@ -50,7 +50,8 @@ def adapt(name, text):
 ''' + text[at:]
     if name == 'MergePanel':
         text = text.replace('services = value ?? throw new ArgumentNullException(nameof(value)); }',
-                            'services = value ?? throw new ArgumentNullException(nameof(value)); MergeDetailPanel.Configure(value); }')
+                            'if (gameObject.activeInHierarchy) throw new InvalidOperationException("Bind the original merge page while inactive."); '
+                            'services = value ?? throw new ArgumentNullException(nameof(value)); MergeDetailPanel.Configure(value); OnDisable(); }')
         text = text.replace('WindowManager.Instance.Popup((ComposeTargetDialog p) =>', 'Services.PopupTargets((ComposeTargetDialog p) =>')
         text = text.replace('WindowManager.Instance.Close<ComposeTargetDialog>();', 'Services.CloseTargets();')
     if name == 'MergeDetailPanel':
@@ -168,7 +169,8 @@ def prepare(check=False):
     comparer_order = code.parent / 'common-source/ComparerOrderType.cs'
     icon_helper = code / 'ItemIconHelper.cs'
     name_ending = code.parent / 'framework-firstpass-source/Framework/RightSubstringArg.cs'
-    inputs = source.verify_code_files([*paths, original_type, base_comparer, comparer_type, comparer_order, icon_helper, name_ending])
+    award_manager = code.parent / 'common-source/AwardManager.cs'
+    inputs = source.verify_code_files([*paths, original_type, base_comparer, comparer_type, comparer_order, icon_helper, name_ending, award_manager])
     inputs[shared_type.relative_to(ROOT).as_posix()] = sha(shared_type.read_bytes())
     inputs[Path(__file__).relative_to(ROOT).as_posix()] = sha(Path(__file__).read_bytes())
     services = DEST / 'IItemMergeViewServices.cs'
@@ -177,6 +179,27 @@ def prepare(check=False):
     ending = name_ending.read_text('utf-8-sig').replace('namespace Framework;',
         'using Zjcs.Official.World.NativeLabelUI.Framework;\nnamespace Zjcs.Official.ItemMergeUI {')
     outputs[DEST / 'RightSubstringArg.cs'] = (ending + '\n}\n').encode('utf8')
+    award = award_manager.read_text('utf-8-sig').replace('using Common;\n', '').replace('using Framework;\n', '')
+    award = re.sub(r'\tpublic delegate bool (?:AwardDel|SyncAwardDataHandler)\(PlayerAwardMsg msg\);\n', '', award)
+    award = re.sub(r'\tpublic static AwardManager Instance => [^\n]+\n', '', award)
+    award = award.replace('public class AwardManager', 'public class ProfessionAwardManager<T>')
+    award = award.replace('public AwardManager()\n\t{', '''public ProfessionAwardManager(Action<T> syncAward, Func<T, int> sourceOperate)
+    {
+        this.syncAward = syncAward ?? throw new ArgumentNullException(nameof(syncAward));
+        this.sourceOperate = sourceOperate ?? throw new ArgumentNullException(nameof(sourceOperate));''')
+    award = award.replace('MeManager.MainPlayer.Award(msg.DataList, msg.SourceData);', 'syncAward(msg);')
+    award = award.replace('playerAwardMsg.SourceData.SourceOperate', 'this.sourceOperate(playerAwardMsg)')
+    award = award.replace('PlayerAwardMsg', 'T').replace('SourceOperate sourceOperate', 'int sourceOperate')
+    award = re.sub(r'\b(?:AwardDel|SyncAwardDataHandler)\b', 'Func<T, bool>', award)
+    award = award.replace('public class ProfessionAwardManager<T>\n{', '''public class ProfessionAwardManager<T>
+{
+    private readonly Action<T> syncAward;
+    private readonly Func<T, int> sourceOperate;''')
+    # Keep the original public method names despite replacing their parameter types.
+    award = award.replace('HandleTListByType', 'HandlePlayerAwardMsgListByType').replace('GetTListByMatch', 'GetPlayerAwardMsgListByMatch')
+    outputs[DEST.parent / 'ProfessionUI/ProfessionAwardManager.cs'] = (
+        '// Original award routing and history; an explicit scene owns packet data and synchronization.\n'
+        + 'namespace Zjcs.Official.ProfessionUI {\n' + award + '\n}\n').encode('utf8')
     assembly = DEST / 'Zjcs.Official.ItemMergeUI.asmdef'
     outputs[assembly] = (json.dumps(dict(name='Zjcs.Official.ItemMergeUI', references=[
         'Zjcs.Official.ItemMerge', 'Zjcs.Official.ProfessionUI', 'Zjcs.Official.WorldUI',
@@ -193,6 +216,7 @@ def prepare(check=False):
     record = dict(manifest=source.version, inputs=inputs,
                   outputs={path.relative_to(ROOT).as_posix(): sha(raw) for path, raw in outputs.items()},
                   adaptations=['Preserve complete original selection, grouped loop-scroll, quantity, costs, limit and reward branches.',
+                               'Inactive dependency injection replays the original first-disable reset before activation, retaining its empty/detail visibility and selection state.',
                                'Replace application globals and server callbacks with explicit shared scene services; reuse existing native controls.'])
     prior = json.loads(RECEIPT.read_bytes()) if RECEIPT.exists() else {}
     for path, raw in outputs.items():

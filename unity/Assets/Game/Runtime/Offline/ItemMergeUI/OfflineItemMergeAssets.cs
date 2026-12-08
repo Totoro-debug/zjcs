@@ -29,6 +29,7 @@ namespace Zjcs.Offline.ItemMergeUI
         public ItemMergeViewItem[] Items;
         public int[] ShowCanMergeRedDotItemTypes;
         public int PlayerExpItemId;
+        public int MoneyId, FunctionType;
         public ItemMergeViewText[] Texts;
     }
 
@@ -39,6 +40,7 @@ namespace Zjcs.Offline.ItemMergeUI
         public GameObject Panel, TargetDialog, DefaultIconPrefab;
         public ItemMergeViewPrefab[] ItemTypes, ItemOverrides;
         public ItemIconConfig IconConfig;
+        public ItemIconAttachmentConfig AttachmentConfig;
         public Color LightRed;
         public OfflineProfessionImageCatalog Images;
         public TextAsset Configuration;

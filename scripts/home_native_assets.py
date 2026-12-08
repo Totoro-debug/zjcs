@@ -83,6 +83,39 @@ def verify_staged_asset_references(folder, outputs, script_bindings):
     return count
 
 
+def namespace_staged_asset_guids(folder, outputs, selected_assets, scope):
+    """Give copied assets distinct Unity identities and rewrite the closure's references.
+
+    Original source payloads are verified before this operation. Object IDs,
+    sprite geometry and texture content remain unchanged; only Unity GUID tokens
+    are remapped so importing the closure cannot alias another installed copy.
+    """
+    redirects = {}
+    for relative in selected_assets:
+        metadata = relative + '.meta'
+        if relative not in outputs or metadata not in outputs:
+            raise ValueError('Namespace a complete staged asset/meta pair: ' + relative)
+        token = guid(folder / metadata)
+        replacement = hashlib.md5((scope + ':asset-guid:' + token).encode()).hexdigest()
+        if replacement in redirects.values():
+            raise ValueError('Duplicate namespaced asset identity: ' + relative)
+        redirects[token] = replacement
+    pattern = re.compile(rb'(\bguid:\s*)([0-9a-f]{32})\b')
+    result = {}
+    for relative, expected in outputs.items():
+        path = folder / relative
+        raw = path.read_bytes()
+        if sha(raw) != expected:
+            raise ValueError('Staged identity input changed: ' + relative)
+        if relative.endswith('.meta') or raw.startswith(b'%YAML'):
+            changed = pattern.sub(lambda match: match[1] + redirects.get(match[2].decode(), match[2].decode()).encode(), raw)
+            if changed != raw:
+                path.write_bytes(changed)
+                raw = changed
+        result[relative] = sha(raw)
+    return result, redirects
+
+
 def install_staged_assets(work, folder, outputs, destination, prefix, *, previous_outputs=None):
     for relative, expected in outputs.items():
         if sha((folder/relative).read_bytes()) != expected:

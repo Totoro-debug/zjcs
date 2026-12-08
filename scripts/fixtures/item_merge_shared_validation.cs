@@ -43,6 +43,7 @@ public static class ItemMergeSharedValidation
     private static void Require(bool value, string detail) { checks++; if (!value) throw new InvalidOperationException(detail); }
     private static void Check(string work)
     {
+        CheckAwardRouting();
         var data = JsonUtility.FromJson<ItemMergeData>(Resources.Load<TextAsset>("ItemMerge/item-merge-rules").text);
         Require(data.Recipes.Length == 38 && data.Recipes.All(row => row.Count == 1 && row.LevelFactorId == 0),
             "Cover all verified original direct recipes and their actual unit outputs.");
@@ -137,6 +138,14 @@ public static class ItemMergeSharedValidation
         Require(assets.Panel.GetComponent<Zjcs.Official.ItemMergeUI.MergePanel>()
             && assets.TargetDialog.GetComponent<Zjcs.Official.ItemMergeUI.ComposeTargetDialog>(),
             "Unity imports both original native roots with their actual controllers.");
+        Require(assets.AttachmentConfig && assets.AttachmentConfig.Templates.Select(row => (int)row.Type).OrderBy(value => value).SequenceEqual(new[] { 2, 8, 11, 13 }),
+            "The native page binds every consumed original selection, red-dot, limit and common icon hint attachment.");
+        var attachmentImages = new Zjcs.Offline.ProfessionUI.OfflineProfessionImageResourceLoader(assets.Images);
+        foreach (var attachment in assets.AttachmentConfig.Templates) {
+            using var operation = attachmentImages.LoadAssetByGuid<GameObject>(attachment.GuidProxy.AssetGuid);
+            Require(operation.Result && operation.Result.GetComponent<Zjcs.Official.ProfessionUI.ItemIconAttachmentCell>(),
+                "The actual attachment GUID loads its native cell after Unity import: " + attachment.Type);
+        }
         var ids = catalog.CreateRecipes().Select(row => row.ProductId).ToHashSet();
         foreach (var recipe in catalog.CreateRecipes())
             ids.UnionWith(catalog.CreateRules().GetMaterials(recipe.ProductId).Keys);
@@ -149,6 +158,9 @@ public static class ItemMergeSharedValidation
                 "Retain the original four-character item-name fallback: " + id);
             Require(string.IsNullOrEmpty(item.RawIcon) || assets.Images.Entries.Any(entry => entry.Path == "Assets/Image/" + item.RawIcon && entry.Asset is Sprite),
                 "Original item sprite survives Unity import: " + id);
+            var image = assets.Images.Entries.Single(entry => entry.Path == "Assets/Image/" + item.RawIcon);
+            Require(AssetDatabase.GetAssetPath(image.Asset).StartsWith("Assets/Game/Resources/ItemMerge/Native/", StringComparison.Ordinal),
+                "Imported merge sprite resolves to this verified closure rather than another asset with the same old GUID: " + id);
         }
         var comparer = new Zjcs.Official.ItemMergeUI.ItemMergeViewComparer(
             item => (Zjcs.Official.TreasurePanelData.ItemType)assets.Item(item.ClassId).ItemType,
@@ -161,5 +173,53 @@ public static class ItemMergeSharedValidation
             Require(Math.Sign(comparer.DefaultComparer(x, y)) == Math.Sign(expected),
                 "Original default priority sorts all actual material/product pairs: " + x.ClassId + "/" + y.ClassId);
         }
+    }
+    private static void CheckAwardRouting()
+    {
+        var calls = new System.Collections.Generic.List<int>();
+        var routing = new Zjcs.Official.ProfessionUI.ProfessionAwardManager<int>(_ => throw new InvalidOperationException("Presentation cannot grant inventory."), id => id);
+        routing.ShowAward(7);
+        Require(routing.GetPlayerAwardMsgListByMatch(_ => true).SequenceEqual(new[] { 7 }), "Unhandled source rewards retain their original history.");
+        Func<int, bool> history = id => { calls.Add(id); return true; };
+        routing.RegisterHandler(history);
+        Require(calls.SequenceEqual(new[] { 7 }) && routing.GetPlayerAwardMsgListByMatch(_ => true).Count == 0,
+            "Registering a handler immediately drains matching historical rewards without re-granting them.");
+        routing.RemoveHandler(history); calls.Clear();
+        Func<int, bool> low = id => { calls.Add(-id); return true; };
+        Func<int, bool> high = id => { calls.Add(id); return true; };
+        routing.RegisterHandler(low, Zjcs.Official.ProfessionUI.ProfessionAwardManager<int>.AwardHandlerPriority.Low);
+        routing.RegisterHandler(high, Zjcs.Official.ProfessionUI.ProfessionAwardManager<int>.AwardHandlerPriority.High);
+        routing.ShowAward(9);
+        Require(calls.SequenceEqual(new[] { 9 }), "Original descending priority stops presentation at the first consuming handler.");
+        routing.RemoveHandler(low); routing.RemoveHandler(high); calls.Clear();
+        Func<int, bool> repeated = id => { calls.Add(id); return false; };
+        routing.RegisterHandler(repeated); routing.RegisterHandler(repeated); routing.ShowAward(12);
+        Require(calls.SequenceEqual(new[] { 12, 12 }), "Presentation handler registration preserves original duplicate registrations.");
+        routing.RemoveHandler(repeated); calls.Clear(); routing.ShowAward(13);
+        Require(calls.SequenceEqual(new[] { 13 }), "Removal removes one original handler occurrence.");
+        routing.RemoveHandler(repeated);
+        var selected = new System.Collections.Generic.List<int> { 99 };
+        routing.HandlePlayerAwardMsgListByType(12, ref selected);
+        Require(selected.SequenceEqual(new[] { 12 }) && routing.GetPlayerAwardMsgListByMatch(_ => true).SequenceEqual(new[] { 13 }),
+            "Source extraction clears its destination and removes only matching queued packets.");
+        var order = new System.Collections.Generic.List<string>();
+        var sync = new Zjcs.Official.ProfessionUI.ProfessionAwardManager<int>(id => order.Add("sync:" + id), id => id);
+        sync.RegisterHandler(id => { order.Add("show:" + id); return true; });
+        Func<int, bool> allow = id => { order.Add("allow:" + id); return true; };
+        Func<int, bool> veto = id => { order.Add("veto:" + id); return false; };
+        sync.RegisterSyncAwardDataHandler(allow); sync.RegisterSyncAwardDataHandler(allow);
+        sync.RegisterSyncAwardDataHandler(veto, Zjcs.Official.ProfessionUI.ProfessionAwardManager<int>.AwardHandlerPriority.Highest);
+        sync.Award(14);
+        Require(order.SequenceEqual(new[] { "veto:14", "show:14" }), "Original synchronization veto keeps presentation and skips lower sync handlers and inventory mutation.");
+        sync.RemoveSyncAwardDataHandler(veto); order.Clear(); sync.Award(15);
+        Require(order.SequenceEqual(new[] { "allow:15", "sync:15", "show:15" }), "Original sync registration deduplicates and synchronizes data before showing its reward.");
+        var nested = new Zjcs.Official.ProfessionUI.ProfessionAwardManager<int>(_ => { }, id => id);
+        nested.ShowAward(1); nested.ShowAward(2); bool added = false;
+        nested.RegisterHandler(id => {
+            if (!added) { added = true; nested.RegisterHandler(other => other == 2); }
+            return id == 1;
+        });
+        Require(nested.GetPlayerAwardMsgListByMatch(_ => true).Count == 0,
+            "Original recursive history handling tolerates another registration consuming queued packets during its callback.");
     }
 }

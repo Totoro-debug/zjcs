@@ -20,7 +20,7 @@ public class MergePanel : MonoBehaviour, IWindowOperator
 {
     private IItemMergeViewServices services;
     private IItemMergeViewServices Services => services ?? throw new InvalidOperationException("Bind original merge UI services before initialization.");
-    public void Configure(IItemMergeViewServices value) { services = value ?? throw new ArgumentNullException(nameof(value)); MergeDetailPanel.Configure(value); }
+    public void Configure(IItemMergeViewServices value) { if (gameObject.activeInHierarchy) throw new InvalidOperationException("Bind the original merge page while inactive."); services = value ?? throw new ArgumentNullException(nameof(value)); MergeDetailPanel.Configure(value); OnDisable(); }
 
 	public GameObject EmptyPanel;
 

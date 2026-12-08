@@ -6,7 +6,7 @@ import re
 import uuid
 from pathlib import Path
 
-from home_native_assets import install_staged_assets, write_staged_assets, verify_staged_asset_references
+from home_native_assets import install_staged_assets, write_staged_assets, verify_staged_asset_references, namespace_staged_asset_guids
 from home_native_prefab import bind_prefab, register_script
 from npc_travel_language import language
 from native_spine_assets import guid
@@ -149,6 +149,27 @@ def view_assets(binding, prefabs, keys):
         sprite, = [reference.deref() for name, reference in apk.container(row['bundle'])
                    if name.casefold() == row['path'].casefold() and reference.deref().type.name == 'Sprite']
         images.append(dict(Path=address, AssetGuid=row['guid'], Asset=binding.original_asset(sprite)))
+    attachment_row, = [row for row in records if row['path'].endswith('/ItemIconAttachmentConfig.asset')]
+    attachment_object = apk.asset(attachment_row['bundle'], attachment_row['path'])
+    attachment_source = binding.recovery.fields(attachment_object)
+    attachment_names = {'GotTip', 'RedDotTip', 'Limit', 'HintTip'}
+    attachment_types = tuple(value for value, name in enum_names(source.prepared_path /
+        'official-code/client-source/ItemIconAttachmentType.cs').items() if name in attachment_names)
+    if len(attachment_types) != len(attachment_names):
+        raise ValueError('Resolve all original merge and common ItemIcon attachment branches')
+    templates = []
+    for kind in attachment_types:
+        template, = [row for row in attachment_source['Templates'] if row['Type'] == kind]
+        row, = [row for row in records if row['guid'] == template['GuidProxy']['mAssetGuid']]
+        obj = apk.asset(row['bundle'], row['path'])
+        images.append(dict(Path=row['path'], AssetGuid=row['guid'], Asset=binding.original_asset(obj)))
+        templates.append(template)
+    attachment_script = ROOT / 'unity/Assets/Game/Runtime/Official/ProfessionUI/ItemIconAttachmentConfig.cs'
+    attachment_fields = asset_header(attachment_script, 'Original merge icon attachments')
+    attachment_fields['Templates'] = templates
+    attachment_guid = hashlib.md5((SCOPE + ':attachment-config').encode()).hexdigest()
+    binding.queue.append((Path('ItemIconAttachmentConfig.asset'), attachment_guid, {11400000: dict(MonoBehaviour=attachment_fields)}))
+    register_script(binding, 'ItemIconAttachmentConfig', attachment_script)
     image_script = ROOT / 'unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionImageCatalog.cs'
     image_fields = asset_header(image_script, 'Original merge product and material images')
     image_fields['Entries'] = images
@@ -167,7 +188,8 @@ def view_assets(binding, prefabs, keys):
     theme = next(value for value, name in enum_names(code / 'common-source/ThemeColorType.cs').items() if name == 'Light')
     red = next(value for value, name in enum_names(code / 'common-source/ColorType.cs').items() if name == 'Red')
     original_code = [code / 'common-source/ThemeColorType.cs', code / 'common-source/ColorType.cs',
-                     code / 'common-source/Common/LanguageUtils.cs']
+                     code / 'client-source/ItemIcon.cs', code / 'client-source/ItemIconAttachmentType.cs',
+                     code / 'common-source/Common/LanguageUtils.cs', code / 'common-source/Common/FunctionType.cs']
     for name, text in constructors.sources.items():
         if text:
             path = constructors.source_root / (name + '.cs')
@@ -179,14 +201,20 @@ def view_assets(binding, prefabs, keys):
         binding.inputs[path.relative_to(ROOT).as_posix()] = sha(path)
     color, = [row for row in colors if row['ThemeColorType'] == theme]
     light_red = color['TextColors'][color['TypeList'].index(red)]['Color']
+    function = next(value for value, name in enum_names(code / 'common-source/Common/FunctionType.cs').items() if name == 'ItemMerge')
     view = dict(Manifest=source.version, Items=items, ShowCanMergeRedDotItemTypes=settings['ShowCanMergeRedDotItemTypes'],
-                PlayerExpItemId=settings['PlayerExpItemId'])
+                PlayerExpItemId=settings['PlayerExpItemId'], MoneyId=settings['MoneyId'], FunctionType=function)
+    keys.update(('function_limit_level', 'function_limit_mapUnlock'))
+    keys.update('Mainland_' + str(row['Condition']['MapClassId'])
+                for row in json.loads(home_path.read_bytes())['tables']['function_limit']
+                if row['Type'] == function and row['Key0'] in required and row['Condition']['_type'] == 'MapUnlockCondition')
     data_guid = hashlib.md5((SCOPE + ':view-data').encode()).hexdigest()
     asset_script = ROOT / 'unity/Assets/Game/Runtime/Offline/ItemMergeUI/OfflineItemMergeAssets.cs'
     fields = asset_header(asset_script, 'OfflineItemMergeAssets')
     fields.update(Panel=prefabs['MergePanel']['pointer'], TargetDialog=prefabs['ComposeTargetDialog']['pointer'],
                   DefaultIconPrefab=default, ItemTypes=types, ItemOverrides=overrides,
                   IconConfig=dict(fileID=11400000, guid=config_guid, type=2), LightRed=light_red,
+                  AttachmentConfig=dict(fileID=11400000, guid=attachment_guid, type=2),
                   Images=dict(fileID=11400000, guid=image_guid, type=2),
                   Configuration=dict(fileID=4900000, guid=data_guid, type=3))
     binding.queue.append((Path('OfflineItemMergeAssets.asset'), hashlib.md5((SCOPE + ':assets').encode()).hexdigest(),
@@ -196,6 +224,8 @@ def view_assets(binding, prefabs, keys):
     register_script(binding, 'Zjcs.Offline.ItemMergeUI.OfflineItemMergeAssets', asset_script)
     register_script(binding, 'Zjcs.Offline.ProfessionUI.OfflineProfessionImageCatalog', image_script)
     proof = dict(items=sorted(required), item_types=sorted(required_types), manager_source=apk.provenance(manager_object),
+                 attachment_source=apk.provenance(attachment_object), attachment_types=list(attachment_types),
+                 attachment_sha256=hashlib.sha256(attachment_object.get_raw_data()).hexdigest(),
                  manager_sha256=hashlib.sha256(manager_object.get_raw_data()).hexdigest(),
                  settings_source=apk.provenance(settings_object), settings_sha256=hashlib.sha256(settings_raw).hexdigest(),
                  colors_source=apk.provenance(color_object), colors_sha256=hashlib.sha256(color_object.get_raw_data()).hexdigest())
@@ -242,7 +272,8 @@ def prepare(work, install=False):
             types = fields.get('SupportItemTypes', []) if script['type'] == 'ComposeTargetDialog' else (
                 fields.get('myTypes', []) if script['type'] == 'ItemTypesToggle' else [])
             keys.update('ui_compose_target_panel_title_' + type_names[value] for value in types)
-        keys.update(('EquipPanel.MergeMoneyNotEnough', 'EquipPanel.CannotMerge', 'MergePanel.AwardTitle'))
+        keys.update(('EquipPanel.MergeMoneyNotEnough', 'EquipPanel.CannotMerge', 'MergePanel.AwardTitle',
+                     'ui_ItemIcon_centerHint_canGet', 'ui_ItemIcon_centerHint_canMerge'))
         texts, proofs = language(keys, source)
         binding.inputs.update(proofs)
         missing = keys - texts.keys()
@@ -264,16 +295,19 @@ def prepare(work, install=False):
         binding.queue.append((Path('merge-view-data.json'), data_guid,
                               (json.dumps(view, ensure_ascii=False, indent=2) + '\n').encode()))
         outputs = write_staged_assets(binding.queue, staged)
-        outputs.update(binding.stage_dynamic_sprites(staged))
+        dynamic = binding.stage_dynamic_sprites(staged)
+        outputs.update(dynamic)
+        outputs, asset_guid_redirects = namespace_staged_asset_guids(staged, outputs,
+            [name for name in outputs if (name in dynamic and not name.endswith('.meta')) or name.endswith('.wav')], SCOPE)
         references = verify_staged_asset_references(staged, outputs, binding.script_sources)
-        for path in (Path(__file__), ROOT / 'assets/reference/item-merge-ui-controls-source-manifest.json',
+        for path in (Path(__file__), ROOT / 'scripts/home_native_assets.py', ROOT / 'assets/reference/item-merge-ui-controls-source-manifest.json',
                      ROOT / 'assets/reference/home-furnace-ui-recovery-source-manifest.json'):
             binding.inputs[path.relative_to(ROOT).as_posix()] = sha(path)
         record = dict(manifest=source.version, inputs=binding.inputs, prefabs=prefabs, references=references,
                       recovery=recovery.proof, resources=binding.proof, native_scripts=binding.script_sources,
                       audio=binding.audio_proof, extra_prefabs=binding.prefab_selections,
                       builtin_sprites=binding.builtin_sprites, staged=staged.relative_to(ROOT).as_posix(),
-                      staged_outputs=outputs, view_source=view_source)
+                      staged_outputs=outputs, view_source=view_source, asset_guid_redirects=asset_guid_redirects)
         if install:
             previous = json.loads(RECEIPT.read_bytes()).get('outputs') if RECEIPT.exists() else None
             record['outputs'] = install_staged_assets(work, staged, outputs, DEST, 'item-merge-ui-native', previous_outputs=previous)
