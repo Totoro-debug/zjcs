@@ -60,7 +60,7 @@ namespace Zjcs.Presentation.Combat
                 using (SHA256 sha = SHA256.Create())
                     hash = BitConverter.ToString(sha.ComputeHash(payload.bytes)).Replace("-", "").ToLowerInvariant();
                 Data data = JsonUtility.FromJson<Data>(payload.text);
-                if (receipt == null || receipt.manifest != "854_156383"
+                if (receipt == null || receipt.manifest != "911_156995"
                     || receipt.output_sha256 != hash || data == null
                     || data.manifest != receipt.manifest || data.units == null)
                     throw new InvalidOperationException("Official battle scene binding hashes differ.");
