@@ -69,7 +69,7 @@ namespace Zjcs.Offline.Progression
 
     public sealed class OfficialMaterialGatheringCatalog
     {
-        public const string ExpectedManifest = "871_156598";
+        public const string ExpectedManifest = "911_156995";
         public const string DefaultResourcePath = "Official/Progression/material-gathering";
         public const string DefaultSourceManifestResourcePath =
             "Official/Progression/material-gathering-source-manifest";
