@@ -2,6 +2,16 @@ using Zjcs.Official.HomeRandomRewardItems;
 
 public static partial class HomePickupRuntimeValidation
 {
+    private static void ClickScenePoint(NativePointer pointer, Vector3 point)
+    {
+        var legacy = Field<object>(home, "input");
+        var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var screen = (Vector2)home.Scene.Camera.WorldToScreenPoint(point);
+        legacy.GetType().GetMethod("PointerDown", flags).Invoke(legacy, new object[] { screen, false });
+        pointer.ClickWorldPoint(home, point);
+        legacy.GetType().GetMethod("PointerUp", flags).Invoke(legacy, new object[] { screen, false });
+    }
+
     private static IEnumerator RunPickupChecks()
     {
         string saveRoot = Path.Combine(Work, "isolated-saves");
@@ -44,7 +54,7 @@ public static partial class HomePickupRuntimeValidation
                 "Ground, weather or fruit-tree preview retains exactly the saved native pickup slots: " + previewId);
             var blocked = Models().Values.First();
             var blockedCollider = blocked.TouchObjects.Select(go => go.GetComponent<Collider>()).First(c => c && c.enabled);
-            pointer.ClickWorldPoint(home, blockedCollider.bounds.center);
+            ClickScenePoint(pointer, blockedCollider.bounds.center);
             Require(JsonUtility.ToJson(home.Session.Save) == saved,
                 "The actual original decoration window blocks scene pickup and does not change the save: " + previewId);
             yield return Capture("pickup-preview-" + previewId + ".png");
@@ -58,22 +68,33 @@ public static partial class HomePickupRuntimeValidation
             // Preserve the original first-hit physics policy when authored touch
             // areas overlap. Select a target whose actual collider is in front.
             Physics.SyncTransforms();
-            var pair = Models().First(value => (value.Value is HomeRandomAnimalRewardItem) == animal
+            var pair = Models().OrderByDescending(value => value.Value.TouchObjects
+                .Select(go => go.GetComponent<Collider>()).Any(c => c && home.Scene.HitTest(c.bounds.center) >= 0))
+                .First(value => (value.Value is HomeRandomAnimalRewardItem) == animal
                 && value.Value.TouchObjects.Select(go => go.GetComponent<Collider>()).Any(c => c && c.enabled
                     && Physics.Raycast(home.Scene.Camera.ScreenPointToRay(home.Scene.Camera.WorldToScreenPoint(c.bounds.center)), out var hit, 1000f)
                     && hit.collider == c));
-            int index = pair.Key;
-            var item = pair.Value;
+            var collider = pair.Value.TouchObjects.Select(go => go.GetComponent<Collider>()).First(c => c && c.enabled);
+            Vector3 clickPoint = collider.bounds.center;
+            home.Scene.Camera.transform.position = home.Scene.Clamp(new Vector3(collider.bounds.center.x, collider.bounds.center.y, home.Scene.Camera.transform.position.z));
+            yield return WaitFrames(2);
+            // Resolve the actual first hit again after camera movement. Original
+            // colliders can overlap at equal depth; the hit object owns the claim.
+            Physics.SyncTransforms();
+            Require(Physics.Raycast(home.Scene.Camera.ScreenPointToRay(home.Scene.Camera.WorldToScreenPoint(clickPoint)), out var actualHit, 1000f),
+                "Focused pickup point has an actual physics hit");
+            var item = actualHit.collider.GetComponentInParent<HomeRandomRewardItem>();
+            Require(item && (item is HomeRandomAnimalRewardItem) == animal, "The actual first hit belongs to the requested native pickup kind");
+            int index = Models().Single(value => value.Value == item).Key;
             var reward = home.Session.RandomRewards.Single(row => row.Slot == index);
             int itemId = reward.ItemId; long amount = reward.Count;
             long before = home.Profile.InventoryCount(itemId);
-            var collider = item.TouchObjects.Select(go => go.GetComponent<Collider>()).First(c => c && c.enabled);
-            home.Scene.Camera.transform.position = home.Scene.Clamp(new Vector3(collider.bounds.center.x, collider.bounds.center.y, home.Scene.Camera.transform.position.z));
-            yield return WaitFrames(2);
             Require(item.GetComponentsInChildren<Renderer>().Any(renderer => renderer.enabled && renderer.bounds.size.sqrMagnitude > 0),
                 "Actual native reward has live renderer geometry: " + itemId);
             yield return Capture(animal ? "pickup-animal-before.png" : "pickup-leaf-before.png");
             int clicks = 0;
+            int furnitureClicks = 0;
+            home.FurnitureClickedForTutorial += _ => furnitureClicks++;
             item.OnClickAction.AddListener(() => clicks++);
             string parent = Path.GetDirectoryName(Field<string>(home.Session, "savePath"));
             string held = Path.Combine(Work, "held-home-profile");
@@ -81,25 +102,29 @@ public static partial class HomePickupRuntimeValidation
             File.WriteAllText(parent, "Owned pickup write-failure fixture");
             try
             {
-                pointer.ClickWorldPoint(home, collider.bounds.center);
-                Require(home.Session.RandomRewards.Single(row => row.Slot == index).ItemId == itemId
+                ClickScenePoint(pointer, clickPoint);
+                Require(clicks == 1 && home.Session.RandomRewards.Single(row => row.Slot == index).ItemId == itemId
                     && home.Profile.InventoryCount(itemId) == before && Models().ContainsKey(index)
                     && !Field<bool>(item, "mIsGetAward"),
                     "A real failed scene claim preserves the saved reward, model and unlocked retry: " + itemId);
             }
             finally { File.Delete(parent); Directory.Move(held, parent); }
-            pointer.ClickWorldPoint(home, collider.bounds.center);
+            ClickScenePoint(pointer, clickPoint);
             yield return WaitFrames(2);
+            Require(furnitureClicks == 0 && !home.Hud.AnyModalOpen,
+                "A real native pickup hit cannot also dispatch the legacy furniture path: " + itemId);
             Require(clicks == 2 && home.Session.RandomRewards.Single(row => row.Slot == index).ItemId == 0
                 && home.Profile.InventoryCount(itemId) == before + amount,
-                "Real scene raycast commits the original reward and transfers its exact quantity: " + itemId);
+                "Real scene raycast commits the original reward and transfers its exact quantity: " + itemId
+                + "; clicks=" + clicks + "; slot=" + home.Session.RandomRewards.Single(row => row.Slot == index).ItemId
+                + "; inventory=" + home.Profile.InventoryCount(itemId) + "; expected=" + (before + amount));
             Require(!Models().ContainsKey(index), "The original host removes its claimed slot before inventory notification");
             if (animal && item)
             {
                 var animation = Field<SkeletonAnimation>(item, "mAnimation");
                 Require(animation.AnimationState.GetCurrent(0).Animation.Name == Field<string>(item, "mDisappear"),
                     "Native animal plays its authored disappearance after the real claim");
-                pointer.ClickWorldPoint(home, collider.bounds.center);
+                ClickScenePoint(pointer, clickPoint);
                 Require(home.Profile.InventoryCount(itemId) == before + amount, "Repeated native hit during disappearance cannot grant twice");
                 yield return new WaitForSeconds(animation.AnimationState.GetCurrent(0).Animation.Duration + .2f);
             }
