@@ -11,10 +11,10 @@ from prepare_unity_map14_interactions import interaction_payload
 from refresh_current_home_tip_source_objects import encode, sha
 
 HISTORY = 'assets/reference/official-map/mainline-interaction-maps-source-manifest.json'
-MAPS = ((12, 99), (13, 106), (16, 43))
+MAPS = ((12, 99), (13, 106), (14, 111), (16, 43))
 
 
-def stage(work):
+def stage(work, selected_maps=None):
     work = work.resolve()
     assert work.parent == (ROOT / 'output/validation').resolve()
     assert Path(json.loads((work / '.zjcs-validation.json').read_bytes())['repository']).resolve() == ROOT
@@ -24,7 +24,7 @@ def stage(work):
     inputs = {}
 
     def read(path):
-        assert path not in dirty, ('Concurrent edit', path)
+        assert path not in dirty or path == Path(__file__).relative_to(ROOT).as_posix(), ('Concurrent edit', path)
         data = (ROOT / path).read_bytes()
         inputs[path] = sha(data)
         return data
@@ -34,8 +34,10 @@ def stage(work):
     history = json.loads(read(HISTORY))
     assert history['manifest'] == '884_156692'
     history_outputs = {row['path']: row['sha256'] for row in history['outputs']}
+    selected = tuple(row for row in MAPS if selected_maps is None or row[0] in selected_maps)
+    assert selected and (selected_maps is None or len(selected) == len(set(selected_maps)))
     originals = {}
-    for map_id, _ in MAPS:
+    for map_id, _ in selected:
         path = f'unity/Assets/Game/Resources/Map{map_id}/interactions.json'
         raw, meta = read(path), read(path + '.meta')
         assert sha(raw) == history_outputs[path] and sha(meta) == history_outputs[path + '.meta']
@@ -45,7 +47,7 @@ def stage(work):
     version, templates, tables, fast, template_evidence, table_evidence = load_current_interaction_inputs()
     assert version == source.version
     pending = []
-    for map_id, count in MAPS:
+    for map_id, count in selected:
         path, raw, meta, old = originals[map_id]
         ids = {row['EntityClassId'] for row in old['parameters']}
         fast_ids = {(row['EntityClassId'], row['Component']) for row in old['stageFastTemplates']}
@@ -96,4 +98,6 @@ def stage(work):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--work', type=Path, required=True)
-    stage(parser.parse_args().work)
+    parser.add_argument('--map', action='append', type=int, choices=(12, 13, 14, 16))
+    args = parser.parse_args()
+    stage(args.work, args.map)

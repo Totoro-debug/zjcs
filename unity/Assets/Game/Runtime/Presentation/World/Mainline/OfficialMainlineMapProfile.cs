@@ -41,7 +41,7 @@ namespace Zjcs.Presentation.World
                     true, 0, 111, 101,
                     visibilityResource: "World/Mainline/Visibility/Map14/visibility",
                     bodiesResource: "World/Mainline/Visibility/Map14/bodies", fogResource: "World/Mainline/Fog/Map14",
-                    interactionResource: "Map14/interactions", interactionManifest: "884_156692",
+                    interactionResource: "Map14/interactions", interactionManifest: "911_156995",
                     requiresMiniMapPrefab: false, localChannelCount: 1,
                     playerViewResource: "Map13/BaseGround/player-view",
                     entityPrefabCatalogResource: "Map14/Native/entity-prefab-catalog", entityPrefabManifest: "871_156598",

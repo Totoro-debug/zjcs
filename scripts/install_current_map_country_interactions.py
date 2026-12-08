@@ -12,15 +12,18 @@ VALIDATION = 'unity/Assets/Game/Editor/MainlineMapModuleValidation.cs'
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
-def install(work, number, result):
+def install(work, number, result, stage_work=None):
     work, result = work.resolve(), result.resolve()
+    stage_work = (stage_work or work).resolve()
     assert work.parent == (ROOT / 'output/validation').resolve()
     assert Path(json.loads((work / '.zjcs-validation.json').read_bytes())['repository']).resolve() == ROOT
+    assert stage_work.parent == (ROOT / 'output/validation').resolve()
+    assert Path(json.loads((stage_work / '.zjcs-validation.json').read_bytes())['repository']).resolve() == ROOT
     assert result.is_relative_to(work) and result.is_dir()
     assert (result / 'passed.txt').is_file() and not (result / 'failed.txt').exists()
     for suffix in ('award', 'refreshed', 'second'):
         assert (result / f'map-{number}-country-material-{suffix}.png').is_file()
-    folder = work / 'mainline-interaction-maps-current-stage'
+    folder = stage_work / 'mainline-interaction-maps-current-stage'
     plan = json.loads((folder / 'plan.json').read_bytes())
     assert plan['manifest'] == '911_156995'
     output = next(row for row in plan['outputs'] if row['mapClassId'] == number)
@@ -66,7 +69,8 @@ def install(work, number, result):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', required=True, type=Path)
-    parser.add_argument('--map', required=True, type=int, choices=(12, 13))
+    parser.add_argument('--map', required=True, type=int, choices=(12, 13, 14))
     parser.add_argument('--result', required=True, type=Path)
+    parser.add_argument('--stage-work', type=Path)
     args = parser.parse_args()
-    install(args.work, args.map, args.result)
+    install(args.work, args.map, args.result, args.stage_work)
