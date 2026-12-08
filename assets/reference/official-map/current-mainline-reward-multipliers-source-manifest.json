@@ -1,0 +1,55 @@
+{
+  "manifest": "911_156995",
+  "source": {
+    "bundle": "defaultpackage_assets_config_luban.bundle",
+    "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+    "path_id": "-5102505721400995906",
+    "origin": "official_cdn",
+    "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+    "manifest": "911_156995",
+    "bundle_size": 2634707,
+    "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+  },
+  "payload_sha256": "930be69350f1d2ac93d93fd2d2356080dae03ee6c7f1f956bb88a767ca1e8150",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "selections": {
+    "monster": {
+      "1": {
+        "selected_values": 351,
+        "source_values": 351
+      },
+      "6": {
+        "selected_values": 29,
+        "source_values": 29
+      },
+      "7": {
+        "selected_values": 29,
+        "source_values": 29
+      }
+    },
+    "exploration": {
+      "1": {
+        "selected_values": 351,
+        "source_values": 351
+      },
+      "6": {
+        "selected_values": 29,
+        "source_values": 29
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/World/Mainline/monster-reward-inputs.json",
+      "sha256": "d742f65bd2c49580cac47cddd4e38b3d684eaa4138c8067d5a101bb0a1776a4e"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/World/Mainline/exploration.json",
+      "sha256": "79749393464ab682f6a5113c644b4ec42207a67c7e54a50441269433a1f0622e"
+    }
+  ],
+  "tool": {
+    "path": "scripts/refresh_current_mainline_reward_multipliers.py",
+    "sha256": "20eacae18bf7598af9f85fb63a19aca259e48123214a4552d5c803923e610ebb"
+  }
+}

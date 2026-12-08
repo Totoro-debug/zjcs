@@ -26,6 +26,8 @@
 
 按地图选择的既有奖励条目按[当前地图奖励来源](../../assets/reference/official-map/current-monster-map-reward-rows-source-manifest.json)维护，不引入尚未使用的地图条目。
 
+既有主线怪物奖励和探索奖励的数量倍率使用[当前倍率来源](../../assets/reference/official-map/current-mainline-reward-multipliers-source-manifest.json)，包括已开放高阶对应的数值。
+
 森之国已使用的共享宝箱网格按[当前原始资源](../../assets/reference/official-map/current-common-chest-geometry-source-manifest.json)绑定，并根据原生顶点通道格式还原颜色；骨骼动画及其他地图实体分别维护来源。
 
 实体位移感知、浅水材质、变换锁定、显隐占地及 NPC 根标记复用[当前原始组件](../../assets/reference/official-map/current-entity-map-views-source-manifest.json)。坐标、地形掩码和占地覆盖直接调用所属原始世界的方法，根标记保持原组件与配置引用；显隐结束解除本次监听。组件迁移不代表所属实体预制体、服务与整图流程已完整接入。
