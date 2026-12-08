@@ -8,6 +8,8 @@
 
 圣兽试炼与双影幻境使用本地战斗和各自官方活动配置。
 
+既有活动数据按[当前官方来源](../../assets/reference/daily-challenges/current-activity-data-source-manifest.json)维护，保留已有活动及关联条目的范围；活动期次字段变化由共用本地期次规则处理。
+
 活动页与排行榜的既有原生图片依赖使用固定官方来源，保留原有 GUID、加载入口和序列化格式；来源分别见[活动页图片](../../assets/reference/daily-challenges/current-activity-images-source-manifest.json)与[排行榜图片](../../assets/reference/daily-challenges/current-rank-images-source-manifest.json)。此绑定仅覆盖图片，不表示页面控制逻辑和完整玩法已迁移。
 
 活动的[队伍](../../assets/reference/daily-challenges/current-activity-team-images-source-manifest.json)、[血条](../../assets/reference/daily-challenges/current-activity-health-images-source-manifest.json)、[选择器](../../assets/reference/daily-challenges/current-activity-selector-images-source-manifest.json)、[倒计时](../../assets/reference/daily-challenges/current-activity-countdown-images-source-manifest.json)及[结算操作](../../assets/reference/daily-challenges/current-battle-result-actions-images-source-manifest.json)图片依赖沿用相同替换约定。

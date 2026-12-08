@@ -84,7 +84,7 @@ namespace Zjcs.Offline.Progression
     public sealed partial class OfficialDailyChallengeCatalog
     {
         public const string ResourcePath = "DailyChallenges/daily-challenges";
-        public const string ExpectedManifest = "871_156598";
+        public const string ExpectedManifest = "911_156995";
         public const int FunnyBossActivityId = 217;
         private readonly OfficialDailyChallengeData data;
 
