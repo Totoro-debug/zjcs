@@ -104,6 +104,7 @@ public static class CookingUIControlsValidation
                 foreach (var sprite in AssetDatabase.LoadAllAssetsAtPath(asset).OfType<Sprite>())
                     Require(sprite.texture && sprite.texture.width > 0 && sprite.rect.width > 0,
                         "Original cooking sprite texture and geometry import: " + asset);
+            CookingViewServicesValidation.Check(assets, cooking, Require, work);
             File.WriteAllText(Path.Combine(work, "result.json"), "{\"success\":true,\"checks\":" + checks + "}");
             Debug.Log("COOKING_UI_CONTROLS_PASSED: " + checks);
             EditorApplication.Exit(0);

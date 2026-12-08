@@ -12,6 +12,8 @@ Assert-HomeValidationProject -Repository $repository -Project $project
 if(@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'"|Where-Object {$_.CommandLine -and $_.CommandLine.Replace('\','/').Contains($project.Replace('\','/'))}).Count){throw 'Do not stage into a running source project.'}
 & $Python (Join-Path $PSScriptRoot 'prepare_cooking_ui_controls.py') --check
 if($LASTEXITCODE -ne 0){throw 'Original cooking controller provenance differs.'}
+& $Python (Join-Path $PSScriptRoot 'prepare_cooking_view_services.py') --check
+if($LASTEXITCODE -ne 0){throw 'Original cooking service contracts differ.'}
 $native=[IO.Path]::GetFullPath($NativeWork)
 $record=Get-Content -LiteralPath (Join-Path $native 'source-manifest.json') -Raw|ConvertFrom-Json
 $validationRoot=[IO.Path]::GetFullPath((Join-Path $repository 'output/validation'))
@@ -37,6 +39,14 @@ foreach($relative in $paths){
     if((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected){throw ('Cooking control staging differs: '+$relative)}
     $proof[$relative]=$expected
 }
+foreach($relative in @('Offline/ProfessionUI/OfflineNativeInventoryView.cs','Offline/ProfessionUI/OfflineNativeInventoryView.cs.meta',
+    'Offline/Cooking/OfflineCookingService.cs','Offline/Cooking/OfflineCookingService.cs.meta')){
+    $key='unity/Assets/Game/Runtime/'+$relative;$source=Join-Path $repository $key;$target=Join-Path $project ('Assets/Game/Runtime/'+$relative)
+    Copy-Item -LiteralPath $source -Destination $target -Force
+    $expected=(Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
+    if((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected){throw ('Shared cooking inventory stage differs: '+$relative)}
+    $proof[$key]=$expected
+}
 $staged=Join-Path $repository $record.staged
 foreach($entry in $record.staged_outputs.PSObject.Properties){
     $source=Join-Path $staged $entry.Name;$target=Join-Path (Join-Path $project 'Assets/Game/Resources/Cooking/Native') $entry.Name
@@ -50,8 +60,10 @@ $fixture=Join-Path $project 'Assets/Editor/CookingUIControlsValidation'
 [void](New-Item -ItemType Directory -Path $fixture -Force)
 $sourceFixture=Join-Path $PSScriptRoot 'fixtures/cooking_ui_controls_validation.cs'
 Copy-Item -LiteralPath $sourceFixture -Destination (Join-Path $fixture 'CookingUIControlsValidation.cs') -Force
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/cooking_view_services_validation.cs') -Destination (Join-Path $fixture 'CookingViewServicesValidation.cs') -Force
+$proof['scripts/fixtures/cooking_view_services_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/cooking_view_services_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $proof['scripts/fixtures/cooking_ui_controls_validation.cs']=(Get-FileHash -LiteralPath $sourceFixture -Algorithm SHA256).Hash.ToLowerInvariant()
-@{name='CookingUIControlsValidation';includePlatforms=@('Editor');references=@('Zjcs.Official.CookingUI','Zjcs.Official.ProfessionUI','Zjcs.Official.WorldUI','Zjcs.Official.HomeCountControlsUI','Zjcs.Offline.CookingUI','Zjcs.Offline.Cooking','Zjcs.Offline.ItemMergeUI','Zjcs.Offline.ProfessionUI','Unity.ugui','Unity.TextMeshPro')}|ConvertTo-Json|Set-Content (Join-Path $fixture 'CookingUIControlsValidation.asmdef') -Encoding utf8
+@{name='CookingUIControlsValidation';includePlatforms=@('Editor');references=@('Zjcs.Offline.CharacterCreation','Zjcs.Offline.State','Zjcs.Offline.Progression','Zjcs.Official.ItemMergeUI','Zjcs.Official.TreasurePanelData','Zjcs.Official.CookingUI','Zjcs.Official.ProfessionUI','Zjcs.Official.WorldUI','Zjcs.Official.HomeCountControlsUI','Zjcs.Offline.CookingUI','Zjcs.Offline.Cooking','Zjcs.Offline.ItemMergeUI','Zjcs.Offline.ProfessionUI','Unity.ugui','Unity.TextMeshPro')}|ConvertTo-Json|Set-Content (Join-Path $fixture 'CookingUIControlsValidation.asmdef') -Encoding utf8
 $proof|ConvertTo-Json|Set-Content (Join-Path $work 'staged-source.json') -Encoding utf8
 $names=@('ZJCS_COOKING_UI_PROJECT','ZJCS_COOKING_UI_OUTPUT','ZJCS_BATTLE_INPUT_AUTOMATION');$prior=@{}
 foreach($name in $names){$prior[$name]=[Environment]::GetEnvironmentVariable($name)}

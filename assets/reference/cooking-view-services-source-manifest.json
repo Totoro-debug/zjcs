@@ -1,0 +1,67 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/CookingPanel.cs": "305db561c5b9de1d2a93ad5d22fec1df5e1fdbc8ff90f48778f12bc6a93057bf",
+    ".tools/source-packages/current/official-code/client-source/CookingNewMarkManager.cs": "6ead4de101095f14696e2c972dd696bd803785908e506d225604d9927eb7359a",
+    ".tools/source-packages/current/official-code/common-source/ItemComparerBase.cs": "7dce0e79a3d6aecea20f56c7c323d9c609213ba482f76202f667a971d48080c0",
+    ".tools/source-packages/current/official-code/common-source/Common/CookingInfo.cs": "2e28ee944723a00a9d2313bf788df155708a7a20bb63439f4065b07f8e50c305",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "assets/reference/cooking-query-rules-source-manifest.json": "4257cd2d86ff7a51afdff1f3911fb67d4e36787359d77bbf56c5f217c67ab517",
+    "assets/reference/cooking-ui-controls-source-manifest.json": "8e5a0259b23f074615a49c7e07b4648c0c6557e514e5e24ae49e5ae551ebdbbf",
+    "assets/reference/item-merge-ui-controls-source-manifest.json": "fa72548012f775af0c10bec101cddd0fdd4bfd53f0e6182bfe99f88a95f55b7a",
+    "assets/reference/item-merge-view-services-source-manifest.json": "30684f92eea042c64c70de5913a91b6177d046d579fbf15dad9cd64c4c274d0d"
+  },
+  "methods": {
+    "client-source/CookingPanel.cs": {
+      "public void RefreshContent()": "274857840bfc6ff7559572e1d8229681d523439c8441a0100814482f3b7d9139",
+      "private void OnBtnClick()": "6fba412f6bd7c68ceba07bdde877a1082dcce3cbfd7f583f932407bf7e7b5225",
+      "private bool HandleReward(": "0bbec30625e586285175de5fbc2e687d9e6d8b85e26762c201a9d10cede82aa2",
+      "protected override void OnDisable()": "aaf63ef7a50e49e6ed68c24d41f621cce5ba70a10d7694b678a34393998549b9"
+    },
+    "client-source/CookingNewMarkManager.cs": {
+      "private void PlayerUpdateHandler()": "95b039703f790c53dc0c8c95160a22d5107468e22966c9bb3a6ea7f1cd665a93",
+      "private void MainPlayer_OnItemCountUpdate(": "54c20c9be989d07db03016a09e3909352d933e99eefcb4647421c60609486706",
+      "void ICookingNewMarkManager.RemoveNewMark(": "0645c51a237e352c12a6dbea11c95d2fe4d7356117690a3b4306dd777c695f30",
+      "bool ICookingNewMarkManager.IsNew(": "4dd8f0ef58ecf2726883444db91c0220c2ef563ef58ba0d278051599e5b53dd4"
+    },
+    "common-source/ItemComparerBase.cs": {
+      "public virtual int DefaultComparer(PlayerItemDataWrap": "9fa0d9c617fd1134dea99f2ae31ea348b368e3eec4b250a91dd0819eba030713",
+      "protected int Comparer(PlayerItemDataWrap": "2cd3974e603f5ce935817d53f52f64ea8def588dd13f1dc905e5cd97ea3dc822"
+    },
+    "common-source/Common/CookingInfo.cs": {
+      "public bool CanMake(Player player)": "908631f3c3e6523bbf527339dec1ebf62c9f0eb2b59e6227e1102f5d019bef66",
+      "public bool CanMake()": "537138e080101cec255e525162598e61e829da258ced2834869148bf71e8226f"
+    }
+  },
+  "runtime_bindings": {
+    "scripts/prepare_cooking_view_services.py": "3d05b5dc1a38bc4373fe8a67d8361825ecff0b13ceb9c2dad4c612986aa2c3c4",
+    "scripts/test_cooking_ui_controls.ps1": "d13cca48753a55c3fb02251fe84ebd924b83406beb5cc6e9fc7ef1397dd09862",
+    "scripts/fixtures/cooking_ui_controls_validation.cs": "b5c758e42fa956e9074529172d97b0b75a9513b3e3f8e8c758d7f424bf6becf9",
+    "scripts/fixtures/cooking_view_services_validation.cs": "c2e6dab7fb306e1c220fb2390090245f223e22f21532ee7edfba50cfab23fa0c",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingAssets.cs": "bb64ab485beec6b4a0ced5a988414c6c77c3d89473dfa267291c94e9f222b17d",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingAssets.cs.meta": "c386e22053ab998050884686731c41b86fec0b513ae01eac9ce179f08cecccf6",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingPageView.cs": "300c544aa0c62cbf39a92a203a840f585d52987cfd3baf62b989b4395b5f6fd9",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingPageView.cs.meta": "a7cd2c824b87128ee1564950bdce4b102008e02b7a7db96b750c62fb17cca54c",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingPlayerView.cs": "132cce32f52c0c4f2ee157cf3fef359cd826955b1e289c8134c38a798146ccf5",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingPlayerView.cs.meta": "5e9134fb348f2ba7084eb82fc52b1c35342a37fcfbbca66cc21a5273e91a521d",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingViewServices.cs": "3933cadf17348203b37ba5f2de20d8c35610972bc7d209acc1adc6904fea2c90",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingViewServices.cs.meta": "4d83691cb0e62287a09b8308c7c09a633f6c05a28a7227721de9b19be3863cf9",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/Zjcs.Offline.CookingUI.asmdef": "4340579289424dd97f7c24bc3142079d1e080fed80749f92b0b0b7d79b5ebb0e",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/Zjcs.Offline.CookingUI.asmdef.meta": "6b3c9ce9355c8740ddde0df4260a7f20913f02d713750dd4b3724edc7afb0e00",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineNativeInventoryView.cs": "5c3ab4fd07840df3ef58470acd24512cfad6baa577fe58fbed09aa369d48a6f8",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineNativeInventoryView.cs.meta": "bc854d7824ca6d7b1930ddcc142943bf944c87104217a6afc898b5b3381b04db",
+    "unity/Assets/Game/Runtime/Offline/Cooking/OfflineCookingService.cs": "6e28b2ee7739410dea79af6ab30bc86593c4a92a2ba694c502ef0a0b1d321cb1",
+    "unity/Assets/Game/Runtime/Offline/Cooking/OfflineCookingService.cs.meta": "3cb52bce0ec4a0b40ac027bc0ecc921bdf35f2629f913f6451f7bac3a9a42c94"
+  },
+  "adaptations": [
+    "The role owns actual inventory wrappers and transient new marks across native page service lifetimes; it must also own formula learning from other windows.",
+    "CookingPanel uses the original default record comparer, with type, record quality and record ID descending.",
+    "Original recipe CanMake checks the Always condition and material capacity; unlock qualification remains a separate query.",
+    "Committed local cooking updates original material IDs then output before source-specific award presentation and asynchronous request completion.",
+    "Native page injection occurs while inactive, including pooled loop rows; the application must supply actual item detail, description, sound and window owners."
+  ],
+  "scope": "Native cooking service and inactive page binding modules; full native page interaction and the complete furnace building remain separate."
+}

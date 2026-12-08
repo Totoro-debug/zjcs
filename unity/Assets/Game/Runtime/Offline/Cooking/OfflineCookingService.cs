@@ -98,8 +98,9 @@ namespace Zjcs.Offline.Cooking
             }
             formulas.Sort((left, right) =>
             {
-                int quality = GetItem(left.ItemId).quality.CompareTo(GetItem(right.ItemId).quality);
-                return quality != 0 ? quality : left.ItemId.CompareTo(right.ItemId);
+                // CookingPanel uses ItemComparer.DefaultComparer for formula records.
+                int quality = GetItem(right.ItemId).quality.CompareTo(GetItem(left.ItemId).quality);
+                return quality != 0 ? quality : right.ItemId.CompareTo(left.ItemId);
             });
 
             var recipes = new List<CookingEntry>();
