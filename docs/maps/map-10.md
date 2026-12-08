@@ -6,6 +6,8 @@
 
 共用地图迁移及活动保存规则见[世界地图](world-map.md)，开放范围见[离线政策](../common/offline-access.md)。
 
+既有宝箱网格复用[当前官方共享资源](../../assets/reference/official-map/current-map10-shared-chest-geometry-source-manifest.json)，保持原有网格格式、贴图引用和资源身份。
+
 既有背景音乐、对白与演出音效按[当前音频来源](../../assets/reference/official-map/current-map10-audio-source-manifest.json)接入 `911_156995`，保留各文件现有 WAV 或 Ogg 格式、GUID 与路径，只处理已使用的音频范围。
 
 岛内剧情及配套引导的原始图、对白、选项、固定奖励和客户端导出的服务端节点记录按[当前剧情来源](../../assets/reference/official-map/current-map10-story-source-manifest.json)核对。来源数据与运行适配分开保存；取得完整输入不代表旧有手写流程已完成迁移。`ChickChat2` 的原始对白节点在当前对白表中没有对应记录，保留原图及缺口，不补写对白。
