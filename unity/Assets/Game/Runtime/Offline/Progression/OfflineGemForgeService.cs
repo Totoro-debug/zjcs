@@ -405,13 +405,13 @@ namespace Zjcs.Offline.Equipment
             if (rules == null || manifest == null)
                 throw new InvalidOperationException("Pinned gem forge rules are not installed in Resources.");
             OfflineGemForgeSourceManifest source = JsonUtility.FromJson<OfflineGemForgeSourceManifest>(manifest.text);
-            if (source == null || source.manifest != "854_156383" || source.output == null
+            if (source == null || source.manifest != "911_156995" || source.output == null
                 || source.output.path != "Assets/Game/Resources/Equipment/gem-forge-rules.json"
                 || source.output.bytes != rules.bytes.Length
                 || !string.Equals(Hash(rules.bytes), source.output.sha256, StringComparison.Ordinal))
                 throw new InvalidOperationException("Pinned gem forge rules failed source manifest validation.");
             OfflineGemForgeRules parsed = JsonUtility.FromJson<OfflineGemForgeRules>(rules.text);
-            if (parsed == null || parsed.manifest != "854_156383" || parsed.gem_merge == null
+            if (parsed == null || parsed.manifest != "911_156995" || parsed.gem_merge == null
                 || parsed.gem_merge_stories == null || parsed.gem_merge_stories.Length != 3)
                 throw new InvalidOperationException("Pinned gem forge rules are invalid.");
             return parsed;
