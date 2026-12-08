@@ -69,6 +69,8 @@ def install(work, result, reward_result):
     candidate_files = [MONSTER, SETTLEMENT, MAP_AWARD, BAG, SPRITE_MAP, CATALOG, QUERY]
     changes = {path: (tested / Path(path).relative_to('unity')).read_bytes() for path in candidate_files}
     changes[SETTLEMENT] = changes[SETTLEMENT].replace(b'\r\n', b'\n')
+    changes[SPRITE_MAP] = changes[SPRITE_MAP].replace(b'\r\n', b'\n')
+    changes[CATALOG] = changes[CATALOG].replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
     old_catalog = (ROOT / CATALOG).read_bytes().decode('utf-8').replace('\r\n', '\n')
     new_catalog = changes[CATALOG].decode('utf-8').replace('\r\n', '\n')
     assert old_catalog.split('  sprites:\n', 1)[0] == new_catalog.split('  sprites:\n', 1)[0]
@@ -87,6 +89,8 @@ def install(work, result, reward_result):
                 assert not (ROOT / target).exists()
                 content = (tested / Path(target).relative_to('unity')).read_bytes()
                 assert sha(content) == row[field]
+                if suffix == '.meta':
+                    content = content.replace(b'\r\n', b'\n')
                 replacements[target] = content
             installed_native.append((kind, path, row))
     assert len(installed_native) == 18
@@ -119,7 +123,7 @@ def install(work, result, reward_result):
             output['sha256_lf'] = sha(changes[path].replace(b'\r\n', b'\n'))
     resources = {}
     for kind, path, row in installed_native:
-        native_row = dict(row, path=path)
+        native_row = dict(row, path=path, meta_sha256=sha(replacements[path + '.meta']))
         if kind == 'sprites':
             native_row['expected'] = dict(row['expected'], path=path)
         entry = {'path': str(Path(path).relative_to('unity')).replace('\\', '/'), 'native': native_row}
@@ -138,8 +142,10 @@ def install(work, result, reward_result):
                                          'sha256_lf': sha(content.replace(b'\r\n', b'\n'))})
     inv_proof['additional_native_source'] = RECEIPT
     replacements[INVENTORY_PROOF] = json_bytes(inv_proof, originals[INVENTORY_PROOF])
-    outputs = [{'path': path, 'sha256': sha(raw)} for path, raw in sorted(changes.items())]
-    outputs += [{'path': path, 'sha256': sha(replacements[path])} for _, path, _ in installed_native]
+    outputs = [{'path': path, 'sha256': sha(raw), 'sha256_lf': sha(raw.replace(b'\r\n', b'\n'))}
+               for path, raw in sorted(changes.items())]
+    outputs += [{'path': path, 'sha256': sha(replacements[path]),
+                 'sha256_lf': sha(replacements[path].replace(b'\r\n', b'\n'))} for _, path, _ in installed_native]
     receipt = {'manifest': '911_156995', 'apk_sha256': candidate['apk_sha256'],
                'reward_tables': candidate['inputs'], 'item_table': source_items,
                'rule_ids': candidate['rule_ids'], 'added_rule_rows': candidate['added_rows'],
