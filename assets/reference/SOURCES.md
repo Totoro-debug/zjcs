@@ -460,3 +460,5 @@
 [地图 15/16 既有玩家视图](official-map/current-map15-map16-player-views-source-manifest.json)完整描述对应当前公共玩家和世界相机预制体；模型、排序、投影、适配及跟随参数一致时保留原载荷与元数据，分别记录当前对象及解码来源。
 
 [鲸背岛既有地面与小地图目录](official-map/current-map16-ground-source-manifest.json)逐项对应完整原生层级与当前区域地址，仅投影当前瓦片调色板的颜色变化；其余原生字段及外部引用不变，依赖保留各自的当前来源凭据，沿用原有 GUID。
+
+[地图 10 至 14 既有小地图区域目录](official-map/current-minimap-region-catalogs-source-manifest.json)沿当前官方区域表、资源清单和已接入预制体的当前来源维护，保留区域顺序、对象引用、目录载荷及元数据。
