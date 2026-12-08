@@ -1,0 +1,89 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/CookingExtraInfoRecovery.cs": "a91a947360bfaa251e9e44516294ae28262eb74505bc8a96abddaecfebf83cba",
+    ".tools/source-packages/current/official-code/common-source/Common/CookingExtraInfoBuff.cs": "2a555f70cc36a306afe0fa98565d06ba851fda16e046d2a158bf7461cae3985b",
+    ".tools/source-packages/current/official-code/common-source/Common/CookingExtraInfoProp.cs": "3aae207b45a237b206d5d614c3b0372028403dff10645dbb028b9ed14a70580f",
+    ".tools/source-packages/current/official-code/common-source/Common/CookingPropEffectFullInfo.cs": "a59bc0ed9586cae18363156140751bda6b4ec59577228fb6b71c0f8502ea966f",
+    ".tools/source-packages/current/official-code/common-source/Common/CookingPropEffectFullInfoParser.cs": "5d184217dc8e1a4d994c8c391aa96c706aef161861df368dc06d4681dcf05a3c",
+    ".tools/source-packages/current/official-code/common-source/Common/StatusEffectInfo.cs": "c6f5f3dcb2aea2c06de59c8be67d6b2c9243a26dd8f1b7452e03adbb3e444853",
+    ".tools/source-packages/current/official-code/common-source/Common/StatusEffectScopeInfoParser.cs": "297bb576eae6530580592dee7b33735460a8c5e4ef9ab79be7a35a0e10048541",
+    ".tools/source-packages/current/official-code/common-source/Common/EnumExt.cs": "18d5c4c77471eaaebc8847307295026e4c15162ae50f0c32468cfe4a941ef680",
+    ".tools/source-packages/current/official-code/common-source/Common/PropEnumerationExtensions.cs": "83570ea8fa5a4861c84a9df8e3da0e161173dd679ac64f54556f57aa777029b4",
+    ".tools/source-packages/current/official-code/common-source/Common/IPropVisitor.cs": "7d2fbea5aae24b66a819ad45e5aa883378e4c5184c9d214bacb80e01ec707f3e",
+    ".tools/source-packages/current/official-code/common-source/Common/BattleFormulaHandler.cs": "d11aec3402d1a63369e009c0344083e83ca608f85a8931541d8c7e824ec2b8bd",
+    ".tools/source-packages/current/official-code/common-source/Common/Formula.cs": "3c91df3a23dd30e2646fe608317d595f648282156a28aeafbac9095c221fa5a1",
+    ".tools/source-packages/current/official-code/common-source/Common/LanguageUtils.cs": "9247a48d4b6bc6616ca676576ffdc7898e4c74b44aace89fb36f000a910d24b3",
+    ".tools/source-packages/current/official-code/common-source/Common/PropType.cs": "265a81dbeab87b90e3a1c1423884610ed43ea9b535e488e20de0e0c41f9831b0",
+    ".tools/source-packages/current/official-code/common-source/Common/StatusEffectActivateModeType.cs": "2560a05efa56489c879ce34fda68aa888e404c9fc6bb307397817026a25b7a4a",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_cooking_effect_rules.py": "4c097b07292de3b85dad207c3288c89666ca315104aa43bfb68300bda96c5011"
+  },
+  "methods": {
+    "CookingExtraInfoRecovery.cs": {
+      "public override string GetCookingExtraInfoDesc(": "485cda1f804b22fcb3d379c0f02722f2d92870e54af56090f19e9be5cf89cbb5"
+    },
+    "CookingExtraInfoBuff.cs": {
+      "public override string GetCookingExtraInfoDesc(": "374bfa40b527881d866798193bb35a7d60cec20b3eb0977f5f9026744b69d7b3"
+    },
+    "CookingExtraInfoProp.cs": {
+      "public override string GetCookingExtraInfoDesc(": "1e05baa83424386fe54d521a6c4fa21bf39ca9108d896ec19b8fde2712ae96b9"
+    },
+    "CookingPropEffectFullInfo.cs": {
+      "public long GetEffectCount(": "1688d774bfc614dd2b0bc66c2431fd72da8e1978c19ad21deb4fa86d911e47f0",
+      "public bool InRange(": "b541e6bdc5e8db76adcc1f5bb2db13ca4ba0130f3f22dfac42cdeeaf04aa0011"
+    },
+    "CookingPropEffectFullInfoParser.cs": {
+      "protected override void PostParse(": "7c0602b96a9781964435e2961dd8c38e1cdcc4e91472c327a30458ebcf985451"
+    },
+    "StatusEffectInfo.cs": {
+      "public List<int> GetVaildShowScopes(": "b754e6cf855faaf94d6fe9cbc9b69f9e01f7d7a40c165c2d5a6e6f4f6a6b47f0"
+    },
+    "StatusEffectScopeInfoParser.cs": {
+      "public bool IsLimit(": "116da1a5a72d468baa0d716f888b5d2b11f938684dc3508a91ab6fe0150f4e16"
+    },
+    "EnumExt.cs": {
+      "public static PropType ToBasePropType(": "6dcceebd54e596db408c9b29ad4b48e9dc4519df72b9ad02e16c61ebeebd1758"
+    },
+    "PropEnumerationExtensions.cs": {
+      "public static void VisitProps<TVisitor>(": "3df18fa50fa0999be64bd5ac7c3d4f9a4343281fb632a89af01c5bb7e32fe521"
+    },
+    "IPropVisitor.cs": {
+      "public interface IPropVisitor": "60e5997a910885faaf1d41e132f332449e621c344c005d61b377c92126317004"
+    },
+    "BattleFormulaHandler.cs": {
+      "public void CalcCookingPropValue(": "73e47883d85e7856fc0c2ec60bd62b58501e5978c9bdc43d729e00837ee79bb0",
+      "public void MergePropsInPlace(Dictionary<PropType, long> dest, (PropType, long) add)": "1fef848ad192cc7523039c4a6c7696b68d9cac162675a5859d4d178acd2e2774",
+      "public void MergePropsInPlace(Dictionary<PropType, long> dest, IReadOnlyDictionary<PropType, long> add)": "8c8a9b5ac424b98c3f9075915a264b13e81d1eb0f1aac8bbf4c4662afc8b3057",
+      "public Dictionary<PropType, long> CalcSkillProps(GroupLevelPropCfg propCfg, int rank, int level, SubRank subRank)": "cbd130b18f7a44f666ad86e146d59cd87a12bced3187256126cca3d4f8be08df",
+      "public Dictionary<PropType, long> CalcSkillProps(int rankPropId": "15e62b369c430e607f69f6583149af1f773c26256f48bc6b015773da01d09d99",
+      "private void CalcSkillProps(int rankPropId": "a9c0bbced8f481f71fa3cf8c6a86dd132d9b6ad48aa0a646c4af9c563dcea2ee",
+      "public void ScaleSrcProps(": "31a36805dd627188ddcc3f479af19b500bd98301aa7027af266d724904eb7638",
+      "public long GetRawProp(Dictionary<PropType, long> props, PropType type)": "b607acf1322af78118e63940a491fa781e64ab30d2cff1c9ea2256cbf3f6f890",
+      "public Dictionary<PropType, long> CalcAllCookingProps(": "a40bf2eae00f457ab489f2ec32e220193b16ec28580f93c8114bdd946989b677",
+      "public void CalcCookingProps(": "01d4a8712966be3ee1c492a1cf0ae5896e7a09f5553478859fdc2c28fef079cc",
+      "private readonly struct MergePropsVisitor": "069b65ee982b5fcd5ce40f935966c5d325706aca3a7fff95fee1fecc17342244"
+    },
+    "Formula.cs": {
+      "public static float Int2Float(": "b14384eb84a9802215b389b2de27c9f145d0d119e1405fb099747c06c3d481aa",
+      "public static double Long2Double(": "b19897865bcf3fcc39fd4005f0ee7be9362274a4b52f1b36681773b98227b387"
+    },
+    "LanguageUtils.cs": {
+      "public static void SetCookingFormulaDesc(": "eb5bbf05b75f67d25f2cea1d566d05dc2b7f53929fc7f3cbbc0c813edbf4024e",
+      "public static string GetPropTypeNameKey(": "0641c6321edf5051fe1b5aede25edb5a742efd92be0b0c76d32b9a449dd8cbd5",
+      "public static string GetStatusEffectScopeNameKey(": "5bd6414784f949df629aebf64aae57c7a7eb67db6b6a62df1d0f83c13ad37fb3"
+    }
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/Cooking/OfficialCookingEffects.cs": "072422e73171cba7bb910abf0c49cd42b14037f21ae4a118beaf3055eded8104",
+    "unity/Assets/Game/Runtime/Official/Cooking/OfficialCookingEffects.cs.meta": "e9c124d8f340c6314eedec3054d61f21d3769ce4322b20c7baf41474d4ca1c57"
+  },
+  "adaptations": [
+    "Numeric property identities replace the original enum; the original base-property mapping is retained.",
+    "Current property/parser/player/localization owners are explicit callbacks; original descriptions retain grouping, punctuation, signs and float formatting.",
+    "Permanent-property accumulation retains zero entries and original unchecked long arithmetic.",
+    "Tier initialization retains source sorting and reverse end-count construction; scope descriptions always include their first configured scope."
+  ]
+}

@@ -67,43 +67,12 @@ namespace Zjcs.Offline.Progression
         private void CalculateCooking(OfflinePlayerProgress player, OfflineCharacterPropertyProgress state,
             Dictionary<int, long> result)
         {
+            OfflineCookingEffectCatalog effects = null;
             foreach (OfflineCookingUse use in state.CookingUses)
             {
-                if (use == null || use.UseTimes <= 0) continue;
-                Dictionary<string, object> cooking = catalog.Find("cooking", use.CookingId, "Id");
-                Dictionary<string, object> item = catalog.Find("item", use.CookingId);
-                if (cooking == null || item == null || !cooking.TryGetValue("EffectInfos", out object rawEffects)
-                    || !(rawEffects is Dictionary<string, object> effects)) continue;
-                foreach (object rawEffect in effects.Values)
-                {
-                    if (!(rawEffect is Dictionary<string, object> effect)
-                        || !string.Equals(Text(effect, "_type"), "CookingExtraInfoProp", StringComparison.Ordinal))
-                        continue;
-                    int propId = Integer(effect, "PropId");
-                    int rank = Math.Max(1, Integer(item, "Rank"));
-                    int[] propTypes = Integers(effect, "PropTypes");
-                    IReadOnlyDictionary<int, long> baseProps = catalog.GetLevelProps(propId, rank);
-                    foreach (int propType in propTypes)
-                    {
-                        if (!baseProps.TryGetValue(propType, out long baseValue)) continue;
-                        long total = 0;
-                        foreach (Dictionary<string, object> tier in catalog.Rows("cooking_prop_effect_full")
-                                     .Where(row => Integer(row, "CookingId") == use.CookingId)
-                                     .OrderBy(row => Integer(row, "StartCount")))
-                        {
-                            long start = Long(tier, "StartCount");
-                            long end = Long(tier, "EndCount");
-                            if (use.UseTimes < start) break;
-                            long count = end > 0 && use.UseTimes > end
-                                ? end - start + 1 : use.UseTimes - start + 1;
-                            if (count <= 0) break;
-                            int efficiency = Integer(tier, "Efficiency");
-                            long perUse = (long)((float)baseValue * (efficiency / 10000f));
-                            total = checked(total + checked(perUse * count));
-                        }
-                        Add(result, propType, total);
-                    }
-                }
+                if (use == null) continue;
+                if (effects == null) effects = OfflineCookingEffectCatalog.LoadDefault();
+                effects.TryAccumulatePermanent(use.CookingId, use.UseTimes, result);
             }
         }
 

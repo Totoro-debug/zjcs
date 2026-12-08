@@ -30,7 +30,8 @@ def prepare(check=False):
     inputs = source.verify_code_files([code / path for path in signatures])
     methods = {path: {signature: hashlib.sha256(original_method((code / path).read_text('utf-8-sig'), signature).encode()).hexdigest()
         for signature in wanted} for path, wanted in signatures.items()}
-    for name in ('cooking-query-rules', 'cooking-ui-controls', 'item-merge-ui-controls', 'item-merge-view-services'):
+    for name in ('cooking-query-rules', 'cooking-ui-controls', 'item-merge-ui-controls', 'item-merge-view-services',
+                 'cooking-effect-rules', 'current-cooking-effect-data'):
         proof = ROOT / ('assets/reference/' + name + '-source-manifest.json')
         if json.loads(proof.read_bytes())['manifest'] != source.version:
             raise ValueError('Bind the pinned cooking dependency: ' + name)
@@ -47,6 +48,7 @@ def prepare(check=False):
             'The role owns actual inventory wrappers and transient new marks across native page service lifetimes; it must also own formula learning from other windows.',
             'CookingPanel uses the original default record comparer, with type, record quality and record ID descending.',
             'Original recipe CanMake checks the Always condition and material capacity; unlock qualification remains a separate query.',
+            'Original cooking descriptions share the current effect data, skill-property calculator and permanent-property formula; the role supplies scope qualification.',
             'Committed local cooking updates original material IDs then output before source-specific award presentation and asynchronous request completion.',
             'Native page injection occurs while inactive, including pooled loop rows; the application must supply actual item detail, description, sound and window owners.'
         ], scope='Native cooking service and inactive page binding modules; full native page interaction and the complete furnace building remain separate.')
