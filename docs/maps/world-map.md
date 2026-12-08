@@ -18,6 +18,8 @@
 
 山之国、泽之国和龙之国的既有区域标签、网格、探索进度及显示配置按[当前区域数据来源](../../assets/reference/official-map/current-mainline-region-label-data-source-manifest.json)维护，沿用各地图已有区域及文本。
 
+主线探索已有的令牌、实体组、限制、条件、随机奖励、物品和等级等表项及共享设置按[当前选表来源](../../assets/reference/official-map/current-world-exploration-table-projections-source-manifest.json)维护；其余探索依赖分别维护来源。
+
 森之国已使用的共享宝箱网格按[当前原始资源](../../assets/reference/official-map/current-common-chest-geometry-source-manifest.json)绑定，并根据原生顶点通道格式还原颜色；骨骼动画及其他地图实体分别维护来源。
 
 实体位移感知、浅水材质、变换锁定、显隐占地及 NPC 根标记复用[当前原始组件](../../assets/reference/official-map/current-entity-map-views-source-manifest.json)。坐标、地形掩码和占地覆盖直接调用所属原始世界的方法，根标记保持原组件与配置引用；显隐结束解除本次监听。组件迁移不代表所属实体预制体、服务与整图流程已完整接入。
