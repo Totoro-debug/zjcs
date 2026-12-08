@@ -35,6 +35,7 @@ COMMON_COMBAT_RESOURCES = (
     'SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/Move/19810/19810.prefab',
     'SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/16020/16020.prefab',
     'SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/16020/16021.prefab',
+    'SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/16020/16022.prefab',
 )
 
 
@@ -44,6 +45,20 @@ def copy_current(source, target):
         return
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(source, target)
+
+
+def resolved_package_caches(project):
+    # A fresh validation project has not run Package Manager yet. Only borrow
+    # GUID identities from the exact registry versions in its copied lockfile.
+    lock = json.loads((project / 'Packages/packages-lock.json').read_bytes())
+    for name, entry in lock['dependencies'].items():
+        if entry.get('source') != 'registry':
+            continue
+        for cache in (project / 'Library/PackageCache', ROOT / 'unity/Library/PackageCache'):
+            folder = cache / (name + '@' + entry['version'])
+            if folder.is_dir():
+                yield folder
+                break
 
 
 def stage_story_graph(project):
@@ -115,7 +130,7 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
         path = ROOT / match[1][:-5]
         index.setdefault(match[2], []).append(path)
     package_guids = set()
-    for folder in (project / 'Library/PackageCache',
+    for folder in (*resolved_package_caches(project),
                    Path('D:/Tool/Unity/Editor/Data/Resources/PackageManager/BuiltInPackages')):
         if not folder.is_dir(): continue
         found = subprocess.run(['rg', '--no-ignore', '--hidden', '--no-filename', '--only-matching',
@@ -134,7 +149,12 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
             relative = path.relative_to(ROOT / 'unity')
             if 'Resources' in relative.parts:
                 at = relative.parts.index('Resources')
-                if len(relative.parts) > at + 1 and relative.parts[at + 1] in ('ProfessionUI', 'Map10', 'StoryUI', 'Story') and path.is_file():
+                if len(relative.parts) > at + 1 and relative.parts[at + 1] in ('ProfessionUI', 'Map10', 'StoryUI', 'Story', 'MapTracking', 'MainlineMiniMap') and path.is_file():
+                    seeds.append(path)
+                if Path(*relative.parts[at + 1:]).as_posix() in (
+                    'Map13/Native/native-text-catalog.asset', 'Map13/Native/combat-rating-config.asset',
+                    'Home/OfflineHomeCurrencyAssets.asset', 'Home/OfflineHomeCurrencyImages.asset',
+                    'Partners/appearance-resources.asset', 'Partners/appearance-asset-manager-config.asset'):
                     seeds.append(path)
                 if path.name == 'OfficialBattleHudMaterialAssets.asset': seeds.append(path)
                 if relative.as_posix().endswith('/Resources/World/Mainline/Fog/Map10.prefab'): seeds.append(path)
@@ -155,6 +175,7 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
         seeds.extend(path for path in folder.rglob('*') if path.is_file() and path.suffix != '.meta')
     # The shared pinned-task mount loads this prefab by string even on Map10.
     seeds.append(ROOT / 'unity/Assets/Game/Resources/Map11/UI/TaskListItem.prefab')
+    seeds.append(ROOT / 'unity/Assets/TextMesh Pro/Resources/TMP Settings.asset')
     seeds.append(ROOT / 'unity/Assets/Official/Partners/Appearance/Resources/Partners/appearance-asset-manager-config.asset')
     seeds.append(ROOT / 'unity/Assets/Official/Combat/NpcPortraits/Resources/Combat/OfficialBattleNpcPortraitCatalog.asset')
     seeds.append(ROOT / 'unity/Assets/Official/Shared/SystemMessages/Resources/UI/SystemMessages/SystemMsgPanel.prefab')
@@ -165,7 +186,8 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
                  if path.is_file() and path.suffix != '.meta')
     seeds.extend(path for path in (ROOT / 'unity/Assets/Official/Combat/SceneCharacterTextures/Resources').rglob('*')
                  if path.is_file() and path.suffix != '.meta')
-    seeds.extend(path for folder in ('WeaponTextures/Resources', 'CharacterShadows/Resources', 'CharacterDeath/Resources', 'GroundEffects/Resources')
+    seeds.extend(path for folder in ('WeaponTextures/Resources', 'CharacterShadows/Resources', 'CharacterDeath/Resources', 'GroundEffects/Resources',
+                                     'NativeMonsters/Resources', 'NativeMonsterAppearance/Resources', 'CommonMovementSkillGraphs/Resources')
                  for path in (ROOT / 'unity/Assets/Official/Combat' / folder).rglob('*')
                  if path.is_file() and path.suffix != '.meta')
     seeds.extend(ROOT / 'unity/Assets/Official/Combat' / path for path in COMMON_COMBAT_RESOURCES)
@@ -183,6 +205,9 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
             raise ValueError('Additional validation resource paths must exist and must not be links')
         seeds = [file for path in seeds for file in (path.rglob('*') if path.is_dir() else [path])
                  if file.is_file() and file.suffix != '.meta']
+    # The camera-only fixture starts with the built-in renderer. Full map entry
+    # must use the same pipeline and quality settings as the actual game.
+    seeds.extend(ROOT / 'unity/ProjectSettings' / name for name in ('GraphicsSettings.asset', 'QualitySettings.asset'))
     pending = deque(seeds); seen = set(); modules = {'Zjcs.Presentation.World'}
     cache_path = work / 'opening-island-entry-dependencies.json'
     cache_key = hashlib.sha256(json.dumps({key: [p.relative_to(ROOT).as_posix() for p in paths]
@@ -283,10 +308,11 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
     stage_story_graph(project)
     folder = project / 'Assets/Editor/OpeningIslandEntryValidation'; folder.mkdir(exist_ok=True)
     shutil.copy2(ROOT / 'scripts/fixtures/opening_island_entry_validation.cs', folder / 'OpeningIslandEntryValidation.cs')
+    shutil.copy2(ROOT / 'scripts/fixtures/map10_dialogue_gap_validation.cs', folder / 'Map10DialogueGapValidation.cs')
     shutil.copy2(ROOT / 'scripts/fixtures/story_world_camera_motion_validation.cs', project / 'Assets/Editor/StoryWorldCameraMotionValidation.cs')
     (folder / 'OpeningIslandEntryValidation.asmdef').write_text(json.dumps(dict(
         name='Zjcs.Validation.OpeningIslandEntry', includePlatforms=['Editor'], references=[
-            'Zjcs.Presentation.World', 'Zjcs.Presentation.Character', 'Zjcs.Offline.CharacterCreation',
+            'Zjcs.Presentation.World', 'Zjcs.Presentation.Character', 'Zjcs.Offline.CharacterCreation', 'Zjcs.Offline.Equipment',
             'Zjcs.Offline.Progression', 'Zjcs.Offline.State', 'Zjcs.Offline.World', 'Zjcs.Official.World', 'Zjcs.Offline.World.NativeCamera',
             'Zjcs.Offline.World.MapGridVisibility', 'Zjcs.Official.World.NativeTerrain', 'Unity.Newtonsoft.Json',
             'Zjcs.Official.HomeCameraInput',

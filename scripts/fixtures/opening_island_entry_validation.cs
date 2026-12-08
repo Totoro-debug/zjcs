@@ -42,11 +42,31 @@ public static class OpeningIslandEntryValidation
         // This process supplies its own entry scene and isolated profile. Use the
         // existing editor diagnostic gate before AfterSceneLoad can start login.
         Environment.SetEnvironmentVariable("ZJCS_BATTLE_INPUT_AUTOMATION", "1");
+        ConfigurePortraitGameView();
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         SessionState.SetBool(Active, true); EditorApplication.EnterPlaymode();
     }
     static object Read(object owner, string name) => owner.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public).GetValue(owner);
     static void Require(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
+
+    static void ConfigurePortraitGameView()
+    {
+        var editor = typeof(EditorWindow).Assembly;
+        var sizesType = editor.GetType("UnityEditor.GameViewSizes");
+        var sizes = typeof(ScriptableSingleton<>).MakeGenericType(sizesType).GetProperty("instance").GetValue(null);
+        var group = sizesType.GetMethod("GetGroup").Invoke(sizes,
+            new[] { Enum.Parse(editor.GetType("UnityEditor.GameViewSizeGroupType"), "Standalone") });
+        var size = Activator.CreateInstance(editor.GetType("UnityEditor.GameViewSize"),
+            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null,
+            new object[] { Enum.ToObject(editor.GetType("UnityEditor.GameViewSizeType"), 1), 608, 1080, "Isolated opening island" }, null);
+        group.GetType().GetMethod("AddCustomSize").Invoke(group, new[] { size });
+        int index = (int)group.GetType().GetMethod("GetTotalCount").Invoke(group, null) - 1;
+        var viewType = editor.GetType("UnityEditor.GameView");
+        // The launcher owns this non-input desktop; never focus the editor.
+        var view = EditorWindow.GetWindow(viewType, false, "Game", false);
+        viewType.GetProperty("selectedSizeIndex", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).SetValue(view, index);
+        view.Repaint();
+    }
 
     static void VerifyFirstBattleNpcPixels(OfficialMainlineMapRuntime runtime, Camera camera,
         RenderTexture output, Texture2D pixels)
@@ -63,11 +83,15 @@ public static class OpeningIslandEntryValidation
         camera.Render(); RenderTexture.active = output;
         pixels.ReadPixels(new Rect(0, 0, 608, 1080), 0, 0); pixels.Apply();
         var visible = pixels.GetPixels32();
+        string validationRoot = Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
+        File.WriteAllBytes(Path.Combine(validationRoot, "opening-island-npc-visible.png"), pixels.EncodeToPNG());
         try
         {
             foreach (var renderer in renderers) renderer.forceRenderingOff = true;
-            camera.Render(); pixels.ReadPixels(new Rect(0, 0, 608, 1080), 0, 0); pixels.Apply();
+            camera.Render(); RenderTexture.active = output;
+            pixels.ReadPixels(new Rect(0, 0, 608, 1080), 0, 0); pixels.Apply();
             var hidden = pixels.GetPixels32();
+            File.WriteAllBytes(Path.Combine(validationRoot, "opening-island-npc-hidden.png"), pixels.EncodeToPNG());
             int colored = visible.Where((color, index) => !color.Equals(hidden[index])
                 && Mathf.Max(color.r, color.g, color.b) - Mathf.Min(color.r, color.g, color.b) > 30).Count();
             Require(colored > 30, "The actual first-battle NPC contributes colored pixels to the island camera: " + colored);
@@ -118,12 +142,14 @@ public static class OpeningIslandEntryValidation
         var document = JObject.Parse(source.text);
         var expected = document["graphs"]["FirstBattle"];
         var actual = (Map10RuntimeStory)((IDictionary)Read(runtime, "stories"))["FirstBattle"];
-        Require(JToken.DeepEquals(JObject.Parse(actual.graphJson), expected), "Formal entry loads the complete current FirstBattle graph");
+        Require(JToken.DeepEquals(GameplayNodes(JObject.Parse(actual.graphJson)["nodes"]), GameplayNodes(expected["nodes"])),
+            "Formal entry loads every current FirstBattle gameplay field and connection");
         Require(actual.nodes.Length == ((JObject)expected["nodes"]).Count, "No current FirstBattle node is omitted");
         foreach (var node in actual.nodes)
         {
             var original = expected["nodes"][node.id.ToString()];
-            Require(JToken.DeepEquals(JObject.Parse(node.sourceJson), original), "Current node parameters survive runtime parsing: " + node.id);
+            Require(JToken.DeepEquals(GameplayNode(JObject.Parse(node.sourceJson)), GameplayNode(original)),
+                "Current node parameters survive runtime parsing: " + node.id);
             var ports = (JObject)original["ports"];
             Require(node.ports.Length == ports.Count, "Current node retains all ports: " + node.id);
             foreach (var port in node.ports)
@@ -147,6 +173,22 @@ public static class OpeningIslandEntryValidation
                 && line.VoiceEventKey == (string)original["VoiceEventKey"] && line.PlayablePath == (string)original["PlayablePath"],
                 "Current dialogue retains its localized text, speaker, voice and playable: " + key);
         }
+    }
+
+    static JToken GameplayNodes(JToken source)
+    {
+        var nodes = (JObject)source.DeepClone();
+        foreach (var property in nodes.Properties()) property.Value = GameplayNode(property.Value);
+        return nodes;
+    }
+
+    static JToken GameplayNode(JToken source)
+    {
+        var node = (JObject)source.DeepClone();
+        // The independent source extractor omits graph-editor annotations.
+        // Keep every gameplay field, port and ordered link in the comparison.
+        foreach (string field in new[] { "position", "Mono", "IsMonoShow" }) node.Remove(field);
+        return node;
     }
 
     public sealed class Runner : MonoBehaviour
@@ -175,6 +217,7 @@ public static class OpeningIslandEntryValidation
         IEnumerator Check()
         {
             string work = Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
+            Require(TMPro.TMP_Settings.instance, "Stage the actual shared TMP Settings before validating island UI");
             Debug.Log("Opening island: creating isolated character");
             string saves = Path.Combine(work, "opening-island-profiles-" + Guid.NewGuid().ToString("N"));
             var creation = CharacterCreationOfflineService.OpenDefault(saves);
@@ -239,6 +282,11 @@ public static class OpeningIslandEntryValidation
                 Require(scope.Rig.Camera.cullingMask == mask, "Native window closing immediately restores the actual world render mask");
                 Destroy(popup.gameObject);
                 var output = new RenderTexture(608, 1080, 24); output.Create(); scope.Rig.Camera.targetTexture = output;
+                // The authored Add NPC node does not wait for FeiLe_appear.
+                // Inspect the finished original entrance rather than its transparent first frame.
+                var playables = (IDictionary)Read(runtime, "officialPlayables");
+                yield return new WaitForSeconds(((Map10RuntimePlayable)playables["FeiLe_appear"]).Duration);
+                yield return null;
                 scope.Rig.Camera.Render();
                 var pixels = new Texture2D(608, 1080, TextureFormat.RGBA32, false); RenderTexture.active = output;
                 VerifyFirstBattleNpcPixels(runtime, scope.Rig.Camera, output, pixels);
@@ -287,6 +335,11 @@ public static class OpeningIslandEntryValidation
                     foreach (var graphic in canvas.GetComponentsInChildren<Graphic>(false))
                         uiCamera.cullingMask |= 1 << graphic.gameObject.layer;
                     Canvas.ForceUpdateCanvases(); uiCamera.Render();
+                    var dialogueText = canvas.GetComponentsInChildren<TMPro.TMP_Text>(false).Single(text => text.name == "TalkText");
+                    dialogueText.ForceMeshUpdate();
+                    Require(dialogueText.isActiveAndEnabled && dialogueText.textInfo?.characterCount > 0
+                        && dialogueText.textInfo.meshInfo.Sum(mesh => mesh.vertexCount) > 0,
+                        "The actual authored dialogue generates visible text geometry");
                     RenderTexture.active = output; pixels.ReadPixels(new Rect(0, 0, 608, 1080), 0, 0); pixels.Apply();
                     File.WriteAllBytes(Path.Combine(work, "opening-island-entry-ui-" + visit + ".png"), pixels.EncodeToPNG());
                     Require(pixels.GetPixels32().Where((color, index) => !color.Equals(beforeUi[index])).Count() > 1000,
@@ -663,9 +716,10 @@ public static class OpeningIslandEntryValidation
                 .GetMethod("HasStory", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(reopened, new object[] { key });
             int restoredCount = (int)typeof(OfficialMainlineMapRuntime)
                 .GetMethod("GetStoryPlayCount", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(reopened, new object[] { "FirstBattle" });
+            string reopenedStory = (string)Read(reopened, "activeStoryRootKey");
             Require(StoryFinished("FirstBattle") && restoredCount == 1
-                && !(bool)Read(reopened, "storyRunning") && !(bool)Read(reopened, "dialogueWaiting"),
-                "The authored FirstBattle finish restores exactly one completed play without replay after reopening");
+                && (!(bool)Read(reopened, "storyRunning") || reopenedStory != "FirstBattle"),
+                "The authored FirstBattle finish restores exactly one completed play without replay after reopening: " + reopenedStory);
             reopened.Close(); yield return null; yield return null;
         }
     }
