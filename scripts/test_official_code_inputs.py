@@ -20,6 +20,7 @@ class OfficialCodeInputsTests(unittest.TestCase):
         self.root = Path(self.work.name)
         self.addCleanup(patch.stopall)
         patch.object(official_source, 'ROOT', self.root).start()
+        patch.object(official_source, 'CACHE', self.root / '.tools/source-packages').start()
         self.source = official_source.OfficialSource.__new__(official_source.OfficialSource)
         self.source.version = 'selected'
         self.source.apk_sha256 = 'a' * 64

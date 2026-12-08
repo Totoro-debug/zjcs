@@ -10,6 +10,8 @@
 
 Unity 已接入装备实例、属性来源和本地存档事务。初始准备流程的候选列表、图标、比较详情与穿戴接入固定来源原生预制体和控制器，复用正式装备规则、滚动回收、剧情注册及窗口生命周期；来源见[原生列表清单](../../assets/reference/character-ui/equipment-list-native-source-manifest.json)和[图标代码来源](../../assets/reference/character-ui/equipment-icons-runtime-source-manifest.json)。原生服务当前承接初始装备范围，进阶装备的来源代理、净化、升级和其他窗口继续由本页管理，不据此认定完整装备模块已还原。
 
+原生装备图标、星石缩略图与附件配置的[完整资源目录](../../assets/reference/character-ui/equipment-icons-native-source-manifest.json)已接入主城共用装备窗口，补齐目录类型及其原生引用。已通过隔离 Unity 的真实领奖、候选列表点击、比较与确认穿戴、角色存档冷读，并核对列表、比较和穿戴后的实际渲染；该完成范围限于初始装备链路，进阶装备、完整人物页布局和 Windows Player 仍按下文继续核验。
+
 ## 原始官方实现
 
 装备实例、主副属性、随机词条、品质、套装、祝福、强化、继承与星石遵循官方 `EquipInfo`、`EquipAttributeInfoParser`、`PlayerEquipDataExt` 及对应配置。词条互斥、属性计算和战斗被动效果沿用官方规则。

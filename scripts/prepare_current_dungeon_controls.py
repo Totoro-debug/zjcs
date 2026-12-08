@@ -32,7 +32,7 @@ class ControlResources(PurchaseResources):
         }.items():register_script(self,name,ROOT/'unity/Assets/Game/Runtime/Official/WorldUI'/path)
 
 
-def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=ControlResources,recovered_folder='current-dungeon-native',resource_folder='Dungeons/UI',dependency_root=None):
+def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=ControlResources,recovered_folder='current-dungeon-native',resource_folder='Dungeons/UI',dependency_root=None,font_source_bytes=None):
     work=work_directory(work);folder=work/folder_name;folder.mkdir(exist_ok=True)
     recovery,recovered=open_current_recovery(work)
     try:
@@ -46,8 +46,22 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
         font=ROOT/'unity/Assets/Official/Dungeons/Confirmation/LanguageFont.asset';font_guid=guid(Path(str(font)+'.meta'))
         leave=json.loads((ROOT/'assets/reference/dungeon-ui/current-leave-source-manifest.json').read_bytes())
         expected,=[r for r in leave['installed_outputs'] if r['path']==font.relative_to(ROOT).as_posix()]
-        if identity(font)!=expected:raise ValueError('Use the validated native-effect language font')
-        font_data,=[r['MonoBehaviour'] for r in documents(font.read_text('utf-8-sig')).values() if 'MonoBehaviour' in r]
+        raw_font=font.read_bytes()
+        if font_source_bytes is None:
+            if identity(font)!=expected:raise ValueError('Use the validated native-effect language font')
+        else:
+            import hashlib
+            if hashlib.sha256(font_source_bytes).hexdigest()!=expected['sha256']:
+                raise ValueError('Explicit native font source differs from its validated receipt')
+            # Read binding fields from the verified source. Preserve transient
+            # material effects in the live asset; reject changed font or atlas data.
+            original_font=documents(font_source_bytes.decode('utf-8-sig'))
+            live_font=documents(raw_font.decode('utf-8-sig'))
+            if ({key:value for key,value in original_font.items() if 'Material' not in value}
+                    !={key:value for key,value in live_font.items() if 'Material' not in value}):
+                raise ValueError('The live native font definition or atlas differs from its validated source')
+            raw_font=font_source_bytes
+        font_data,=[r['MonoBehaviour'] for r in documents(raw_font.decode('utf-8-sig')).values() if 'MonoBehaviour' in r]
         def write(relative,raw):
             target=ROOT/relative;staged=folder/'staged'/relative;staged.parent.mkdir(parents=True,exist_ok=True);staged.write_bytes(raw)
             outputs.append(dict(path=relative,previous=identity(target) if target.is_file() else None,staged=identity(staged)))
@@ -126,7 +140,7 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
                 write(target+'.meta',('fileFormatVersion: 2\nguid: '+token+'\nAudioImporter:\n  externalObjects: {}\n  serializedVersion: 7\n  defaultSettings:\n    loadType: 0\n    sampleRateSetting: 0\n    compressionFormat: 0\n    quality: 1\n  forceToMono: 0\n  normalize: 0\n  preloadAudioData: 1\n  loadInBackground: 0\n  ambisonic: 0\n  3D: 0\n').encode())
         proof=dict(manifest=recovery.apk.version,apk_sha256=recovery.apk.source.apk_sha256,prefabs=prefabs,generator=identity(Path(__file__).resolve()),
             binding_generator=identity(Path(__import__(resources.__module__).__file__).resolve()),
-            images=list(used.values()),language_font=identity(font),outputs=outputs,runtime_scripts=binding.script_sources,dependencies=binding.proof,native_inputs=binding.inputs,
+            images=list(used.values()),language_font=expected,outputs=outputs,runtime_scripts=binding.script_sources,dependencies=binding.proof,native_inputs=binding.inputs,
             native_adaptations=getattr(binding,'native_adaptations',[]),audio=binding.audio_proof,
             scope='Complete current native tab and layout controls staged against existing official ports. Native import, selection/animation, layout bounds and rendering remain to be validated before installation.')
         (folder/'source-manifest.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
