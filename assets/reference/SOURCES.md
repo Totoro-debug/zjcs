@@ -54,6 +54,8 @@
 
 [当前导出载荷完全相同的既有资源](current-identical-native-payloads-source-manifest.json)按完整文件字节关联当前已认证导出；Unity YAML 仅允许换行差异，保留已有 GUID 和导入设置。此类相同格式载荷直接复用，外部依赖与所属模块的其他内容分别维护来源。
 
+[既有图片与预制体加载目录](current-image-resource-catalogs-source-manifest.json)逐项关联当前官方路径或地址及独立载荷凭据；沿用本地 GUID 和原生对象名称别名，不将本地加载键误记为官方 GUID。相同内容和格式保留原载荷与有序引用。
+
 [既有纯文本目录](current-existing-pure-texts-source-manifest.json)仅同步已经安装的键及当前官方简中条目，保留原有 JSON 结构；没有版本字段的目录不额外添加字段，来源由对应凭据维护。包含其他配置的文件与缺少官方条目或原生占位符依据的目录分别处理。
 
 [既有 Wwise 引用资源](current-wwise-reference-assets-source-manifest.json)按官方内在 GUID 定位当前事件、开关及分组，核对完整字段、实际分组指针与本地脚本类型；字段一致时保留原文件。DLL 脚本通过静态类型、继承字段及 Unity 对象编号核对，声音包、媒体、代码和 DLL 内容另行维护来源。

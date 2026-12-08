@@ -20,6 +20,8 @@
 
 既有活动页与排行榜文案按[当前文本来源](../../assets/reference/current-existing-fallback-text-catalogs-source-manifest.json)维护；内容相同时保留既有载荷与目录结构，缺省键遵循[共用文字约定](../common/shared-ui.md)。
 
+既有怪物图标的[加载目录](../../assets/reference/current-image-resource-catalogs-source-manifest.json)已关联当前官方资源及各自载荷来源，保留原有条目、引用和加载别名。
+
 活动界面已有怪物骨骼包按[当前完整数据来源](../../assets/reference/battle-animation/current-remaining-monster-packets-source-manifest.json)维护，核对原生骨骼、全部动画、图集区域和缩放，保留相同载荷及读取兼容标签，其他显示配置和素材分别维护。
 
 活动页与排行榜已有的 NPC、武器骨骼包按[当前界面骨骼来源](../../assets/reference/current-existing-ui-skeleton-packets-source-manifest.json)同步完整主骨骼、图集及既有动画；新增路径约束、点附件与附件切换字段由共用原生解析和渲染模块处理。保留原有 GUID、角色选择及读取兼容标签，不随主骨骼扩展转换未使用的拆分动画或纹理；页面控制和玩法完成范围仍独立维护。

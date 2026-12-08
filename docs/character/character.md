@@ -22,6 +22,8 @@
 
 升级提示的既有原生窗口按[当前预制体来源](../../assets/reference/current-home-level-up-notification-prefab-source-manifest.json)更新组件结构，保留原布局、动画与资源绑定。
 
+升级提示的[既有图片目录](../../assets/reference/current-image-resource-catalogs-source-manifest.json)关联当前官方资源及载荷来源，保留原加载键、本地 GUID 与序列化格式。
+
 ## 自定义实现
 
 - 所有属性来源、战力和显示共用官方计算规则，变化须同步人物、比较、详情及实战，不另算一套展示数值。
