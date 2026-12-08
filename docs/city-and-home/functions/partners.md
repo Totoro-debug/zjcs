@@ -41,6 +41,8 @@
 
 好感预览的[原生窗口](../../../assets/reference/current-partner-friendship-window-prefab-source-manifest.json)及[面板副本](../../../assets/reference/current-partner-friendship-dialog-prefab-source-manifest.json)保留各自资源标识和动画绑定；新版组件结构已通过显示、滚动与关闭流程验证。
 
+伙伴及共用属性窗口实际读取的属性字段和未变化的词条图标按[当前属性来源](../../../assets/reference/current-partner-property-ui-projections-source-manifest.json)维护；格式变化的词条单独迁移。
+
 - 送礼经验使用礼物基础经验与伙伴偏好倍率，默认倍率为 1。超过全局最高好感时，经原确认后保留溢出经验。
 - 送礼界面既有文案取[当前官方中文](../../../assets/reference/current-partner-gift-texts-source-manifest.json)，保持已有文本键、JSON 格式和资源身份。
 - 好感等级 1–10 需存档阶位 1，11–40 需阶位 4，之后每 10 级提高一个阶位，91–100 级需阶位 10。星神所需累计经验为普通曲线的三倍。完整阈值见[好感配置](../../../unity/Assets/Official/Partners/partner-rules.json)。

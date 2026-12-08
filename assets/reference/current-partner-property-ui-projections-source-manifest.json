@@ -1,0 +1,120 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "sources": {
+    "prop_cfg": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-5504087048174519210",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "849cde72b0a26881cb224119dfd31b6af1d7665ec41a2635c4fad97442da046c",
+      "constructor": "TbPropCfgInfo"
+    },
+    "entry": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "3570629987198210412",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "bbca265c06aa25c79386d56e034ac6d7e53c21f5c54d99c4b35f035a58c81aa4",
+      "constructor": "TbEntryInfo"
+    }
+  },
+  "official_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/EntryInfo.cs": "6e69af90a1f7669214dd8a54959c70c40be55ca05810e8096b0c939439fb9424",
+    ".tools/source-packages/current/official-code/common-source/Common/PropCfgInfo.cs": "a7ee908037a491843e56971235b07dbc42e0e0419afb956644f6e16575a1e7fe",
+    ".tools/source-packages/current/official-code/common-source/Common/Tables.cs": "313a976684183e646240e3e8373ad02ed654db60d8f002a4a300c104c0aef2f8",
+    ".tools/source-packages/current/official-code/common-source/Common/TbEntryInfo.cs": "74db00036cf240886dfdb8ccb38b0d1e833b8754711b3ebcdb8e031a9ff3b4d3",
+    ".tools/source-packages/current/official-code/common-source/Common/TbPropCfgInfo.cs": "d15666829afbb043ec9fc96f686cc18e81f950cb0596856239e14e07952434cd",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "property_fields": [
+    "PropType",
+    "EntryId",
+    "Percent",
+    "Float",
+    "Unit",
+    "SmallIcon"
+  ],
+  "property_rows": 352,
+  "unchanged_entry_icon_ids": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96
+  ],
+  "entry_icons_requiring_separate_migration": [
+    75
+  ],
+  "operation": "Verify only the property fields and entry icons used by the existing property UI. Retain the mixed-source payload and migrate the changed null icon separately.",
+  "loader": {
+    "path": "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionPropertyBindings.cs",
+    "sha256": "9ff5b649ab352009f2b9652acf65ce15325198ba96288330d2bbedb92ec521f2"
+  },
+  "binding_tool": {
+    "path": "scripts/bind_current_partner_property_projections.py",
+    "sha256": "c07a4bd201caea7ea1e51aadc7c6812db4137b9cd801a66027a0bc284eb76bbd"
+  },
+  "output": {
+    "path": "unity/Assets/Official/Partners/partner-property-ui.json",
+    "sha256": "248cb46ddf9f333645ad0142150d5c0ea5995ab25204e659a177fd21b356d7c3",
+    "meta_sha256": "ea94308e638567e9bdce05527c56fbd21b2d3d1693b971b0a05907c8f8d2e51e"
+  }
+}
