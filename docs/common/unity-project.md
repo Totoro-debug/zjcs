@@ -12,6 +12,8 @@
 
 工程与依赖版本由工程配置和现有启动工具确定，文档不重复登记。启动、存档选择和创角分别见[启动页](../startup/startup.md)、[设置与存档](../settings/settings-and-save.md)和[角色创建](../character/character-creation.md)。
 
+Unity 资源和目录的元数据与对应输入一起提交，避免构建时临时生成新的资源身份。固定源码快照继续拒绝未登记输入，不以忽略自动生成文件替代补齐源文件。
+
 稀疏着色器按[素材迁移约定](../asset-management.md#android-资源迁移到-windows)编译和核对。
 
 原生界面中的同名 TMP 字体实例共用字体服务已持有的原始字体句柄，保持各实例自己的字形、图集和材质；按名称释放或服务销毁时仅释放一次。[来源与适配](../../assets/reference/profession-ui/font-service-source-manifest.json)
