@@ -89,9 +89,16 @@ namespace Zjcs.Editor
                     if (!property.StartsWith("scale.",StringComparison.Ordinal)) throw new InvalidDataException("Unverified original button animation channel.");
                     AnimationCurve curve = AnimationUtility.GetEditorCurve(clip,EditorCurveBinding.FloatCurve(path,typeof(Transform),"m_LocalScale."+property.Substring(6)));
                     var keys = Rows(track["keyframes"]).ToArray();
-                    if (curve == null || curve.length != keys.Length) throw new InvalidDataException("Original button animation keys differ.");
+                    if (curve == null) throw new InvalidDataException("Original button animation curve is missing.");
+                    bool constantSpan = keys.Length == 1 && curve.length == 2
+                        && Convert.ToSingle(keys[0]["time"], CultureInfo.InvariantCulture) == 0f
+                        && Convert.ToSingle(keys[0]["inTangent"], CultureInfo.InvariantCulture) == 0f
+                        && Convert.ToSingle(keys[0]["outTangent"], CultureInfo.InvariantCulture) == 0f;
+                    if (curve.length != keys.Length && !constantSpan) throw new InvalidDataException("Original button animation keys differ.");
                     for (int k=0;k<keys.Length;k++)
                     { Near(curve.keys[k].time,keys[k]["time"]);Near(curve.keys[k].value,keys[k]["value"]);Near(curve.keys[k].inTangent,keys[k]["inTangent"]);Near(curve.keys[k].outTangent,keys[k]["outTangent"]); }
+                    if (constantSpan)
+                    { Near(curve.keys[1].time,clipRecord["duration"]);Near(curve.keys[1].value,keys[0]["value"]);Near(curve.keys[1].inTangent,0f);Near(curve.keys[1].outTangent,0f); }
                 }
             }
         }

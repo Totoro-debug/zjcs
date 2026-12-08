@@ -13,24 +13,25 @@ RUNTIME = ROOT / "unity/Assets/Game/Resources/World/Mainline/HandIn"
 
 class MainlineHandInUiTests(unittest.TestCase):
     def test_source_and_native_receipts_match_installed_files(self):
-        for name in ("mainline-handin-ui-source-manifest.json", "mainline-handin-ui-bindings-source-manifest.json"):
-            receipt = json.loads((REFERENCE / name).read_bytes())
-            self.assertEqual(receipt["manifest"], "884_156692")
-            for row in receipt["inputs"] + receipt["outputs"]:
-                with self.subTest(receipt=name, path=row["path"]):
-                    raw = (ROOT / row["path"]).read_bytes()
-                    if row.get("hashLineEndings") == "LF":
-                        raw = raw.replace(b"\r\n", b"\n")
-                    self.assertEqual(hashlib.sha256(raw).hexdigest(), row["sha256"])
+        receipt = json.loads((REFERENCE / "current-mainline-handin-ui-source-manifest.json").read_bytes())
+        self.assertEqual(receipt["manifest"], "911_156995")
+        self.assertTrue(receipt["format_changed"])
+        self.assertEqual(set(receipt["native_graphs"]), {"DialogHandInItemDialog", "ItemIconDefault"})
+        for row in receipt["outputs"]:
+            with self.subTest(path=row["path"]):
+                raw = (ROOT / row["path"]).read_bytes()
+                meta = (ROOT / (row["path"] + ".meta")).read_bytes()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), row["sha256"])
+                self.assertEqual(hashlib.sha256(meta).hexdigest(), row["meta_sha256"])
 
     def test_current_original_hierarchy_and_audio(self):
         raw = (RUNTIME / "catalog.json").read_text(encoding="utf8")
         self.assertNotIn("output/validation", raw)
         data = json.loads(raw)
-        self.assertEqual(data["manifest"], "884_156692")
+        self.assertEqual(data["manifest"], "911_156995")
         self.assertEqual(data["mapClassId"], 0)
         self.assertEqual([len(panel["nodes"]) for panel in data["panels"]], [43, 19])
-        self.assertEqual(len(data["components"]), 101)
+        self.assertEqual(len(data["components"]), 100)
         nodes = data["panels"][0]["nodes"]
         probability = next(node for node in nodes if node["name"] == "RandomProbabilityContent")
         self.assertFalse(probability["active"])

@@ -62,6 +62,8 @@
 
 既有交物界面图片按[主线目录来源](../../assets/reference/official-map/current-mainline-handin-ui-images-source-manifest.json)及[龙之国目录来源](../../assets/reference/official-map/current-map14-handin-ui-images-source-manifest.json)维护实际原生引用，保持原有 PNG、资源身份和目录格式，同步图片哈希、Sprite 几何及采样参数。[运行时目录副本](../../assets/reference/official-map/current-handin-ui-image-catalogs-source-manifest.json)同步相同图片记录，其他界面字段继续按各自来源维护。
 
+共用主线交物窗口的层级和组件按[当前原生来源](../../assets/reference/official-map/current-mainline-handin-ui-source-manifest.json)更新，保留既有资源标识和已接入图片、动画与音频。
+
 原生镜头模块按[当前共享镜头来源](../../assets/reference/official-map/current-world-camera-source-manifest.json)保留完整 `WorldCamera` 层级、控制器、视野配置、后处理和音频监听器。地图持有其生命周期，并在启用前绑定实际角色、玩家镜头设置、剧情注册、窗口与场景通知及分区准备服务；跳变镜头须等待分区准备完成。全屏窗口遮挡查询当前实际显示状态，响应打开、关闭和全屏属性变更，避免以通知次数推断遮挡。正式入口的接入范围归所属地图页。
 
 地图弹窗复用[当前完整共用实现](../../assets/reference/official-map/current-shared-popup-source-manifest.json)，全屏覆盖与父子依赖保持官方行为。共用[窗口管理器](../../assets/reference/official-map/current-window-manager-source-manifest.json)、[窗口容器](../../assets/reference/official-map/current-window-container-source-manifest.json)与[资源工厂](../../assets/reference/official-map/current-window-factory-source-manifest.json)保留原始上下文继承、遮罩准备、重复窗口处理、父子联动关闭、全屏暂停恢复、缓存与资源归还顺序。剧情等待及遮罩绑定同一管理器的实际操作状态、窗口成员及开关事件；打开请求完成与显示动画结束、移出列表与隐藏完成分别处理。地图入口负责提供实际资源、原生层级及场景服务，接入范围归所属地图页。

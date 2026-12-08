@@ -47,7 +47,7 @@ namespace Zjcs.Editor
         public static void ImportMainlineHandIn()
         {
             ImportHandIn("Assets/Official/World/Mainline/HandIn/handin-ui.json",
-                "Assets/Game/Resources/World/Mainline/HandIn", "884_156692", 0, 43, 101, 19);
+                "Assets/Game/Resources/World/Mainline/HandIn", "911_156995", 0, 43, 100, 19);
         }
 
         private static void ImportHandIn(string sourcePath, string destination, string manifest,
