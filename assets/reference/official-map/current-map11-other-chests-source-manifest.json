@@ -1,0 +1,1286 @@
+{
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "consumers": [
+    {
+      "meta_sha256": "8e261e73b67eea3c531865e7cf1a5ae0ad87d2402949a2dbc4f3e34056fa4bff",
+      "path": "unity/Assets/Official/World/Map/11/map11-entities.json",
+      "previous_sha256": "9888fe4d2e84b81b4a3abea8f79f54c4b628c963c1572be17929e5a51ef1d0f7",
+      "sha256": "6c802ab2a2d6c6db40e427857f411c3ae77c4fe7febe753bf151d44b3bdbf5c6"
+    },
+    {
+      "meta_sha256": "b95afcd95a2627b60b13569ea0a4bd180047c522b051442da75bba79b78661f5",
+      "path": "unity/Assets/Official/World/Map/11/Resources/Map11/Entities/catalog.json",
+      "previous_sha256": "9888fe4d2e84b81b4a3abea8f79f54c4b628c963c1572be17929e5a51ef1d0f7",
+      "sha256": "6c802ab2a2d6c6db40e427857f411c3ae77c4fe7febe753bf151d44b3bdbf5c6"
+    }
+  ],
+  "format": 1,
+  "format_changed": false,
+  "inputs": {
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "assets/reference/current-png-sprites-source-manifest.json": "4f1799068d6ab647206496e00f7b57b3d1fedf2734ef4258566f9379035d3a23",
+    "assets/reference/current-png-textures-source-manifest.json": "367ddea1eb259954b19802dc5748acd85f04ed852c001db454a1370c2ae430e2",
+    "assets/reference/current-ui-png-images-source-manifest.json": "b99f73ff8a873839568c998f2a95cfebc75e7420c2e5a6fb626032e3af94a3b8",
+    "assets/reference/official-map/current-map12-remaining-static-geometry-source-manifest.json": "b23f9f5a234d63a5d7b6a533ca2f83d62d2cb0817acc83ef6d412955f98deb77",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/map10_geometry.py": "1a2b15e929f6606103136ac1e88ec45df9587ec43febd80a1999bd9407e3575b",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/prepare_current_map11_other_chests.py": "32bd7c9886ca2359c7b2269fc32c1375b0eb6a0f4009952766f8caa673c18753",
+    "scripts/prepare_unity_map12_coordinates.py": "5e0f23e2244c10d36b5ef55a4f85d74fbcbdd213e453cccc650540e33113aeec",
+    "scripts/refresh_current_map12_existing_geometry.py": "cc3edd4004c7c6e1a0747d50a9edf2c438026914646f595484ccca36963cec60",
+    "unity/Assets/Official/World/Map/11/Resources/Map11/Entities/catalog.json": "9888fe4d2e84b81b4a3abea8f79f54c4b628c963c1572be17929e5a51ef1d0f7",
+    "unity/Assets/Official/World/Map/11/Resources/Map11/Entities/catalog.json.meta": "b95afcd95a2627b60b13569ea0a4bd180047c522b051442da75bba79b78661f5",
+    "unity/Assets/Official/World/Map/11/Resources/Map11/EntityGeometry/2d64a80891c52ea2.geom.bytes": "5c0a924700e3ecad3dbd71c490b119551e51ab65fd36083c5411f404f6a3451e",
+    "unity/Assets/Official/World/Map/11/Resources/Map11/EntityGeometry/2d64a80891c52ea2.geom.bytes.meta": "67908775c042a35fd8532b377ca74c37915537d8b82be553da7fc6c26569bb34",
+    "unity/Assets/Official/World/Map/11/Resources/Map11/EntityGeometry/ba8a3cc39739e1ca.geom.bytes": "7bfc5a93ac220fbf496c13fe6a2f09892f49559242857afdb26ef6a19c51e869",
+    "unity/Assets/Official/World/Map/11/Resources/Map11/EntityGeometry/ba8a3cc39739e1ca.geom.bytes.meta": "f9688cc5c940d20decc0418dcc7a335fbcd82641fa6a37f7bf9be04444ac5a0d",
+    "unity/Assets/Official/World/Map/11/Resources/Map11/Textures/entity_shadow-4ec9974307.png": "f95f9be049f001870bb4c321f4ccad8a25f118e670358b111a3ca520cad9c678",
+    "unity/Assets/Official/World/Map/11/Resources/Map11/Textures/map_baoXiang_01-c87262ff37.png": "c6197b132b85407b4d348cb2e14be90e42fb72e3bc31c96f84a0a368eb4c68ed",
+    "unity/Assets/Official/World/Map/11/Resources/Map11/Textures/map_baoXiang_02-38ab35b3fa.png": "b256554623026bb02989bd3fdd01efddc22bebe026dcda1dc8ba2bb9e3b2e551",
+    "unity/Assets/Official/World/Map/11/map11-entities.json": "9888fe4d2e84b81b4a3abea8f79f54c4b628c963c1572be17929e5a51ef1d0f7",
+    "unity/Assets/Official/World/Map/11/map11-entities.json.meta": "8e261e73b67eea3c531865e7cf1a5ae0ad87d2402949a2dbc4f3e34056fa4bff",
+    "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/2d64a80891c52ea2.geom.bytes": "568d3bba74a791baf0033fa7201b2ecee0b602fdc034450044350fd5b6233fdc",
+    "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/ba8a3cc39739e1ca.geom.bytes": "0c22344b3a036d34506047e806ffdf31ebf06038aaa238b65c07fc1823b18c07",
+    "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/entity_shadow-4ec9974307.png": "f95f9be049f001870bb4c321f4ccad8a25f118e670358b111a3ca520cad9c678",
+    "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/entity_shadow-4ec9974307.png.meta": "7fefcfc2e9d8e3d76a0906705e080585650e40818e605e3592384c650ee5ab50",
+    "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_baoXiang_01-a551e6ec89.png": "c6197b132b85407b4d348cb2e14be90e42fb72e3bc31c96f84a0a368eb4c68ed",
+    "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_baoXiang_01-a551e6ec89.png.meta": "baccfe59c429b2c0274712b531eca31752031209a96733341fcdcf3d7f23d653",
+    "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_baoXiang_01-c87262ff37.png": "c6197b132b85407b4d348cb2e14be90e42fb72e3bc31c96f84a0a368eb4c68ed",
+    "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_baoXiang_01-c87262ff37.png.meta": "77f44b23e631d85eb5c17cf6745f60fd0d14badae646e619403b63be30a7c526",
+    "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_baoXiang_02-38ab35b3fa.png": "b256554623026bb02989bd3fdd01efddc22bebe026dcda1dc8ba2bb9e3b2e551",
+    "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_baoXiang_02-38ab35b3fa.png.meta": "1b8b8f0a6065dccd54110032846097dcc7d0bea26075fe7f6b368618fc1cda9e",
+    "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_baoXiang_02-c37983189d.png": "b256554623026bb02989bd3fdd01efddc22bebe026dcda1dc8ba2bb9e3b2e551",
+    "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_baoXiang_02-c37983189d.png.meta": "b87d27c81a8505ea8d727d441ac544b612f4cbff79100b218b003199f09d51ff"
+  },
+  "installed_textures": {
+    "unity/Assets/Official/World/Map/11/Resources/Map11/Textures/entity_shadow-4ec9974307.png": {
+      "current_source": "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/entity_shadow-4ec9974307.png",
+      "native": "CAB-867aef759a79e37b578839d466094dcb:-8997177642242018630",
+      "sha256": "f95f9be049f001870bb4c321f4ccad8a25f118e670358b111a3ca520cad9c678"
+    },
+    "unity/Assets/Official/World/Map/11/Resources/Map11/Textures/map_baoXiang_01-c87262ff37.png": {
+      "current_source": "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_baoXiang_01-c87262ff37.png",
+      "native": "CAB-1459ea81a9c46f791d23980752a1d57a:-2134980323444458201",
+      "sha256": "c6197b132b85407b4d348cb2e14be90e42fb72e3bc31c96f84a0a368eb4c68ed"
+    },
+    "unity/Assets/Official/World/Map/11/Resources/Map11/Textures/map_baoXiang_02-38ab35b3fa.png": {
+      "current_source": "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_baoXiang_02-38ab35b3fa.png",
+      "native": "CAB-e3572ed564a206e769d29d969e5563b0:237970510160495843",
+      "sha256": "b256554623026bb02989bd3fdd01efddc22bebe026dcda1dc8ba2bb9e3b2e551"
+    }
+  },
+  "manifest": "911_156995",
+  "models": [
+    {
+      "address": "Assets/Prefabs/Map/Common/EntityDisplaysWorldBonusExplore/8200_view.prefab",
+      "batches": [
+        {
+          "game_object": "CAB-5b4f9215ae32c80332730893d9ea2c90:-7507041670118104687",
+          "material": "CAB-1459ea81a9c46f791d23980752a1d57a:-7788774327399674795",
+          "mesh": "CAB-5b4f9215ae32c80332730893d9ea2c90:956824028390105489",
+          "renderer": "CAB-5b4f9215ae32c80332730893d9ea2c90:-2874722543216680559",
+          "transform": "CAB-5b4f9215ae32c80332730893d9ea2c90:-3872391926613335663",
+          "unorm8": true
+        },
+        {
+          "game_object": "CAB-5b4f9215ae32c80332730893d9ea2c90:8603597639488053649",
+          "renderer": "CAB-5b4f9215ae32c80332730893d9ea2c90:5445541748876255633",
+          "sprite": "CAB-867aef759a79e37b578839d466094dcb:-8997177642242018630",
+          "transform": "CAB-5b4f9215ae32c80332730893d9ea2c90:1014966374073115025"
+        }
+      ],
+      "model_id": "2d64a80891c52ea2",
+      "model_path": "Map/Common/EntityDisplaysWorldBonusExplore/8200_view",
+      "native_coordinates": false,
+      "root": "CAB-5b4f9215ae32c80332730893d9ea2c90:-7634233733436333679"
+    },
+    {
+      "address": "Assets/Prefabs/Map/Common/EntityDisplaysWorldBonusExplore/8201_view.prefab",
+      "batches": [
+        {
+          "game_object": "CAB-5b4f9215ae32c80332730893d9ea2c90:-3790525144873365360",
+          "material": "CAB-e3572ed564a206e769d29d969e5563b0:-5268631106591622603",
+          "mesh": "CAB-5b4f9215ae32c80332730893d9ea2c90:-7491163321473101680",
+          "renderer": "CAB-5b4f9215ae32c80332730893d9ea2c90:-6855481459703017328",
+          "transform": "CAB-5b4f9215ae32c80332730893d9ea2c90:-5267578054317436784",
+          "unorm8": true
+        },
+        {
+          "game_object": "CAB-5b4f9215ae32c80332730893d9ea2c90:2777141873565634704",
+          "renderer": "CAB-5b4f9215ae32c80332730893d9ea2c90:1434217535512514704",
+          "sprite": "CAB-867aef759a79e37b578839d466094dcb:-8997177642242018630",
+          "transform": "CAB-5b4f9215ae32c80332730893d9ea2c90:-7872731902559514480"
+        }
+      ],
+      "model_id": "ba8a3cc39739e1ca",
+      "model_path": "Map/Common/EntityDisplaysWorldBonusExplore/8201_view",
+      "native_coordinates": false,
+      "root": "CAB-5b4f9215ae32c80332730893d9ea2c90:9017999902811754640"
+    }
+  ],
+  "native_objects": {
+    "CAB-1459ea81a9c46f791d23980752a1d57a:-2134980323444458201": {
+      "object_sha256": "cf8fe561f9e6b0349c21e63c71a4fdc28e9b5db800713e37dcd22f67ae303fb1",
+      "source": {
+        "apk_entry": "assets/yoo/DefaultPackage/db049bf7db5f7ed876b10c6154dd80a8.bundle",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_01.bundle",
+        "bundle_hash": "db049bf7db5f7ed876b10c6154dd80a8",
+        "manifest": "911_156995",
+        "origin": "apk_zip",
+        "path_id": "-2134980323444458201",
+        "raw_sha256": "bea7f498f728725a0afe1e0e0e1c20621dcb2d3aaf043b492c46053f4e1c0a36",
+        "raw_size": 28724
+      },
+      "type": "Texture2D"
+    },
+    "CAB-1459ea81a9c46f791d23980752a1d57a:-7788774327399674795": {
+      "object_sha256": "1db54f858f96ba3e4029b74d15566200ad25f74ff5dec14250fdd77004519d8f",
+      "source": {
+        "apk_entry": "assets/yoo/DefaultPackage/db049bf7db5f7ed876b10c6154dd80a8.bundle",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_01.bundle",
+        "bundle_hash": "db049bf7db5f7ed876b10c6154dd80a8",
+        "manifest": "911_156995",
+        "origin": "apk_zip",
+        "path_id": "-7788774327399674795",
+        "raw_sha256": "bea7f498f728725a0afe1e0e0e1c20621dcb2d3aaf043b492c46053f4e1c0a36",
+        "raw_size": 28724
+      },
+      "type": "Material"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-1194682429218680688": {
+      "object_sha256": "508141778819b292b9e4c0d8e71fd388e495c62864b1d97fcad998e4027bfbf7",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-1194682429218680688",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-1442062318842076783": {
+      "object_sha256": "fac5c69082ddb55129cb12de92009d0cd97418d88482ec2c2f181e73e85e4ee6",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-1442062318842076783",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "MeshFilter"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-2278624507603377775": {
+      "object_sha256": "aad2dbc8004c9006a8162ee524a07eea0fa8855349172a1c65bc222da6300c8f",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-2278624507603377775",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-2874722543216680559": {
+      "object_sha256": "7aa794eab53263576707cb43dd14f9be60dd5567c2d8531ce230b151f2eb0bd0",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-2874722543216680559",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "MeshRenderer"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-3059430150790569583": {
+      "object_sha256": "4e739ae036858821a8ef774390ab096c44c3fca05e90a644932fa6808b6bb42f",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-3059430150790569583",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-3101543853764767600": {
+      "object_sha256": "b28a5705a05400b751d73a8827aa599f32a5f0cc1db6961b00fba9a55d817d7c",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-3101543853764767600",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-3483467626103365231": {
+      "object_sha256": "b34a81b13fb242de80078abd503677365b3ef2cc14d8e36575dbb7982f018f1a",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-3483467626103365231",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-3763944858124218224": {
+      "object_sha256": "e83cfb926fad60fbbaa6f281918735833d54e9895cc0162871f185cbd877bf9c",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-3763944858124218224",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "MonoBehaviour"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-3790525144873365360": {
+      "object_sha256": "62b0eb7a31c4723fe689082658d2479f6e07da4694b5ef9439bd8e1b57a1eedb",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-3790525144873365360",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-3872391926613335663": {
+      "object_sha256": "5658c0061afb1f6516282ddf285fa03999f21572b91b929fd3955e678ffddb18",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-3872391926613335663",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-4258556973490433904": {
+      "object_sha256": "f095c29f521b9862b83f5355c6b517e8b3ab1619c515ae56cc55585475d51496",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-4258556973490433904",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-4316506579172913008": {
+      "object_sha256": "41d9e0f984e7632862ec1458cdde341a5c163deb783023cb88b9d94cac01c80b",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-4316506579172913008",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-4616695330117639791": {
+      "object_sha256": "810fce1d50e0bd8f84f49a5cfa1ba2465795089f357e2852c359b707ed2b46e7",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-4616695330117639791",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-4627222288604126831": {
+      "object_sha256": "acf21d48a70a44ee5cd66815744916f72ec50428c1a7e03b4a264a11bcd880d0",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-4627222288604126831",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "MonoBehaviour"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-4765051605052808815": {
+      "object_sha256": "ba899b055cb7ba1331b6ee159d27db3c5dddc05ad9aabf8887c0172d4e8c0bcc",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-4765051605052808815",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-4914986658277879664": {
+      "object_sha256": "376a33dc26369d53824717ba62ff43f3249fa71dd8f70e0572ed507ce70f9501",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-4914986658277879664",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-4990154051758583664": {
+      "object_sha256": "5d30635a42712ce8c481bb1dfc6b14c2d3bfcd48aa92f10c298f9aed2c0adb63",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-4990154051758583664",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-5267578054317436784": {
+      "object_sha256": "3826260463506aefea2cf55536b35d05564559361072da2fb740b81b905e84a5",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-5267578054317436784",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-5550073985391325040": {
+      "object_sha256": "45e8e4dca4c425e0152a1c963edc194b5111e9f668e47ba58e3f0c78123a4d90",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-5550073985391325040",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "MonoBehaviour"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-566978660819983983": {
+      "object_sha256": "00daaa28fb879140cba17324b3381eb7892d19f2e792e0e74830b5ed90f7e8df",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-566978660819983983",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-5827627507702029935": {
+      "object_sha256": "e31fb0e56989746d7cc943ab8999c9203dc754b26b732ff97f1f1174e41da3df",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-5827627507702029935",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-6082235525601619824": {
+      "object_sha256": "700049230d066fc290abf3008c2140ca015f45f842d2fe289f60f0ce4fc8e310",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-6082235525601619824",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-6214250447903125360": {
+      "object_sha256": "b69be16bb26b6773748cbfdece168d0761c5e2661786b610c7db48415f45c84d",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-6214250447903125360",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-6223991755503361647": {
+      "object_sha256": "67c74fd4bb2b4954322a1589a8a224e76f2ff572fb373aab3f9e73c2744ec61c",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-6223991755503361647",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-623833692247436080": {
+      "object_sha256": "364a9e4163b570c594db78c4bc0d08e6f6f9342cfb901ebf2de411621c1aa9c7",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-623833692247436080",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "MonoScript"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-6412896823455510384": {
+      "object_sha256": "ad9a7e483b1c304788c22d9cecb99139ad425fa0079951ed93b69b2e72f34a67",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-6412896823455510384",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-6692852293457600111": {
+      "object_sha256": "bb87164cfe5307e32ddada262558a8820e883277534a0e862549a3ab212a4371",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-6692852293457600111",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-6855481459703017328": {
+      "object_sha256": "bea451a6b1bb059a1a9865e0a41ab9b560891cb52761a845941adc45082b431b",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-6855481459703017328",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "MeshRenderer"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-7021195391145205359": {
+      "object_sha256": "1d01aef56896c509e86c9f1ed8d1d6bd4f8a946d8902ce0a1d3ad3dabdb158ed",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-7021195391145205359",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-7150975667750825840": {
+      "object_sha256": "df9f045da6459aca8d2ae4c8273f32e5f7d012e627093138d5b1eab4d36d0188",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-7150975667750825840",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-7208276045857414767": {
+      "object_sha256": "8c3d4ae7955894f36ab15283f116b7f2d8c3a20b8fba6ebdd5897e44fa4c2950",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-7208276045857414767",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-7491163321473101680": {
+      "object_sha256": "7e832ec7c3d641de3316106b88511eb67d7b0ad29b225bca609ae6bb51c43a97",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-7491163321473101680",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Mesh"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-7507041670118104687": {
+      "object_sha256": "71bef958afec2bd094f5eb21dab627e95b5d2c71c6d2211567891246c769df44",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-7507041670118104687",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-7587612875588104048": {
+      "object_sha256": "b6cdda94c871fb84334d20268e4b6431debe91ee7be5b606574770d2051aecf7",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-7587612875588104048",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-7621670935471044573": {
+      "object_sha256": "907f7e1b4642c54d3d7a4ae81643b42b0ff65a7feec465e5b0097ba7133ea376",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-7621670935471044573",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "MonoScript"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-7634233733436333679": {
+      "object_sha256": "5fb66fb53d1d2245a5e122213bf1633408ab896a2a3b7751b2722e55fe06c033",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-7634233733436333679",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-7760944051203731312": {
+      "object_sha256": "4af05d4f1f4c71b680c5c231e403a412cc04c978e1f3010517012cbe52e8eef1",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-7760944051203731312",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-7872731902559514480": {
+      "object_sha256": "0609e9282a25739b0ee6eda61a2fb2bd6da3a7cb44ccec6fd7dbfb5590da3633",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-7872731902559514480",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-7993541332477402735": {
+      "object_sha256": "a020f1b2c11d18fe4d480089f33d55d4ea973706e7fe6f0ad27e96fb495dfd58",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-7993541332477402735",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "MonoBehaviour"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-8716490762528026480": {
+      "object_sha256": "8b05774463a8bd94efc8524e969475884e955b87ad9278b374017483ebd0de13",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-8716490762528026480",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-920560005467725423": {
+      "object_sha256": "5fcdfa9f0e0c0f5132cd523315b700ad32610d904a43a73d6d619ec09ce7df81",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-920560005467725423",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:-998349527215828848": {
+      "object_sha256": "d94da694c32fb6d320080fe2f442c431306497077bfd901f2d61f5308fe11afb",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "-998349527215828848",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "MonoBehaviour"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:1014966374073115025": {
+      "object_sha256": "67cf7844f3a90817055e48ecc05957e99718b4b5e129483f1d50b4ef7d05f78e",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "1014966374073115025",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:1434217535512514704": {
+      "object_sha256": "86bed6cfdd777e3c7f9e9235a62dc384303d147396be1b88d451f8a76ad434e7",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "1434217535512514704",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "SpriteRenderer"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:1586682419769708688": {
+      "object_sha256": "9fcd896f76378d92c90f71c9197e198d4ee72c75c2c797cfd7c134fabd5497dd",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "1586682419769708688",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:1995054738054975632": {
+      "object_sha256": "5411e74024f541c76ad43173a4bdfaa3f5bedc40545b443fe45923b554876835",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "1995054738054975632",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:2140858570812756112": {
+      "object_sha256": "00d4f3263df8cd9f37e19d2d1faa2d3be2ddbba0a430908b1bdde5e1cd850b24",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "2140858570812756112",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:2463332679519047824": {
+      "object_sha256": "18ac4dd19c90a8f4ae8c0cbcef65cc671a7fd4afd20d9a605f785aee4b5c308a",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "2463332679519047824",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:2491674463829926342": {
+      "object_sha256": "192adcbf441d9ff2da78ec6ce75fb67a574b8e6b609191fb88b77a82f23ee99f",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "2491674463829926342",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "MonoScript"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:2536960275604840849": {
+      "object_sha256": "e59f413dc253cd380ae5f85dff291ba549270d66133d7e8af3488bb603a3a325",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "2536960275604840849",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:2777141873565634704": {
+      "object_sha256": "245603dab812ea837185577e3c9fb7de67c2864bc57be476e5e051fde6d036bd",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "2777141873565634704",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:3049691487161618576": {
+      "object_sha256": "4bc957c302baf4d384cd90b1f686bb398958ff950707746ade1e0c57e2ff1e54",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "3049691487161618576",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:3541165487582421393": {
+      "object_sha256": "116529cad23bfa71892f5976c7e181b8970d426e75cad01324b1425d78cb72e5",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "3541165487582421393",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:405652667108542458": {
+      "object_sha256": "c522d8823b44cfc4c0755de5126e4418c227b6562a5e3fdb9f06b65a35c1925b",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "405652667108542458",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "MonoScript"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:4263014349677727888": {
+      "object_sha256": "91c7fe07f9907ce2b37eadf9298efeb2511e6fa82bcf63c77df4f4caa4c79ed4",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "4263014349677727888",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "MonoBehaviour"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:4623656093277036945": {
+      "object_sha256": "c5f2dbafd7c510252e215a2604c6de38955b73e16ed1103478c6f15628b16c57",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "4623656093277036945",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:4774414918295294096": {
+      "object_sha256": "5347c32f356017e28acdd30642a9bb44e7f1667678d6e465cb7a7535a98246da",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "4774414918295294096",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "MeshFilter"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:4900831753299894673": {
+      "object_sha256": "fd503b6692064592c1930eab8f2c84b6f22f74896764bd92f4dea8c44a95ae2b",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "4900831753299894673",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:5195776455336534417": {
+      "object_sha256": "2e65ed235faca54348f8d85c0341e727f8404706ba1c738e2eb5d1e1321fd8be",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "5195776455336534417",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:5304649620009914512": {
+      "object_sha256": "47544979eacbd73d5f795f138e5a11ce06ec05eee3c5444580f8b1ac1bc149e5",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "5304649620009914512",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:5445541748876255633": {
+      "object_sha256": "0e4bf1ff3924ca8883e4388f189a9b1b52ed8864d60300305751e47a45e3500c",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "5445541748876255633",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "SpriteRenderer"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:553285227996188816": {
+      "object_sha256": "556ee53e30947c0da140d06615e514d8ed203e148ce7e339302fdfa9e8fb0515",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "553285227996188816",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:5589920252595806609": {
+      "object_sha256": "5ff792aa4c4315430a70eab7fbf54de8a141e5ef5323c9d64140440d57185d58",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "5589920252595806609",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "MonoBehaviour"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:7131800791786262672": {
+      "object_sha256": "72d699226888d9189f9ec1c54567fe2fba37709b4b8ac0a809903a3d581f6f60",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "7131800791786262672",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:7226383347729768849": {
+      "object_sha256": "77309ec9ce262689694707caf7565bf09eeaf421ee52c2fb18f70647e1ab4b1a",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "7226383347729768849",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "MonoBehaviour"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:7491531050944897425": {
+      "object_sha256": "9ccb145878821f6ea6066b183563b7622c597c8adc771f4961f18a8ad2e7e6a5",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "7491531050944897425",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:7528036268010906001": {
+      "object_sha256": "75dd9b61426334eedb801825a3223acf1836e9df222a188f0b10032f33a872ad",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "7528036268010906001",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Transform"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:7915952107512930705": {
+      "object_sha256": "fd2e43e3699ff691428d7ae62fd085f794cd907b0ff0117b1618067fe9abd0e3",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "7915952107512930705",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:8133548295202873745": {
+      "object_sha256": "0042840012f803011fc71e183fe7c2f0d82a67a24e97e281e7072cc0be8bb1de",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "8133548295202873745",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:8603597639488053649": {
+      "object_sha256": "daa960a7413b9226e97c6ca560146ad6615ed36597546d73c242a9c68e3bce64",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "8603597639488053649",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:9017999902811754640": {
+      "object_sha256": "a9a9506229d4a23f1d224531791391c8bd0909223c91bc2b504b06697a3fecf3",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "9017999902811754640",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "GameObject"
+    },
+    "CAB-5b4f9215ae32c80332730893d9ea2c90:956824028390105489": {
+      "object_sha256": "e7dacf37e135282d05716dbbc7449507e996054249ca56dbb3b6cca2482dbd09",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
+        "bundle_hash": "1e4be3730a198952482bdec9aed1be1a",
+        "bundle_sha256": "ea345ee9c3b067f19d5515c7752694a515fae76513968abec5f1998b6ce4f78c",
+        "bundle_size": 56409,
+        "manifest": "911_156995",
+        "origin": "official_cdn",
+        "path_id": "956824028390105489",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1e4be3730a198952482bdec9aed1be1a.bundle"
+      },
+      "type": "Mesh"
+    },
+    "CAB-867aef759a79e37b578839d466094dcb:-7002308853702245749": {
+      "object_sha256": "b7d2f9722677759a9cbba2a05e16e35eab47a3cf3d2d2609574a30393da6cc0a",
+      "source": {
+        "apk_entry": "assets/yoo/DefaultPackage/fc068bfc8418c1ef9a1161883c69401b.bundle",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "bundle": "defaultpackage_assets_image_mapentity_shadow_atlas.bundle",
+        "bundle_hash": "fc068bfc8418c1ef9a1161883c69401b",
+        "manifest": "911_156995",
+        "origin": "apk_zip",
+        "path_id": "-7002308853702245749",
+        "raw_sha256": "6f67a2bc05563bcb392ff1bf345901988b4e548a9178ebd9d4cb2274511244be",
+        "raw_size": 97000
+      },
+      "type": "SpriteAtlas"
+    },
+    "CAB-867aef759a79e37b578839d466094dcb:-8997177642242018630": {
+      "object_sha256": "467cde74cf624b0341ec1155dbafbdfdd09ceb4f7ff6eb1b7f001bb91dee1ccc",
+      "source": {
+        "apk_entry": "assets/yoo/DefaultPackage/fc068bfc8418c1ef9a1161883c69401b.bundle",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "bundle": "defaultpackage_assets_image_mapentity_shadow_atlas.bundle",
+        "bundle_hash": "fc068bfc8418c1ef9a1161883c69401b",
+        "manifest": "911_156995",
+        "origin": "apk_zip",
+        "path_id": "-8997177642242018630",
+        "raw_sha256": "6f67a2bc05563bcb392ff1bf345901988b4e548a9178ebd9d4cb2274511244be",
+        "raw_size": 97000
+      },
+      "type": "Sprite"
+    },
+    "CAB-867aef759a79e37b578839d466094dcb:7872391998369055371": {
+      "object_sha256": "3cc08e2a4e2ab2d260dd5fcd1027119abddf8534a07b9e43871f3537aff8d641",
+      "source": {
+        "apk_entry": "assets/yoo/DefaultPackage/fc068bfc8418c1ef9a1161883c69401b.bundle",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "bundle": "defaultpackage_assets_image_mapentity_shadow_atlas.bundle",
+        "bundle_hash": "fc068bfc8418c1ef9a1161883c69401b",
+        "manifest": "911_156995",
+        "origin": "apk_zip",
+        "path_id": "7872391998369055371",
+        "raw_sha256": "6f67a2bc05563bcb392ff1bf345901988b4e548a9178ebd9d4cb2274511244be",
+        "raw_size": 97000
+      },
+      "type": "Texture2D"
+    },
+    "CAB-e3572ed564a206e769d29d969e5563b0:-5268631106591622603": {
+      "object_sha256": "01c7804a905b89c6236379a2f203286db5ff33a5b81367a631734a77249238cb",
+      "source": {
+        "apk_entry": "assets/yoo/DefaultPackage/5141752f5f62262809619ba87f5ae3ff.bundle",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_02.bundle",
+        "bundle_hash": "5141752f5f62262809619ba87f5ae3ff",
+        "manifest": "911_156995",
+        "origin": "apk_zip",
+        "path_id": "-5268631106591622603",
+        "raw_sha256": "d2ad9218e56469ec71d9871167b91ddbe6d5fc6be7b9f86a0cd40474456cd752",
+        "raw_size": 34126
+      },
+      "type": "Material"
+    },
+    "CAB-e3572ed564a206e769d29d969e5563b0:237970510160495843": {
+      "object_sha256": "7df8cfd05cb03bebe6177f9c7b19acae7413f201e5b86ef6e235f8538847f377",
+      "source": {
+        "apk_entry": "assets/yoo/DefaultPackage/5141752f5f62262809619ba87f5ae3ff.bundle",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_02.bundle",
+        "bundle_hash": "5141752f5f62262809619ba87f5ae3ff",
+        "manifest": "911_156995",
+        "origin": "apk_zip",
+        "path_id": "237970510160495843",
+        "raw_sha256": "d2ad9218e56469ec71d9871167b91ddbe6d5fc6be7b9f86a0cd40474456cd752",
+        "raw_size": 34126
+      },
+      "type": "Texture2D"
+    }
+  },
+  "operation": "Rebuild only the two existing Map11 exploration chest meshes from current native objects and already installed images. Decode native UNorm8 vertex colors; preserve coordinate projection, metadata GUIDs, resource paths and separately sourced Spine animation. Synchronize only their existing geometry catalog records.",
+  "outputs": [
+    {
+      "batches": 2,
+      "meta_sha256": "67908775c042a35fd8532b377ca74c37915537d8b82be553da7fc6c26569bb34",
+      "model_id": "2d64a80891c52ea2",
+      "model_path": "Map/Common/EntityDisplaysWorldBonusExplore/8200_view",
+      "path": "unity/Assets/Official/World/Map/11/Resources/Map11/EntityGeometry/2d64a80891c52ea2.geom.bytes",
+      "previous_sha256": "5c0a924700e3ecad3dbd71c490b119551e51ab65fd36083c5411f404f6a3451e",
+      "sha256": "f840b2aa03ec676c8437d7aceda06e685cdf4fee938c47a0d34f4419b06de406"
+    },
+    {
+      "batches": 2,
+      "meta_sha256": "f9688cc5c940d20decc0418dcc7a335fbcd82641fa6a37f7bf9be04444ac5a0d",
+      "model_id": "ba8a3cc39739e1ca",
+      "model_path": "Map/Common/EntityDisplaysWorldBonusExplore/8201_view",
+      "path": "unity/Assets/Official/World/Map/11/Resources/Map11/EntityGeometry/ba8a3cc39739e1ca.geom.bytes",
+      "previous_sha256": "7bfc5a93ac220fbf496c13fe6a2f09892f49559242857afdb26ef6a19c51e869",
+      "sha256": "afa5b51e6c7402994d5a26bb32147d622a05ffa498900a21a144780a94dd0351"
+    }
+  ],
+  "png_bindings": {
+    "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/entity_shadow-4ec9974307.png": {
+      "current_native": "CAB-867aef759a79e37b578839d466094dcb:-8997177642242018630",
+      "meta_sha256": "7fefcfc2e9d8e3d76a0906705e080585650e40818e605e3592384c650ee5ab50",
+      "receipt": "assets/reference/current-png-sprites-source-manifest.json",
+      "sha256": "f95f9be049f001870bb4c321f4ccad8a25f118e670358b111a3ca520cad9c678"
+    },
+    "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_baoXiang_01-c87262ff37.png": {
+      "current_native": "CAB-1459ea81a9c46f791d23980752a1d57a:-2134980323444458201",
+      "meta_sha256": "77f44b23e631d85eb5c17cf6745f60fd0d14badae646e619403b63be30a7c526",
+      "receipt": "assets/reference/current-png-textures-source-manifest.json",
+      "sha256": "c6197b132b85407b4d348cb2e14be90e42fb72e3bc31c96f84a0a368eb4c68ed"
+    },
+    "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_baoXiang_02-38ab35b3fa.png": {
+      "current_native": "CAB-e3572ed564a206e769d29d969e5563b0:237970510160495843",
+      "meta_sha256": "1b8b8f0a6065dccd54110032846097dcc7d0bea26075fe7f6b368618fc1cda9e",
+      "receipt": "assets/reference/current-png-textures-source-manifest.json",
+      "sha256": "b256554623026bb02989bd3fdd01efddc22bebe026dcda1dc8ba2bb9e3b2e551"
+    }
+  },
+  "source_receipt": "assets/reference/official-map/current-map12-remaining-static-geometry-source-manifest.json"
+}
