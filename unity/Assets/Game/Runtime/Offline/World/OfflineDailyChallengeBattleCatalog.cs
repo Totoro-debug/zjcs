@@ -19,7 +19,7 @@ namespace Zjcs.Offline.World
     public sealed class OfflineDailyChallengeBattleCatalog
     {
         public const string ResourcePath = "DailyChallenges/battle-stages";
-        public const string ExpectedManifest = "854_156383";
+        public const string ExpectedManifest = "911_156995";
         private readonly DailyChallengeBattleRuntimeData data;
 
         private OfflineDailyChallengeBattleCatalog(DailyChallengeBattleRuntimeData value) => data = value;
