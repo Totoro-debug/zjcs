@@ -10,7 +10,7 @@
 
 既有[剧情输入](../../assets/reference/official-map/current-map16-story-source-manifest.json)与[运行数据](../../assets/reference/official-map/current-map16-story-runtime-source-manifest.json)使用当前官方来源；选项文字由同版本地化表解析，原节点字段及子图连接完整保留。剧情数据格式验证不代表本图完整游玩验证。
 
-既有[交互运行数据](../../assets/reference/official-map/current-map16-interactions-source-manifest.json)沿当前官方表与模板更新，保留既有实体和快进规则范围；历史原始提取数据继续单独维护来源。
+既有[交互运行数据](../../assets/reference/official-map/current-map16-interactions-source-manifest.json)与[原始交互表](../../assets/reference/official-map/current-map16-interaction-tables-source-manifest.json)沿当前官方表与模板更新，保留既有记录、实体和快进规则范围。可空标签沿原字符串列表类型更新，历史来源清单保留。
 
 既有[战斗输入](../../assets/reference/official-map/current-map16-battles-source-manifest.json)与[战斗运行数据](../../assets/reference/official-map/current-map16-battle-runtime-source-manifest.json)沿当前官方来源重新提取；关卡、阵型、场景、怪物属性及技能绑定内容一致，保留原资源身份。
 
