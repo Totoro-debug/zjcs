@@ -6,7 +6,7 @@
 
 共用地图迁移及活动保存规则见[世界地图](world-map.md)，开放范围见[离线政策](../common/offline-access.md)。
 
-既有宝箱网格复用[当前官方共享资源](../../assets/reference/official-map/current-map10-shared-chest-geometry-source-manifest.json)，保持原有网格格式、贴图引用和资源身份。
+既有宝箱网格复用[当前官方共享资源](../../assets/reference/official-map/current-map10-shared-chest-geometry-source-manifest.json)，保持原有网格格式、贴图引用和资源身份。 既有建筑、NPC 与怪物等放置实体网格和所用贴图按[当前原生来源](../../assets/reference/official-map/current-map10-map11-placed-geometry-source-manifest.json)绑定。
 
 既有背景音乐、对白与演出音效按[当前音频来源](../../assets/reference/official-map/current-map10-audio-source-manifest.json)接入 `911_156995`，保留各文件现有 WAV 或 Ogg 格式、GUID 与路径，只处理已使用的音频范围。
 

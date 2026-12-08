@@ -6,7 +6,7 @@
 
 共用地图迁移及活动保存规则见[世界地图](world-map.md)，开放范围见[离线政策](../common/offline-access.md)。
 
-已有探索宝箱网格按[当前官方来源](../../assets/reference/official-map/current-map11-other-chests-source-manifest.json)绑定，保留原有网格格式、贴图引用和资源身份。 既有地图放置的怪物和探索实体网格按[当前放置实体来源](../../assets/reference/official-map/current-map11-placed-monster-explore-geometry-source-manifest.json)同步。
+已有探索宝箱网格按[当前官方来源](../../assets/reference/official-map/current-map11-other-chests-source-manifest.json)绑定，保留原有网格格式、贴图引用和资源身份。 既有地图放置的怪物和探索实体网格按[当前放置实体来源](../../assets/reference/official-map/current-map11-placed-monster-explore-geometry-source-manifest.json)同步。 既有建筑、NPC 与怪物等放置实体网格和所用贴图按[当前原生来源](../../assets/reference/official-map/current-map10-map11-placed-geometry-source-manifest.json)绑定。
 
 既有对话立绘与表情沿当前官方组件中的精灵代理更新，图片与立绘布局配套维护，见[当前立绘来源](../../assets/reference/official-map/current-map11-map12-dialogue-portraits-source-manifest.json)。新版右侧专用图仅沿已有表情的实际引用补齐，继续使用现有左右侧表情加载字段。
 
