@@ -1,4 +1,4 @@
-"""Bind the installed Map15 region-label data to identical current inputs."""
+"""Bind the installed Map15/16 region-label data to identical current inputs."""
 import argparse
 import json
 from pathlib import Path
@@ -21,29 +21,33 @@ LANGUAGE = ('wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.ra
             'wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile')
 
 
-def stage(work):
+def stage(work, map_id=15):
+    assert map_id in (15, 16)
+    HISTORY = f'assets/reference/official-map/map{map_id}-world-view-source-manifest.json'
+    RECEIPT = f'assets/reference/official-map/current-map{map_id}-region-labels-source-manifest.json'
+    TARGET = f'unity/Assets/Game/Resources/Map{map_id}/Native/region-label-data.json'
     work = work.resolve()
     assert work.parent == (ROOT / 'output/validation').resolve()
     assert Path(json.loads((work / '.zjcs-validation.json').read_bytes())['repository']).resolve() == ROOT
-    folder = work / 'map15-region-labels-source-proof'
+    folder = work / f'map{map_id}-region-labels-source-proof'
     assert not folder.exists() and not (ROOT / RECEIPT).exists()
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
     inputs = {}
 
     def read(path):
         path = Path(path).as_posix()
-        assert path not in dirty, ('Concurrent edit', path)
+        assert path not in dirty or path == Path(__file__).relative_to(ROOT).as_posix(), ('Concurrent edit', path)
         raw = (ROOT / path).read_bytes()
         inputs[path] = sha(raw)
         return raw
 
     history = json.loads(read(HISTORY))
-    assert history['manifest'] == '884_156692' and history['mapClassId'] == 15
+    assert history['manifest'] == '884_156692' and history['mapClassId'] == map_id
     before, meta = read(TARGET), read(TARGET + '.meta')
     previous, = [row for row in history['outputs'] if row['path'] == TARGET]
     assert sha(before) == previous['sha256']
     old = json.loads(before)
-    assert old['manifest'] == history['manifest'] and old['mapClassId'] == 15
+    assert old['manifest'] == history['manifest'] and old['mapClassId'] == map_id
     assert set(old) == {'manifest', 'mapClassId', 'width', 'height', 'origin', 'regions', 'regionGrid',
                         'maxProgress', 'texts', 'suppressUnlockRank', 'subRankToRank', 'combatRatingColors'}
     source = OfficialSource()
@@ -70,8 +74,8 @@ def stage(work):
         region_rows = constructors.table(raw('config_luban_map', '/map_region.g.bytes'), 'TbMapRegionInfo')
         settings = constructors.table(raw('config_luban', '/game_settings.g.bytes'), 'TbGameSettings')
         settings = settings[0] if isinstance(settings, list) else settings
-        navigation = ground(raw('config_ec_maprootentitylite', '/15.g.bytes'))
-        placement = entities(raw('config_mapinfowrap', '/mapinfowrap_15.g.bytes'))
+        navigation = ground(raw('config_ec_maprootentitylite', f'/{map_id}.g.bytes'))
+        placement = entities(raw('config_mapinfowrap', f'/mapinfowrap_{map_id}.g.bytes'))
         color_obj = apk.asset('scriptableconfig_modules_combatrating', '/CombatRatingConfig.asset')
         color_fields = schemas.read(color_obj)
         native['combatRatingColors'] = dict(source=apk.provenance(color_obj),
@@ -91,7 +95,7 @@ def stage(work):
                 translated[identity] = data[position + 2:position + 2 + length].decode('utf8')
             languages.append(dict(name=name, source=dict(bundle.provenance), sha256=sha(data), bytes=len(data)))
     assert old['suppressUnlockRank'] == settings['SuppressUnlockRank']
-    current_regions = [row for row in region_rows if row['ClassId'] == 15]
+    current_regions = [row for row in region_rows if row['ClassId'] == map_id]
     assert len(current_regions) == len(old['regions'])
     for row in current_regions:
         row['RecommendCombatRatingIndex'] = settings['RecommendCombatRatingIndex']
@@ -100,7 +104,7 @@ def stage(work):
     colors = [dict(type=row['Key'], colors=color_fields['mColorTemplates'][row['Value']]['LevelColors']['mSerializeBuffer'])
               for row in color_fields['mTypeToThemes']['mSerializeBuffer']]
     assert colors == old['combatRatingColors']
-    assert navigation['id'] == 15 and navigation['size'] == [old['width'], old['height']]
+    assert navigation['id'] == map_id and navigation['size'] == [old['width'], old['height']]
     assert navigation['origin'] == old['origin']
     area_region = {area: row['Region'] for row in current_regions for area in row['Areas'] or []}
     assert [area_region.get(cell[0], -1) for row in navigation['cells'] for cell in row] == old['regionGrid']
@@ -151,35 +155,39 @@ def stage(work):
     plan = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs,
                 native_inputs=native, language_inputs=languages, schemas=schemas.records, format_changed=False,
                 outputs=[dict(path=TARGET, previous_sha256=sha(before), sha256=sha(payload), meta_sha256=sha(meta))],
-                operation='Compare the currently used Map15 region, navigation cells, progress, localization, original UI settings, combat colors and rank mapping with the selected current official inputs. Preserve identical values, layout and metadata and update only the source version.')
+                operation=f'Compare the currently used Map{map_id} region, navigation cells, progress, localization, original UI settings, combat colors and rank mapping with the selected current official inputs. Preserve identical values, layout and metadata and update only the source version.')
     (folder / 'plan.json').write_bytes(encode(plan))
-    print('Staged identical current Map15 region labels.')
+    print(f'Staged identical current Map{map_id} region labels.')
 
 
-def install(work):
+def install(work, map_id=15):
+    assert map_id in (15, 16)
+    RECEIPT = f'assets/reference/official-map/current-map{map_id}-region-labels-source-manifest.json'
+    TARGET = f'unity/Assets/Game/Resources/Map{map_id}/Native/region-label-data.json'
     work = work.resolve()
     assert work.parent == (ROOT / 'output/validation').resolve()
     assert Path(json.loads((work / '.zjcs-validation.json').read_bytes())['repository']).resolve() == ROOT
-    folder = work / 'map15-region-labels-source-proof'
+    folder = work / f'map{map_id}-region-labels-source-proof'
     plan = json.loads((folder / 'plan.json').read_bytes())
     source = OfficialSource()
     assert plan['manifest'] == source.version and plan['apk_sha256'] == source.apk_sha256
     assert not (ROOT / RECEIPT).exists()
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
     for path, digest in plan['inputs'].items():
-        assert path not in dirty and sha((ROOT / path).read_bytes()) == digest, path
+        assert (path not in dirty or path == Path(__file__).relative_to(ROOT).as_posix()) and sha((ROOT / path).read_bytes()) == digest, path
     row, = plan['outputs']
     payload = (folder / 'region-label-data.json').read_bytes()
     assert sha(payload) == row['sha256'] and sha((ROOT / TARGET).read_bytes()) == row['previous_sha256']
     assert sha((ROOT / (TARGET + '.meta')).read_bytes()) == row['meta_sha256']
     (ROOT / TARGET).write_bytes(payload)
     (ROOT / RECEIPT).write_bytes(encode(plan))
-    print('Installed current Map15 region-label source version.')
+    print(f'Installed current Map{map_id} region-label source version.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('mode', choices=('stage', 'install'))
     parser.add_argument('--work', type=Path, required=True)
+    parser.add_argument('--map', type=int, choices=(15, 16), default=15)
     args = parser.parse_args()
-    (stage if args.mode == 'stage' else install)(args.work)
+    (stage if args.mode == 'stage' else install)(args.work, args.map)

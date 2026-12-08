@@ -14,6 +14,8 @@
 
 既有[战斗输入](../../assets/reference/official-map/current-map16-battles-source-manifest.json)与[战斗运行数据](../../assets/reference/official-map/current-map16-battle-runtime-source-manifest.json)沿当前官方来源重新提取；关卡、阵型、场景、怪物属性及技能绑定内容一致，保留原资源身份。
 
+既有[区域标签数据](../../assets/reference/official-map/current-map16-region-labels-source-manifest.json)的区域、格网、进度、文本、颜色和位阶映射与当前输入一致，沿用原布局并同步来源版本。
+
 ## 自定义实现
 
 - 地区时限从首次达到位阶 4 起算，保留各地区原偏移；高于位阶 4 免除该时限，绳索、等级及其他原条件保留，不使用合服加速。
