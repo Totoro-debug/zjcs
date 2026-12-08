@@ -327,6 +327,13 @@ namespace Zjcs.Presentation.World
             Map10RuntimeDialogueGroup group = story.dialogueGroups.FirstOrDefault(value => value.Id == groupId);
             if (group == null || group.Lines == null || group.Lines.Length == 0)
             {
+                // Confirmed single-player exception: this exact current-source
+                // node has no dialogue row. Continue its authored Exit without
+                // inventing text, rewards, or a separate completion record.
+                if (mapClassId == 10 && !(key == "ChickChat2" && groupId == 0
+                    && graphNode?.id == 27 && graphNode.type == "DialogNode"))
+                    throw new InvalidDataException("Official Map10 dialogue is missing: "
+                        + key + ":" + groupId + " (node " + graphNode?.id + ").");
                 complete?.Invoke();
                 return;
             }
