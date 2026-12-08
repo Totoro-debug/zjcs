@@ -30,7 +30,8 @@ namespace Zjcs.Editor.NativeResourcePacks
         {
             this.workspace = Path.GetFullPath(workspace ?? throw new ArgumentNullException(nameof(workspace)));
             project = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
-            if (!File.Exists(Path.Combine(this.workspace, ".zjcs-validation.json"))
+            if ((!File.Exists(Path.Combine(this.workspace, ".zjcs-validation.json"))
+                    && !File.Exists(Path.Combine(this.workspace, ".zjcs-release.json")))
                 || !File.Exists(Path.Combine(this.workspace, "committed-source-snapshot.json"))
                 || !project.Equals(Path.Combine(this.workspace, "source", "unity"), StringComparison.OrdinalIgnoreCase))
                 throw new BuildFailedException("Native resource packaging requires an owned committed-source snapshot.");
