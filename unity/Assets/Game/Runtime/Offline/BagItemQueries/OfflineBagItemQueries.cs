@@ -5,6 +5,7 @@ using Zjcs.Offline.Equipment;
 using Zjcs.Offline.Commerce;
 using Zjcs.Offline.Progression;
 using Zjcs.Official.BagItemQueries;
+using Zjcs.Official.Cooking;
 using Zjcs.Official.BagTipDots;
 using QueryItem = Zjcs.Official.BagItemQueries.PlayerItemDataWrap;
 
@@ -61,14 +62,10 @@ namespace Zjcs.Offline.BagItemQueries
         public bool IsLimit(CookingInfo cooking)
         {
             var row = catalog.Cooking(cooking.Id);
-            // CookingInfo.IsLimit is the negation of the condition, not IsMet.
-            switch (row.ConditionType)
-            {
-                case "AlwaysCondition": case "NoneCondition": return false;
-                case "MapUnlockCondition": return !PlayerData.UnlockedMapClassIds.Contains(row.MapClassId);
-                case "UsedItemCondition": return !PlayerData.AppliedInventoryEventIds.Contains("cooking:used-item:" + row.UseSourceOperate + ":" + row.ConditionItemId);
-                default: throw new InvalidOperationException("Bind the original cooking condition: " + row.ConditionType);
-            }
+            var player = PlayerData;
+            return !OfficialCookingQueries.IsConditionMet(row.ConditionType, row.MapClassId, row.ConditionItemId,
+                row.UseSourceOperate, map => player.UnlockedMapClassIds.Contains(map),
+                (item, source) => OfflineCookingUseHistory.HasUsed(player, item, source));
         }
         public IReadOnlyCollection<QueryItem> FindItemsByType(IReadOnlyCollection<ItemType> types)
         {

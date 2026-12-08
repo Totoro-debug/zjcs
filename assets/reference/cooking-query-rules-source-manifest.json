@@ -1,0 +1,1176 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/CookingInfo.cs": "2e28ee944723a00a9d2313bf788df155708a7a20bb63439f4065b07f8e50c305",
+    ".tools/source-packages/current/official-code/common-source/Common/CookingInfoParser.cs": "1400aa76997746b7025f7026ec2df7441d696321b430204a8f3f56b0db6a2817",
+    ".tools/source-packages/current/official-code/common-source/Common/CookingExtraInfoRecovery.cs": "a91a947360bfaa251e9e44516294ae28262eb74505bc8a96abddaecfebf83cba",
+    ".tools/source-packages/current/official-code/common-source/Common/AlwaysCondition.cs": "d5525bc8d9c519a74f2ed9d36c4a7ed550a5ccc041c348f1701fc8273b954860",
+    ".tools/source-packages/current/official-code/common-source/Common/NoneCondition.cs": "f52b9e5e8f51ffec64b2781a9a0395ca38f6032ed367960a6198fdd803ad586f",
+    ".tools/source-packages/current/official-code/common-source/Common/MapUnlockCondition.cs": "4967a1cb05b4d1029b1590501eb1fb6e0957193c9c7827626eed5368dde779f8",
+    ".tools/source-packages/current/official-code/common-source/Common/UsedItemCondition.cs": "f794dd25de23365ea4199b2c87bc8242e387e08197db53a0f10baf07e686fd12",
+    ".tools/source-packages/current/official-code/common-source/Common/Formula.cs": "3c91df3a23dd30e2646fe608317d595f648282156a28aeafbac9095c221fa5a1",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_cooking_query_rules.py": "e5bc338acfbc3fc041499ba020ed85b1d144d0b49f9739db1e3775ad22438dbd",
+    "unity/Assets/StreamingAssets/Cooking/cooking.json": "f1e5a98c79131844e9073fe6ef4f2370ea799b417c5a7b4e8f1ec221a4028069",
+    "assets/reference/current-cooking-data-source-manifest.json": "7c44982d24c40df17157fb5377b807d732e99319ca3b9714f6fc671c29946eeb"
+  },
+  "tables": {
+    "cooking": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-8444196477551710108",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "9194b40c24c9f2ce25ae4eb9eb0ccfddb6a58698fa794c9f99094dfd248f85f1"
+    },
+    "item": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "3644532119292667704",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "0f777902783fc584a8043fc14a2df8fe0f07bbb3fcd3887e564657c2f17e285d"
+    },
+    "game_settings": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-3869022733471997335",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "2e1a3181062eb5a0ebe6bef3adb06ed08b45fac82dbc953a0993d6a8ce9958d8"
+    }
+  },
+  "material_shapes": [
+    {
+      "id": 7500,
+      "materialsNull": false,
+      "materialOrder": [
+        8050,
+        8101
+      ]
+    },
+    {
+      "id": 7501,
+      "materialsNull": false,
+      "materialOrder": [
+        8051,
+        8102
+      ]
+    },
+    {
+      "id": 7502,
+      "materialsNull": false,
+      "materialOrder": [
+        8052,
+        8101
+      ]
+    },
+    {
+      "id": 7503,
+      "materialsNull": false,
+      "materialOrder": [
+        8053,
+        8104
+      ]
+    },
+    {
+      "id": 7504,
+      "materialsNull": false,
+      "materialOrder": [
+        8054,
+        8105
+      ]
+    },
+    {
+      "id": 7505,
+      "materialsNull": false,
+      "materialOrder": [
+        8055,
+        8106
+      ]
+    },
+    {
+      "id": 7506,
+      "materialsNull": false,
+      "materialOrder": [
+        8056,
+        8107
+      ]
+    },
+    {
+      "id": 7507,
+      "materialsNull": false,
+      "materialOrder": [
+        8057,
+        8108
+      ]
+    },
+    {
+      "id": 7508,
+      "materialsNull": false,
+      "materialOrder": [
+        8058,
+        8109
+      ]
+    },
+    {
+      "id": 7520,
+      "materialsNull": false,
+      "materialOrder": []
+    },
+    {
+      "id": 7521,
+      "materialsNull": false,
+      "materialOrder": []
+    },
+    {
+      "id": 7522,
+      "materialsNull": false,
+      "materialOrder": [
+        8001,
+        8010,
+        8050,
+        8101
+      ]
+    },
+    {
+      "id": 7523,
+      "materialsNull": false,
+      "materialOrder": [
+        8002,
+        8011,
+        8050
+      ]
+    },
+    {
+      "id": 7524,
+      "materialsNull": false,
+      "materialOrder": [
+        8126,
+        43001
+      ]
+    },
+    {
+      "id": 7525,
+      "materialsNull": false,
+      "materialOrder": []
+    },
+    {
+      "id": 7526,
+      "materialsNull": false,
+      "materialOrder": []
+    },
+    {
+      "id": 7527,
+      "materialsNull": false,
+      "materialOrder": []
+    },
+    {
+      "id": 7550,
+      "materialsNull": false,
+      "materialOrder": [
+        8050,
+        8120
+      ]
+    },
+    {
+      "id": 7551,
+      "materialsNull": false,
+      "materialOrder": [
+        8101,
+        8124
+      ]
+    },
+    {
+      "id": 7552,
+      "materialsNull": false,
+      "materialOrder": [
+        8000,
+        8124
+      ]
+    },
+    {
+      "id": 7553,
+      "materialsNull": false,
+      "materialOrder": [
+        8000,
+        8101,
+        8120
+      ]
+    },
+    {
+      "id": 7554,
+      "materialsNull": false,
+      "materialOrder": [
+        8001,
+        8121
+      ]
+    },
+    {
+      "id": 7555,
+      "materialsNull": false,
+      "materialOrder": [
+        8001,
+        8125
+      ]
+    },
+    {
+      "id": 7556,
+      "materialsNull": false,
+      "materialOrder": [
+        8001,
+        8126
+      ]
+    },
+    {
+      "id": 7557,
+      "materialsNull": false,
+      "materialOrder": [
+        8050,
+        8126
+      ]
+    },
+    {
+      "id": 7558,
+      "materialsNull": false,
+      "materialOrder": [
+        8101,
+        8122,
+        8128
+      ]
+    },
+    {
+      "id": 7559,
+      "materialsNull": false,
+      "materialOrder": [
+        8101,
+        8127,
+        8128
+      ]
+    },
+    {
+      "id": 7560,
+      "materialsNull": false,
+      "materialOrder": [
+        8003,
+        8129,
+        8130
+      ]
+    },
+    {
+      "id": 7561,
+      "materialsNull": false,
+      "materialOrder": [
+        8003,
+        8101,
+        8123,
+        8130
+      ]
+    },
+    {
+      "id": 7600,
+      "materialsNull": false,
+      "materialOrder": [
+        8000,
+        8102,
+        8124
+      ]
+    },
+    {
+      "id": 7601,
+      "materialsNull": false,
+      "materialOrder": [
+        8050,
+        8102,
+        8145
+      ]
+    },
+    {
+      "id": 7602,
+      "materialsNull": false,
+      "materialOrder": [
+        8050,
+        8145
+      ]
+    },
+    {
+      "id": 7603,
+      "materialsNull": false,
+      "materialOrder": [
+        8000,
+        8051,
+        8145
+      ]
+    },
+    {
+      "id": 7604,
+      "materialsNull": false,
+      "materialOrder": [
+        8001,
+        8143,
+        8146
+      ]
+    },
+    {
+      "id": 7605,
+      "materialsNull": false,
+      "materialOrder": [
+        8001,
+        8125,
+        8143
+      ]
+    },
+    {
+      "id": 7606,
+      "materialsNull": false,
+      "materialOrder": [
+        8001,
+        8051,
+        8147
+      ]
+    },
+    {
+      "id": 7607,
+      "materialsNull": false,
+      "materialOrder": [
+        8140,
+        8147
+      ]
+    },
+    {
+      "id": 7608,
+      "materialsNull": false,
+      "materialOrder": [
+        8141,
+        8148,
+        8149
+      ]
+    },
+    {
+      "id": 7609,
+      "materialsNull": false,
+      "materialOrder": [
+        8002,
+        8144,
+        8148,
+        8149
+      ]
+    },
+    {
+      "id": 7610,
+      "materialsNull": false,
+      "materialOrder": [
+        8123,
+        8150,
+        8151
+      ]
+    },
+    {
+      "id": 7611,
+      "materialsNull": false,
+      "materialOrder": [
+        8102,
+        8129,
+        8142,
+        8151
+      ]
+    },
+    {
+      "id": 7650,
+      "materialsNull": false,
+      "materialOrder": [
+        8050,
+        8162
+      ]
+    },
+    {
+      "id": 7651,
+      "materialsNull": false,
+      "materialOrder": [
+        8101,
+        8162
+      ]
+    },
+    {
+      "id": 7652,
+      "materialsNull": false,
+      "materialOrder": [
+        8000,
+        8162
+      ]
+    },
+    {
+      "id": 7654,
+      "materialsNull": false,
+      "materialOrder": [
+        8001,
+        8160,
+        8164
+      ]
+    },
+    {
+      "id": 7655,
+      "materialsNull": false,
+      "materialOrder": [
+        8160,
+        8163,
+        8164
+      ]
+    },
+    {
+      "id": 7656,
+      "materialsNull": false,
+      "materialOrder": [
+        8146,
+        8163,
+        8164
+      ]
+    },
+    {
+      "id": 7658,
+      "materialsNull": false,
+      "materialOrder": [
+        8127,
+        8161,
+        8166
+      ]
+    },
+    {
+      "id": 7659,
+      "materialsNull": false,
+      "materialOrder": [
+        8161,
+        8165,
+        8166
+      ]
+    },
+    {
+      "id": 7660,
+      "materialsNull": false,
+      "materialOrder": [
+        8050,
+        8167,
+        8168
+      ]
+    },
+    {
+      "id": 7661,
+      "materialsNull": false,
+      "materialOrder": [
+        8052,
+        8142,
+        8150,
+        8168
+      ]
+    },
+    {
+      "id": 7700,
+      "materialsNull": false,
+      "materialOrder": [
+        8000,
+        8053,
+        8182
+      ]
+    },
+    {
+      "id": 7701,
+      "materialsNull": false,
+      "materialOrder": [
+        8000,
+        8182
+      ]
+    },
+    {
+      "id": 7702,
+      "materialsNull": false,
+      "materialOrder": [
+        8053,
+        8182
+      ]
+    },
+    {
+      "id": 7703,
+      "materialsNull": false,
+      "materialOrder": [
+        8053,
+        8120,
+        8162
+      ]
+    },
+    {
+      "id": 7704,
+      "materialsNull": false,
+      "materialOrder": [
+        8121,
+        8183
+      ]
+    },
+    {
+      "id": 7705,
+      "materialsNull": false,
+      "materialOrder": [
+        8001,
+        8052,
+        8183
+      ]
+    },
+    {
+      "id": 7706,
+      "materialsNull": false,
+      "materialOrder": [
+        8001,
+        8184
+      ]
+    },
+    {
+      "id": 7707,
+      "materialsNull": false,
+      "materialOrder": [
+        8001,
+        8180
+      ]
+    },
+    {
+      "id": 7708,
+      "materialsNull": false,
+      "materialOrder": [
+        8002,
+        8181,
+        8186
+      ]
+    },
+    {
+      "id": 7709,
+      "materialsNull": false,
+      "materialOrder": [
+        8002,
+        8185,
+        8186
+      ]
+    },
+    {
+      "id": 7710,
+      "materialsNull": false,
+      "materialOrder": [
+        8003,
+        8187,
+        8188
+      ]
+    },
+    {
+      "id": 7711,
+      "materialsNull": false,
+      "materialOrder": [
+        8003,
+        8104,
+        8167,
+        8188
+      ]
+    },
+    {
+      "id": 7750,
+      "materialsNull": false,
+      "materialOrder": [
+        8105,
+        8162,
+        8202
+      ]
+    },
+    {
+      "id": 7751,
+      "materialsNull": false,
+      "materialOrder": [
+        8104,
+        8120,
+        8202
+      ]
+    },
+    {
+      "id": 7752,
+      "materialsNull": false,
+      "materialOrder": [
+        8000,
+        8145
+      ]
+    },
+    {
+      "id": 7753,
+      "materialsNull": false,
+      "materialOrder": [
+        8000,
+        8182,
+        8202
+      ]
+    },
+    {
+      "id": 7754,
+      "materialsNull": false,
+      "materialOrder": [
+        8001,
+        8184,
+        8204
+      ]
+    },
+    {
+      "id": 7755,
+      "materialsNull": false,
+      "materialOrder": [
+        8001,
+        8200,
+        8203
+      ]
+    },
+    {
+      "id": 7756,
+      "materialsNull": false,
+      "materialOrder": [
+        8180,
+        8200,
+        8204
+      ]
+    },
+    {
+      "id": 7757,
+      "materialsNull": false,
+      "materialOrder": [
+        8126,
+        8140,
+        8203
+      ]
+    },
+    {
+      "id": 7758,
+      "materialsNull": false,
+      "materialOrder": [
+        8201,
+        8205,
+        8206
+      ]
+    },
+    {
+      "id": 7759,
+      "materialsNull": false,
+      "materialOrder": [
+        8122,
+        8201,
+        8206
+      ]
+    },
+    {
+      "id": 7760,
+      "materialsNull": false,
+      "materialOrder": [
+        8151,
+        8207,
+        8208
+      ]
+    },
+    {
+      "id": 7761,
+      "materialsNull": false,
+      "materialOrder": [
+        8120,
+        8129,
+        8207,
+        8208
+      ]
+    },
+    {
+      "id": 7800,
+      "materialsNull": false,
+      "materialOrder": [
+        8052,
+        8162,
+        8202
+      ]
+    },
+    {
+      "id": 7801,
+      "materialsNull": false,
+      "materialOrder": [
+        8182,
+        8222
+      ]
+    },
+    {
+      "id": 7802,
+      "materialsNull": false,
+      "materialOrder": [
+        8055,
+        8222
+      ]
+    },
+    {
+      "id": 7803,
+      "materialsNull": false,
+      "materialOrder": [
+        8052,
+        8105,
+        8145
+      ]
+    },
+    {
+      "id": 7804,
+      "materialsNull": false,
+      "materialOrder": [
+        8203,
+        8220
+      ]
+    },
+    {
+      "id": 7805,
+      "materialsNull": false,
+      "materialOrder": [
+        8050,
+        8052,
+        8224
+      ]
+    },
+    {
+      "id": 7806,
+      "materialsNull": false,
+      "materialOrder": [
+        8105,
+        8121,
+        8223
+      ]
+    },
+    {
+      "id": 7807,
+      "materialsNull": false,
+      "materialOrder": [
+        8140,
+        8220,
+        8224
+      ]
+    },
+    {
+      "id": 7808,
+      "materialsNull": false,
+      "materialOrder": [
+        8141,
+        8221,
+        8226
+      ]
+    },
+    {
+      "id": 7809,
+      "materialsNull": false,
+      "materialOrder": [
+        8002,
+        8205,
+        8225,
+        8226
+      ]
+    },
+    {
+      "id": 7810,
+      "materialsNull": false,
+      "materialOrder": [
+        8207,
+        8227,
+        8228
+      ]
+    },
+    {
+      "id": 7811,
+      "materialsNull": false,
+      "materialOrder": [
+        8055,
+        8130,
+        8227,
+        8228
+      ]
+    },
+    {
+      "id": 7850,
+      "materialsNull": false,
+      "materialOrder": [
+        8056,
+        8145,
+        8242
+      ]
+    },
+    {
+      "id": 7851,
+      "materialsNull": false,
+      "materialOrder": [
+        8056,
+        8107,
+        8242
+      ]
+    },
+    {
+      "id": 7852,
+      "materialsNull": false,
+      "materialOrder": [
+        8056,
+        8107,
+        8202
+      ]
+    },
+    {
+      "id": 7853,
+      "materialsNull": false,
+      "materialOrder": [
+        8056,
+        8124,
+        8242
+      ]
+    },
+    {
+      "id": 7854,
+      "materialsNull": false,
+      "materialOrder": [
+        8240,
+        8244
+      ]
+    },
+    {
+      "id": 7855,
+      "materialsNull": false,
+      "materialOrder": [
+        8001,
+        8180,
+        8240
+      ]
+    },
+    {
+      "id": 7856,
+      "materialsNull": false,
+      "materialOrder": [
+        8140,
+        8244
+      ]
+    },
+    {
+      "id": 7857,
+      "materialsNull": false,
+      "materialOrder": [
+        8243,
+        8244
+      ]
+    },
+    {
+      "id": 7858,
+      "materialsNull": false,
+      "materialOrder": [
+        8106,
+        8241,
+        8245
+      ]
+    },
+    {
+      "id": 7859,
+      "materialsNull": false,
+      "materialOrder": [
+        8056,
+        8120,
+        8246
+      ]
+    },
+    {
+      "id": 7860,
+      "materialsNull": false,
+      "materialOrder": [
+        8151,
+        8247,
+        8248
+      ]
+    },
+    {
+      "id": 7861,
+      "materialsNull": false,
+      "materialOrder": [
+        8150,
+        8208,
+        8247,
+        8248
+      ]
+    },
+    {
+      "id": 7900,
+      "materialsNull": false,
+      "materialOrder": [
+        8056,
+        8108,
+        8242
+      ]
+    },
+    {
+      "id": 7901,
+      "materialsNull": false,
+      "materialOrder": [
+        8107,
+        8108,
+        8262
+      ]
+    },
+    {
+      "id": 7902,
+      "materialsNull": false,
+      "materialOrder": [
+        8000,
+        8108,
+        8262
+      ]
+    },
+    {
+      "id": 7903,
+      "materialsNull": false,
+      "materialOrder": [
+        8057,
+        8262
+      ]
+    },
+    {
+      "id": 7904,
+      "materialsNull": false,
+      "materialOrder": [
+        8057,
+        8260
+      ]
+    },
+    {
+      "id": 7905,
+      "materialsNull": false,
+      "materialOrder": [
+        8108,
+        8260,
+        8264
+      ]
+    },
+    {
+      "id": 7906,
+      "materialsNull": false,
+      "materialOrder": [
+        8001,
+        8263
+      ]
+    },
+    {
+      "id": 7907,
+      "materialsNull": false,
+      "materialOrder": [
+        8057,
+        8204,
+        8260
+      ]
+    },
+    {
+      "id": 7908,
+      "materialsNull": false,
+      "materialOrder": [
+        8002,
+        8261,
+        8266
+      ]
+    },
+    {
+      "id": 7909,
+      "materialsNull": false,
+      "materialOrder": [
+        8261,
+        8265,
+        8266
+      ]
+    },
+    {
+      "id": 7910,
+      "materialsNull": false,
+      "materialOrder": [
+        8228,
+        8267,
+        8268
+      ]
+    },
+    {
+      "id": 7911,
+      "materialsNull": false,
+      "materialOrder": [
+        8207,
+        8248,
+        8267,
+        8268
+      ]
+    },
+    {
+      "id": 7950,
+      "materialsNull": false,
+      "materialOrder": [
+        8120,
+        8282
+      ]
+    },
+    {
+      "id": 7951,
+      "materialsNull": false,
+      "materialOrder": [
+        8055,
+        8057,
+        8282
+      ]
+    },
+    {
+      "id": 7952,
+      "materialsNull": false,
+      "materialOrder": [
+        8058,
+        8182
+      ]
+    },
+    {
+      "id": 7953,
+      "materialsNull": false,
+      "materialOrder": [
+        8104,
+        8109,
+        8282
+      ]
+    },
+    {
+      "id": 7954,
+      "materialsNull": false,
+      "materialOrder": [
+        8243,
+        8280
+      ]
+    },
+    {
+      "id": 7955,
+      "materialsNull": false,
+      "materialOrder": [
+        8140,
+        8283
+      ]
+    },
+    {
+      "id": 7956,
+      "materialsNull": false,
+      "materialOrder": [
+        8102,
+        8183,
+        8284
+      ]
+    },
+    {
+      "id": 7957,
+      "materialsNull": false,
+      "materialOrder": [
+        8121,
+        8126,
+        8280
+      ]
+    },
+    {
+      "id": 7958,
+      "materialsNull": false,
+      "materialOrder": [
+        8122,
+        8220,
+        8281
+      ]
+    },
+    {
+      "id": 7959,
+      "materialsNull": false,
+      "materialOrder": [
+        8141,
+        8245,
+        8285,
+        8286
+      ]
+    },
+    {
+      "id": 7960,
+      "materialsNull": false,
+      "materialOrder": [
+        8003,
+        8141,
+        8181,
+        8288
+      ]
+    },
+    {
+      "id": 7961,
+      "materialsNull": false,
+      "materialOrder": [
+        8142,
+        8227,
+        8287,
+        8288
+      ]
+    }
+  ],
+  "methods": {
+    "CookingInfo.cs": {
+      "public bool IsLimit(": "72e0969aca12d30610397c8e816088605a385d7370360a2613aa55879cc98183",
+      "public long CalcCanMakeCount(": "07eb272659e2f89833b97b4cfc8f1b3d919908152c04314d78a5e34adf526871",
+      "public bool CanMake()": "537138e080101cec255e525162598e61e829da258ced2834869148bf71e8226f"
+    },
+    "CookingInfoParser.cs": {
+      "public int GetBestUnlockedRecoveryCookingId(": "39d48ccd46f87e2883caab8083f66165e2eac71f312757a51ce1164ee695e813",
+      "public void GetUnlockedCooking(": "8064cb9cda53eb0dee6bbd7031d03dc1bc89ab6597fb4c79d8fcf77377d210ed",
+      "public int GetLearnedCount(": "7c2160610bb1f408221a18d10aed84f3a3b0529ae43de9f3191ac0136d4d7506"
+    },
+    "CookingExtraInfoRecovery.cs": {
+      "public float GetTotalCurePercent(": "b1efe9f15c326f981794ff6cb6df8e8b49a48c692800b69348b685f55cbd6cf1",
+      "public long GetTotalCureValue(": "b27883fe4421b4402f6934e00ef307e5d50f2d3bdfe645a0297bb1a4c7e5d1c0"
+    },
+    "AlwaysCondition.cs": {
+      "public override bool IsMet(": "f9b1ca59152f87b7d7d98f4d1c7ab5372a4f76a2b35d38624ae357971c07119a"
+    },
+    "NoneCondition.cs": {
+      "public override bool IsMet(": "f8ea0c947ecaf20bb522064944c47b189f7b7c850cfe0ae8906d2c108a221d7d"
+    },
+    "MapUnlockCondition.cs": {
+      "public override bool IsMet(": "724911f763c4b8765eea22e48b8d31c72f8c733de8d46a2f746165ff31735f6d"
+    },
+    "UsedItemCondition.cs": {
+      "public override bool IsMet(": "987a36b97fce35ceb5f7c22d19e8fcb699656dd71141d718040a090578e2c4a7",
+      "public override (long current, long target) GetProgress(": "11ce0c888ee4f512bc71366489aeeb2e30475648788b635d1106bba5e040cbe4",
+      "private long GetValue(": "28b492d3c00d1484609200f00dadae5d3db76cfb5e73cd3d430d9f75edb0d316"
+    },
+    "Formula.cs": {
+      "public static int Float2Int(": "417a70628bd915de16b17bfacca315fb49ce39c6def7b1e0876d4b5ea7ad2d6f"
+    }
+  },
+  "runtime_bindings": {
+    "scripts/test_cooking_query_rules.ps1": "ba4680e3e1399323722df0d82ff91308e941a332a2acc47a557436ac0a2426e9",
+    "scripts/fixtures/cooking_query_rules_validation.cs": "351fcf86551e6408d7699d7a25ae10a095813285a5701de87a66424f9df873d5",
+    "unity/Assets/Game/Runtime/Offline/Cooking/OfflineCookingService.cs": "7e603d09e9fce39b01c62fa12a529c15fb0769e0110bbf98f9b4145912eb2782",
+    "unity/Assets/Game/Runtime/Offline/Cooking/Zjcs.Offline.Cooking.asmdef": "32af8b4859ba2d7e9a8b93522f921679499fbd2401efc32a143a7b5ea0ec2564",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCookingUseHistory.cs": "f6a0a0b4e6b8785ce5a8e74157ef3e84697e44820e6555b070d1ac6b1dca4371",
+    "unity/Assets/Game/Runtime/Offline/BagItemQueries/OfflineBagItemQueries.cs": "7c5b30b114d1894f7ca323f8932697111a9c92653337e2ab70036487a2409674",
+    "unity/Assets/Game/Runtime/Offline/BagItemQueries/Zjcs.Offline.BagItemQueries.asmdef": "ff3f35530d6e61f99021ca7521598d60285a0c5e090d299fe1b4d0b05fc4c04f"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/Cooking/OfficialCookingQueries.cs": "f3b624e742015d0ee368eef1f84c387d0db34f911c0751334415be6f6fb7deb3",
+    "unity/Assets/Game/Runtime/Official/Cooking/Zjcs.Official.Cooking.asmdef": "7d11ed877e3e6746a0d4cea77d7f385761fb85183a5002008e68198ee7fa8da1",
+    "unity/Assets/Game/Runtime/Official/Cooking.meta": "16ac2ec8060d566472e089d7358f998b6a4649fd8575725ef78d3bb5a6d4689f",
+    "unity/Assets/Game/Runtime/Official/Cooking/OfficialCookingQueries.cs.meta": "96e1915ceb787c0698b36c0e2906bf3bf91ebfb39b74d87674e275de9a06aaf2",
+    "unity/Assets/Game/Runtime/Official/Cooking/Zjcs.Official.Cooking.asmdef.meta": "e9ffb3e938a7ecd82ee9d496058b00213a6c4c6f0739a3e7128c1b58f4586ca4"
+  },
+  "adaptations": [
+    "Player availability remains with the caller; condition dispatch retains the original four consumed predicates.",
+    "Recipe and inventory callbacks replace global parser/player ownership without changing iteration, arithmetic or tie order.",
+    "Best recovery selection compares raw float percentages; display ranking separately retains Formula.Float2Int."
+  ]
+}

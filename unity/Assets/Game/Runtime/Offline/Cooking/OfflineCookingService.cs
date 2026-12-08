@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Zjcs.Official.Cooking;
 using Zjcs.Offline.Progression;
 
 namespace Zjcs.Offline.Cooking
@@ -59,21 +60,15 @@ namespace Zjcs.Offline.Cooking
 
         public long InventoryCount(int itemId)
         {
-            OfflineItemStack stack = profile.Save.Player.Inventory?.FirstOrDefault(value => value != null && value.ItemId == itemId);
-            return stack == null ? 0 : stack.Count;
+            return profile.InventoryCount(itemId);
         }
 
         public long MaxBatch(OfficialCookingRecipe recipe)
         {
-            if (recipe == null || recipe.materials == null || recipe.materials.Count == 0) return 0;
-            long count = catalog.Data.maxCookingCountAtATime;
-            foreach (OfficialCookingMaterial material in recipe.materials)
-            {
-                long need = material.count;
-                if (need <= 0) return 0;
-                count = Math.Min(count, InventoryCount(material.itemId) / need);
-            }
-            return Math.Max(0, count);
+            if (recipe == null) return 0;
+            return OfficialCookingQueries.CalcCanMakeCount(recipe.materials == null
+                ? null : recipe.materials.Select(material => new KeyValuePair<int, long>(material.itemId, material.count)),
+                catalog.Data.maxCookingCountAtATime, InventoryCount);
         }
 
         public bool IsUnlocked(OfficialCookingRecipe recipe)
@@ -83,18 +78,11 @@ namespace Zjcs.Offline.Cooking
 
         private static bool IsUnlocked(OfficialCookingRecipe recipe, OfflineMainlineSave save)
         {
-            switch (recipe.conditionType)
-            {
-                case "NoneCondition":
-                case "AlwaysCondition":
-                    return true;
-                case "MapUnlockCondition":
-                    return save?.Player?.UnlockedMapClassIds?.Contains(recipe.mapClassId) == true;
-                case "UsedItemCondition":
-                    return save?.Player?.AppliedInventoryEventIds?.Contains(UsedItemMarker(recipe)) == true;
-                default:
-                    return false;
-            }
+            if (save?.Player == null) return false;
+            return OfficialCookingQueries.IsConditionMet(recipe.conditionType, recipe.mapClassId,
+                recipe.formulaItemId, recipe.useSourceOperate,
+                map => save.Player.UnlockedMapClassIds.Contains(map),
+                (item, source) => OfflineCookingUseHistory.HasUsed(save.Player, item, source));
         }
 
         public IReadOnlyList<CookingEntry> GetVisibleEntries(float maxHp)
@@ -115,9 +103,10 @@ namespace Zjcs.Offline.Cooking
             });
 
             var recipes = new List<CookingEntry>();
-            foreach (OfficialCookingRecipe recipe in catalog.Recipes)
+            var unlocked = new List<OfficialCookingRecipe>();
+            OfficialCookingQueries.GetUnlockedCooking(catalog.Recipes, recipe => !IsUnlocked(recipe), ref unlocked);
+            foreach (OfficialCookingRecipe recipe in unlocked)
             {
-                if (!IsUnlocked(recipe)) continue;
                 recipes.Add(new CookingEntry
                 {
                     Kind = CookingEntryKind.Recipe,
@@ -144,23 +133,10 @@ namespace Zjcs.Offline.Cooking
 
         private int GetBestUnlockedRecoveryCookingId(float maxHp)
         {
-            if (maxHp <= 0 || float.IsNaN(maxHp) || float.IsInfinity(maxHp)) return 0;
-            int bestScore = int.MinValue;
-            int bestId = 0;
-            foreach (OfficialCookingRecipe recipe in catalog.Recipes)
-            {
-                if (recipe.type != 0 || !IsUnlocked(recipe)) continue;
-                OfficialCookingEffect recovery = recipe.effects.FirstOrDefault(value => value.kind == "CookingExtraInfoRecovery");
-                if (recovery == null) continue;
-                float score = recovery.curePercent + (float)(recovery.cureValue / maxHp);
-                int officialScore = (int)((double)score * 10000.0);
-                if (officialScore >= bestScore)
-                {
-                    bestScore = officialScore;
-                    bestId = recipe.id;
-                }
-            }
-            return bestId;
+            var recovery = catalog.Recipes.Where(recipe => recipe.type == 0).ToArray();
+            return OfficialCookingQueries.GetBestUnlockedRecoveryCookingId(recovery.Length == 0 ? null : recovery,
+                recipe => !IsUnlocked(recipe), recipe => RecoveryPercent(recipe, maxHp), recipe => recipe.id,
+                UnityEngine.Debug.LogError);
         }
 
         public CookingResult LearnFormula(int formulaItemId)
@@ -307,14 +283,18 @@ namespace Zjcs.Offline.Cooking
 
         private static int RecoveryScore(OfficialCookingRecipe recipe, float maxHp)
         {
-            if (recipe == null || recipe.type != 0 || maxHp <= 0) return 0;
-            OfficialCookingEffect effect = recipe.effects.FirstOrDefault(value => value.kind == "CookingExtraInfoRecovery");
-            return effect == null ? 0 : (int)((double)(effect.curePercent + (float)(effect.cureValue / maxHp)) * 10000.0);
+            return recipe == null || recipe.type != 0 ? 0 : OfficialCookingQueries.Float2Int(RecoveryPercent(recipe, maxHp));
+        }
+
+        private static float RecoveryPercent(OfficialCookingRecipe recipe, double maxHp)
+        {
+            var effect = recipe.effects.FirstOrDefault(value => value.type == 0 && value.kind == "CookingExtraInfoRecovery");
+            return OfficialCookingQueries.GetTotalCurePercent(effect.curePercent, effect.cureValue, maxHp);
         }
 
         private static string UsedItemMarker(OfficialCookingRecipe recipe)
         {
-            return "cooking:used-item:" + recipe.useSourceOperate + ":" + recipe.formulaItemId;
+            return OfflineCookingUseHistory.Marker(recipe.formulaItemId, recipe.useSourceOperate);
         }
 
         private static CookingResult Result(CookingResultStatus status, int itemId, long count = 0, string message = null)
