@@ -199,7 +199,7 @@ namespace Zjcs.Presentation.Combat
             using (var sha = SHA256.Create())
                 hash = BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(text.text))).Replace("-", "").ToLowerInvariant();
             var result = JsonUtility.FromJson<Data>(text.text);
-            if (receipt.manifest != "854_156383" || receipt.output_sha256 != hash || result.manifest != receipt.manifest
+            if (receipt.manifest != "911_156995" || receipt.output_sha256 != hash || result.manifest != receipt.manifest
                 || result.references == null || result.evolutions == null || result.supportIcons == null
                 || result.ranks == null || result.defaultRanks == null || result.rotations == null || result.extraCurves == null)
                 throw new InvalidOperationException("Original battle pet HUD source differs.");
