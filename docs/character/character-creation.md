@@ -31,6 +31,8 @@
 
 职业展示、头像与战斗的外观配置及皮肤、染色数据统一使用固定来源，保留原始预设、数据顺序和客户端解析规则；见[外观配置](../../assets/reference/profession-ui/appearance-config-source-manifest.json)及[数据表来源](../../assets/reference/profession-ui/appearance-tables-source-manifest.json)。
 
+既有创角皮肤类型和随机化标记按[当前配置来源](../../assets/reference/character-creation/current-appearance-config-rules-source-manifest.json)维护，保留原有类型范围及读取格式。
+
 开场的剧情配置、录像、对白语音及界面图集采用固定来源，保留官方肖像绑定和窗口布局。见[开场资源来源](../../assets/reference/character-creation/opening-source-manifest.json)。
 
 开场录像保留原始时序、结果与剧情专属界面，公共战斗能力见[表现与恢复](../combat/battle-execution.md#表现与恢复)。

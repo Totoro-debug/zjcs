@@ -40,17 +40,17 @@
       "sha256": "34cab603a818329f5657cf2bd39461e27938d12d07b85b3b33a0ad1477d10f2d"
     },
     {
-      "bytes": 1648,
+      "bytes": 1656,
       "name": "appearance-config-rules.json",
-      "sha256": "5322e0ca4a0a45e173c8eca973165d1af68c3c5c9cc0c8c9cb6597282f513591"
+      "sha256": "d95955e1f95be36dbd6379716079f06143926062fa9bd2643a27ca88b339b179"
     }
   ],
   "sources": {
     "appearance-config-rules.json": {
-      "generator": "scripts/prepare_character_creation_appearance_rules.py",
-      "input_manifest": "assets/reference/character-creation/appearance-config-rules-source-manifest.json",
-      "input_manifest_sha256": "98544b41ee80ceabd26f54e5c69d02651386c10db47d073efbe3f53003be8918",
-      "output_sha256": "5322e0ca4a0a45e173c8eca973165d1af68c3c5c9cc0c8c9cb6597282f513591"
+      "generator": "scripts/bind_current_creation_appearance_rules.py",
+      "input_manifest": "assets/reference/character-creation/current-appearance-config-rules-source-manifest.json",
+      "input_manifest_sha256": "138d49bc450254ec6bb1f36f0b6bbf528ca6e2fd6942879527965e8c03180967",
+      "output_sha256": "d95955e1f95be36dbd6379716079f06143926062fa9bd2643a27ca88b339b179"
     },
     "appearance-options.json": {
       "generator": "scripts/official_appearance_catalog.py",
