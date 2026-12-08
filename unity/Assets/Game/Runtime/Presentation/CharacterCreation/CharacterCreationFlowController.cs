@@ -85,6 +85,7 @@ namespace Zjcs.Presentation.CharacterCreation
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-homeAcceptance") >= 0) return;
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--zjcs-validate-home-output-detail") >= 0) return;
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--zjcs-validate-home-bed") >= 0) return;
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--zjcs-validate-home-diningtable") >= 0) return;
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--zjcs-validate-home-airship") >= 0) return;
             // The embedded animation component diagnostic owns its camera and never opens a user profile.
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--zjcs-validate-embedded-mecanim") >= 0) return;

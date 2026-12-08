@@ -140,6 +140,7 @@ public static partial class HomeBedRuntimeValidation
     public static void Run()
     {
         ValidateOwnedProject();
+        work = Zjcs.Validation.HomeCommon.HomeValidationWorkspace.Require(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"));
         Environment.SetEnvironmentVariable("ZJCS_BATTLE_INPUT_AUTOMATION", "1");
         ConfigurePortraitView();
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -170,18 +171,8 @@ public static partial class HomeBedRuntimeValidation
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Boot()
     {
-        var args = Environment.GetCommandLineArgs();
-        int index = Array.IndexOf(args, Argument);
-        if (index < 0) return;
-        if (index + 1 >= args.Length) throw new ArgumentException("Bed verification requires its output directory.");
-        work = Path.GetFullPath(args[index + 1]);
-        if (!File.Exists(Path.Combine(work, ".zjcs-validation.json")))
-            throw new InvalidOperationException("Bed verification requires an owned validation workspace.");
-        var marker = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(work, ".zjcs-validation.json")));
-        string repository = Path.GetFullPath((string)marker["repository"]);
-        string validation = Path.Combine(repository, "output", "validation") + Path.DirectorySeparatorChar;
-        if ((int)marker["format"] != 1 || !work.StartsWith(validation, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException("Bed verification output is outside repository validation.");
+        work = Zjcs.Validation.HomeCommon.HomeValidationWorkspace.FromCommandLine(Argument);
+        if (work == null) return;
         errors = checksCount = 0;
         Application.logMessageReceived += OnLog;
         var runner = new GameObject("HomeBedValidationRunner");

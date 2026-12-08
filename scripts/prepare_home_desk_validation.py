@@ -14,13 +14,15 @@ def prepare(project, work):
     work = work.resolve()
     if not work.is_relative_to(ROOT / 'output/validation'):
         raise ValueError('Use an isolated validation output')
-    base = ROOT / 'scripts/fixtures/home_diningtable_runtime_validation.cs'
+    base = ROOT / 'unity/Assets/Game/Validation/HomeDiningTable/HomeDiningTableRuntimeValidation.cs'
     checks = ROOT / 'scripts/fixtures/home_desk_runtime_validation.cs'
     text = method(base.read_text('utf8'), 'private static IEnumerator RunChecks()',
         'private static IEnumerator RunChecks() { return RunDeskChecks(); }')
     text = text.replace('public static class HomeDiningTableRuntimeValidation', 'public static partial class HomeDeskRuntimeValidation')
     text = text.replace('HomeDiningTableRuntimeValidation', 'HomeDeskRuntimeValidation')
     text = text.replace('ZJCS_DINING_PROJECT', 'ZJCS_DESK_PROJECT').replace('HOME_DININGTABLE_', 'HOME_DESK_')
+    text = text.replace('--zjcs-validate-home-diningtable', '--zjcs-validate-home-desk')
+    text = text.replace('diningtable-result.json', 'desk-result.json')
     # Unity already imports changed inputs before executeMethod. ForceUpdate here
     # invalidates the entire independent project's otherwise reusable cache.
     text = text.replace('AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);',
@@ -35,7 +37,7 @@ def prepare(project, work):
     (fixture / 'TreasureTipsValidation.cs').write_bytes(tips.read_bytes())
     from prepare_treasure_tip_rules import prepare as prepare_tip_rules
     prepare_tip_rules(oracle=fixture/'OriginalTreasureTips.cs')
-    references = ['Launch', 'Zjcs.Editor', 'Zjcs.Presentation.Home', 'Zjcs.Presentation.World',
+    references = ['Zjcs.Validation.HomeCommon', 'Zjcs.Official.HomeDecorationUI', 'Launch', 'Zjcs.Editor', 'Zjcs.Presentation.Home', 'Zjcs.Presentation.World',
         'Zjcs.Offline.Progression', 'Zjcs.Offline.State', 'Zjcs.Offline.CharacterCreation', 'Zjcs.Official.TreasureCultivation',
         'Zjcs.Offline.Home', 'Zjcs.Offline.HomeSceneInput', 'Zjcs.Offline.PartnersUI', 'Zjcs.Offline.HomeTipDots',
         'Zjcs.Official.HomeFurniture', 'Zjcs.Official.HomeHudUI', 'Zjcs.Official.HomeUI', 'Zjcs.Official.HomeSceneInput',

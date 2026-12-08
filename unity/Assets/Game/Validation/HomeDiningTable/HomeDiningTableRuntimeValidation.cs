@@ -6,12 +6,13 @@ using System.Linq;
 using System.Reflection;
 using Spine.Unity;
 using TMPro;
+#if UNITY_EDITOR
 using UnityEditor;
 using UnityEditor.SceneManagement;
+#endif
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using Zjcs.Editor;
 using Zjcs.Offline.CharacterCreation;
 using Zjcs.Offline.Home;
 using Zjcs.Offline.HomeSceneInput;
@@ -30,19 +31,54 @@ using Zjcs.Official.WorldUI;
 using Zjcs.Presentation.Home;
 using Zjcs.Presentation.World;
 using Object = UnityEngine.Object;
+using Zjcs.Validation.HomeCommon;
 
+#if UNITY_EDITOR
 [InitializeOnLoad]
+#endif
 public static class HomeDiningTableRuntimeValidation
 {
     private const string Active = "Zjcs.HomeDiningTableRuntimeValidation.Active";
 
     private static int errors;
     private static HomeFeatureRuntime home;
+    public const string Argument = "--zjcs-validate-home-diningtable";
+    private static string work;
+    private static bool finished;
+    private static int soundChecks;
+    [Serializable] private sealed class Result { public bool passed; public string error; public int checks; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void Boot()
+    {
+        work = HomeValidationWorkspace.FromCommandLine(Argument);
+        if (work != null) BeginRunner();
+    }
+
+    private static void BeginRunner()
+    {
+        work = HomeValidationWorkspace.Require(work ?? Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"));
+        errors = checksCount = soundChecks = 0; finished = false;
+        Application.runInBackground = true;
+        AudioListener.volume = 0f;
+        Environment.SetEnvironmentVariable("ZJCS_BATTLE_INPUT_AUTOMATION", "1");
+        Application.logMessageReceived += OnLog;
+        var runner = new GameObject("HomeDiningTableValidationRunner", typeof(AudioListener));
+        Object.DontDestroyOnLoad(runner);
+        runner.AddComponent<Runner>();
+    }
 
     private sealed class Runner : MonoBehaviour
     {
+        private float deadline;
+        private void Update()
+        {
+            if (deadline > 0 && Time.realtimeSinceStartup > deadline)
+                Finish(new TimeoutException("DiningTable runtime E2E validation timed out."));
+        }
         private IEnumerator Start()
         {
+            deadline = Time.realtimeSinceStartup + 900f;
             var stack = new Stack<IEnumerator>();
             stack.Push(RunChecks());
             while (stack.Count > 0)
@@ -76,6 +112,7 @@ public static class HomeDiningTableRuntimeValidation
         }
     }
 
+#if UNITY_EDITOR
     static HomeDiningTableRuntimeValidation()
     {
         EditorApplication.playModeStateChanged += state =>
@@ -83,12 +120,7 @@ public static class HomeDiningTableRuntimeValidation
             if (state == PlayModeStateChange.EnteredPlayMode && SessionState.GetBool(Active, false))
             {
                 ConfigurePortraitView();
-                AudioListener.volume = 0f;
-                Application.runInBackground = true;
-                Application.logMessageReceived += OnLog;
-                var runner = new GameObject("HomeDiningTableValidationRunner");
-                Object.DontDestroyOnLoad(runner);
-                runner.AddComponent<Runner>();
+                BeginRunner();
             }
         };
 
@@ -112,17 +144,18 @@ public static class HomeDiningTableRuntimeValidation
     public static void Run()
     {
         ValidateOwnedProject();
+        work = HomeValidationWorkspace.Require(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"));
         Environment.SetEnvironmentVariable("ZJCS_BATTLE_INPUT_AUTOMATION", "1");
         ConfigurePortraitView();
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         SessionState.SetBool(Active, true);
-        SessionState.SetFloat(Active + ".Deadline", (float)EditorApplication.timeSinceStartup + 420f);
+        SessionState.SetFloat(Active + ".Deadline", (float)EditorApplication.timeSinceStartup + 900f);
         EditorApplication.EnterPlaymode();
     }
 
     private static void ConfigurePortraitView()
     {
-        typeof(Zjcs.Editor.Home.HomeAcceptanceLauncher)
+        Type.GetType("Zjcs.Editor.Home.HomeAcceptanceLauncher, Zjcs.Editor", true)
             .GetMethod("ConfigurePortraitGameView", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)
             .Invoke(null, new object[] { 675, 1463 });
     }
@@ -137,6 +170,8 @@ public static class HomeDiningTableRuntimeValidation
         }
     }
 
+#endif
+
     private static void OnLog(string text, string stack, LogType type)
     {
         if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert)
@@ -148,10 +183,15 @@ public static class HomeDiningTableRuntimeValidation
 
     private static void Finish(Exception error)
     {
+        if (finished) return;
+        finished = true;
+#if UNITY_EDITOR
         SessionState.SetBool(Active, false);
-        try { home?.Close(); } catch { }
+#endif
+        try { home?.Close(); } catch (Exception closeError) { error ??= closeError; }
         home = null;
         Application.logMessageReceived -= OnLog;
+        if (error == null && errors > 0) error = new Exception("Unexpected Unity errors including cleanup: " + errors);
         if (error == null)
         {
             Debug.Log("HOME_DININGTABLE_RUNTIME_PASSED: states, notice, UnlockCommunication story, mask, repair effect, persistence, NPC bubble tip, dialogue acknowledge, TipDots, FunctionLimit 57, and all 6 skins verified.");
@@ -160,37 +200,35 @@ public static class HomeDiningTableRuntimeValidation
         {
             Debug.LogException(error);
         }
+        File.WriteAllText(Path.Combine(Work, "diningtable-result.json"), JsonUtility.ToJson(new Result {
+            passed = error == null, error = error?.ToString(), checks = checksCount }, true));
+#if UNITY_EDITOR
         EditorApplication.Exit(error == null ? 0 : 1);
+#else
+        Application.Quit(error == null ? 0 : 1);
+#endif
     }
 
     private sealed class NativePointer : IHomeSceneClickPointer
     {
-        public bool LeftDown { get; private set; }
-        public bool LeftUp { get; private set; }
-        public Vector2 Position { get; private set; }
-        public int Width => Screen.width;
-        public int Height => Screen.height;
+        private readonly HomeValidationScenePointer pointer = new HomeValidationScenePointer();
+        public bool LeftDown => pointer.LeftDown;
+        public bool LeftUp => pointer.LeftUp;
+        public Vector2 Position => pointer.Position;
+        public int Width => pointer.Width;
+        public int Height => pointer.Height;
 
-        public void ClickWorldPoint(HomeFeatureRuntime runtime, Vector3 worldPoint)
+        public void ClickWorldPoint(HomeFeatureRuntime runtime, Vector3 point)
         {
-            Camera cam = runtime.Scene.Camera;
-            Position = cam.WorldToScreenPoint(worldPoint);
-            Physics.SyncTransforms();
             object nativeInput = Field<object>(runtime, "nativeSceneInput");
             MethodInfo tick = nativeInput.GetType().GetMethod("Tick");
             MethodInfo late = nativeInput.GetType().GetMethod("LateTick");
-            LeftDown = true;
-            tick.Invoke(nativeInput, null);
-            LeftDown = false;
-            late.Invoke(nativeInput, null);
-            LeftUp = true;
-            tick.Invoke(nativeInput, null);
-            LeftUp = false;
-            late.Invoke(nativeInput, null);
+            pointer.ClickWorldPoint(runtime.Scene.Camera, point,
+                () => tick.Invoke(nativeInput, null), () => late.Invoke(nativeInput, null));
         }
     }
 
-    private static string Work => Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
+    private static string Work => work;
     private static int checksCount;
 
     private static void Require(bool condition, string message)
@@ -276,26 +314,12 @@ public static class HomeDiningTableRuntimeValidation
     private static Collider FindFurnitureCollider(HomeNpcChatEntry entry)
         => FindTouchCollider(entry);
 
-    private static void ClickUiButton(Button button)
+    private static void ClickUiButton(Button button, bool story = false)
     {
-        Require(button != null && button.gameObject.activeInHierarchy && button.interactable, "Target UI button must be clickable: " + (button ? button.name : "null"));
-        Canvas.ForceUpdateCanvases();
-        RectTransform rect = (RectTransform)button.transform;
-        Canvas canvas = rect.GetComponentInParent<Canvas>();
-        Camera cam = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
-        Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(cam, rect.TransformPoint(rect.rect.center));
-        PointerEventData pointer = new PointerEventData(EventSystem.current)
-        {
-            position = screenPoint,
-            button = PointerEventData.InputButton.Left
-        };
-        List<RaycastResult> hits = new List<RaycastResult>();
-        EventSystem.current.RaycastAll(pointer, hits);
-        Require(hits.Count > 0 && (hits[0].gameObject == button.gameObject || hits[0].gameObject.transform.IsChildOf(button.transform)),
-            "Simulated pointer must hit button " + button.name + " at " + screenPoint + ", instead hit: " + string.Join(",", hits.Select(h => h.gameObject.name)));
-        ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerDownHandler);
-        ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerUpHandler);
-        ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerClickHandler);
+        soundChecks += HomeValidationAudio.Click(button,
+            () => HomeValidationInput.Click(button, Require),
+            () => story ? Field<AudioSource>(Field<object>(home, "furnitureStories"), "soundSource")
+                : Field<AudioSource>(home.Hud, "partnerUiAudioSource"), Require);
     }
 
     private static IEnumerator Capture(string filename)
@@ -342,7 +366,7 @@ public static class HomeDiningTableRuntimeValidation
             guard++;
             if ((bool)typingField.GetValue(panel))
             {
-                ClickUiButton(nextBtn);
+                ClickUiButton(nextBtn, story: true);
                 yield return null;
             }
             float readyDeadline = Time.realtimeSinceStartup + 5f;
@@ -369,7 +393,7 @@ public static class HomeDiningTableRuntimeValidation
                     + " tmp=" + (talkTmp ? ("'" + talkTmp.text + "' active=" + talkTmp.isActiveAndEnabled + " max=" + talkTmp.maxVisibleCharacters + " chars=" + talkTmp.textInfo.characterCount + " verts=" + talkTmp.textInfo.meshInfo[0].vertexCount + " inhAlpha=" + talkTmp.canvasRenderer.GetInheritedAlpha() + " font=" + (talkTmp.font ? talkTmp.font.name : "null") + " color=" + talkTmp.color + " corners=" + corners[0] + "/" + corners[2]) : "null"));
                 yield return Capture(screenshotName);
             }
-            ClickUiButton(nextBtn);
+            ClickUiButton(nextBtn, story: true);
             yield return WaitFrames(2);
         }
 
@@ -865,10 +889,12 @@ public static class HomeDiningTableRuntimeValidation
         };
         foreach (var (skinId, prefabName, frameName) in skins)
         {
-            Require(home.HomeProgression.EquipSkin(home.Session, 0, (int)EFurniture.DiningTable, skinId, _ => 1, "diningtable-test:skin:" + skinId),
-                "Equip DiningTable skin " + skinId);
-            home.Scene.ApplyHomeSkins(home.Catalog.HomeSkins, home.Session.Skins, home.Rules);
-            home.RefreshNativeFurnitureSkins();
+            if (skinId != 4205)
+                Require(home.Profile.ApplyInventoryTransaction("diningtable-test:owned-skin:" + skinId, save => {
+                    if (!OfflineInventoryOperations.Grant(save.Player, skinId, 1, DateTimeOffset.UtcNow.ToUnixTimeSeconds()).IsApplied)
+                        throw new InvalidOperationException("Cannot seed the isolated dining-table skin: " + skinId);
+                }).IsApplied, "Own the original dining-table skin in the isolated profile: " + skinId);
+            yield return SelectSkin(skinId);
             yield return WaitFrames(4);
             GameObject live = home.NativeFurnitureInstance(EFurniture.DiningTable);
             Require(live != null && live.activeInHierarchy && live.name == prefabName + "(Clone)"
@@ -882,10 +908,62 @@ public static class HomeDiningTableRuntimeValidation
             {
                 yield return Capture(frameName);
             }
+            home.Close(); home = null;
+            yield return WaitFrames(3);
+            home = OpenHome(slot, saveRoot, pointer);
+            yield return WaitFrames(6);
+            FocusDiningTable(home);
+            Require(home.Session.SkinOf(0, (int)EFurniture.DiningTable)?.SkinItemId == skinId
+                && home.NativeFurnitureInstance(EFurniture.DiningTable).name == prefabName + "(Clone)",
+                "Cold reopening restores the selected native dining-table skin: " + skinId);
+            entry = DiningTableEntry(home);
+            pointer.ClickWorldPoint(home, FindFurnitureCollider(entry).bounds.center);
+            float openDeadline = Time.realtimeSinceStartup + 15;
+            while (!Object.FindObjectOfType<NpcPanel>() && Time.realtimeSinceStartup < openDeadline) yield return null;
+            Require(Object.FindObjectOfType<NpcPanel>(), "The restored skin collider opens the production partner panel: " + skinId);
+            home.Hud.CloseDialog();
+            yield return WaitFrames(5);
         }
 
+        Require(soundChecks > 0, "Original dining-table UI sound events reached actual muted playback");
         home.Close();
         home = null;
         yield return WaitFrames(3);
+    }
+
+    private static IEnumerator SelectSkin(int skinId)
+    {
+        home.Hud.ShowHomeSkins();
+        yield return WaitFrames(5);
+        var panel = Object.FindObjectOfType<Zjcs.Official.HomeDecorationUI.HomeSkinPanel>();
+        Require(panel, "The production decoration entry opens its original native panel");
+        float deadline = Time.realtimeSinceStartup + 30;
+        while (panel.GetComponent<WorldPopupWindow>().State != WorldPopupWindow.EState.Show
+            && Time.realtimeSinceStartup < deadline) yield return null;
+        Require(panel.GetComponent<WorldPopupWindow>().State == WorldPopupWindow.EState.Show,
+            "The original decoration opening animation finishes before input");
+        var furniture = panel.MainTabItems.Single(item => item.TabType == Zjcs.Official.HomeDecorationUI.HomeSkinType.Furniture)
+            .GetComponent<WorldTabItem>();
+        HomeValidationInput.ClickVisible(furniture, Require);
+        yield return WaitFrames(3);
+        var table = panel.GetComponentsInChildren<Zjcs.Official.HomeDecorationUI.HomeSkinFurnitureSubTabItem>(false)
+            .Single(item => item.NameText.myKey == "Efurniture.DiningTable").ItemToggle;
+        HomeValidationInput.ClickVisible(table, Require);
+        yield return WaitFrames(3);
+        Button FindCard() => panel.GetComponentsInChildren<Zjcs.Official.HomeDecorationUI.HomeSkinItem>(false)
+            .FirstOrDefault(item => item.ItemInfo != null && item.ItemInfo.ItemInfo.ClassId == skinId)?.ItemIcon.Button;
+        var list = panel.GetComponentInChildren<Zjcs.Official.HomeDecorationUI.HomeSkinFurnitureContent>().HomeSkinItemScrollRect;
+        yield return HomeValidationInput.ScrollLoopIntoView(list, FindCard, Require);
+        HomeValidationInput.ClickVisible(FindCard(), Require);
+        yield return WaitFrames(4);
+        Require(home.Session.SkinOf(0, (int)EFurniture.DiningTable)?.SkinItemId == skinId,
+            "The original dining-table card commits the real selected skin: " + skinId);
+        yield return Capture("diningtable-decoration-" + skinId + ".png");
+        HomeValidationInput.ClickVisible(panel.CloseBtn, Require);
+        deadline = Time.realtimeSinceStartup + 120;
+        while (panel && Time.realtimeSinceStartup < deadline) yield return null;
+        Require(!panel, "Decoration close finishes its native popup and camera return");
+        FocusDiningTable(home);
+        yield return WaitFrames(4);
     }
 }
