@@ -171,8 +171,8 @@ namespace Zjcs.Presentation.World
                 throw new InvalidDataException("Whale Island profile did not load its 43 original interaction regions.");
             foreach (object[] invalid in new[] {
                 new object[] { "Map16/interactions", "871_156598", 16, 43 },
-                new object[] { "Map16/interactions", "884_156692", 13, 43 },
-                new object[] { "Map16/interactions", "884_156692", 16, 42 } })
+                new object[] { "Map16/interactions", "911_156995", 13, 43 },
+                new object[] { "Map16/interactions", "911_156995", 16, 42 } })
             {
                 try { OfficialMainlineInteractionCatalog.Load((string)invalid[0], (string)invalid[1], (int)invalid[2], (int)invalid[3]); }
                 catch (InvalidDataException) { continue; }

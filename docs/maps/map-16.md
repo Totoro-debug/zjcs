@@ -16,6 +16,8 @@
 
 既有[区域标签数据](../../assets/reference/official-map/current-map16-region-labels-source-manifest.json)的区域、格网、进度、文本、颜色和位阶映射与当前输入一致，沿用原布局并同步来源版本。
 
+已接入的[离岛消失演出](../../assets/reference/official-map/current-map16-native-story-playables-source-manifest.json)完整原生层级、材质及网格与当前来源一致，沿用既有载荷、引用和 GUID；演出配置同步当前来源版本。
+
 ## 自定义实现
 
 - 地区时限从首次达到位阶 4 起算，保留各地区原偏移；高于位阶 4 免除该时限，绳索、等级及其他原条件保留，不使用合服加速。

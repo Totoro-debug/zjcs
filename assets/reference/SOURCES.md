@@ -454,3 +454,5 @@
 [鲸背岛既有地图配置](official-map/current-map16-definition-source-manifest.json)沿当前官方构造器和序列化器解码导航、摆放、组件、模板及表数据；模板新增的快进类型字段通过实际地图加载入口、导入及来源摘要检查后接入。内容一致的导航与[实体目录投影](official-map/current-map16-entity-catalog-source-manifest.json)沿用既有载荷，仅同步来源配置和导入入口；美术、剧情及其他规则继续独立维护来源。
 
 [鲸背岛既有剧情](official-map/current-map16-story-source-manifest.json)仅提取已接入的剧情图及其文本、交付和奖励依赖；当前选项表不再携带文本，按同版本地化键生成[运行数据](official-map/current-map16-story-runtime-source-manifest.json)。新增子图遮罩字段按原值保留，适用条件沿官方实现；格式变化须通过 Unity 生产数据类型导入及字段、选项和连接检查，历史来源清单保留。
+
+[鲸背岛已接入的消失演出](official-map/current-map16-native-story-playables-source-manifest.json)按完整原生层级、外部引用表、材质和网格逐项对应当前输入；内容一致的预制体与目录沿用原 GUID，其他依赖引用各自的当前来源凭据，仅同步演出配置中的版本。
