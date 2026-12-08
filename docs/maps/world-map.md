@@ -14,6 +14,8 @@
 
 已使用的主线共享交互、区域配置、雕像属性和体力奖励按[当前来源](../../assets/reference/official-map/current-shared-mainline-interactions-source-manifest.json)维护；各地图专用交互数据分别绑定来源。
 
+森之国、山之国与泽之国既有剧情实体标签、注册点和定位参数按[当前定位来源](../../assets/reference/official-map/current-mainline-story-spatial-source-manifest.json)维护，保留各地图原有实体范围及数据结构。
+
 森之国已使用的共享宝箱网格按[当前原始资源](../../assets/reference/official-map/current-common-chest-geometry-source-manifest.json)绑定，并根据原生顶点通道格式还原颜色；骨骼动画及其他地图实体分别维护来源。
 
 实体位移感知、浅水材质、变换锁定、显隐占地及 NPC 根标记复用[当前原始组件](../../assets/reference/official-map/current-entity-map-views-source-manifest.json)。坐标、地形掩码和占地覆盖直接调用所属原始世界的方法，根标记保持原组件与配置引用；显隐结束解除本次监听。组件迁移不代表所属实体预制体、服务与整图流程已完整接入。
