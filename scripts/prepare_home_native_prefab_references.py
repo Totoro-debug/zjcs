@@ -45,7 +45,7 @@ def prepare():
         outputs[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
     definition = RUNTIME / 'Zjcs.Offline.HomeNativeAssets.asmdef'
     write(definition, (json.dumps(dict(name='Zjcs.Offline.HomeNativeAssets', references=[
-        'Zjcs.Official.HomeEntityCreation', 'Zjcs.Official.HomeFurniture',
+        'Zjcs.Official.HomeEntityCreation', 'Zjcs.Official.HomeEntityBindings', 'Zjcs.Official.HomeFurniture',
         'Zjcs.Official.HomeEntityRuntime',
         'Zjcs.Official.HomeUI',
         'Zjcs.Official.ProfessionUI']), indent=2) + '\n').encode()); metadata(definition)

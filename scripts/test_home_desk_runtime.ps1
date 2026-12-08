@@ -66,33 +66,36 @@ foreach($name in @('home-native-prefab-references','home-tip-dot-catalog','treas
 $staged | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $work 'source-runtime.json') -Encoding utf8
 & $Python (Join-Path $PSScriptRoot 'prepare_home_desk_validation.py') --project $project --work $work
 if($LASTEXITCODE -ne 0) { throw 'Native workbench fixture preparation failed.' }
-. (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
-$env:ZJCS_DESK_PROJECT=$project
-$env:ZJCS_VALIDATION_DIR=$work
-$env:ZJCS_REPOSITORY_ROOT=$repository
-$env:ZJCS_BATTLE_INPUT_AUTOMATION='1'
-foreach($phase in @('Import','Run')) {
-    $log=Join-Path $work ($phase.ToLowerInvariant()+'.log')
-    $arguments=@('-noaudio','-force-d3d11','-job-worker-count','2','-gc-helper-count','2','-projectPath',('"'+$project+'"'),'-executeMethod',('HomeDeskRuntimeValidation.'+$phase),'-logFile',('"'+$log+'"'))
-    if($phase -eq 'Import') { $arguments=@('-batchmode','-nographics','-quit')+$arguments }
-    $process=Start-UnityOnInternalDisplay -Editor $Editor -ArgumentList $arguments
-    Write-Output ('Desk '+$phase+' PID '+$process.Id+', output: '+$work)
-    $timer=[Diagnostics.Stopwatch]::StartNew()
-    while(-not $process.WaitForExit(10000)) {
-        (Get-Item -LiteralPath $work).LastWriteTime=Get-Date
-        (Get-Item -LiteralPath (Split-Path $project)).LastWriteTime=Get-Date
-        if($timer.Elapsed.TotalMinutes -ge $TimeoutMinutes) {
-            Stop-Process -Id $process.Id
-            throw ('Workbench '+$phase+' timed out: '+$log)
-        }
-        if((Test-Path -LiteralPath $log) -and
-            (Select-String -LiteralPath $log -Pattern 'error CS\d+|Scripts have compiler errors' -Quiet)) {
-            Stop-Process -Id $process.Id
-            throw ('Workbench validation stopped: '+$log)
+. (Join-Path $PSScriptRoot 'unity_isolated_desktop.ps1')
+. (Join-Path $PSScriptRoot 'assert_unity_shader_log.ps1')
+$environmentNames = @('ZJCS_DESK_PROJECT','ZJCS_VALIDATION_DIR','ZJCS_REPOSITORY_ROOT','ZJCS_BATTLE_INPUT_AUTOMATION')
+$previousEnvironment = @{}
+foreach ($name in $environmentNames) { $previousEnvironment[$name] = [Environment]::GetEnvironmentVariable($name) }
+try {
+    $env:ZJCS_DESK_PROJECT=$project
+    $env:ZJCS_VALIDATION_DIR=$work
+    $env:ZJCS_REPOSITORY_ROOT=$repository
+    $env:ZJCS_BATTLE_INPUT_AUTOMATION='1'
+    foreach($phase in @('Import','Run')) {
+        $log=Join-Path $work ($phase.ToLowerInvariant()+'.log')
+        $arguments=@('-muteAudio','-force-d3d11','-job-worker-count','2','-gc-helper-count','2','-projectPath',('"'+$project+'"'),'-executeMethod',('HomeDeskRuntimeValidation.'+$phase),'-logFile',('"'+$log+'"'))
+        if($phase -eq 'Import') { $arguments=@('-batchmode','-nographics','-quit')+$arguments }
+        $launch=Start-UnityOnIsolatedDesktop -Workspace $work -Editor $Editor -ArgumentList $arguments
+        Write-Output ('Desk '+$phase+' worker PID '+$launch.WorkerId+', output: '+$work)
+        $state=Wait-UnityOnIsolatedDesktop $launch $log -TimeoutMinutes $TimeoutMinutes
+        Assert-UnityShaderLog -Path $log
+        $marker=if($phase -eq 'Import') { 'HOME_DESK_IMPORT_PASSED' } else { 'HOME_DESK_RUNTIME_PASSED:' }
+        if($state.ExitCode -ne 0 -or -not (Select-String -LiteralPath $log -SimpleMatch $marker -Quiet)) { throw ('Workbench '+$phase+' failed: '+$log) }
+    }
+    Assert-HomeValidationProject -Repository $repository -Project $project -RequireRuntimeInputs
+    foreach ($relative in $staged.Keys) {
+        if ((Get-FileHash -LiteralPath (Join-Path $project $relative.Substring(6)) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $staged[$relative]) {
+            throw ('Validated workbench source changed: '+$relative)
         }
     }
-    $process.Refresh()
-    $marker=if($phase -eq 'Import') { 'HOME_DESK_IMPORT_PASSED' } else { 'HOME_DESK_RUNTIME_PASSED:' }
-    if($process.ExitCode -ne 0 -or -not (Select-String -LiteralPath $log -SimpleMatch $marker -Quiet)) { throw ('Workbench '+$phase+' failed: '+$log) }
+    $result=Get-Content -LiteralPath (Join-Path $work 'desk-result.json') -Raw | ConvertFrom-Json
+    if (-not $result.passed) { throw ('Workbench verification failed: '+$result.error) }
+    Write-Output ('HOME_DESK_RUNTIME_PASSED: '+$result.checks+' checks; '+$work)
+} finally {
+    foreach ($name in $environmentNames) { [Environment]::SetEnvironmentVariable($name, $previousEnvironment[$name]) }
 }
-Write-Output ('HOME_DESK_RUNTIME_PASSED: '+$work)
