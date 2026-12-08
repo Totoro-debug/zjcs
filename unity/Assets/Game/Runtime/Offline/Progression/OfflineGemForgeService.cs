@@ -106,9 +106,9 @@ namespace Zjcs.Offline.Equipment
         {
             this.session = session ?? throw new ArgumentNullException(nameof(session));
             this.equipment = equipment ?? throw new ArgumentNullException(nameof(equipment));
-            if (sourceRules == null || sourceRules.manifest != "854_156383"
+            if (sourceRules == null || (sourceRules.manifest != "854_156383" && sourceRules.manifest != "911_156995")
                 || sourceRules.gem_merge == null || sourceRules.gem_merge.Length == 0)
-                throw new ArgumentException("Gem forge rules must come from pinned manifest 854_156383.", nameof(sourceRules));
+                throw new ArgumentException("Gem forge rules require the current 911_156995 or retained 854_156383 source.", nameof(sourceRules));
             rules = sourceRules.gem_merge.OrderBy(value => value.Rank).ToArray();
             storyCount = sourceRules.gem_merge_stories == null ? 0 : sourceRules.gem_merge_stories.Length;
             if (rules.Any(value => value == null || value.Rank <= 1 || value.RequireCount < 0
