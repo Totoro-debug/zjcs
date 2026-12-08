@@ -6,9 +6,10 @@ import io
 from pathlib import Path
 import subprocess
 import unittest
+import threading
 from unittest.mock import patch
 
-from committed_unity_snapshot import checked_path, snapshot
+from committed_unity_snapshot import checked_path, restore_lfs, snapshot
 from validation_workspace import temporary_validation_directory
 
 
@@ -265,6 +266,53 @@ class SnapshotTests(unittest.TestCase):
             root = snapshot(self.repository, self.workspace)
         self.assertEqual((root / asset.relative_to(self.repository)).read_bytes(), payload)
         self.assertEqual(asset.read_bytes(), payload)
+
+    def lock_snapshot_pointer(self, asset):
+        import ctypes
+        from ctypes import wintypes
+        relative = asset.relative_to(self.repository).as_posix()
+        pointer = self.git('show', 'HEAD:' + relative).encode() + b'\n'
+        target = self.workspace / 'source' / relative
+        target.parent.mkdir(parents=True)
+        target.write_bytes(pointer)
+        kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+        kernel.CreateFileW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
+                                      ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+        kernel.CreateFileW.restype = wintypes.HANDLE
+        kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+        kernel.CloseHandle.restype = wintypes.BOOL
+        # Permit readers/writers, but hold the exact Windows deletion/rename lease.
+        handle = kernel.CreateFileW(str(target), 0x80000000, 3, None, 3, 0x80, None)
+        if handle == wintypes.HANDLE(-1).value:
+            raise ctypes.WinError(ctypes.get_last_error())
+        return target, pointer, lambda: kernel.CloseHandle(handle)
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows file sharing')
+    def test_lfs_restore_completes_after_real_windows_file_lease_releases(self):
+        asset, payload = self.prepare_working_lfs_payload()
+        target, _, close = self.lock_snapshot_pointer(asset)
+        release = threading.Timer(.2, close)
+        release.start()
+        try:
+            restore_lfs(self.repository, target, asset.relative_to(self.repository).as_posix())
+        finally:
+            release.join()
+        self.assertEqual(target.read_bytes(), payload)
+        self.assertEqual(asset.read_bytes(), payload)
+        self.assertFalse(target.with_name(target.name + '.snapshot-tmp').exists())
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows file sharing')
+    def test_persistent_windows_file_lease_keeps_pointer_and_cleans_temporary_payload(self):
+        asset, payload = self.prepare_working_lfs_payload()
+        target, pointer, close = self.lock_snapshot_pointer(asset)
+        try:
+            with self.assertRaises(PermissionError):
+                restore_lfs(self.repository, target, asset.relative_to(self.repository).as_posix())
+        finally:
+            close()
+        self.assertEqual(target.read_bytes(), pointer)
+        self.assertEqual(asset.read_bytes(), payload)
+        self.assertFalse(target.with_name(target.name + '.snapshot-tmp').exists())
 
     def test_same_size_modified_working_payload_is_not_reused(self):
         asset, payload = self.prepare_working_lfs_payload()

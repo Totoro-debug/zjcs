@@ -8,6 +8,7 @@ import subprocess
 import tarfile
 import shutil
 import uuid
+import time
 
 
 INPUTS = ('unity/Assets', 'unity/Packages', 'unity/ProjectSettings', 'assets/reference', 'official-source.json')
@@ -64,6 +65,17 @@ def reuse_lfs_payload(path, pointer):
     return fields[b'oid'] == ('sha256:' + digest).encode()
 
 
+def replace_snapshot_file(source, target):
+    for attempt in range(7):
+        try:
+            os.replace(source, target)
+            return
+        except OSError as failure:
+            if getattr(failure, 'winerror', None) not in (5, 32, 33) or attempt == 6:
+                raise
+            time.sleep(min(.05 * 2 ** attempt, .5))
+
+
 def restore_lfs(repository, path, relative=None):
     if path.stat().st_size > 1024:
         return
@@ -84,7 +96,7 @@ def restore_lfs(repository, path, relative=None):
             digest = hashlib.file_digest(stream, 'sha256').hexdigest()
         if temporary.stat().st_size != int(fields[b'size']) or 'sha256:' + digest != fields[b'oid'].decode():
             raise ValueError('LFS payload differs from committed pointer: ' + str(path))
-        os.replace(temporary, path)
+        replace_snapshot_file(temporary, path)
     finally:
         temporary.unlink(missing_ok=True)
 
@@ -105,11 +117,11 @@ def normalize_case_alias(root, old_name, new_name, normalized):
         temporary = checked_path(root, relative + '.snapshot-case-' + uuid.uuid4().hex)
         if temporary.exists():
             raise FileExistsError(temporary)
-        os.replace(source, temporary)
+        replace_snapshot_file(source, temporary)
         try:
-            os.replace(temporary, target)
+            replace_snapshot_file(temporary, target)
         except BaseException:
-            os.replace(temporary, source)
+            replace_snapshot_file(temporary, source)
             raise
         normalized.add(relative)
 
@@ -285,7 +297,7 @@ def snapshot(repository, workspace, commit='HEAD'):
     temporary = receipt.with_suffix('.json.tmp')
     temporary.write_text(json.dumps(dict(format=1, repository=str(repository), commit=target_commit,
                                         files=records), separators=(',', ':')) + '\n', 'utf8')
-    os.replace(temporary, receipt)
+    replace_snapshot_file(temporary, receipt)
     print(f'Committed Unity source: {target_commit}; {len(changed)} changed, {len(files)} files; no worktree', flush=True)
     return root
 
