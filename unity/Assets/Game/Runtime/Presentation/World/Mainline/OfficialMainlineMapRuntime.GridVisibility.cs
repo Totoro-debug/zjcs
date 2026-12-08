@@ -67,7 +67,7 @@ namespace Zjcs.Presentation.World
             {
                 if (config.manifest != "871_156598" || config.viewRange != 5 || config.regions?.Length != 106)
                     throw new InvalidDataException("Original Map13 visibility configuration is unbound.");
-                var labels = MainlineRegionGridData.Load<Map13LabelData>("Map13/Native/region-label-data", 13, "871_156598", 106);
+                var labels = MainlineRegionGridData.Load<Map13LabelData>("Map13/Native/region-label-data", 13, "911_156995", 106);
                 return p => labels.QueryRegion(p.X, p.Y);
             }
         }
