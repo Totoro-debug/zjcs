@@ -18,7 +18,8 @@ $ErrorActionPreference = 'Stop'
 $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 . (Join-Path $PSScriptRoot 'validation_workspace.ps1')
 . (Join-Path $PSScriptRoot 'release_workspace.ps1')
-. (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
+. (Join-Path $PSScriptRoot 'unity_isolated_desktop.ps1')
+. (Join-Path $PSScriptRoot 'assert_unity_shader_log.ps1')
 function Invoke-ReleaseGit([string[]]$GitArguments) {
     # Runtime source manifests hash the original bytes.  A Windows user's
     # core.autocrlf setting must not rewrite checked-out build inputs.
@@ -90,12 +91,14 @@ try {
     $env:ZJCS_REPOSITORY_ROOT = $source
     $env:ZJCS_WINDOWS_RELEASE_EXE = Join-Path $workspace 'Player/Zjcs.exe'
     $env:ZJCS_CLEAN_BUILD_CACHE = if ($CleanBuildCache) { '1' } else { $null }
-    $log = Join-Path $workspace 'build.log'
-    $build = Start-UnityOnInternalDisplay -Editor $editor -ArgumentList @(
+    $launchWorkspace = New-ZjcsValidationWorkspace -Name 'windows-build'
+    $log = Join-Path $launchWorkspace 'build.log'
+    $launch = Start-UnityOnIsolatedDesktop -Workspace $launchWorkspace -RepositoryRoot $source -Editor $editor -ArgumentList @(
         '-batchmode','-nographics','-quit','-muteAudio','-projectPath',('"'+$project+'"'),
         '-job-worker-count','2','-gc-helper-count','2',
         '-executeMethod','Zjcs.Editor.ProjectTools.BuildWindowsGame','-logFile',('"'+$log+'"'))
-    $build.WaitForExit()
+    $build = Wait-UnityOnIsolatedDesktop $launch $log -TimeoutMinutes 180
+    Assert-UnityShaderLog -Path $log
     if ($build.ExitCode -ne 0 -or -not (Select-String -LiteralPath $log -SimpleMatch 'Windows game built to')) {
         throw "Release build failed. See $log"
     }

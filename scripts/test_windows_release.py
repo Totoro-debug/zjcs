@@ -52,12 +52,19 @@ class ReleaseTests(unittest.TestCase):
         (repository/'.gitignore').write_text('/output/\n/unity/Library/\n')
         scripts = repository/'scripts'
         scripts.mkdir()
-        for name in ('release_windows.ps1', 'release_workspace.ps1', 'unity_internal_display.ps1', 'validation_workspace.ps1',
+        for name in ('release_windows.ps1', 'release_workspace.ps1', 'unity_internal_display.ps1', 'unity_isolated_desktop.ps1',
+                     'assert_unity_shader_log.ps1', 'validation_workspace.ps1',
                      'committed_unity_snapshot.py', 'release_source_bytes.py', 'windows_player_snapshot.ps1'):
             shutil.copyfile(Path(__file__).parent/name, scripts/name)
         (repository/'unity/Assets').mkdir(parents=True)
         (repository/'assets/reference').mkdir(parents=True)
         (repository/'assets/reference/receipt.json').write_text('{}')
+        shared = repository/'unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization'
+        shared.mkdir(parents=True)
+        (shared/'lookup.json').write_bytes(b'{}\n')
+        (shared/'catalog.json').write_text(json.dumps({
+            'LookupResource': 'Map14/SharedSerialization/lookup',
+            'LookupSha256': hashlib.sha256(b'{}\n').hexdigest()}))
         # The real entry checks these provenance receipts even in prepare mode.
         gradient = repository/'unity/Assets/Official/Skills/skill-quality-gradient.json'
         gradient.parent.mkdir(parents=True)

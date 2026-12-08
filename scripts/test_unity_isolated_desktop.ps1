@@ -40,4 +40,14 @@ if ($worker) {
         if (-not $worker.WaitForExit(5000)) { throw 'The completed probe worker remained running.' }
     } finally { $worker.Dispose() }
 }
+$priorRoot = [Environment]::GetEnvironmentVariable('ZJCS_REPOSITORY_ROOT')
+try {
+    $env:ZJCS_REPOSITORY_ROOT = 'parent-process-root-must-remain'
+    $sourceProbe = Start-UnityOnIsolatedDesktop -Workspace $Workspace -RepositoryRoot $Workspace -Probe
+    $sourceState = Wait-UnityOnIsolatedDesktop $sourceProbe (Join-Path $Workspace 'source-probe.log') -TimeoutMinutes 1
+    if ($sourceState.ExitCode -ne 0 -or $sourceState.RepositoryRoot -ne [IO.Path]::GetFullPath($Workspace) -or
+        $env:ZJCS_REPOSITORY_ROOT -ne 'parent-process-root-must-remain') {
+        throw 'The isolated worker did not retain its selected source root independently of the parent environment.'
+    }
+} finally { [Environment]::SetEnvironmentVariable('ZJCS_REPOSITORY_ROOT', $priorRoot) }
 Write-Output 'UNITY_ISOLATED_DESKTOP_PROBE_PASSED (guarded non-input desktop; no Unity process launched)'

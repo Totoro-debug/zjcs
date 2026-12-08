@@ -129,11 +129,16 @@ function Start-UnityOnIsolatedDesktop {
     [CmdletBinding(DefaultParameterSetName = 'Run')]
     param(
         [Parameter(Mandatory)][string]$Workspace,
+        [string]$RepositoryRoot,
         [Parameter(Mandatory, ParameterSetName = 'Run')][string]$Editor,
         [Parameter(Mandatory, ParameterSetName = 'Run')][string[]]$ArgumentList,
         [Parameter(Mandatory, ParameterSetName = 'Probe')][switch]$Probe
     )
     $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+    $sourceRepository = if ($RepositoryRoot) { [IO.Path]::GetFullPath($RepositoryRoot) } else { $repository }
+    if (-not (Test-Path -LiteralPath $sourceRepository -PathType Container)) {
+        throw 'The source repository root does not exist.'
+    }
     $work = [IO.Path]::GetFullPath($Workspace)
     $validationRoot = [IO.Path]::GetFullPath((Join-Path $repository 'output/validation'))
     if ([IO.Path]::GetDirectoryName($work) -ne $validationRoot -or
@@ -148,7 +153,7 @@ function Start-UnityOnIsolatedDesktop {
     $statusPath = $prefix + '-status.json'
     $config = @{
         Mode = $(if ($Probe) { 'Probe' } else { 'Run' })
-        Desktop = $desktop; Workspace = $work; Repository = $repository
+        Desktop = $desktop; Workspace = $work; Repository = $sourceRepository
         Helper = $MyInvocation.MyCommand.ScriptBlock.File
         Guard = (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
         Editor = $Editor; Arguments = @($ArgumentList)
@@ -170,12 +175,13 @@ try {
     $state.InputDesktop = [Zjcs.ValidationDesktop]::InputName
     if ($state.CurrentDesktop -ne $config.Desktop) { throw 'Worker desktop differs from its dedicated launch target.' }
     [Zjcs.UnityDisplay]::AssertNonInputDesktop()
+    $env:ZJCS_VALIDATION_DIR = $config.Workspace
+    $env:ZJCS_REPOSITORY_ROOT = $config.Repository
+    $state.RepositoryRoot = $env:ZJCS_REPOSITORY_ROOT
     Save-State
     if ($config.Mode -eq 'Probe') {
         $state.Phase = 'completed'; $state.ExitCode = 0; Save-State; exit 0
     }
-    $env:ZJCS_VALIDATION_DIR = $config.Workspace
-    $env:ZJCS_REPOSITORY_ROOT = $config.Repository
     $unity = Start-UnityOnInternalDisplay -Editor $config.Editor -ArgumentList ([string[]]$config.Arguments) 6>> $config.Log
     $state.UnityId = $unity.Id; $state.Phase = 'running'; Save-State
     $unity.WaitForExit()
