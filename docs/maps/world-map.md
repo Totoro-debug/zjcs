@@ -22,6 +22,8 @@
 
 探索寻宝实际读取字段及已有数量倍率按[当前寻宝来源](../../assets/reference/official-map/current-exploration-gacha-projections-source-manifest.json)维护；其余奖励规则分别维护来源。
 
+主线怪物奖励中未变化的关卡引用、怪物绑定、条件、倍率及完整奖励组按[当前奖励来源](../../assets/reference/official-map/current-monster-reward-projections-source-manifest.json)维护；发生变化的奖励组及其掉落依赖分别迁移。
+
 森之国已使用的共享宝箱网格按[当前原始资源](../../assets/reference/official-map/current-common-chest-geometry-source-manifest.json)绑定，并根据原生顶点通道格式还原颜色；骨骼动画及其他地图实体分别维护来源。
 
 实体位移感知、浅水材质、变换锁定、显隐占地及 NPC 根标记复用[当前原始组件](../../assets/reference/official-map/current-entity-map-views-source-manifest.json)。坐标、地形掩码和占地覆盖直接调用所属原始世界的方法，根标记保持原组件与配置引用；显隐结束解除本次监听。组件迁移不代表所属实体预制体、服务与整图流程已完整接入。
