@@ -6,6 +6,8 @@
 
 共用地图迁移及活动保存规则见[世界地图](world-map.md)，开放范围见[离线政策](../common/offline-access.md)。
 
+既有地图定义与实体配置以[当前官方配置](../../assets/reference/official-map/current-map16-definition-source-manifest.json)为准，[实体目录](../../assets/reference/official-map/current-map16-entity-catalog-source-manifest.json)保留既有资源绑定；地图表现、剧情及单机规则继续分别维护来源。
+
 ## 自定义实现
 
 - 地区时限从首次达到位阶 4 起算，保留各地区原偏移；高于位阶 4 免除该时限，绳索、等级及其他原条件保留，不使用合服加速。

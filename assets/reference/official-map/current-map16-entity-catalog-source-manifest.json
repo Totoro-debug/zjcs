@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "mapClassId": 16,
+  "inputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/16/map16.json",
+      "sha256": "3d782b349ad6edefcb4c9eb88e2682ab37346170860c883c68a51fb32f561016"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/16/source-manifest.json",
+      "sha256": "1c35570b2a288756b2660dc1835fabbc7ba0e7afd2a2be7ccd22ae59ac8af211"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/16/Source/entities.json",
+      "sha256": "5a5cea121e5b7641946315f1ff27682e63de5cb27240c869ebce8489c01c23a5"
+    },
+    {
+      "path": "assets/reference/official-map/current-map16-definition-source-manifest.json",
+      "sha256": "33e4084d6d0b18081f8d301a6efb55a8b313812cc033ec1537d0e8957c43d81f"
+    },
+    {
+      "path": "scripts/prepare_unity_map16_entity_catalog.py",
+      "sha256": "a5d5b71f9dd0581c3877c787cae4243f74f902905879231801d23be324845c50"
+    },
+    {
+      "path": "scripts/mainline_entity_catalog.py",
+      "sha256": "696065e21cb42a7acea82811a64852d52bf3fc7637fb3ff8ea81628dda81aec8"
+    },
+    {
+      "path": "scripts/prepare_unity_map10_entities.py",
+      "sha256": "b8c7527e56a86f84e6ae9a8d7ce95ce6b329426fc3066b9ecfd325cec1d583cb"
+    },
+    {
+      "path": "scripts/prepare_unity_map13_story_runtime.py",
+      "sha256": "a59c27ae117324221fb0265d4fe483659527343fe8dea25248cf25c5f823d545"
+    },
+    {
+      "path": "assets/reference/official-map/current-map16-configuration-validation-source-manifest.json",
+      "sha256": "c381a6b417208eed7081acc49836a136c2708e158a96b8595c2f02025a373e6b"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Map16/Entities/catalog.json",
+      "sha256": "17d243193e6df5a4b0e78379883b9bd173ac1ae822482449b8a03b11fe7ca8d3"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map16/Entities/catalog.json.meta",
+      "sha256": "a997979b63a138ee2e9c35a13be5b045d3c6ed9d3f1c0059080f02fc8bc06753"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/16/map16.json",
+      "sha256": "3d782b349ad6edefcb4c9eb88e2682ab37346170860c883c68a51fb32f561016"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/16/source-manifest.json",
+      "sha256": "1c35570b2a288756b2660dc1835fabbc7ba0e7afd2a2be7ccd22ae59ac8af211"
+    }
+  ],
+  "entityCount": 1021,
+  "operation": "Project pinned official placement state, activation, locks, rewards, map targets, battle bindings and periodicity through the shared converter.",
+  "limitations": [
+    "Placement configuration only; no server spawn/refresh algorithm or saved snapshot migration.",
+    "The model entry contains no replacement art. Original Windows prefab binding and the formal Map16 host remain pending."
+  ]
+}

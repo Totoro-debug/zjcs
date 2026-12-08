@@ -450,3 +450,5 @@
 [每日副本奖励掉落的完整原生对象](dungeon-ui/current-reward-prefab-graphs-source-manifest.json)按历史安装身份核对当前对象图与引用表；已由当前演出目录接管的旧副本，沿[替代资源与引用清理凭据](dungeon-ui/current-reward-duplicate-retirement-source-manifest.json)核实实际配置、安装载荷及引用后删除。共享依赖继续按各自来源维护。
 
 [既有副本与竞技场面板组件](dungeon-ui/current-panel-components-source-manifest.json)按完整原生对象图核对官方删除的组件，并区分引用表重排与字段变化。DLL 脚本引用沿历史程序集身份与原生类型对应，保留其余投影字段和资源标识；原有投影的渲染对照、原生控件输入及生命周期在隔离 Unity 工程中核验，历史业务脚本及依赖素材继续分别维护来源，不视为完整界面迁移。
+
+[鲸背岛既有地图配置](official-map/current-map16-definition-source-manifest.json)沿当前官方构造器和序列化器解码导航、摆放、组件、模板及表数据；模板新增的快进类型字段通过实际地图加载入口、导入及来源摘要检查后接入。内容一致的导航与[实体目录投影](official-map/current-map16-entity-catalog-source-manifest.json)沿用既有载荷，仅同步来源配置和导入入口；美术、剧情及其他规则继续独立维护来源。

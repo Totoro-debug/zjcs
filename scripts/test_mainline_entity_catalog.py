@@ -6,6 +6,7 @@ from pathlib import Path
 import unittest
 
 from mainline_entity_catalog import project_entities, read_inputs
+from official_source import OfficialSource
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -13,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class MainlineEntityCatalogTests(unittest.TestCase):
     def test_map16_uses_its_selected_receipt_and_keeps_placement_values(self):
         definition, components, _ = read_inputs(
-            16, "884_156692", components_receipt="assets/reference/official-map/map16-definition-source-manifest.json")
+            16, OfficialSource().version, components_receipt="assets/reference/official-map/current-map16-definition-source-manifest.json")
         before = copy.deepcopy(components)
         rows = project_entities(definition, components, "Map16/NativeEntity/empty")
         self.assertEqual(1021, len(rows))
@@ -27,12 +28,12 @@ class MainlineEntityCatalogTests(unittest.TestCase):
             self.assertEqual(original.get("LoWorldActiveableEntityComponent", {}).get("Active", True), row["active"])
             self.assertEqual([original["LoGridTransformComponent"]["Pos"][axis] for axis in ("X", "Y")], row["grid"])
         self.assertEqual(before, components)
-        receipt = json.loads((ROOT / "assets/reference/official-map/map16-entity-catalog-source-manifest.json").read_bytes())
+        receipt = json.loads((ROOT / "assets/reference/official-map/current-map16-entity-catalog-source-manifest.json").read_bytes())
         for record in receipt["inputs"] + receipt["outputs"]:
             self.assertEqual(record["sha256"], hashlib.sha256((ROOT / record["path"]).read_bytes()).hexdigest(), record["path"])
         with self.assertRaisesRegex(ValueError, "source receipt"):
-            read_inputs(16, "871_156598",
-                        components_receipt="assets/reference/official-map/map16-definition-source-manifest.json")
+            read_inputs(16, "884_156692",
+                        components_receipt="assets/reference/official-map/current-map16-definition-source-manifest.json")
 
     def test_map14_keeps_original_state_locks_and_interaction_bindings(self):
         definition, components, _ = read_inputs(14, "871_156598")

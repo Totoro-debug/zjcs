@@ -1,0 +1,113 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/install_current_map16_configuration.py",
+    "sha256": "b45d52eee66d9090decdec5a0798019cf7f0000cce378afadd58c0a144eef06a"
+  },
+  "passed": true,
+  "result_sha256": "9d5884a37642e7bc66dae04b26a4b9932cb59c471cd3be4e77f274ea7945dce5",
+  "fixture_inputs": {
+    "unity/Assets/Game/Runtime/Presentation/World/WorldMapAssets.cs": "c86f6fbb9c8f642bfbf9530f3c4044753b9b7196627f8a59bd6136b2e44cc974",
+    "unity/Assets/Game/Runtime/Presentation/World/OfficialWorldMapAssetCatalog.cs": "0082e876a5405cf4984e11a8478ba4dc9ac456943b0aff7181c2372fb7683caa",
+    "unity/Assets/Game/Runtime/Presentation/World/OfficialWorldMapAssetProvider.cs": "ce3b712876ac87149c7b550da429ca3ce8a13676c991139732964962922377eb",
+    "unity/Assets/Game/Runtime/Official/World/OfficialMapDefinition.cs": "a4a412bcc47a0ef9ad21cce523cea6dfa6ca70a9beeeb41a743a2e9a1feb3725",
+    "unity/Assets/Game/Runtime/Official/World/OfficialStageStateInfo.cs": "554eb243127cdaff4de33f5d68397b280e49024f93e2b4cecec3710f982f8ec8",
+    "unity/Assets/Game/Runtime/Official/World/WorldStageInteractionOperation.cs": "d7904246c3c3847f819e097a4688cbf7b74874150916d2e747b20f2fa4e9c1a3",
+    "scripts/fixtures/current_map16_configuration_validation.cs": "0c97321a0d0261a6a256a92592ee61da875624b41ca0d2cf39c18b128463dd85",
+    "scripts/prepare_current_map16_configuration_validation.py": "3d7c367de51f84864d2b6db0171f32904deb84c02ec2510b046718ec202b8cfb",
+    "scripts/validation_assemblies.py": "fc5afa5cc1e8b22cda126af14396598c1c024de0a2fd7e3335dede7f171b5965",
+    "scripts/mainline_entity_catalog.py": "696065e21cb42a7acea82811a64852d52bf3fc7637fb3ff8ea81628dda81aec8",
+    "scripts/prepare_unity_map10_entities.py": "b8c7527e56a86f84e6ae9a8d7ce95ce6b329426fc3066b9ecfd325cec1d583cb"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/16/Source/navigation.json",
+      "sha256": "79e4c6038c0fd57a55d418cf498462f28cf6965a941eba9843cc10cf60f1dba9"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/16/Source/placement.json",
+      "sha256": "0363896cb87f40394163fffeeed3a5f203be3f2f8bf8c2bd8d1f7127e1ace898"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/16/Source/entities.json",
+      "sha256": "5a5cea121e5b7641946315f1ff27682e63de5cb27240c869ebce8489c01c23a5"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/16/Source/templates.json",
+      "sha256": "bd38387931b8dd370eabeb60df75024b65fcf04d5d3bb891b1e24b7c92236fa5"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/16/Source/tables.json",
+      "sha256": "f235d7e9b5ee6d5eb71675097b719d1e1ee7a4f833b3a8632182c98ee1222141"
+    },
+    {
+      "path": "assets/reference/official-map/current-map16-definition-source-manifest.json",
+      "sha256": "33e4084d6d0b18081f8d301a6efb55a8b313812cc033ec1537d0e8957c43d81f"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/16/map16.json",
+      "sha256": "3d782b349ad6edefcb4c9eb88e2682ab37346170860c883c68a51fb32f561016"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/16/source-manifest.json",
+      "sha256": "1c35570b2a288756b2660dc1835fabbc7ba0e7afd2a2be7ccd22ae59ac8af211"
+    }
+  ],
+  "scope": "Actual Unity TextAsset import, production map catalog/provider loading and source-hash verification, and deserialization of the added empty template fast-forward field. Navigation, placement selection and runtime entity projection remain identical. No visual assets or game-save format change; complete map playability is not certified.",
+  "tool_checkout_representations": [
+    {
+      "path": "scripts/official_ec_codec.py",
+      "executed_sha256": "f430b6cc67b49a2b18bf8ee239e43ca3545e162a68841c91712db2f28b155e88",
+      "git_sha256": "89e3fb86ab5868f6c20ee438224574a592888d62d75490fa844accaa7db3318d",
+      "reconstruction": "Replace each LF in the Git bytes with CRLF; the reconstructed complete hash must equal executed_sha256."
+    },
+    {
+      "path": "scripts/official_map_codec.py",
+      "executed_sha256": "8d9cf134c73783bd78643361bc4133b747ec77bfabe8278ff78b244f37a684d2",
+      "git_sha256": "4254107ef7eacbcd2f7d2d03b1a91f9b7510a8cdf97919a0a4cfe04da90b0bf8",
+      "reconstruction": "Replace each LF in the Git bytes with CRLF; the reconstructed complete hash must equal executed_sha256."
+    },
+    {
+      "path": "scripts/official_tables.py",
+      "executed_sha256": "df2b357649272fd7883707e1f490d6e7e98ff664224f2e3fecabfd50ce894372",
+      "git_sha256": "97d9ff6038e238c68eb1e673524b0010e78dca0802564c6d81ffb79fe8ed1593",
+      "reconstruction": "Replace each LF in the Git bytes with CRLF; the reconstructed complete hash must equal executed_sha256."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/OfficialMapDefinition.cs",
+      "executed_sha256": "a4a412bcc47a0ef9ad21cce523cea6dfa6ca70a9beeeb41a743a2e9a1feb3725",
+      "git_sha256": "2b37406c6717eb29076f47384354350a2611a5c34691e5e521b6face510803bc",
+      "reconstruction": "Replace each LF in the Git bytes with CRLF; the reconstructed complete hash must equal executed_sha256."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/OfficialStageStateInfo.cs",
+      "executed_sha256": "554eb243127cdaff4de33f5d68397b280e49024f93e2b4cecec3710f982f8ec8",
+      "git_sha256": "6d97f219bf4be3ee14c7db56d95ab01fb581f05eb1aeb354a00485d40877cac5",
+      "reconstruction": "Replace each LF in the Git bytes with CRLF; the reconstructed complete hash must equal executed_sha256."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/OfficialWorldMapAssetCatalog.cs",
+      "executed_sha256": "0082e876a5405cf4984e11a8478ba4dc9ac456943b0aff7181c2372fb7683caa",
+      "git_sha256": "a6ee61611e8a13edc6fcaedf2ed9e11ed0065a7585b7e8b70d2563b31d33132f",
+      "reconstruction": "Replace each LF in the Git bytes with CRLF; the reconstructed complete hash must equal executed_sha256."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/OfficialWorldMapAssetProvider.cs",
+      "executed_sha256": "ce3b712876ac87149c7b550da429ca3ce8a13676c991139732964962922377eb",
+      "git_sha256": "3ed0f37cade883899b2380c521ba112e325141d52cc11e081fd86f0965ee11aa",
+      "reconstruction": "Replace each LF in the Git bytes with CRLF; the reconstructed complete hash must equal executed_sha256."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/WorldMapAssets.cs",
+      "executed_sha256": "c86f6fbb9c8f642bfbf9530f3c4044753b9b7196627f8a59bd6136b2e44cc974",
+      "git_sha256": "53ea98e83594c4d71218be810660517e7c30151f912aedad4b032ed601bab505",
+      "reconstruction": "Replace each LF in the Git bytes with CRLF; the reconstructed complete hash must equal executed_sha256."
+    }
+  ],
+  "checkout_identity_postprocessor": {
+    "path": "scripts/record_current_map16_tool_checkouts.py",
+    "sha256": "9b896ac1839ed5d83c4bcda0511e65ee5287d0dc1373d7ccf3fa0367c562268d",
+    "input_receipt_sha256": "863aeb1e20f5d27558efe6498709de1109295c123c053497b0677dd28d49af2b"
+  }
+}
