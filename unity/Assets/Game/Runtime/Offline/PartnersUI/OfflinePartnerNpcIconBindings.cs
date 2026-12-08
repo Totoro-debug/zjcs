@@ -20,6 +20,12 @@ namespace Zjcs.Offline.PartnersUI
         private readonly Func<int, int, bool> canAssist;
         public IProfessionPlayerInfoBindings PlayerInfo { get; }
 
+        public static string IconLocation(string path)
+        {
+            if (string.IsNullOrEmpty(path)) throw new ArgumentException("Original NPC icon path is empty.", nameof(path));
+            return path.StartsWith("Assets/", StringComparison.Ordinal) ? path : "Assets/Image/" + path;
+        }
+
         public OfflinePartnerNpcIconBindings(OfflinePartnerNpcRuntime runtime, ITeamIconServices players, ITeamPlayerHpServices hp,
             IProfessionImageResourceLoader images, Func<string, string> localize,
             Func<int, Sex, string> figure, Func<int, int, bool> canAssist)
@@ -115,7 +121,7 @@ namespace Zjcs.Offline.PartnersUI
                 if (!(target is IProfessionInfoNpcTarget npc) || target.TargetId != info.TargetId || npc.NpcClassId != info.NpcClassId)
                     throw new InvalidOperationException("NPC lite-info identity does not match its icon target.");
                 // Original online NPC PlayerLiteInfo -> PlayerInfoData branch.
-                return new PlayerInfoData { TargetData = target, Icon = info.Icon, Name = localize(info.NameKey),
+                return new PlayerInfoData { TargetData = target, Icon = IconLocation(info.Icon), Name = localize(info.NameKey),
                     NameArg = players.CreateNameArg(info.NameKey, true), CombatRating = info.CombatRating,
                     SubRank = info.SubRank, Level = info.Level, Profession = info.Profession, Sex = (Sex)info.Sex };
             }

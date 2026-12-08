@@ -1034,7 +1034,10 @@ namespace Zjcs.Presentation.Home
                     if (!catalog) throw new InvalidOperationException("Official NPC icon catalog is not packaged.");
                     npcIconLoader = new OfflineProfessionImageResourceLoader(catalog);
                 }
-                return npcIconLoader.LoadAsset<Sprite>(iconPath).Result;
+                string location = OfflinePartnerNpcIconBindings.IconLocation(iconPath);
+                using var request = npcIconLoader.LoadAsset<Sprite>(location);
+                if (!request.Result) throw new InvalidOperationException("Official NPC icon is not bound: " + location);
+                return request.Result;
             }
 
             void IHomeNpcBubbleTipServices.UnloadNpcIcon(string iconPath) { }
