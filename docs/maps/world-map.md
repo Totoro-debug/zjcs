@@ -12,6 +12,8 @@
 
 共享可见性目录内已有地图的身体、放置与区域解锁数据按[当前可见性来源](../../assets/reference/official-map/current-mainline-grid-visibility-data-source-manifest.json)维护，沿用原生顺序与既有字段格式，并与各地图尺寸和放置关系对应。
 
+通天塔入口与鲸背岛的现有玩家视图、相机描述按[当前公共预制体来源](../../assets/reference/official-map/current-map15-map16-player-views-source-manifest.json)维护；完整参数与当前输入一致，沿用原载荷与资源身份。
+
 已使用的主线共享交互、区域配置、雕像属性和体力奖励按[当前来源](../../assets/reference/official-map/current-shared-mainline-interactions-source-manifest.json)维护；各地图专用交互数据分别绑定来源。
 
 森之国、山之国与泽之国既有剧情实体标签、注册点和定位参数按[当前定位来源](../../assets/reference/official-map/current-mainline-story-spatial-source-manifest.json)维护，保留各地图原有实体范围及数据结构。

@@ -1,0 +1,419 @@
+{
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "fields": {
+    "cameraAdaptPriority": 1,
+    "cameraDefaultSize": 6.222222328186035,
+    "cameraFar": 500.0,
+    "cameraNear": 0.30000001192092896,
+    "cameraSafeExtents": {
+      "x": 3.5,
+      "y": 6.2220001220703125,
+      "z": 0.0
+    },
+    "cameraZ": -250.0,
+    "modelOffset": {
+      "x": 0.0,
+      "y": -0.5,
+      "z": -0.5
+    },
+    "modelScale": {
+      "x": 0.30000001192092896,
+      "y": 0.30000001192092896,
+      "z": 1.0
+    },
+    "nativeSortingOrder": 0,
+    "sortingLayerId": 1182434123,
+    "sortingOrder": 18000
+  },
+  "format_changed": false,
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "assets/reference/official-map/map15-world-view-source-manifest.json": "c549005e12ff806e91aa11786dae99c4125c603495e0fbe9daa6057f3994acce",
+    "assets/reference/official-map/map16-world-view-source-manifest.json": "d6c3d24a2cebcf0ced3fd678ce5be70f109b0d2994100fe59f98b1166065b1cc",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/bind_current_mainline_player_views.py": "a483744efbaaee5c90afb1b918a515eef8dcf928ce7bf584cc8946761e893c5b",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/official_unity_schema.py": "5cafca361f53d5fd56ef6259967c7aae7ff3118675bebb9ec941d41389d93d64",
+    "scripts/prepare_mainline_map15_world_view.py": "717068b90c904af331ca2d690bd01b6745af5d21e32a8267b0cef0a503784089",
+    "unity/Assets/Game/Resources/Map15/BaseGround/player-view.json": "1e3bfb6e53b7671e01e59f093e62e1bcf286e731147219ea717838ccef7a2a58",
+    "unity/Assets/Game/Resources/Map15/BaseGround/player-view.json.meta": "622824e28836e360aabd899a5bec29f76f526546d4536a41e2edfb5d3b9fd932",
+    "unity/Assets/Game/Resources/Map16/BaseGround/player-view.json": "1e3bfb6e53b7671e01e59f093e62e1bcf286e731147219ea717838ccef7a2a58",
+    "unity/Assets/Game/Resources/Map16/BaseGround/player-view.json.meta": "7f5c990f7a03632e19742e4529474472baaf879b14dbd4960f38ac997612d6e3"
+  },
+  "installed": true,
+  "manifest": "911_156995",
+  "official_code": {
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/official-code/client-source/FollowCameraController.cs": "f6594ce94250a526dc4f14846c980f4d241ac4b475a04b7ee96aec039da59e47",
+    ".tools/source-packages/current/official-code/client-source/OrthographicCameraResolutionAdaptor.cs": "cc6df2565f22b19ae2f3564614db4236d2e40d53c7ef0744fea466f01afac01c",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe"
+  },
+  "operation": "Bind only the two existing Map15/16 descriptors to current common 3001 player and WorldCamera prefab fields. Complete descriptor equality includes model scale/offset, native sorting and projection/adaptor/follow-camera settings; preserve existing payload bytes and metadata.",
+  "original_objects": {
+    "adaptor": {
+      "apk_entry": "assets/yoo/DefaultPackage/2ede6a347e9ed89d835a731af424a03d.bundle",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "bundle": "defaultpackage_assets_prefabs_map_common_entityui.bundle",
+      "bundle_hash": "2ede6a347e9ed89d835a731af424a03d",
+      "manifest": "911_156995",
+      "object_sha256": "ae7b721ca966147e6db0a97ce28f373d27872626cbbe3621c19c60a6715c3ab4",
+      "origin": "apk_zip",
+      "path_id": "5755081812735138809",
+      "raw_sha256": "3a15bb65c19129b45f429f8b27fb68973c7f77fa80bc4bd002008228f5ef21bd",
+      "raw_size": 13880
+    },
+    "camera": {
+      "apk_entry": "assets/yoo/DefaultPackage/2ede6a347e9ed89d835a731af424a03d.bundle",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "bundle": "defaultpackage_assets_prefabs_map_common_entityui.bundle",
+      "bundle_hash": "2ede6a347e9ed89d835a731af424a03d",
+      "manifest": "911_156995",
+      "object_sha256": "0558e597b4f58f0e95d608947e597439d78e19b1c49ac82361a9eef16be1e0a6",
+      "origin": "apk_zip",
+      "path_id": "-2898731680540156935",
+      "raw_sha256": "3a15bb65c19129b45f429f8b27fb68973c7f77fa80bc4bd002008228f5ef21bd",
+      "raw_size": 13880
+    },
+    "cameraRoot": {
+      "apk_entry": "assets/yoo/DefaultPackage/2ede6a347e9ed89d835a731af424a03d.bundle",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "bundle": "defaultpackage_assets_prefabs_map_common_entityui.bundle",
+      "bundle_hash": "2ede6a347e9ed89d835a731af424a03d",
+      "manifest": "911_156995",
+      "object_sha256": "75d970887df671db8deb84d373aacf00ea8d849d2f1072f7f2f3a63eab5570f6",
+      "origin": "apk_zip",
+      "path_id": "-3314894532597474311",
+      "raw_sha256": "3a15bb65c19129b45f429f8b27fb68973c7f77fa80bc4bd002008228f5ef21bd",
+      "raw_size": 13880
+    },
+    "followController": {
+      "apk_entry": "assets/yoo/DefaultPackage/2ede6a347e9ed89d835a731af424a03d.bundle",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "bundle": "defaultpackage_assets_prefabs_map_common_entityui.bundle",
+      "bundle_hash": "2ede6a347e9ed89d835a731af424a03d",
+      "manifest": "911_156995",
+      "object_sha256": "8e01f07d878d98312186330f7e1937681f00da13de03f6d09006fd94da366bb8",
+      "origin": "apk_zip",
+      "path_id": "7243801306970430457",
+      "raw_sha256": "3a15bb65c19129b45f429f8b27fb68973c7f77fa80bc4bd002008228f5ef21bd",
+      "raw_size": 13880
+    },
+    "model": {
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmapcharacter.bundle",
+      "bundle_hash": "485234b1f19a6fe3648c589a62b8b130",
+      "bundle_sha256": "9417b6f902993f6405e814618119dbf56897c688e113b2560bee86ee66fc7de7",
+      "bundle_size": 2558952,
+      "manifest": "911_156995",
+      "object_sha256": "65798355af643eb39fd15ef29cc6fec067446bf7b50ddc7a0534c20544a0462f",
+      "origin": "official_cdn",
+      "path_id": "-4637137656642923899",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/485234b1f19a6fe3648c589a62b8b130.bundle"
+    },
+    "offset": {
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmapcharacter.bundle",
+      "bundle_hash": "485234b1f19a6fe3648c589a62b8b130",
+      "bundle_sha256": "9417b6f902993f6405e814618119dbf56897c688e113b2560bee86ee66fc7de7",
+      "bundle_size": 2558952,
+      "manifest": "911_156995",
+      "object_sha256": "c257c8a2c5997f75db1142689361dffb85423971277c30bcb9746e1ad7974a71",
+      "origin": "official_cdn",
+      "path_id": "4657065900959601285",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/485234b1f19a6fe3648c589a62b8b130.bundle"
+    },
+    "player": {
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmapcharacter.bundle",
+      "bundle_hash": "485234b1f19a6fe3648c589a62b8b130",
+      "bundle_sha256": "9417b6f902993f6405e814618119dbf56897c688e113b2560bee86ee66fc7de7",
+      "bundle_size": 2558952,
+      "manifest": "911_156995",
+      "object_sha256": "5f15324762e000aa3cedcfd285029aaf463cdc43f9217489d2b89f82ebfada0f",
+      "origin": "official_cdn",
+      "path_id": "-8969246423738281339",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/485234b1f19a6fe3648c589a62b8b130.bundle"
+    },
+    "renderer": {
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmapcharacter.bundle",
+      "bundle_hash": "485234b1f19a6fe3648c589a62b8b130",
+      "bundle_sha256": "9417b6f902993f6405e814618119dbf56897c688e113b2560bee86ee66fc7de7",
+      "bundle_size": 2558952,
+      "manifest": "911_156995",
+      "object_sha256": "c1c8d382d5571684e67050e4b54a314ca8b115b568d889d38d605aeb3e9065f9",
+      "origin": "official_cdn",
+      "path_id": "5660481975285584517",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/485234b1f19a6fe3648c589a62b8b130.bundle"
+    },
+    "transform": {
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmapcharacter.bundle",
+      "bundle_hash": "485234b1f19a6fe3648c589a62b8b130",
+      "bundle_sha256": "9417b6f902993f6405e814618119dbf56897c688e113b2560bee86ee66fc7de7",
+      "bundle_size": 2558952,
+      "manifest": "911_156995",
+      "object_sha256": "644bdf464fac13921e6732ce754a4ba2fe774c2fb50da71cefe23ddee6676a3e",
+      "origin": "official_cdn",
+      "path_id": "-9107663262609698171",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/485234b1f19a6fe3648c589a62b8b130.bundle"
+    }
+  },
+  "outputs": [
+    {
+      "meta_sha256": "622824e28836e360aabd899a5bec29f76f526546d4536a41e2edfb5d3b9fd932",
+      "path": "unity/Assets/Game/Resources/Map15/BaseGround/player-view.json",
+      "sha256": "1e3bfb6e53b7671e01e59f093e62e1bcf286e731147219ea717838ccef7a2a58"
+    },
+    {
+      "meta_sha256": "7f5c990f7a03632e19742e4529474472baaf879b14dbd4960f38ac997612d6e3",
+      "path": "unity/Assets/Game/Resources/Map16/BaseGround/player-view.json",
+      "sha256": "1e3bfb6e53b7671e01e59f093e62e1bcf286e731147219ea717838ccef7a2a58"
+    }
+  ],
+  "schemas": {
+    "Assembly-CSharp:FollowCameraController": [
+      {
+        "flags": 0,
+        "level": 0,
+        "name": "Base",
+        "type": "FollowCameraController"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_GameObject",
+        "type": "PPtr<GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Enabled",
+        "type": "UInt8"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Script",
+        "type": "PPtr<MonoScript>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Name",
+        "type": "string"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "VirtualCamera",
+        "type": "PPtr<$CinemachineVirtualCamera>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "mCinemachineBrain",
+        "type": "PPtr<$CinemachineBrain>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "mZOffset",
+        "type": "float"
+      }
+    ],
+    "Assembly-CSharp:OrthographicCameraResolutionAdaptor": [
+      {
+        "flags": 0,
+        "level": 0,
+        "name": "Base",
+        "type": "OrthographicCameraResolutionAdaptor"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_GameObject",
+        "type": "PPtr<GameObject>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Enabled",
+        "type": "UInt8"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Script",
+        "type": "PPtr<MonoScript>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      },
+      {
+        "flags": 16384,
+        "level": 1,
+        "name": "m_Name",
+        "type": "string"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "mAdapterPriority",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "mySafeArea",
+        "type": "Bounds"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_Center",
+        "type": "Vector3f"
+      },
+      {
+        "flags": 0,
+        "level": 3,
+        "name": "x",
+        "type": "float"
+      },
+      {
+        "flags": 0,
+        "level": 3,
+        "name": "y",
+        "type": "float"
+      },
+      {
+        "flags": 0,
+        "level": 3,
+        "name": "z",
+        "type": "float"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_Extent",
+        "type": "Vector3f"
+      },
+      {
+        "flags": 0,
+        "level": 3,
+        "name": "x",
+        "type": "float"
+      },
+      {
+        "flags": 0,
+        "level": 3,
+        "name": "y",
+        "type": "float"
+      },
+      {
+        "flags": 0,
+        "level": 3,
+        "name": "z",
+        "type": "float"
+      },
+      {
+        "flags": 0,
+        "level": 1,
+        "name": "mCamera",
+        "type": "PPtr<$CinemachineVirtualCamera>"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_FileID",
+        "type": "int"
+      },
+      {
+        "flags": 0,
+        "level": 2,
+        "name": "m_PathID",
+        "type": "SInt64"
+      }
+    ]
+  }
+}
