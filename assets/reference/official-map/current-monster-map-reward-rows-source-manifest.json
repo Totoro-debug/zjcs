@@ -1,0 +1,64 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "source": {
+    "constructor": "TbRewardRuleInfo",
+    "source": {
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+      "path_id": "7169546492845704538",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 2634707,
+      "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+    },
+    "payload_sha256": "7a2da753b8d9ad1e6c39a1349a5a322b15fa878fbf535c8ad2114363a815826d"
+  },
+  "official_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeAndCondition.cs": "1a7d5ccf8f1dcf8401e1a46aeb4596bd464f5c8774edc50adcdb4d55b111571c",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeCondition.cs": "7de24926c7cea6aae865e15c8876195bc06e198f3fee2049ec0be8da7db3da6b",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeOrCondition.cs": "b4d4f14990bcc59bb196a4bfcc360df4d38f1142e040ec9015c14211b6530aca",
+    ".tools/source-packages/current/official-code/common-source/Common/ICondition.cs": "60fa9a7988cc1b976cef01d606f36bacd936d7879949dae145f3674ae5e749cd",
+    ".tools/source-packages/current/official-code/common-source/Common/MapGroupLocationCondition.cs": "d51e568d8474f1ac04ca1c2181f4f25197cc03c71ffd077854b92314658dc899",
+    ".tools/source-packages/current/official-code/common-source/Common/MapLocationCondition.cs": "def782b1f2b231ae5557c7e4328d353deb8a4906fabcc3f1db56cadd3c2d27a5",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerProfessionCondition.cs": "aab00582befdfa0170aaaadc7b94fff520a3e7a297778ed094f1d6a207c41655",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerProfessionFactionCondition.cs": "bbdc25a4f79632e1cdc03418324198387dc20994772e5ea79dcc94c158ff3eeb",
+    ".tools/source-packages/current/official-code/common-source/Common/RegionCodeCondition.cs": "4d1f14fd4fd30a44f59d0b6ac7eebcd704bdb990e054c34bd800820c7c0f0e21",
+    ".tools/source-packages/current/official-code/common-source/Common/RewardRuleInfo.cs": "9c3443e9edd071a49b15691f6eca8acb509fda1ec1bb05c1ce0fcec02cc6c49f",
+    ".tools/source-packages/current/official-code/common-source/Common/SubRankCondition.cs": "26102d5eb5f05f137079b8b888fd3b236b42992124147d927e4197a553f3856c",
+    ".tools/source-packages/current/official-code/common-source/Common/TbRewardRuleInfo.cs": "ba5603824d4c87642cf1f950379df87ebc84d05ca64fbd17bc1467646fe504c1",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "rule_ids": [
+    8,
+    16,
+    26,
+    35,
+    82,
+    726,
+    739,
+    749
+  ],
+  "selected_rows": 112,
+  "unconverted_map_groups": [
+    25,
+    26
+  ],
+  "loader": {
+    "path": "unity/Assets/Game/Runtime/Offline/Progression/OfficialMainlineMonsterRewardCatalog.cs",
+    "sha256": "0e48a0748a77de80eb9d5bb5409dbfbc8c69af37988be28a66a10e2b71d07901"
+  },
+  "binding_tool": {
+    "path": "scripts/bind_current_monster_map_reward_rows.py",
+    "sha256": "5d945cd5f641f5d65fa6439d891f56ca1d6968608b7a2e8176d04a9526d2d284"
+  },
+  "operation": "Verify existing map-specific reward rows against the current source. Do not introduce rows for unimplemented map groups; other changed reward rules remain separately maintained.",
+  "output": {
+    "path": "unity/Assets/Game/Resources/World/Mainline/monster-reward-inputs.json",
+    "sha256": "b5ad0eba1bf2645850a805798bbbb76478e2b15c5372c531e8dca3fd1e92ba36",
+    "meta_sha256": "73b8a360803a101d1ed00531e299b15c1967cf77d6f77e95e2c8b46ea1e2c557"
+  }
+}
