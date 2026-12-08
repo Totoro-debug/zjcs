@@ -30,6 +30,8 @@ def sha(path):
 
 
 class MergeBinding(DetailBinding):
+    scope = SCOPE
+
     def register_scripts(self):
         super().register_scripts()
         runtime = ROOT / 'unity/Assets/Game/Runtime/Official'
@@ -74,13 +76,13 @@ class MergeBinding(DetailBinding):
         root, = [key for key, value in native.items() if 'GameObject' in value and
                  (native[value['GameObject']['m_Component'][0]['component']['fileID']].get('Transform') or
                   native[value['GameObject']['m_Component'][0]['component']['fileID']].get('RectTransform'))['m_Father']['fileID'] == 0]
-        token = hashlib.md5((SCOPE + ':prefab:' + identity(obj)).encode()).hexdigest()
+        token = hashlib.md5((self.scope + ':prefab:' + identity(obj)).encode()).hexdigest()
         result = dict(fileID=root, guid=token, type=3)
         self.redirects[source_guid] = result
         self.script_guids.add(token)
         name = 'MergePrefab_' + hashlib.sha256(identity(obj).encode()).hexdigest()[:16]
         bundle = self.recovery.apk.provenance(obj)['bundle']
-        _, _, actual, selection = bind_prefab(self, bundle, relative, name, SCOPE,
+        _, _, actual, selection = bind_prefab(self, bundle, relative, name, self.scope,
             source_root=obj, native_root_id=root, prepare_component=detail_component,
             external_asset_types=('Sprite', 'AnimationClip', 'GameObject', 'RectTransform'))
         if actual != result:
