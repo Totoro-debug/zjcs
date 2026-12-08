@@ -6,6 +6,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using Zjcs.Official.WorldUI;
 using Zjcs.Offline.Progression;
+using Zjcs.Offline.Equipment;
+using Zjcs.Presentation.Inventory;
 
 namespace Zjcs.Presentation.World
 {
@@ -18,6 +20,8 @@ namespace Zjcs.Presentation.World
         private OfficialMap11UiAssets assets;
         private string uiRoot;
         private OfficialMapGatheringUiAssets gatheringItems;
+        private OfficialEquipmentCatalog equipmentRules;
+        private OfficialInventoryAssetCatalog inventoryAssets;
         private Transform slot;
         private GameObject context;
         private float elapsed, interval, closeDelay;
@@ -72,21 +76,40 @@ namespace Zjcs.Presentation.World
                 item.State(item.Source("AwardListPanelItem"), 0);
                 gatheringItems ??= OfficialMapGatheringUiAssets.Load();
                 int gathering = gatheringItems.Index(award.Key);
-                int qualityId = gathering >= 0 ? gatheringItems.qualityIds[gathering] : assets.ItemQualityId(award.Key);
+                bool sharedItem = gathering < 0 && Array.IndexOf(assets.itemIds, award.Key) < 0;
+                Dictionary<string, object> sourceItem = null;
+                Sprite sharedSprite = null;
+                if (sharedItem)
+                {
+                    equipmentRules ??= OfficialEquipmentAssetCatalog.LoadDefault().Load();
+                    inventoryAssets ??= OfficialInventoryAssetCatalog.LoadDefault();
+                    sourceItem = equipmentRules.Find("item", award.Key)
+                        ?? throw new InvalidOperationException("Original map reward item is missing: " + award.Key);
+                    if (equipmentRules.Find("equip", award.Key) == null
+                        && Convert.ToInt32(sourceItem["ItemType"], CultureInfo.InvariantCulture) != 302)
+                        throw new InvalidOperationException("Original map reward icon template is unbound: " + award.Key);
+                    sharedSprite = inventoryAssets.FindItemSprite(award.Key)
+                        ?? throw new InvalidOperationException("Original map reward icon is missing: " + award.Key);
+                }
+                int qualityId = gathering >= 0 ? gatheringItems.qualityIds[gathering] : sharedItem
+                    ? Convert.ToInt32(sourceItem["Quality"], CultureInfo.InvariantCulture) : assets.ItemQualityId(award.Key);
                 var light = item.Find(fields.mLightImage).GetComponent<Image>();
                 light.gameObject.SetActive(qualityId >= 4);
                 if (qualityId >= 4) light.sprite = assets.AwardLight(qualityId);
-                string name = gathering >= 0 ? gatheringItems.itemNames[gathering]
+                string name = gathering >= 0 ? gatheringItems.itemNames[gathering] : sharedItem
+                    ? Convert.ToString(sourceItem["Name"], CultureInfo.InvariantCulture)
                     : data.texts.Single(v => v.key == "item_" + award.Key + "_name").value;
                 item.SetText(fields.mItemNameText, award.Value > 1
                     ? string.Format(CultureInfo.CurrentCulture, item.Text("ui_award_list_tip"), name, OfficialPropFormat.Compact(award.Value)) : name);
                 var wrapper = new OfficialMap11WitchWindow("ItemAwardIcon", item.Find(fields.mSlot), data, uiRoot);
                 wrapper.State(wrapper.Source("ItemAwardIcon"), 0);
-                string template = gathering >= 0 ? gatheringItems.itemTemplates[gathering] : assets.ItemTemplate(award.Key);
+                string template = gathering >= 0 ? gatheringItems.itemTemplates[gathering] : sharedItem
+                    ? equipmentRules.Find("equip", award.Key) != null ? "ItemIconEquip" : "ItemIconDefault"
+                    : assets.ItemTemplate(award.Key);
                 var icon = Instantiate(Resources.Load<GameObject>(uiRoot + template),
                     wrapper.Find(wrapper.Source("ItemAwardIcon").fields.Anchor), false).GetComponent<WorldItemIcon>();
-                icon.Init(gathering >= 0 ? gatheringItems.itemSprites[gathering] : assets.Item(award.Key),
-                    gathering >= 0 ? gatheringItems.qualitySprites[gathering] : assets.ItemQuality(award.Key), string.Empty);
+                icon.Init(gathering >= 0 ? gatheringItems.itemSprites[gathering] : sharedItem ? sharedSprite : assets.Item(award.Key),
+                    gathering >= 0 ? gatheringItems.qualitySprites[gathering] : sharedItem ? assets.ExploreQuality(qualityId) : assets.ItemQuality(award.Key), string.Empty);
                 icon.myTextGo.SetActive(false);
                 if (icon.BottomGo != null) icon.BottomGo.SetActive(false);
                 var animation = item.Root.GetComponent<WorldAwardAnimationEvents>();

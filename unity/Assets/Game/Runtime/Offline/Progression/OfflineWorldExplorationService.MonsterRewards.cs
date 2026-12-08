@@ -2,11 +2,20 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Zjcs.Offline.Equipment;
 
 namespace Zjcs.Offline.Progression
 {
     public sealed partial class OfflineWorldExplorationService
     {
+        // User-confirmed offline expansion of the newly introduced high-rank equipment pools.
+        private static readonly HashSet<int> HighRankEquipmentPackages = new HashSet<int>
+        {
+            92650, 92651, 92652, 92653, 92700, 92701, 92702, 92703,
+            92750, 92751, 92752, 92753, 92800, 92801, 92802, 92803,
+            92850, 92851, 92852, 92853, 92900, 92901, 92902, 92903
+        };
+
         // The profile transaction owns drops, RNG and both victory counters.
         // A retry uses the same receipts and cannot reroll or duplicate awards.
         public ProgressionResult SettleMainlineMonsterVictory(OfficialMainlineMonsterRewardCatalog catalog,
@@ -61,6 +70,29 @@ namespace Zjcs.Offline.Progression
                     {
                         foreach (var item in ResolvePackage(drop.Key, checked((int)drop.Value), rewardContext, save, package))
                             GrantExplore(save.Player, item.ItemId, item.Count, now, output);
+                    }
+                    else if (package != null && HighRankEquipmentPackages.Contains(drop.Key))
+                    {
+                        var equipment = OfficialEquipmentAssetCatalog.LoadDefault().Load();
+                        foreach (var item in ResolvePackage(drop.Key, checked((int)drop.Value), rewardContext, save, package))
+                        {
+                            if (equipment.Find("equip", item.ItemId) == null)
+                                throw new InvalidDataException("Original random equipment is missing: " + item.ItemId);
+                            for (long index = 0; index < item.Count; index++)
+                            {
+                                if (!OfflineCumulativeCounters.CanRecordInventory(save.Player, item.ItemId, 1, null, false))
+                                    throw new InvalidOperationException("Equipment award counters cannot be saved.");
+                                long instance = save.Player.Equipment.NextInstanceId;
+                                var generated = OfficialEquipmentGenerator.Generate(equipment, item.ItemId, instance,
+                                    new EquipmentRollContext { DropLevel = Math.Max(1, rewardLevel),
+                                        PlayerLevel = rewardLevel, SubRank = rewardSubRank, SourceOperate = 1 },
+                                    () => (float)RewardRandom(ref save.Player.InventoryRandomState));
+                                save.Player.Equipment.Instances.Add(generated);
+                                save.Player.Equipment.NextInstanceId = checked(instance + 1);
+                                OfflineCumulativeCounters.RecordItemObtained(save.Player, item.ItemId, 1, null);
+                                output[item.ItemId] = checked(output.GetValueOrDefault(item.ItemId) + 1);
+                            }
+                        }
                     }
                     else GrantExplore(save.Player, drop.Key, drop.Value, now, output);
                 }

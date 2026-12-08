@@ -400,7 +400,7 @@
     "unity/Assets/Game/Runtime/Offline/BagItemQueries/Zjcs.Offline.BagItemQueries.asmdef.meta": "95a1073cea76379f0e00cce2f24849e97eb642e38a3f3eedeb2110ad17a6821a",
     "unity/Assets/Game/Runtime/Offline/Progression/IOfflineInventoryItemIndicators.cs": "a5316ff14b6271e3073543f4e5ddb5df6ddfb6c179d90667f2e926ff6bff7e74",
     "unity/Assets/Game/Runtime/Offline/Progression/IOfflineInventoryItemIndicators.cs.meta": "f836424260d60c3d44b33bb56f5d9d5f75dbda303ca1d8ab32200288d691452a",
-    "unity/Assets/Game/Resources/Home/BagItemQueries/catalog.json": "1661f36997bccdf9cca628464a188876899d5cef3067722b8eb26666aee2435e",
+    "unity/Assets/Game/Resources/Home/BagItemQueries/catalog.json": "b1abb06f3b88c24205ba041731edecc040258e7ee605c993e32a5401c54d7951",
     "unity/Assets/Game/Resources/Home/BagItemQueries/catalog.json.meta": "a6416a0ee3e246a3815ca7e147a688d55fafaf47087a85e7cedad4644233e1b7"
   },
   "validation_inputs": {
@@ -409,5 +409,14 @@
     "scripts/test_bag_item_query_bindings.ps1": "9593c7605da528c50566a2b36801bf2c77c2726e898567fd78f5111f04befcdc"
   },
   "adaptation": "Original Bag queries read current local inventory, pets, periodic-card expiry, formula-use records and equipment including persisted pending purify properties. Calendar day counts follow the shared user-confirmed local refresh boundary. Query reads do not mutate or reload a save.",
-  "scope": "Local item query owner and formal inventory presentation. Complete native storage/city and Windows Player gameplay remain separate."
+  "scope": "Local item query owner and formal inventory presentation. Complete native storage/city and Windows Player gameplay remain separate.",
+  "additional_current_items": {
+    "source": "assets/reference/official-map/current-high-rank-monster-rewards-source-manifest.json",
+    "ids": [
+      9560,
+      9561,
+      9575,
+      9576
+    ]
+  }
 }

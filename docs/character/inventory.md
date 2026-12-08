@@ -10,6 +10,8 @@
 
 行囊图片与品质背景使用固定来源 `911_156995` 的原生 Sprite、图集及完整 mip 纹理，保留网格、UV、边框、轴心与采样设置；历史文件名仅作为既有界面的查询别名。来源见[行囊美术凭据](../../assets/reference/inventory-current-sprites-source-manifest.json)，界面布局、动画及功能数据按各自来源另行管理。
 
+主线高阶掉落实际使用的装备与宝箱复用同一行囊查询和官方图标；对应来源及单机结算约定见[地图说明](../maps/world-map.md)。
+
 既有体力恢复配置使用同一固定来源的物品效果、数量上限及全局设置，保留原配置结构与资源身份；自动恢复的运行规则及存档适配分别维护来源。[体力配置来源](../../assets/reference/current-home-auto-increase-configuration-source-manifest.json)
 
 主城[储物箱](../city-and-home/buildings/storage-box.md)复用同一角色库存。界面保留原排序切换控件与反向排序按钮，安全区使用共用原生适配，物品数量绑定原数量容器及 TMP 文字；分类状态、动画和完整交互仍待补齐。

@@ -28,7 +28,11 @@ def sha(raw):
 
 def source_records():
     records, inputs = {}, []
-    for relative in (PAYLOAD/'source-manifest.json', PAYLOAD/'item-source-manifest.json'):
+    sources = [PAYLOAD/'source-manifest.json', PAYLOAD/'item-source-manifest.json']
+    high_rank = Path('assets/reference/official-map/current-high-rank-monster-rewards-source-manifest.json')
+    if (ROOT/high_rank).is_file():
+        sources.append(high_rank)
+    for relative in sources:
         raw = (ROOT/relative).read_bytes()
         inputs.append(dict(path=relative.as_posix(), sha256=sha(raw)))
         for uri, row in json.loads(raw)['resources'].items():
