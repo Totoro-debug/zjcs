@@ -19,6 +19,7 @@
 - 原生 UI 动画的轨道、序列、完成事件及恢复逻辑已提取为共用模块，伙伴接口继续复用，角色和武器预览分别保留正式模块的零混合边界与物理解算。已通过真实骨骼的逐帧姿态、混合打断、事件及物理时钟对照；各建筑的完整界面与功能仍按所属页面验收。
 - 既有伙伴名册条目的入场片段按[当前曲线来源](../../../assets/reference/current-existing-ui-clip-weights-source-manifest.json)维护完整原生权重，保持既有动画格式、轨道与资源身份。
 - 伙伴详情与好感界面的既有属性条目按[当前原生引用来源](../../../assets/reference/current-884-index-shifted-ui-prefabs-source-manifest.json)维护；完整字段与引用对象一致，保留已有资源标识。
+- 详情属性面板按[当前组件结构](../../../assets/reference/current-partner-property-prefab-source-manifest.json)移除官方已取消的泛光组件，沿用布局和加载身份；属性显示、古遗物增量、收藏／取消收藏与存档恢复及按钮路由已在隔离原生流程中验证。
 - 详情的[区域立绘配置](../../../assets/reference/current-partner-region-images-source-manifest.json)与伙伴表统一使用固定来源，保留原资源引用与区域选择顺序，避免配置来源版本不一致导致初始化失败。
 - 既有名册、档案、通话、好感及送礼界面使用[当前官方中文目录](../../../assets/reference/current-partner-text-catalogs-source-manifest.json)，保留已有文本键与读取格式；通话读取器的来源检查与目录版本同步。
 - 既有名册、成就、档案、好感、送礼和通话奖励的[图片加载目录](../../../assets/reference/current-image-resource-catalogs-source-manifest.json)按当前官方路径、地址及载荷来源维护；保留原条目、本地 GUID 和已有名称别名，不扩展未使用图片。

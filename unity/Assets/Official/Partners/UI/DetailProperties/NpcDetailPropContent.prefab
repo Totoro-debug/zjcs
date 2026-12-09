@@ -30,7 +30,6 @@ GameObject:
   - component: {fileID: 222764732944958690}
   - component: {fileID: 114708964857233923}
   - component: {fileID: 114916014319211171}
-  - component: {fileID: 114315371683598585}
   m_Layer: 5
   m_Name: ContentMask
   m_TagString: Untagged
@@ -102,7 +101,6 @@ GameObject:
   - component: {fileID: 224166859300479349}
   - component: {fileID: 222598443666368413}
   - component: {fileID: 114488441953001000}
-  - component: {fileID: 114219067365658135}
   m_Layer: 5
   m_Name: BgImg
   m_TagString: Untagged
@@ -1125,23 +1123,6 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
---- !u!114 &114315371683598585
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1220653531496868}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08ab538cdef1e1c2c1f1347c87b334fc, type: 3}
-  m_Name: null
-  m_EditorClassIdentifier: null
-  mOrder: 0
-  mElementOrder: {fileID: 0}
-  Graphic: {fileID: 114708964857233923}
-  ExpectMaterial: {fileID: 0}
-  AlignStencilToEven: 0
 --- !u!224 &224548698688555081
 RectTransform:
   serializedVersion: 2
@@ -1355,23 +1336,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 1
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &114219067365658135
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1344419225485095}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08ab538cdef1e1c2c1f1347c87b334fc, type: 3}
-  m_Name: null
-  m_EditorClassIdentifier: null
-  mOrder: 0
-  mElementOrder: {fileID: 0}
-  Graphic: {fileID: 114488441953001000}
-  ExpectMaterial: {fileID: 0}
-  AlignStencilToEven: 0
 --- !u!224 &224062810617416416
 RectTransform:
   serializedVersion: 2

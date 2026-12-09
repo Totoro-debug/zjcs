@@ -28,6 +28,8 @@
 
 [伙伴通话、对话入口及星神列表子树](current-partner-detail-subtrees-source-manifest.json)按完整原生字段和实际引用目标关联当前来源，保留相同格式的既有载荷与父级脱离适配。[通话和对话入口加载目录](current-partner-detail-adapters-source-manifest.json)关联当前子树及文案，沿用字段和加载身份；属性、赠礼及其他结构变化的子树单独迁移。
 
+[伙伴详情属性面板](current-partner-property-prefab-source-manifest.json)按当前原生结构移除已取消的泛光组件，保留其余完整字段、引用和资源标识；格式变化经原生属性显示、古遗物增量、收藏与隔离存档恢复、按钮路由及生命周期验证。完整详情窗口和其他子树分别维护来源。
+
 [既有数量按钮与伙伴名册子树](current-reindexed-control-subtrees-source-manifest.json)按完整原生字段、浮点位值及实际引用目标对应当前来源；引用编号重排时保留原载荷、GUID 和父级适配。[伙伴名册适配目录](current-partner-roster-adapter-source-manifest.json)关联当前子树与规则、文案，保留既有字段和加载身份。数量滑条及其他结构变化的子树独立迁移，不由此凭据覆盖。
 
 
