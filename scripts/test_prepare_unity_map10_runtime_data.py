@@ -9,14 +9,22 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class Map10RuntimeDataTests(unittest.TestCase):
     def test_runtime_outputs_match_pinned_sources(self):
-        manifest = json.loads((ROOT / "assets/reference/official-map/map10-runtime-source-manifest.json").read_text(encoding="utf-8"))
-        for name in ("battles", "stories"):
-            output = manifest["outputs"][name]
-            data = ROOT / output["path"]
-            self.assertEqual(hashlib.sha256(data.read_bytes()).hexdigest(), output["sha256"])
-            source = ROOT / manifest["inputs"]["battles" if name == "battles" else "adventure"]["path"]
-            self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),
-                manifest["inputs"]["battles" if name == "battles" else "adventure"]["sha256"])
+        folder = ROOT / "unity/Assets/Official/World/Map/10"
+        source_path = folder / "map10-battles.json"
+        source = json.loads(source_path.read_bytes())
+        runtime = json.loads((folder / "Resources/Map10/battle-runtime.json").read_bytes())
+        # Historical receipts recorded the repository's LF JSON bytes; Windows
+        # checkouts may materialize CRLF without changing the payload.
+        self.assertEqual(runtime["sourceSha256"], hashlib.sha256(source_path.read_bytes().replace(b'\r\n', b'\n')).hexdigest())
+        self.assertEqual(runtime["stages"], source["stages"])
+        self.assertEqual(runtime["monsterRosters"], source["monsterRosters"])
+        self.assertEqual(runtime["battleScenes"], [dict(GameId=int(key), **value)
+            for key, value in sorted(source["battleScenes"].items(), key=lambda item: int(item[0]))])
+        self.assertEqual(runtime, json.loads((folder / "map10-battle-runtime.json").read_bytes()))
+        manifest = json.loads((ROOT / "assets/reference/official-map/current-island-story-runtime-source-manifest.json").read_bytes())
+        self.assertEqual(manifest["manifest"], "911_156995")
+        for output in manifest["outputs"]:
+            self.assertEqual(hashlib.sha256((ROOT / output["path"]).read_bytes()).hexdigest(), output["sha256"])
 
     def test_every_map10_stage_has_official_scene_and_roster(self):
         data = json.loads((ROOT / "unity/Assets/Official/World/Map/10/Resources/Map10/battle-runtime.json").read_text(encoding="utf-8"))
@@ -49,16 +57,25 @@ class Map10RuntimeDataTests(unittest.TestCase):
         self.assertEqual(roles[840402]["PortraitPath"], "UI/Portrait/Npc_Portrait_8404")
         self.assertEqual(roles[841700]["PortraitPath"], "UI/Portrait/Npc_Portrait_8417")
         stories = {story["key"]: story for story in data["stories"]}
-        self.assertEqual(set(stories), {
-            "FirstEnterMap", "FirstBattle", "FirstMeetChaos", "SavingChick",
-            "ChickYell", "ChickYell2", "ChickChat", "FangjianbeiActive", "UnlockFangBei",
-        })
+        self.assertIn(data["manifest"], ("854_156383", "911_156995"))
+        if data["manifest"] == "911_156995":
+            source = json.loads((ROOT / "unity/Assets/Official/World/Map/10/Source/island-stories.json").read_bytes())
+            home_entry = {"FirstStory", "RepaireFurniture2", "InitialWeapon", "FirstWearEquip", "FirstEquipSkill", "FirstEnterMap"}
+            self.assertEqual(set(stories), {row["StoryName"] for row in source["storyRows"]} - home_entry | {"FangjianbeiActive"})
+            self.assertNotIn("FirstEnterMap", stories)
+        else:
+            # The retained historical projection has a separately owned input;
+            # it must keep its exact original selection until replaced.
+            self.assertEqual(set(stories), {
+                "FirstEnterMap", "FirstBattle", "FirstMeetChaos", "SavingChick",
+                "ChickYell", "ChickYell2", "ChickChat", "FangjianbeiActive", "UnlockFangBei",
+            })
+            self.assertEqual(len(stories["FirstEnterMap"]["dialogueGroups"][0]["Lines"]), 1)
         chaos = stories["FirstMeetChaos"]
         graph = json.loads(chaos["graphJson"])
         self.assertEqual(graph["nodes"]["57"]["EntityClassId"], 8402)
         self.assertEqual(graph["nodes"]["58"]["_type"], "WaitGameResultNode")
         self.assertEqual(len(chaos["dialogueGroups"][0]["Lines"]), 2)
-        self.assertEqual(len(stories["FirstEnterMap"]["dialogueGroups"][0]["Lines"]), 1)
         self.assertEqual(sum(len(group["Lines"]) for group in stories["FirstBattle"]["dialogueGroups"]), 6)
         first_battle_nodes = {node["id"]: node for node in stories["FirstBattle"]["nodes"]}
         self.assertEqual(first_battle_nodes[8]["type"], "ClickMapPosNode")
