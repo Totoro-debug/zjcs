@@ -12,7 +12,7 @@ from stage_committed_asset_closure import stage
 from validation_assemblies import stage_runtime_modules
 
 
-def prepare(project, output, asset_head='HEAD'):
+def prepare(project, output, asset_head='HEAD', formula=False):
     project, output = Path(project).resolve(), Path(output).resolve()
     work = project.parent
     if project.name != 'world-unity' or work.parent != ROOT / 'output/validation' or not (work / '.zjcs-validation.json').is_file():
@@ -27,16 +27,47 @@ def prepare(project, output, asset_head='HEAD'):
         'Partners/OfficialPartnerFriendshipWindowAssetCatalog.asset',
         'Partners/OfficialPartnerConfirmAssetCatalog.asset', 'Cooking/Native/OfflineCookingAssets.asset',
         'Cooking/NativeDetail/OfflineCookingDetailAssets.asset'))
+    if formula:
+        roots.update('unity/Assets/Game/Resources/' + p for p in (
+            'Treasure/NativeDetail/OfflineTreasureDetailAssets.asset', 'Treasure/treasure-rules.json',
+            'Home/IncomeItemDetailImages.asset', 'ItemMerge/item-merge-rules.json',
+            'Home/OfficialCurrentHomeRuleAssetCatalog.asset', 'Partners/OfficialPartnerAssetCatalog.asset'))
+        roots.add('unity/Assets/Official/Shared/SystemMessages/Resources/UI/SystemMessages/SystemMsgPanel.prefab')
     outputs = stage(work, asset_head, roots)
     stage_fixture(ROOT / 'assets/reference', project)
     folder = project / 'Assets/HomeCurrencyWindowsNativeValidation'
     fixture = ROOT / 'scripts/fixtures/cooking_detail_native_validation.cs'
     shutil.copy2(fixture, folder / 'CookingDetailNativeValidation.cs')
+    formula_fixture = ROOT / 'scripts/fixtures/cooking_formula_native_validation.cs'
+    shutil.copy2(formula_fixture, folder / 'CookingFormulaNativeValidation.cs')
+    audio = {}
+    for name in ('cooking-native-assets', 'cooking-detail-native'):
+        native = json.loads((ROOT / ('assets/reference/' + name + '-source-manifest.json')).read_bytes())
+        for row in native['audio'].values():
+            row = dict(row, pointer=dict(row['pointer']))
+            row['pointer']['guid'] = native.get('asset_guid_redirects', {}).get(row['pointer']['guid'], row['pointer']['guid'])
+            audio[str(row['event']['id'])] = row
+    (folder / 'cooking-audio.json').write_text(json.dumps(audio, ensure_ascii=False, indent=2) + '\n', 'utf8')
+    palette_path = ROOT / 'assets/reference/pet-item-detail-native-source-manifest.json'
+    palette = json.loads(palette_path.read_bytes())
+    if palette['manifest'] != '911_156995':
+        raise ValueError('Reuse the current original common detail palette')
+    (folder / 'cooking-palette.json').write_text(json.dumps(dict(
+        Red=palette['dynamic_sources']['GlobalColors']['fields']['Red'])) + '\n', 'utf8')
+    data_path = ROOT / 'unity/Assets/Game/Resources/Cooking/cooking-formula-sources-current.json'
+    for suffix in ('', '.meta'):
+        source = Path(str(data_path) + suffix)
+        shutil.copy2(source, project / source.relative_to(ROOT / 'unity'))
+    property_data = ROOT / 'unity/Assets/Game/Resources/Cooking/cooking-property-ui-current.json'
+    for data in (property_data, property_data.with_name('cooking-detail-current.json')):
+        for suffix in ('', '.meta'):
+            source = Path(str(data) + suffix)
+            shutil.copy2(source, project / source.relative_to(ROOT / 'unity'))
     asm = folder / 'HomeCurrencyWindowsNativeValidation.asmdef'
     definition = json.loads(asm.read_bytes())
     definition['references'] += ['Zjcs.Offline.CookingUI', 'Zjcs.Offline.Cooking', 'Zjcs.Official.Cooking',
         'Zjcs.Official.CookingDetailUI', 'Zjcs.Official.ItemDetailUI', 'Zjcs.Official.CookingUI',
-        'Zjcs.Offline.ItemMergeUI']
+        'Zjcs.Offline.ItemMergeUI', 'Zjcs.Offline.TreasureUI', 'Zjcs.Official.TreasureCultivation', 'Zjcs.Official.SystemMessages']
     asm.write_text(json.dumps(definition, indent=2) + '\n', 'utf8')
     runtime = ROOT / 'unity/Assets/Game/Runtime'
     required = set(definition['references'])
@@ -52,7 +83,8 @@ def prepare(project, output, asset_head='HEAD'):
             parent = parent.parent
     selected = stage_runtime_modules(project, runtime, required)
     tracked = {str(path.relative_to(ROOT)).replace('\\', '/'): hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in (fixture, Path(__file__), ROOT / 'scripts/fixtures/home_currency_windows_native_validation.cs')}
+        for path in (fixture, formula_fixture, Path(__file__), ROOT / 'scripts/fixtures/home_currency_windows_native_validation.cs', data_path, Path(str(data_path) + '.meta'), palette_path,
+            property_data, Path(str(property_data) + '.meta'), property_data.with_name('cooking-detail-current.json'))}
     for path in project.glob('Assets/Game/Runtime/**/*.cs'):
         source = runtime / path.relative_to(project / 'Assets/Game/Runtime')
         if source.is_file():
@@ -71,5 +103,6 @@ if __name__ == '__main__':
     parser.add_argument('--project', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--asset-head', default='HEAD')
+    parser.add_argument('--formula', action='store_true')
     args = parser.parse_args()
-    prepare(args.project, args.output, args.asset_head)
+    prepare(args.project, args.output, args.asset_head, args.formula)

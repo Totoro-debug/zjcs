@@ -10,7 +10,7 @@ namespace Zjcs.Offline.CookingUI
     {
         public int Id;
         public string NameKey, DescriptionKey, FunctionDescriptionKey, TypeKey;
-        public bool ShowUseDetail, ShowPlayerItemCount, CanSplit, IsAuctionable, IsCountLimit;
+        public bool ShowUseDetail, ShowPlayerItemCount, CanSplit, IsAuctionable, IsCountLimit, HasOutputAdditionGroup;
         public long MaxCount;
     }
     public sealed class OfflineCookingDetailConfiguration : IProfessionRuleTipData
@@ -55,6 +55,8 @@ namespace Zjcs.Offline.CookingUI
         public static OfflineCookingDetailConfiguration LoadDefault()
             => Load(Resources.Load<TextAsset>("Cooking/cooking-detail-current")?.text
                 ?? throw new InvalidOperationException("Original cooking detail metadata is unavailable."));
+        public static TextAsset LoadPropertyConfiguration() => Resources.Load<TextAsset>("Cooking/cooking-property-ui-current")
+            ?? throw new InvalidOperationException("Original cooking property presentation definitions are unavailable.");
         public static OfflineCookingDetailConfiguration Load(string json)
             => new OfflineCookingDetailConfiguration(JsonUtility.FromJson<Data>(json));
         public CookingDetailItemMetadata Item(int id) => items.TryGetValue(id, out var row) ? row

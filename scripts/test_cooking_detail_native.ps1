@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
     [string]$AssetHead='HEAD',
+    [switch]$Formula,
     [string]$Editor='D:/Tool/Unity/Editor/Unity.exe',
     [string]$Python='D:/miniconda3/envs/comm/python.exe'
 )
@@ -13,13 +14,16 @@ if(@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'"|Where-Object {$_.C
 $work=Join-Path $repository ('output/validation/cooking-detail-native-'+[guid]::NewGuid().ToString('N'))
 [void](New-Item -ItemType Directory -Path $work)
 @{format=1;repository=$repository;ownerPid=$PID}|ConvertTo-Json|Set-Content (Join-Path $work '.zjcs-validation.json') -Encoding utf8
-& $Python (Join-Path $PSScriptRoot 'prepare_cooking_detail_native_validation.py') --project $project --output $work --asset-head $AssetHead
+$stageArguments=@('--project',$project,'--output',$work,'--asset-head',$AssetHead)
+if($Formula){$stageArguments+='--formula'}
+& $Python (Join-Path $PSScriptRoot 'prepare_cooking_detail_native_validation.py') @stageArguments
 if($LASTEXITCODE -ne 0){throw 'Cooking detail native staging failed.'}
-$names=@('ZJCS_VALIDATION_DIR','ZJCS_COOKING_DETAIL_OUTPUT','ZJCS_BATTLE_INPUT_AUTOMATION');$prior=@{}
+$names=@('ZJCS_VALIDATION_DIR','ZJCS_COOKING_DETAIL_OUTPUT','ZJCS_BATTLE_INPUT_AUTOMATION','ZJCS_COOKING_FORMULA_NATIVE');$prior=@{}
 foreach($name in $names){$prior[$name]=[Environment]::GetEnvironmentVariable($name)}
 try{
     $env:ZJCS_VALIDATION_DIR=Split-Path $project -Parent
     $env:ZJCS_COOKING_DETAIL_OUTPUT=$work;$env:ZJCS_BATTLE_INPUT_AUTOMATION='1'
+    $env:ZJCS_COOKING_FORMULA_NATIVE=if($Formula){'1'}else{'0'}
     . (Join-Path $PSScriptRoot 'unity_isolated_desktop.ps1')
     . (Join-Path $PSScriptRoot 'assert_unity_shader_log.ps1')
     $log=Join-Path $work 'unity.log'
@@ -29,7 +33,8 @@ try{
     $state=Wait-UnityOnIsolatedDesktop $launch $log 20
     Assert-UnityShaderLog -Path $log
     $result=Join-Path $work 'result.json'
-    if($state.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $result) -or -not (Select-String -LiteralPath $log -SimpleMatch 'COOKING_DETAIL_NATIVE_PASSED:')){throw ('Original cooking detail validation failed: '+$log)}
+    $marker=if($Formula){'COOKING_FORMULA_NATIVE_PASSED:'}else{'COOKING_DETAIL_NATIVE_PASSED:'}
+    if($state.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $result) -or -not (Select-String -LiteralPath $log -SimpleMatch $marker)){throw ('Original cooking detail validation failed: '+$log)}
     if(-not (Get-Content -LiteralPath $result -Raw|ConvertFrom-Json).success){throw ('Original cooking detail validation failed: '+$result)}
     Get-Content -LiteralPath $result
 }finally{foreach($name in $names){[Environment]::SetEnvironmentVariable($name,$prior[$name])}}

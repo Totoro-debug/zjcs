@@ -24,7 +24,9 @@ public static partial class HomeCurrencyWindowsNativeValidation
 {
     static partial void AdditionalResult(ref string message)
     {
-        message = "COOKING_DETAIL_NATIVE_PASSED: original efficiency window, committed role use counts and cold reload, native tier pool and source fonts before activation, original show/hide clips, sorting and pointer mask close. Complete cooking entry, consumption and Windows Player remain pending.";
+        message = Environment.GetEnvironmentVariable("ZJCS_COOKING_FORMULA_NATIVE") == "1"
+            ? "COOKING_FORMULA_NATIVE_PASSED: original complete formula detail, actual inventory learning through pointer input, original state feedback and cold save restoration. Main-city entry, source navigation and Windows Player remain pending."
+            : "COOKING_DETAIL_NATIVE_PASSED: original efficiency window, committed role use counts and cold reload, native tier pool and source fonts before activation, original show/hide clips, sorting and pointer mask close. Complete cooking entry, consumption and Windows Player remain pending.";
     }
 }
 
@@ -38,7 +40,8 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
 {
     static string CookingOutput => Environment.GetEnvironmentVariable("ZJCS_COOKING_DETAIL_OUTPUT");
     int cookingChecks, cookingClones;
-    partial void SelectAdditionalExercise(ref IEnumerator exercise) => exercise = CookingEfficiencyExercise();
+    partial void SelectAdditionalExercise(ref IEnumerator exercise) => exercise = Environment.GetEnvironmentVariable("ZJCS_COOKING_FORMULA_NATIVE") == "1"
+        ? CookingFormulaExercise() : CookingEfficiencyExercise();
     void CookingRequire(bool value, string message) { cookingChecks++; Require(value, message); }
     IEnumerator CookingEfficiencyExercise()
     {

@@ -33,7 +33,7 @@ def prepare(check=False):
     methods = {path: {signature: hashlib.sha256(original_method((code / path).read_text('utf-8-sig'), signature).encode()).hexdigest()
         for signature in wanted} for path, wanted in signatures.items()}
     for name in ('cooking-query-rules', 'cooking-ui-controls', 'item-merge-ui-controls', 'item-merge-view-services',
-                 'cooking-effect-rules', 'current-cooking-effect-data', 'cooking-detail-data'):
+                 'cooking-effect-rules', 'current-cooking-effect-data', 'cooking-detail-data', 'cooking-formula-sources'):
         proof = ROOT / ('assets/reference/' + name + '-source-manifest.json')
         if json.loads(proof.read_bytes())['manifest'] != source.version:
             raise ValueError('Bind the pinned cooking dependency: ' + name)
@@ -42,7 +42,7 @@ def prepare(check=False):
     paths = [Path(__file__), ROOT / 'scripts/test_cooking_ui_controls.ps1',
         ROOT / 'scripts/fixtures/cooking_ui_controls_validation.cs', ROOT / 'scripts/fixtures/cooking_view_services_validation.cs',
         ROOT / 'scripts/test_cooking_detail_native.ps1', ROOT / 'scripts/prepare_cooking_detail_native_validation.py',
-        ROOT / 'scripts/fixtures/cooking_detail_native_validation.cs']
+        ROOT / 'scripts/fixtures/cooking_detail_native_validation.cs', ROOT / 'scripts/fixtures/cooking_formula_native_validation.cs']
     paths.extend(path for path in (runtime / 'Offline/CookingUI').iterdir() if path.is_file())
     for name in ('Offline/ProfessionUI/OfflineNativeInventoryView.cs', 'Offline/ProfessionUI/OfflineInactiveUiFactory.cs',
                  'Offline/Cooking/OfflineCookingService.cs'):

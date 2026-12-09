@@ -39,7 +39,7 @@ def build(reference_work=None):
         raise ValueError('Use the verified current cooking item closure')
     inputs.update({path.relative_to(ROOT).as_posix(): sha(path.read_bytes()) for path in (cooking_path, current)})
     with Apk.current() as apk:
-        for name in ('game_settings', 'item', 'rule_tip', 'status_effect_scope', 'auction_goods', 'item_count_limit', 'entry'):
+        for name in ('game_settings', 'item', 'rule_tip', 'status_effect_scope', 'auction_goods', 'item_count_limit', 'entry', 'prop_cfg'):
             obj = apk.asset('config_luban', '/' + name + '.g.bytes')
             raw = obj.read().m_Script.encode('utf8', 'surrogateescape')
             tables[name] = constructors.table(raw, parsers[name])
@@ -53,7 +53,7 @@ def build(reference_work=None):
         raise ValueError('Restore every original cooking detail item')
     count_limits = {row['ClassId']: row for row in tables['item_count_limit']}
     auction = {row['ClassId'] for row in tables['auction_goods']}
-    keys = {'ui_common_comma', 'ui_cooking_use_formula', 'ui_cooking_use', '{0}'}
+    keys = {'ui_common_comma', 'ui_cooking_use_formula', 'ui_cooking_use', '{0}', 'ui_common_prop_plus', 'ui_space_before_value'}
     definitions = []
     for row in items:
         number = row['ClassId']
@@ -63,7 +63,8 @@ def build(reference_work=None):
             FunctionDescriptionKey=f'item_{number}_func_desc', TypeKey='ItemType.' + types[row['ItemType']],
             ShowUseDetail=row['ShowUseDetail'], ShowPlayerItemCount=row['ShowPlayerItemCount'],
             CanSplit=bool(row['RecycleReward']), IsAuctionable=number in auction,
-            IsCountLimit=number in count_limits, MaxCount=count_limits.get(number, {}).get('MaxCount', 0))
+            IsCountLimit=number in count_limits, MaxCount=count_limits.get(number, {}).get('MaxCount', 0),
+            HasOutputAdditionGroup=number in (settings['OutputAdditionSetting']['ItemOutputGroupTypeDict'] or {}))
         definitions.append(item)
         keys.update(item[name] for name in ('NameKey', 'DescriptionKey', 'FunctionDescriptionKey', 'TypeKey'))
         keys.add('Quality.' + qualities[row['Quality']])
@@ -136,10 +137,17 @@ def build(reference_work=None):
     raw = (json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + '\n').encode()
     meta = ('fileFormatVersion: 2\nguid: ' + uuid.uuid5(uuid.NAMESPACE_URL, 'zjcs:cooking-detail-current').hex + '\n').encode()
     outputs = {DEST: raw, Path(str(DEST) + '.meta'): meta}
+    # Property formatting uses the same shared native binding as other role
+    # windows. Include every current definition, not a treasure-only subset.
+    property_path = DEST.with_name('cooking-property-ui-current.json')
+    property_payload = dict(prop_cfg=tables['prop_cfg'], entry=[dict(Id=row['Id'], Icon=row['Icon']) for row in tables['entry']])
+    outputs[property_path] = (json.dumps(property_payload, ensure_ascii=False, separators=(',', ':')) + '\n').encode()
+    outputs[Path(str(property_path) + '.meta')] = ('fileFormatVersion: 2\nguid: '
+        + uuid.uuid5(uuid.NAMESPACE_URL, 'zjcs:cooking-property-ui-current').hex + '\n').encode()
     record = dict(manifest=source.version, inputs=inputs, tables=proofs, methods=methods,
         absent_text_keys=sorted(keys - texts.keys()),
         outputs={path.relative_to(ROOT).as_posix(): sha(value) for path, value in outputs.items()},
-        scope='Original cooking item detail metadata, scope entry identities, rule tips and raw-property text; source navigation and gameplay transactions remain with their actual owners.')
+        scope='Original cooking item detail metadata, complete shared property-format definitions, scope entry identities, rule tips and raw-property text; source navigation and gameplay transactions remain with their actual owners.')
     outputs[RECEIPT] = (json.dumps(record, ensure_ascii=False, indent=2) + '\n').encode()
     if reference_work is not None:
         work = reference_work.resolve()
