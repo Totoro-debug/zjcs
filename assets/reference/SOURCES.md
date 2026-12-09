@@ -490,3 +490,5 @@
 [伙伴输入窗口的既有目录](current-partner-prompt-catalog-source-manifest.json)逐项关联当前输入对话框、遮罩及文案；目录只包含资源引用，保留原有字段、载荷及加载身份。原生预制体的结构验证沿所属凭据维护。
 
 [主城既有屏幕框架](current-home-screen-frame-source-manifest.json)按当前 MainCanvas 重新投影已安装的屏幕、安全区和边框节点，完整比较组件字段及有序引用；等价精灵别名沿实际原生对象与当前载荷对应。投影相同时保留原文件、GUID 和本地对象编号；[屏幕框架目录](current-home-screen-catalog-source-manifest.json)沿当前投影保留既有引用，不转换未安装的功能子树。
+
+[既有主城剧情角色组与任务奖励附件](current-home-story-reward-prefab-graphs-source-manifest.json)逐项对应完整历史输入、当前原生对象图及实际引用；对象字节和引用目标一致时保留本地投影、子树父级适配及加载身份。历史输入只用于核对原转换，不切换当前替换来源；外部素材、脚本及目录分别维护来源。
