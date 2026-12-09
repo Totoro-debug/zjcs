@@ -10,6 +10,8 @@
 
 玩家信息、状态、顶栏父节点及部分菜单、任务控件的既有预制体按[当前原生对象来源](../../../assets/reference/current-884-additional-ui-prefabs-source-manifest.json)维护，玩家信息的父级布局按[当前布局来源](../../../assets/reference/current-home-player-parent-context-source-manifest.json)维护；活动入口、首充入口及底栏按[当前引用来源](../../../assets/reference/current-884-index-shifted-ui-prefabs-source-manifest.json)核对实际原生对象，保留资源标识和原生绑定。
 
+玩家信息与状态面板的[既有资源目录](../../../assets/reference/current-home-player-catalogs-source-manifest.json)按当前依赖维护；默认字体及各地区字体元数据沿当前完整字体配置核对，保留原有引用与资源身份。
+
 主城框架沿用[当前主画布来源](../../../assets/reference/current-home-hud-frame-source-manifest.json)中已使用的原生层级及既有图像依赖，保留游戏内引用标识。
 
 既有下载入口与固定任务槽按[当前完整字段与引用来源](../../../assets/reference/current-reindexed-home-subtrees-source-manifest.json)维护；原生差异仅为引用编号重排时，保留现有投影、父级适配和加载标识，不扩展未安装的主画布子树。
