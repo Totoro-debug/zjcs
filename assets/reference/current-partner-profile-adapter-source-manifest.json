@@ -1,0 +1,148 @@
+{
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "catalogs": [
+    {
+      "dependencies": [
+        {
+          "field": "profilePrefab",
+          "meta_sha256": "548e73ec04b9694b28b68fd393b35809d2b0bef43e77fc9c8fd3d81678d64785",
+          "path": "unity/Assets/Official/Partners/UI/Profile/NpcDetailProfileContent.prefab",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "548e73ec04b9694b28b68fd393b35809d2b0bef43e77fc9c8fd3d81678d64785",
+            "pointer": "/outputs/0",
+            "receipt": "assets/reference/current-partner-profile-prefab-source-manifest.json",
+            "sha256": "77dff33d06ff211400d9ead4be2836bdd6c23a7d1bf8e816ef683e67a8ce0cb8"
+          },
+          "reference": {
+            "fileID": 1831874417830518,
+            "guid": "12114c302c36cd0bf9d3edc8ef314249",
+            "type": 3
+          },
+          "sha256": "77dff33d06ff211400d9ead4be2836bdd6c23a7d1bf8e816ef683e67a8ce0cb8"
+        },
+        {
+          "field": "rewardIconPrefab",
+          "meta_sha256": "bf49dbc01528f29ee16de1b4e328041e2ac8a8cebd7e070b94e3ebf853d0de3d",
+          "path": "unity/Assets/Official/Partners/UI/Gifts/ItemIconDefault.prefab",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "bf49dbc01528f29ee16de1b4e328041e2ac8a8cebd7e070b94e3ebf853d0de3d",
+            "pointer": "/outputs/8",
+            "receipt": "assets/reference/current-884-shared-ui-prefabs-source-manifest.json",
+            "sha256": "812cf13a8a423f5485e0650d2598a2c4ec17b3d0657050ab5ac6bb3520e7cd90"
+          },
+          "reference": {
+            "fileID": 1709254077376921,
+            "guid": "cd505ec36fb41aa7d5fc54da51135055",
+            "type": 3
+          },
+          "sha256": "812cf13a8a423f5485e0650d2598a2c4ec17b3d0657050ab5ac6bb3520e7cd90"
+        },
+        {
+          "field": "texts",
+          "meta_sha256": "f6fc6ac89d124c29a5d106635735e4992e2f0d10294b830adab2d56e2c140af1",
+          "path": "unity/Assets/Official/Partners/UI/Profile/partner-profile-texts.json",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "f6fc6ac89d124c29a5d106635735e4992e2f0d10294b830adab2d56e2c140af1",
+            "pointer": "/outputs/7",
+            "receipt": "assets/reference/current-partner-text-catalogs-source-manifest.json",
+            "sha256": "efaea5649fe241a3b09e3b43459fb7cb70585b0c407917f089285e8464a1a6a6"
+          },
+          "reference": {
+            "fileID": 4900000,
+            "guid": "d9a510c5a1e8825d5629366753d51aea",
+            "type": 3
+          },
+          "sha256": "efaea5649fe241a3b09e3b43459fb7cb70585b0c407917f089285e8464a1a6a6"
+        },
+        {
+          "field": "images",
+          "meta_sha256": "467b82b7c46b130791756d5f9df125a6e92da217f904d43a175013e1d2b1664f",
+          "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerProfileImages.asset",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "467b82b7c46b130791756d5f9df125a6e92da217f904d43a175013e1d2b1664f",
+            "pointer": "/outputs/5",
+            "receipt": "assets/reference/current-image-resource-catalogs-source-manifest.json",
+            "sha256": "b29b95858d265ef871c1da2272d9658f093fb9027237501ab06bb7bf899a7e80"
+          },
+          "reference": {
+            "fileID": 11400000,
+            "guid": "d3d5f671cb751c8022c08190ba8c823e",
+            "type": 2
+          },
+          "sha256": "b29b95858d265ef871c1da2272d9658f093fb9027237501ab06bb7bf899a7e80"
+        },
+        {
+          "field": "common",
+          "meta_sha256": "b570e6f4ffba579ef601451e78e29193e5eeacdd8a9756d3b807f0edd8dfdac8",
+          "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerGiftPageAssetCatalog.asset",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "b570e6f4ffba579ef601451e78e29193e5eeacdd8a9756d3b807f0edd8dfdac8",
+            "pointer": "/catalogs/1/dependencies/2",
+            "receipt": "assets/reference/current-partner-property-gift-adapters-source-manifest.json",
+            "sha256": "91e6c489d3d53774b815d91722384a518816b9a8c7a3a30e50a90e95e080a4d8"
+          },
+          "reference": {
+            "fileID": 11400000,
+            "guid": "910d39e6c5f03ac5e6752c2e24224209",
+            "type": 2
+          },
+          "sha256": "91e6c489d3d53774b815d91722384a518816b9a8c7a3a30e50a90e95e080a4d8"
+        }
+      ],
+      "historical": [
+        {
+          "manifest": "884_156692",
+          "meta_sha256": null,
+          "pointer": "/outputs/unity~1Assets~1Game~1Resources~1Partners~1OfficialPartnerProfileAssetCatalog.asset",
+          "receipt": "assets/reference/partner-profile-assets-source-manifest.json",
+          "sha256": "f3f58447d6dbe86b8ec76cc17619966ac3644aea3d1b0fa5e2876502314cc188"
+        }
+      ],
+      "installed_snapshot_sha256": "f3f58447d6dbe86b8ec76cc17619966ac3644aea3d1b0fa5e2876502314cc188",
+      "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerProfileAssetCatalog.asset",
+      "script": "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerProfileAssetCatalog.cs"
+    }
+  ],
+  "format_changed": false,
+  "inputs": {
+    "assets/reference/current-884-shared-ui-prefabs-source-manifest.json": "45b732d09fa3e99bcba7830986ac7fcb17cb7b33a8fdf162d5191057af033140",
+    "assets/reference/current-image-resource-catalogs-source-manifest.json": "8b7bbed5dd796ebd486a512a333cb1c184d1985c8568ef1b08ca53025847a833",
+    "assets/reference/current-partner-profile-prefab-source-manifest.json": "abd0a55de7a89d2ec44ca6999e0c75545c7c780af215554c29ac2fbfa187e021",
+    "assets/reference/current-partner-property-gift-adapters-source-manifest.json": "4480cfc5d98e6f647ffa503e098c96d3c2c435d6190815a795162270d56eba9e",
+    "assets/reference/current-partner-text-catalogs-source-manifest.json": "dc3c69cf0baba3f25c719d5b600830e3b925a5ddc8b6b21bb6c5431c48bc7cd5",
+    "assets/reference/partner-profile-assets-source-manifest.json": "2b2d807af8a78eebe029d8aa849b8ea0c6e3fb643e860e6ec4faa958843d8928",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "output/validation/resource-refresh-c54fe41685a04c8dbc9866f54104bdc5/catalog-reference-guid-paths.json": "c720fb1baf9f0655f0b61da6b1828910b474b2fe185fc152471ba5d2c1762181",
+    "scripts/bind_current_partner_profile_adapter.py": "9ae349c3b23beb251afc3999861a22028e266a944f2fbdad232650307aaa021b",
+    "scripts/inventory_resource_source_versions.py": "64ce7cf8ff9700c4421bae653b42ef35a176d311b925ec32f2cc878b3d229918",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerGiftPageAssetCatalog.asset": "91e6c489d3d53774b815d91722384a518816b9a8c7a3a30e50a90e95e080a4d8",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerGiftPageAssetCatalog.asset.meta": "b570e6f4ffba579ef601451e78e29193e5eeacdd8a9756d3b807f0edd8dfdac8",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerProfileAssetCatalog.asset": "f3f58447d6dbe86b8ec76cc17619966ac3644aea3d1b0fa5e2876502314cc188",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerProfileAssetCatalog.asset.meta": "c9e93750fac8c3a2196ccaf0a02e477554f6ce786e5b829676da93b4ac57d5d9",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerProfileImages.asset": "b29b95858d265ef871c1da2272d9658f093fb9027237501ab06bb7bf899a7e80",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerProfileImages.asset.meta": "467b82b7c46b130791756d5f9df125a6e92da217f904d43a175013e1d2b1664f",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerProfileAssetCatalog.cs": "1c693372f651ff0da9ee17e3bbb36f3f3636ea5c205c4dfb69f8ff01ce96da3c",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerProfileAssetCatalog.cs.meta": "36a52ce8f157529959885fcce19691b7da8791c51fa3298f8a27a9da2c5ce100",
+    "unity/Assets/Official/Partners/UI/Gifts/ItemIconDefault.prefab": "812cf13a8a423f5485e0650d2598a2c4ec17b3d0657050ab5ac6bb3520e7cd90",
+    "unity/Assets/Official/Partners/UI/Gifts/ItemIconDefault.prefab.meta": "bf49dbc01528f29ee16de1b4e328041e2ac8a8cebd7e070b94e3ebf853d0de3d",
+    "unity/Assets/Official/Partners/UI/Profile/NpcDetailProfileContent.prefab": "77dff33d06ff211400d9ead4be2836bdd6c23a7d1bf8e816ef683e67a8ce0cb8",
+    "unity/Assets/Official/Partners/UI/Profile/NpcDetailProfileContent.prefab.meta": "548e73ec04b9694b28b68fd393b35809d2b0bef43e77fc9c8fd3d81678d64785",
+    "unity/Assets/Official/Partners/UI/Profile/partner-profile-texts.json": "efaea5649fe241a3b09e3b43459fb7cb70585b0c407917f089285e8464a1a6a6",
+    "unity/Assets/Official/Partners/UI/Profile/partner-profile-texts.json.meta": "f6fc6ac89d124c29a5d106635735e4992e2f0d10294b830adab2d56e2c140af1"
+  },
+  "installed": true,
+  "manifest": "911_156995",
+  "operation": "Bind only existing local adapter reference fields whose exact payloads have independent current source proofs. Preserve all catalog bytes, GUIDs, field names and object IDs. This does not certify the associated runtime implementation.",
+  "outputs": [
+    {
+      "meta_sha256": "c9e93750fac8c3a2196ccaf0a02e477554f6ce786e5b829676da93b4ac57d5d9",
+      "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerProfileAssetCatalog.asset",
+      "sha256": "f3f58447d6dbe86b8ec76cc17619966ac3644aea3d1b0fa5e2876502314cc188"
+    }
+  ]
+}

@@ -34,6 +34,8 @@
 
 [伙伴档案独立面板](current-partner-profile-prefab-source-manifest.json)沿当前完整原生子树移除已取消的泛光组件，保留其余字段、引用及加载身份；格式变化经章节切换与滚动、锁定和解锁显示、奖励提交、防重复领取、写盘失败回滚与重试及隔离存档恢复验证。父窗口与独立面板分别维护来源。
 
+[档案独立面板的加载目录](current-partner-profile-adapter-source-manifest.json)逐项关联当前子树、奖励图标、图片、文案与共用配置；内容及格式一致时沿用原有字段、载荷和资源身份。
+
 [完整伙伴详情窗口](current-partner-detail-window-prefab-source-manifest.json)按完整原生对象图同步组件、字体与材质引用、文字及布局，沿用本地对象身份和窗口适配；动画包位置变化沿当前独立动画凭据解析。格式变化经实际页签、立绘与高清纹理、赠礼及档案／成就奖励保存、全屏查看和关闭重开验证。新增品质组件保留官方空目标配置及其诊断分支。
 
 [完整详情窗口的加载目录](current-partner-detail-window-adapter-source-manifest.json)关联当前已替换的窗口与官方简中文案，保留既有文本键、顺序、字段和原生根引用；内容及格式一致时沿用原载荷。

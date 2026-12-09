@@ -59,6 +59,8 @@
 
 档案独立区域使用[当前原生子树](../../../assets/reference/current-partner-profile-prefab-source-manifest.json)，保留布局与加载身份；章节切换、滚动、奖励领取及失败回滚与重试、隔离读档恢复已经实际验证。
 
+档案区域的[加载目录](../../../assets/reference/current-partner-profile-adapter-source-manifest.json)关联当前子树与配套素材，保留原引用字段和加载身份。
+
 伙伴及共用属性窗口实际读取的属性字段和未变化的词条图标按[当前属性来源](../../../assets/reference/current-partner-property-ui-projections-source-manifest.json)维护；格式变化的词条单独迁移。
 
 - 送礼经验使用礼物基础经验与伙伴偏好倍率，默认倍率为 1。超过全局最高好感时，经原确认后保留溢出经验。
