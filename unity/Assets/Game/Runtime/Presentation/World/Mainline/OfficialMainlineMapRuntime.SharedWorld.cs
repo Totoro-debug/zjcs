@@ -98,7 +98,8 @@ namespace Zjcs.Presentation.World
                     var state = ReadLiveEntityPresentation(presentation, entity, out var waterState);
                     var grid = waterState?.Grid ?? entity.Grid;
                     return new MainlineSharedEntityState(entity.EntityClassId, state.State, grid.X, grid.Y,
-                        MapModuleEntityKinds.IsGatherable(entity.TypeId) && state.Active, !IsEntityLocked(entity));
+                        MapModuleEntityKinds.IsGatherable(entity.TypeId) && state.Active, !IsEntityLocked(entity),
+                        !state.Active && (localSave.completedEntityPlacements.Contains(entity.PlacementId) || IsMapLogicEntityDestroyed(entity.PlacementId)));
                 });
             if (mainlineSharedState != null)
                 mainlineSharedState.Publish(progressionSave.Save, states, regions.regionPoints, OriginalRegionStatus,

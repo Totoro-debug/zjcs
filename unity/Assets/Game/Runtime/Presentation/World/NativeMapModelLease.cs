@@ -47,27 +47,46 @@ namespace Zjcs.Presentation.World
         private static GameObject InstantiateBound(NativeSpinePrefabAssets assets, Transform parent,
             NativeSpineAppearanceBindings appearance, string subtree, Action<GameObject> beforeActivate)
         {
-            Transform source = assets && assets.Prefab ? assets.Prefab.transform : null;
+            Transform prefab = assets && assets.Prefab ? assets.Prefab.transform : null;
+            Transform source = prefab;
             if (source && !string.IsNullOrEmpty(subtree)) source = source.Find(subtree);
             if (!source || appearance == null)
                 throw new InvalidOperationException("The original native map model and appearance binding are required.");
             var staging = new GameObject("Inactive native model binding");
             staging.SetActive(false); staging.transform.SetParent(parent, false);
             GameObject instance = null;
+            GameObject references = null;
             try
             {
-                instance = Instantiate(source.gameObject, staging.transform, false);
+                if (!string.IsNullOrEmpty(subtree))
+                {
+                    // Clone the authored owner first so links from the model to
+                    // sibling UI, shadows and transforms resolve to scene objects.
+                    references = Instantiate(prefab.gameObject, staging.transform, false);
+                    references.name = prefab.name;
+                    references.SetActive(false);
+                    instance = references.transform.Find(subtree).gameObject;
+                }
+                else instance = Instantiate(source.gameObject, staging.transform, false);
                 instance.name = source.name;
                 instance.SetActive(false);
                 foreach (var lite in instance.GetComponentsInChildren<AppearanceRendererLite>(true)) lite.Configure(appearance);
                 beforeActivate?.Invoke(instance);
                 instance.transform.SetParent(parent, false);
+                if (references)
+                {
+                    references.transform.SetParent(parent, false);
+                    // The inactive dependencies share the instance's lifetime,
+                    // including never-activated pool entries.
+                    references.transform.SetParent(instance.transform, true);
+                }
                 instance.SetActive(source.gameObject.activeSelf);
                 return instance;
             }
             catch
             {
                 if (instance) Destroy(instance);
+                if (references && (!instance || !references.transform.IsChildOf(instance.transform))) Destroy(references);
                 throw;
             }
             finally { Destroy(staging); }

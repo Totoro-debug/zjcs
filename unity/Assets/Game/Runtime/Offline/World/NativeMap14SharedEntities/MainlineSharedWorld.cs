@@ -11,9 +11,11 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
     {
         public readonly int EntityClassId, State, X, Y;
         public readonly bool SpawnIfMissing;
+        public readonly bool Completed;
         public readonly bool? IsUnlocked;
-        public MainlineSharedEntityState(int entityClassId, int state, int x, int y, bool spawnIfMissing = false, bool? isUnlocked = null)
-        { EntityClassId = entityClassId; State = state; X = x; Y = y; SpawnIfMissing = spawnIfMissing; IsUnlocked = isUnlocked; }
+        public MainlineSharedEntityState(int entityClassId, int state, int x, int y, bool spawnIfMissing = false, bool? isUnlocked = null,
+            bool completed = false)
+        { EntityClassId = entityClassId; State = state; X = x; Y = y; SpawnIfMissing = spawnIfMissing; IsUnlocked = isUnlocked; Completed = completed; }
     }
 
     // Owns one map's original parser scope and container. Entity restoration and

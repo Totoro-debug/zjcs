@@ -46,11 +46,13 @@
 
 实体条件状态与剧情交互复用[当前原始实现](../../assets/reference/official-map/current-entity-story-operations-source-manifest.json)。配置选择保留原有标签、条件与首个匹配顺序；行为表、条件、额外参数及剧情数据枢纽使用所属原始世界与玩家。剧情启动保留重复点击保护、输入钩子、角色聚焦、取消与结束操作顺序，所属地图须提供实际剧情播放服务；公共组件迁移不代表完整剧情调度已接入。
 
+本地完成快照同步到原始共享世界时，已完成且不再活动的实体按原模板 `DestroyOnEnd` 决定是否移除。运行中通过原始移除消息释放实体与占地，冷启动恢复和区域切换保持同一选择；配置要求保留的实体及重新活动的刷新实体继续保留。
+
 原生 NPC 的[平台绑定](../../assets/reference/official-map/current-native-map-npc-presentation-source-manifest.json)复用原始实体加载器、容器和显示池，按官方地址、实体索引与显示选择器加载。在原始启用回调前注入所属地图、可见性、外观和移动服务；实体状态、标签、占地与所有权读取同一个原始世界。嵌入对象池只使用所属地图的场景实例化入口，离场释放资源请求并恢复原有绑定。各地图负责其完整根对象、剧情和交互服务的正式接入。
 
 地图怪物复用[当前原始模型加载器](../../assets/reference/official-map/current-map-monster-loader-source-manifest.json)，保持动画器、阴影、外观材质和骨骼跟随器的绑定顺序。卸载先通知消费者，再移除阴影精灵、清除跟随器，并依次归还模型与阴影；共用淡入淡出直接控制借出模型的实际骨骼颜色。怪物身份由原始关卡视图确定，所属场景提供原生预制体、槽位和对象池借还服务；各地图仍须把完整显示层级与这些场景服务接入正式入口。
 
-原生怪物与 NPC 模型共用实例化入口，在组件启用前配置原始按需纹理加载，保留预制体变换及动画控制器。外观请求由所属 NPC 或地图池持有并释放。[初始岛怪物模型](../../assets/reference/official-map/current-island-monster-models-source-manifest.json)按当前摆放和关卡配置覆盖所需种类，再按 `MonsterInfo.TempEntityId` 选取原始资源；其材质沿用原生 URP 2D 管线与地图灯光。
+原生怪物与 NPC 模型共用实例化入口，在组件启用前配置原始按需纹理加载，保留预制体变换及动画控制器。选择模型子树时一同保留其引用的原生预制体对象，关联对象使用本次场景实例并随模型释放。外观请求由所属 NPC 或地图池持有并释放。[初始岛怪物模型](../../assets/reference/official-map/current-island-monster-models-source-manifest.json)按当前摆放和关卡配置覆盖所需种类，再按 `MonsterInfo.TempEntityId` 选取原始资源；其材质沿用原生 URP 2D 管线与地图灯光。
 
 相邻模型可以共用原始纹理加载器；单个模型销毁后，其资源绑定保持到实际请求全部归还，避免仍在显示的其他模型失去资源端点。生命周期适配及当前原始加载器的依据见[共用模型与剧情指引来源](../../assets/reference/official-map/story-camera-drag-runtime-source-manifest.json)。
 

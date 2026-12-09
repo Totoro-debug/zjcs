@@ -13,7 +13,7 @@ $result = Wait-UnityOnIsolatedDesktop $launch $log 30
 if ($result.ExitCode -ne 0 -or (Select-String -LiteralPath $log -Pattern 'Exception:|error CS\d+|Shader error' -Quiet)) {
     throw ('Island chick-run validation failed: ' + $log)
 }
-foreach ($marker in @('MAP10_CHICK_RUN_ORIGINAL_PLAYABLE_PASSED', 'OPENING_ISLAND_ENTRY_RUNTIME_PASSED')) {
+foreach ($marker in @('MAP10_CHICK_RUN_ORIGINAL_PLAYABLE_PASSED', 'MAP10_CHICK_NATIVE_MODEL_AND_RUN_PASSED', 'OPENING_ISLAND_ENTRY_RUNTIME_PASSED')) {
     if (-not (Select-String -LiteralPath $log -SimpleMatch $marker -Quiet)) { throw ('Missing chick-run result: ' + $marker) }
 }
 Write-Output ('MAP10_CHICK_RUN_VALIDATION_PASSED: ' + $log)

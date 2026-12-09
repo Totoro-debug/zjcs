@@ -1,0 +1,36 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    "assets/reference/official-map/current-island-chick-views-source-manifest.json": "5250c0c8ea0b97f53c33992e9fbeba7332c6da90b26b762e5ab2ce793aee3a8b",
+    "unity/Assets/Official/World/Map/10/NativeChickViewsCurrent/Resources/Map10/Native/Chick/8417-root.prefab": "5f2c73f52908f7397fddf055fb6392986ae041e015d326eaf63720f4dacdde6e",
+    "unity/Assets/Official/World/Map/10/NativeChickViewsCurrent/Resources/Map10/Native/Chick/8417-root.prefab.meta": "6f0b253036daf2ce3572c20008fd851008e1bb11c31f013d796a7ee59ebe5ddb",
+    "unity/Assets/Official/World/Map/10/NativeChickViewsCurrent/ChickAppearanceCatalog.asset": "4f9673f030e4ce594b1a02e893fdcce4bcbb30784ce56885a67bd0dba3a72e1a",
+    "unity/Assets/Official/World/Map/10/NativeChickViewsCurrent/ChickAppearanceCatalog.asset.meta": "3575f2fd033ff2f4230467ac758f9580bbaddab1b7c02ae7cd33efa2c6830a1a",
+    "unity/Assets/Game/Runtime/Offline/NativeSpine/NativeSpinePrefabAssets.cs": "1190b434e98036406d695dc412de234b145fa7355f5d64b39b41264b9929e8ad",
+    "unity/Assets/Game/Runtime/Offline/NativeSpine/NativeSpinePrefabAssets.cs.meta": "5f14ec2cf0df5244e74100e4a7bb7fb4a72b3bb1da71010915d4f4432caa1549",
+    "scripts/prepare_current_island_chick_model.py": "31f30f2ca86553f1cc38d9531440205aef742ceeaadb110e0b5e25a657e2a786",
+    "unity/Assets/Game/Runtime/Presentation/World/OfficialNativeMapNpcModel.cs": "65a0e4ab0bd609c4b8e6295dea1fae63fa50024dfaceee0ecdd7c1ce4ff47435",
+    "unity/Assets/Game/Runtime/Presentation/World/NativeMapModelLease.cs": "5c432ba858c3b49819177ca152fdba67e7b6e5c380c360c0fe3ed82247deb4f9"
+  },
+  "outputs": {
+    "unity/Assets/Official/World/Map/10/NativeChickViewsCurrent/Resources/Map10/Native/Chick/8417-model.asset": "0f86a404e08cc793236ce568682b1b24c781cb9d8d3b1d87ca6f74ec5c859bc9",
+    "unity/Assets/Official/World/Map/10/NativeChickViewsCurrent/Resources/Map10/Native/Chick/8417-model.asset.meta": "4ee0d4ff724cec0f461a355b9e01bff760dd6bb48ed2ec3316a7dcc783905dd4"
+  },
+  "partial_consumers": [
+    {
+      "path": "unity/Assets/Official/World/Map/10/map10-entities.json",
+      "model_path": "Map/Common/EntityDisplaysWorldNPC/WorldNPC_11/8417_view",
+      "fields": {
+        "nativeModelResource": "Map10/Native/Chick/8417-model"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/10/Resources/Map10/Entities/catalog.json",
+      "model_path": "Map/Common/EntityDisplaysWorldNPC/WorldNPC_11/8417_view",
+      "fields": {
+        "nativeModelResource": "Map10/Native/Chick/8417-model"
+      }
+    }
+  ],
+  "scope": "Mount the current root-owned authored Model subtree with shared native Spine/appearance controllers. Full root/service lifecycle, movement node and rescue graph completion remain separate integration."
+}

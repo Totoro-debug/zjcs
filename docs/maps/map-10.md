@@ -94,7 +94,9 @@
 
 NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/official-map/current-island-npc-playables-source-manifest.json)读取官方注册表，保留对应预制体、粒子、材质和声音事件，复用经当前代码核对的公共演出类。退场按[当前删除处理器来源](../../assets/reference/official-map/current-story-npc-removal-source-manifest.json)并行等待各实体的演出停止，保留超时及跳过时直接删除的分支。原始 NPC 视图、容器与正式剧情调度的完整接入仍待完成。
 
-莓莓跑动使用[当前原生跑动序列](../../assets/reference/official-map/map10-chick-run-playable-source-manifest.json)的完整层级、定时引用和来源绑定，保留无限持续及停止时恢复原有 `run` 参数的配置；播放与回收复用公共原生 Playable 管理器。这项资源恢复尚未完成莓莓模型、剧情移动节点及整段救助流程的正式接入。
+莓莓跑动使用[当前原生跑动序列](../../assets/reference/official-map/map10-chick-run-playable-source-manifest.json)的完整层级、定时引用和来源绑定，保留无限持续及停止时恢复原有 `run` 参数的配置；播放与回收复用公共原生 Playable 管理器。该序列仍须接入原图移动节点，整段救助的完整原生演出仍待联合验证。
+
+莓莓的[当前原生根与视图](../../assets/reference/official-map/current-island-chick-views-source-manifest.json)直接内嵌显示层级，保留原始组件、管理视图、完整骨骼动画及外观依赖。[模型绑定](../../assets/reference/official-map/current-island-chick-model-source-manifest.json)引用该根中的真实显示子对象，沿绯乐的公共原生实例化入口挂载 `Model`，替换既有静态网格和逐帧展示。淡变保留原始绑定与共用状态机，公共颜色边界支持原生骨骼；完整根服务与剧情移动仍须继续接入。
 
 绯乐根对象与完整视图按[当前原生来源](../../assets/reference/official-map/current-island-npc-views-source-manifest.json)保留层级、组件、状态配置和资源依赖，模型复用正式 NPC 的完整动画载荷及公共外观加载模块。实体生命周期与显示加载使用[共用平台绑定](world-map.md)。[气泡控制器](../../assets/reference/official-map/current-npc-bubble-tips-source-manifest.json)保留原始队列、打字、循环与停止分支，所属地图须注入实际台词及语言服务。
 

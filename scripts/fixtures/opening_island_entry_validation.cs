@@ -197,7 +197,8 @@ public static class OpeningIslandEntryValidation
         void Observe(string message, string stack, LogType type)
         {
             if (type != LogType.Error && type != LogType.Exception && type != LogType.Assert) return;
-            failure ??= message;
+            if (failure != null) return;
+            failure = message;
             // Unity runs yielded child iterators outside this runner's MoveNext
             // catch. Their assertion failures must terminate this owned process.
             SessionState.SetBool(Active, false);

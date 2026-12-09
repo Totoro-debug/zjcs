@@ -135,6 +135,7 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
                 if (entity == null) continue;
                 if (states.TryGetValue(id, out var saved) && (int)Get(entity, "ClassId") != saved.EntityClassId)
                     entity = CreateSnapshot(placement, status, containerId, saved.EntityClassId);
+                if (states.TryGetValue(id, out var completed) && RemovesCompleted(entity, completed)) continue;
                 if (states.TryGetValue(id, out var state)) ApplyState(entity, state, false);
                 ApplyActivation(entity, id, player);
                 targets.Add(new KeyValuePair<int, object>(id, entity));
@@ -207,6 +208,7 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
                     if (existing.Contains(id) || !states.TryGetValue(id, out var state) || !state.SpawnIfMissing) continue;
                     int status = regionStatus((int)region.Key);
                     var entity = CreateSnapshot(placement, status, statusContainerId?.Invoke(status), state.EntityClassId);
+                    if (RemovesCompleted(entity, state)) continue;
                     ApplyState(entity, state, false);
                     AddSnapshot(id, entity, started);
                 }
@@ -214,9 +216,32 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
             {
                 int placement = GetPlacementId(Get(entity, "Id"));
                 if (placement < 0 || !states.TryGetValue(placement, out var state)) continue;
+                if (RemovesCompleted(entity, state)) { RemoveSnapshot(entity, started); continue; }
                 if ((int)Get(entity, "ClassId") == state.EntityClassId) ApplyState(entity, state, started);
                 else Replace(placement, entity, state, started);
             }
+        }
+
+        private bool RemovesCompleted(object entity, MainlineSharedEntityState state)
+        {
+            if (!state.Completed) return false;
+            var current = (int)Get(entity, "ClassId") == state.EntityClassId ? entity : data.GetCommonPrefab(state.EntityClassId);
+            var stage = Component(current, "WorldStageComponent");
+            return stage != null && (bool)Get(Get(stage, "Info"), "DestroyOnEnd");
+        }
+
+        private void RemoveSnapshot(object entity, bool started)
+        {
+            var identifier = Get(entity, "Id");
+            if (started)
+            {
+                var message = Activator.CreateInstance(shared.CommonType("MapEntityRemoveMsg"));
+                NativeMap14SharedPrefabs.Set(message, "ContainerId", Get(identifier, "ContainerId"));
+                NativeMap14SharedPrefabs.Set(message, "EntityId", identifier);
+                Message("MsgMapEntityRemove", message);
+            }
+            else root.Container.GetType().GetMethod("RemoveEntity", new[] { shared.CommonType("EcEntityIdentifier") })
+                .Invoke(root.Container, new[] { identifier });
         }
 
         private void AddSnapshot(int placement, object entity, bool started)

@@ -11,6 +11,7 @@ def prepare(work):
     prepare_windows(work)
     folder = work / 'world-unity/Assets/Editor/OpeningIslandEntryValidation'
     shutil.copy2(ROOT / 'scripts/fixtures/map10_chick_run_playable_validation.cs', folder / 'Map10ChickRunPlayableValidation.cs')
+    shutil.copy2(ROOT / 'scripts/fixtures/map10_chick_model_validation.cs', folder / 'Map10ChickModelValidation.cs')
     target = work / 'world-unity/Assets/Game/Resources/Map10/NativeStoryPlayables'
     source = ROOT / 'unity/Assets/Game/Resources/Map10/NativeStoryPlayables'
     shutil.copytree(source, target, dirs_exist_ok=True)
@@ -18,14 +19,16 @@ def prepare(work):
     assembly = folder / 'OpeningIslandEntryValidation.asmdef'
     config = json.loads(assembly.read_bytes())
     config['references'] = sorted(set(config['references']) | {'Zjcs.Official.StoryAnimation',
-        'Zjcs.Official.StoryPlayables', 'Zjcs.Official.StoryPlayableManager', 'Zjcs.Offline.World.MainlineStoryPlayables'})
+        'Zjcs.Official.StoryPlayables', 'Zjcs.Official.StoryPlayableManager', 'Zjcs.Offline.World.MainlineStoryPlayables',
+        'Zjcs.Official.EntityViews', 'Zjcs.Official.StorySourceFade', 'Zjcs.Offline.NativeSpine', 'spine-unity', 'spine-csharp',
+        'Unity.RenderPipelines.Universal.Runtime', 'Unity.RenderPipelines.Core.Runtime'})
     assembly.write_text(json.dumps(config), 'utf8')
     entry = folder / 'OpeningIslandEntryValidation.cs'
     text = entry.read_text('utf8')
     marker = 'yield return Map10NativeWindowsValidation.Check();'
     if text.count(marker) != 1:
         raise ValueError('Review changed native window regression entry')
-    text = text.replace(marker, marker + '\n            yield return Map10ChickRunPlayableValidation.Check();')
+    text = text.replace(marker, marker + '\n            yield return Map10ChickRunPlayableValidation.Check();\n            yield return Map10ChickModelValidation.Check();')
     entry.write_text(text, 'utf8')
     # Other scenarios may have staged their fixtures in this reused project.
     # Keep the dependency closure, including their existing editor references.

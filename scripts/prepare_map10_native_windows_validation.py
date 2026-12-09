@@ -8,8 +8,20 @@ import uuid
 from official_apk import ROOT
 from prepare_map10_native_audio_validation import prepare as prepare_audio
 from prepare_map10_native_windows import build
+from validation_assemblies import stage_runtime_modules
 
 SOURCES = [
+    'Assets/Official/World/Map/10/Resources/Map10/Entities/catalog.json',
+    'Assets/Game/Runtime/Offline/World/NativeMap14SharedEntities/MainlineSharedWorld.cs',
+    'Assets/Game/Runtime/Offline/World/NativeMap14SharedEntities/MainlineSharedEntityCreation.cs',
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.SharedWorld.cs',
+    'Assets/Game/Runtime/Presentation/World/NativeMapModelLease.cs',
+    'Assets/Game/Runtime/Official/EntityWorldInput/WorldWillBeFollowerEntityInput.cs',
+    'Assets/Game/Runtime/Official/EntityMapViews/SpineShallowEffectStatic.cs',
+    'Assets/Game/Runtime/Official/EntityMapViews/ECEntityFoucsControllerView.cs',
+    'Assets/Game/Runtime/Official/EntityMapViews/Zjcs.Official.EntityMapViews.asmdef',
+    'Assets/Game/Runtime/Offline/NativeSpine/NativeSpineActorFadeRenderer.cs',
+    'Assets/Game/Runtime/Offline/NativeSpine/Zjcs.Offline.NativeSpine.asmdef',
     'Assets/Game/Runtime/Offline/StoryUI/NativeStoryWindowBindings.cs',
     'Assets/Game/Runtime/Offline/StoryUI/NativeStoryWindowFactoryHost.cs',
     'Assets/Game/Runtime/Offline/StoryUI/NativeStoryWindowRuntime.cs',
@@ -46,6 +58,27 @@ def prepare(work):
     prepare_audio(work)
     build(work)
     project = work / 'world-unity'
+    chick = ROOT / 'unity/Assets/Official/World/Map/10/NativeChickViewsCurrent'
+    if chick.is_dir():
+        destination = project / chick.relative_to(ROOT / 'unity')
+        shutil.copytree(chick, destination, dirs_exist_ok=True)
+        shutil.copy2(Path(str(chick) + '.meta'), Path(str(destination) + '.meta'))
+        proof = json.loads((ROOT / 'assets/reference/official-map/current-island-chick-views-source-manifest.json').read_bytes())
+        modules = {row['target']['asm'] for row in proof['managed_bindings']}
+        runtime = ROOT / 'unity/Assets/Game/Runtime'
+        for row in proof['native_scripts'].values():
+            source = ROOT / row['path']
+            if not source.is_relative_to(runtime):
+                continue
+            parent = source.parent
+            while parent.is_relative_to(runtime):
+                definitions = list(parent.glob('*.asmdef'))
+                if definitions:
+                    definition, = definitions
+                    modules.add(json.loads(definition.read_bytes())['name'])
+                    break
+                parent = parent.parent
+        stage_runtime_modules(project, runtime, sorted(modules))
     folder = project / 'Assets/Editor/OpeningIslandEntryValidation'
     shutil.copy2(ROOT / 'scripts/fixtures/map10_native_windows_validation.cs', folder / 'Map10NativeWindowsValidation.cs')
     entry = folder / 'OpeningIslandEntryValidation.cs'
@@ -64,7 +97,7 @@ def prepare(work):
     text = text.replace(marker, marker + '\n                    yield return Map10NativeWindowsValidation.CheckAfterStory(runtime);')
     # The entry observer exits immediately; persist its diagnostic before the
     # native logger can be interrupted by that exit.
-    text = text.replace('            failure ??= message;', '            failure ??= message;\n'
+    text = text.replace('            failure = message;', '            failure = message;\n'
         '            File.AppendAllText(Path.Combine(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"), "native-window-error.txt"), message + "\\n" + stack + "\\n");')
     entry.write_text(text, 'utf8')
     assembly = folder / 'OpeningIslandEntryValidation.asmdef'
@@ -72,6 +105,17 @@ def prepare(work):
     definition['references'] = sorted(set(definition['references']) | {
         'Zjcs.Offline.StoryUI', 'Zjcs.Official.WindowContainers', 'Zjcs.Official.WindowOperations',
         'Zjcs.Official.World.Map13MiniMapWindows', 'Zjcs.Official.StoryMasks', 'Zjcs.Official.StoryUiEnvironment', 'UniTask'})
+    fixture_references = {
+        'Map10SavingChickValidation.cs': {'Zjcs.Offline.HomeExperienceUI', 'Zjcs.Official.HomeExperienceRules'},
+        'Map10ChickRunPlayableValidation.cs': {'Zjcs.Official.StoryAnimation', 'Zjcs.Official.StoryPlayables',
+            'Zjcs.Official.StoryPlayableManager', 'Zjcs.Offline.World.MainlineStoryPlayables'},
+        'Map10ChickModelValidation.cs': {'Zjcs.Official.EntityViews', 'Zjcs.Official.StorySourceFade', 'Zjcs.Offline.NativeSpine',
+            'spine-unity', 'spine-csharp', 'Unity.RenderPipelines.Universal.Runtime', 'Unity.RenderPipelines.Core.Runtime',
+            'Zjcs.Offline.World.MainlineStoryPlayables', 'Zjcs.Official.StoryPlayables', 'Zjcs.Official.StoryPlayableManager'},
+    }
+    for name, references in fixture_references.items():
+        if (folder / name).is_file():
+            definition['references'] = sorted(set(definition['references']) | references)
     assembly.write_text(json.dumps(definition), 'utf8')
     inputs = []
     for relative in SOURCES:
