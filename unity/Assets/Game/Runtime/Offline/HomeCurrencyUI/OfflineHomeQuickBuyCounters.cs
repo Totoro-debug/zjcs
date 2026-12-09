@@ -22,14 +22,15 @@ namespace Zjcs.Offline.HomeCurrencyUI
         }
 
         public void AddBuyCount(OfflinePlayerProgress player, EQuickBuyRefreshType type,
-            int itemId, long count, DateTime time)
+            int itemId, long count, DateTime time, HomeQuickBuyLimitRules groups = null)
         {
             RequireUtc(time);
             if ((int)type < 0 || (int)type > 2 || itemId <= 0 || count <= 0)
                 throw new ArgumentOutOfRangeException(nameof(count));
             var data = Read(player.QuickBuy);
             data.QuickBuyAddItemBuyCount(type, itemId, count, time);
-            var updated = new OfflineQuickBuyProgress();
+            groups?.UpdateUnlock(data, itemId, time);
+            var updated = new OfflineQuickBuyProgress { UnlockedGroups = data.UnlockedGroups.OrderBy(id => id).ToList() };
             foreach (var entry in data.BuyDatas.OrderBy(row => row.Key))
                 updated.Counters.Add(new OfflineQuickBuyCounterProgress {
                     RefreshType = (int)entry.Key,
@@ -42,10 +43,11 @@ namespace Zjcs.Offline.HomeCurrencyUI
             player.QuickBuy = updated;
         }
 
-        HomeQuickBuyData Read(OfflineQuickBuyProgress progress)
+        public HomeQuickBuyData Read(OfflineQuickBuyProgress progress)
         {
             if (!OfflineQuickBuyProgress.IsValid(progress)) throw new InvalidDataException("Invalid quick-buy counter save.");
             var result = new HomeQuickBuyData(calendar);
+            result.UnlockedGroups.UnionWith(progress.UnlockedGroups);
             foreach (var row in progress.Counters)
             {
                 HomeQuickBuyCounter counter;

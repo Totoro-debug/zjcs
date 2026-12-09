@@ -39,6 +39,8 @@ namespace Zjcs.Offline.HomeCurrencyUI
         {
             get { RequireLive(); return profile.Save.Player; }
         }
+        public HomeQuickBuyData GetQuickBuyData() => counters.Read(Player.QuickBuy);
+        public DateTime QuickBuyTime { get { RequireLive(); return clock(); } }
         public int Level=>Player.Level;
         public int SubRank=>Player.SubRank;
         public long GetItemAmount(int itemId) { RequireLive(); return quantities.GetItemAmount(itemId); }

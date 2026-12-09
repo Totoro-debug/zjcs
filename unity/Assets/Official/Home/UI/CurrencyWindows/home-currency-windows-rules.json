@@ -581,6 +581,27 @@
           "Op": ">=",
           "_type": "HasItemCondition"
         }
+      },
+      {
+        "ItemId": 105,
+        "CurrencyId": 2,
+        "RefreshType": 0,
+        "PriceList": [
+          1000
+        ],
+        "PriceBuyCount": [
+          -1
+        ],
+        "BaseCount": 1,
+        "SubRankScaleId": 0,
+        "LevelScaleId": 0,
+        "Condition": {
+          "Jumpable": null,
+          "ClassId": 4004,
+          "Count": 1,
+          "Op": ">=",
+          "_type": "HasItemCondition"
+        }
       }
     ],
     "item_count_limit": [
@@ -11738,6 +11759,39 @@
         "ShowUseDetail": false,
         "ShowPlayerItemCount": true,
         "LimitRank": 9,
+        "RedDotType": 0,
+        "RecycleReward": null,
+        "IsShowGained": false,
+        "RecycleGroupCount": 1
+      },
+      {
+        "ClassId": 105,
+        "Name": "星愿之瓶",
+        "RawIcon": "ItemIcon/Other/item_105",
+        "ShowPieceIcon": false,
+        "IconEffect": "",
+        "ItemType": 412,
+        "Rank": -1,
+        "Quality": 4,
+        "ElementType": 0,
+        "Price": {
+          "2": 1000.0
+        },
+        "CanRepeat": true,
+        "AgioItemId": 0,
+        "AgioAmount": 0,
+        "AgioRuleIdList": null,
+        "CanDrop": false,
+        "CanDropWhenExist": true,
+        "ShowInBag": true,
+        "CanOverlap": true,
+        "CanUse": false,
+        "CanUseInBatches": false,
+        "ItemUseEffectType": 0,
+        "Effects": null,
+        "ShowUseDetail": false,
+        "ShowPlayerItemCount": true,
+        "LimitRank": 1,
         "RedDotType": 0,
         "RecycleReward": null,
         "IsShowGained": false,

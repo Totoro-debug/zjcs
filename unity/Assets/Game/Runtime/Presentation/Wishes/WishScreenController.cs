@@ -85,7 +85,7 @@ namespace Zjcs.Presentation.Wishes
             assets = OfficialWishAssetCatalog.LoadDefault();
             commerceAssets = OfficialCommerceAssetCatalog.LoadDefault();
             rules = WishRuntimeCatalog.Parse(assets.runtimeCatalog.text);
-            service = new OfflineWishService(profile, rules);
+            service = new OfflineWishService(profile, rules) { QuickBuyOperations = new Zjcs.Offline.HomeCurrencyUI.OfflineWishQuickBuyOperations(profile) };
             EnsureEventSystem();
             BuildCanvas(parent);
             BuildShell();

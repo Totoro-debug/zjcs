@@ -39,6 +39,7 @@ namespace Zjcs.Offline.Progression
         private const int HistoryDays = 180;
         private readonly OfflineMainlineProgressSession profile;
         private readonly WishRuntimeCatalog catalog;
+        public IOfflineWishQuickBuyOperations QuickBuyOperations { get; set; }
 
         public OfflineWishService(OfflineMainlineProgressSession profile, WishRuntimeCatalog catalog)
         {
@@ -504,37 +505,18 @@ namespace Zjcs.Offline.Progression
         }
 
         public bool CanQuickBuy(int itemId, long count)
-        {
-            WishQuickBuy rule = catalog.quickBuys == null
-                ? null : catalog.quickBuys.FirstOrDefault(value => value.ItemId == itemId);
-            return count > 0 && rule != null && rule.CurrencyId > 0 && rule.BaseCount > 0
-                && rule.PriceList != null && rule.PriceList.Length == 1
-                && rule.PriceBuyCount != null && rule.PriceBuyCount.Length == 1
-                && (rule.PriceBuyCount[0] < 0 || count <= rule.PriceBuyCount[0])
-                && QuickBuyConditionMet(rule.Condition);
-        }
+            => QuickBuyOperations != null && QuickBuyOperations.CanBuy(itemId, count);
 
         public WishResult QuickBuy(int itemId, int count, long nowUnixSeconds, string receiptId)
         {
             if (count <= 0 || string.IsNullOrWhiteSpace(receiptId) || nowUnixSeconds < 0)
                 return Result(WishResultCode.InvalidArgument);
-            profile.Reload();
-            WishQuickBuy rule = catalog.quickBuys == null ? null : catalog.quickBuys.FirstOrDefault(value => value.ItemId == itemId);
-            if (!CanQuickBuy(itemId, count))
-                return Result(WishResultCode.ConditionNotMet, "该材料没有快捷购买配置");
-            long total = checked((long)rule.PriceList[0] * count);
-            if (profile.InventoryCount(rule.CurrencyId) < total) return Result(WishResultCode.InsufficientItems, "货币不足");
-            var awards = new List<OfflineWishAward>();
-            ProgressionResult transaction = profile.ApplyInventoryTransaction(receiptId, save =>
-            {
-                if (!CanQuickBuy(itemId, count))
-                    throw new InvalidOperationException("尚未满足快捷购买条件");
-                Consume(save.Player, rule.CurrencyId, total, nowUnixSeconds);
-                awards.Add(GrantConfiguredItem(save.Player, itemId,
-                    checked((long)rule.BaseCount * count), nowUnixSeconds));
-            });
-            return new WishResult(Map(transaction.Status), transaction.Message,
-                transaction.IsApplied ? awards : null);
+            if (QuickBuyOperations == null) return Result(WishResultCode.NotReady);
+            ProgressionResult transaction = QuickBuyOperations.Buy(itemId, count, nowUnixSeconds, receiptId);
+            return new WishResult(QuickBuyOperations.ResultCode(transaction), transaction.Message, transaction.IsApplied
+                ? new[] { new OfflineWishAward { ItemId = itemId, OriginItemId = itemId,
+                    Count = QuickBuyOperations.GetAwardCount(itemId, count), Quality = catalog.Item(itemId)?.Quality ?? 0 } }
+                : null);
         }
 
         public WishResult SetTutorialState(int state, string receiptId)
@@ -828,35 +810,6 @@ namespace Zjcs.Offline.Progression
                     && catalog.ProfessionChain(profession).Contains(good.Condition.Profession);
             }
             return false;
-        }
-
-        private bool QuickBuyConditionMet(WishQuickBuyCondition condition)
-        {
-            if (condition == null) return true;
-            long actual;
-            long expected;
-            if (condition._type == "LevelCondition")
-            {
-                actual = profile.Save.Player.Level;
-                expected = condition.Level;
-            }
-            else if (condition._type == "HasItemCondition")
-            {
-                if (condition.ClassId <= 0) return false;
-                actual = profile.InventoryCount(condition.ClassId);
-                expected = condition.Count;
-            }
-            else return false;
-
-            switch (condition.Op)
-            {
-                case ">=": return actual >= expected;
-                case ">": return actual > expected;
-                case "==": return actual == expected;
-                case "<=": return actual <= expected;
-                case "<": return actual < expected;
-                default: return false;
-            }
         }
 
         private static void AddShopStock(OfflineWishProgress wish, int shopId, int slot, WishShopGood good)

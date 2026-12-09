@@ -26,6 +26,8 @@ namespace Zjcs.Offline.HomeCurrencyUI
         Dictionary<int, JObject> itemRows, quickRows, numbers;
         Dictionary<int, QuickBuyInfo> quickBuys;
         Dictionary<string, string> language;
+        HomeQuickBuyLimitRules quickBuyGroups;
+        public HomeQuickBuyLimitRules QuickBuyGroups => quickBuyGroups ?? (quickBuyGroups = OfflineHomeQuickBuyGroupCatalog.LoadDefault());
 
         public static OfflineHomeCurrencyAssets LoadDefault()
         {

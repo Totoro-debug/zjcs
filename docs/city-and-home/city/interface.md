@@ -18,7 +18,9 @@
 
 既有数量按钮子树按[当前完整字段与引用](../../../assets/reference/current-reindexed-control-subtrees-source-manifest.json)维护，沿用原载荷和加载身份。[数量滑条](../../../assets/reference/current-home-count-slider-source-manifest.json)同步当前原生文本格式字段并复用共用控制器；加减、拖动、边界、长按加速与取消以及释放已经实际验证，完整购买窗口与事务分别核验。
 
-货币窗口沿用[当前官方购买配置](../../../assets/reference/home-currency-current-rules-source-manifest.json)中的既有物品范围；新版复合条件由共用家园条件模块求值，罗拉及既有部分材料快捷购买同时检查地图 11 解锁与等级 10。新增且原窗口未使用的购买条目不随资源更新导入。 [货币兑换窗口](../../../assets/reference/current-currency-exchange-prefab-source-manifest.json)同步当前原生组件和数量文本格式。
+货币窗口沿用[当前官方购买配置](../../../assets/reference/home-currency-current-rules-source-manifest.json)中的既有物品范围；新版复合条件由共用家园条件模块求值，罗拉及既有部分材料快捷购买同时检查地图 11 解锁与等级 10。新增购买条目只沿既有窗口当前实际引用的依赖补入。 [货币兑换窗口](../../../assets/reference/current-currency-exchange-prefab-source-manifest.json)同步当前原生组件和数量文本格式。
+
+[快捷购买窗口](../../../assets/reference/current-home-quick-buy-window-source-manifest.json)同步当前普通／强化选项及原生层级，复用共用数量控制器，只补齐选项实际依赖的物品与图像。CN 购买组中，星之愿与星愿之瓶共用日计数：当日购买星之愿 500 次后解锁强化选项，两者合计每日限购 900 次；解锁状态跨日保留，计数按[共用刷新约定](../../common/refresh-time.md)更新。费用、奖励、计数及解锁状态原子保存，祈愿入口复用同一购买事务。
 
 货币及任务奖励的[既有图片目录](../../../assets/reference/current-home-reward-currency-image-catalogs-source-manifest.json)已关联当前官方路径、地址及载荷来源，保留原条目、资源引用和序列化格式。
 

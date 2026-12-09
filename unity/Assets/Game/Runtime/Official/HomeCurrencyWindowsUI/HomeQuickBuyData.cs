@@ -19,6 +19,7 @@ namespace Zjcs.Official.HomeCurrencyWindowsUI
 public sealed class HomeQuickBuyData
 {
     public readonly Dictionary<EQuickBuyRefreshType,HomeQuickBuyCounter> BuyDatas = new Dictionary<EQuickBuyRefreshType,HomeQuickBuyCounter>();
+    public readonly HashSet<int> UnlockedGroups = new HashSet<int>();
     readonly IHomeQuickBuyCalendar calendar;
     public event Action<int> OnCountUpdate;
     public HomeQuickBuyData(IHomeQuickBuyCalendar calendar) { this.calendar=calendar; }

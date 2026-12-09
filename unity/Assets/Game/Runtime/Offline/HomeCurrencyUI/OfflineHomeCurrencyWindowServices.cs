@@ -30,7 +30,7 @@ namespace Zjcs.Offline.HomeCurrencyUI
     // One production service boundary for both selected original windows. It
     // composes the actual profile transactions and their shared count source.
     // The enclosing scope owns these dependencies and disposes windows first.
-    public sealed class OfflineHomeCurrencyWindowServices : IHomeCurrencyWindowServices, IDisposable
+    public sealed class OfflineHomeCurrencyWindowServices : IHomeCurrencyWindowServices, IHomeQuickBuyGroupWindowServices, IDisposable
     {
         private readonly OfflineHomeCurrencyAssets assets;
         private readonly OfflineHomeCurrencyWindowPlayer player;
@@ -42,6 +42,24 @@ namespace Zjcs.Offline.HomeCurrencyUI
         private readonly List<Subscription> subscriptions = new List<Subscription>();
         private OfflineHomeCurrencyWindows windows;
         private bool disposed;
+        private event Action<int> QuickBuyCountChanged;
+        public HomeQuickBuyLimitRules QuickBuyGroups => assets.QuickBuyGroups;
+        public HomeQuickBuyData GetQuickBuyData() => player.GetQuickBuyData();
+        public DateTime QuickBuyTime => player.QuickBuyTime;
+        public IDisposable SubscribeQuickBuyCount(Action<int> listener)
+        {
+            RequireAlive();
+            if (listener == null) throw new ArgumentNullException(nameof(listener));
+            QuickBuyCountChanged += listener;
+            return Track(() => QuickBuyCountChanged -= listener);
+        }
+        public bool CheckQuickBuyPurchaseLimit(int itemId, long count)
+        {
+            int error = QuickBuyGroups.CheckPurchase(GetQuickBuyData(), itemId, count, QuickBuyTime);
+            if (error == 0) return true;
+            SystemMessage(assets.Text(error == 24206 ? "QUICK_BUY_DAILY_LIMIT" : "QUICK_BUY_CONDITION_NOT_MET"));
+            return false;
+        }
 
         public OfflineHomeCurrencyWindowServices(OfflineHomeCurrencyAssets assets,
             OfflineHomeCurrencyWindowPlayer player, OfflineHomeCurrencyPlayer quantities,
@@ -111,10 +129,10 @@ namespace Zjcs.Offline.HomeCurrencyUI
         public void PlayerQuickBuy(int itemId, long count)
         {
             RequireAlive();
-            if (itemId != MoneyId) throw new NotSupportedException("Only the selected home money transaction is bound.");
-            var result = quickBuy.Buy(createRequestId("quick-buy"), count);
+            var result = quickBuy.BuyItem(createRequestId("quick-buy"), itemId, count);
             quantities.SynchronizeCommittedPlayer();
             if (!result.IsApplied) presentation.TransactionFailed(itemId, result);
+            else QuickBuyCountChanged?.Invoke(itemId);
         }
         public void PlayerDiamonChange(long count, Action success)
         {

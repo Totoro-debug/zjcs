@@ -347,8 +347,8 @@ namespace Zjcs.Offline.HomeCurrencyUI
         public ItemIcon GetIcon(HomeCurrencyWindowItemInfo item, Transform slot)
         {
             if (disposed) throw new ObjectDisposedException(nameof(OfflineHomeCurrencyWindows));
-            if (item.Id != assets.MoneyId && item.Id != assets.DiamonId && item.Id != assets.FlareStarId)
-                throw new InvalidOperationException("The selected default icon binding is limited to the three currency items.");
+            if (item.Id != assets.MoneyId && item.Id != assets.DiamonId && item.Id != assets.FlareStarId && assets.QuickBuyGroups.GetGroup(item.Id) == null)
+                throw new InvalidOperationException("The selected item is outside the bound currency and quick-buy group icons.");
             var icon = icons.Borrow(slot);
             // Selected ItemIconManager.ResetIconGo, with one verified default pool.
             icon.SetUIGray(false);

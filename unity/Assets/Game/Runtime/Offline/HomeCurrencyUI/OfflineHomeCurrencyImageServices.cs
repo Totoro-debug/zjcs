@@ -9,7 +9,7 @@ namespace Zjcs.Offline.HomeCurrencyUI
 {
     // A feature may supply additional original item images while sharing the
     // existing currency/player/window behavior and its immutable base catalog.
-    public sealed class OfflineHomeCurrencyImageServices : IHomeCurrencyWindowServices
+    public sealed class OfflineHomeCurrencyImageServices : IHomeCurrencyWindowServices, IHomeQuickBuyGroupWindowServicesProvider
     {
         private readonly IHomeCurrencyWindowServices inner;
         private readonly OfflineProfessionImageResourceLoader images;
@@ -28,6 +28,8 @@ namespace Zjcs.Offline.HomeCurrencyUI
             return inner.LoadSprite(path);
         }
 
+        public IHomeQuickBuyGroupWindowServices QuickBuyGroupServices => inner as IHomeQuickBuyGroupWindowServices
+            ?? (inner as IHomeQuickBuyGroupWindowServicesProvider)?.QuickBuyGroupServices;
         public IHomeCurrencyWindowPlayer Player => inner.Player;
         public int MoneyId => inner.MoneyId;
         public int DiamonId => inner.DiamonId;

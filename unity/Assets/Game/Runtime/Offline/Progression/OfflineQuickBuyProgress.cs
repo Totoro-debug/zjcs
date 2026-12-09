@@ -8,9 +8,14 @@ namespace Zjcs.Offline.Progression
     {
         public List<OfflineQuickBuyCounterProgress> Counters = new List<OfflineQuickBuyCounterProgress>();
 
+        public List<int> UnlockedGroups = new List<int>();
+
         public static bool IsValid(OfflineQuickBuyProgress progress)
         {
-            if (progress == null || progress.Counters == null || progress.Counters.Count > 3) return false;
+            if (progress == null || progress.Counters == null || progress.Counters.Count > 3
+                || progress.UnlockedGroups == null || progress.UnlockedGroups.Count > 20000) return false;
+            var groups = new HashSet<int>();
+            foreach (int id in progress.UnlockedGroups) if (id <= 0 || !groups.Add(id)) return false;
             var types = new HashSet<int>();
             foreach (var counter in progress.Counters)
             {

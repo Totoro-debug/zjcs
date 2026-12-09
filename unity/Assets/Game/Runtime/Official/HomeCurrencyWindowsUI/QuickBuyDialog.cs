@@ -31,10 +31,7 @@ public class QuickBuyDialog : UIBase
 	private MultiLanguageText mTitleTxt;
 
 	[SerializeField]
-	private RectTransform mIconSlot;
-
-	[SerializeField]
-	private MultiLanguageText mCurrentCountTxt;
+	private QuickBuyItemOptions mItemOptions;
 
 	[SerializeField]
 	private Image mItemImg;
@@ -75,8 +72,6 @@ public class QuickBuyDialog : UIBase
 
 	private QuickBuyInfo mInfo;
 
-	private ItemIcon mIcon;
-
 	private long mMaxKeepItemCount;
 
 	private List<PlayerItemType> mItemTypes = new List<PlayerItemType>();
@@ -86,6 +81,12 @@ public class QuickBuyDialog : UIBase
 	private bool mShowMaxBtn;
 
 	private HomeCurrencyDisposableBag mDisposableBag;
+    private HomeCurrencyDisposableBag mItemDisposableBag;
+    private IDisposable mQuickBuyCountSubscription;
+    private IHomeQuickBuyGroupWindowServices GroupServices => Services as IHomeQuickBuyGroupWindowServices
+        ?? (Services as IHomeQuickBuyGroupWindowServicesProvider)?.QuickBuyGroupServices;
+    private static readonly HomeQuickBuyLimitRules NoGroups = new HomeQuickBuyLimitRules(Array.Empty<HomeQuickBuyLimitGroupInfo>(), 0);
+    private HomeQuickBuyLimitRules Groups => GroupServices?.QuickBuyGroups ?? NoGroups;
 
 	private Action mOnBuyCancel;
 
@@ -110,78 +111,100 @@ public class QuickBuyDialog : UIBase
 
 	protected override void OnEnableAndInited()
 	{
-		base.OnEnableAndInited();
-		mDisposableBag = default;
-		mSetCountSlider.OnCurrentCountUpdate += OnCurrentValueChange;
-		IHomeCurrencyWindowPlayer mainPlayer = Services.Player;
-		mainPlayer.OnItemCountUpdate += OnItemCountUpdate;
-		mCostMoneyContent.SetItemEnoughHandler(() =>
-		{
-			OnConfirmBuy().Forget();
-		});
-		mCostMoneyContent.SetItemNotEnoughHandler(HandleCurrencyNotEnough);
-		HomeCurrencyWindowItemInfo itemInfo = Services.GetItemInfo(mItemId);
-		if (itemInfo.HasAutoIncrease)
-		{
-			mMaxKeepItemCount = Services.GetItemCountLimit(mItemId);
-		}
-		else
-		{
-			mMaxKeepItemCount = -1L;
-		}
-		if (mInfo.RefreshType != EQuickBuyRefreshType.None)
-		{
-			mDisposableBag.Add(Services.SubscribeEnterNewDay(OnEnterNewDay));
-			mDisposableBag.Add(Services.SubscribeAutoIncrease(OnAutoIncreaseItemUpdate));
-		}
-		mTitleTxt.Format(new CultureTextArg(Services.GetItemNameKey(mItemId)));
-		mIcon = Services.GetIcon(itemInfo, mIconSlot);
-		mIcon.HideAllAttachment();
-		mIcon.HideBottomText();
-		mIcon.SetClickPopupInfoDialog();
-		mIcon.SetCount(mInfo.GetAwardItemCount(mainPlayer.Level, mainPlayer.SubRank));
-		mItemImg.sprite = mDisposableBag.Add(Services.LoadSprite(itemInfo.Icon)).Result;
-		mCurrentValue = Math.DivRem(mRequireItemCount, mInfo.GetAwardItemCount(mainPlayer.Level, mainPlayer.SubRank), out var result);
-		if (result != 0L)
-		{
-			mCurrentValue++;
-		}
-		RefreshCurrentCount();
-		RefreshBuyInfo();
-		RefreshBuyCount();
-		RefreshLimitedCount();
-		ResetItemTypes(mInfo.CurrencyId);
+        base.OnEnableAndInited();
+        mDisposableBag = default;
+        mSetCountSlider.OnCurrentCountUpdate += OnCurrentValueChange;
+        IHomeCurrencyWindowPlayer mainPlayer = Services.Player;
+        mainPlayer.OnItemCountUpdate += OnItemCountUpdate;
+        mQuickBuyCountSubscription = GroupServices?.SubscribeQuickBuyCount(OnQuickBuyCountUpdate);
+        mCostMoneyContent.SetItemEnoughHandler(() => OnConfirmBuy().Forget());
+        mCostMoneyContent.SetItemNotEnoughHandler(HandleCurrencyNotEnough);
+        if (Groups.GetRefreshType(mInfo) != EQuickBuyRefreshType.None)
+        {
+            mDisposableBag.Add(Services.SubscribeEnterNewDay(OnEnterNewDay));
+            mDisposableBag.Add(Services.SubscribeAutoIncrease(OnAutoIncreaseItemUpdate));
+        }
+        mCurrentValue = Math.DivRem(mRequireItemCount, mInfo.GetAwardItemCount(mainPlayer.Level, mainPlayer.SubRank), out var result);
+        if (result != 0L) mCurrentValue++;
+        RefreshItemOptions();
+        RefreshSelectedItem();
 	}
 
 	protected override void OnDisableAndInited()
 	{
-		if (mIcon != null && Services.IconServiceAvailable)
-		{
-			Services.RecycleIcon(mIcon);
-		}
-		mSetCountSlider.OnCurrentCountUpdate -= OnCurrentValueChange;
-		if (Services.Player != null)
-		{
-			Services.Player.OnItemCountUpdate -= OnItemCountUpdate;
-		}
-		mDisposableBag.Dispose();
-		mOnBuyCancel = null;
-		base.OnDisableAndInited();
+        mItemOptions.RecycleIcons();
+        mSetCountSlider.OnCurrentCountUpdate -= OnCurrentValueChange;
+        if (Services.Player != null) Services.Player.OnItemCountUpdate -= OnItemCountUpdate;
+        mQuickBuyCountSubscription?.Dispose(); mQuickBuyCountSubscription = null;
+        mDisposableBag.Dispose();
+        mItemDisposableBag.Dispose();
+        mOnBuyCancel = null;
+        base.OnDisableAndInited();
 	}
 
 	private void RefreshCurrentCount()
 	{
-		long itemAmount = Services.Player.GetItemAmount(mItemId);
-		mCurrentCountTxt.Format(CultureNumberArg.Compact(itemAmount));
+        mItemOptions.RefreshCurrentCount(Services.Player);
 	}
+
+    private void RefreshItemOptions()
+    {
+        var group = Groups.GetGroup(mItemId);
+        bool showEnhanced = Groups.IsEnabled(group) && Groups.IsUnlocked(GroupServices.GetQuickBuyData(), group);
+        int normalItemId = showEnhanced ? group.NormalItemId : mItemId;
+        int enhancedItemId = showEnhanced ? group.EnhancedItemId : 0;
+        mItemOptions.Initialize(Services, normalItemId, enhancedItemId, showEnhanced, OnItemSelected);
+        RefreshSelection();
+        RefreshCurrentCount();
+    }
+    private void OnItemSelected(ItemIcon icon)
+    {
+        if (icon.myInfo.ClassId == mItemId) return;
+        int selectedItemId = icon.myInfo.ClassId;
+        QuickBuyInfo info = Services.GetQuickBuyInfo(selectedItemId);
+        if (info == null) { Debug.LogError("QuickBuyDialog.OnItemSelected 缺少快捷购买配置 " + selectedItemId); return; }
+        mItemId = selectedItemId;
+        mInfo = info;
+        mCurrentValue = 1L;
+        RefreshSelectedItem();
+    }
+    private void RefreshSelection() => mItemOptions.RefreshSelection(mItemId);
+    private void RefreshSelectedItem()
+    {
+        var itemInfo = Services.GetItemInfo(mItemId);
+        mMaxKeepItemCount = itemInfo.HasAutoIncrease ? Services.GetItemCountLimit(mItemId) : -1L;
+        mTitleTxt.Format(new CultureTextArg(Services.GetItemNameKey(mItemId)));
+        mItemDisposableBag.Dispose();
+        mItemDisposableBag = default;
+        mItemImg.sprite = mItemDisposableBag.Add(Services.LoadSprite(itemInfo.Icon)).Result;
+        RefreshSelection();
+        RefreshBuyInfo();
+        RefreshBuyCount();
+        RefreshLimitedCount();
+        ResetItemTypes(mInfo.CurrencyId);
+    }
 
 	private void RefreshBuyInfo()
 	{
 		bool flag = mInfo.PriceList.Count > 1;
 		mSetCountButtonGroup.gameObject.SetActive(flag);
 		mSetCountSlider.gameObject.SetActive(!flag);
-		if (GetState(0L) == EBuyState.Available)
-		{
+        EBuyState state = GetState(0L);
+        if (Groups.IsEnabled(Groups.GetGroup(mItemId)))
+        {
+            var mainPlayer = Services.Player;
+            long alreadyBuy = mainPlayer.QuickBuyGetItemBuyCount(mItemId, EQuickBuyRefreshType.Daily);
+            long remaining = Groups.GetRemaining(GroupServices.GetQuickBuyData(), mItemId, GroupServices.QuickBuyTime);
+            if (remaining <= 0) { mMaxBuyCount = 0L; mMinBuyCount = 0L; }
+            else
+            {
+                long maxBuyCount = mInfo.GetMaxBuyCount(alreadyBuy, mainPlayer.GetItemAmount(mInfo.CurrencyId));
+                mMaxBuyCount = Math.Max(1L, Math.Min(remaining, maxBuyCount));
+                mMinBuyCount = 1L;
+            }
+        }
+        else if (state == EBuyState.Available)
+        {
 			IHomeCurrencyWindowPlayer mainPlayer = Services.Player;
 			long alreadyBuy = mainPlayer.QuickBuyGetItemBuyCount(mItemId, mInfo.RefreshType);
 			long itemAmount = mainPlayer.GetItemAmount(mInfo.CurrencyId);
@@ -225,20 +248,21 @@ public class QuickBuyDialog : UIBase
 		IHomeCurrencyWindowPlayer mainPlayer = Services.Player;
 		long value = mInfo.GetAwardItemCount(mainPlayer.Level, mainPlayer.SubRank) * mCurrentValue;
 		mBuyCountTxt.Format(CultureNumberArg.Compact(value));
-		long alreadyBuyCount = mainPlayer.QuickBuyGetItemBuyCount(mItemId, mInfo.RefreshType);
+		long alreadyBuyCount = mainPlayer.QuickBuyGetItemBuyCount(mItemId, Groups.GetRefreshType(mInfo));
 		mInfo.GetPrice(alreadyBuyCount, mCurrentValue, out var price);
 		mCostMoneyContent.Init(mInfo.CurrencyId, price);
 	}
 
 	private void OnItemCountUpdate(PlayerItemDataWrap itemData, long preCount, AwardSourceData source)
 	{
-		if (itemData.Id == mItemId)
+		if (mItemOptions.ContainsItem(itemData.Id))
 		{
 			RefreshCurrentCount();
 		}
 		else if (itemData.Id == mInfo.CurrencyId)
 		{
 			RefreshBuyInfo();
+            RefreshBuyCount();
 		}
 	}
 
@@ -250,32 +274,45 @@ public class QuickBuyDialog : UIBase
 
 	private void RefreshLimitedCount()
 	{
-		bool flag = mInfo.MaxBuyCount != -1;
-		mLimitedBuyGo.SetActive(flag);
-		if (flag)
-		{
-			string key = Services.QuickBuyLimitedCountTextKey(mInfo.RefreshType);
-			long num = Services.Player.QuickBuyGetItemBuyCount(mItemId, mInfo.RefreshType);
-			mLimitedBuyTxt.SetKey(key, num, mInfo.MaxBuyCount);
-		}
+        var group = Groups.GetGroup(mItemId);
+        if (Groups.IsEnabled(group))
+        {
+            mLimitedBuyGo.SetActive(true);
+            long bought = Groups.GetBought(GroupServices.GetQuickBuyData(), group, GroupServices.QuickBuyTime);
+            mLimitedBuyTxt.SetKey(Services.QuickBuyLimitedCountTextKey(EQuickBuyRefreshType.Daily), bought, group.DailyMaxBuyCount);
+            return;
+        }
+        bool flag = mInfo.MaxBuyCount != -1;
+        mLimitedBuyGo.SetActive(flag);
+        if (flag)
+        {
+            string key = Services.QuickBuyLimitedCountTextKey(mInfo.RefreshType);
+            long bought = Services.Player.QuickBuyGetItemBuyCount(mItemId, mInfo.RefreshType);
+            mLimitedBuyTxt.SetKey(key, bought, mInfo.MaxBuyCount);
+        }
 	}
 
 	private async UniTask OnConfirmBuy()
-    {
+	{
+        if (!CheckPurchaseLimit(Math.Max(1L, mCurrentValue)))
+        {
+            RefreshBuyInfo(); RefreshLimitedCount(); return;
+        }
         if (mCurrentValue == 0L)
         {
             EBuyState state = GetState(0L);
-            NotifyForBuyLimited(state);
+            if (state == EBuyState.Available) HandleOnExceedMaxCount(1L);
+            else NotifyForBuyLimited(state);
             return;
         }
-        IHomeCurrencyWindowPlayer mainPlayer = Services.Player;
-        long awardItemCount = mInfo.GetAwardItemCount(mainPlayer.Level, mainPlayer.SubRank);
-        if (await Services.CheckBuyLimitCountItem(mItemId, awardItemCount))
+        var mainPlayer = Services.Player;
+        long count = mInfo.GetAwardItemCount(mainPlayer.Level, mainPlayer.SubRank) * mCurrentValue;
+        if (await Services.CheckBuyLimitCountItem(mItemId, count))
         {
             Services.PlayerQuickBuy(mItemId, mCurrentValue);
             Services.Close(gameObject);
         }
-    }
+	}
 
 	private void HandleCurrencyNotEnough(long currenct, double price)
 	{
@@ -297,6 +334,16 @@ public class QuickBuyDialog : UIBase
 		RefreshBuyCount();
 		RefreshLimitedCount();
 	}
+
+    private void OnQuickBuyCountUpdate(int itemId)
+    {
+        var group = Groups.GetGroup(mItemId);
+        if (itemId == mItemId || group != null && Groups.GetGroup(itemId) == group)
+        {
+            RefreshItemOptions(); RefreshBuyInfo(); RefreshBuyCount(); RefreshLimitedCount();
+        }
+    }
+    private bool CheckPurchaseLimit(long count) => GroupServices?.CheckQuickBuyPurchaseLimit(mItemId, count) ?? true;
 
 	private void OnCancelBtnClick()
 	{
@@ -324,6 +371,7 @@ public class QuickBuyDialog : UIBase
 
 	private void HandleOnExceedMaxCount(long count)
 	{
+        if (!CheckPurchaseLimit(Math.Max(1L, count))) return;
 		EBuyState state = GetState(count);
 		if (state != EBuyState.Available)
 		{
