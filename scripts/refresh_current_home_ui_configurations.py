@@ -20,6 +20,8 @@ PROFILES = {
         'assets/reference/current-home-hangup-ui-configuration-source-manifest.json'),
     'awards': ('unity/Assets/Game/Resources/Home/home-award-queue-data.json',
         'assets/reference/current-home-award-queue-data-source-manifest.json'),
+    'cart': ('unity/Assets/Official/Home/UI/CartWindows/cart-windows-data.json',
+        'assets/reference/current-home-cart-ui-configuration-source-manifest.json'),
 }
 
 
@@ -45,15 +47,27 @@ def refresh(work, profile):
     keys = {row['key'] for row in old['texts']}
     assert len(keys) == len(old['texts'])
     texts, language_sources = language(keys, source)
+    retained_optional_texts = {}
+    if profile == 'cart' and keys - set(texts) == {'item_4011_desc'}:
+        # Existing adapter explicitly uses an empty optional description.
+        history_path = ROOT / 'assets/reference/home-cart-windows-native-source-manifest.json'
+        history = json.loads(history_path.read_bytes())
+        assert 'item_4011_desc' in history['absent_text_keys']
+        assert next(r['text'] for r in old['texts'] if r['key'] == 'item_4011_desc') == ''
+        retained_optional_texts['item_4011_desc'] = ''
+        texts.update(retained_optional_texts)
     assert set(texts) == keys, ('Existing text key absent from current source', keys - set(texts))
     assert all(row['manifest'] == source.version for row in language_sources.values())
-    wanted = {'repair': {'furniture', 'hang_up'}, 'hangup': {'rule_tip'}, 'awards': {'item'}}[profile]
+    wanted = {'repair': {'furniture', 'hang_up'}, 'hangup': {'rule_tip'}, 'awards': {'item'},
+        'cart': {'rule_tip', 'furniture_skin', 'home_skin_weather_override_prefab'}}[profile]
     constructors = Constructors(source.prepared_path / 'official-code')
     mapping = {name.rsplit('/', 1)[-1]: kind for kind, name in
         re.findall(r'new (Tb\w+)\(loader\("([^"]+)"\)\)', constructors.source('Tables'))}
     inputs, tables, origins, native = {}, {}, {}, {}
+    if retained_optional_texts:
+        inputs[history_path.relative_to(ROOT).as_posix()] = sha(history_path.read_bytes())
     schemas = None
-    if profile != 'hangup':
+    if profile not in ('hangup', 'cart'):
         code_path = source.prepared_path / 'code-manifest.json'
         code_raw = code_path.read_bytes()
         code = json.loads(code_raw)
@@ -77,7 +91,7 @@ def refresh(work, profile):
             tables[name] = constructors.table(raw, mapping[name])
             origins[name] = dict(source=apk.provenance(obj), sha256=sha(raw), constructor=mapping[name])
         assert set(tables) == wanted
-        if profile != 'hangup':
+        if profile not in ('hangup', 'cart'):
             bundle, name = ('defaultpackage_assets_scriptableconfig_modules_home.bundle', 'HomeSettings') if profile == 'repair' else (
                 'defaultpackage_assets_scriptableconfig_modules_systemsetting.bundle', 'GlobalColors')
             obj, = [obj for obj in apk.objects(bundle) if obj.type.name == 'MonoBehaviour'
@@ -105,6 +119,24 @@ def refresh(work, profile):
         current['blessingRule'] = dict(Key=rule_key, TitleKey='rule_tip_' + rule_key + '_0',
             TipKeys=['rule_tip_' + rule_key + '_' + str(row['Order']) for row in sorted(rows, key=lambda row: row['Order']) if row['Order'] != 0])
         selection = dict(rule_key=rule_key, rule_orders=[row['Order'] for row in rows])
+    elif profile == 'cart':
+        assert set(old) == {'manifest', 'texts', 'cartRule', 'equipPreviews', 'skin4266'}
+        assert old['equipPreviews'] == []  # Runtime evaluates current reward rules.
+        rows = sorted((r for r in tables['rule_tip'] if r['RuleKey'] == old['cartRule']['Key']), key=lambda r: r['Order'])
+        assert rows and sum(r['Order'] == 0 for r in rows) == 1
+        assert len({r['Order'] for r in rows}) == len(rows)
+        rule_key = old['cartRule']['Key']
+        current['cartRule'] = dict(Key=rule_key, TitleKey='rule_tip_' + rule_key + '_0',
+            TipKeys=['rule_tip_' + rule_key + '_' + str(r['Order']) for r in rows if r['Order'] != 0])
+        item_id = old['skin4266']['skinItemId']
+        skin, = [r for r in tables['furniture_skin'] if r['SkinItemId'] == item_id]
+        weather, = [r for r in tables['home_skin_weather_override_prefab'] if r['SkinId'] == item_id]
+        current['skin4266'] = dict(skinItemId=skin['SkinItemId'], furnitureType=skin['FurnitureType'],
+            weatherSkinId=weather['WeatherSkinId'], order=skin['Order'], prefabName=skin['PrefabName'],
+            weatherPrefabName=weather['PrefabName'], itemNameKey='item_' + str(item_id) + '_name',
+            itemDescKey='item_' + str(item_id) + '_desc')
+        selection = dict(rule_key=rule_key, rule_orders=[r['Order'] for r in rows], skin_item_id=item_id)
+        selection['retained_optional_texts'] = retained_optional_texts
     else:
         items = {row['ClassId']: row for row in tables['item']}
         current['item'] = {key: items[old['item']['ClassId']][key] for key in old['item']}
@@ -146,7 +178,8 @@ def refresh(work, profile):
         assert sha((ROOT / name).read_bytes()) == digest, name
     assert (ROOT / target).read_bytes() == before
     meta = (ROOT / (target + '.meta')).read_bytes()
-    (work / (profile + '-preimage.json')).write_bytes(before)
+    if profile != 'cart':
+        (work / (profile + '-preimage.json')).write_bytes(before)
     (ROOT / target).write_bytes(payload)
     (ROOT / receipt).write_text(json.dumps(dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256,
         inputs=inputs, outputs=[dict(path=target, previous_sha256=sha(before), sha256=sha(payload), meta_sha256=sha(meta))],

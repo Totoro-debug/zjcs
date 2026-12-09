@@ -26,6 +26,8 @@
 
 已安装外观的完整官方输入与当前来源一致，沿[当前绑定](../../../assets/reference/current-additional-identical-prefab-inputs-source-manifest.json)保留原预制体、格式和资源标识；引用素材分别维护来源。
 
+窗口既有文案、规则提示及皮肤／天气字段沿[当前配置来源](../../../assets/reference/current-home-cart-ui-configuration-source-manifest.json)替换，加载器按固定来源检查版本；仅保留已有文本键和配置结构，缺失的可选物品描述继续沿用原有空值适配。
+
 修复按钮提交所有权、场景修复特效自然结束、原生解锁通知及关闭后进入功能状态已通过隔离 Unity 实际交互和画面验证。家具图标的实例化变换复用[共用官方规则](../../common/shared-ui.md#本地窗口与滚动池)，修复界面与解锁通知保留正确的图标位置。
 
 领奖控制器复用[固定来源的共用奖励接口](../../common/shared-ui.md#本地窗口与滚动池)，保留原生显示与关闭时序；奖励合并复用已迁移的官方合并排序模块，保持原有数量、附加状态与处理顺序。

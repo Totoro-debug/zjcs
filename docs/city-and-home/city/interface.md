@@ -54,3 +54,5 @@
 既有红点依赖快照按[相同原生输入来源](../../../assets/reference/current-home-tip-source-objects-source-manifest.json)及[当前依赖图来源](../../../assets/reference/current-home-tip-graph-snapshots-source-manifest.json)维护；从已安装的选择器地址追踪当前原生闭包，保留完整节点和托管字段，原本为空的目录保持原有范围。新增载荷类型已通过 Unity 导入、托管引用及实际选择器绑定验证；选择器继续提供原图名、类型、作用范围和节点编号，条件求值归各自功能模块。
 
 真人社交、公会与联动内容见[离线范围](../../common/offline-access.md)。设置与拍照见[设置与存档](../../settings/settings-and-save.md)，跨玩法文字、窗口与资源规则见[共用界面](../../common/shared-ui.md)。
+
+活动、首充、功能菜单与挂机窗口的既有红点地址按[当前选择器绑定](../../../assets/reference/current-home-entry-tip-addresses-source-manifest.json)对应当前完整原生字段及依赖快照；名称、作用范围、节点编号、父图和本地资源标识保持一致，沿用相同序列化格式。

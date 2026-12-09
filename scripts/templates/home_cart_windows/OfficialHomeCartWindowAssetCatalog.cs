@@ -5,7 +5,7 @@ using Zjcs.Official.ProfessionUI;
 
 namespace Zjcs.Official.HomeCartWindowsUI
 {
-    // Explicit bindings to the complete selected original 903_156948 Cart UI windows,
+    // Explicit bindings to the selected original Cart UI windows,
     // skin 4266 item/weather metadata, equip preview probabilities, audio and texts.
     public sealed class OfficialHomeCartWindowAssetCatalog : ScriptableObject, IProfessionRuleTipData
     {
@@ -62,7 +62,7 @@ namespace Zjcs.Official.HomeCartWindowsUI
             if (localized != null) return;
             if (!texts) throw new InvalidOperationException("Original home cart window data asset is missing.");
             var payload = JsonUtility.FromJson<Payload>(texts.text);
-            if (payload == null || payload.manifest != "903_156948")
+            if (payload == null || payload.manifest != "911_156995")
                 throw new InvalidOperationException("Unexpected original home cart window asset version.");
 
             var entries = new Dictionary<string, string>(StringComparer.Ordinal);

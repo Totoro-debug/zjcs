@@ -1,0 +1,131 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/home-cart-windows-native-source-manifest.json": "bf16d388d53115e97f0ad6b664721ecbaa6c285bbef45adc65108aa7d0bcd40b",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/source-packages/current/official-code/common-source/Common/Tables.cs": "313a976684183e646240e3e8373ad02ed654db60d8f002a4a300c104c0aef2f8",
+    ".tools/source-packages/current/official-code/common-source/Common/TbRuleTipInfo.cs": "18b28758aff08a9427ac821801834c2046c0fff8ff8dcff893a905d2f3cd5c00",
+    ".tools/source-packages/current/official-code/common-source/Common/RuleTipInfo.cs": "a0169f98480cb7472962f6d8976c277385ab083182567d58247692469177434c",
+    ".tools/source-packages/current/official-code/common-source/Common/TbFurnitureSkinInfo.cs": "21a82340c775f3b9a5cceea6ff36254d545dc8f667926b3de8894efec8ef91ec",
+    ".tools/source-packages/current/official-code/common-source/Common/FurnitureSkinInfo.cs": "3f1210e8a306e63e137f53dd00fc8378f4a62d64e10998bf89649e92b217a53a",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemPartInfo.cs": "685012dc0b4db06adf6b1b5f4d37e04ac1197b2391763694badfdbf1ae278cea",
+    ".tools/source-packages/current/official-code/common-source/Common/TbHomeSkinWeatherOverridePrefabInfo.cs": "fde748aaf21ee66eab13d22789a5c9dcc99493168d390c1cf121ba68a6663fdd",
+    ".tools/source-packages/current/official-code/common-source/Common/HomeSkinWeatherOverridePrefabInfo.cs": "d5c28f001a05e74751035469f497a493ece39103bac3f7194e29b94c6e7032ba",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/official_tables.py": "df2b357649272fd7883707e1f490d6e7e98ff664224f2e3fecabfd50ce894372",
+    "scripts/npc_travel_language.py": "02c527f1c536fa87004f7b4cf5cb475562bc356fd384725ca43f4b52242cc121"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Home/UI/CartWindows/cart-windows-data.json",
+      "previous_sha256": "5d0797678ffc363f8e8c349da3d656b14843b7027562c6228bb529bc6e18dc62",
+      "sha256": "d51941dc532c13c12c0b60f089f452fd4705639695c0c6e96640a20169b35911",
+      "meta_sha256": "7a6a43e617764626eaabd743bb735336d607ff45ebad2d9123fdd1faf042ad69"
+    }
+  ],
+  "native_tables": {
+    "rule_tip": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-6894107096465166770",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "d7ce629b0eb5089da483de566d9b6b85cd45ef277676cec1409723e5fa5944d8",
+      "constructor": "TbRuleTipInfo"
+    },
+    "furniture_skin": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-2721936616167678200",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "6562bae7b81a44b6b41ebb979a9ca0456be61461f1f42e4d0cc8e2a2c2c99971",
+      "constructor": "TbFurnitureSkinInfo"
+    },
+    "home_skin_weather_override_prefab": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "4774549364130665533",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "86807da09ba1fc67d23e2a4c500a15986c35e64c7840796e1093037e90eeeec6",
+      "constructor": "TbHomeSkinWeatherOverridePrefabInfo"
+    }
+  },
+  "native_configuration": {},
+  "schemas": {},
+  "selection": {
+    "rule_key": "CartRule",
+    "rule_orders": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "skin_item_id": 4266,
+    "retained_optional_texts": {
+      "item_4011_desc": ""
+    }
+  },
+  "language_inputs": {
+    "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "apk_zip",
+      "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "raw_size": 5556,
+      "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+    },
+    "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+      "manifest": "911_156995",
+      "size": 5862572,
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+    }
+  },
+  "changed_texts": [
+    "PropType.HangUpMoneyMaxStore",
+    "PropType.HangUpMoneyAddPercent"
+  ],
+  "changed_fields": [],
+  "format_change": false,
+  "generator": {
+    "path": "scripts/refresh_current_home_ui_configurations.py",
+    "sha256": "69b377d1bfc25cd544b7d74deca845f0644dbdd8d3fae9d55975e4bb5b51ab2e"
+  },
+  "operation": "Refresh only installed home window text keys and existing native field/table projections using current authenticated inputs. Require exact typed equality of nontext fields except the explicitly recorded current GlobalColors structure change; its three consumed fields must remain exactly equal. Preserve selected row ordering, paths and Unity metadata. No unused resource conversion. Same-format replacements need no runtime validation; a recorded format change requires a separate run through the affected consumer. Window prefabs and runtime implementations retain separate provenance. Cart retains the historically explicit empty optional item_4011_desc adapter; that value is not an official translation.",
+  "version_adapters": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/HomeCartWindowsUI/OfficialHomeCartWindowAssetCatalog.cs",
+      "sha256": "7a5ea9f5a793e68e824fb40ea225351da4c93026a4ecf3c997fd9f8d9ecdcf82"
+    },
+    {
+      "path": "scripts/templates/home_cart_windows/OfficialHomeCartWindowAssetCatalog.cs",
+      "sha256": "7a5ea9f5a793e68e824fb40ea225351da4c93026a4ecf3c997fd9f8d9ecdcf82"
+    }
+  ]
+}
