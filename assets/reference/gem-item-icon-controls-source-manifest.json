@@ -1,0 +1,31 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/ItemIconGem.cs": "42277534da69ccc4a80e4aa0e1445e8aa0c93187b2fb5511c24e4bbefa7bc90a",
+    ".tools/source-packages/current/official-code/common-source/Common/LanguageUtils.cs": "9247a48d4b6bc6616ca676576ffdc7898e4c74b44aace89fb36f000a910d24b3",
+    ".tools/source-packages/current/official-code/common-source/Common/EquipPos.cs": "676871f4c5841fcedd1f85fe58a0806b31214eecb268eaa57875b788504f453a",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_gem_item_icon_controls.py": "a4117ee7bd30fe4438cd23ca74f51095779481555e09417a3c13afb8fdb1856e",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/EquipPos.cs": "60248c93269a47f76c83caee5435c33adc44d5466637ea1446fed3ea9613f1cd",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionImageResourceBridge.cs": "2969ce4f68f61e9e11e47382629c07e37e2d79bb0ad68468bb33323a5ad8e458"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/ItemIconGem.cs": "ae6b55c6061e84d0e44b7ce978510f2878cd644bdb49b980da58bbdae215303a",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/ItemIconGem.cs.meta": "0001cb2c431f85272a13e5b24f9bce46e1d1dba8915af1eb81dee6babdd23511",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/IGemItemIconServices.cs": "cba1c01c22e91697427ff8e594897938a5bd4197128924be557a77aacf25c8b5",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/IGemItemIconServices.cs.meta": "d6625e98b6def869ccff126dae4ebdc608d2bc04b6776a662d5798f3050c656d"
+  },
+  "validation_inputs": {
+    "scripts/test_gem_item_icon.ps1": "1b222178b63d01789da206e5a65fff8cdb05ae3b2b311d92400a5b4861666f4c",
+    "scripts/fixtures/gem_item_icon_validation.cs": "6caa69a65723ad17acd33ce7c78fb5e3b94506a8ae6450c395dbda5938b6b9a7"
+  },
+  "adaptations": [
+    "Keep all original gem icon fields and method bodies; inject item-rank/resource services.",
+    "Reuse the shared original item icon, equipment-position enum, text packet and ordered resource bag.",
+    "Preserve the exact original inlaid icon path and Init/Clear order."
+  ],
+  "scope": "Shared original gem icon controller. Native resource binding, gem page and complete furnace remain separate."
+}
