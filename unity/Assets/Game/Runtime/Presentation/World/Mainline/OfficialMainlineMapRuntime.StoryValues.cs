@@ -266,17 +266,15 @@ namespace Zjcs.Presentation.World
                     StoryBooleanFields rankBreak = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
                     return progression != null && progression.CanUpgradeSubRank(rankBreak?.SubRank ?? 0);
                 case "CanRepaireFurnitureConditionNode":
-                case "PublicBottomBarActiveConditionNode":
                     return false;
+                case "PublicBottomBarActiveConditionNode":
+                    return Zjcs.Official.HomeHudUI.PublicBottomBar.Instance
+                        && Zjcs.Official.HomeHudUI.PublicBottomBar.Instance.IsShow;
                 case "FunctionLimitConditionNode":
                     return session != null && progressionSave != null;
                 case "TabItemActiveConditionNode":
                 case "IsUITabItemStateNode":
-                    StoryBooleanFields tabFields = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
-                    string tabKey = !string.IsNullOrEmpty(tabFields?.StoryUIKey) ? tabFields.StoryUIKey : tabFields?.StoryNodeKey;
-                    GameObject tabObj = string.IsNullOrEmpty(tabKey) || hud?.ui == null ? null : hud.ui.Find("MainWindow", tabKey);
-                    bool tabActive = tabObj != null && tabObj.activeInHierarchy;
-                    return tabActive == ((tabFields?.IsOn ?? 1) != 0);
+                    return IsStoryTabInState(story, input, depth);
                 case "WaitWindowOpenConditionNode":
                     StoryBooleanFields windowFields = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
                     string winPath = windowFields?.WindowPrefab?.mWindowPath;

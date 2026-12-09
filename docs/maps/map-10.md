@@ -20,6 +20,8 @@
 
 非提示弹窗等待按[当前等待来源](../../assets/reference/official-map/story-window-waits-source-manifest.json)保留原始异步帧阶段、遮罩切换及取消清理；条件节点保留同步通知与显式退订。[当前窗口队列](../../assets/reference/official-map/current-window-queue-source-manifest.json)保留普通队列、通知优先队列、当前排队窗口身份、回调顺序与原始配置。所属场景仍须接入原生窗口工厂、容器成员及关闭事件，不能以固定满足条件代替。
 
+剧情页签与宅邸底栏查询按[当前查询来源](../../assets/reference/official-map/story-ui-queries-source-manifest.json)读取剧情注册对象的原生选中状态及共享底栏的实际显隐。查询不以可见性替代选中状态，未注册的页签不满足任一目标状态；条件输入保留原图连接。完整条件通知、跨场景调度及所属宅邸引导仍须继续接入与游玩验证。
+
 治愈引导中的地图前台等待按[当前节点来源](../../assets/reference/official-map/story-map-front-wait-source-manifest.json)保留遮罩重置、输入阻断、地图前台与加载结束的联合条件及十秒游戏时间超时，不额外等待一帧。本地入口没有独立加载动画，加载结束读取共享世界与原生镜头的实际就绪状态；治愈窗口及完整引导仍须联合验证。
 
 首战入战及移动等待按[当前等待节点来源](../../assets/reference/official-map/story-state-waits-source-manifest.json)接入共用等待模块；入战读取正式战斗控制器的初始化状态，移动读取共用导航的实际移动状态。其他动作类型须接入原始动作代理后使用，不默认满足条件。

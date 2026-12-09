@@ -1,0 +1,46 @@
+{
+  "manifest": "911_156995",
+  "verified_code_inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/IsUITabItemStateNode.cs": "ed8c83e688c7c0c8a52da9ff257428e5a3b80bcae0cb9c748d6fdd1e87d7ff9e",
+    ".tools/source-packages/current/official-code/client-source/TabItemActiveConditionNode.cs": "f27ae0e950c286c4b08647ca02ab6dfc2c277294c67fd03c8a55ca448d67f8fc",
+    ".tools/source-packages/current/official-code/client-source/PublicBottomBarActiveConditionNode.cs": "475d5ec7c5908d2c8b5690baabdf77f0ee7e73bdb094784fd8f69096afe216b8",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe"
+  },
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/IsUITabItemStateNode.cs",
+      "sha256": "ed8c83e688c7c0c8a52da9ff257428e5a3b80bcae0cb9c748d6fdd1e87d7ff9e"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/TabItemActiveConditionNode.cs",
+      "sha256": "f27ae0e950c286c4b08647ca02ab6dfc2c277294c67fd03c8a55ca448d67f8fc"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/PublicBottomBarActiveConditionNode.cs",
+      "sha256": "475d5ec7c5908d2c8b5690baabdf77f0ee7e73bdb094784fd8f69096afe216b8"
+    }
+  ],
+  "bindings": [
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryUI.cs",
+      "begin": "private bool IsStoryTabInState(",
+      "end": "private StoryUiModule StoryUi",
+      "sha256": "72abbcac3d749963a681d97862b39946f3ca8e6db8028018c173a61306b07e33"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryValues.cs",
+      "begin": "case \"PublicBottomBarActiveConditionNode\":",
+      "end": "case \"FunctionLimitConditionNode\":",
+      "sha256": "e811afb35271c0037d19deea3562641c822f807f896aa5bed61423f6de869aaf"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryValues.cs",
+      "begin": "case \"TabItemActiveConditionNode\":",
+      "end": "case \"WaitWindowOpenConditionNode\":",
+      "sha256": "62cd60c89fcc2a02cf66b86efc227c19372311bdf3fedd116324402ff9464e2e"
+    }
+  ],
+  "scope": "Shared condition value queries only: use the original story registration manager and native TabItem.isOn; missing tabs return false for either desired state. The condition resolves its connected key and state inputs; the query node uses its serialized fields. PublicBottomBarActive reads the native singleton and IsShow. Condition event subscriptions, scene dispatch and complete island Home guide playback remain separate migrations."
+}

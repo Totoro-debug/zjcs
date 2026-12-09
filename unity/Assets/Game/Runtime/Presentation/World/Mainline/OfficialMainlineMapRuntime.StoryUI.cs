@@ -54,6 +54,23 @@ namespace Zjcs.Presentation.World
                 fields.WaitPublicBottomBarNoNull != 0, fields.IsShow != 0), node));
         }
 
+        private bool IsStoryTabInState(Map10RuntimeStory graph, Map10RuntimeStoryNode node, int depth)
+        {
+            var fields = JsonUtility.FromJson<StoryBooleanFields>(node.sourceJson);
+            bool condition = node.type == "TabItemActiveConditionNode";
+            string key = condition ? fields.StoryNodeKey : fields.StoryUIKey;
+            bool expected = fields.IsOn != 0;
+            if (condition)
+            {
+                int keyInput = StoryNext(node, "StoryNodeKey");
+                if (keyInput != 0) key = (string)EvaluateStoryValue(graph, FindStoryNode(graph, keyInput), depth + 1);
+                int stateInput = StoryNext(node, "IsOn");
+                if (stateInput != 0) expected = EvaluateStoryBoolean(graph, FindStoryNode(graph, stateInput), depth + 1);
+            }
+            var tab = storyUiNodes.GetNode<Zjcs.Official.WorldUI.WorldTabItem>(key);
+            return tab && tab.isOn == expected;
+        }
+
         private StoryUiModule StoryUi
         {
             get
