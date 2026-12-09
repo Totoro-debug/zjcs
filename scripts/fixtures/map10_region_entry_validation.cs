@@ -21,7 +21,7 @@ public static class Map10RegionEntryValidation
         var initialize = type.GetMethod("InitializeStoryRegionEntry", Flags);
         var update = type.GetMethod("RecordStoryRegionPosition", Flags);
         var evaluate = type.GetMethod("EvaluateStoryBoolean", Flags);
-        var stories = (IDictionary)type.GetField("stories", Flags).GetValue(runtime);
+        var source = JObject.Parse(Resources.Load<TextAsset>("StoryCameraValidation/island-stories").text);
         var originalGrid = grid.GetValue(navigation);
         var originalPrevious = previous.GetValue(runtime);
         var originalMoved = moved.GetValue(runtime);
@@ -38,8 +38,13 @@ public static class Map10RegionEntryValidation
         {
             foreach (string key in new[] { "PromotedZB", "UnlockMonument" })
             {
-                var story = (Map10RuntimeStory)stories[key];
-                var authored = story.nodes.Single(node => node.type == "EnterMapRegionConditionNode");
+                // Exercise independently authenticated current nodes even while
+                // another story's full runtime projection is still being ported.
+                var raw = ((JObject)source["graphs"][key]["nodes"]).Properties()
+                    .Select(p => p.Value).Single(node => (string)node["_type"] == "EnterMapRegionConditionNode");
+                var authored = new Map10RuntimeStoryNode { id = (int)raw["NodeId"],
+                    type = (string)raw["_type"], sourceJson = raw.ToString() };
+                var story = new Map10RuntimeStory { key = key, nodes = new[] { authored } };
                 bool Check(int target, int onlyMove, int status = 0, int map = 10)
                 {
                     var fields = JObject.Parse(authored.sourceJson);
