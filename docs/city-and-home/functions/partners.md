@@ -35,6 +35,8 @@
 
 既有独立动态立绘数据包按[当前资源来源](../../../assets/reference/current-partner-portrait-resources-source-manifest.json)同步骨骼、图集、材质配置及加载身份，继续使用原生纹理和已有延迟加载入口；只处理已安装的伙伴选择。
 
+玩家立绘摄影棚的完整官方输入与当前来源一致，按[当前绑定](../../../assets/reference/current-additional-identical-prefab-inputs-source-manifest.json)保留原预制体和资源身份；摄影棚设置与角色载荷单独维护来源。
+
 详情模型的[骨骼与图集绑定](../../../assets/reference/current-partner-detail-wrappers-source-manifest.json)按当前原生混合时长、拆分动画配置、实际图集页及有序材质引用维护，保留既有绑定格式、资源 GUID 和查询别名。动画与图集页限定为已有载荷实际使用的范围；所引用的图片、材质和载荷分别维护来源。
 
 新版图集分离出的[必要纹理与材质](../../../assets/reference/current-partner-detail-required-dependencies-source-manifest.json)沿原生资源格式补齐，并对[对应骨骼和图集重绑](../../../assets/reference/current-partner-detail-required-bindings-source-manifest.json)。共享纹理通过既有规范资源引用，保留其他消费者的文件与绑定。

@@ -4,6 +4,8 @@
 
 状态：部分完成
 
+餐桌未修复剧情碰撞体按[当前完整输入绑定](../../../assets/reference/current-additional-identical-prefab-inputs-source-manifest.json)保留已有预制体与资源标识；剧情及交互规则分别维护来源。
+
 ## 功能简介
 
 维护家园场景、镜头、角色、昼夜环境和场景点击。建筑状态见[建筑管理](../buildings/management.md)，窗口与玩法入口见[主城界面](interface.md)。
