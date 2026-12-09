@@ -71,9 +71,7 @@ namespace Zjcs.Offline.CookingUI
         {
             if (root.activeInHierarchy) throw new InvalidOperationException("Inject original cooking controls before activation.");
             context.BindNativeTree(root);
-            foreach (var icon in root.GetComponentsInChildren<ItemIcon>(true)) icon.Bind(Items);
-            foreach (var icon in root.GetComponentsInChildren<ItemIconCooking>(true)) icon.ConfigureCooking(Assets.Effect);
-            foreach (var attachment in root.GetComponentsInChildren<ItemIconAttachment>(true)) attachment.Bind(attachments);
+            OfflineCookingIconBindings.Bind(root, Assets, Items, attachments);
             foreach (var text in root.GetComponentsInChildren<TMP_Text>(true)) text.font = context.Font;
             foreach (var text in root.GetComponentsInChildren<WorldMultiLanguageText>(true)) {
                 text.Localizer = Localize; text.FontProvider = () => context.Font;

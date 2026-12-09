@@ -33,7 +33,7 @@ def prepare(check=False):
     methods = {path: {signature: hashlib.sha256(original_method((code / path).read_text('utf-8-sig'), signature).encode()).hexdigest()
         for signature in wanted} for path, wanted in signatures.items()}
     for name in ('cooking-query-rules', 'cooking-ui-controls', 'item-merge-ui-controls', 'item-merge-view-services',
-                 'cooking-effect-rules', 'current-cooking-effect-data', 'cooking-detail-data', 'cooking-formula-sources', 'cooking-item-sources', 'nation-shop-source-rules'):
+                 'cooking-effect-rules', 'current-cooking-effect-data', 'cooking-detail-data', 'cooking-formula-sources', 'cooking-item-sources', 'nation-shop-source-rules', 'home-award-panel-current'):
         proof = ROOT / ('assets/reference/' + name + '-source-manifest.json')
         if json.loads(proof.read_bytes())['manifest'] != source.version:
             raise ValueError('Bind the pinned cooking dependency: ' + name)
@@ -42,10 +42,14 @@ def prepare(check=False):
     paths = [Path(__file__), ROOT / 'scripts/test_cooking_ui_controls.ps1',
         ROOT / 'scripts/fixtures/cooking_ui_controls_validation.cs', ROOT / 'scripts/fixtures/cooking_view_services_validation.cs',
         ROOT / 'scripts/test_cooking_detail_native.ps1', ROOT / 'scripts/prepare_cooking_detail_native_validation.py',
-        ROOT / 'scripts/fixtures/cooking_detail_native_validation.cs', ROOT / 'scripts/fixtures/cooking_formula_native_validation.cs']
+        ROOT / 'scripts/fixtures/cooking_detail_native_validation.cs', ROOT / 'scripts/fixtures/cooking_formula_native_validation.cs',
+        ROOT / 'scripts/fixtures/cooking_award_native_services.cs']
     paths.extend(path for path in (runtime / 'Offline/CookingUI').iterdir() if path.is_file())
     for name in ('Offline/ProfessionUI/OfflineNativeInventoryView.cs', 'Offline/ProfessionUI/OfflineSceneItemIconContext.cs', 'Offline/ProfessionUI/OfflineInactiveUiFactory.cs',
-                 'Offline/Cooking/OfflineCookingService.cs'):
+                 'Offline/Cooking/OfflineCookingService.cs',
+                 'Presentation/Home/OfflineCookingAwardPresenter.cs', 'Presentation/Home/OfflineHomeAwardPanel.cs',
+                 'Presentation/Home/OfflineHomeAwardPanelServices.cs', 'Presentation/Home/OfflineHomeNativeLanguage.cs',
+                 'Presentation/Home/Zjcs.Presentation.Home.asmdef'):
         paths.extend((runtime / name, runtime / (name + '.meta')))
     record = dict(manifest=source.version, inputs=inputs, methods=methods,
         runtime_bindings={path.relative_to(ROOT).as_posix(): sha(path) for path in paths},
@@ -54,6 +58,7 @@ def prepare(check=False):
             'CookingPanel uses the original default record comparer, with type, record quality and record ID descending.',
             'Original recipe CanMake checks the Always condition and material capacity; unlock qualification remains a separate query.',
             'Original cooking descriptions share the current effect data, skill-property calculator and permanent-property formula; the role supplies scope qualification.',
+            'Cooking receipts reuse the original shared AwardPanel, item reveal sequence and close guard; opening/closing presentation never reapplies the saved reward.',
             'Committed local cooking updates original material IDs then output before source-specific award presentation and asynchronous request completion.',
             'Native page and detail scopes share inactive clone injection, preserving requested local/world transforms and binding pooled rows before Awake; the application supplies actual item detail, description, sound and window owners.',
             'Original formula popups retain per-window inactive binding scopes through native hide completion; the page requests ShowUseBtn only after original detail initialization.',

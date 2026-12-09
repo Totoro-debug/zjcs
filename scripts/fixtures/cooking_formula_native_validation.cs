@@ -25,6 +25,9 @@ using Zjcs.Official.ProfessionUI;
 using Zjcs.Official.SystemMessages;
 using Zjcs.Official.WorldUI;
 using Zjcs.Official.World.NativeLabelUI.Framework;
+using Zjcs.Presentation.Home;
+using Zjcs.Official.HomeAwardUI;
+using NativeCookingAward = Zjcs.Official.HomeCartWindowsUI.AwardPanel;
 using Object = UnityEngine.Object;
 
 public sealed partial class HomeCurrencyWindowsNativeRunner
@@ -95,9 +98,14 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         var holder = new GameObject("Inactive actual formula content owner", typeof(RectTransform)); holder.SetActive(false);
         OfflineInactiveUiFactory factory = null;
         OfflineSceneItemIconContext items = null; ItemIconAttachmentManager attachments = null;
+        IItemIconAttachmentManager sceneAttachments = null;
+        using var childScopes = new ProfessionResourceOperationBag();
         factory = new OfflineInactiveUiFactory(holder.transform, "Inactive original formula children", node => {
-            foreach (var icon in node.GetComponentsInChildren<ItemIcon>(true)) icon.Bind(items);
-            foreach (var attachment in node.GetComponentsInChildren<ItemIconAttachment>(true)) attachment.Bind(attachments);
+            childScopes.Add(OfflineUiBindingModule.Register(node.transform, new OfflineUiBindings {
+                Localize = Text, Font = () => OfflineHomeHudAssets.LoadDefault().defaultFont, Images = _ => images,
+                Pool = (_, prefab, parent, world) => factory.Create(prefab, parent, world)
+            }));
+            OfflineCookingIconBindings.Bind(node, ui, items, sceneAttachments);
             foreach (var row in node.GetComponentsInChildren<TMP_Text>(true)) row.font = OfflineHomeHudAssets.LoadDefault().defaultFont;
             foreach (var row in node.GetComponentsInChildren<WorldMultiLanguageText>(true)) { row.Localizer = Text; row.FontProvider = () => OfflineHomeHudAssets.LoadDefault().defaultFont; }
             foreach (var click in node.GetComponentsInChildren<UIClickSound>(true)) click.AkEvent.InstanceHost = sound;
@@ -111,6 +119,7 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
             };
         attachments = new ItemIconAttachmentManager(images, () => ui.AttachmentConfig, new GAction());
         using var ownedAttachments = attachments;
+        sceneAttachments = new CookingAwardAttachments(attachments, factory);
         using var icons = new OfflineNativeMaterialIcons(ui.IconConfig, ui.Item, info => ui.Item(info.ClassId).ItemType,
             ui.TypePrefab, ui.IdPrefab, holder.transform, (prefab, parent, reset, on) => factory.Create(prefab, parent, false, reset, on), ui.LightRed);
         var cultivation = new OfflineTreasureService(role, OfflineTreasureCatalog.Load(),
@@ -161,6 +170,17 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
                 }
             }, player.GetItemData, Text);
         int awardCount = 0;
+        GameObject awardRoot = null;
+        var awardItems = new CookingAwardItems(ui, icons, factory, items, Text);
+        var awardConfiguration = JObject.Parse(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Official/Home/UI/FastHangUp/home-fast-hangup-rules.json").text);
+        CookingRequire((string)awardConfiguration["manifest"] == "911_156995", "Award visibility reads the fixed current shared settings.");
+        var ignoredAwards = new HashSet<int>(awardConfiguration["tables"]["game_settings"]["IgnoreShowAwardId"].Values<int>());
+        using var awardWindows = new OfflineHomeAwardPanel(windows, new OfflineHomeAwardPanelServices(
+            () => role.Save?.Player != null, awardItems,
+            ignoredAwards.Contains,
+            item => cooking.TryGetItem(item, out var row) ? row.canUse : throw new InvalidOperationException("Unknown cooking award item."),
+            _ => throw new InvalidOperationException("Using active buffs is independent of crafting award presentation."), windows.Close), Text);
+        var rewardPresenter = new OfflineCookingAwardPresenter(awardWindows, awardItems);
         var pageRoot = Object.Instantiate(ui.Panel, holder.transform, false);
         var pageView = new OfflineCookingPageView();
         pageView.BindEmbedded(pageRoot, ui, new OfflineCookingPageContext {
@@ -171,7 +191,7 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
                 Icons = view.Materials, Awards = awards,
                 ShowAward = (reward, title) => {
                     CookingRequire(reward.ItemId == recipe.id && title == "ui_cooking_make_success", "Native crafting dispatches its actual source-specific committed reward.");
-                    awardCount++;
+                    awardCount++; awardRoot = rewardPresenter.Show(reward, title);
                 }, DispatchResponse = responses.Enqueue,
                 Failed = result => throw new InvalidOperationException("Unexpected native cooking failure: " + result.Status),
                 SetDescription = descriptions.SetDescription, PopupFormula = formulaWindows.Popup, ShowFormulaUse = formulaWindows.ShowUse,
@@ -268,6 +288,29 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         foreach (var material in recipe.materials)
             CookingRequire(role.InventoryCount(material.itemId) == material.count * 4, "One atomic actual crafting transaction saves the exact material debit.");
         responses.Dequeue()(); yield return null;
+        yield return Open(awardRoot);
+        var awardPanel = awardRoot.GetComponent<NativeCookingAward>();
+        var awardContent = Field<Zjcs.Official.HomeCartWindowsUI.AwardContent>(awardPanel, "mAwardContent");
+        float awardDeadline = Time.realtimeSinceStartup + 20;
+        while (awardContent.ShowItemState != Zjcs.Official.HomeCartWindowsUI.AwardContent.ShowItemStateType.ShowFinished
+            && Time.realtimeSinceStartup < awardDeadline) yield return null;
+        CookingRequire(awardContent.ShowItemState == Zjcs.Official.HomeCartWindowsUI.AwardContent.ShowItemStateType.ShowFinished,
+            "Original crafting award completes its authored item reveal sequence.");
+        var awarded = Field<List<AwardData>>(awardContent, "mAwardList").Single();
+        var awardIcon = awardRoot.GetComponentsInChildren<HomeAwardIcon>().Single();
+        CookingRequire(awarded.AwardId == recipe.id && awarded.Amount == recipe.count * 3
+            && awardIcon.ItemIcon.myInfo.ClassId == recipe.id && (int)awardIcon.ItemIcon.myInfo.Quality == ui.Item(recipe.id).Quality,
+            "Shared original award renders the exact committed cooking product, amount and quality through the native icon pool.");
+        CookingRequire(awardRoot.GetComponentsInChildren<TMP_Text>(true).Any(label => label.text == Text("ui_cooking_make_success")),
+            "Original crafting success title is rendered by the shared native award panel.");
+        CookingCapture("cooking-craft-award.png");
+        string committedSave = File.ReadAllText(profiles.GetProgressPath(slot));
+        while (!Field<bool>(awardPanel, "mCanClose") && Time.realtimeSinceStartup < awardDeadline) yield return null;
+        CookingRequire(Field<bool>(awardPanel, "mCanClose"), "Original award close guard completes before process-local pointer input.");
+        Click(Field<Button>(awardPanel, "mCloseBtn"), new Vector2(.5f, .1f));
+        yield return WaitClosed();
+        CookingRequire(!awardRoot && File.ReadAllText(profiles.GetProgressPath(slot)) == committedSave,
+            "Native award close finishes its hide animation without replaying rewards or writing the role save.");
         CookingRequire(pageView.Panel.SetCountSlider.CurrentCount == 1, "Committed material notifications clamp the original quantity to the remaining capacity.");
         var restored = OfflineMainlineProgressSession.OpenCharacter(profiles, slot);
         CookingRequire(restored.InventoryCount(recipe.id) == outputBefore + recipe.count * 3
