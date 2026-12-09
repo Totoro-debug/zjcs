@@ -27,6 +27,8 @@
 
 ## 自定义实现
 
+既有昼夜预制体按[当前完整原生层级与字段](../../../assets/reference/current-home-environment-prefabs-source-manifest.json)维护。场景和脚本编号重排已按真实引用目标对应；相同字段与格式沿用既有转换资源、GUID 及镜头跟随适配，时间轴和外部素材分别维护。
+
 家园时间以角色创建时间为起点，使用官方时间倍率。日历、时段、快进曲线与环境设置按[当前时间配置来源](../../../assets/reference/current-home-environment-time-configuration-source-manifest.json)维护，保留既有字段与资源身份。角色动画见[Spine 迁移决策](../../character/character-creation.md#spine-迁移决策)。场景拾取的刷新与奖励见[动物与落叶](../functions/random-rewards.md)。
 
 自然时间按官方 `Function 90` 解锁：角色达到 10 级，或 `FirstBattle` 完成次数至少为 1。条件未满足时保留原时间限制，主角不进行自然睡衣换装；就寝还要求已经拥有床。[条件来源](../../../assets/reference/home-rules-current-source-manifest.json)
