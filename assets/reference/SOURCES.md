@@ -30,6 +30,8 @@
 
 [伙伴详情属性面板](current-partner-property-prefab-source-manifest.json)按当前原生结构移除已取消的泛光组件，保留其余完整字段、引用和资源标识；格式变化经原生属性显示、古遗物增量、收藏与隔离存档恢复、按钮路由及生命周期验证。完整详情窗口和其他子树分别维护来源。
 
+[伙伴详情送礼面板](current-partner-gift-prefab-source-manifest.json)按当前完整子树移除已取消的遮罩子对象，保留其他字段、引用及加载身份；格式变化经原生选择、赠礼、隔离存档提交与恢复、失败回滚、等级限制及溢出确认验证。外部弹窗内容和完整详情窗口另行维护来源。
+
 [既有数量按钮与伙伴名册子树](current-reindexed-control-subtrees-source-manifest.json)按完整原生字段、浮点位值及实际引用目标对应当前来源；引用编号重排时保留原载荷、GUID 和父级适配。[伙伴名册适配目录](current-partner-roster-adapter-source-manifest.json)关联当前子树与规则、文案，保留既有字段和加载身份。数量滑条及其他结构变化的子树独立迁移，不由此凭据覆盖。
 
 

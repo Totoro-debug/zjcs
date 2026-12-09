@@ -50,6 +50,8 @@
 
 好感预览的[原生窗口](../../../assets/reference/current-partner-friendship-window-prefab-source-manifest.json)及[面板副本](../../../assets/reference/current-partner-friendship-dialog-prefab-source-manifest.json)保留各自资源标识和动画绑定；新版组件结构已通过显示、滚动与关闭流程验证。
 
+详情送礼区域使用[当前原生子树](../../../assets/reference/current-partner-gift-prefab-source-manifest.json)，沿用布局和加载身份；赠礼选择、物品扣除与好感变化、隔离存档恢复和失败回滚、等级限制及溢出确认已通过实际流程验证。完整窗口及外部弹窗分别验证。
+
 伙伴及共用属性窗口实际读取的属性字段和未变化的词条图标按[当前属性来源](../../../assets/reference/current-partner-property-ui-projections-source-manifest.json)维护；格式变化的词条单独迁移。
 
 - 送礼经验使用礼物基础经验与伙伴偏好倍率，默认倍率为 1。超过全局最高好感时，经原确认后保留溢出经验。

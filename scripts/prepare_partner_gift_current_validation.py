@@ -29,6 +29,12 @@ def main():
     data = json.loads(assembly.read_bytes())
     data['references'] += ['Zjcs.Official.PartnerGiftControllerUI', 'Zjcs.Offline.State']
     assembly.write_text(json.dumps(data, indent=2), 'utf8', newline='\n')
+    write_fixtures(project, editor)
+    print('Prepared native gift UI with actual selected local services and isolated saves.')
+
+
+def write_fixtures(project, editor):
+    """Reuse the native gift/save fixture without preparing another Unity project."""
     base = (ROOT / 'scripts/fixtures/partner_friendship_dialog_validation.cs').read_text('utf8')
     base = base.replace('private sealed class Context :', 'public class Context :')
     # Its unused base test remains available, but only the gift runner is invoked.
@@ -82,7 +88,6 @@ def main():
     source = source.replace('PARTNER_GIFT_CONTROLLER_PASSED: actual gift subtree, pointer selection/reduction/reset/auto/give, rank/max/overflow, title callbacks and lifecycle. Controlled local/popup endpoints; production host/save not covered.',
         'PARTNER_GIFT_CURRENT_PASSED: native pointer selection/reduce/auto/reset/give, current local save/inventory/friendship, locked-file rollback/retry, rank/overflow confirmation and title persistence. Resources-bound native page/images/fonts; formal window routing and popup contents remain pending.')
     (editor / 'PartnerGiftCurrentValidation.cs').write_text(source, 'utf8', newline='\n')
-    print('Prepared native gift UI with actual selected local services and isolated saves.')
 
 
 if __name__ == '__main__':
