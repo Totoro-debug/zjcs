@@ -57,13 +57,13 @@ def stable(name):
 
 
 class GroundBinding(PartnerCardBinding):
-    def __init__(self, work, source=MAP15):
+    def __init__(self, work, source=MAP15, *, allow_checkpoint=False):
         if source.map_id <= 0 or not source.prefab_address.startswith('Assets/Prefabs/') or not source.prefab_address.endswith('.prefab'):
             raise ValueError('An explicit original map identity and prefab address are required')
         self.source = source
         self.destination = ROOT / f'unity/Assets/Official/World/Map/{source.map_id}/NativeCurrent'
         self.receipt_path = ROOT / f'assets/reference/official-map/map{source.map_id}-current-ground-source-manifest.json'
-        super().__init__(work)
+        super().__init__(work, allow_checkpoint=allow_checkpoint)
 
     def native_guid(self, name):
         # Preserve all previously installed Map15 identities. Other maps own
@@ -96,7 +96,7 @@ class GroundBinding(PartnerCardBinding):
 
     def native_document(self, source_guid, obj):
         path = self.native_path(source_guid, obj)
-        key = path.relative_to(self.cache / 'native-export-all').as_posix()
+        key = path.relative_to(self.cache / self.recovery.export_name).as_posix()
         raw = path.read_bytes()
         if sha(raw) != self.checked[key] or sha(Path(str(path) + '.meta').read_bytes()) != self.checked[key + '.meta']:
             raise ValueError('Selected native source changed: ' + key)
@@ -225,7 +225,7 @@ class GroundBinding(PartnerCardBinding):
             source_root=source_root, native_root_id=native_root_id)
         self.recovery.finalize()
         native_source, _, card, record = self.recovery.outputs[-1]
-        source_key = native_source.relative_to(self.cache / 'native-export-all').as_posix()
+        source_key = native_source.relative_to(self.cache / self.recovery.export_name).as_posix()
         if sha(native_source.read_bytes()) != self.checked[source_key]:
             raise ValueError('Original selected ground prefab export changed')
         for key, ref in card['external'].items():

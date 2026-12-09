@@ -11,6 +11,16 @@ from prepare_map10_native_windows import build
 from validation_assemblies import stage_runtime_modules
 
 SOURCES = [
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapProfile.cs',
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.Lifecycle.cs',
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeGround.cs',
+    'Assets/Game/Runtime/Presentation/World/NativeMap12/OfficialMap12NativeWorldAssets.cs',
+    'Assets/Game/Resources/Map12/Native/world-assets.asset',
+    'Assets/Game/Resources/Map13/Native/map-env-data.asset',
+    'Assets/Official/World/Map/13/NativeText/FZY4K-Dynamic.asset',
+    'Assets/Official/World/Map/13/NativeText/FZY4K-Dynamic.mat',
+    'Assets/Official/World/Map/13/NativeText/FZY4K.ttf',
+    'Assets/Official/World/Map/13/NativeText/FZY4K-Dynamic-Atlas.texture.asset',
     'Assets/Official/World/Map/10/Resources/Map10/Entities/catalog.json',
     'Assets/Game/Runtime/Offline/World/NativeMap14SharedEntities/MainlineSharedWorld.cs',
     'Assets/Game/Runtime/Offline/World/NativeMap14SharedEntities/MainlineSharedEntityCreation.cs',
@@ -58,6 +68,30 @@ def prepare(work):
     prepare_audio(work)
     build(work)
     project = work / 'world-unity'
+    ground_proof = ROOT / 'assets/reference/official-map/current-island-ground-source-manifest.json'
+    if ground_proof.is_file():
+        ground = json.loads(ground_proof.read_bytes())
+        runtime = ROOT / 'unity/Assets/Game/Runtime'
+        modules = set()
+        for relative, digest in ground['outputs'].items():
+            source = ROOT / relative
+            if hashlib.sha256(source.read_bytes()).hexdigest() != digest:
+                raise ValueError('Changed installed original island ground: ' + relative)
+            destination = project / source.relative_to(ROOT / 'unity')
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, destination)
+        for row in ground['scripts'].values():
+            source = ROOT / row['path']
+            if not source.is_relative_to(runtime): continue
+            parent = source.parent
+            while parent.is_relative_to(runtime):
+                definitions = list(parent.glob('*.asmdef'))
+                if definitions:
+                    definition, = definitions
+                    modules.add(json.loads(definition.read_bytes())['name'])
+                    break
+                parent = parent.parent
+        stage_runtime_modules(project, runtime, sorted(modules))
     chick = ROOT / 'unity/Assets/Official/World/Map/10/NativeChickViewsCurrent'
     if chick.is_dir():
         destination = project / chick.relative_to(ROOT / 'unity')
@@ -106,6 +140,7 @@ def prepare(work):
         'Zjcs.Offline.StoryUI', 'Zjcs.Official.WindowContainers', 'Zjcs.Official.WindowOperations',
         'Zjcs.Official.World.Map13MiniMapWindows', 'Zjcs.Official.StoryMasks', 'Zjcs.Official.StoryUiEnvironment', 'UniTask'})
     fixture_references = {
+        'Map10NativeGroundValidation.cs': {'Zjcs.Official.World.NativeEnvironment', 'spine-unity', 'spine-csharp'},
         'Map10SavingChickValidation.cs': {'Zjcs.Offline.HomeExperienceUI', 'Zjcs.Official.HomeExperienceRules'},
         'Map10ChickRunPlayableValidation.cs': {'Zjcs.Official.StoryAnimation', 'Zjcs.Official.StoryPlayables',
             'Zjcs.Official.StoryPlayableManager', 'Zjcs.Offline.World.MainlineStoryPlayables'},

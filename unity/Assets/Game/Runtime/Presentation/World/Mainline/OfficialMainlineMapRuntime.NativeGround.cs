@@ -135,7 +135,7 @@ namespace Zjcs.Presentation.World
         {
             var data = MainlineRegionGridData.Load<Map14LabelData>(MapProfile.NativeGroundLabelResource,
                 mapClassId, expectedRegions: MapProfile.RegionCount);
-            var shared = Zjcs.Presentation.World.NativeMap12.OfficialMap12NativeWorldAssets.Load();
+            var shared = Zjcs.Presentation.World.NativeMap12.OfficialMap12NativeWorldAssets.LoadPresentation();
             SetNativeWorldPose(map11WorldViewSource.cameraZ);
             var prefab = Resources.Load<GameObject>(MapProfile.NativeGroundPrefabResource);
             if (!prefab) throw new InvalidOperationException("Original configured native ground prefab is not bound.");

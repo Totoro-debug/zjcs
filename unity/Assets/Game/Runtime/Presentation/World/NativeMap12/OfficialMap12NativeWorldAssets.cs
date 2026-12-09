@@ -16,9 +16,17 @@ namespace Zjcs.Presentation.World.NativeMap12
         public MapEnvData EnvironmentData;
         public TMP_FontAsset Font;
 
-        public static OfficialMap12NativeWorldAssets Load()
+        public static OfficialMap12NativeWorldAssets LoadPresentation()
         {
             var asset = Resources.Load<OfficialMap12NativeWorldAssets>("Map12/Native/world-assets");
+            if (!asset || !asset.Pipeline || !asset.EnvironmentData || !asset.Font)
+                throw new InvalidDataException("Shared native ground presentation resources are unbound.");
+            return asset;
+        }
+
+        public static OfficialMap12NativeWorldAssets Load()
+        {
+            var asset = LoadPresentation();
             if (!asset || !asset.Terrain || !asset.Scene || !asset.Environment || !asset.Labels || !asset.Pipeline
                 || !asset.EnvironmentData || !asset.Font || asset.Terrain.Bindings.Length != 187
                 || asset.Environment.Bindings.Length != 187 || asset.Labels.Bindings.Length != 80)

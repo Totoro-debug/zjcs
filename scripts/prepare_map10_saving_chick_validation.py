@@ -13,9 +13,11 @@ def prepare(work, resume_profile=None):
     folder = work / 'world-unity/Assets/Editor/OpeningIslandEntryValidation'
     assembly = folder / 'OpeningIslandEntryValidation.asmdef'
     config = json.loads(assembly.read_bytes())
-    config['references'] = sorted(set(config['references']) | {'Zjcs.Offline.HomeExperienceUI', 'Zjcs.Official.HomeExperienceRules'})
+    config['references'] = sorted(set(config['references']) | {'Zjcs.Offline.HomeExperienceUI', 'Zjcs.Official.HomeExperienceRules',
+        'Zjcs.Official.World.NativeEnvironment', 'spine-unity', 'spine-csharp'})
     assembly.write_text(json.dumps(config), 'utf8')
     shutil.copy2(ROOT / 'scripts/fixtures/map10_saving_chick_validation.cs', folder / 'Map10SavingChickValidation.cs')
+    shutil.copy2(ROOT / 'scripts/fixtures/map10_native_ground_validation.cs', folder / 'Map10NativeGroundValidation.cs')
     entry = folder / 'OpeningIslandEntryValidation.cs'
     text = entry.read_text('utf8')
     if resume_profile is not None:
@@ -53,7 +55,11 @@ def prepare(work, resume_profile=None):
                     Require(Time.realtimeSinceStartup < deadline, "Resumed island becomes ready");
                     yield return null;
                 }
-                if (visit == 0) yield return Map10SavingChickValidation.Check(runtime);
+                if (visit == 0)
+                {
+                    yield return Map10NativeGroundValidation.Check(runtime);
+                    yield return Map10SavingChickValidation.Check(runtime);
+                }
                 else Map10SavingChickValidation.VerifyRestored(runtime);
                 runtime.Close(); yield return null; yield return null;
             }
@@ -68,7 +74,7 @@ def prepare(work, resume_profile=None):
     marker = 'yield return Map10NativeWindowsValidation.CheckAfterStory(runtime);'
     if text.count(marker) != 1:
         raise ValueError('Review the completed first-battle and drag-guide check point')
-    text = text.replace(marker, marker + '\n                    yield return Map10SavingChickValidation.Check(runtime);')
+    text = text.replace(marker, marker + '\n                    yield return Map10NativeGroundValidation.Check(runtime);\n                    yield return Map10SavingChickValidation.Check(runtime);')
     marker = 'StoryCameraDragRuntimeValidation.VerifyRestored(reopened);'
     if text.count(marker) != 1:
         raise ValueError('Review changed island reopen checks')

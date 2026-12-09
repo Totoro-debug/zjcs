@@ -6,6 +6,8 @@
 
 共用地图迁移及活动保存规则见[世界地图](world-map.md)，开放范围见[离线政策](../common/offline-access.md)。
 
+区域地表与等级、推荐战力、探寻标签按[当前原生来源](../../assets/reference/official-map/current-island-ground-source-manifest.json)绑定，复用共用原生地表及区域标签模块。保留官方格子、变换、材质、水体、灯光、粒子和完整骨骼动画，地表动画使用原生 Spine SDK；区域配置与既有玩法所用的完整区域条目核对一致。区域交互及逐条剧情仍须分别完成迁移与游玩验证。
+
 既有宝箱网格复用[当前官方共享资源](../../assets/reference/official-map/current-map10-shared-chest-geometry-source-manifest.json)，保持原有网格格式、贴图引用和资源身份。 既有建筑、NPC 与怪物等放置实体网格和所用贴图按[当前原生来源](../../assets/reference/official-map/current-map10-map11-placed-geometry-source-manifest.json)绑定。
 
 背景音乐与岛内对白按[当前原生音频来源](../../assets/reference/official-map/map10-native-audio-source-manifest.json)接入正式地图共用的 Windows Wwise 引擎及原始音乐栈，保留官方音频包中的事件、淡入淡出、总线、DSP、RTPC 与媒体。对白切换先执行原始停止事件，地图退出释放所属播放句柄；战斗使用同一音乐栈。既有解码素材按[当前音频来源](../../assets/reference/official-map/current-map10-audio-source-manifest.json)保留；演出音效的原生事件与依赖已提取，NPC／Playable 的实际时序绑定仍须继续接入并验证。

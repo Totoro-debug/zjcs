@@ -16,6 +16,7 @@ namespace Zjcs.Presentation.World
                     new[] { 1201, 1202, 1203, 1204 }, true,
                     visibilityResource: "World/Mainline/Visibility/Map10/visibility",
                     bodiesResource: "World/Mainline/Visibility/Map10/bodies", fogResource: "World/Mainline/Fog/Map10", localChannelCount: 1,
+                    nativeGroundLabelResource: "Map10/Native/region-label-data", nativeGroundPrefabResource: "Map10/Native/current-ground",
                     playerViewResource: "Map13/BaseGround/player-view"),
                 [11] = new OfficialMainlineMapProfile(11, 130, 67, "Map11/UI/",
                     new[] { 1205, 1206, 1207, 1208, 4003, 4065, 4066, 4445 }, true, 73, 77, defaultEntryPlacementId: 101,

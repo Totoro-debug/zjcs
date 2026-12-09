@@ -15,7 +15,7 @@ $result = Wait-UnityOnIsolatedDesktop $launch $log 30
 if ($result.ExitCode -ne 0 -or (Select-String -LiteralPath $log -Pattern 'Exception:|error CS\d+|Shader error' -Quiet)) {
     throw ('Island rescue validation failed: ' + $log)
 }
-foreach ($marker in @('MAP10_SAVING_CHICK_TRIGGER_PASSED', 'MAP10_SAVING_CHICK_FULL_GRAPH_PASSED',
+foreach ($marker in @('MAP10_NATIVE_GROUND_RENDER_PASSED', 'MAP10_SAVING_CHICK_TRIGGER_PASSED', 'MAP10_SAVING_CHICK_FULL_GRAPH_PASSED',
     'MAP10_SAVING_CHICK_RESTORE_PASSED', 'OPENING_ISLAND_ENTRY_RUNTIME_PASSED')) {
     if (-not (Select-String -LiteralPath $log -SimpleMatch $marker -Quiet)) { throw ('Missing rescue result: ' + $marker) }
 }

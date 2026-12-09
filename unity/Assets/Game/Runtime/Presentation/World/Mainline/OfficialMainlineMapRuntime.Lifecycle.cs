@@ -57,13 +57,7 @@ namespace Zjcs.Presentation.World
         {
             public OpeningIslandLifecycle(OfficialMainlineMapRuntime host) : base(host) { }
 
-            public override void MountEnvironment()
-            {
-                var environment = new GameObject("Map10Environment");
-                environment.transform.SetParent(Host.mapRoot, false);
-                Host.environmentView = environment.AddComponent<OfficialMap10EnvironmentView>();
-                Host.environmentView.Initialize();
-            }
+            public override bool RequiresActiveScene => true;
 
             protected override MapEntryPhase EntryPhase => MapEntryPhase.SharedWorldReady;
 
