@@ -6,6 +6,8 @@
 
 餐桌未修复剧情碰撞体按[当前完整输入绑定](../../../assets/reference/current-additional-identical-prefab-inputs-source-manifest.json)保留已有预制体与资源标识；剧情及交互规则分别维护来源。
 
+环境、背景及剧情的[既有资源目录](../../../assets/reference/current-home-scene-catalogs-source-manifest.json)沿当前官方依赖维护，保留原有字段与加载身份。昼夜长度、月相、语音映射和餐桌挂点已对应当前原生输入；剧情隐形遮罩按当前默认窗口容器的类型绑定，完整字段一致时保留现有投影。
+
 ## 功能简介
 
 维护家园场景、镜头、角色、昼夜环境和场景点击。建筑状态见[建筑管理](../buildings/management.md)，窗口与玩法入口见[主城界面](interface.md)。
