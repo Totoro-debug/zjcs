@@ -15,7 +15,6 @@ $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 . (Join-Path $PSScriptRoot 'assert_unity_shader_log.ps1')
 . (Join-Path $PSScriptRoot 'windows_player_snapshot.ps1')
 $work = New-ZjcsValidationWorkspace -Name 'diningtable-runtime'
-$hashes = @{}
 if ($PSCmdlet.ParameterSetName -eq 'Editor') {
     $project = [IO.Path]::GetFullPath($ProjectPath)
     Assert-HomeValidationProject -Repository $repository -Project $project -RequireRuntimeInputs
@@ -25,21 +24,11 @@ if ($PSCmdlet.ParameterSetName -eq 'Editor') {
     if (Test-Path -LiteralPath (Join-Path $project 'Assets/Editor/HomeDiningTableValidation')) {
         throw 'Use a source project without the superseded Editor-only dining-table fixture.'
     }
-    $paths = @('Assets/Game/Validation/HomeDiningTable', 'Assets/Game/Validation/HomeCommon')
-    $files = @('Assets/Game/Runtime/Presentation/CharacterCreation/CharacterCreationFlowController.cs',
-        'Assets/Game/Runtime/Offline/PartnersUI/OfflinePartnerNpcIconBindings.cs',
-        'Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.NativeStorage.cs')
-    foreach ($folder in $paths) {
-        $files += $folder + '.meta'
-        $files += @(Get-ChildItem -LiteralPath (Join-Path $repository ('unity/' + $folder)) -File -Recurse |
-            ForEach-Object { $_.FullName.Substring($repository.Length + 7).Replace('\','/') })
-    }
-    foreach ($relative in $files) {
-        $source = Join-Path $repository ('unity/' + $relative)
-        $target = Join-Path $project $relative
-        $hashes[$relative] = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
-        [void](New-Item -ItemType Directory -Path (Split-Path $target) -Force)
-        Copy-Item -LiteralPath $source -Destination $target -Force
+    foreach ($relative in @('Assets/Game/Validation/HomeDiningTable/HomeDiningTableRuntimeValidation.cs',
+        'Assets/Game/Validation/HomeCommon/HomeValidationRuntime.cs')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $project $relative) -PathType Leaf)) {
+            throw ('Prepare the complete independent source project before dining-table verification: ' + $relative)
+        }
     }
     $executable = $Editor
 } else {
@@ -76,11 +65,6 @@ try {
         Assert-HomeValidationProject -Repository $repository -Project $project -RequireRuntimeInputs
     }
     Assert-UnityShaderLog -Path $log
-    foreach ($relative in $hashes.Keys) {
-        if ((Get-FileHash -LiteralPath (Join-Path $project $relative) -Algorithm SHA256).Hash -ne $hashes[$relative]) {
-            throw ('Validated dining-table source changed: ' + $relative)
-        }
-    }
     if ($ImportOnly) {
         if ($state.ExitCode -ne 0 -or -not (Select-String -LiteralPath $log -SimpleMatch 'HOME_DININGTABLE_IMPORT_PASSED' -Quiet)) {
             throw ('Dining-table import verification failed: ' + $work)
