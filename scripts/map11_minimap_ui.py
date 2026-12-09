@@ -12,7 +12,30 @@ def extract_marks(apk, schemas, exporter, animation_record, sprites, map_id=11):
     templates_path = ROOT / f"unity/Assets/Official/World/Map/{map_id}/Resources/Map{map_id}/stories.json"
     definition = json.loads(definition_path.read_text("utf-8"))
     source_receipts = []
-    if map_id in (13, 14):
+    if map_id == 10:
+        templates_path = ROOT / 'unity/Assets/Official/World/Map/10/Source/entity-rules.json'
+        receipt_path = ROOT / 'assets/reference/official-map/current-map10-entity-rules-source-manifest.json'
+        receipt = json.loads(receipt_path.read_bytes())
+        expected = {row['path']: row['sha256'] for row in receipt['outputs']}
+        if receipt['manifest'] != apk.version or expected.get(templates_path.relative_to(ROOT).as_posix()) != hashlib.sha256(templates_path.read_bytes()).hexdigest():
+            raise ValueError('Current island entity rules differ from their receipt')
+        rules = json.loads(templates_path.read_bytes())
+        templates = {int(key): value for key, value in rules['templates'].items()}
+        current = {(row['id'], row['entity'], row['area']) for row in rules['placement']['entities']}
+        installed = {(row['Id'], row['EntityId'], row['Area']) for row in definition['Entities']}
+        if current != installed:
+            raise ValueError('Installed island placements differ from current minimap inputs')
+        map_info, = [row for row in rules['tables']['TbMapInfo'] if row['ClassId'] == 10]
+        definition['MapGroupId'] = map_info['MapGroupId']
+        replace = {'TbEntityExtendParameterInfo', 'TbEntityMapUiDisplayInfo', 'TbMapAreaInfo'}
+        definition['Configs'] = [row for row in definition['Configs'] if row['TableName'] not in replace]
+        for name, rows in rules['tables'].items():
+            table = 'TbEntityMapUiDisplayInfo' if name == 'TbEntityMapUIDisplayInfo' else name
+            definition['Configs'].extend(dict(TableName=table, Json=json.dumps(row)) for row in rows
+                if name != 'TbMapAreaInfo' or row['ClassId'] == 10)
+        definition['EntityComponents'] = [dict(EntityId=int(key), Json=json.dumps(value)) for key, value in rules['entities'].items()]
+        source_receipts.append(receipt_path)
+    elif map_id in (13, 14):
         templates_path = ROOT / f"unity/Assets/Official/World/Map/{map_id}/Source/templates.json"
         receipt_path = ROOT / f"assets/reference/official-map/map{map_id}-source-manifest.json"
         receipt = json.loads(receipt_path.read_bytes())

@@ -85,7 +85,7 @@ namespace Zjcs.Editor
 
         public static void ImportForMap(int mapClassId, string[] panelKeys = null)
         {
-            if (mapClassId != 11 && mapClassId != 12 && mapClassId != 13 && mapClassId != 14) throw new ArgumentOutOfRangeException(nameof(mapClassId));
+            if (mapClassId != 10 && mapClassId != 11 && mapClassId != 12 && mapClassId != 13 && mapClassId != 14) throw new ArgumentOutOfRangeException(nameof(mapClassId));
             int previous = activeMapId;
             try { activeMapId = mapClassId; ImportNative(panelKeys); }
             finally { activeMapId = previous; }
@@ -94,9 +94,10 @@ namespace Zjcs.Editor
         private static void ImportNative(string[] panelKeys)
         {
             AssetDatabase.Refresh();
-            string path = SourceRoot + "/map" + activeMapId + "-ui.json";
+            string path = SourceRoot + "/map" + activeMapId + (activeMapId == 10 ? "-native-ui.json" : "-ui.json");
             OfficialMap11UiData data = JsonUtility.FromJson<OfficialMap11UiData>(File.ReadAllText(path));
-            if (data.manifest != (activeMapId == 11 ? "854_156383" : "871_156598")
+            if (activeMapId == 10) ValidateCurrentIslandUi(path, data);
+            else if (data.manifest != (activeMapId == 11 ? "854_156383" : "871_156598")
                 || data.mapClassId != activeMapId || data.panels.Length != (activeMapId == 11 ? 66 : activeMapId == 12 ? 72 : 68))
                 throw new InvalidDataException("Official map UI data is incomplete: " + activeMapId);
             Directory.CreateDirectory(ResourceRoot);
@@ -377,8 +378,8 @@ namespace Zjcs.Editor
                 if (prefab == null || prefab.GetComponentsInChildren<RectTransform>(true).Length < 2)
                     throw new InvalidDataException("Official witch UI hierarchy did not import: " + panel);
             }
-            Debug.Log("Map" + activeMapId + " native prefabs restored: WorldCanvas, 2 goddess panels, dynamic icons, confirmation, exchange, item icon, "
-                + "and native witch books, periodic interaction and result previews; " + data.sprites.Length + " sprites.");
+            Debug.Log("Map" + activeMapId + " native prefabs restored: " + data.panels.Length
+                + " original panels; " + data.sprites.Length + " sprites.");
         }
     }
 }

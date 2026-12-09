@@ -165,9 +165,15 @@ def load_support_ui(apk, schemas, map_id=11, code_root=None):
     for item in item_rows:
         prefab = template(item)
         prefabs[prefab.read().m_Name] = apk.provenance(prefab)["bundle"]
-    map_ui_manifest = json.loads((ROOT / "assets/reference/official-map/ui-source-manifest.json").read_text(encoding="utf-8"))
-    for name in ("TalkDialog", "OptionTalkDialog", "MiniMapMaskedUI", "MiniMapFullScreenPanel"):
-        prefabs[name] = map_ui_manifest["prefabs"][name]["bundle"]
+    if map_id == 10:
+        for name in ("TalkDialog", "OptionTalkDialog"):
+            prefabs[name] = "prefabs_ui_story"
+        for name in ("MiniMapMaskedUI", "MiniMapFullScreenPanel"):
+            prefabs[name] = "prefabs_ui_map_minimap"
+    else:
+        map_ui_manifest = json.loads((ROOT / "assets/reference/official-map/ui-source-manifest.json").read_text(encoding="utf-8"))
+        for name in ("TalkDialog", "OptionTalkDialog", "MiniMapMaskedUI", "MiniMapFullScreenPanel"):
+            prefabs[name] = map_ui_manifest["prefabs"][name]["bundle"]
     topbar_config = apk.asset("scriptableconfig_modules_topbar", "/TopBarManagerConfig.asset")
     topbar_fields = schemas.read(topbar_config)
     for field in ("TopBarPrefab", "CurrencyPrefab"):
@@ -193,7 +199,7 @@ def load_support_ui(apk, schemas, map_id=11, code_root=None):
                  "WorldTouchDialogWithPreview", "WorldTouchDialogPeriodicityInteraction",
                  "WorldTouchDialogNegativePeriodicityInteraction", "WorldStageInteractionPreviewDialogHeroStatue",
                  "WorldStageInteractionResultAwardExtraPropPreview", "WorldStageInteractionResultAwardExtraPropPreviewItem",
-                 *[f"{identity}_{map_id}_DialogIcon" for identity in range(6570, 6574)],
+                 *[f"{identity}_{map_id}_DialogIcon" for identity in range(6570, 6574) if map_id != 10],
                  "WorldStageInteractionResultAwardStatusEffectPreview", "WorldStageInteractionResultAwardStatusEffectPreviewItem",
                  "WorldStageInteractionResultModifyHpPercentPreview", "WorldStageInteractionResultSpawnEntityPreview"):
         prefabs[name] = "defaultpackage_assets_prefabs_ui_worldmap.bundle"

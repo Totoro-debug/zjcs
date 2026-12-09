@@ -54,7 +54,7 @@ namespace Zjcs.Presentation.World
 
             public void Initialize()
             {
-                if (!host.MapProfile.HasNativeUi) return;
+                if (!host.MapProfile.HasStaticMapPuzzles) return;
                 entityIds = MainlineMapEntityRestore.SelectPuzzles(host.mapClassId, host.puzzleRules,
                     new HashSet<int>(host.mapEntities.Keys));
                 RestoreSession(host.localSave.puzzleStates);

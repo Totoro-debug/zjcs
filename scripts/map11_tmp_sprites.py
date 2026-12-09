@@ -7,14 +7,14 @@ from official_unity_schema import ScriptSchemas
 from prepare_unity_map10_entities import ROOT, sha256, write_generated, write_texture_meta
 
 
-def extract_common(apk, output):
+def extract_common(apk, output, code_root=None):
     editor = Path("D:/Tool/Unity/Editor/Data")
     overrides = {
         "Unity.TextMeshPro": ROOT / "unity/Library/ScriptAssemblies/Unity.TextMeshPro.dll",
         "UnityEngine.TextCoreFontEngineModule": editor / "Managed/UnityEngine/UnityEngine.TextCoreFontEngineModule.dll",
         "netstandard": editor / "NetStandard/ref/2.1.0/netstandard.dll",
     }
-    schemas = ScriptSchemas(overrides)
+    schemas = ScriptSchemas(overrides, code_root=code_root)
     obj = apk.asset("textmesh_pro_assets_sprite_assets_common", "/Common.asset")
     fields = schemas.read(obj)  # Strict schema read must consume all original bytes.
     if fields["m_Name"] != "Common" or fields["m_Version"] != "1.1.0" \

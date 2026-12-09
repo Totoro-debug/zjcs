@@ -1,0 +1,1569 @@
+{
+  "manifest": "911_156995",
+  "mapClassId": 10,
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "unity/Assets/Official/World/Map/10/Source/entity-rules.json": "7985ec2b7f751a29febb1890e311a1bfbf1cb1ffafad2357a3a896114453f9cb",
+    "assets/reference/official-map/current-map10-entity-rules-source-manifest.json": "c257bc9e578fd26e9c95518460b71e6f38a419b0aacd1d8f9f2342db11f16e87",
+    "unity/Assets/Official/World/Map/10/Source/island-stories.json": "a1aa0f657e6016bb7b788a5bf91b4315d3cae66431e98db2c8830cb0f2a01930",
+    "assets/reference/official-map/current-map10-story-source-manifest.json": "dd93250ec5f0885f7a4ee773cf5c3aad4eb6f5eba86ba91c9adb7abe49667884"
+  },
+  "verified_code_inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/StoryUtils.cs": "5e1c8678cb3b6cc4103dd0809e66e66a5c489e1e5e8903f2e14d3300a7ea62eb",
+    ".tools/source-packages/current/official-code/client-source/GetEntityBaseNode.cs": "88200ed80a8dc1369afe73f0fc12ce6094697c00daaad515fba2c818fda8bc33",
+    ".tools/source-packages/current/official-code/client-source/GetEntityPosNode.cs": "d9d744ef6cd0b1101f532c4eb77b79278b862a2011e0f55a09277301738c08b2",
+    ".tools/source-packages/current/official-code/client-source/GetPosAroundStoryObjectNode.cs": "02e39a252629c1c6b4b466b2577809d449dc2068e94a777e957423e02ab1ec71",
+    ".tools/source-packages/current/official-code/client-source/MapEntityTag.cs": "7d1c129a71dd22024d728daae939c95b7b6d44e7ea94faf0a8527df2dfe43758",
+    ".tools/source-packages/current/official-code/client-source/StoryNodeRegister.cs": "d9d2962f28780506e846013a93225a9ca7d6a0e286ea8d4b661ff9e13a646155",
+    ".tools/source-packages/current/official-code/common-source/StorySettings.cs": "41120a2a46906f050067647648fd0f9dd9199aeb11db6c9c2fb6350498ca15f0",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "prefabs": [
+    {
+      "class_id": 3001,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmapcharacter.bundle",
+        "bundle_hash": "485234b1f19a6fe3648c589a62b8b130",
+        "path_id": "-8969246423738281339",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/485234b1f19a6fe3648c589a62b8b130.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2558952,
+        "bundle_sha256": "9417b6f902993f6405e814618119dbf56897c688e113b2560bee86ee66fc7de7"
+      },
+      "components": [
+        {
+          "type": "MapEntityTag",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmapcharacter.bundle",
+            "bundle_hash": "485234b1f19a6fe3648c589a62b8b130",
+            "path_id": "-2804864355402378619",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/485234b1f19a6fe3648c589a62b8b130.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2558952,
+            "bundle_sha256": "9417b6f902993f6405e814618119dbf56897c688e113b2560bee86ee66fc7de7"
+          },
+          "sha256": "662b3a38a67d2f44bddab20f79808411f57fe626b40c15f8ff01773d4958f90d",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": -8969246423738281339
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": 1646637469925796861
+            },
+            "m_Name": "",
+            "TagType": -1
+          }
+        }
+      ]
+    },
+    {
+      "class_id": 3002,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmapcharacter.bundle",
+        "bundle_hash": "485234b1f19a6fe3648c589a62b8b130",
+        "path_id": "-1091024592027692369",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/485234b1f19a6fe3648c589a62b8b130.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2558952,
+        "bundle_sha256": "9417b6f902993f6405e814618119dbf56897c688e113b2560bee86ee66fc7de7"
+      },
+      "components": [
+        {
+          "type": "MapEntityTag",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmapcharacter.bundle",
+            "bundle_hash": "485234b1f19a6fe3648c589a62b8b130",
+            "path_id": "3724647942619157167",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/485234b1f19a6fe3648c589a62b8b130.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2558952,
+            "bundle_sha256": "9417b6f902993f6405e814618119dbf56897c688e113b2560bee86ee66fc7de7"
+          },
+          "sha256": "eda403141bf7b5e9b226732b0ad3bcd662d4296e9e7eaddcdeec8fc32bec6331",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": -1091024592027692369
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": 1646637469925796861
+            },
+            "m_Name": "",
+            "TagType": -1
+          }
+        }
+      ]
+    },
+    {
+      "class_id": 5001,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmonster.bundle",
+        "bundle_hash": "990af8776d05caa8a46e19d96c0705e4",
+        "path_id": "2491808431494098049",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/990af8776d05caa8a46e19d96c0705e4.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 202471,
+        "bundle_sha256": "7da84576468df0e20963c0fd0c146ddd6f763f14e7d899a8488896bbaf0e1e62"
+      },
+      "components": []
+    },
+    {
+      "class_id": 5002,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmonster.bundle",
+        "bundle_hash": "990af8776d05caa8a46e19d96c0705e4",
+        "path_id": "684077222105295523",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/990af8776d05caa8a46e19d96c0705e4.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 202471,
+        "bundle_sha256": "7da84576468df0e20963c0fd0c146ddd6f763f14e7d899a8488896bbaf0e1e62"
+      },
+      "components": [
+        {
+          "type": "MapEntityTag",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmonster.bundle",
+            "bundle_hash": "990af8776d05caa8a46e19d96c0705e4",
+            "path_id": "-4058895025012364637",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/990af8776d05caa8a46e19d96c0705e4.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 202471,
+            "bundle_sha256": "7da84576468df0e20963c0fd0c146ddd6f763f14e7d899a8488896bbaf0e1e62"
+          },
+          "sha256": "440639a2ff29a4910c365cad4022640af6b3c14eec08b9bab68d57af4338ff8a",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 684077222105295523
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": 1646637469925796861
+            },
+            "m_Name": "",
+            "TagType": -1
+          }
+        }
+      ]
+    },
+    {
+      "class_id": 5003,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmonster.bundle",
+        "bundle_hash": "990af8776d05caa8a46e19d96c0705e4",
+        "path_id": "-7870486620361146259",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/990af8776d05caa8a46e19d96c0705e4.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 202471,
+        "bundle_sha256": "7da84576468df0e20963c0fd0c146ddd6f763f14e7d899a8488896bbaf0e1e62"
+      },
+      "components": []
+    },
+    {
+      "class_id": 5006,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmonster.bundle",
+        "bundle_hash": "990af8776d05caa8a46e19d96c0705e4",
+        "path_id": "3680636464893034388",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/990af8776d05caa8a46e19d96c0705e4.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 202471,
+        "bundle_sha256": "7da84576468df0e20963c0fd0c146ddd6f763f14e7d899a8488896bbaf0e1e62"
+      },
+      "components": [
+        {
+          "type": "MapEntityTag",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmonster.bundle",
+            "bundle_hash": "990af8776d05caa8a46e19d96c0705e4",
+            "path_id": "8957244031475744660",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/990af8776d05caa8a46e19d96c0705e4.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 202471,
+            "bundle_sha256": "7da84576468df0e20963c0fd0c146ddd6f763f14e7d899a8488896bbaf0e1e62"
+          },
+          "sha256": "8aabe8637a217084a617c37fb9c2742515979425e4e6f9efe1e4a55eb7f8e2c9",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 3680636464893034388
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": 1646637469925796861
+            },
+            "m_Name": "",
+            "TagType": -1
+          }
+        }
+      ]
+    },
+    {
+      "class_id": 6000,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbuilding_commonbuilding.bundle",
+        "bundle_hash": "013aa6caa1a3c54014186481d831edde",
+        "path_id": "-133624212220706457",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/013aa6caa1a3c54014186481d831edde.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 40457,
+        "bundle_sha256": "38a41f3171023e756e3b5717c47f8bf8751f81fc8e24ada1c492579028015b6b"
+      },
+      "components": []
+    },
+    {
+      "class_id": 6001,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbuilding_commonbuilding.bundle",
+        "bundle_hash": "013aa6caa1a3c54014186481d831edde",
+        "path_id": "481021391621707125",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/013aa6caa1a3c54014186481d831edde.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 40457,
+        "bundle_sha256": "38a41f3171023e756e3b5717c47f8bf8751f81fc8e24ada1c492579028015b6b"
+      },
+      "components": [
+        {
+          "type": "StoryNodeRegister",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbuilding_commonbuilding.bundle",
+            "bundle_hash": "013aa6caa1a3c54014186481d831edde",
+            "path_id": "-5476928056847313547",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/013aa6caa1a3c54014186481d831edde.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 40457,
+            "bundle_sha256": "38a41f3171023e756e3b5717c47f8bf8751f81fc8e24ada1c492579028015b6b"
+          },
+          "sha256": "fe56f0b601b687e12940e95986acad1514d0c7442faa10080603b7ee171ab616",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 481021391621707125
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -711665045149503606
+            },
+            "m_Name": "",
+            "StoryNodeKeys": [
+              "Fangjianbei"
+            ],
+            "StoryNodes": [
+              {
+                "m_FileID": 0,
+                "m_PathID": 481021391621707125
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "class_id": 6340,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbuilding_commonbuilding.bundle",
+        "bundle_hash": "013aa6caa1a3c54014186481d831edde",
+        "path_id": "-5518970058930447392",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/013aa6caa1a3c54014186481d831edde.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 40457,
+        "bundle_sha256": "38a41f3171023e756e3b5717c47f8bf8751f81fc8e24ada1c492579028015b6b"
+      },
+      "components": []
+    },
+    {
+      "class_id": 8015,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_commonbonus.bundle",
+        "bundle_hash": "0018c7d0ab9b9c0aeeddb41f0dd5e7bc",
+        "path_id": "9169501738273649186",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0018c7d0ab9b9c0aeeddb41f0dd5e7bc.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 52021,
+        "bundle_sha256": "970e352dd054510d6055aeefd865faa25d89db2f85b525ce604a64fdbf4f5804"
+      },
+      "components": []
+    },
+    {
+      "class_id": 8200,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_commonbonus.bundle",
+        "bundle_hash": "0018c7d0ab9b9c0aeeddb41f0dd5e7bc",
+        "path_id": "8247709210654900270",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0018c7d0ab9b9c0aeeddb41f0dd5e7bc.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 52021,
+        "bundle_sha256": "970e352dd054510d6055aeefd865faa25d89db2f85b525ce604a64fdbf4f5804"
+      },
+      "components": []
+    },
+    {
+      "class_id": 8201,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_commonbonus.bundle",
+        "bundle_hash": "0018c7d0ab9b9c0aeeddb41f0dd5e7bc",
+        "path_id": "-6438306878051168127",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0018c7d0ab9b9c0aeeddb41f0dd5e7bc.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 52021,
+        "bundle_sha256": "970e352dd054510d6055aeefd865faa25d89db2f85b525ce604a64fdbf4f5804"
+      },
+      "components": []
+    },
+    {
+      "class_id": 8202,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_commonbonus.bundle",
+        "bundle_hash": "0018c7d0ab9b9c0aeeddb41f0dd5e7bc",
+        "path_id": "-2536577803543274086",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0018c7d0ab9b9c0aeeddb41f0dd5e7bc.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 52021,
+        "bundle_sha256": "970e352dd054510d6055aeefd865faa25d89db2f85b525ce604a64fdbf4f5804"
+      },
+      "components": []
+    },
+    {
+      "class_id": 8205,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_commonbonus.bundle",
+        "bundle_hash": "0018c7d0ab9b9c0aeeddb41f0dd5e7bc",
+        "path_id": "-5340920167821416509",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0018c7d0ab9b9c0aeeddb41f0dd5e7bc.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 52021,
+        "bundle_sha256": "970e352dd054510d6055aeefd865faa25d89db2f85b525ce604a64fdbf4f5804"
+      },
+      "components": []
+    },
+    {
+      "class_id": 8210,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_commonbonus.bundle",
+        "bundle_hash": "0018c7d0ab9b9c0aeeddb41f0dd5e7bc",
+        "path_id": "1030666824546431007",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0018c7d0ab9b9c0aeeddb41f0dd5e7bc.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 52021,
+        "bundle_sha256": "970e352dd054510d6055aeefd865faa25d89db2f85b525ce604a64fdbf4f5804"
+      },
+      "components": []
+    },
+    {
+      "class_id": 8232,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_map_10_bonus.bundle",
+        "bundle_hash": "313d823580f826875701c79acf2560d4",
+        "path_id": "-4541047335790378115",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/313d823580f826875701c79acf2560d4.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 6681,
+        "bundle_sha256": "5d076afb7a62ef1d2aadc0b47f4c0a4a50d05f03fc9eb27d9caab015b2be2b58"
+      },
+      "components": []
+    },
+    {
+      "class_id": 8236,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_map_10_bonus.bundle",
+        "bundle_hash": "313d823580f826875701c79acf2560d4",
+        "path_id": "-804508679239437550",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/313d823580f826875701c79acf2560d4.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 6681,
+        "bundle_sha256": "5d076afb7a62ef1d2aadc0b47f4c0a4a50d05f03fc9eb27d9caab015b2be2b58"
+      },
+      "components": []
+    },
+    {
+      "class_id": 8238,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_map_10_bonus.bundle",
+        "bundle_hash": "313d823580f826875701c79acf2560d4",
+        "path_id": "6299688116915887357",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/313d823580f826875701c79acf2560d4.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 6681,
+        "bundle_sha256": "5d076afb7a62ef1d2aadc0b47f4c0a4a50d05f03fc9eb27d9caab015b2be2b58"
+      },
+      "components": []
+    },
+    {
+      "class_id": 8300,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_commonbonus.bundle",
+        "bundle_hash": "0018c7d0ab9b9c0aeeddb41f0dd5e7bc",
+        "path_id": "645987878997904239",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0018c7d0ab9b9c0aeeddb41f0dd5e7bc.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 52021,
+        "bundle_sha256": "970e352dd054510d6055aeefd865faa25d89db2f85b525ce604a64fdbf4f5804"
+      },
+      "components": []
+    },
+    {
+      "class_id": 8305,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_commonbonus.bundle",
+        "bundle_hash": "0018c7d0ab9b9c0aeeddb41f0dd5e7bc",
+        "path_id": "-5708940270589705125",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0018c7d0ab9b9c0aeeddb41f0dd5e7bc.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 52021,
+        "bundle_sha256": "970e352dd054510d6055aeefd865faa25d89db2f85b525ce604a64fdbf4f5804"
+      },
+      "components": []
+    },
+    {
+      "class_id": 8310,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_commonbonus.bundle",
+        "bundle_hash": "0018c7d0ab9b9c0aeeddb41f0dd5e7bc",
+        "path_id": "-5903679175284492457",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0018c7d0ab9b9c0aeeddb41f0dd5e7bc.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 52021,
+        "bundle_sha256": "970e352dd054510d6055aeefd865faa25d89db2f85b525ce604a64fdbf4f5804"
+      },
+      "components": []
+    },
+    {
+      "class_id": 8340,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_commonbonus.bundle",
+        "bundle_hash": "0018c7d0ab9b9c0aeeddb41f0dd5e7bc",
+        "path_id": "-9090728116677102895",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0018c7d0ab9b9c0aeeddb41f0dd5e7bc.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 52021,
+        "bundle_sha256": "970e352dd054510d6055aeefd865faa25d89db2f85b525ce604a64fdbf4f5804"
+      },
+      "components": []
+    },
+    {
+      "class_id": 8341,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_commonbonus.bundle",
+        "bundle_hash": "0018c7d0ab9b9c0aeeddb41f0dd5e7bc",
+        "path_id": "1999755167019464926",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0018c7d0ab9b9c0aeeddb41f0dd5e7bc.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 52021,
+        "bundle_sha256": "970e352dd054510d6055aeefd865faa25d89db2f85b525ce604a64fdbf4f5804"
+      },
+      "components": []
+    },
+    {
+      "class_id": 8343,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_commonbonus.bundle",
+        "bundle_hash": "0018c7d0ab9b9c0aeeddb41f0dd5e7bc",
+        "path_id": "3835849379077644139",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0018c7d0ab9b9c0aeeddb41f0dd5e7bc.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 52021,
+        "bundle_sha256": "970e352dd054510d6055aeefd865faa25d89db2f85b525ce604a64fdbf4f5804"
+      },
+      "components": []
+    },
+    {
+      "class_id": 8344,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_commonbonus.bundle",
+        "bundle_hash": "0018c7d0ab9b9c0aeeddb41f0dd5e7bc",
+        "path_id": "5161112301795575498",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0018c7d0ab9b9c0aeeddb41f0dd5e7bc.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 52021,
+        "bundle_sha256": "970e352dd054510d6055aeefd865faa25d89db2f85b525ce604a64fdbf4f5804"
+      },
+      "components": []
+    },
+    {
+      "class_id": 8402,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldnpc_commonnpc.bundle",
+        "bundle_hash": "80b0f20096d4f3f67d380b8da4b2c166",
+        "path_id": "-3182835749584672476",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/80b0f20096d4f3f67d380b8da4b2c166.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 59490,
+        "bundle_sha256": "e32911e92400bac7950f08d40c69f7a770f3e857779a6758300effed9e505e85"
+      },
+      "components": [
+        {
+          "type": "MapEntityTag",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldnpc_commonnpc.bundle",
+            "bundle_hash": "80b0f20096d4f3f67d380b8da4b2c166",
+            "path_id": "-7023188247593391836",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/80b0f20096d4f3f67d380b8da4b2c166.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 59490,
+            "bundle_sha256": "e32911e92400bac7950f08d40c69f7a770f3e857779a6758300effed9e505e85"
+          },
+          "sha256": "488c11b89c876ab00c381e142ddd2b47e00953d305d678a8dad061d0f94fb110",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": -3182835749584672476
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": 1646637469925796861
+            },
+            "m_Name": "",
+            "TagType": -1
+          }
+        }
+      ]
+    },
+    {
+      "class_id": 8404,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldnpc_commonnpc.bundle",
+        "bundle_hash": "80b0f20096d4f3f67d380b8da4b2c166",
+        "path_id": "6553263524649945731",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/80b0f20096d4f3f67d380b8da4b2c166.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 59490,
+        "bundle_sha256": "e32911e92400bac7950f08d40c69f7a770f3e857779a6758300effed9e505e85"
+      },
+      "components": [
+        {
+          "type": "MapEntityTag",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldnpc_commonnpc.bundle",
+            "bundle_hash": "80b0f20096d4f3f67d380b8da4b2c166",
+            "path_id": "9099263603144444547",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/80b0f20096d4f3f67d380b8da4b2c166.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 59490,
+            "bundle_sha256": "e32911e92400bac7950f08d40c69f7a770f3e857779a6758300effed9e505e85"
+          },
+          "sha256": "4087448f032f5904dfb5b215a89279decc194cc5ae09bdeb9bbe925766f30409",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 6553263524649945731
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": 1646637469925796861
+            },
+            "m_Name": "",
+            "TagType": -1
+          }
+        }
+      ]
+    },
+    {
+      "class_id": 8417,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldnpc_commonnpc.bundle",
+        "bundle_hash": "80b0f20096d4f3f67d380b8da4b2c166",
+        "path_id": "-6879438433989213486",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/80b0f20096d4f3f67d380b8da4b2c166.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 59490,
+        "bundle_sha256": "e32911e92400bac7950f08d40c69f7a770f3e857779a6758300effed9e505e85"
+      },
+      "components": [
+        {
+          "type": "MapEntityTag",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldnpc_commonnpc.bundle",
+            "bundle_hash": "80b0f20096d4f3f67d380b8da4b2c166",
+            "path_id": "6371510095777972946",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/80b0f20096d4f3f67d380b8da4b2c166.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 59490,
+            "bundle_sha256": "e32911e92400bac7950f08d40c69f7a770f3e857779a6758300effed9e505e85"
+          },
+          "sha256": "b02523369cdd1ab4905a6b51481e621c0ed41294cd561d5c427f81f0efb6190b",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": -6879438433989213486
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": 1646637469925796861
+            },
+            "m_Name": "",
+            "TagType": -1
+          }
+        }
+      ]
+    },
+    {
+      "class_id": 8601,
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldgameplay_commonplay.bundle",
+        "bundle_hash": "7a63c527e6e0f8321f11d6d75c7c8d1a",
+        "path_id": "1285524864027954926",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7a63c527e6e0f8321f11d6d75c7c8d1a.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 104101,
+        "bundle_sha256": "5b0eeacb4abd6d8772b7f2c5cb2a0a79ba2c631e7c6faeb3721d6d3bc865c7c9"
+      },
+      "components": []
+    }
+  ],
+  "schemas": {
+    "Assembly-CSharp:MapEntityTag": [
+      {
+        "level": 0,
+        "type": "MapEntityTag",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "TagType",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:StoryNodeRegister": [
+      {
+        "level": 0,
+        "type": "StoryNodeRegister",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "StoryNodeKeys",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "StoryNodes",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$GameObject>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Console:StorySettings": [
+      {
+        "level": 0,
+        "type": "StorySettings",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "mDialogVoiceStopEventKey",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "mBgmStoryGroupStopEventKey",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsTalkNeedCameraMove",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsDialogNodeNeedCameraMove",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "AnimationCurve",
+        "name": "TalkCameraMoveXCurve",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "m_Curve",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Keyframe",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "time",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "value",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "inSlope",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "outSlope",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "weightedMode",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "inWeight",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "outWeight",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_PreInfinity",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_PostInfinity",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_RotationOrder",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "AnimationCurve",
+        "name": "TalkCameraMoveYCurve",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "m_Curve",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Keyframe",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "time",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "value",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "inSlope",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "outSlope",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "weightedMode",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "inWeight",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "outWeight",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_PreInfinity",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_PostInfinity",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_RotationOrder",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "TalkCameraMoveDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Vector3",
+        "name": "TalkCameraViewOffset",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "z",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Vector2",
+        "name": "GetEntityPosOffset",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Pos2d",
+        "name": "PlayerArroundRangeSize",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "X",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Y",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "PlayerTalkDistException",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "DialogNodeNpcAppearRange",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mVoiceOverIds",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "TalkBubblePlayablePath",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "ScreenTextPlayInterval",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "ScreenTextCharPlayInterval",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "ScreenTextFadeOutDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "MonsterBodies",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "StoryMonsterBodyInfo",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "MonsterType",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "BodyClassId",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "AutoTriggerMapRelatedStoryIds",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "StoryMapRelatedInfo",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "StoryName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "MapClassId",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "PerformanceStepStoryMap",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "StoryPerformanceStepInfo",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "StoryName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "PerformanceName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "StepTag",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "StoryStartClearDialogDelay",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "StoryStartClearDialogNames",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      }
+    ]
+  },
+  "index": {
+    "source": {
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "path_id": "7349830744708744641",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 7692508,
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
+    },
+    "sha256": "0bb158708f38b870424bafc05586c571d9700fd50b599ff3a3bc2bae909a4f0f"
+  },
+  "settings": {
+    "source": {
+      "bundle": "defaultpackage_assets_scriptableconfig_modules_story.bundle",
+      "bundle_hash": "773acfc17d511054e1a99b6162122b79",
+      "path_id": "5377815171367770602",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/773acfc17d511054e1a99b6162122b79.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 5649,
+      "bundle_sha256": "cc3838ef4e8d7d0f8da6e43c3b2c9cb16f584fa397f41f2c38b7a175236f2443"
+    },
+    "sha256": "9cb1219999b0152fa1236dc45a32138fbf7b45e07bb5b16b0c248325e834bc1d"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/10/Resources/Map10/story-spatial.json",
+      "sha256": "8cb77fc7a445b8db24c1394d83fb8f24fc7c1539ee47f4fd68738675f1472022"
+    }
+  ],
+  "operation": "Read current native island placement/player/story NPC root tags, root registration targets and StorySettings. Full story execution remains separate runtime verification."
+}

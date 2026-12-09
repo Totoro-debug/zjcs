@@ -12,7 +12,7 @@ namespace Zjcs.Presentation.World
         private static readonly IReadOnlyDictionary<int, OfficialMainlineMapProfile> Profiles =
             new ReadOnlyDictionary<int, OfficialMainlineMapProfile>(new Dictionary<int, OfficialMainlineMapProfile>
             {
-                [10] = new OfficialMainlineMapProfile(10, 21, 9, null,
+                [10] = new OfficialMainlineMapProfile(10, 21, 9, "Map10/UI/",
                     new[] { 1201, 1202, 1203, 1204 }, true,
                     visibilityResource: "World/Mainline/Visibility/Map10/visibility",
                     bodiesResource: "World/Mainline/Visibility/Map10/bodies", fogResource: "World/Mainline/Fog/Map10", localChannelCount: 1,
@@ -22,20 +22,20 @@ namespace Zjcs.Presentation.World
                     visibilityResource: "World/Mainline/Visibility/Map11/visibility",
                     bodiesResource: "World/Mainline/Visibility/Map11/bodies", fogResource: "World/Mainline/Fog/Map11", localChannelCount: 1,
                     unlockTaskId: 1040, lockedEntryMessage: "完成并领取 Map10 主线任务 1040 后才能进入森之国。",
-                    storyDataManifest: "911_156995"),
+                    storyDataManifest: "911_156995", hasStaticMapPuzzles: true),
                 [12] = new OfficialMainlineMapProfile(12, 155, 49, "Map12/UI/",
                     new[] { 1211, 1212, 1213, 1218, 1219, 1221, 1222, 1223, 4108, 4110, 4113 }, true, 98, 99,
                     defaultEntryPlacementId: 101, entityCatalogName: "native-catalog",
                     visibilityResource: "World/Mainline/Visibility/Map12/visibility",
                     bodiesResource: "World/Mainline/Visibility/Map12/bodies", fogResource: "World/Mainline/Fog/Map12",
                     interactionResource: "Map12/interactions", interactionManifest: "911_156995", localChannelCount: 1,
-                    lockedEntryMessage: "激活森之国方尖碑后才能进入山之国。"),
+                    lockedEntryMessage: "激活森之国方尖碑后才能进入山之国。", hasStaticMapPuzzles: true),
                 [13] = new OfficialMainlineMapProfile(13, 158, 74, "Map13/UI/",
                     new[] { 1224, 1225, 1226, 1227, 1228, 1229, 1230, 1231, 4139, 4153, 4157, 4160, 4163 }, true, regionCount: 106, defaultEntryPlacementId: 11001,
                     visibilityResource: "Map13/grid-visibility", bodiesResource: "Map13/grid-entities",
                     fogResource: "World/Mainline/Fog/Map13",
                     interactionResource: "Map13/interactions", interactionManifest: "911_156995", localChannelCount: 1,
-                    storyDataManifest: "871_156598", lockedEntryMessage: "完成山之国方尖碑后才能进入泽之国。"),
+                    storyDataManifest: "871_156598", lockedEntryMessage: "完成山之国方尖碑后才能进入泽之国。", hasStaticMapPuzzles: true),
                 [14] = new OfficialMainlineMapProfile(14, 217, 85, "Map14/UI/",
                     new[] { 1255, 1256, 1257, 1258, 1259, 1260, 1261, 1262, 4209, 4210, 4211, 4212, 4213, 4228, 4229, 4236 },
                     true, 0, 111, 101,
@@ -45,7 +45,7 @@ namespace Zjcs.Presentation.World
                     requiresMiniMapPrefab: false, localChannelCount: 1,
                     playerViewResource: "Map13/BaseGround/player-view",
                     entityPrefabCatalogResource: "Map14/Native/entity-prefab-catalog", entityPrefabManifest: "871_156598",
-                    battleDataManifest: "871_156598", storyDataManifest: "871_156598"),
+                    battleDataManifest: "871_156598", storyDataManifest: "871_156598", hasStaticMapPuzzles: true),
                 [15] = new OfficialMainlineMapProfile(15, 0, 0, null,
                     new[] { 115 }, true, 0, 1, 101,
                     visibilityResource: "World/Mainline/Visibility/Map15/visibility",
@@ -69,6 +69,7 @@ namespace Zjcs.Presentation.World
         public int StoryCount { get; }
         public string NativeUiRoot { get; }
         public bool HasNativeUi => NativeUiRoot != null;
+        public bool HasStaticMapPuzzles { get; }
         public int RegionShadowCount { get; }
         public bool HasRegionFog => RegionShadowCount > 0;
         public bool IsRuntimeEntryReady { get; }
@@ -104,12 +105,13 @@ namespace Zjcs.Presentation.World
             string entityPrefabCatalogResource = null, string entityPrefabManifest = null,
             string battleDataManifest = "854_156383", string storyDataManifest = null,
             int unlockTaskId = 0, string lockedEntryMessage = null, string entityCatalogName = "catalog",
-            bool usesPreparationUnlock = false)
+            bool usesPreparationUnlock = false, bool hasStaticMapPuzzles = false)
         {
             MapClassId = id;
             StageCount = stages;
             StoryCount = stories;
             NativeUiRoot = nativeUiRoot;
+            HasStaticMapPuzzles = hasStaticMapPuzzles;
             RegionShadowCount = regionShadowCount;
             IsRuntimeEntryReady = runtimeEntryReady;
             this.unlockTaskId = unlockTaskId;

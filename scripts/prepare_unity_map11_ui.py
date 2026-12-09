@@ -111,19 +111,19 @@ def animation_record(apk, animation, tree):
             "tracks": tracks, "unknown": unknown, "events": native["m_Events"], "source": apk.provenance(animation)}
 
 
-def extract_panels(apk, schemas, source, manifest, panel_keys, extra_trees, ui_schemas, support_exporter, raw, output_root=OUTPUT, preserve_native_transforms=False, restore_component_image_colors=False):
+def extract_panels(apk, schemas, source, manifest, panel_keys, extra_trees, ui_schemas, support_exporter, raw, output_root=OUTPUT, preserve_native_transforms=False, restore_component_image_colors=False, catalog_name="map11-ui.json"):
     """Restore official panel geometry, serialized component bindings and clips."""
     panels, components, sprites, shader_programs = [], [], {}, {}
     previous_panels = {}
     baseline_panels = {}
-    previous_path = output_root / "map11-ui.json"
+    previous_path = output_root / catalog_name
     if previous_path.is_file():
         previous = json.loads(previous_path.read_text(encoding="utf-8"))
         if previous.get("sourceUiSha256") == sha256(raw):
             previous_panels = {panel["key"]: panel for panel in previous.get("panels", [])}
     relative_path = previous_path.relative_to(ROOT).as_posix()
     try:
-        baseline = json.loads(subprocess.check_output(["git", "show", f"HEAD:{relative_path}"]))
+        baseline = json.loads(subprocess.check_output(["git", "show", f"HEAD:{relative_path}"], stderr=subprocess.DEVNULL))
     except (subprocess.CalledProcessError, json.JSONDecodeError):
         baseline = {}
     if baseline.get("sourceUiSha256") == sha256(raw):
@@ -529,12 +529,19 @@ def extract_panels(apk, schemas, source, manifest, panel_keys, extra_trees, ui_s
 
 
 def build(map_id=11):
-    if map_id not in (11, 12, 13, 14):
+    if map_id not in (10, 11, 12, 13, 14):
         raise ValueError("Unsupported native mainline UI map")
     OUTPUT = ROOT / f"unity/Assets/Official/World/Map/{map_id}/UI"
-    ICONS = tuple(f"{identity}_{map_id}_DialogIcon" for identity in (6010, 6011, 6620))
+    catalog_name = f"map{map_id}-native-ui.json" if map_id == 10 else f"map{map_id}-ui.json"
+    manifest_name = "native-source-manifest.json" if map_id == 10 else "source-manifest.json"
+    core_panels = () if map_id == 10 else PANELS
+    ICONS = () if map_id == 10 else tuple(f"{identity}_{map_id}_DialogIcon" for identity in (6010, 6011, 6620))
     code_root = None
-    if map_id == 14:
+    if map_id == 10:
+        from prepare_current_map10_ui import prepare_context
+        (source_path, manifest_path, raw, manifest, source, apk, schemas, support) = prepare_context()
+        code_root = apk.source.prepared_path / "official-code"
+    elif map_id == 14:
         from prepare_unity_map14_ui import prepare_context
         (source_path, manifest_path, raw, manifest, source, apk, schemas, support) = prepare_context()
         code_root = ROOT / ".tools/source-packages/current" / apk.version / "official-code"
@@ -559,7 +566,7 @@ def build(map_id=11):
         support = load_support_ui(apk, schemas)
     constructors = Constructors(code_root)
     official_code = code_root or ROOT / ".tools/source-packages/current/884_156692/official-code"
-    version = apk.version if map_id in (12, 13, 14) else VERSION
+    version = apk.version if map_id in (10, 12, 13, 14) else VERSION
     panels, components, sprites, shader_programs = [], [], {}, {}
     extra_trees, extra_sources, extra_resources, item_icons, icon_config_source, quality_sprite, ui_schemas, support_exporter = support
     additional_source_inputs = []
@@ -626,10 +633,10 @@ def build(map_id=11):
     source.update(extra_trees)
     manifest["prefabs"].update(extra_sources)
     manifest["resources"].update(extra_resources)
-    panel_keys = PANELS + ICONS + ("WorldCanvas",) + tuple(extra_trees)
+    panel_keys = core_panels + ICONS + ("WorldCanvas",) + tuple(extra_trees)
 
     panels, components, sprites, shader_programs = extract_panels(
-        apk, schemas, source, manifest, panel_keys, extra_trees, ui_schemas, support_exporter, raw, OUTPUT, preserve_native_transforms=map_id in (13, 14))
+        apk, schemas, source, manifest, panel_keys, extra_trees, ui_schemas, support_exporter, raw, OUTPUT, preserve_native_transforms=map_id in (10, 13, 14), catalog_name=catalog_name)
 
     # Native world-space player marker used by MiniMapCharacterManager. Its
     # SpriteRenderers and loop clip are independent of the UGUI panel hierarchy.
@@ -746,7 +753,7 @@ def build(map_id=11):
         return [{"state": int(row["State"]["mValue"]), "paths": row["GameObjects"]} for row in configs[0]]
 
     bindings = []
-    for key in PANELS:
+    for key in core_panels:
         component = next(c for c in components if c["panel"] == key and c["type"] == key)
         f = component["fields"]
         condition = next(c for c in components if c["panel"] == key and c["path"] == f["Condition"])
@@ -782,7 +789,7 @@ def build(map_id=11):
         "teamPanels": [{"path": c["path"], "states": states(c)} for c in components if c["type"] == "TeamMiniPanel"],
     }
     language_manifest = ROOT / "assets/reference/official-map/localization-source-manifest.json"
-    language_inputs = json.loads(language_manifest.read_text(encoding="utf-8"))["inputs"]
+    language_inputs = {} if map_id == 10 else json.loads(language_manifest.read_text(encoding="utf-8"))["inputs"]
     keys = ["entity_6010_name", "entity_6011_name", "ui_GoddessTouchDialog_level_text",
             "ui_goddess_region_progress_100_text", "STAGE_CONDITION_REGION_PROGRESS_NOT_FULL",
             "PropType.HangUpExpAddPercent", "PropType.HangUpMoneyAddPercent", "item_1_name", "suit_tip_with_parenthesis"]
@@ -808,7 +815,7 @@ def build(map_id=11):
                 for i in range(1, 8) for suffix in ("title", "desc"))
     keys.extend("entry_" + str(i) + "_" + suffix for i in (28500, 28501, 28502, 28503, 28504, 28505,
                 28510, 28511, 28512, 28513, 28520) for suffix in ("name", "desc"))
-    keys.extend(f"region_{map_id}_" + str(i) for i in range({11: 77, 12: 99, 13: 106, 14: 111}[map_id]))
+    keys.extend(f"region_{map_id}_" + str(i) for i in range({10: 5, 11: 77, 12: 99, 13: 106, 14: 111}[map_id]))
     if map_id in (12, 13, 14):
         preceding_regions = [(10, 2), (11, 77)] + ([(12, 99)] if map_id >= 13 else []) + ([(13, 106)] if map_id == 14 else [])
         keys.extend(f"region_{other}_{i}" for other, count in preceding_regions for i in range(count))
@@ -871,7 +878,11 @@ def build(map_id=11):
         keys.extend(("ui_active_pay_panel_shop_level_text", "ui_MapNationShopPanel_Level_Title"))
     wanted = {xxhash.xxh64_intdigest(key.encode()): key for key in keys}
     texts = {}
-    for record in language_inputs.values():
+    if map_id == 10:
+        from prepare_map16_story_source import decode_localization
+        texts, current_language_inputs = decode_localization(apk, set(keys), set())
+        language_inputs = {row['name']: row for row in current_language_inputs}
+    for record in (() if map_id == 10 else language_inputs.values()):
         raw = apk.archive.read(record["source"]["path"])
         if sha256(raw) != record["sha256"]:
             raise ValueError("Pinned APK language data differs from its recorded hash")
@@ -921,7 +932,7 @@ def build(map_id=11):
     light_red = light_colors['TextColors'][light_colors['TypeList'].index(3)]
     if light_red['EnableGradient']:
         raise ValueError('ItemProgress LightRed requires the original gradient renderer')
-    common, common_sources = extract_common(apk, OUTPUT)
+    common, common_sources = extract_common(apk, OUTPUT, code_root=code_root)
     minimap_setting = next(row for row in settings["Settings"] if row["MinimapConfigId"] == world_row["MinimapConfigId"])
     portrait_settings = apk.asset("scriptableconfig_modules_playerportrait", "/PlayerPortraitSettings.asset")
     head_settings = next(row for row in schemas.read(portrait_settings)["mPhotographyParameters"] if row["MyTypes"] == [0])
@@ -963,9 +974,9 @@ def build(map_id=11):
                "sourceUiSha256": sha256(source_path.read_bytes()), "components": components,
                "shaderPrograms": shader_programs}
     data = json_bytes(payload)
-    target = OUTPUT / f"map{map_id}-ui.json"
+    target = OUTPUT / catalog_name
     # This file is a deterministic source conversion; verify any previous version before replacing it.
-    previous = OUTPUT / "source-manifest.json"
+    previous = OUTPUT / manifest_name
     known = {}
     if previous.exists():
         old = json.loads(previous.read_text(encoding="utf-8"))
@@ -1042,13 +1053,13 @@ def build(map_id=11):
                                                                            "HeadCharacterPortrait", "HeadCharacterPortraitBuilder", "PlayerExpSlider", "PlayerIconMeHpSlider",
                                                                            "TaskListItem", "TaskGoal", "TaskListRecommendCombatRatingItem", "UIColorByLevel", "CombatRatingConfig",
                                                                            "FunctionEntrysPanel", "FunctionEntryDialog", "FunctionEntryBigBtnItem", "FirstPayIconEntry", "TimeInfoUI", "PlayerDefaultItemUIHandler", "MePlayerItemUI")]]},
-                       "output": {"path": f"map{map_id}-ui.json", "sha256": sha256(data), "panels": len(panels), "sprites": len(records)}}
+                       "output": {"path": catalog_name, "sha256": sha256(data), "panels": len(panels), "sprites": len(records)}}
     write_ui_payload(target, data, known)
     write_ui_payload(previous, json_bytes(output_manifest), known)
     for path, importer in [(OUTPUT, "DefaultImporter"), (OUTPUT / "Sprites", "DefaultImporter"),
                            (target, "TextScriptImporter"), (previous, "TextScriptImporter")]:
         meta = Path(str(path) + ".meta")
-        if map_id in (13, 14) and meta.is_file():
+        if map_id in (10, 13, 14) and meta.is_file():
             # Current-source extraction may already have been imported by Unity.
             # Preserve that serialized GUID instead of replacing existing bindings.
             text = meta.read_text(encoding="utf-8")

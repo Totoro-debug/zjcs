@@ -588,6 +588,21 @@ public static class OpeningIslandEntryValidation
                     var postBattleLines = (IList)Read(runtime, "dialogueLines");
                     Require(ReferenceEquals(postBattleLines[0], currentGraph.dialogueGroups.Single(group => group.Id == 2).Lines.OrderBy(line => line.Order).First()),
                         "The real result follows the original FirstBattle dialogue group 2");
+                    deadline = Time.realtimeSinceStartup + 10;
+                    TMPro.TMP_Text postBattleText;
+                    do
+                    {
+                        Require(Time.realtimeSinceStartup < deadline && failure == null,
+                            "The authored post-battle text finishes its portrait transition and typewriter");
+                        yield return null;
+                        postBattleText = canvas.GetComponentsInChildren<TMPro.TMP_Text>(false)
+                            .SingleOrDefault(text => text.name == "TalkText");
+                        postBattleText?.ForceMeshUpdate();
+                    } while ((bool)Read(runtime, "dialogueContentSwitchWaiting") || postBattleText == null
+                        || string.IsNullOrWhiteSpace(postBattleText.text) || postBattleText.textInfo.characterCount == 0
+                        || postBattleText.maxVisibleCharacters < postBattleText.textInfo.characterCount);
+                    Require(postBattleText.textInfo.characterInfo.Any(character => character.isVisible),
+                        "The post-battle dialogue renders visible glyphs before its screenshot and next-button input");
                     ScreenCapture.CaptureScreenshot(Path.Combine(work, "first-battle-post-dialogue.png"));
                     yield return new WaitForEndOfFrame(); yield return null; yield return null;
                     Debug.Log("FIRST_BATTLE_GRAPH_RESULT_PASSED");
