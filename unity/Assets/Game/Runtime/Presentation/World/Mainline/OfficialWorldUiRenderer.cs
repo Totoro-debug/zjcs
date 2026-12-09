@@ -282,7 +282,7 @@ namespace Zjcs.Presentation.World
             {
                 if (active) { if (!IsNativePanelOpen(panelKey)) OpenNativeDialogue(panelKey, null); }
                 else NativeWindows.Close(panelKey);
-                RefreshNativeStoryVisibility();
+                RefreshNativeWorldHudVisibility();
                 return true;
             }
             if (nativePanels.TryGetValue(panelKey, out GameObject native))

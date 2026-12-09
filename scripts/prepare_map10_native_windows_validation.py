@@ -29,6 +29,8 @@ SOURCES = [
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryUI.cs',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineHudModule.State.cs',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineHudModule.Functions.cs',
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineHudModule.HudControls.cs',
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMiniMapModule.MiniMap.cs',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryValues.cs',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeCamera.cs',
     'Assets/Game/Runtime/Official/World/Map13MiniMapWindows/WindowMask.cs']

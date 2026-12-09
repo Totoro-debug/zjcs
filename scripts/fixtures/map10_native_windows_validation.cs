@@ -95,6 +95,7 @@ public static class Map10NativeWindowsValidation
         while (!closed) { Require(Time.realtimeSinceStartup < deadline, "The native hide animation invokes the original typed close callback"); yield return null; }
         Debug.Log("MAP10_NATIVE_SCENE_WINDOW_WAIT_AND_CAMERA_PASSED");
         yield return CheckFunctionMenu(runtime, ui, originalMask);
+        yield return CheckFullMiniMap(runtime, ui);
     }
     static IEnumerator CheckFunctionMenu(OfficialMainlineMapRuntime runtime, OfficialWorldUiRenderer ui, int originalCameraMask)
     {
@@ -167,6 +168,84 @@ public static class Map10NativeWindowsValidation
         }
         finally { requestProperty.SetValue(hud, previous); }
         Debug.Log("MAP10_NATIVE_FUNCTION_MENU_PASSED");
+    }
+    static IEnumerator CheckFullMiniMap(OfficialMainlineMapRuntime runtime, OfficialWorldUiRenderer ui)
+    {
+        object module = Read(runtime, "miniMap");
+        var data = (OfficialMap11UiData)Read(module, "miniMapUiData");
+        var small = (GameObject)Read(module, "nativeMiniMap");
+        string path = data.components.Single(row => row.panel == "MiniMapMaskedUI" && row.type == "MiniMapMaskedUI").fields.MiniMapBtn;
+        var entry = small.transform.Find(path.Substring("/MiniMapMaskedUI/".Length)).GetComponent<Button>();
+        var manager = ui.NativeWindows.Manager;
+        string mark = data.minimapMarks[0].name;
+        bool selected = false;
+        GameObject previous = null;
+        for (int pass = 0; pass < 2; pass++)
+        {
+            entry.onClick.Invoke();
+            float deadline = Time.realtimeSinceStartup + 10;
+            PopupWindow popup;
+            while (!(popup = manager.GetWindow("MiniMapFullScreenPanel")) || popup.State != PopupWindow.EState.Show)
+            {
+                Require(Time.realtimeSinceStartup < deadline, "Open the full minimap through its actual small-map button");
+                yield return null;
+            }
+            Require(popup.WindowPath == "Map/MiniMap/MiniMapFullScreenPanel" && !popup.CloseByClickMask,
+                "The full minimap uses the original window path and mask close policy");
+            Require(ReferenceEquals(Read(module, "fullMiniMapPanel"), popup.gameObject)
+                && ui.Find("WorldCanvas", "/WorldCanvas").activeInHierarchy,
+                "The native map window retains its live source container and uses the factory instance");
+            Require(!ui.Find("WorldCanvas", "/WorldCanvas").transform.Find("Content/Content/WorldPanel").gameObject.activeSelf,
+                "The full map hides its world HUD without disabling the original window container");
+            Require(!(bool)Call(runtime, "AreStoryWindowsClosed"), "The real full minimap blocks story window conditions");
+            var camera = (Camera)Read(module, "fullMiniMapCamera");
+            var controller = Read(module, "fullMiniMapController");
+            var slider = popup.GetComponentInChildren<Slider>(true);
+            Require(camera && camera.enabled && camera.cullingMask == 1 << 30, "The map popup renders its actual native minimap geometry");
+            var minimum = (float)Read(controller, "mySizeMin");
+            var maximum = (float)Read(controller, "mySizeMax");
+            slider.value = 1;
+            Require(Mathf.Approximately(camera.orthographicSize, maximum), "The source slider zooms to the actual map camera maximum");
+            slider.value = 0;
+            Require(Mathf.Approximately(camera.orthographicSize, minimum), "The source slider zooms to the actual map camera minimum");
+            var filters = (System.Collections.Generic.Dictionary<string, bool>)Read(module, "miniMapFilters");
+            if (pass == 0)
+            {
+                selected = !filters[mark];
+                var items = (System.Collections.Generic.Dictionary<string, GameObject>)Read(module, "miniMapFilterItems");
+                var field = data.components.Single(row => row.panel == "MiniMapFullScreenPanel" && row.type == "MiniMapMarkUIFilter").fields;
+                popup.transform.Find(field.mEntryBtn.Substring("/MiniMapFullScreenPanel/".Length)).GetComponent<Button>().onClick.Invoke();
+                Require(items[mark].activeInHierarchy, "The actual legend entry opens the authored filter dropdown");
+                items[mark].GetComponentsInChildren<Button>(true).Single().onClick.Invoke();
+                Require(filters[mark] == selected && manager.GetWindow("MiniMapFullScreenPanel"),
+                    "A real filter click updates its saved selection while keeping the full map open");
+                yield return new WaitForEndOfFrame();
+                ScreenCapture.CaptureScreenshot(Path.Combine(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"), "map10-native-full-minimap.png"));
+                yield return new WaitForEndOfFrame();
+            }
+            else
+            {
+                Require(filters[mark] == selected && !ReferenceEquals(previous, popup.gameObject),
+                    "Reopening creates the original duplicate popup and retains the saved filter selection");
+            }
+            previous = popup.gameObject;
+            if (pass == 0)
+                popup.transform.Find("Content/CloseBtn_dark").GetComponent<Button>().onClick.Invoke();
+            else ui.NativeWindows.CloseAll();
+            deadline = Time.realtimeSinceStartup + 5;
+            while (manager.GetWindow("MiniMapFullScreenPanel") || previous)
+            {
+                Require(Time.realtimeSinceStartup < deadline, "Native close and close-all release the map window and camera");
+                yield return null;
+            }
+            Require(Read(module, "fullMiniMapPanel") == null && Read(module, "fullMiniMapController") == null
+                && Read(module, "fullMiniMapCamera") == null && !camera,
+                "Every source close path releases the full minimap view and its dedicated camera");
+            Require((bool)Call(runtime, "AreStoryWindowsClosed") && small.activeInHierarchy
+                && ui.Find("WorldCanvas", "/WorldCanvas").transform.Find("Content/Content/WorldPanel").gameObject.activeSelf,
+                "Closing the full minimap restores the small map and real window predicate");
+        }
+        Debug.Log("MAP10_NATIVE_FULL_MINIMAP_PASSED");
     }
     static async UniTask Verify()
     {

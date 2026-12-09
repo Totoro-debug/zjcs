@@ -80,7 +80,21 @@ namespace Zjcs.Presentation.World
             private void ToggleNativeFullMiniMap()
             {
                 if (fullMiniMapPanel != null) { CloseNativeFullMiniMap(); return; }
-                fullMiniMapPanel = Instantiate(Resources.Load<GameObject>(host.NativeUiResource("MiniMapFullScreenPanel")), host.hud.ui.OverlayRoot, false);
+                if (host.hud.ui.NativeWindows != null)
+                {
+                    host.hud.ui.NativeWindows.OpenPrefab("MiniMapFullScreenPanel", InitializeNativeFullMiniMap,
+                        _ => host.hud.ui.RefreshNativeWorldHudVisibility());
+                    return;
+                }
+                InitializeNativeFullMiniMap(Instantiate(Resources.Load<GameObject>(host.NativeUiResource("MiniMapFullScreenPanel")),
+                    host.hud.ui.OverlayRoot, false));
+                fullMiniMapPanel.SetActive(true);
+                host.hud.ui.SetPanelActive("WorldCanvas", false);
+            }
+
+            private void InitializeNativeFullMiniMap(GameObject window)
+            {
+                fullMiniMapPanel = window;
                 fullMiniMapPanel.SetActive(false);
                 Transform Find(string path) => path == "/MiniMapFullScreenPanel" ? fullMiniMapPanel.transform
                     : fullMiniMapPanel.transform.Find(path.Substring("/MiniMapFullScreenPanel/".Length));
@@ -125,14 +139,28 @@ namespace Zjcs.Presentation.World
                     .SetState(miniMapUiData.minimapSettings.ShowMapSwitch);
                 InitializeMiniMapFilter();
                 Find("/MiniMapFullScreenPanel/Content/CloseBtn_dark").GetComponent<Button>().onClick.AddListener(CloseNativeFullMiniMap);
-                fullMiniMapPanel.SetActive(true);
-                host.hud.ui.SetPanelActive("WorldCanvas", false);
             }
 
             public void CloseNativeFullMiniMap()
             {
+                if (fullMiniMapPanel && host.hud.ui.NativeWindows != null)
+                {
+                    host.hud.ui.NativeWindows.Close("MiniMapFullScreenPanel");
+                    return;
+                }
+                ReleaseNativeFullMiniMap();
+            }
+
+            public void OnNativeMiniMapWindowClosed(GameObject window)
+            {
+                if (ReferenceEquals(fullMiniMapPanel, window)) ReleaseNativeFullMiniMap();
+            }
+
+            private void ReleaseNativeFullMiniMap()
+            {
                 bool wasOpen = fullMiniMapPanel != null;
-                if (wasOpen)
+                bool native = host.hud.ui.NativeWindows != null;
+                if (wasOpen && !native)
                 {
                     fullMiniMapPanel.SetActive(false);
                     Destroy(fullMiniMapPanel);
@@ -142,7 +170,7 @@ namespace Zjcs.Presentation.World
                 fullMiniMapController = null;
                 RestoreCurrentNativeMiniMap();
                 RefreshNativeMiniMapMarkScale();
-                if (wasOpen) host.hud.ui?.SetPanelActive("WorldCanvas", true);
+                if (wasOpen && !native) host.hud.ui?.SetPanelActive("WorldCanvas", true);
             }
         }
     }

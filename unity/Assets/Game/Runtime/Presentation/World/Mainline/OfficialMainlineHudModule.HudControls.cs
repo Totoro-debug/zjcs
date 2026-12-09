@@ -37,7 +37,8 @@ namespace Zjcs.Presentation.World
                 else if (path.IndexOf("/WorldStageDialog/", StringComparison.Ordinal) >= 0
                     && path.EndsWith("/CommonBtn_12", StringComparison.Ordinal))
                     button.onClick.AddListener(host.CloseStageDialog);
-                else if (path.IndexOf("MiniMap", StringComparison.OrdinalIgnoreCase) >= 0)
+                else if (path.StartsWith("/WorldCanvas/", StringComparison.Ordinal)
+                    && path.IndexOf("MiniMap", StringComparison.OrdinalIgnoreCase) >= 0)
                     button.onClick.AddListener(host.miniMap.ToggleExpandedMinimap);
                 else if (path.IndexOf("/FunctionEntryGroup/FunctionEntryFunc/", StringComparison.Ordinal) >= 0
                     && (path.EndsWith("/EntryBtnFolded", StringComparison.Ordinal)
