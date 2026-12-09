@@ -202,16 +202,25 @@ public static class OpeningIslandEntryValidation
             HomeInput.MouseButtonDown = _ => false; HomeInput.MouseButton = _ => false; HomeInput.MouseButtonUp = _ => false;
             HomeInput.Position = () => Vector3.zero; HomeInput.Touches = () => 0;
             Application.logMessageReceived += Observe;
-            var check = Check();
-            while (true)
+            bool previousAsyncCompilation = ShaderUtil.allowAsyncCompilation;
+            ShaderUtil.allowAsyncCompilation = false;
+            try
             {
-                bool more;
-                try { more = check.MoveNext(); }
-                catch (Exception error) { Debug.LogException(error); SessionState.SetBool(Active, false); EditorApplication.Exit(1); yield break; }
-                if (!more) break;
-                yield return check.Current;
+                var check = Check();
+                while (true)
+                {
+                    bool more;
+                    try { more = check.MoveNext(); }
+                    catch (Exception error) { Debug.LogException(error); SessionState.SetBool(Active, false); EditorApplication.Exit(1); yield break; }
+                    if (!more) break;
+                    yield return check.Current;
+                }
             }
-            Application.logMessageReceived -= Observe;
+            finally
+            {
+                ShaderUtil.allowAsyncCompilation = previousAsyncCompilation;
+                Application.logMessageReceived -= Observe;
+            }
             Debug.Log("OPENING_ISLAND_ENTRY_RUNTIME_PASSED"); SessionState.SetBool(Active, false); EditorApplication.Exit(0);
         }
         IEnumerator Check()
