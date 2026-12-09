@@ -127,6 +127,34 @@ namespace Zjcs.Validation.HomeCommon
             finally { if (texture) Object.Destroy(texture); }
         }
 
+        public static IEnumerator CaptureScene(string directory, string filename, Camera camera,
+            Action<bool, string> require)
+        {
+            yield return new WaitForEndOfFrame();
+            require(camera != null, "The original scene camera is available for effect inspection");
+            RenderTexture original = camera.targetTexture;
+            RenderTexture active = RenderTexture.active;
+            RenderTexture target = RenderTexture.GetTemporary(Screen.width, Screen.height, 24);
+            Texture2D frame = null;
+            try
+            {
+                camera.targetTexture = target;
+                camera.Render();
+                RenderTexture.active = target;
+                frame = new Texture2D(Screen.width, Screen.height, TextureFormat.RGB24, false);
+                frame.ReadPixels(new Rect(0, 0, Screen.width, Screen.height), 0, 0);
+                frame.Apply();
+                File.WriteAllBytes(Path.Combine(HomeValidationWorkspace.Require(directory), filename), frame.EncodeToPNG());
+            }
+            finally
+            {
+                camera.targetTexture = original;
+                RenderTexture.active = active;
+                RenderTexture.ReleaseTemporary(target);
+                if (frame) Object.Destroy(frame);
+            }
+        }
+
 #if UNITY_EDITOR
         public static void RegisterEditor(string key, string resultFilename, Action begin)
         {

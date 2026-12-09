@@ -682,6 +682,8 @@ public static partial class HomeBedRuntimeValidation
         yield return WaitFrames(3);
         GameObject repairEffect = Field<GameObject>(bed, "mRepairEffect");
         Require(repairEffect != null && repairEffect.activeInHierarchy, "Native mRepairEffect (Eff_Ui_Home_Open_Bed) plays upon Bed repair");
+        yield return Zjcs.Validation.HomeCommon.HomeValidationRuntime.CaptureScene(
+            Work, "03b-bed-repair-scene.png", home.Scene.Camera, Require);
         yield return Capture("03b-bed-repair-effect.png");
 
         float repairDeadline = Time.realtimeSinceStartup + Field<float>(bed, "mRepairEffectFullTime") + 2f;
