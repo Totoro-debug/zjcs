@@ -1,0 +1,939 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "unity/Assets/Game/Resources/Combat/EmbeddedSourceMonsterPortraitCatalog.asset": "ddf2a026097aebef566980dfdc3f91bb48709e45168a6c2d39ba400ccbeca57c",
+    "unity/Assets/Game/Resources/Combat/EmbeddedSourceMonsterPortraitCatalog.asset.meta": "36fb98d4ed787cadcbab249e4618ac0c0599ec6c8e062bec552ff67900bab2cc",
+    "assets/reference/battle-animation/embedded-source-actors-source-manifest.json": "ef8e4c1f9ee3420a8d9d118b007ba843a88953667f647993012daea76c45ccf4",
+    "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleMonsterPortraitCatalog.cs": "3b8c10d2c4d13849c5c1befc1be23018f8804489e22813cab07dc04f1945a6df",
+    "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleMonsterPortraitCatalog.cs.meta": "ab42f051c170dc66e3aeb661750782e6eb2a91263eb05f084249375303198da8",
+    "unity/Assets/Official/Combat/EmbeddedSourcePortraits/G_3620.png": "cbe5497df352cc1eafc5bfdf2799c5f78421b135a937ddabb4eec5c9d5c99249",
+    "unity/Assets/Official/Combat/EmbeddedSourcePortraits/G_3620.png.meta": "70f9c25898fd564c761dc9770c06dc8bd2645fb497a37a78e44a6fa391e1d946",
+    "assets/reference/battle-animation/current-remaining-combat-png-inputs-source-manifest.json": "c7e2bda4b4fdcdc80f6585c9183f3efe06571088bfb86f964dbb6799671e3e0e",
+    "unity/Assets/Game/Resources/Combat/OfficialBattlePetPortraitCatalog.asset": "1b3b3c17be4a45bf2a054e880c3c141f65f89de8839a04a1ee9e2045a43a8e4f",
+    "unity/Assets/Game/Resources/Combat/OfficialBattlePetPortraitCatalog.asset.meta": "1fcb242a1ff4f49fe27ba7ee029b24c3dc4a3ec6872dc102cf32a42fd2b92e28",
+    "assets/reference/battle-hud/pet-portraits-source-manifest.json": "96c27b4b784f02fb6afbe0fde8a4eb84cf28e25634771583cc026d362815cfa0",
+    "unity/Assets/Official/Combat/PetPortraits/G_9301.asset": "4554f56ac353cc58d182628646aa08fadc054665fc060ea729d28dc3bcb5e104",
+    "unity/Assets/Official/Combat/PetPortraits/G_9301.asset.meta": "da09a22babee3e4e79a13e8cbb985b35ea9b14df2fc4cb84f63219c80c836490",
+    "assets/reference/current-png-texture-references-source-manifest.json": "8f66c6f1f11b83cac9da2deeb796ca19b6dd7d541f899193f65533a6638e2c9d",
+    "assets/reference/current-png-backed-sprites-source-manifest.json": "b6dac247929e0b8063caae91db6fa6ae41b542151dbd1abf08d9cd78ff4a12e9",
+    "unity/Assets/Official/Combat/PetPortraits/G_9302.asset": "9c14f4f3b073c9951170f791dd258748dfdf722c9f453dd3f5403dd30830dc7f",
+    "unity/Assets/Official/Combat/PetPortraits/G_9302.asset.meta": "1f2b1caf04cfa0786704a5afe453235ccfef3501c36c068a4165b2f038952fb9",
+    "unity/Assets/Official/Combat/PetPortraits/G_9303.asset": "c7436463339a932e3cb41465e47e5b284db08a3a20c7346f7bd9572d103dcb06",
+    "unity/Assets/Official/Combat/PetPortraits/G_9303.asset.meta": "198a87b760ea883e5adb1efc2d79bea572267af90d85c80ecd77ca1434f82325",
+    "unity/Assets/Official/Combat/PetPortraits/G_9304.asset": "695462b584924b00baebaec541a7af7e36f626ff16f77bb147b61920cb09665c",
+    "unity/Assets/Official/Combat/PetPortraits/G_9304.asset.meta": "fa053334d38283a0680e9a98882a0a0860a655cccb37f7aca7f3cdc179a617f4",
+    "unity/Assets/Official/Combat/PetPortraits/G_9305.asset": "5a3c4f5b8402fa4311d40e3063fd4d0b1409690f282d13b3587e74bff7039359",
+    "unity/Assets/Official/Combat/PetPortraits/G_9305.asset.meta": "a305b897cb2a68aa18d6bdca5b29d6faae06ab6373ec2785ba953f567e191461",
+    "unity/Assets/Official/Combat/PetPortraits/G_9306.asset": "a3a6c8b46fcf26b711adba28a8c1ca916fff0318994ea4d865cc2485e2b96987",
+    "unity/Assets/Official/Combat/PetPortraits/G_9306.asset.meta": "d2b54090fbca242851cbd7b702639a0701ab32a19f5b4e19270198b63708e346",
+    "unity/Assets/Official/Combat/PetPortraits/G_9307.asset": "516cb5a32186533316fc185d46e54a9b12c9ff10cbcfe931aa5c2b0343f81bcb",
+    "unity/Assets/Official/Combat/PetPortraits/G_9307.asset.meta": "d57cb9133300999da06645db235fe99e6916a52265026f50f661a7eb945c0881",
+    "unity/Assets/Official/Combat/PetPortraits/G_9308.asset": "d9e2d42dd0abec9db17354602d4edcfa092d6ea2597b02f402ba17ad106f1201",
+    "unity/Assets/Official/Combat/PetPortraits/G_9308.asset.meta": "765f67c079f96d3ac77a66c13a1d11691c46a83c5101dbfcffa1132aa163fc5e",
+    "unity/Assets/Official/Combat/PetPortraits/G_9309.asset": "45989fc0be41cad823fb38eed990892963cbbfc37df3e4ce73d50b50bd34302b",
+    "unity/Assets/Official/Combat/PetPortraits/G_9309.asset.meta": "c88778756fa0b3bdc2d8de802db34d5841805d5bc168c328b2b82896f153241e",
+    "unity/Assets/Official/Combat/PetPortraits/G_9310.asset": "975a7b4267856a1e6ac3e67f749fd0e6a08bdfb463993a15bc5c6fef12dd8f72",
+    "unity/Assets/Official/Combat/PetPortraits/G_9310.asset.meta": "1a12e4a85057457329788d7eb815e284de60dc120866a876c6fe9be9c005f7c6",
+    "unity/Assets/Official/Combat/PetPortraits/G_9311.asset": "aec772ef23c86a4c2fc9bc9c0baeb95b6571545299513fdf1242f560286df23c",
+    "unity/Assets/Official/Combat/PetPortraits/G_9311.asset.meta": "b32bff5be452418e6f5d51b263ba5afd721b4279c57d7fe968d30041aecff2dc",
+    "unity/Assets/Official/Combat/PetPortraits/G_9312.asset": "d5a1973e9b8876516737b4d818e344ce1bd1069d50c74ec93481c5aad9b6c17b",
+    "unity/Assets/Official/Combat/PetPortraits/G_9312.asset.meta": "0fecbbfa99d34fd9e3a6b97bcba380b162a7fc666679ddce605f2e18773dae32",
+    "unity/Assets/Official/Combat/PetPortraits/G_9314.asset": "3c03005f168cbe4e6716990e00ec282da3234374ad67185b0e73ac4356447f26",
+    "unity/Assets/Official/Combat/PetPortraits/G_9314.asset.meta": "8c548bde4f809a49f350180b1bef9076eddcff178d70a6adb5a9dfb9ce0a23eb",
+    "unity/Assets/Official/Combat/PetPortraits/G_9315.asset": "9f37623b3a6cf1de9bf44abd799ed8ccd17f3b7515812ea6989f3c5f7c13a462",
+    "unity/Assets/Official/Combat/PetPortraits/G_9315.asset.meta": "fee0ba09fa3283eb41a781fcf6a51b4c60336fd9bfad6cac60b0110474bec43d",
+    "unity/Assets/Official/Combat/PetPortraits/G_9316.asset": "4d49228ade478d8de2fc94e5d2db1747b4a03c1793bb30f57c58dc0f3baf51a8",
+    "unity/Assets/Official/Combat/PetPortraits/G_9316.asset.meta": "c38b916117f129644ae97d247dd861f8816f5ad55716b49b8229c0fbabaf2826",
+    "unity/Assets/Official/Combat/PetPortraits/G_9317.asset": "b0a2b9d1118ab04532db9aea8b47c856e540fe74ad28bb472b34a9da503db416",
+    "unity/Assets/Official/Combat/PetPortraits/G_9317.asset.meta": "102a079a20a1f5bf068b1405ccb61dffa62fde511da8243fa4f8d0f2b9e7dd5c",
+    "unity/Assets/Official/Combat/PetPortraits/G_9318.asset": "0c2cc63157f6f8fdd4d086988aa11080fae3faffe64ac595529e9336f2d36378",
+    "unity/Assets/Official/Combat/PetPortraits/G_9318.asset.meta": "ca55e95cf12d68efa8218f4426b05cde02bc376db06fc1366cf8638569be5225",
+    "unity/Assets/Official/Combat/PetPortraits/G_9320.asset": "95c791a29131e5428a4ab79e32ad0088887eefb89bb6e0db441083e40cb2601b",
+    "unity/Assets/Official/Combat/PetPortraits/G_9320.asset.meta": "62d12a0045a885209932953075522e6bcf80da98d07fc87779e6c7ff58e8ee97",
+    "unity/Assets/Official/Combat/PetPortraits/G_9322.asset": "6ecf6c6ecd2bf6cc08ba1dc4a78cd49c67bd25274b7bfa31150c42676e2ff3fb",
+    "unity/Assets/Official/Combat/PetPortraits/G_9322.asset.meta": "37f682077eb9a9570908e011fddf8be8dde693ab0b42d94fa936ecbb1d2e8801",
+    "unity/Assets/Game/Resources/Combat/StatusGraphMonsterPortraitCatalog.asset": "98bb0e75723993fa79c3ea55bb675409d68103cf975ba884fc6cc80a7caa8b81",
+    "unity/Assets/Game/Resources/Combat/StatusGraphMonsterPortraitCatalog.asset.meta": "6f44254e68156e5161db3b8308bb927bca67257d06e30373df41918a62c6703f",
+    "assets/reference/battle-hud/status-graph-portraits-source-manifest.json": "9c2a6e5911b98f49c393027341026def8a9abb44af1ca8d3f0c3e62592ffaed6",
+    "unity/Assets/Official/Combat/StatusGraphPortraits/G_3331.png": "819ec1cfe5a4dcf99c49b57dddccb4fe84d1b8bf7981d9e91e0527b9da544413",
+    "unity/Assets/Official/Combat/StatusGraphPortraits/G_3331.png.meta": "616efd3a5a39e0d8f96d4e7c643eb964ba51d602160e394e98da21bacf581527",
+    "unity/Assets/Official/Combat/StatusGraphPortraits/G_3665.png": "27fac51ee89a9e2e85f2e8f30aff9e1d689ecf2ff3904623f553040feb688801",
+    "unity/Assets/Official/Combat/StatusGraphPortraits/G_3665.png.meta": "40e0c27e535284f3871e5e2976ad06d24e2f9e87bf42f4f745c6a5be4627ed98",
+    "unity/Assets/Official/Combat/StatusGraphPortraits/G_3181.sprite.asset": "953fc382213396837ab85f11079e7903981b71fcff80e8ea19ff421067bff354",
+    "unity/Assets/Official/Combat/StatusGraphPortraits/G_3181.sprite.asset.meta": "4ab7352a5bcadc328777bc554017aefd00e4947ce683b563848a5b80fd98faca",
+    "assets/reference/current-existing-sprites-source-manifest.json": "646fcdb66f15f97e74c2efa35a384ba5856b055dd5672fd2674541646a8ee137",
+    "unity/Assets/Official/Combat/StatusGraphPortraits/G_3182.sprite.asset": "be2fc08a3610f18fb30feafb26dc7dbf3671e99f530676a2b5e658b8ed10c948",
+    "unity/Assets/Official/Combat/StatusGraphPortraits/G_3182.sprite.asset.meta": "543d279cb500e5363362277fdc4061966bb312d4bc407f89d58b2780ff0ec179",
+    "unity/Assets/Official/Combat/StatusGraphPortraits/G_3183.sprite.asset": "da291fdfaacbbd06ffeff45e167c9308bd54fb1474b7216595147c6afcf0d0ab",
+    "unity/Assets/Official/Combat/StatusGraphPortraits/G_3183.sprite.asset.meta": "b055be53ba7c840b4f56dbdd4a5cd2aa181953267ede83229c9f9d647d255a6c",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/bind_current_battle_portrait_catalogs.py": "9f40ab47ecc372ed9e0f7a7a7b1dff83b14bc9e8d417af91b630c8f72870e032",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4",
+    "scripts/bind_current_existing_font_copies.py": "538c92e791a574b28efa4846f2a8d0c2073943416547ba6d80b096cbb899fd29",
+    "scripts/bind_current_pointer_adapter_catalogs.py": "61e14c9cc1767490bd35474697697ef5dbabe66fae76d66561c3faa72dc6997d"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Combat/EmbeddedSourceMonsterPortraitCatalog.asset",
+      "sha256": "ddf2a026097aebef566980dfdc3f91bb48709e45168a6c2d39ba400ccbeca57c",
+      "meta_sha256": "36fb98d4ed787cadcbab249e4618ac0c0599ec6c8e062bec552ff67900bab2cc",
+      "historical": [
+        {
+          "receipt": "assets/reference/battle-animation/embedded-source-actors-source-manifest.json",
+          "pointer": "/portrait/outputs/unity~1Assets~1Game~1Resources~1Combat~1EmbeddedSourceMonsterPortraitCatalog.asset",
+          "manifest": "884_156692",
+          "sha256": "ddf2a026097aebef566980dfdc3f91bb48709e45168a6c2d39ba400ccbeca57c",
+          "meta_sha256": null
+        }
+      ],
+      "script": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleMonsterPortraitCatalog.cs",
+      "bindings": [
+        {
+          "icon_id": 3620,
+          "path": "unity/Assets/Official/Combat/EmbeddedSourcePortraits/G_3620.png",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Monster/Map4Countries_NoAtlas/G_3620.png",
+          "official_guid": "16a76593cd4be634494327afd007974e",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_monster_map4countries_noatlas.bundle",
+            "bundle_hash": "0479892d6d89bf17fd2e592af3f03a49",
+            "path_id": "4556392354998269576",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/0479892d6d89bf17fd2e592af3f03a49.bundle",
+            "raw_size": 993057,
+            "raw_sha256": "b07fe5bd436a230d6c31f8a88a07e6f3cd3cbcee95ebf1aee56cbd763020c10e"
+          },
+          "object_sha256": "c60651d0e948d5c6745b38cae8be64f9c983461898a22ba864fd73c9a65b95d9"
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Combat/OfficialBattlePetPortraitCatalog.asset",
+      "sha256": "1b3b3c17be4a45bf2a054e880c3c141f65f89de8839a04a1ee9e2045a43a8e4f",
+      "meta_sha256": "1fcb242a1ff4f49fe27ba7ee029b24c3dc4a3ec6872dc102cf32a42fd2b92e28",
+      "historical": [
+        {
+          "receipt": "assets/reference/battle-hud/pet-portraits-source-manifest.json",
+          "pointer": "/outputs/77",
+          "manifest": "884_156692",
+          "sha256": "1b3b3c17be4a45bf2a054e880c3c141f65f89de8839a04a1ee9e2045a43a8e4f",
+          "meta_sha256": null
+        }
+      ],
+      "script": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleMonsterPortraitCatalog.cs",
+      "bindings": [
+        {
+          "icon_id": 9301,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9301.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9301.png",
+          "official_guid": "c5eed6de3a1611d46a4d80912eb3e378",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "-3261411678822892394",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "50c22747121a44fdbe9bc3300f6691fe92884e767ee8f745c35bbf0be99ece30"
+        },
+        {
+          "icon_id": 9302,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9302.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9302.png",
+          "official_guid": "b37b0a7cbe8872b428bf4a8fd39ec2f1",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "-2015782167287707581",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "23f4f17eb710b5f53714e8261aca9b693902a29b06e30402864873d3e87dc7d9"
+        },
+        {
+          "icon_id": 9303,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9303.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9303.png",
+          "official_guid": "002674e5548a8d649ac81bf47d29d585",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "-7416980739266697701",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "7e37440d5087c64270333693c83597efab06e2db4cc65a227151552b0dd7fdbd"
+        },
+        {
+          "icon_id": 9304,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9304.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9304.png",
+          "official_guid": "07ec6f94b28e6d44491024ec0f431f71",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "6373160156472022197",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "cd1e86ec9dd9ece62dd34c861e02fe151d4be8c0fb658aba411e81d2c54c7fb1"
+        },
+        {
+          "icon_id": 9305,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9305.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9305.png",
+          "official_guid": "9c4b211ae4ff02e498eb3f5949be834d",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "3162047491935658045",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "90c7cfcfede747a298bfc989fef08a888048bb067105aba796794c8d9275f176"
+        },
+        {
+          "icon_id": 9306,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9306.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9306.png",
+          "official_guid": "0db3179dbd38f04479e0e96cf37a8afe",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "7701609435086003080",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "2171450c0019844f4ac3ca27e4c586efc83656ce8f7d16dd91ae3dd4362c89c4"
+        },
+        {
+          "icon_id": 9307,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9307.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9307.png",
+          "official_guid": "863ed974ad259584b87e34d362824fc4",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "1869657847508776897",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "d77b82f69b050c63e9585cbc8368e3a8ed59d9adaba75087876e892e5280066d"
+        },
+        {
+          "icon_id": 9308,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9308.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9308.png",
+          "official_guid": "e02174eb387a66048bd2336dfd3e065a",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "8542356755817828047",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "7b79108325df2c585cd7a0c3e0727b0ab607973835cb7d8b297fe241e4bce05a"
+        },
+        {
+          "icon_id": 9309,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9309.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9309.png",
+          "official_guid": "de538e6f26abf6046b19a773415fa390",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "-4919663384193847726",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "838e4f72293e9508570f49bb47152b95f1647f4e549d2a90c8027139bc77e312"
+        },
+        {
+          "icon_id": 9310,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9310.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9310.png",
+          "official_guid": "08ea436777c6c2d4496034f5d50b46c0",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "2693607174357496895",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "97ca0e4b7039cbadf9dd8297bb4f36d7813389f641bdaa42a7787d0e99813d34"
+        },
+        {
+          "icon_id": 9311,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9311.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9311.png",
+          "official_guid": "eb3f4070fba50c145a83c5dad1357f95",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "6559719266609691212",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "9d5c8df8acbd9984a23ae261cc5875c6df9594b9963f409dc40bd6c1f5b01d9e"
+        },
+        {
+          "icon_id": 9312,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9312.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9312.png",
+          "official_guid": "3d31955cfc476444090ffdf773c5a13e",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "4004283268322116717",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "77b21ed78177447ee0e43f5e93a2fd2157b5eb541ecd21feac26a4d27b1aa5db"
+        },
+        {
+          "icon_id": 9314,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9314.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9314.png",
+          "official_guid": "2e611e40e0458974393df00b65558c44",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "-6487944144826177280",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "7a99d6fd36c2c4a4df2294f4e02b758ec2a07f00468f9c02c3b0cde2e780cfba"
+        },
+        {
+          "icon_id": 9315,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9315.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9315.png",
+          "official_guid": "e2dabb5757f751e4c8d6bf6725104d0b",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "-6439304490096196513",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "b8d93a60e343d7c4f7cc2314ae38487e1e701556ef8f1a548affbd52c31d8122"
+        },
+        {
+          "icon_id": 9316,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9316.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9316.png",
+          "official_guid": "b41900912624f6945a2331617a7afc49",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "-7801133510789019276",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "0a92d3e7247c6c6a98343523511cb6dd79d83af8b0cdbfc10a33685a2c2c8134"
+        },
+        {
+          "icon_id": 9317,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9317.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9317.png",
+          "official_guid": "b80ba72a0ac348c44ba3a611c4266a83",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "-6742745883306968958",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "7903b3fe4861f90fa39aeb73cd7fb2a91988cbddd304299ee7f9b6c7ad4939db"
+        },
+        {
+          "icon_id": 9318,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9318.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9318.png",
+          "official_guid": "5818d33c1ca9a67409578854ca56870d",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "-8031183443314787528",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "3caffe5fe9c67b2ba54e4d1a53ad0b4877bfa705968fc7514185510bb9b51de5"
+        },
+        {
+          "icon_id": 9320,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9320.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9320.png",
+          "official_guid": "4265ebc00544e174ebb6b05127e9ef98",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "-6037512813016768369",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "fd92918cde477d9127a394085d9f9c88068c2670c8669e7852597c92bb9ac215"
+        },
+        {
+          "icon_id": 9322,
+          "path": "unity/Assets/Official/Combat/PetPortraits/G_9322.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Pet/G_9322.png",
+          "official_guid": "38a2ce3867cdf18409ecd145c43d9d20",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_pet.bundle",
+            "bundle_hash": "27ab360cc0ce30ecd2745a35d04efe69",
+            "path_id": "-7940630736312287175",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/27ab360cc0ce30ecd2745a35d04efe69.bundle",
+            "raw_size": 120733,
+            "raw_sha256": "5f1c0a9d74758a4eb09cd5428be864c27dd1b75a44b1398dacecd5d7ca03aaa3"
+          },
+          "object_sha256": "5643c1b0587f4c0e6ab80a78f65db4d74ccfe19d3737edc62cefec8c8efa067e"
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Combat/StatusGraphMonsterPortraitCatalog.asset",
+      "sha256": "98bb0e75723993fa79c3ea55bb675409d68103cf975ba884fc6cc80a7caa8b81",
+      "meta_sha256": "6f44254e68156e5161db3b8308bb927bca67257d06e30373df41918a62c6703f",
+      "historical": [
+        {
+          "receipt": "assets/reference/battle-hud/status-graph-portraits-source-manifest.json",
+          "pointer": "/outputs/unity~1Assets~1Game~1Resources~1Combat~1StatusGraphMonsterPortraitCatalog.asset",
+          "manifest": "884_156692",
+          "sha256": "98bb0e75723993fa79c3ea55bb675409d68103cf975ba884fc6cc80a7caa8b81",
+          "meta_sha256": null
+        },
+        {
+          "receipt": "assets/reference/battle-hud/status-graph-portraits-source-manifest.json",
+          "pointer": "/portraits/3331/outputs/unity~1Assets~1Game~1Resources~1Combat~1StatusGraphMonsterPortraitCatalog.asset",
+          "manifest": "884_156692",
+          "sha256": "98bb0e75723993fa79c3ea55bb675409d68103cf975ba884fc6cc80a7caa8b81",
+          "meta_sha256": null
+        },
+        {
+          "receipt": "assets/reference/battle-hud/status-graph-portraits-source-manifest.json",
+          "pointer": "/portraits/3665/outputs/unity~1Assets~1Game~1Resources~1Combat~1StatusGraphMonsterPortraitCatalog.asset",
+          "manifest": "884_156692",
+          "sha256": "98bb0e75723993fa79c3ea55bb675409d68103cf975ba884fc6cc80a7caa8b81",
+          "meta_sha256": null
+        },
+        {
+          "receipt": "assets/reference/battle-hud/status-graph-portraits-source-manifest.json",
+          "pointer": "/portraits/3181/outputs/unity~1Assets~1Game~1Resources~1Combat~1StatusGraphMonsterPortraitCatalog.asset",
+          "manifest": "884_156692",
+          "sha256": "98bb0e75723993fa79c3ea55bb675409d68103cf975ba884fc6cc80a7caa8b81",
+          "meta_sha256": null
+        },
+        {
+          "receipt": "assets/reference/battle-hud/status-graph-portraits-source-manifest.json",
+          "pointer": "/portraits/3182/outputs/unity~1Assets~1Game~1Resources~1Combat~1StatusGraphMonsterPortraitCatalog.asset",
+          "manifest": "884_156692",
+          "sha256": "98bb0e75723993fa79c3ea55bb675409d68103cf975ba884fc6cc80a7caa8b81",
+          "meta_sha256": null
+        },
+        {
+          "receipt": "assets/reference/battle-hud/status-graph-portraits-source-manifest.json",
+          "pointer": "/portraits/3183/outputs/unity~1Assets~1Game~1Resources~1Combat~1StatusGraphMonsterPortraitCatalog.asset",
+          "manifest": "884_156692",
+          "sha256": "98bb0e75723993fa79c3ea55bb675409d68103cf975ba884fc6cc80a7caa8b81",
+          "meta_sha256": null
+        }
+      ],
+      "script": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleMonsterPortraitCatalog.cs",
+      "bindings": [
+        {
+          "icon_id": 3331,
+          "path": "unity/Assets/Official/Combat/StatusGraphPortraits/G_3331.png",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Monster/Map19_NoAtlas/G_3331.png",
+          "official_guid": "cf9912143f4ee704b9e04374ff63c9fc",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_monster_map19_noatlas.bundle",
+            "bundle_hash": "57dc0fd80bbfb62f7e68f6ee714fbc81",
+            "path_id": "-9005260263911061004",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/57dc0fd80bbfb62f7e68f6ee714fbc81.bundle",
+            "raw_size": 287114,
+            "raw_sha256": "fb53d43a1ad3ef1e6c780b4da68f1006e6c76f369adc2616cf8834586b4b4563"
+          },
+          "object_sha256": "1cde1c6f7f5f7611b1a19716d88e16cba27b8f3cb6b20585b3ba532688b9c0d3"
+        },
+        {
+          "icon_id": 3665,
+          "path": "unity/Assets/Official/Combat/StatusGraphPortraits/G_3665.png",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Monster/Map23_NoAtlas/G_3665.png",
+          "official_guid": "dfaacb5f5c6d0f0438a9a2f26d722dc8",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_monster_map23_noatlas.bundle",
+            "bundle_hash": "9310dd642f0bef8912da0b2f3035aeda",
+            "path_id": "-808804977780015873",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/9310dd642f0bef8912da0b2f3035aeda.bundle",
+            "raw_size": 256052,
+            "raw_sha256": "5f255ad416f01a1e4357ec92251b8065159b59328c294a71ef0bd3892a722bda"
+          },
+          "object_sha256": "81fd04bbde8a212fb661a668619d91829fdb3899a78a29f0910ac1a630fd9af3"
+        },
+        {
+          "icon_id": 3181,
+          "path": "unity/Assets/Official/Combat/StatusGraphPortraits/G_3181.sprite.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Monster/Summon_NoAtlas/G_3181.png",
+          "official_guid": "8b22f5ea83c382644bce99dff3f05074",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_monster_summon_noatlas.bundle",
+            "bundle_hash": "3bc3ae15b8bbd64aabe4aa30f44a776b",
+            "path_id": "5707672618260879438",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3bc3ae15b8bbd64aabe4aa30f44a776b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 364113,
+            "bundle_sha256": "f76e92f9543ae75325024a3d4c3ea30a590c4a7fa5285409e38978cc777510ba"
+          },
+          "object_sha256": "bf33ca7813cf5d1ff350d412e5963a0cab079e5a99713c3827dd27a636d515c9"
+        },
+        {
+          "icon_id": 3182,
+          "path": "unity/Assets/Official/Combat/StatusGraphPortraits/G_3182.sprite.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Monster/Summon_NoAtlas/G_3182.png",
+          "official_guid": "f6e2a5a701b6b444f8af65f78c9414cf",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_monster_summon_noatlas.bundle",
+            "bundle_hash": "3bc3ae15b8bbd64aabe4aa30f44a776b",
+            "path_id": "1233869660698027690",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3bc3ae15b8bbd64aabe4aa30f44a776b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 364113,
+            "bundle_sha256": "f76e92f9543ae75325024a3d4c3ea30a590c4a7fa5285409e38978cc777510ba"
+          },
+          "object_sha256": "9921ef74b629fb519c4dbf43dacedbf9fa25b48e23a8e6b989dd7253a3c693df"
+        },
+        {
+          "icon_id": 3183,
+          "path": "unity/Assets/Official/Combat/StatusGraphPortraits/G_3183.sprite.asset",
+          "address": "Assets/Image/ItemIcon/GameHeadIcon/Monster/Summon_NoAtlas/G_3183.png",
+          "official_guid": "f2d5182dcbcda13408464a32b53f9c42",
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_monster_summon_noatlas.bundle",
+            "bundle_hash": "3bc3ae15b8bbd64aabe4aa30f44a776b",
+            "path_id": "-1549013028116373237",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3bc3ae15b8bbd64aabe4aa30f44a776b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 364113,
+            "bundle_sha256": "f76e92f9543ae75325024a3d4c3ea30a590c4a7fa5285409e38978cc777510ba"
+          },
+          "object_sha256": "1d4b569a04d7064900fca53b41ca0ac6e5ec84cd2652e5ac13ff16d6f2313954"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "unity/Assets/Official/Combat/EmbeddedSourcePortraits/G_3620.png",
+      "sha256": "cbe5497df352cc1eafc5bfdf2799c5f78421b135a937ddabb4eec5c9d5c99249",
+      "meta_sha256": "70f9c25898fd564c761dc9770c06dc8bd2645fb497a37a78e44a6fa391e1d946",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/current-remaining-combat-png-inputs-source-manifest.json",
+        "pointer": "/outputs/0",
+        "manifest": "911_156995",
+        "sha256": "cbe5497df352cc1eafc5bfdf2799c5f78421b135a937ddabb4eec5c9d5c99249",
+        "meta_sha256": "70f9c25898fd564c761dc9770c06dc8bd2645fb497a37a78e44a6fa391e1d946"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9301.asset",
+      "sha256": "4554f56ac353cc58d182628646aa08fadc054665fc060ea729d28dc3bcb5e104",
+      "meta_sha256": "da09a22babee3e4e79a13e8cbb985b35ea9b14df2fc4cb84f63219c80c836490",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/92",
+        "manifest": "911_156995",
+        "sha256": "4554f56ac353cc58d182628646aa08fadc054665fc060ea729d28dc3bcb5e104",
+        "meta_sha256": "da09a22babee3e4e79a13e8cbb985b35ea9b14df2fc4cb84f63219c80c836490"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9302.asset",
+      "sha256": "9c14f4f3b073c9951170f791dd258748dfdf722c9f453dd3f5403dd30830dc7f",
+      "meta_sha256": "1f2b1caf04cfa0786704a5afe453235ccfef3501c36c068a4165b2f038952fb9",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/93",
+        "manifest": "911_156995",
+        "sha256": "9c14f4f3b073c9951170f791dd258748dfdf722c9f453dd3f5403dd30830dc7f",
+        "meta_sha256": "1f2b1caf04cfa0786704a5afe453235ccfef3501c36c068a4165b2f038952fb9"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9303.asset",
+      "sha256": "c7436463339a932e3cb41465e47e5b284db08a3a20c7346f7bd9572d103dcb06",
+      "meta_sha256": "198a87b760ea883e5adb1efc2d79bea572267af90d85c80ecd77ca1434f82325",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/86",
+        "manifest": "911_156995",
+        "sha256": "c7436463339a932e3cb41465e47e5b284db08a3a20c7346f7bd9572d103dcb06",
+        "meta_sha256": "198a87b760ea883e5adb1efc2d79bea572267af90d85c80ecd77ca1434f82325"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9304.asset",
+      "sha256": "695462b584924b00baebaec541a7af7e36f626ff16f77bb147b61920cb09665c",
+      "meta_sha256": "fa053334d38283a0680e9a98882a0a0860a655cccb37f7aca7f3cdc179a617f4",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/98",
+        "manifest": "911_156995",
+        "sha256": "695462b584924b00baebaec541a7af7e36f626ff16f77bb147b61920cb09665c",
+        "meta_sha256": "fa053334d38283a0680e9a98882a0a0860a655cccb37f7aca7f3cdc179a617f4"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9305.asset",
+      "sha256": "5a3c4f5b8402fa4311d40e3063fd4d0b1409690f282d13b3587e74bff7039359",
+      "meta_sha256": "a305b897cb2a68aa18d6bdca5b29d6faae06ab6373ec2785ba953f567e191461",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/96",
+        "manifest": "911_156995",
+        "sha256": "5a3c4f5b8402fa4311d40e3063fd4d0b1409690f282d13b3587e74bff7039359",
+        "meta_sha256": "a305b897cb2a68aa18d6bdca5b29d6faae06ab6373ec2785ba953f567e191461"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9306.asset",
+      "sha256": "a3a6c8b46fcf26b711adba28a8c1ca916fff0318994ea4d865cc2485e2b96987",
+      "meta_sha256": "d2b54090fbca242851cbd7b702639a0701ab32a19f5b4e19270198b63708e346",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/100",
+        "manifest": "911_156995",
+        "sha256": "a3a6c8b46fcf26b711adba28a8c1ca916fff0318994ea4d865cc2485e2b96987",
+        "meta_sha256": "d2b54090fbca242851cbd7b702639a0701ab32a19f5b4e19270198b63708e346"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9307.asset",
+      "sha256": "516cb5a32186533316fc185d46e54a9b12c9ff10cbcfe931aa5c2b0343f81bcb",
+      "meta_sha256": "d57cb9133300999da06645db235fe99e6916a52265026f50f661a7eb945c0881",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/94",
+        "manifest": "911_156995",
+        "sha256": "516cb5a32186533316fc185d46e54a9b12c9ff10cbcfe931aa5c2b0343f81bcb",
+        "meta_sha256": "d57cb9133300999da06645db235fe99e6916a52265026f50f661a7eb945c0881"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9308.asset",
+      "sha256": "d9e2d42dd0abec9db17354602d4edcfa092d6ea2597b02f402ba17ad106f1201",
+      "meta_sha256": "765f67c079f96d3ac77a66c13a1d11691c46a83c5101dbfcffa1132aa163fc5e",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/101",
+        "manifest": "911_156995",
+        "sha256": "d9e2d42dd0abec9db17354602d4edcfa092d6ea2597b02f402ba17ad106f1201",
+        "meta_sha256": "765f67c079f96d3ac77a66c13a1d11691c46a83c5101dbfcffa1132aa163fc5e"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9309.asset",
+      "sha256": "45989fc0be41cad823fb38eed990892963cbbfc37df3e4ce73d50b50bd34302b",
+      "meta_sha256": "c88778756fa0b3bdc2d8de802db34d5841805d5bc168c328b2b82896f153241e",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/91",
+        "manifest": "911_156995",
+        "sha256": "45989fc0be41cad823fb38eed990892963cbbfc37df3e4ce73d50b50bd34302b",
+        "meta_sha256": "c88778756fa0b3bdc2d8de802db34d5841805d5bc168c328b2b82896f153241e"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9310.asset",
+      "sha256": "975a7b4267856a1e6ac3e67f749fd0e6a08bdfb463993a15bc5c6fef12dd8f72",
+      "meta_sha256": "1a12e4a85057457329788d7eb815e284de60dc120866a876c6fe9be9c005f7c6",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/95",
+        "manifest": "911_156995",
+        "sha256": "975a7b4267856a1e6ac3e67f749fd0e6a08bdfb463993a15bc5c6fef12dd8f72",
+        "meta_sha256": "1a12e4a85057457329788d7eb815e284de60dc120866a876c6fe9be9c005f7c6"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9311.asset",
+      "sha256": "aec772ef23c86a4c2fc9bc9c0baeb95b6571545299513fdf1242f560286df23c",
+      "meta_sha256": "b32bff5be452418e6f5d51b263ba5afd721b4279c57d7fe968d30041aecff2dc",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/99",
+        "manifest": "911_156995",
+        "sha256": "aec772ef23c86a4c2fc9bc9c0baeb95b6571545299513fdf1242f560286df23c",
+        "meta_sha256": "b32bff5be452418e6f5d51b263ba5afd721b4279c57d7fe968d30041aecff2dc"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9312.asset",
+      "sha256": "d5a1973e9b8876516737b4d818e344ce1bd1069d50c74ec93481c5aad9b6c17b",
+      "meta_sha256": "0fecbbfa99d34fd9e3a6b97bcba380b162a7fc666679ddce605f2e18773dae32",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/97",
+        "manifest": "911_156995",
+        "sha256": "d5a1973e9b8876516737b4d818e344ce1bd1069d50c74ec93481c5aad9b6c17b",
+        "meta_sha256": "0fecbbfa99d34fd9e3a6b97bcba380b162a7fc666679ddce605f2e18773dae32"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9314.asset",
+      "sha256": "3c03005f168cbe4e6716990e00ec282da3234374ad67185b0e73ac4356447f26",
+      "meta_sha256": "8c548bde4f809a49f350180b1bef9076eddcff178d70a6adb5a9dfb9ce0a23eb",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/88",
+        "manifest": "911_156995",
+        "sha256": "3c03005f168cbe4e6716990e00ec282da3234374ad67185b0e73ac4356447f26",
+        "meta_sha256": "8c548bde4f809a49f350180b1bef9076eddcff178d70a6adb5a9dfb9ce0a23eb"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9315.asset",
+      "sha256": "9f37623b3a6cf1de9bf44abd799ed8ccd17f3b7515812ea6989f3c5f7c13a462",
+      "meta_sha256": "fee0ba09fa3283eb41a781fcf6a51b4c60336fd9bfad6cac60b0110474bec43d",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/89",
+        "manifest": "911_156995",
+        "sha256": "9f37623b3a6cf1de9bf44abd799ed8ccd17f3b7515812ea6989f3c5f7c13a462",
+        "meta_sha256": "fee0ba09fa3283eb41a781fcf6a51b4c60336fd9bfad6cac60b0110474bec43d"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9316.asset",
+      "sha256": "4d49228ade478d8de2fc94e5d2db1747b4a03c1793bb30f57c58dc0f3baf51a8",
+      "meta_sha256": "c38b916117f129644ae97d247dd861f8816f5ad55716b49b8229c0fbabaf2826",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/85",
+        "manifest": "911_156995",
+        "sha256": "4d49228ade478d8de2fc94e5d2db1747b4a03c1793bb30f57c58dc0f3baf51a8",
+        "meta_sha256": "c38b916117f129644ae97d247dd861f8816f5ad55716b49b8229c0fbabaf2826"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9317.asset",
+      "sha256": "b0a2b9d1118ab04532db9aea8b47c856e540fe74ad28bb472b34a9da503db416",
+      "meta_sha256": "102a079a20a1f5bf068b1405ccb61dffa62fde511da8243fa4f8d0f2b9e7dd5c",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/87",
+        "manifest": "911_156995",
+        "sha256": "b0a2b9d1118ab04532db9aea8b47c856e540fe74ad28bb472b34a9da503db416",
+        "meta_sha256": "102a079a20a1f5bf068b1405ccb61dffa62fde511da8243fa4f8d0f2b9e7dd5c"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9318.asset",
+      "sha256": "0c2cc63157f6f8fdd4d086988aa11080fae3faffe64ac595529e9336f2d36378",
+      "meta_sha256": "ca55e95cf12d68efa8218f4426b05cde02bc376db06fc1366cf8638569be5225",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/83",
+        "manifest": "911_156995",
+        "sha256": "0c2cc63157f6f8fdd4d086988aa11080fae3faffe64ac595529e9336f2d36378",
+        "meta_sha256": "ca55e95cf12d68efa8218f4426b05cde02bc376db06fc1366cf8638569be5225"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9320.asset",
+      "sha256": "95c791a29131e5428a4ab79e32ad0088887eefb89bb6e0db441083e40cb2601b",
+      "meta_sha256": "62d12a0045a885209932953075522e6bcf80da98d07fc87779e6c7ff58e8ee97",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/90",
+        "manifest": "911_156995",
+        "sha256": "95c791a29131e5428a4ab79e32ad0088887eefb89bb6e0db441083e40cb2601b",
+        "meta_sha256": "62d12a0045a885209932953075522e6bcf80da98d07fc87779e6c7ff58e8ee97"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/PetPortraits/G_9322.asset",
+      "sha256": "6ecf6c6ecd2bf6cc08ba1dc4a78cd49c67bd25274b7bfa31150c42676e2ff3fb",
+      "meta_sha256": "37f682077eb9a9570908e011fddf8be8dde693ab0b42d94fa936ecbb1d2e8801",
+      "proof": {
+        "receipt": "assets/reference/current-png-texture-references-source-manifest.json",
+        "pointer": "/sprites/84",
+        "manifest": "911_156995",
+        "sha256": "6ecf6c6ecd2bf6cc08ba1dc4a78cd49c67bd25274b7bfa31150c42676e2ff3fb",
+        "meta_sha256": "37f682077eb9a9570908e011fddf8be8dde693ab0b42d94fa936ecbb1d2e8801"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StatusGraphPortraits/G_3331.png",
+      "sha256": "819ec1cfe5a4dcf99c49b57dddccb4fe84d1b8bf7981d9e91e0527b9da544413",
+      "meta_sha256": "616efd3a5a39e0d8f96d4e7c643eb964ba51d602160e394e98da21bacf581527",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/current-remaining-combat-png-inputs-source-manifest.json",
+        "pointer": "/outputs/1",
+        "manifest": "911_156995",
+        "sha256": "819ec1cfe5a4dcf99c49b57dddccb4fe84d1b8bf7981d9e91e0527b9da544413",
+        "meta_sha256": "616efd3a5a39e0d8f96d4e7c643eb964ba51d602160e394e98da21bacf581527"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StatusGraphPortraits/G_3665.png",
+      "sha256": "27fac51ee89a9e2e85f2e8f30aff9e1d689ecf2ff3904623f553040feb688801",
+      "meta_sha256": "40e0c27e535284f3871e5e2976ad06d24e2f9e87bf42f4f745c6a5be4627ed98",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/current-remaining-combat-png-inputs-source-manifest.json",
+        "pointer": "/outputs/2",
+        "manifest": "911_156995",
+        "sha256": "27fac51ee89a9e2e85f2e8f30aff9e1d689ecf2ff3904623f553040feb688801",
+        "meta_sha256": "40e0c27e535284f3871e5e2976ad06d24e2f9e87bf42f4f745c6a5be4627ed98"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StatusGraphPortraits/G_3181.sprite.asset",
+      "sha256": "953fc382213396837ab85f11079e7903981b71fcff80e8ea19ff421067bff354",
+      "meta_sha256": "4ab7352a5bcadc328777bc554017aefd00e4947ce683b563848a5b80fd98faca",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/sprites/376",
+        "manifest": "911_156995",
+        "sha256": "953fc382213396837ab85f11079e7903981b71fcff80e8ea19ff421067bff354",
+        "meta_sha256": "4ab7352a5bcadc328777bc554017aefd00e4947ce683b563848a5b80fd98faca"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StatusGraphPortraits/G_3182.sprite.asset",
+      "sha256": "be2fc08a3610f18fb30feafb26dc7dbf3671e99f530676a2b5e658b8ed10c948",
+      "meta_sha256": "543d279cb500e5363362277fdc4061966bb312d4bc407f89d58b2780ff0ec179",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/sprites/375",
+        "manifest": "911_156995",
+        "sha256": "be2fc08a3610f18fb30feafb26dc7dbf3671e99f530676a2b5e658b8ed10c948",
+        "meta_sha256": "543d279cb500e5363362277fdc4061966bb312d4bc407f89d58b2780ff0ec179"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StatusGraphPortraits/G_3183.sprite.asset",
+      "sha256": "da291fdfaacbbd06ffeff45e167c9308bd54fb1474b7216595147c6afcf0d0ab",
+      "meta_sha256": "b055be53ba7c840b4f56dbdd4a5cd2aa181953267ede83229c9f9d647d255a6c",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/sprites/374",
+        "manifest": "911_156995",
+        "sha256": "da291fdfaacbbd06ffeff45e167c9308bd54fb1474b7216595147c6afcf0d0ab",
+        "meta_sha256": "b055be53ba7c840b4f56dbdd4a5cd2aa181953267ede83229c9f9d647d255a6c"
+      }
+    }
+  ],
+  "format_changed": false,
+  "operation": "Bind only installed embedded-source monster, battle-pet and status-graph portrait catalogs. Match each existing icon ID to the current official Monster/Pet image address, native Sprite and complete installed Sprite/PNG output proof. Follow the explicit PNG texture-reference correction to its authenticated native source record. Preserve ID order, existing bytes, GUIDs and importer types. No new portraits, unused conversion or same-format runtime validation."
+}

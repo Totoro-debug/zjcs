@@ -38,6 +38,8 @@
 
 已安装怪物的动画应用控制器按[当前控制器来源](../../assets/reference/battle-animation/current-monster-animation-controller-bindings-source-manifest.json)维护，保留原有实体范围、层级地址及配置格式。
 
+[既有战斗头像目录](../../assets/reference/battle-hud/current-battle-portrait-catalogs-source-manifest.json)将已接入的幻兽与怪物头像编号逐项对应当前官方图片地址、实际精灵及完整输出凭据；PNG 纹理引用修正沿原始精灵来源追溯。目录顺序、图片、资源标识及导入设置保持原样，不扩展未使用头像。
+
 已用怪物的动画状态顺序及实际片段引用按[当前状态图来源](../../assets/reference/battle-animation/current-monster-animator-bindings-source-manifest.json)维护，动画资源本身继续分别核验。
 
 状态图已引用的原生怪物动画片段按[当前片段来源](../../assets/reference/battle-animation/current-monster-animation-clips-source-manifest.json)核对；原始对象字节相同且无对象引用时保留既有载荷与资源标识。
