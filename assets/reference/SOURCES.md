@@ -486,3 +486,7 @@
 [伙伴详情既有演出素材目录](current-partner-detail-presentation-catalog-source-manifest.json)沿历史地址和当前官方 GUID 关联已安装的立绘、背景、冒险图标、设置及地区配置，保留用户确认的同角色图片替代。依赖和所选文案均对应当前来源时保留原目录载荷；所属界面及业务规则分别维护来源。
 
 [伙伴既有输入对话框](current-partner-input-dialog-prefab-source-manifest.json)完整迁移当前原生布局、分隔线及组件结构，沿用既有节点与加载身份，实际依赖复用已安装的当前精灵。对象引用沿 Unity 原生内联格式序列化；结构变化通过隔离 Unity 导入、实际输入显示、提交、重置、取消、重新打开及渲染检查后安装。字体缓存只在隔离验证工程中生成，不覆盖用户缓存。
+
+[伙伴输入窗口的既有目录](current-partner-prompt-catalog-source-manifest.json)逐项关联当前输入对话框、遮罩及文案；目录只包含资源引用，保留原有字段、载荷及加载身份。原生预制体的结构验证沿所属凭据维护。
+
+[主城既有屏幕框架](current-home-screen-frame-source-manifest.json)按当前 MainCanvas 重新投影已安装的屏幕、安全区和边框节点，完整比较组件字段及有序引用；等价精灵别名沿实际原生对象与当前载荷对应。投影相同时保留原文件、GUID 和本地对象编号，不转换未安装的功能子树。
