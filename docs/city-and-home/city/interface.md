@@ -16,7 +16,7 @@
 
 底栏角色和家园提示的既有图地址与节点按[当前来源](../../../assets/reference/current-home-bottom-tip-addresses-source-manifest.json)绑定已验证的提示图快照；底栏目录按[当前来源](../../../assets/reference/current-home-bottom-catalog-source-manifest.json)绑定窗口、文案、图标及音频。
 
-既有数量按钮子树按[当前完整字段与引用](../../../assets/reference/current-reindexed-control-subtrees-source-manifest.json)维护，沿用原载荷和加载身份；数量滑条的新增字段独立迁移。
+既有数量按钮子树按[当前完整字段与引用](../../../assets/reference/current-reindexed-control-subtrees-source-manifest.json)维护，沿用原载荷和加载身份。[数量滑条](../../../assets/reference/current-home-count-slider-source-manifest.json)同步当前原生文本格式字段并复用共用控制器；加减、拖动、边界、长按加速与取消以及释放已经实际验证，完整购买窗口与事务分别核验。
 
 货币窗口沿用[当前官方购买配置](../../../assets/reference/home-currency-current-rules-source-manifest.json)中的既有物品范围；新版复合条件由共用家园条件模块求值，罗拉及既有部分材料快捷购买同时检查地图 11 解锁与等级 10。新增且原窗口未使用的购买条目不随资源更新导入。 [货币兑换窗口](../../../assets/reference/current-currency-exchange-prefab-source-manifest.json)同步当前原生组件和数量文本格式。
 
