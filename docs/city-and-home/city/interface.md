@@ -22,6 +22,8 @@
 
 [快捷购买窗口](../../../assets/reference/current-home-quick-buy-window-source-manifest.json)同步当前普通／强化选项及原生层级，复用共用数量控制器，只补齐选项实际依赖的物品与图像。CN 购买组中，星之愿与星愿之瓶共用日计数：当日购买星之愿 500 次后解锁强化选项，两者合计每日限购 900 次；解锁状态跨日保留，计数按[共用刷新约定](../../common/refresh-time.md)更新。费用、奖励、计数及解锁状态原子保存，祈愿入口复用同一购买事务。
 
+[顶栏与货币窗口的既有资源目录](../../../assets/reference/current-home-currency-catalogs-source-manifest.json)沿当前完整依赖凭据核对货币类型、物品编号及音效事件，保持原有加载标识、字段和引用。
+
 货币及任务奖励的[既有图片目录](../../../assets/reference/current-home-reward-currency-image-catalogs-source-manifest.json)已关联当前官方路径、地址及载荷来源，保留原条目、资源引用和序列化格式。
 
 活动、首充入口及菜单配置的[本地引用目录](../../../assets/reference/current-reference-only-catalogs-source-manifest.json)已关联各自当前预制体、文案、提示图和配置载荷，保持原字段与 GUID；目录来源不代表入口完整交互完成。
