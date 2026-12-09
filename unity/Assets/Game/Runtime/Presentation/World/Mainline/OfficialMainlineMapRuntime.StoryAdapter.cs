@@ -323,9 +323,11 @@ namespace Zjcs.Presentation.World
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "SetFreeCameraForcePosXNode":
-                case "EntityPlayableSupporterViewNode":
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
+                case "EntityPlayableSupporterViewNode":
+                    RunStoryEntityPlayableSupporter(graph, node);
+                    return StoryTransition<Map10RuntimeStory>.Next(StoryNext(node, "Exit"));
                 case "CameraMoveNode":
                     StoryCameraMoveFields cameraMove = JsonUtility.FromJson<StoryCameraMoveFields>(node.sourceJson);
                     Vector2 cameraMoveTarget = cameraMove == null

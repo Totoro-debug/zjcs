@@ -1,0 +1,28 @@
+{
+  "manifest": "911_156995",
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/EntityPlayableSupporterViewNode.cs",
+      "sha256": "5b2c0eee7eb4a45830592dbb1d3c0ebd7cff1d6affd8ae7243be6d9d75b2b616"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/EEntityPlayableSupporterOptType.cs",
+      "sha256": "fc6cda4723555bb861a39bea94dd3e2d91e7273fe530fe1d4b6819eacc42ef2d"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/StoryUtils.cs",
+      "sha256": "5e1c8678cb3b6cc4103dd0809e66e66a5c489e1e5e8903f2e14d3300a7ea62eb"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryEntityPlayables.cs",
+      "sha256": "341cf6c737a3ea695ac21fb192792ad0ef13a88ea4621f6b2aee27a6d63c0aff"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryEntityPlayables.cs.meta",
+      "sha256": "d18da645a524eba0490287ab0ac3510251d3d6fbe14ddac63f22de43427a0bff"
+    }
+  ],
+  "adaptation": "Resolve graph list inputs against the shared map actor and ECViewDriver; retain list order, null handling, world-stage handler selection, and Start/Stop/Refresh execution order. Other handlers are not operated on. Full native guardian display integration is separate."
+}

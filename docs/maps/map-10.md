@@ -78,6 +78,8 @@ NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/of
 
 初始岛[当前原生地图根](../../assets/reference/official-map/current-island-map-root-source-manifest.json)按容器配置与实体索引选择，保留地图、地面、区域、可见性、点击层与云层层级，以及角色扩展中的灯光和提示图依赖，复用公共根视图。正式入口的完整共享实体、玩家视图与剧情调度仍待接入；根对象与 NPC 的独立运行不代表整岛流程完成。
 
+`DefeatStoneStatue` 的播放器操作节点按[当前节点来源](../../assets/reference/official-map/story-entity-playable-operation-source-manifest.json)读取原始实体列表及动态输入端口，调用共用关卡演出处理器；刷新严格先停止再启动，保留列表顺序和重复引用。实体实际显示对象须挂载原生视图驱动及播放器，不能以节点直接跳过代替；守护者完整显示及整条剧情仍待联合验证。
+
 ## 自定义实现
 
 公共状态及单机规则见[世界地图](world-map.md)。缺少可移植官方 shader 时按原纹理与材质参数恢复 Windows 表现，须实际核验，不将近似效果视为官方完全还原。
