@@ -64,6 +64,10 @@ def copy_modules(project, runtime, modules, selected, *, runtime_destination='As
             target = destination / source.relative_to(runtime)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
+    stage_implicit_inputs(project, runtime, selected)
+
+
+def stage_implicit_inputs(project, runtime, selected):
     # These assemblies load their local inputs at runtime; asmdef references
     # alone do not include the native plug-in or Resources configuration.
     inputs = []
@@ -73,6 +77,12 @@ def copy_modules(project, runtime, modules, selected, *, runtime_destination='As
         inputs.append('Assets/Game/Resources/Home/item-auto-increase.json')
         inputs.append('Assets/Game/Resources/Map14/world-alone-preparation.json')
         inputs.append('Assets/Game/Resources/Map16/world-alone-configuration.json')
+        inputs.append('Assets/Game/Resources/Treasure/treasure-task-data.json')
+        index = 'Assets/Game/Resources/Combat/passive-property-packs.json'
+        inputs.append(index)
+        for resource in json.loads((runtime.parents[2] / index).read_bytes())['resources']:
+            inputs.extend('Assets/Game/Resources/' + resource + suffix
+                          for suffix in ('.json', '-source-manifest.json'))
     for relative in inputs:
         for suffix in ('', '.meta'):
             source = runtime.parents[2] / (relative + suffix)
