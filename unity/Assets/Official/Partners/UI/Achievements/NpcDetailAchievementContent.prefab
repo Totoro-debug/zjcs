@@ -29,7 +29,6 @@ GameObject:
   m_Component:
   - component: {fileID: 224492360275775895}
   - component: {fileID: 111781398739873253}
-  - component: {fileID: 114776186361230188}
   m_Layer: 5
   m_Name: BgPanel1
   m_TagString: Untagged
@@ -4321,23 +4320,6 @@ Animation:
   m_PlayAutomatically: 1
   m_AnimatePhysics: 0
   m_CullingType: 0
---- !u!114 &114776186361230188
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1428560594236482}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08ab538cdef1e1c2c1f1347c87b334fc, type: 3}
-  m_Name: ''
-  m_EditorClassIdentifier: null
-  mOrder: 1
-  mElementOrder: {fileID: 0}
-  Graphic: {fileID: 114952820425014917}
-  ExpectMaterial: {fileID: 0}
-  AlignStencilToEven: 1
 --- !u!224 &224872280005145281
 RectTransform:
   serializedVersion: 2
@@ -4820,36 +4802,66 @@ MonoBehaviour:
   m_Name: ''
   m_EditorClassIdentifier: null
   m_Material: {fileID: 0}
-  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_Color:
+    r: 1.0
+    g: 1.0
+    b: 1.0
+    a: 1.0
   m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_RaycastPadding:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
   m_text: '{0}'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7cab2401d748a0ad264be5de8badd43f, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 39195c0204785accc1d498334fb64421, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b088a249154abaf4e9a07cad25d5aef4, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 08ba59cf78205b78fb2c9a69237994ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
-  m_fontColor32: {rgba: 4280427042}
-  m_fontColor: {r: 0.13333334028720856, g: 0.13333334028720856, b: 0.13333334028720856, a: 1.0}
+  m_fontColor32:
+    rgba: 4280427042
+  m_fontColor:
+    r: 0.13333334028720856
+    g: 0.13333334028720856
+    b: 0.13333334028720856
+    a: 1.0
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    topRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    topLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    topRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
-  m_faceColor: {rgba: 4294967295}
+  m_faceColor:
+    rgba: 4294967295
   m_fontSize: 36.0
   m_fontSizeBase: 36.0
   m_fontWeight: 400
@@ -4886,12 +4898,20 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_margin:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_maskOffset:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
 --- !u!224 &224295556591229100
 RectTransform:
   serializedVersion: 2
@@ -5352,37 +5372,67 @@ MonoBehaviour:
   m_Name: ''
   m_EditorClassIdentifier: null
   m_Material: {fileID: 0}
-  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_Color:
+    r: 1.0
+    g: 1.0
+    b: 1.0
+    a: 1.0
   m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_RaycastPadding:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
   m_text: '{0}/{1}'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7cab2401d748a0ad264be5de8badd43f, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 39195c0204785accc1d498334fb64421, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b088a249154abaf4e9a07cad25d5aef4, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 08ba59cf78205b78fb2c9a69237994ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
-  m_fontColor32: {rgba: 4284600267}
-  m_fontColor: {r: 0.7960785031318665, g: 0.8117647767066956, b: 0.3803921937942505, a: 1.0}
+  m_fontColor32:
+    rgba: 4284600267
+  m_fontColor:
+    r: 0.7960785031318665
+    g: 0.8117647767066956
+    b: 0.3803921937942505
+    a: 1.0
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    topRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    topLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    topRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
-  m_faceColor: {rgba: 4294967295}
-  m_fontSize: 37.849998474121094
+  m_faceColor:
+    rgba: 4294967295
+  m_fontSize: 40.0
   m_fontSizeBase: 40.0
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -5418,12 +5468,20 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_margin:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_maskOffset:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
 --- !u!224 &224123731024123413
 RectTransform:
   serializedVersion: 2
@@ -5681,36 +5739,66 @@ MonoBehaviour:
   m_Name: ''
   m_EditorClassIdentifier: null
   m_Material: {fileID: 0}
-  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_Color:
+    r: 1.0
+    g: 1.0
+    b: 1.0
+    a: 1.0
   m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_RaycastPadding:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Reivindicar
+  m_text: 领取
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7cab2401d748a0ad264be5de8badd43f, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 39195c0204785accc1d498334fb64421, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b088a249154abaf4e9a07cad25d5aef4, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 08ba59cf78205b78fb2c9a69237994ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
-  m_fontColor32: {rgba: 4280427042}
-  m_fontColor: {r: 0.13333334028720856, g: 0.13333334028720856, b: 0.13333334028720856, a: 1.0}
+  m_fontColor32:
+    rgba: 4280427042
+  m_fontColor:
+    r: 0.13333334028720856
+    g: 0.13333334028720856
+    b: 0.13333334028720856
+    a: 1.0
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    topRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    topLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    topRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
-  m_faceColor: {rgba: 4294967295}
+  m_faceColor:
+    rgba: 4294967295
   m_fontSize: 42.0
   m_fontSizeBase: 42.0
   m_fontWeight: 400
@@ -5747,12 +5835,20 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_margin:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_maskOffset:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
 --- !u!224 &224130321808741385
 RectTransform:
   serializedVersion: 2
@@ -8019,36 +8115,66 @@ MonoBehaviour:
   m_Name: ''
   m_EditorClassIdentifier: null
   m_Material: {fileID: 0}
-  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_Color:
+    r: 1.0
+    g: 1.0
+    b: 1.0
+    a: 1.0
   m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_RaycastPadding:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
   m_text: '{0}'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7cab2401d748a0ad264be5de8badd43f, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 39195c0204785accc1d498334fb64421, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b088a249154abaf4e9a07cad25d5aef4, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 08ba59cf78205b78fb2c9a69237994ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
-  m_fontColor32: {rgba: 4280427042}
-  m_fontColor: {r: 0.13333334028720856, g: 0.13333334028720856, b: 0.13333334028720856, a: 1.0}
+  m_fontColor32:
+    rgba: 4280427042
+  m_fontColor:
+    r: 0.13333334028720856
+    g: 0.13333334028720856
+    b: 0.13333334028720856
+    a: 1.0
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    topRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    topLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    topRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
-  m_faceColor: {rgba: 4294967295}
+  m_faceColor:
+    rgba: 4294967295
   m_fontSize: 36.0
   m_fontSizeBase: 36.0
   m_fontWeight: 400
@@ -8085,12 +8211,20 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_margin:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_maskOffset:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
 --- !u!224 &224075842138477381
 RectTransform:
   serializedVersion: 2
@@ -8551,37 +8685,67 @@ MonoBehaviour:
   m_Name: ''
   m_EditorClassIdentifier: null
   m_Material: {fileID: 0}
-  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_Color:
+    r: 1.0
+    g: 1.0
+    b: 1.0
+    a: 1.0
   m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_RaycastPadding:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
   m_text: '{0}/{1}'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7cab2401d748a0ad264be5de8badd43f, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 39195c0204785accc1d498334fb64421, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b088a249154abaf4e9a07cad25d5aef4, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 08ba59cf78205b78fb2c9a69237994ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
-  m_fontColor32: {rgba: 4284600267}
-  m_fontColor: {r: 0.7960785031318665, g: 0.8117647767066956, b: 0.3803921937942505, a: 1.0}
+  m_fontColor32:
+    rgba: 4284600267
+  m_fontColor:
+    r: 0.7960785031318665
+    g: 0.8117647767066956
+    b: 0.3803921937942505
+    a: 1.0
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    topRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    topLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    topRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
-  m_faceColor: {rgba: 4294967295}
-  m_fontSize: 37.849998474121094
+  m_faceColor:
+    rgba: 4294967295
+  m_fontSize: 40.0
   m_fontSizeBase: 40.0
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -8617,12 +8781,20 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_margin:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_maskOffset:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
 --- !u!224 &224276138624999653
 RectTransform:
   serializedVersion: 2
@@ -8880,36 +9052,66 @@ MonoBehaviour:
   m_Name: ''
   m_EditorClassIdentifier: null
   m_Material: {fileID: 0}
-  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_Color:
+    r: 1.0
+    g: 1.0
+    b: 1.0
+    a: 1.0
   m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_RaycastPadding:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Reivindicar
+  m_text: 领取
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7cab2401d748a0ad264be5de8badd43f, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 39195c0204785accc1d498334fb64421, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b088a249154abaf4e9a07cad25d5aef4, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 08ba59cf78205b78fb2c9a69237994ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
-  m_fontColor32: {rgba: 4280427042}
-  m_fontColor: {r: 0.13333334028720856, g: 0.13333334028720856, b: 0.13333334028720856, a: 1.0}
+  m_fontColor32:
+    rgba: 4280427042
+  m_fontColor:
+    r: 0.13333334028720856
+    g: 0.13333334028720856
+    b: 0.13333334028720856
+    a: 1.0
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    topRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    topLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    topRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
-  m_faceColor: {rgba: 4294967295}
+  m_faceColor:
+    rgba: 4294967295
   m_fontSize: 42.0
   m_fontSizeBase: 42.0
   m_fontWeight: 400
@@ -8946,12 +9148,20 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_margin:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_maskOffset:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
 --- !u!224 &224843013613663204
 RectTransform:
   serializedVersion: 2
@@ -11218,36 +11428,66 @@ MonoBehaviour:
   m_Name: ''
   m_EditorClassIdentifier: null
   m_Material: {fileID: 0}
-  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_Color:
+    r: 1.0
+    g: 1.0
+    b: 1.0
+    a: 1.0
   m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_RaycastPadding:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
   m_text: '{0}'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7cab2401d748a0ad264be5de8badd43f, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 39195c0204785accc1d498334fb64421, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b088a249154abaf4e9a07cad25d5aef4, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 08ba59cf78205b78fb2c9a69237994ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
-  m_fontColor32: {rgba: 4280427042}
-  m_fontColor: {r: 0.13333334028720856, g: 0.13333334028720856, b: 0.13333334028720856, a: 1.0}
+  m_fontColor32:
+    rgba: 4280427042
+  m_fontColor:
+    r: 0.13333334028720856
+    g: 0.13333334028720856
+    b: 0.13333334028720856
+    a: 1.0
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    topRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    topLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    topRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
-  m_faceColor: {rgba: 4294967295}
+  m_faceColor:
+    rgba: 4294967295
   m_fontSize: 36.0
   m_fontSizeBase: 36.0
   m_fontWeight: 400
@@ -11284,12 +11524,20 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_margin:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_maskOffset:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
 --- !u!224 &224337279251403605
 RectTransform:
   serializedVersion: 2
@@ -11750,37 +11998,67 @@ MonoBehaviour:
   m_Name: ''
   m_EditorClassIdentifier: null
   m_Material: {fileID: 0}
-  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_Color:
+    r: 1.0
+    g: 1.0
+    b: 1.0
+    a: 1.0
   m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_RaycastPadding:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
   m_text: '{0}/{1}'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7cab2401d748a0ad264be5de8badd43f, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 39195c0204785accc1d498334fb64421, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b088a249154abaf4e9a07cad25d5aef4, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 08ba59cf78205b78fb2c9a69237994ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
-  m_fontColor32: {rgba: 4284600267}
-  m_fontColor: {r: 0.7960785031318665, g: 0.8117647767066956, b: 0.3803921937942505, a: 1.0}
+  m_fontColor32:
+    rgba: 4284600267
+  m_fontColor:
+    r: 0.7960785031318665
+    g: 0.8117647767066956
+    b: 0.3803921937942505
+    a: 1.0
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    topRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    topLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    topRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
-  m_faceColor: {rgba: 4294967295}
-  m_fontSize: 37.849998474121094
+  m_faceColor:
+    rgba: 4294967295
+  m_fontSize: 40.0
   m_fontSizeBase: 40.0
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -11816,12 +12094,20 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_margin:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_maskOffset:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
 --- !u!224 &224912726454725865
 RectTransform:
   serializedVersion: 2
@@ -12079,36 +12365,66 @@ MonoBehaviour:
   m_Name: ''
   m_EditorClassIdentifier: null
   m_Material: {fileID: 0}
-  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_Color:
+    r: 1.0
+    g: 1.0
+    b: 1.0
+    a: 1.0
   m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_RaycastPadding:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Reivindicar
+  m_text: 领取
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7cab2401d748a0ad264be5de8badd43f, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 39195c0204785accc1d498334fb64421, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b088a249154abaf4e9a07cad25d5aef4, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 08ba59cf78205b78fb2c9a69237994ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
-  m_fontColor32: {rgba: 4280427042}
-  m_fontColor: {r: 0.13333334028720856, g: 0.13333334028720856, b: 0.13333334028720856, a: 1.0}
+  m_fontColor32:
+    rgba: 4280427042
+  m_fontColor:
+    r: 0.13333334028720856
+    g: 0.13333334028720856
+    b: 0.13333334028720856
+    a: 1.0
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    topRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    topLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    topRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
-  m_faceColor: {rgba: 4294967295}
+  m_faceColor:
+    rgba: 4294967295
   m_fontSize: 42.0
   m_fontSizeBase: 42.0
   m_fontWeight: 400
@@ -12145,12 +12461,20 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_margin:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_maskOffset:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
 --- !u!224 &224664275011917650
 RectTransform:
   serializedVersion: 2
@@ -14417,36 +14741,66 @@ MonoBehaviour:
   m_Name: ''
   m_EditorClassIdentifier: null
   m_Material: {fileID: 0}
-  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_Color:
+    r: 1.0
+    g: 1.0
+    b: 1.0
+    a: 1.0
   m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_RaycastPadding:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
   m_text: '{0}'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7cab2401d748a0ad264be5de8badd43f, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 39195c0204785accc1d498334fb64421, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b088a249154abaf4e9a07cad25d5aef4, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 08ba59cf78205b78fb2c9a69237994ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
-  m_fontColor32: {rgba: 4280427042}
-  m_fontColor: {r: 0.13333334028720856, g: 0.13333334028720856, b: 0.13333334028720856, a: 1.0}
+  m_fontColor32:
+    rgba: 4280427042
+  m_fontColor:
+    r: 0.13333334028720856
+    g: 0.13333334028720856
+    b: 0.13333334028720856
+    a: 1.0
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    topRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    topLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    topRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
-  m_faceColor: {rgba: 4294967295}
+  m_faceColor:
+    rgba: 4294967295
   m_fontSize: 36.0
   m_fontSizeBase: 36.0
   m_fontWeight: 400
@@ -14483,12 +14837,20 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_margin:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_maskOffset:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
 --- !u!224 &224571536419128270
 RectTransform:
   serializedVersion: 2
@@ -14949,37 +15311,67 @@ MonoBehaviour:
   m_Name: ''
   m_EditorClassIdentifier: null
   m_Material: {fileID: 0}
-  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_Color:
+    r: 1.0
+    g: 1.0
+    b: 1.0
+    a: 1.0
   m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_RaycastPadding:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
   m_text: '{0}/{1}'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7cab2401d748a0ad264be5de8badd43f, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 39195c0204785accc1d498334fb64421, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b088a249154abaf4e9a07cad25d5aef4, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 08ba59cf78205b78fb2c9a69237994ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
-  m_fontColor32: {rgba: 4284600267}
-  m_fontColor: {r: 0.7960785031318665, g: 0.8117647767066956, b: 0.3803921937942505, a: 1.0}
+  m_fontColor32:
+    rgba: 4284600267
+  m_fontColor:
+    r: 0.7960785031318665
+    g: 0.8117647767066956
+    b: 0.3803921937942505
+    a: 1.0
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    topRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    topLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    topRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
-  m_faceColor: {rgba: 4294967295}
-  m_fontSize: 37.849998474121094
+  m_faceColor:
+    rgba: 4294967295
+  m_fontSize: 40.0
   m_fontSizeBase: 40.0
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -15015,12 +15407,20 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_margin:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_maskOffset:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
 --- !u!224 &224335422399473255
 RectTransform:
   serializedVersion: 2
@@ -15278,36 +15678,66 @@ MonoBehaviour:
   m_Name: ''
   m_EditorClassIdentifier: null
   m_Material: {fileID: 0}
-  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_Color:
+    r: 1.0
+    g: 1.0
+    b: 1.0
+    a: 1.0
   m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_RaycastPadding:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Reivindicar
+  m_text: 领取
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7cab2401d748a0ad264be5de8badd43f, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 39195c0204785accc1d498334fb64421, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b088a249154abaf4e9a07cad25d5aef4, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 08ba59cf78205b78fb2c9a69237994ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
-  m_fontColor32: {rgba: 4280427042}
-  m_fontColor: {r: 0.13333334028720856, g: 0.13333334028720856, b: 0.13333334028720856, a: 1.0}
+  m_fontColor32:
+    rgba: 4280427042
+  m_fontColor:
+    r: 0.13333334028720856
+    g: 0.13333334028720856
+    b: 0.13333334028720856
+    a: 1.0
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    topRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    topLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    topRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
-  m_faceColor: {rgba: 4294967295}
+  m_faceColor:
+    rgba: 4294967295
   m_fontSize: 42.0
   m_fontSizeBase: 42.0
   m_fontWeight: 400
@@ -15344,12 +15774,20 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_margin:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_maskOffset:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
 --- !u!224 &224845933659476238
 RectTransform:
   serializedVersion: 2
@@ -17616,36 +18054,66 @@ MonoBehaviour:
   m_Name: ''
   m_EditorClassIdentifier: null
   m_Material: {fileID: 0}
-  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_Color:
+    r: 1.0
+    g: 1.0
+    b: 1.0
+    a: 1.0
   m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_RaycastPadding:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
   m_text: '{0}'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7cab2401d748a0ad264be5de8badd43f, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 39195c0204785accc1d498334fb64421, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b088a249154abaf4e9a07cad25d5aef4, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 08ba59cf78205b78fb2c9a69237994ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
-  m_fontColor32: {rgba: 4280427042}
-  m_fontColor: {r: 0.13333334028720856, g: 0.13333334028720856, b: 0.13333334028720856, a: 1.0}
+  m_fontColor32:
+    rgba: 4280427042
+  m_fontColor:
+    r: 0.13333334028720856
+    g: 0.13333334028720856
+    b: 0.13333334028720856
+    a: 1.0
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    topRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    topLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    topRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
-  m_faceColor: {rgba: 4294967295}
+  m_faceColor:
+    rgba: 4294967295
   m_fontSize: 36.0
   m_fontSizeBase: 36.0
   m_fontWeight: 400
@@ -17682,12 +18150,20 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_margin:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_maskOffset:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
 --- !u!224 &224576645424468337
 RectTransform:
   serializedVersion: 2
@@ -18148,37 +18624,67 @@ MonoBehaviour:
   m_Name: ''
   m_EditorClassIdentifier: null
   m_Material: {fileID: 0}
-  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_Color:
+    r: 1.0
+    g: 1.0
+    b: 1.0
+    a: 1.0
   m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_RaycastPadding:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
   m_text: '{0}/{1}'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7cab2401d748a0ad264be5de8badd43f, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 39195c0204785accc1d498334fb64421, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b088a249154abaf4e9a07cad25d5aef4, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 08ba59cf78205b78fb2c9a69237994ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
-  m_fontColor32: {rgba: 4284600267}
-  m_fontColor: {r: 0.7960785031318665, g: 0.8117647767066956, b: 0.3803921937942505, a: 1.0}
+  m_fontColor32:
+    rgba: 4284600267
+  m_fontColor:
+    r: 0.7960785031318665
+    g: 0.8117647767066956
+    b: 0.3803921937942505
+    a: 1.0
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    topRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    topLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    topRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
-  m_faceColor: {rgba: 4294967295}
-  m_fontSize: 37.849998474121094
+  m_faceColor:
+    rgba: 4294967295
+  m_fontSize: 40.0
   m_fontSizeBase: 40.0
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -18214,12 +18720,20 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_margin:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_maskOffset:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
 --- !u!224 &224554959887657848
 RectTransform:
   serializedVersion: 2
@@ -18477,36 +18991,66 @@ MonoBehaviour:
   m_Name: ''
   m_EditorClassIdentifier: null
   m_Material: {fileID: 0}
-  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_Color:
+    r: 1.0
+    g: 1.0
+    b: 1.0
+    a: 1.0
   m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_RaycastPadding:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Reivindicar
+  m_text: 领取
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7cab2401d748a0ad264be5de8badd43f, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 39195c0204785accc1d498334fb64421, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b088a249154abaf4e9a07cad25d5aef4, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 08ba59cf78205b78fb2c9a69237994ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
-  m_fontColor32: {rgba: 4280427042}
-  m_fontColor: {r: 0.13333334028720856, g: 0.13333334028720856, b: 0.13333334028720856, a: 1.0}
+  m_fontColor32:
+    rgba: 4280427042
+  m_fontColor:
+    r: 0.13333334028720856
+    g: 0.13333334028720856
+    b: 0.13333334028720856
+    a: 1.0
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    topRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    topLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    topRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
-  m_faceColor: {rgba: 4294967295}
+  m_faceColor:
+    rgba: 4294967295
   m_fontSize: 42.0
   m_fontSizeBase: 42.0
   m_fontWeight: 400
@@ -18543,12 +19087,20 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_margin:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_maskOffset:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
 --- !u!224 &224132411290498579
 RectTransform:
   serializedVersion: 2
@@ -21246,37 +21798,67 @@ MonoBehaviour:
   m_Name: ''
   m_EditorClassIdentifier: null
   m_Material: {fileID: 0}
-  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_Color:
+    r: 1.0
+    g: 1.0
+    b: 1.0
+    a: 1.0
   m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_RaycastPadding:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
   m_text: 全部
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7cab2401d748a0ad264be5de8badd43f, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 39195c0204785accc1d498334fb64421, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b088a249154abaf4e9a07cad25d5aef4, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 08ba59cf78205b78fb2c9a69237994ea, type: 2}
   m_fontSharedMaterials:
   - {fileID: 0}
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
-  m_fontColor32: {rgba: 4280427042}
-  m_fontColor: {r: 0.13333334028720856, g: 0.13333334028720856, b: 0.13333334028720856, a: 1.0}
+  m_fontColor32:
+    rgba: 4280427042
+  m_fontColor:
+    r: 0.13333334028720856
+    g: 0.13333334028720856
+    b: 0.13333334028720856
+    a: 1.0
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    topRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomLeft: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
-    bottomRight: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    topLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    topRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomLeft:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
+    bottomRight:
+      r: 1.0
+      g: 1.0
+      b: 1.0
+      a: 1.0
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
-  m_faceColor: {rgba: 4294967295}
+  m_faceColor:
+    rgba: 4294967295
   m_fontSize: 50.0
   m_fontSizeBase: 50.0
   m_fontWeight: 400
@@ -21313,12 +21895,20 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_margin:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_maskOffset:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
 --- !u!114 &114730581331603142
 MonoBehaviour:
   m_ObjectHideFlags: 0
