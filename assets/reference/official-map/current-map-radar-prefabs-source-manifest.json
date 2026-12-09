@@ -1,0 +1,885 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/official-map/mainline-fast-kill-tip-source-manifest.json": "0db62ac3f5ed5c287df63a4d6530befceb59c88a972865477c832cb79ddcc118",
+    "assets/reference/official-map/map14-native-radar-tips-source-manifest.json": "73407b7e7b34091fc3014d8fecb73585e6779e2b2ec957c113947312d584a0cd",
+    "assets/reference/official-map/map13-native-text-font-source-manifest.json": "61d7a8dd4f21485b4a7b9cb4c02801ed396e886060ad21466d4fd25b9a4af2a5",
+    "assets/reference/official-map/current-mainline-fast-kill-tip-source-manifest.json": "7d10b6737736facbd4007dd9f5a92560fd359d34af9c1559ee01eddb5d764419",
+    "unity/Assets/Official/World/Map/14/Source/native-entity-object-graph.json": "6b830d2aaefb9ab01b51216e8c2e6af804ebdb2bc735838e078fc546cebfaf30",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "unity/Assets/Official/World/Mainline/FastKillTip/StageFastKillTip.prefab": "0a99b9221e5ab014fd434f9fdb0a3f6e348855772fab71150aad6254c78ab1db",
+    "unity/Assets/Official/World/Mainline/FastKillTip/StageFastKillTip.prefab.meta": "c4beb112ec247379dc9dd69ac65d213972976fa00a6b71f0d24e81000dcb5d06",
+    "unity/Assets/Official/World/Map/14/NativeEntitySprites/Sprites-Default.mat": "744e77a7d4e926fa8f6f0152b53c1f2d1dd20d1e589b970bcd66383d26ff7799",
+    "unity/Assets/Official/World/Map/14/NativeEntitySprites/Sprites-Default.mat.meta": "3300e23adf77a7fb87057c53fb3dc553cd89c91a536f7b19ca0c6055c438ba6b",
+    "assets/reference/current-existing-material-payloads-source-manifest.json": "c6981e3535d1ee8f0297e9d4534e46586a0d6856463e46d4bc53e2c1299b8cc7",
+    "unity/Assets/Game/Runtime/Official/EntityRadarFastKill/MapControllerEntityRadarTipFastKill.cs": "f1e555d51d7ad52d962c84aba5a7011674214c3919f8c1dcda645508e1274357",
+    "unity/Assets/Game/Runtime/Official/EntityRadarFastKill/MapControllerEntityRadarTipFastKill.cs.meta": "849e88ee8e4564426d03891c4cb39d7a46d07c229d2c79898e094a95ffc1202f",
+    "unity/Assets/Official/World/Mainline/FastKillTip/StageFastKillTipFadeIn.anim": "9bde4baae432d43bfb3a37847dbe7c9eba7aa7d05b1e259c93dbd559ba6c4fba",
+    "unity/Assets/Official/World/Mainline/FastKillTip/StageFastKillTipFadeIn.anim.meta": "910d34d6b2270ff8cd88fce76ed5e360650ac658714d6f8e0f49f51808058b2a",
+    "assets/reference/current-remaining-animation-inputs-source-manifest.json": "2973d9fcf8cf43e1ad4378ca0aa8440d3d38c4bf13664c89d241d75c70221c98",
+    "unity/Assets/Official/World/Mainline/FastKillTip/StageFastKillTipFadeOut.anim": "9e4921b35732af765a01cca8805a209ec99df30fd48ef2bed0bbd1571a66b60d",
+    "unity/Assets/Official/World/Mainline/FastKillTip/StageFastKillTipFadeOut.anim.meta": "d166aad069251cd7dc3e668192103dbb7d11fbf5a42b60b5c5fbf8b39d28dae2",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMap14HeroStatues/NativeMap14HeroStatueSprites.cs": "8581ea254e7bef613fc933d572c464ce924a058eb3fa2d0500cc48f76ce9ee24",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMap14HeroStatues/NativeMap14HeroStatueSprites.cs.meta": "2a69fd958c5781d72c65529af9384094c2c49d98942f520b398b75bfdc6d455f",
+    "unity/Assets/Official/World/Mainline/FastKillTip/StageCombinate.prefab": "12d43220a05252b1bdedb96b587d7ba9fe86ca132f1646a92191db304e48b288",
+    "unity/Assets/Official/World/Mainline/FastKillTip/StageCombinate.prefab.meta": "f2f53bd579051c9597be8da0a8db08be7c10fd8be2eae1bc6370357029d0ddfd",
+    "unity/Assets/Game/Runtime/Official/EntityRadarCombined/MapControllerEntityRadarTipCombinate.cs": "575b3c6961456c07b150caaa6aeb4444123888978ef89c4046cceb2cee121cd1",
+    "unity/Assets/Game/Runtime/Official/EntityRadarCombined/MapControllerEntityRadarTipCombinate.cs.meta": "ad9bce6a79403e0b1a284c31dd2c00c58c071321ea387fe6680c71333255a718",
+    "unity/Assets/Official/World/Map/14/NativeRadarTips/Prefabs/StageCostTip.prefab": "3b6f78ac657d1151f33e726378360793f38b098755cf792607799c1dbc9c7c5c",
+    "unity/Assets/Official/World/Map/14/NativeRadarTips/Prefabs/StageCostTip.prefab.meta": "321f47df1e7cd8210e52eef0b85817bdb7d0637ba82677b1ef7f71be1822cb6f",
+    "unity/Assets/Game/Runtime/Official/EntityRadarCost/MapControllerEntityRadarTipStageCost.cs": "7f0b1821ee4914bfabed581292a6792fdf49798c489a32fe67dca17c398227f8",
+    "unity/Assets/Game/Runtime/Official/EntityRadarCost/MapControllerEntityRadarTipStageCost.cs.meta": "57c665f566fc07f2fb557cca207cb0282d7ca4f939ab4e93182e9a96922efb7d",
+    "unity/Assets/Official/World/Map/14/NativeRadarTips/Animation/UI/MapRadarTipFade/StageCostTipFadeIn.anim": "668a328a2af4a176fc8332c354b901fe582e7f7386462df7a398fdfaeb339ad6",
+    "unity/Assets/Official/World/Map/14/NativeRadarTips/Animation/UI/MapRadarTipFade/StageCostTipFadeIn.anim.meta": "6c384dd02bd1efc38837308e7e918d33a6a6fee3c7d254bdf91d780d59ba959b",
+    "assets/reference/dungeon-ui/current-884-ui-motion-clips-source-manifest.json": "b87fb3b93493ca8f826e17a1f0d6077b9a0d85dad649922fc39d33ae345d7fae",
+    "unity/Assets/Official/World/Map/14/NativeRadarTips/Animation/UI/MapRadarTipFade/StageCostTipFadeOut.anim": "6af8be5e4e3483417efd40438138a0053bf8c80ecf93c58d3bfaed63943a7360",
+    "unity/Assets/Official/World/Map/14/NativeRadarTips/Animation/UI/MapRadarTipFade/StageCostTipFadeOut.anim.meta": "fb1bbc6eba924f24c0ee20c5b9f8de14d42ecaab3adc5b96b31ca558c978f2d2",
+    "unity/Assets/Official/World/Map/14/NativeEntityMaterials/08c41716e96c66ddcf71bd56dd72f6e2/1419505037369228759.mat": "b61b6ed7a34321dde277790b046d44cfe94b23d1e621b67b6b6f8f1cdee2dc95",
+    "unity/Assets/Official/World/Map/14/NativeEntityMaterials/08c41716e96c66ddcf71bd56dd72f6e2/1419505037369228759.mat.meta": "d5ccc0ae0ce63bdf296ab60a8c0d3ac6663d1093659f11996891a7e50caf7190",
+    "assets/reference/official-map/current-map14-entity-materials-source-manifest.json": "028fb579744d4262f5e106493c6a3b57b99e69adbdbc5cbcce9d41b234060880",
+    "unity/Assets/Official/World/Map/14/NativeRadarTips/Font/FZY4K-Dynamic.mat": "643d741aef5212453acabb75fab92bfb6abe156e46b3cf4e03faff4982044420",
+    "unity/Assets/Official/World/Map/14/NativeRadarTips/Font/FZY4K-Dynamic.mat.meta": "a6702f309e720f81607e6eb402c71934a6aade47733a8746029beab8bd9f04b4",
+    "assets/reference/current-font-owned-materials-source-manifest.json": "0fc0c6fce564c23aeb82f5bf8c61b3c60bf01a68421deb67da59a90b41daa2ea",
+    "unity/Assets/Official/World/Map/14/NativeRadarTips/Font/FZY4K-Dynamic.asset": "cd7a870cd6011646534fa7b72bd7c808ecf63ba772ff01849e538ec8136e6eac",
+    "unity/Assets/Official/World/Map/14/NativeRadarTips/Font/FZY4K-Dynamic.asset.meta": "353d473c7f4664f3a7dd06428c3efceda7eb40809a12e2a0e4dad9ace1e28dc6",
+    "unity/Assets/Game/Runtime/Official/World/NativeLabelUI/MultiLanguageText.cs": "009a7127da228140754eab14ba5205193e71802b81b850f9311fbd101325904d",
+    "unity/Assets/Game/Runtime/Official/World/NativeLabelUI/MultiLanguageText.cs.meta": "a2131a66ce5f2867694921c4262e6694fc868365f476b5f891e74c247f7ae287",
+    "unity/Assets/Game/Runtime/Official/World/NativeText/TMPEffect.cs": "a91bca648f40bde3666d2d3f9bacf31edce18055bee1d35f590f27c510bef9da",
+    "unity/Assets/Game/Runtime/Official/World/NativeText/TMPEffect.cs.meta": "af602f224b9bf014dc051480db5d18c7443115793fea4406cb9781abf643fcd3",
+    "unity/Assets/Official/World/Map/13/NativeText/FZY4K.ttf": "90023872dffe6a58503de655bd0631bf3334ce3b6b72cc75a6625b685c94c386",
+    "unity/Assets/Official/World/Map/13/NativeText/FZY4K.ttf.meta": "0a5540b36c84777b4844a6d20dc83d478f7baf1643eb02c3125362067c3e3471",
+    "assets/reference/current-existing-ttf-fonts-source-manifest.json": "a0b78aa3b4fd7ce87bc5542fb05c4c91a0d547b6147970ccdbcc62d08ebc8c92",
+    "unity/Assets/Official/World/Map/14/NativeRadarTips/Font/FZY4K-Dynamic-Atlas.texture.asset": "1e74c3dad775fc85fc5c27f7c75efd31d6ed113475af63fd0eecd644f77b21a5",
+    "unity/Assets/Official/World/Map/14/NativeRadarTips/Font/FZY4K-Dynamic-Atlas.texture.asset.meta": "9d46409f6b6094912122c9f78670e5751bb84800a5eb913f48bfd2a26755b6f9",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/bind_current_map_radar_prefabs.py": "d6ad00c06e35a86af4aecec3bdc27f1b48cb8111d015a388bb3eefb07969da9e",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/bind_current_884_shifted_ui_prefabs.py": "c525b56cfb0029cf87b74468e0e01d2182ce98c3012cd6f6f7b72d5fea7c27a0",
+    "scripts/bind_current_reindexed_control_subtrees.py": "ac7dab9c64297c2ff1a446212c57c628416604fbb3170b941184a8e9c604e737",
+    "scripts/bind_current_unchanged_map14_prefab_graphs.py": "01156171c0333ccda13c8564fc5fe9ab8d31bda74941e737b483909bec375f60",
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4",
+    "scripts/refresh_current_weapon_meshes.py": "9a5ba7eaf235aac80ac0bd35623fe18bcc287ee803880e5d209837372ec300be"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Mainline/FastKillTip/StageFastKillTip.prefab",
+      "sha256": "0a99b9221e5ab014fd434f9fdb0a3f6e348855772fab71150aad6254c78ab1db",
+      "previous_sha256": "0a99b9221e5ab014fd434f9fdb0a3f6e348855772fab71150aad6254c78ab1db",
+      "meta_sha256": "c4beb112ec247379dc9dd69ac65d213972976fa00a6b71f0d24e81000dcb5d06",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entityui.bundle",
+        "bundle_hash": "2ede6a347e9ed89d835a731af424a03d",
+        "path_id": "-8735550306846082572",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2ede6a347e9ed89d835a731af424a03d.bundle",
+        "raw_size": 13880,
+        "raw_sha256": "3a15bb65c19129b45f429f8b27fb68973c7f77fa80bc4bd002008228f5ef21bd"
+      },
+      "native_objects": [
+        {
+          "path_id": "-8735550306846082572",
+          "type": "GameObject",
+          "sha256": "7054716f12ac6715bc4d9ed8a656d8dfce5611e106876f3cbf605724711eed97",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-4200453319279740428"
+            ],
+            [
+              ".m_Component[1].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "4522477724878928372"
+            ],
+            [
+              ".m_Component[2].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-1548256127959336460"
+            ]
+          ]
+        },
+        {
+          "path_id": "-4200453319279740428",
+          "type": "Transform",
+          "sha256": "a2fe3848f15a89bb95090f2a17c655de80331359febbcdabbabccafb8331741d",
+          "references": [
+            [
+              ".m_Children[0]",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-875280114047157772"
+            ],
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-8735550306846082572"
+            ]
+          ]
+        },
+        {
+          "path_id": "4522477724878928372",
+          "type": "MonoBehaviour",
+          "sha256": "479ca80628348df6228b356859c0f0b1c8cb722ebdcf82d42e5d9b1a9f62bbb0",
+          "references": [
+            [
+              ".Animation",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-1548256127959336460"
+            ],
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-8735550306846082572"
+            ],
+            [
+              ".m_Script",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "6915047193387035355"
+            ]
+          ]
+        },
+        {
+          "path_id": "-1548256127959336460",
+          "type": "Animation",
+          "sha256": "6e75de0a981650ca711cc55c571edaa1db20d12aa768adbe1cd3b9432cb9cf99",
+          "references": [
+            [
+              ".m_Animations[0]",
+              "cab-875702b12b21eb8d81803cf538a90c69",
+              "2006994116228553624"
+            ],
+            [
+              ".m_Animations[1]",
+              "cab-875702b12b21eb8d81803cf538a90c69",
+              "3148155404585291997"
+            ],
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-8735550306846082572"
+            ]
+          ]
+        },
+        {
+          "path_id": "-783130033426695692",
+          "type": "GameObject",
+          "sha256": "845e7d238ef493695e99fe5ab6b06fd339c3aa014bddfae2a68b5a3180254657",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-875280114047157772"
+            ],
+            [
+              ".m_Component[1].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "8354357849081870836"
+            ]
+          ]
+        },
+        {
+          "path_id": "-875280114047157772",
+          "type": "Transform",
+          "sha256": "541324b57f3ab9e3440356dda9bf4b51bf165691887dd2934460129c9747389b",
+          "references": [
+            [
+              ".m_Father",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-4200453319279740428"
+            ],
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-783130033426695692"
+            ]
+          ]
+        },
+        {
+          "path_id": "8354357849081870836",
+          "type": "SpriteRenderer",
+          "sha256": "0ce702f5f842500966e99a768ac58c1ce8fbfbb3a0e092db699fb7463f056721",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-783130033426695692"
+            ],
+            [
+              ".m_Materials[0]",
+              "cab-014000ed2538cb87d1aa4612be612002",
+              "-7504259843138580660"
+            ],
+            [
+              ".m_Sprite",
+              "cab-9a373e6baf859439be3108684b6c6d3a",
+              "-7686540598600150882"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/World/Mainline/FastKillTip/StageCombinate.prefab",
+      "sha256": "12d43220a05252b1bdedb96b587d7ba9fe86ca132f1646a92191db304e48b288",
+      "previous_sha256": "12d43220a05252b1bdedb96b587d7ba9fe86ca132f1646a92191db304e48b288",
+      "meta_sha256": "f2f53bd579051c9597be8da0a8db08be7c10fd8be2eae1bc6370357029d0ddfd",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entityui.bundle",
+        "bundle_hash": "2ede6a347e9ed89d835a731af424a03d",
+        "path_id": "-7061389405107362973",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2ede6a347e9ed89d835a731af424a03d.bundle",
+        "raw_size": 13880,
+        "raw_sha256": "3a15bb65c19129b45f429f8b27fb68973c7f77fa80bc4bd002008228f5ef21bd"
+      },
+      "native_objects": [
+        {
+          "path_id": "-7061389405107362973",
+          "type": "GameObject",
+          "sha256": "05df57095265970b86aec2f40991574bed7fd4d23a5e3e5afcc9a0f514ac4f2d",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "2940274746205365091"
+            ],
+            [
+              ".m_Component[1].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-8295975784239242397"
+            ]
+          ]
+        },
+        {
+          "path_id": "2940274746205365091",
+          "type": "Transform",
+          "sha256": "be74c602f358c6bb80622c9a3df26e223ca3e0f434eedd936a81b4d7a0e7f1bb",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-7061389405107362973"
+            ]
+          ]
+        },
+        {
+          "path_id": "-8295975784239242397",
+          "type": "MonoBehaviour",
+          "sha256": "1496a6d164a7451ab748c60392fe2665efeb6928f3e74dc32ecbb6f9cb0e047b",
+          "references": [
+            [
+              ".mMapControllerEntityRadarTipPrefabs[0]",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "5603993812614540572"
+            ],
+            [
+              ".mMapControllerEntityRadarTipPrefabs[1]",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "4522477724878928372"
+            ],
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-7061389405107362973"
+            ],
+            [
+              ".m_Script",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "7226034816933579984"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRadarTips/Prefabs/StageCostTip.prefab",
+      "sha256": "3b6f78ac657d1151f33e726378360793f38b098755cf792607799c1dbc9c7c5c",
+      "previous_sha256": "3b6f78ac657d1151f33e726378360793f38b098755cf792607799c1dbc9c7c5c",
+      "meta_sha256": "321f47df1e7cd8210e52eef0b85817bdb7d0637ba82677b1ef7f71be1822cb6f",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entityui.bundle",
+        "bundle_hash": "2ede6a347e9ed89d835a731af424a03d",
+        "path_id": "-6973730358550827748",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2ede6a347e9ed89d835a731af424a03d.bundle",
+        "raw_size": 13880,
+        "raw_sha256": "3a15bb65c19129b45f429f8b27fb68973c7f77fa80bc4bd002008228f5ef21bd"
+      },
+      "native_objects": [
+        {
+          "path_id": "-6973730358550827748",
+          "type": "GameObject",
+          "sha256": "d4a988d489de42e7359845a114f98842752c74ecb78610bd15bcedabe45f68b1",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "6415706721519693084"
+            ],
+            [
+              ".m_Component[1].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "5603993812614540572"
+            ],
+            [
+              ".m_Component[2].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "9213619483002498332"
+            ]
+          ]
+        },
+        {
+          "path_id": "6415706721519693084",
+          "type": "Transform",
+          "sha256": "f5c522808872c4a2818efef0392638b0f34359ccfc9cd6fd83cca163d26a9e4c",
+          "references": [
+            [
+              ".m_Children[0]",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-2447708422295687908"
+            ],
+            [
+              ".m_Children[1]",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "1544632691189902620"
+            ],
+            [
+              ".m_Children[2]",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "2275515632009964828"
+            ],
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-6973730358550827748"
+            ]
+          ]
+        },
+        {
+          "path_id": "5603993812614540572",
+          "type": "MonoBehaviour",
+          "sha256": "103ef41258d553a4d6f713c986be64f72a428e796e9e21096a5c7fa5361c1b38",
+          "references": [
+            [
+              ".Animation",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "9213619483002498332"
+            ],
+            [
+              ".mCostTxt",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-8153466209694618340"
+            ],
+            [
+              ".mIconImg",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "7631631214633643292"
+            ],
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-6973730358550827748"
+            ],
+            [
+              ".m_Script",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-442701055694328100"
+            ]
+          ]
+        },
+        {
+          "path_id": "9213619483002498332",
+          "type": "Animation",
+          "sha256": "7d71af09d5ce38aed6adc109d3349f17bee57148f412662259943fdfd446368e",
+          "references": [
+            [
+              ".m_Animations[0]",
+              "cab-875702b12b21eb8d81803cf538a90c69",
+              "8566678453424632691"
+            ],
+            [
+              ".m_Animations[1]",
+              "cab-875702b12b21eb8d81803cf538a90c69",
+              "-2716412203271712446"
+            ],
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-6973730358550827748"
+            ]
+          ]
+        },
+        {
+          "path_id": "-4681014887403983588",
+          "type": "GameObject",
+          "sha256": "842e2cc7986547783b4f53ff3f774b697ce8c21b3d428e1e281f01cd655166a5",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "2275515632009964828"
+            ],
+            [
+              ".m_Component[1].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "7566977312001060124"
+            ],
+            [
+              ".m_Component[2].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-7258807929479467748"
+            ],
+            [
+              ".m_Component[3].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-8153466209694618340"
+            ],
+            [
+              ".m_Component[4].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-4270703872832475876"
+            ]
+          ]
+        },
+        {
+          "path_id": "2275515632009964828",
+          "type": "RectTransform",
+          "sha256": "6f1ad338919407aeb91b4b756fc1592b6e555f40296424a077757a8ca23bf1a6",
+          "references": [
+            [
+              ".m_Father",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "6415706721519693084"
+            ],
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-4681014887403983588"
+            ]
+          ]
+        },
+        {
+          "path_id": "7566977312001060124",
+          "type": "MeshRenderer",
+          "sha256": "51c34aaa45bc823a87e79dfe949dd51e7b7e4a0d6b861c24c84c38d0add36cfd",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-4681014887403983588"
+            ],
+            [
+              ".m_Materials[0]",
+              "cab-43221b4d126447a2b398f3477e814a2c",
+              "8668477128756491714"
+            ]
+          ]
+        },
+        {
+          "path_id": "-7258807929479467748",
+          "type": "MonoBehaviour",
+          "sha256": "374d5b903696369b980508b3005328dc3b967eb1c80f83c2bbef183d320ed42b",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-4681014887403983588"
+            ],
+            [
+              ".m_Script",
+              "cab-875702b12b21eb8d81803cf538a90c69",
+              "6627610752530350053"
+            ],
+            [
+              ".m_fontAsset",
+              "cab-43221b4d126447a2b398f3477e814a2c",
+              "-1054575886599457342"
+            ],
+            [
+              ".m_renderer",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "7566977312001060124"
+            ],
+            [
+              ".m_sharedMaterial",
+              "cab-43221b4d126447a2b398f3477e814a2c",
+              "8668477128756491714"
+            ]
+          ]
+        },
+        {
+          "path_id": "-8153466209694618340",
+          "type": "MonoBehaviour",
+          "sha256": "af20100810e410e0080f047fa69195b87a332e0b5889bc2cfddc932308b21537",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-4681014887403983588"
+            ],
+            [
+              ".m_Script",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-7641611840239564721"
+            ]
+          ]
+        },
+        {
+          "path_id": "-4270703872832475876",
+          "type": "MonoBehaviour",
+          "sha256": "a818a5976de791dc3aecaa879a0772bef2ea09462a63bdefcaac73500a12c1ef",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-4681014887403983588"
+            ],
+            [
+              ".m_Script",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-2166092976311093225"
+            ]
+          ]
+        },
+        {
+          "path_id": "5039602274496113948",
+          "type": "GameObject",
+          "sha256": "55c9b12df496947fa60ab825c6db0b0fb985f37896f11ba2027047c48d8668d3",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "1544632691189902620"
+            ],
+            [
+              ".m_Component[1].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "7631631214633643292"
+            ]
+          ]
+        },
+        {
+          "path_id": "1544632691189902620",
+          "type": "Transform",
+          "sha256": "c443a494b4f2682f1bdcaa7ca8c63ef78ae4d7901151f18c47e2858d2ae12cc9",
+          "references": [
+            [
+              ".m_Father",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "6415706721519693084"
+            ],
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "5039602274496113948"
+            ]
+          ]
+        },
+        {
+          "path_id": "7631631214633643292",
+          "type": "SpriteRenderer",
+          "sha256": "bf426f07ed2da9210846ca105c330fe39251209a3a750959497115356d9f062a",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "5039602274496113948"
+            ],
+            [
+              ".m_Materials[0]",
+              "cab-014000ed2538cb87d1aa4612be612002",
+              "-7504259843138580660"
+            ],
+            [
+              ".m_Sprite",
+              "cab-b5a2329109d335362da2fa10810f72cc",
+              "876156764568262703"
+            ]
+          ]
+        },
+        {
+          "path_id": "-4870527232220435172",
+          "type": "GameObject",
+          "sha256": "6f5cf5c7961a6afbd16f659b8fdd8994038c656209f9ca989709921c27560785",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-2447708422295687908"
+            ],
+            [
+              ".m_Component[1].component",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "3154049626077621532"
+            ]
+          ]
+        },
+        {
+          "path_id": "-2447708422295687908",
+          "type": "Transform",
+          "sha256": "0561a4828e7ede4a38f41e01ddf7be59f33e95dbb4de4b9489e149f129f0f7f2",
+          "references": [
+            [
+              ".m_Father",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "6415706721519693084"
+            ],
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-4870527232220435172"
+            ]
+          ]
+        },
+        {
+          "path_id": "3154049626077621532",
+          "type": "SpriteRenderer",
+          "sha256": "095949e87530fa095dc71a548932c39443f140611f7b6c56560e9b5182b7a62d",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-23bef326149fbeb0f636881d59f9eecc",
+              "-4870527232220435172"
+            ],
+            [
+              ".m_Materials[0]",
+              "cab-a4948dbbfef837f4a78843af204c8064",
+              "1419505037369228759"
+            ],
+            [
+              ".m_Sprite",
+              "cab-b162472e6e43e3e3d8cef5582d2f004d",
+              "-368716586725247619"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRadarTips/Font/FZY4K-Dynamic.asset",
+      "sha256": "cd7a870cd6011646534fa7b72bd7c808ecf63ba772ff01849e538ec8136e6eac",
+      "previous_sha256": "cd7a870cd6011646534fa7b72bd7c808ecf63ba772ff01849e538ec8136e6eac",
+      "meta_sha256": "353d473c7f4664f3a7dd06428c3efceda7eb40809a12e2a0e4dad9ace1e28dc6",
+      "source": {
+        "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
+        "bundle_hash": "b1e5db39fe5aaac57bdb73ee09395051",
+        "path_id": "-1054575886599457342",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b1e5db39fe5aaac57bdb73ee09395051.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 409847,
+        "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
+      },
+      "object_sha256": "993fe9f48bba80bc3f729c6cfabf269fdf7b91ac69fb2d013625ee8ac8a68031",
+      "historical_native": {
+        "source": {
+          "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
+          "bundle_hash": "bf62732f37a5a423ddbac02681e054a4",
+          "path_id": "-1054575886599457342",
+          "origin": "apk_zip",
+          "manifest": "871_156598",
+          "apk_manifest": "854_156383",
+          "apk_sha256": "ea17b42477a2ee097837753cb96c2b71f6926c2fbc673bbff547a52707fcc0b9",
+          "apk_entry": "assets/yoo/DefaultPackage/bf62732f37a5a423ddbac02681e054a4.bundle",
+          "raw_size": 409901,
+          "raw_sha256": "ebee921d1efee60b02445c5d09faebdef159fdd6c7284658d2c05cf9e3826434"
+        },
+        "object_sha256": "993fe9f48bba80bc3f729c6cfabf269fdf7b91ac69fb2d013625ee8ac8a68031"
+      },
+      "selected_ttf": {
+        "path": "unity/Assets/Official/World/Map/13/NativeText/FZY4K.ttf",
+        "sha256": "90023872dffe6a58503de655bd0631bf3334ce3b6b72cc75a6625b685c94c386",
+        "configuration": {
+          "FontPath": "Assets/TextMesh Pro/Fonts/FZY4K.TTF",
+          "RawFontPath": "Assets/TextMesh Pro/RawFonts/FZY4K.bytes",
+          "Hash": "11a2dd2b22891535ec398a00c33ab4e1",
+          "Length": 10017464
+        }
+      },
+      "config_source": {
+        "bundle": "defaultpackage_assets_textmesh_pro_rawfonts_fontassetfontconfig.bundle",
+        "bundle_hash": "21b128d62ad3efaa58f4f7fc04aa979f",
+        "path_id": "6242301411135133937",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/21b128d62ad3efaa58f4f7fc04aa979f.bundle",
+        "raw_size": 945,
+        "raw_sha256": "7a34d3bf237df94442a7e5681b52e83c2785228c1f6a54560a2d27e4f9338ceb"
+      },
+      "config_sha256": "bb346460c9200a1bab8421812ed0071e832bd67dda00e390f21c27f532b132ef"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRadarTips/Animation/UI/MapRadarTipFade/StageCostTipFadeOut.anim",
+      "sha256": "6af8be5e4e3483417efd40438138a0053bf8c80ecf93c58d3bfaed63943a7360",
+      "previous_sha256": "6af8be5e4e3483417efd40438138a0053bf8c80ecf93c58d3bfaed63943a7360",
+      "meta_sha256": "fb1bbc6eba924f24c0ee20c5b9f8de14d42ecaab3adc5b96b31ca558c978f2d2",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui_mapradartipfade.bundle",
+        "bundle_hash": "c6bcd94f0061008ece83f51ed50c0cd9",
+        "path_id": "-2716412203271712446",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/c6bcd94f0061008ece83f51ed50c0cd9.bundle",
+        "raw_size": 1223,
+        "raw_sha256": "1a137e7a5930d07f21795ac41beeddda901e38875961cb0f619fc0b2d98eeba0"
+      },
+      "object_sha256": "27c3b433ee51ae0b496e3d73e4720db89ebd3b129ecdb0bd9d7b82fefba1e865",
+      "historical_native": {
+        "cab": "CAB-875702b12b21eb8d81803cf538a90c69",
+        "path_id": "-2716412203271712446",
+        "type": "AnimationClip",
+        "input": "defaultpackage_assets_animation_ui_mapradartipfade.bundle",
+        "payload_sha256": "27c3b433ee51ae0b496e3d73e4720db89ebd3b129ecdb0bd9d7b82fefba1e865",
+        "references": [
+          {
+            "field": ".m_FloatCurves[1].script",
+            "cab": "CAB-875702b12b21eb8d81803cf538a90c69",
+            "path_id": "6627610752530350053"
+          }
+        ],
+        "name": "StageCostTipFadeOut"
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEntitySprites/Sprites-Default.mat",
+      "sha256": "744e77a7d4e926fa8f6f0152b53c1f2d1dd20d1e589b970bcd66383d26ff7799",
+      "meta_sha256": "3300e23adf77a7fb87057c53fb3dc553cd89c91a536f7b19ca0c6055c438ba6b",
+      "proof": {
+        "receipt": "assets/reference/current-existing-material-payloads-source-manifest.json",
+        "pointer": "/outputs/1078",
+        "manifest": "911_156995",
+        "sha256": "744e77a7d4e926fa8f6f0152b53c1f2d1dd20d1e589b970bcd66383d26ff7799",
+        "meta_sha256": "3300e23adf77a7fb87057c53fb3dc553cd89c91a536f7b19ca0c6055c438ba6b"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Mainline/FastKillTip/StageFastKillTipFadeIn.anim",
+      "sha256": "9bde4baae432d43bfb3a37847dbe7c9eba7aa7d05b1e259c93dbd559ba6c4fba",
+      "meta_sha256": "910d34d6b2270ff8cd88fce76ed5e360650ac658714d6f8e0f49f51808058b2a",
+      "proof": {
+        "receipt": "assets/reference/current-remaining-animation-inputs-source-manifest.json",
+        "pointer": "/outputs/2",
+        "manifest": "911_156995",
+        "sha256": "9bde4baae432d43bfb3a37847dbe7c9eba7aa7d05b1e259c93dbd559ba6c4fba",
+        "meta_sha256": "910d34d6b2270ff8cd88fce76ed5e360650ac658714d6f8e0f49f51808058b2a"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Mainline/FastKillTip/StageFastKillTipFadeOut.anim",
+      "sha256": "9e4921b35732af765a01cca8805a209ec99df30fd48ef2bed0bbd1571a66b60d",
+      "meta_sha256": "d166aad069251cd7dc3e668192103dbb7d11fbf5a42b60b5c5fbf8b39d28dae2",
+      "proof": {
+        "receipt": "assets/reference/current-remaining-animation-inputs-source-manifest.json",
+        "pointer": "/outputs/3",
+        "manifest": "911_156995",
+        "sha256": "9e4921b35732af765a01cca8805a209ec99df30fd48ef2bed0bbd1571a66b60d",
+        "meta_sha256": "d166aad069251cd7dc3e668192103dbb7d11fbf5a42b60b5c5fbf8b39d28dae2"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRadarTips/Animation/UI/MapRadarTipFade/StageCostTipFadeIn.anim",
+      "sha256": "668a328a2af4a176fc8332c354b901fe582e7f7386462df7a398fdfaeb339ad6",
+      "meta_sha256": "6c384dd02bd1efc38837308e7e918d33a6a6fee3c7d254bdf91d780d59ba959b",
+      "proof": {
+        "receipt": "assets/reference/dungeon-ui/current-884-ui-motion-clips-source-manifest.json",
+        "pointer": "/outputs/6",
+        "manifest": "911_156995",
+        "sha256": "668a328a2af4a176fc8332c354b901fe582e7f7386462df7a398fdfaeb339ad6",
+        "meta_sha256": "6c384dd02bd1efc38837308e7e918d33a6a6fee3c7d254bdf91d780d59ba959b"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEntityMaterials/08c41716e96c66ddcf71bd56dd72f6e2/1419505037369228759.mat",
+      "sha256": "b61b6ed7a34321dde277790b046d44cfe94b23d1e621b67b6b6f8f1cdee2dc95",
+      "meta_sha256": "d5ccc0ae0ce63bdf296ab60a8c0d3ac6663d1093659f11996891a7e50caf7190",
+      "proof": {
+        "receipt": "assets/reference/official-map/current-map14-entity-materials-source-manifest.json",
+        "pointer": "/outputs/488",
+        "manifest": "911_156995",
+        "sha256": "b61b6ed7a34321dde277790b046d44cfe94b23d1e621b67b6b6f8f1cdee2dc95",
+        "meta_sha256": "d5ccc0ae0ce63bdf296ab60a8c0d3ac6663d1093659f11996891a7e50caf7190"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRadarTips/Font/FZY4K-Dynamic.mat",
+      "sha256": "643d741aef5212453acabb75fab92bfb6abe156e46b3cf4e03faff4982044420",
+      "meta_sha256": "a6702f309e720f81607e6eb402c71934a6aade47733a8746029beab8bd9f04b4",
+      "proof": {
+        "receipt": "assets/reference/current-font-owned-materials-source-manifest.json",
+        "pointer": "/outputs/1",
+        "manifest": "911_156995",
+        "sha256": "643d741aef5212453acabb75fab92bfb6abe156e46b3cf4e03faff4982044420",
+        "meta_sha256": "a6702f309e720f81607e6eb402c71934a6aade47733a8746029beab8bd9f04b4"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeText/FZY4K.ttf",
+      "sha256": "90023872dffe6a58503de655bd0631bf3334ce3b6b72cc75a6625b685c94c386",
+      "meta_sha256": "0a5540b36c84777b4844a6d20dc83d478f7baf1643eb02c3125362067c3e3471",
+      "proof": {
+        "receipt": "assets/reference/current-existing-ttf-fonts-source-manifest.json",
+        "pointer": "/outputs/3",
+        "manifest": "911_156995",
+        "sha256": "90023872dffe6a58503de655bd0631bf3334ce3b6b72cc75a6625b685c94c386",
+        "meta_sha256": "0a5540b36c84777b4844a6d20dc83d478f7baf1643eb02c3125362067c3e3471"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRadarTips/Font/FZY4K-Dynamic-Atlas.texture.asset",
+      "sha256": "1e74c3dad775fc85fc5c27f7c75efd31d6ed113475af63fd0eecd644f77b21a5",
+      "meta_sha256": "9d46409f6b6094912122c9f78670e5751bb84800a5eb913f48bfd2a26755b6f9",
+      "proof": {
+        "receipt": "assets/reference/current-font-owned-materials-source-manifest.json",
+        "pointer": "/textures/1",
+        "manifest": "911_156995",
+        "sha256": "1e74c3dad775fc85fc5c27f7c75efd31d6ed113475af63fd0eecd644f77b21a5",
+        "meta_sha256": "9d46409f6b6094912122c9f78670e5751bb84800a5eb913f48bfd2a26755b6f9"
+      }
+    }
+  ],
+  "dynamic_sprite_bindings": [
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_world.bundle",
+        "bundle_hash": "a2d6939b1688b0cc20a6750d9ed0a5ea",
+        "path_id": "-7686540598600150882",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a2d6939b1688b0cc20a6750d9ed0a5ea.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 3015496,
+        "bundle_sha256": "5ceedcce6d276deaaa31e181f84f59b85d42bb2bfaf57d650921e12b6f96d198"
+      },
+      "object_sha256": "35dca4f0a996e6f2d3411d6a4c86481950b9b4ef9589911122c6373f0d443d01"
+    }
+  ],
+  "format_changed": false,
+  "operation": "Bind only existing fast-kill, combined and cost radar prefabs, plus the already referenced private font and fade-out clip. All native graph payloads and used canonical references match their historical sources. The complete native font and clip payloads are unchanged; the selected local TTF matches current font metadata. Preserve existing projections, adapters, dynamic font instance, GUIDs and import formats. Same content and format: no runtime validation or unused conversion."
+}
