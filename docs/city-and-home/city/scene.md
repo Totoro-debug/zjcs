@@ -15,7 +15,7 @@
 - 主城已接入镜头拖动、角色站姿、昼夜、月相、灯光、流星和快速挂机环境切换。雪景沿官方天气覆写与家园时钟播放，保留拍照模式。
 - 远景图片使用[当前来源图集](../../../assets/reference/current-home-backdrop-images-source-manifest.json)，保留既有资源身份；打包翻转同时迁移到顶点 UV 与 Unity 导入变换，不以单张图片替代原生层级。
 - 既有远山和云层预制体按[当前远山来源](../../../assets/reference/current-home-mountain-source-manifest.json)及[当前云层来源](../../../assets/reference/current-home-cloud-source-manifest.json)绑定；原生对象仅外部引用编号重排，保留现有层级和资源身份。
-- 主城背景既有粒子组件按[当前粒子字段来源](../../../assets/reference/current-home-backdrop-particles-source-manifest.json)更新尺寸与旋转参数，保留原有序列化格式；其他背景组件按各自来源维护。
+- 主城背景既有粒子组件按[当前粒子字段来源](../../../assets/reference/current-home-backdrop-particles-source-manifest.json)更新尺寸与旋转参数；[星光渲染绑定](../../../assets/reference/current-home-backdrop-mesh-particles-source-manifest.json)同步当前原生网格及翻转、渲染模式，仅引入既有背景所需的两个网格依赖。已核验背景自身的原生曲线、粒子发射与几何及实际画面；太阳、云山和完整场景组合的材质表现分别核验。
 - 既有场景指引子树按[当前原生来源](../../../assets/reference/current-home-scene-guider-source-manifest.json)同步粒子参数、网格与翻转设置，复用现有材质、精灵和共享纹理，仅补充已用特效实际引用的新网格；保留原层级、节点标识及相同序列化格式，运行宿主接线分别核验。
 - 原生镜头的指针、拖动、缩放和输入屏蔽调度已按固定来源迁移，共用现有镜头事件类型；已通过隔离 Unity 的界面遮挡、拖动阈值、触摸缩放、回调顺序、组合屏蔽及注销后重订阅检查。已接入正式主城装潢窗口，常驻主城与剧情镜头的完整原生迁移仍待完成。[输入来源](../../../assets/reference/home-camera-input-source-manifest.json)
 - 当前原生家园镜头保留完整层级、官方镜头管理器和事件转发，共用实例生命周期负责注入实际输入、拖动栈、渲染镜头及 Bloom 服务；已在独立原生装潢页通过聚焦、关闭返回、界面遮挡、退出后拖动和订阅清理验证。正式装潢入口已借用实际主城渲染镜头，并通过选用、预览、关闭恢复及重复进入检查；完整主城场景与主、UI 镜头迁移仍待完成。[当前镜头来源](../../../assets/reference/home-camera-current-source-manifest.json)
