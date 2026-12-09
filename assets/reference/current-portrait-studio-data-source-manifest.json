@@ -1,0 +1,685 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "format_changed": false,
+  "inputs": {
+    "assets/reference/partner-player-portraits-source-manifest.json": "3d7955c15d0a956c2ece8fe580cf589bcd790e7bc2f862bedc7bfa4bc2068cec",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    "unity/Assets/Official/Partners/PlayerPortraits/portrait-hierarchy.json": "282c3dfaef8d0ae53d33f5b7330cc26ba2db2c618e1d30aba8c91c9327ad446b",
+    "unity/Assets/Official/Partners/PlayerPortraits/portrait-hierarchy.json.meta": "96a187aa16a78e64df37137622be394a7f44c82b4cf6de315e4810d06c5cf56e",
+    "unity/Assets/Official/Partners/PlayerPortraits/PlayerPortraitSettings.asset": "9a79b133a0e1ea91ea2692571154cef7793b63d5fa15c62861265e311231927e",
+    "unity/Assets/Official/Partners/PlayerPortraits/PlayerPortraitSettings.asset.meta": "378f2c5dd5734b5c41869cc2aa7d1e9a5d988ab934da7bfdf7fe9ef321db7210",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/PlayerPortraitSettings.cs": "6f4cc995a61a485cb5f21d224b4f4b3674bfdc8313717eb38ce37b5760b39e8a",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/PlayerPortraitSettings.cs.meta": "56f530d0120aa2330297cfd9eba7d14f2c89a244845bcf72b682e0b4457038f1",
+    "unity/Assets/Official/Partners/PlayerPortraits/Image/UI/Portrait/DefaultPortrait.asset": "690c00ece44df5786fd32e2a60ce1a4c7ba1a2186e73210f54da4b751c60f4d6",
+    "unity/Assets/Official/Partners/PlayerPortraits/Image/UI/Portrait/DefaultPortrait.asset.meta": "239e66411e8298c0e86a8fe29495e333f288f312136dc6076945ce3510d80ee8",
+    "assets/reference/current-existing-sprites-source-manifest.json": "646fcdb66f15f97e74c2efa35a384ba5856b055dd5672fd2674541646a8ee137",
+    "unity/Assets/Official/Partners/PlayerPortraits/Image/UI/Portrait/LoadingPortrait.asset": "5af6506a1c4cc97eadd7615dee2750b48829d48dfff93dce3eb7f61e9e883b85",
+    "unity/Assets/Official/Partners/PlayerPortraits/Image/UI/Portrait/LoadingPortrait.asset.meta": "bc29f3173a0cf1e74920b6fe5d66f363817583cc43d06a7958ad335aa4dbfa78",
+    "unity/Assets/Official/Partners/PlayerPortraits/Image/UI/Portrait/DisablePortrait.asset": "93f5427d983770c96841ce5eeab51f6203cc252a637e15168575335fe9e4bdd0",
+    "unity/Assets/Official/Partners/PlayerPortraits/Image/UI/Portrait/DisablePortrait.asset.meta": "52f3b14ac725300fecb5805e00ce4a4f5f919406e6301eedf19e9b2b151b80e2",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/inventory_resource_source_versions.py": "64ce7cf8ff9700c4421bae653b42ef35a176d311b925ec32f2cc878b3d229918",
+    "scripts/refresh_current_portrait_studio_data.py": "0192cb9ed1ec4f5920a3efb110caf0ad110c059a8ad691eeaa6ebda15f4283b6"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Partners/PlayerPortraits/portrait-hierarchy.json",
+      "previous_sha256": "282c3dfaef8d0ae53d33f5b7330cc26ba2db2c618e1d30aba8c91c9327ad446b",
+      "sha256": "d65b5f6eb861b304f3b5c668eecfc34c4a9201cc03d790eb0e9d4039e8326993",
+      "meta_sha256": "96a187aa16a78e64df37137622be394a7f44c82b4cf6de315e4810d06c5cf56e"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/PlayerPortraits/PlayerPortraitSettings.asset",
+      "sha256": "9a79b133a0e1ea91ea2692571154cef7793b63d5fa15c62861265e311231927e",
+      "meta_sha256": "378f2c5dd5734b5c41869cc2aa7d1e9a5d988ab934da7bfdf7fe9ef321db7210"
+    }
+  ],
+  "objects": [
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:-6163310374754358800",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "-6163310374754358800",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "9ffc85ec4366262d33356dddac19af762f4fade9afb5d8cbc69404154fb68419"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:-4907835147123070480",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "-4907835147123070480",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "02547a138a0611c77e8d186053f0c8beb93f8f82b4919cd243f8bdb05750f6df"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:5110459548386486768",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "5110459548386486768",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "3c40e8940e55d45913dc5e45e11cc7da82502b25be49abc2818e07c1af6607d8"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:-3293112509817198096",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "-3293112509817198096",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "e7cb5b821eeda9250f96cc174997fe20cf485a3797ea595ae10f2ccd09aa2f8e"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:7086959530480265712",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "7086959530480265712",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "adc64a92e6eadd31b4e453d8fbeb23f69d1c1401c790783026a986879d893288"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:4347503634087700976",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "4347503634087700976",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "1b5b656603fa0e848a221a2e4ad9b9a82859e8b45db99c6b41f952be4244f026"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:4405852464241732080",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "4405852464241732080",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "15eb0bd44f8cfebe194fbe02c42edbbdbed13fb061ac01dcc4e286baa558495b"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:4563458050744478192",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "4563458050744478192",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "d037832a1cc494d07ededa6e99dc7dbe6e2998b0d67139519d7d80d5f2d41a01"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:3472364316786780656",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "3472364316786780656",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "d2ce85cbb34bd9be6d69b3cc706d5685cecb8361f579688d44674912d888606c"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:4823260961343498736",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "4823260961343498736",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "480965636f0d39582ede583b597b42800946d15fbe7124a1cbbfeee2704b9d37"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:4519980094806780400",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "4519980094806780400",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "9dab04f4d5b50bd2db8aa263237cdb93c3e0c6f1115e9a145b1ee1cfeaf2094e"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:-7252027543674918416",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "-7252027543674918416",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "a6eadb199164d1929efba0fbbe794bad0dafcef49b05dc991b2344535294489e"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:5998958739205286384",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "5998958739205286384",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "1467033aac5b0b29a9a77ec9078c6a3370e9ecc8a0c072d7bf29315b06b47e60"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:985970652091738608",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "985970652091738608",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "d997920c5ffa4f685a44435412c9080114105748650c205e69d4d1c2e31e7d66"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:2433987079682288112",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "2433987079682288112",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "4d85a22be21e72d32326c848e5949e8734981728ee81f64d4bf7d9c3124f911b"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:-5314819504818984464",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "-5314819504818984464",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "8cb2434be63a357260993188abbf7631dbcfe8ee29f168ccccdb4021a13a488b"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:-7418485983090415120",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "-7418485983090415120",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "9bd80a5b83e0c179725d86d1137fb5918c2ca44abc687f0ae1f5503492cab488"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:-9218893465824040464",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "-9218893465824040464",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "aa0f8bd5e9a6f7fc10517ea443b56951f69a8fcbf4d130b934773bc9263ea57a"
+    },
+    {
+      "identity": "cab-1ab27bab75ff1082e4250bc7a1d59af2:-2615541788487620112",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_appearance_portrait.bundle",
+        "bundle_hash": "592ced128565b9e3f814c2dba57945ca",
+        "path_id": "-2615541788487620112",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/592ced128565b9e3f814c2dba57945ca.bundle",
+        "raw_size": 2566,
+        "raw_sha256": "9faeb859f655db0c6c825e54ff8661d0f73061f4cd2c11684989bd656882139c"
+      },
+      "sha256": "345dbfb9b462e162c2eb67f71b405ac567600d777be74ba5998f004d4621e83c"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_modules_playerportrait.bundle",
+        "bundle_hash": "b2bbdefda767f3b9f00117861247e457",
+        "path_id": "1617567432983902382",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/b2bbdefda767f3b9f00117861247e457.bundle",
+        "raw_size": 1022,
+        "raw_sha256": "07537456febefc3daa10b999f9b4c7efc6e3292b57a8d9b071999f4db4e7f942"
+      },
+      "sha256": "c1e705fdc692706b334abf7d15e4c016f6e2c12103e10318ace11d7fa15f0e1b",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": -1358282910510603672
+        },
+        "m_Name": "PlayerPortraitSettings",
+        "mDefaultPortrait": {
+          "m_FileID": 3,
+          "m_PathID": -826708053506928320
+        },
+        "mLoadingPortrait": {
+          "m_FileID": 3,
+          "m_PathID": -7350943888538177426
+        },
+        "mDisablePortrait": {
+          "m_FileID": 3,
+          "m_PathID": -8265749447990988772
+        },
+        "mPhotographyParameters": [
+          {
+            "MyTypes": [
+              1
+            ],
+            "TextureWidth": 260,
+            "TextureHeight": 310,
+            "Size": 1.899999976158142,
+            "mOffset": {
+              "x": 0.0,
+              "y": 1.899999976158142,
+              "z": 0.0
+            },
+            "mCaptureParticle": 1,
+            "mDepthBuffer": 24,
+            "mAppearanceHashWeights": {
+              "mSerializeBuffer": [
+                {
+                  "Key": 0,
+                  "Value": 1
+                },
+                {
+                  "Key": 1,
+                  "Value": 1
+                },
+                {
+                  "Key": 2,
+                  "Value": 1
+                },
+                {
+                  "Key": 3,
+                  "Value": 1
+                },
+                {
+                  "Key": 4,
+                  "Value": 1
+                },
+                {
+                  "Key": 6,
+                  "Value": 1
+                },
+                {
+                  "Key": 9,
+                  "Value": 1
+                },
+                {
+                  "Key": 10,
+                  "Value": 1
+                },
+                {
+                  "Key": 11,
+                  "Value": 1
+                },
+                {
+                  "Key": 12,
+                  "Value": 1
+                }
+              ]
+            },
+            "mExcludeSkinTypes": []
+          },
+          {
+            "MyTypes": [
+              0
+            ],
+            "TextureWidth": 100,
+            "TextureHeight": 120,
+            "Size": 1.0,
+            "mOffset": {
+              "x": -0.07000000029802322,
+              "y": 2.700000047683716,
+              "z": 0.0
+            },
+            "mCaptureParticle": 0,
+            "mDepthBuffer": 0,
+            "mAppearanceHashWeights": {
+              "mSerializeBuffer": [
+                {
+                  "Key": 0,
+                  "Value": 1
+                },
+                {
+                  "Key": 1,
+                  "Value": 1
+                },
+                {
+                  "Key": 2,
+                  "Value": 1
+                },
+                {
+                  "Key": 3,
+                  "Value": 1
+                },
+                {
+                  "Key": 6,
+                  "Value": 1
+                },
+                {
+                  "Key": 9,
+                  "Value": 1
+                },
+                {
+                  "Key": 10,
+                  "Value": 1
+                },
+                {
+                  "Key": 11,
+                  "Value": 1
+                }
+              ]
+            },
+            "mExcludeSkinTypes": [
+              7,
+              8,
+              12
+            ]
+          },
+          {
+            "MyTypes": [
+              2
+            ],
+            "TextureWidth": 520,
+            "TextureHeight": 620,
+            "Size": 4.0,
+            "mOffset": {
+              "x": 0.0,
+              "y": 1.899999976158142,
+              "z": 0.0
+            },
+            "mCaptureParticle": 0,
+            "mDepthBuffer": 0,
+            "mAppearanceHashWeights": {
+              "mSerializeBuffer": [
+                {
+                  "Key": 0,
+                  "Value": 1
+                },
+                {
+                  "Key": 1,
+                  "Value": 1
+                },
+                {
+                  "Key": 2,
+                  "Value": 1
+                },
+                {
+                  "Key": 3,
+                  "Value": 1
+                },
+                {
+                  "Key": 4,
+                  "Value": 1
+                },
+                {
+                  "Key": 5,
+                  "Value": 1
+                },
+                {
+                  "Key": 6,
+                  "Value": 1
+                },
+                {
+                  "Key": 7,
+                  "Value": 1
+                },
+                {
+                  "Key": 9,
+                  "Value": 1
+                },
+                {
+                  "Key": 10,
+                  "Value": 1
+                },
+                {
+                  "Key": 11,
+                  "Value": 1
+                },
+                {
+                  "Key": 12,
+                  "Value": 1
+                },
+                {
+                  "Key": 8,
+                  "Value": 1
+                }
+              ]
+            },
+            "mExcludeSkinTypes": []
+          },
+          {
+            "MyTypes": [
+              3
+            ],
+            "TextureWidth": 312,
+            "TextureHeight": 372,
+            "Size": 1.899999976158142,
+            "mOffset": {
+              "x": 0.0,
+              "y": 1.899999976158142,
+              "z": 0.0
+            },
+            "mCaptureParticle": 0,
+            "mDepthBuffer": 0,
+            "mAppearanceHashWeights": {
+              "mSerializeBuffer": [
+                {
+                  "Key": 0,
+                  "Value": 1
+                },
+                {
+                  "Key": 1,
+                  "Value": 1
+                },
+                {
+                  "Key": 2,
+                  "Value": 1
+                },
+                {
+                  "Key": 3,
+                  "Value": 1
+                },
+                {
+                  "Key": 4,
+                  "Value": 1
+                },
+                {
+                  "Key": 6,
+                  "Value": 1
+                },
+                {
+                  "Key": 9,
+                  "Value": 1
+                },
+                {
+                  "Key": 10,
+                  "Value": 1
+                },
+                {
+                  "Key": 11,
+                  "Value": 1
+                },
+                {
+                  "Key": 12,
+                  "Value": 1
+                }
+              ]
+            },
+            "mExcludeSkinTypes": []
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "unity/Assets/Official/Partners/PlayerPortraits/Image/UI/Portrait/DefaultPortrait.asset",
+      "sha256": "690c00ece44df5786fd32e2a60ce1a4c7ba1a2186e73210f54da4b751c60f4d6",
+      "meta_sha256": "239e66411e8298c0e86a8fe29495e333f288f312136dc6076945ce3510d80ee8",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/287",
+        "manifest": "911_156995",
+        "sha256": "690c00ece44df5786fd32e2a60ce1a4c7ba1a2186e73210f54da4b751c60f4d6",
+        "meta_sha256": "239e66411e8298c0e86a8fe29495e333f288f312136dc6076945ce3510d80ee8"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Partners/PlayerPortraits/Image/UI/Portrait/LoadingPortrait.asset",
+      "sha256": "5af6506a1c4cc97eadd7615dee2750b48829d48dfff93dce3eb7f61e9e883b85",
+      "meta_sha256": "bc29f3173a0cf1e74920b6fe5d66f363817583cc43d06a7958ad335aa4dbfa78",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/285",
+        "manifest": "911_156995",
+        "sha256": "5af6506a1c4cc97eadd7615dee2750b48829d48dfff93dce3eb7f61e9e883b85",
+        "meta_sha256": "bc29f3173a0cf1e74920b6fe5d66f363817583cc43d06a7958ad335aa4dbfa78"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Partners/PlayerPortraits/Image/UI/Portrait/DisablePortrait.asset",
+      "sha256": "93f5427d983770c96841ce5eeab51f6203cc252a637e15168575335fe9e4bdd0",
+      "meta_sha256": "52f3b14ac725300fecb5805e00ce4a4f5f919406e6301eedf19e9b2b151b80e2",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/283",
+        "manifest": "911_156995",
+        "sha256": "93f5427d983770c96841ce5eeab51f6203cc252a637e15168575335fe9e4bdd0",
+        "meta_sha256": "52f3b14ac725300fecb5805e00ce4a4f5f919406e6301eedf19e9b2b151b80e2"
+      }
+    }
+  ],
+  "operation": "Compare complete current typed studio component fields and portrait settings with retained original fields and installed projection; resolve actual Sprite pointers and current installed dependency proofs. Preserve serialized layout, parameters, object IDs, metadata and GUIDs; update only hierarchy provenance version. Runtime code, other settings and the resource adapter retain separate provenance."
+}
