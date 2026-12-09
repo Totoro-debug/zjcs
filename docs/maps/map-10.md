@@ -20,7 +20,7 @@
 
 `FirstBattle` 的运行图与对白按[当前运行数据来源](../../assets/reference/official-map/current-island-story-runtime-source-manifest.json)替换所属历史记录，共用正式地图调度器；保留完整节点参数、端口连接、剧情表记录、对白顺序及角色身份。数据接入不代表弹窗等待、NPC 演出和完整首战流程已完成还原。
 
-非提示弹窗等待按[当前等待来源](../../assets/reference/official-map/story-window-waits-source-manifest.json)保留原始异步帧阶段、遮罩切换及取消清理；条件节点保留同步通知与显式退订。[当前窗口队列](../../assets/reference/official-map/current-window-queue-source-manifest.json)保留普通队列、通知优先队列、当前排队窗口身份、回调顺序与原始配置。所属场景仍须接入原生窗口工厂、容器成员及关闭事件，不能以固定满足条件代替。
+非提示弹窗等待按[当前等待来源](../../assets/reference/official-map/story-window-waits-source-manifest.json)保留原始异步帧阶段、遮罩切换及取消清理；条件节点保留同步通知与显式退订。[当前窗口队列](../../assets/reference/official-map/current-window-queue-source-manifest.json)保留普通队列、通知优先队列、当前排队窗口身份、回调顺序与原始配置。初始岛的窗口类型、遮罩、关闭策略、动画引用及容器顺序按[原生窗口绑定来源](../../assets/reference/official-map/map10-native-window-bindings-source-manifest.json)恢复；本地资源与组件绑定适配复用原始工厂、容器及管理器，不改写源预制体。地图所有弹窗调用点仍须统一接入该原生生命周期，不能以固定满足条件代替。
 
 剧情页签与宅邸底栏查询按[当前查询来源](../../assets/reference/official-map/story-ui-queries-source-manifest.json)读取剧情注册对象的原生选中状态及共享底栏的实际显隐。查询不以可见性替代选中状态，未注册的页签不满足任一目标状态；条件输入保留原图连接。完整条件通知、跨场景调度及所属宅邸引导仍须继续接入与游玩验证。
 

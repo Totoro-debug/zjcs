@@ -1,0 +1,1359 @@
+{
+  "manifest": "911_156995",
+  "mapClassId": 10,
+  "prefabs": [
+    {
+      "name": "CostItemConfirmDialog",
+      "originalPath": "Assets/Prefabs/UI/ConfirmDialog/CostItemConfirmDialog.prefab",
+      "bindings": [
+        {
+          "path": "/CostItemConfirmDialog",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "UIDialogCommon_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "9117691801936652234",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mHideClip": {
+              "asset": "UIDialogCommon_Hide",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "8479375179708917281",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mLoopClip": null,
+            "mMaskType": 3,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 1,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "PayMoneyChangeDialog",
+      "originalPath": "Assets/Prefabs/UI/Pay/PayMoneyChangeDialog.prefab",
+      "bindings": [
+        {
+          "path": "/PayMoneyChangeDialog",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "UIDialogCommon_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "9117691801936652234",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mHideClip": {
+              "asset": "UIDialogCommon_Hide",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "8479375179708917281",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mLoopClip": null,
+            "mMaskType": 3,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 1,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "WorldWitchTouchDialog",
+      "originalPath": "Assets/Prefabs/UI/WorldMap/WorldWitchTouchDialog.prefab",
+      "bindings": [
+        {
+          "path": "/WorldWitchTouchDialog",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": null,
+            "mHideClip": null,
+            "mLoopClip": null,
+            "mMaskType": 3,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 0,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        },
+        {
+          "path": "/WorldWitchTouchDialog",
+          "type": "WindowMaskEffectColor",
+          "enabled": 1,
+          "fields": {
+            "MaskColor": {
+              "r": 0.15294118225574493,
+              "g": 0.08235294371843338,
+              "b": 0.23529411852359772,
+              "a": 0.501960813999176
+            }
+          }
+        },
+        {
+          "path": "/WorldWitchTouchDialog",
+          "type": "WindowMaskEffectColor",
+          "enabled": 1,
+          "fields": {
+            "MaskColor": {
+              "r": 0.15294118225574493,
+              "g": 0.08235294371843338,
+              "b": 0.23529411852359772,
+              "a": 0.501960813999176
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "WorldStageInteractionPreviewDialogWitch",
+      "originalPath": "Assets/Prefabs/UI/WorldMap/WorldStageInteractionPreview/WorldStageInteractionPreviewDialogWitch.prefab",
+      "bindings": [
+        {
+          "path": "/WorldStageInteractionPreviewDialogWitch",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "WorldStageInteractionPreviewDialog6504_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_prefabs_ui_worldmap.bundle",
+                "bundle_hash": "2776e7c00a7313fe2f2e234119545ffd",
+                "path_id": "4892425235039508066",
+                "origin": "official_cdn",
+                "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2776e7c00a7313fe2f2e234119545ffd.bundle",
+                "manifest": "911_156995",
+                "bundle_size": 1247226,
+                "bundle_sha256": "124fbc0f58c06396dc7c038c28c19d1877e80ca85f37abe978d9158634f63cfb"
+              }
+            },
+            "mHideClip": null,
+            "mLoopClip": {
+              "asset": "WorldStageInteractionPreviewDialog_Loop",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_prefabs_ui_worldmap.bundle",
+                "bundle_hash": "2776e7c00a7313fe2f2e234119545ffd",
+                "path_id": "2097452692850189909",
+                "origin": "official_cdn",
+                "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2776e7c00a7313fe2f2e234119545ffd.bundle",
+                "manifest": "911_156995",
+                "bundle_size": 1247226,
+                "bundle_sha256": "124fbc0f58c06396dc7c038c28c19d1877e80ca85f37abe978d9158634f63cfb"
+              }
+            },
+            "mMaskType": 3,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 0,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        },
+        {
+          "path": "/WorldStageInteractionPreviewDialogWitch",
+          "type": "WindowMaskEffectColor",
+          "enabled": 1,
+          "fields": {
+            "MaskColor": {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 0.6509804129600525
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "WorldStageInteractionPreparePlayableDialog",
+      "originalPath": "Assets/Prefabs/UI/WorldMap/WorldStageInteractionPreview/WorldStageInteractionPreparePlayableDialog.prefab",
+      "bindings": [
+        {
+          "path": "/WorldStageInteractionPreparePlayableDialog",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "UIDialog_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "-1795106007289147885",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mHideClip": {
+              "asset": "UIDialog_Hide",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "-4017949286549292378",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mLoopClip": null,
+            "mMaskType": 2,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 0,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "WorldTouchDialogWitchPeriodicityInteraction",
+      "originalPath": "Assets/Prefabs/UI/WorldMap/WorldTouchDialogWitchPeriodicityInteraction.prefab",
+      "bindings": [
+        {
+          "path": "/WorldTouchDialogWitchPeriodicityInteraction",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "UIDialogCommon_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "9117691801936652234",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mHideClip": {
+              "asset": "UIDialogCommon_Hide",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "8479375179708917281",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mLoopClip": null,
+            "mMaskType": 3,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 1,
+            "mAutoCloseWhenContainerDisable": 1,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "WorldStageDialogWithWitchStoryCollect",
+      "originalPath": "Assets/Prefabs/UI/WorldMap/WorldStageDialogWithWitchStoryCollect.prefab",
+      "bindings": [
+        {
+          "path": "/WorldStageDialogWithWitchStoryCollect",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "UIDialog_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "-1795106007289147885",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mHideClip": {
+              "asset": "UIDialog_Hide",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "-4017949286549292378",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mLoopClip": null,
+            "mMaskType": 3,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 1,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "StoryWitchBookDialog",
+      "originalPath": "Assets/Prefabs/UI/StoryBook/StoryWitchBookDialog.prefab",
+      "bindings": [
+        {
+          "path": "/StoryWitchBookDialog",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": null,
+            "mHideClip": null,
+            "mLoopClip": null,
+            "mMaskType": 3,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 0,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        },
+        {
+          "path": "/StoryWitchBookDialog",
+          "type": "WindowMaskEffectColor",
+          "enabled": 1,
+          "fields": {
+            "MaskColor": {
+              "r": 0.15294118225574493,
+              "g": 0.08235294371843338,
+              "b": 0.23529411852359772,
+              "a": 0.501960813999176
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "StoryBookDialog",
+      "originalPath": "Assets/Prefabs/UI/StoryBook/StoryBookDialog.prefab",
+      "bindings": [
+        {
+          "path": "/StoryBookDialog",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": null,
+            "mHideClip": null,
+            "mLoopClip": null,
+            "mMaskType": 3,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 0,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        },
+        {
+          "path": "/StoryBookDialog",
+          "type": "WindowMaskEffectColor",
+          "enabled": 1,
+          "fields": {
+            "MaskColor": {
+              "r": 0.4470588266849518,
+              "g": 0.4470588266849518,
+              "b": 0.4470588266849518,
+              "a": 0.4000000059604645
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "TalkDialog",
+      "originalPath": "Assets/Prefabs/UI/Story/TalkDialog.prefab",
+      "bindings": [
+        {
+          "path": "/TalkDialog",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "TalkDialog_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_share_e80d2b4ed2ee5c2bdc82b595ad0c4fd7.bundle",
+                "bundle_hash": "2bcf25b9a0f3f9a4254c5bbd89fc80a8",
+                "path_id": "3445768169181503920",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/2bcf25b9a0f3f9a4254c5bbd89fc80a8.bundle",
+                "raw_size": 2311,
+                "raw_sha256": "60f12b8a08e51f23e757226e8e2de6baac1e8e9e5303a2d939253fc5a41696c6"
+              }
+            },
+            "mHideClip": null,
+            "mLoopClip": {
+              "asset": "TalkDialog_Loop",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_share_e80d2b4ed2ee5c2bdc82b595ad0c4fd7.bundle",
+                "bundle_hash": "2bcf25b9a0f3f9a4254c5bbd89fc80a8",
+                "path_id": "753524872316172383",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/2bcf25b9a0f3f9a4254c5bbd89fc80a8.bundle",
+                "raw_size": 2311,
+                "raw_sha256": "60f12b8a08e51f23e757226e8e2de6baac1e8e9e5303a2d939253fc5a41696c6"
+              }
+            },
+            "mMaskType": 2,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 0,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "OptionTalkDialog",
+      "originalPath": "Assets/Prefabs/UI/Story/OptionTalkDialog.prefab",
+      "bindings": [
+        {
+          "path": "/OptionTalkDialog",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "TalkDialog_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_share_e80d2b4ed2ee5c2bdc82b595ad0c4fd7.bundle",
+                "bundle_hash": "2bcf25b9a0f3f9a4254c5bbd89fc80a8",
+                "path_id": "3445768169181503920",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/2bcf25b9a0f3f9a4254c5bbd89fc80a8.bundle",
+                "raw_size": 2311,
+                "raw_sha256": "60f12b8a08e51f23e757226e8e2de6baac1e8e9e5303a2d939253fc5a41696c6"
+              }
+            },
+            "mHideClip": null,
+            "mLoopClip": {
+              "asset": "TalkDialog_Loop",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_share_e80d2b4ed2ee5c2bdc82b595ad0c4fd7.bundle",
+                "bundle_hash": "2bcf25b9a0f3f9a4254c5bbd89fc80a8",
+                "path_id": "753524872316172383",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/2bcf25b9a0f3f9a4254c5bbd89fc80a8.bundle",
+                "raw_size": 2311,
+                "raw_sha256": "60f12b8a08e51f23e757226e8e2de6baac1e8e9e5303a2d939253fc5a41696c6"
+              }
+            },
+            "mMaskType": 2,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 0,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "MiniMapFullScreenPanel",
+      "originalPath": "Assets/Prefabs/UI/Map/MiniMap/MiniMapFullScreenPanel.prefab",
+      "bindings": [
+        {
+          "path": "/MiniMapFullScreenPanel",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": null,
+            "mHideClip": null,
+            "mLoopClip": null,
+            "mMaskType": 2,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 0,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "FunctionEntryDialog",
+      "originalPath": "Assets/Prefabs/UI/FunctionEntry/FunctionEntryDialog/FunctionEntryDialog.prefab",
+      "bindings": [
+        {
+          "path": "/FunctionEntryDialog",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "FunctionEntryDialog_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_prefabs_ui_functionentry.bundle",
+                "bundle_hash": "43b755e5103b08fcde88937467a87c0f",
+                "path_id": "-6501457413270371957",
+                "origin": "official_cdn",
+                "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/43b755e5103b08fcde88937467a87c0f.bundle",
+                "manifest": "911_156995",
+                "bundle_size": 103795,
+                "bundle_sha256": "d4ea4c76bced5fa26b4d95d9a765a01192e1946b4ee807d4127e1b15b44777f7"
+              }
+            },
+            "mHideClip": {
+              "asset": "FunctionEntryDialog_Hide",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_prefabs_ui_functionentry.bundle",
+                "bundle_hash": "43b755e5103b08fcde88937467a87c0f",
+                "path_id": "-8450980965288993401",
+                "origin": "official_cdn",
+                "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/43b755e5103b08fcde88937467a87c0f.bundle",
+                "manifest": "911_156995",
+                "bundle_size": 103795,
+                "bundle_sha256": "d4ea4c76bced5fa26b4d95d9a765a01192e1946b4ee807d4127e1b15b44777f7"
+              }
+            },
+            "mLoopClip": null,
+            "mMaskType": 1,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 1,
+            "mAutoCloseWhenContainerDisable": 1,
+            "mIsDuplicate": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "ExploreConfirmDialog",
+      "originalPath": "Assets/Prefabs/UI/Map/Explore/ExploreConfirmDialog.prefab",
+      "bindings": [
+        {
+          "path": "/ExploreConfirmDialog",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "UIDialog_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "-1795106007289147885",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mHideClip": {
+              "asset": "UIDialog_Hide",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "-4017949286549292378",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mLoopClip": null,
+            "mMaskType": 3,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 1,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "ExploreDetailDialog",
+      "originalPath": "Assets/Prefabs/UI/Map/Explore/ExploreDetailDialog.prefab",
+      "bindings": [
+        {
+          "path": "/ExploreDetailDialog",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "UIDialog_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "-1795106007289147885",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mHideClip": {
+              "asset": "UIDialog_Hide",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "-4017949286549292378",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mLoopClip": null,
+            "mMaskType": 3,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 1,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "ExploreRewardPreviewItemDetailDialog",
+      "originalPath": "Assets/Prefabs/UI/Map/Explore/ExploreRewardPreviewItemDetailDialog.prefab",
+      "bindings": [
+        {
+          "path": "/ExploreRewardPreviewItemDetailDialog",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "UIDialog_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "-1795106007289147885",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mHideClip": {
+              "asset": "UIDialog_Hide",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "-4017949286549292378",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mLoopClip": null,
+            "mMaskType": 3,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 1,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "ExploreSelectTokenDialog",
+      "originalPath": "Assets/Prefabs/UI/Map/Explore/ExploreSelectTokenDialog.prefab",
+      "bindings": [
+        {
+          "path": "/ExploreSelectTokenDialog",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "UIDialog_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "-1795106007289147885",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mHideClip": {
+              "asset": "UIDialog_Hide",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "-4017949286549292378",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mLoopClip": null,
+            "mMaskType": 3,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 1,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "AwardListPanel",
+      "originalPath": "Assets/Prefabs/UI/Award/AwardListPanel.prefab",
+      "bindings": [
+        {
+          "path": "/AwardListPanel",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": null,
+            "mHideClip": null,
+            "mLoopClip": null,
+            "mMaskType": 0,
+            "mWindowType": 3,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 0,
+            "mAutoCloseWhenContainerDisable": 1,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "WorldTouchDialogLostGoddess",
+      "originalPath": "Assets/Prefabs/UI/Map/UpgradeResult/WorldTouchDialogLostGoddess.prefab",
+      "bindings": [
+        {
+          "path": "/WorldTouchDialogLostGoddess",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": null,
+            "mHideClip": null,
+            "mLoopClip": null,
+            "mMaskType": 0,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 0,
+            "mAutoCloseWhenContainerDisable": 1,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "LostGoddessResultSkillRankDialog",
+      "originalPath": "Assets/Prefabs/UI/Map/UpgradeResult/LostGoddessResultSkillRankDialog.prefab",
+      "bindings": [
+        {
+          "path": "/LostGoddessResultSkillRankDialog",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "LostGoddessResultSkillRankDialog_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_prefabs_ui_map_upgraderesult.bundle",
+                "bundle_hash": "bd18f18a9e81c7217aa776f0bd5b57de",
+                "path_id": "-9054674755964614768",
+                "origin": "official_cdn",
+                "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/bd18f18a9e81c7217aa776f0bd5b57de.bundle",
+                "manifest": "911_156995",
+                "bundle_size": 223609,
+                "bundle_sha256": "2363c29ae91e968727db840824a53766d3b347fa0eada040b8ea6e4d7fc8c625"
+              }
+            },
+            "mHideClip": {
+              "asset": "LostGoddessResultBaseDialog_Hide",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_prefabs_ui_map_upgraderesult.bundle",
+                "bundle_hash": "bd18f18a9e81c7217aa776f0bd5b57de",
+                "path_id": "2501816470253885914",
+                "origin": "official_cdn",
+                "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/bd18f18a9e81c7217aa776f0bd5b57de.bundle",
+                "manifest": "911_156995",
+                "bundle_size": 223609,
+                "bundle_sha256": "2363c29ae91e968727db840824a53766d3b347fa0eada040b8ea6e4d7fc8c625"
+              }
+            },
+            "mLoopClip": {
+              "asset": "LostGoddessResultBaseDialog_Loop",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_prefabs_ui_map_upgraderesult.bundle",
+                "bundle_hash": "bd18f18a9e81c7217aa776f0bd5b57de",
+                "path_id": "4656877530604215345",
+                "origin": "official_cdn",
+                "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/bd18f18a9e81c7217aa776f0bd5b57de.bundle",
+                "manifest": "911_156995",
+                "bundle_size": 223609,
+                "bundle_sha256": "2363c29ae91e968727db840824a53766d3b347fa0eada040b8ea6e4d7fc8c625"
+              }
+            },
+            "mMaskType": 0,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 0,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "LostGoddessResultCharacterLevelDialog",
+      "originalPath": "Assets/Prefabs/UI/Map/UpgradeResult/LostGoddessResultCharacterLevelDialog.prefab",
+      "bindings": [
+        {
+          "path": "/LostGoddessResultCharacterLevelDialog",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "LostGoddessResultBaseDialog_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_prefabs_ui_map_upgraderesult.bundle",
+                "bundle_hash": "bd18f18a9e81c7217aa776f0bd5b57de",
+                "path_id": "-3431819150127800169",
+                "origin": "official_cdn",
+                "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/bd18f18a9e81c7217aa776f0bd5b57de.bundle",
+                "manifest": "911_156995",
+                "bundle_size": 223609,
+                "bundle_sha256": "2363c29ae91e968727db840824a53766d3b347fa0eada040b8ea6e4d7fc8c625"
+              }
+            },
+            "mHideClip": {
+              "asset": "LostGoddessResultBaseDialog_Hide",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_prefabs_ui_map_upgraderesult.bundle",
+                "bundle_hash": "bd18f18a9e81c7217aa776f0bd5b57de",
+                "path_id": "2501816470253885914",
+                "origin": "official_cdn",
+                "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/bd18f18a9e81c7217aa776f0bd5b57de.bundle",
+                "manifest": "911_156995",
+                "bundle_size": 223609,
+                "bundle_sha256": "2363c29ae91e968727db840824a53766d3b347fa0eada040b8ea6e4d7fc8c625"
+              }
+            },
+            "mLoopClip": {
+              "asset": "LostGoddessResultBaseDialog_Loop",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_prefabs_ui_map_upgraderesult.bundle",
+                "bundle_hash": "bd18f18a9e81c7217aa776f0bd5b57de",
+                "path_id": "4656877530604215345",
+                "origin": "official_cdn",
+                "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/bd18f18a9e81c7217aa776f0bd5b57de.bundle",
+                "manifest": "911_156995",
+                "bundle_size": 223609,
+                "bundle_sha256": "2363c29ae91e968727db840824a53766d3b347fa0eada040b8ea6e4d7fc8c625"
+              }
+            },
+            "mMaskType": 0,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 0,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "LostGoddessResultPlayerPropDialog",
+      "originalPath": "Assets/Prefabs/UI/Map/UpgradeResult/LostGoddessResultPlayerPropDialog.prefab",
+      "bindings": [
+        {
+          "path": "/LostGoddessResultPlayerPropDialog",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "LostGoddessResultBaseDialog_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_prefabs_ui_map_upgraderesult.bundle",
+                "bundle_hash": "bd18f18a9e81c7217aa776f0bd5b57de",
+                "path_id": "-3431819150127800169",
+                "origin": "official_cdn",
+                "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/bd18f18a9e81c7217aa776f0bd5b57de.bundle",
+                "manifest": "911_156995",
+                "bundle_size": 223609,
+                "bundle_sha256": "2363c29ae91e968727db840824a53766d3b347fa0eada040b8ea6e4d7fc8c625"
+              }
+            },
+            "mHideClip": {
+              "asset": "LostGoddessResultBaseDialog_Hide",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_prefabs_ui_map_upgraderesult.bundle",
+                "bundle_hash": "bd18f18a9e81c7217aa776f0bd5b57de",
+                "path_id": "2501816470253885914",
+                "origin": "official_cdn",
+                "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/bd18f18a9e81c7217aa776f0bd5b57de.bundle",
+                "manifest": "911_156995",
+                "bundle_size": 223609,
+                "bundle_sha256": "2363c29ae91e968727db840824a53766d3b347fa0eada040b8ea6e4d7fc8c625"
+              }
+            },
+            "mLoopClip": {
+              "asset": "LostGoddessResultBaseDialog_Loop",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_prefabs_ui_map_upgraderesult.bundle",
+                "bundle_hash": "bd18f18a9e81c7217aa776f0bd5b57de",
+                "path_id": "4656877530604215345",
+                "origin": "official_cdn",
+                "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/bd18f18a9e81c7217aa776f0bd5b57de.bundle",
+                "manifest": "911_156995",
+                "bundle_size": 223609,
+                "bundle_sha256": "2363c29ae91e968727db840824a53766d3b347fa0eada040b8ea6e4d7fc8c625"
+              }
+            },
+            "mMaskType": 0,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 0,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "WorldTouchDialogWithPreview",
+      "originalPath": "Assets/Prefabs/UI/WorldMap/WorldTouchDialogWithPreview.prefab",
+      "bindings": [
+        {
+          "path": "/WorldTouchDialogWithPreview",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "UIDialogCommon_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "9117691801936652234",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mHideClip": {
+              "asset": "UIDialogCommon_Hide",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "8479375179708917281",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mLoopClip": null,
+            "mMaskType": 3,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 1,
+            "mAutoCloseWhenContainerDisable": 1,
+            "mIsDuplicate": 1
+          }
+        },
+        {
+          "path": "/WorldTouchDialogWithPreview",
+          "type": "WindowMaskEffectColor",
+          "enabled": 1,
+          "fields": {
+            "MaskColor": {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "WorldTouchDialogPeriodicityInteraction",
+      "originalPath": "Assets/Prefabs/UI/WorldMap/WorldTouchDialogPeriodicityInteraction.prefab",
+      "bindings": [
+        {
+          "path": "/WorldTouchDialogPeriodicityInteraction",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "UIDialogCommon_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "9117691801936652234",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mHideClip": {
+              "asset": "UIDialogCommon_Hide",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "8479375179708917281",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mLoopClip": null,
+            "mMaskType": 3,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 1,
+            "mAutoCloseWhenContainerDisable": 1,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "WorldTouchDialogNegativePeriodicityInteraction",
+      "originalPath": "Assets/Prefabs/UI/WorldMap/WorldTouchDialogNegativePeriodicityInteraction.prefab",
+      "bindings": [
+        {
+          "path": "/WorldTouchDialogNegativePeriodicityInteraction",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "UIDialogCommon_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "9117691801936652234",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mHideClip": {
+              "asset": "UIDialogCommon_Hide",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_animation_ui.bundle",
+                "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+                "path_id": "8479375179708917281",
+                "origin": "apk_zip",
+                "manifest": "911_156995",
+                "apk_manifest": "895_156822",
+                "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+                "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+                "raw_size": 7330,
+                "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+              }
+            },
+            "mLoopClip": null,
+            "mMaskType": 3,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 1,
+            "mAutoCloseWhenContainerDisable": 1,
+            "mIsDuplicate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "WorldStageInteractionPreviewDialogHeroStatue",
+      "originalPath": "Assets/Prefabs/UI/WorldMap/WorldStageInteractionPreview/WorldStageInteractionPreviewDialogHeroStatue.prefab",
+      "bindings": [
+        {
+          "path": "/WorldStageInteractionPreviewDialogHeroStatue",
+          "type": "PopupWindow",
+          "enabled": 1,
+          "fields": {
+            "mShowClip": {
+              "asset": "WorldStageInteractionPreviewDialog6570_Show",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_prefabs_ui_worldmap.bundle",
+                "bundle_hash": "2776e7c00a7313fe2f2e234119545ffd",
+                "path_id": "-536755414182802522",
+                "origin": "official_cdn",
+                "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2776e7c00a7313fe2f2e234119545ffd.bundle",
+                "manifest": "911_156995",
+                "bundle_size": 1247226,
+                "bundle_sha256": "124fbc0f58c06396dc7c038c28c19d1877e80ca85f37abe978d9158634f63cfb"
+              }
+            },
+            "mHideClip": null,
+            "mLoopClip": {
+              "asset": "WorldStageInteractionPreviewDialog_Loop",
+              "type": "AnimationClip",
+              "source": {
+                "bundle": "defaultpackage_assets_prefabs_ui_worldmap.bundle",
+                "bundle_hash": "2776e7c00a7313fe2f2e234119545ffd",
+                "path_id": "2097452692850189909",
+                "origin": "official_cdn",
+                "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2776e7c00a7313fe2f2e234119545ffd.bundle",
+                "manifest": "911_156995",
+                "bundle_size": 1247226,
+                "bundle_sha256": "124fbc0f58c06396dc7c038c28c19d1877e80ca85f37abe978d9158634f63cfb"
+              }
+            },
+            "mMaskType": 3,
+            "mWindowType": 2,
+            "mFullScreen": 0,
+            "mCloseByClickMask": 0,
+            "mAutoCloseWhenContainerDisable": 0,
+            "mIsDuplicate": 1
+          }
+        },
+        {
+          "path": "/WorldStageInteractionPreviewDialogHeroStatue",
+          "type": "WindowMaskEffectColor",
+          "enabled": 1,
+          "fields": {
+            "MaskColor": {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 0.6509804129600525
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "WorldCanvas",
+      "originalPath": "Assets/Prefabs/UI/Map/World/WorldCanvas.prefab",
+      "bindings": [
+        {
+          "path": "/WorldCanvas/Content/Popup",
+          "type": "WindowContainer",
+          "enabled": 1,
+          "fields": {
+            "mContainerType": 0,
+            "ContainerPriority": 0,
+            "MaskList": [
+              {
+                "path": "/WorldCanvas/Content/Popup/invisableMask",
+                "type": "WindowMask"
+              },
+              {
+                "path": "/WorldCanvas/Content/Popup/Mask",
+                "type": "WindowMask"
+              },
+              {
+                "path": "/WorldCanvas/Content/Popup/BlurMask",
+                "type": "WindowBlurMask"
+              }
+            ]
+          }
+        },
+        {
+          "path": "/WorldCanvas/Content/Popup/invisableMask",
+          "type": "WindowMask",
+          "enabled": 1,
+          "fields": {
+            "mMaskType": 2,
+            "mBtn": {
+              "path": "/WorldCanvas/Content/Popup/invisableMask",
+              "type": "Button"
+            },
+            "mMaskImg": null
+          }
+        },
+        {
+          "path": "/WorldCanvas/Content/Popup/Mask",
+          "type": "WindowMask",
+          "enabled": 1,
+          "fields": {
+            "mMaskType": 1,
+            "mBtn": {
+              "path": "/WorldCanvas/Content/Popup/Mask",
+              "type": "Button"
+            },
+            "mMaskImg": {
+              "path": "/WorldCanvas/Content/Popup/Mask",
+              "type": "Image"
+            }
+          }
+        },
+        {
+          "path": "/WorldCanvas/Content/Popup/BlurMask",
+          "type": "WindowBlurMask",
+          "enabled": 1,
+          "fields": {
+            "mMaskType": 3,
+            "mBtn": {
+              "path": "/WorldCanvas/Content/Popup/BlurMask",
+              "type": "Button"
+            },
+            "mMaskImg": null,
+            "mImage": {
+              "path": "/WorldCanvas/Content/Popup/BlurMask",
+              "type": "RawImage"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
