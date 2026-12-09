@@ -1,0 +1,100 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "format_changed": false,
+  "inputs": {
+    "assets/reference/current-reindexed-control-subtrees-source-manifest.json": "b660c91f0a72515ab5b1ad2b1e29442d4fc7e7c581e8403e92bd9d9de5f50c74",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerRosterAssetCatalog.asset": "1abbbd6e6183ff407edce444d9ca39e55a3def57c878500c28f4d29d306fa1c9",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerRosterAssetCatalog.asset.meta": "a3b4734746d0ef1df1bcab22b4acf68d005e1cd35f7daf52dcb8cf3a16da2568",
+    "assets/reference/partner-roster-runtime-source-manifest.json": "1ea9ac109befdb98498bd747a39d3f95ff7209e322307febc286571a1e61854e",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerRosterAssetCatalog.cs": "53295c0df34ab4d4f4fa01e876c04c8153beb468cfeebd2cae0489a0e5719cad",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerRosterAssetCatalog.cs.meta": "9f6239c93549b7984d03fb542594c10b8962cf7fff460430d01ddc34c566f341",
+    "unity/Assets/Official/Partners/UI/Roster/NpcRosterContent.prefab": "77db167c167a2147191481151995a431862d753f412f8711c36f209b630561d0",
+    "unity/Assets/Official/Partners/UI/Roster/NpcRosterContent.prefab.meta": "efe86c6472d56357ff7a701be73d58b92d429f9f735aa26ff3345c5daf20c5a7",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerRosterImages.asset": "58e0307ab9500e7e5a6ac7fe3bc5f6c307d9eb7ade5b83d840731d0debe7f67e",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerRosterImages.asset.meta": "ab09e65a781e2385d56fbe7ae57aa923a80bc0852255d858dbd2d2e70525c07d",
+    "assets/reference/current-image-resource-catalogs-source-manifest.json": "8b7bbed5dd796ebd486a512a333cb1c184d1985c8568ef1b08ca53025847a833",
+    "unity/Assets/Official/Partners/UI/Card/partner-card-images.json": "ff8f0e331b7fca29c735cdbcbe19362b4e5260c00ccb1d38bb8a3131016472f5",
+    "unity/Assets/Official/Partners/UI/Card/partner-card-images.json.meta": "4a96846d192bd05b4e7880e9b751d14f6506d511337a05ae91cf218c45590d01",
+    "assets/reference/current-partner-card-gift-catalogs-source-manifest.json": "2c2e943ffb9cfe2a4ff940b998b971720ea65ffd498b4a88ce349ebd3d396eef",
+    "unity/Assets/Official/Partners/UI/Roster/partner-roster-texts.json": "20fcf09776dc03a77d507296400fd1b060bf707d190f4f6531b15ee834a1653d",
+    "unity/Assets/Official/Partners/UI/Roster/partner-roster-texts.json.meta": "dde50ea7662dcc1e5ce31aa2b3f86b9163e33feb64969b5ea55c8ff72d8e4c8c",
+    "assets/reference/current-partner-text-catalogs-source-manifest.json": "dc3c69cf0baba3f25c719d5b600830e3b925a5ddc8b6b21bb6c5431c48bc7cd5",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/bind_current_pointer_adapter_catalogs.py": "61e14c9cc1767490bd35474697697ef5dbabe66fae76d66561c3faa72dc6997d"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerRosterAssetCatalog.asset",
+      "sha256": "1abbbd6e6183ff407edce444d9ca39e55a3def57c878500c28f4d29d306fa1c9",
+      "meta_sha256": "a3b4734746d0ef1df1bcab22b4acf68d005e1cd35f7daf52dcb8cf3a16da2568",
+      "historical": [
+        {
+          "receipt": "assets/reference/partner-roster-runtime-source-manifest.json",
+          "pointer": "/outputs/unity~1Assets~1Game~1Resources~1Partners~1OfficialPartnerRosterAssetCatalog.asset",
+          "manifest": "884_156692",
+          "sha256": "1abbbd6e6183ff407edce444d9ca39e55a3def57c878500c28f4d29d306fa1c9",
+          "meta_sha256": null
+        }
+      ],
+      "script": "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerRosterAssetCatalog.cs",
+      "bindings": {
+        "rosterPrefab": "unity/Assets/Official/Partners/UI/Roster/NpcRosterContent.prefab",
+        "images": "unity/Assets/Game/Resources/Partners/OfficialPartnerRosterImages.asset",
+        "cardTexts": "unity/Assets/Official/Partners/UI/Card/partner-card-images.json",
+        "rosterTexts": "unity/Assets/Official/Partners/UI/Roster/partner-roster-texts.json"
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "unity/Assets/Official/Partners/UI/Roster/NpcRosterContent.prefab",
+      "sha256": "77db167c167a2147191481151995a431862d753f412f8711c36f209b630561d0",
+      "meta_sha256": "efe86c6472d56357ff7a701be73d58b92d429f9f735aa26ff3345c5daf20c5a7",
+      "proof": {
+        "receipt": "assets/reference/current-reindexed-control-subtrees-source-manifest.json",
+        "pointer": "/outputs/1",
+        "manifest": "911_156995",
+        "sha256": "77db167c167a2147191481151995a431862d753f412f8711c36f209b630561d0",
+        "meta_sha256": "efe86c6472d56357ff7a701be73d58b92d429f9f735aa26ff3345c5daf20c5a7"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerRosterImages.asset",
+      "sha256": "58e0307ab9500e7e5a6ac7fe3bc5f6c307d9eb7ade5b83d840731d0debe7f67e",
+      "meta_sha256": "ab09e65a781e2385d56fbe7ae57aa923a80bc0852255d858dbd2d2e70525c07d",
+      "proof": {
+        "receipt": "assets/reference/current-image-resource-catalogs-source-manifest.json",
+        "pointer": "/outputs/7",
+        "manifest": "911_156995",
+        "sha256": "58e0307ab9500e7e5a6ac7fe3bc5f6c307d9eb7ade5b83d840731d0debe7f67e",
+        "meta_sha256": "ab09e65a781e2385d56fbe7ae57aa923a80bc0852255d858dbd2d2e70525c07d"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/Card/partner-card-images.json",
+      "sha256": "ff8f0e331b7fca29c735cdbcbe19362b4e5260c00ccb1d38bb8a3131016472f5",
+      "meta_sha256": "4a96846d192bd05b4e7880e9b751d14f6506d511337a05ae91cf218c45590d01",
+      "proof": {
+        "receipt": "assets/reference/current-partner-card-gift-catalogs-source-manifest.json",
+        "pointer": "/outputs/0",
+        "manifest": "911_156995",
+        "sha256": "ff8f0e331b7fca29c735cdbcbe19362b4e5260c00ccb1d38bb8a3131016472f5",
+        "meta_sha256": "4a96846d192bd05b4e7880e9b751d14f6506d511337a05ae91cf218c45590d01"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/Roster/partner-roster-texts.json",
+      "sha256": "20fcf09776dc03a77d507296400fd1b060bf707d190f4f6531b15ee834a1653d",
+      "meta_sha256": "dde50ea7662dcc1e5ce31aa2b3f86b9163e33feb64969b5ea55c8ff72d8e4c8c",
+      "proof": {
+        "receipt": "assets/reference/current-partner-text-catalogs-source-manifest.json",
+        "pointer": "/outputs/8",
+        "manifest": "911_156995",
+        "sha256": "20fcf09776dc03a77d507296400fd1b060bf707d190f4f6531b15ee834a1653d",
+        "meta_sha256": "dde50ea7662dcc1e5ce31aa2b3f86b9163e33feb64969b5ea55c8ff72d8e4c8c"
+      }
+    }
+  ],
+  "operation": "Existing local reference-only adapter catalogs: every non-system field is a non-null resource pointer with a current complete installed output proof. Verify historical installed bytes, exact GUIDs and local object IDs, preserve catalog bytes and loading identity. Native prefab format changes are validated by their own receipts; adapter format and content are identical and need no additional runtime validation. Scalar settings, business logic and unreferenced resources are excluded."
+}
