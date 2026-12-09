@@ -47,7 +47,10 @@ namespace Zjcs.Presentation.World
         }
 
         internal static MapPuzzleRule[] ReadPuzzleRules(int mapClassId, Map10RuntimeStoryData story) =>
-            mapClassId == 14 ? Map14PuzzleAssets.LoadDefault().Load().Rules : story?.puzzleRules;
+            mapClassId == 14 ? Map14PuzzleAssets.LoadDefault().Load().Rules
+                // The island has no puzzle terminals or push/overlap entities;
+                // its story catalog therefore omits this optional collection.
+                : mapClassId == 10 ? story?.puzzleRules ?? Array.Empty<MapPuzzleRule>() : story?.puzzleRules;
 
         internal static OfflineMapPuzzleSession OpenPuzzles(MapPuzzleRule[] rules, MapPuzzleEntityState[] saved,
             IReadOnlyDictionary<int, Entity> entities, Func<Map10LocalSave> local)
