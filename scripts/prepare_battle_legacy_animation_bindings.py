@@ -4,14 +4,16 @@ import re
 from pathlib import Path
 from hashlib import sha256
 
-from official_apk import Apk, ROOT
+from official_apk import ROOT
+from official_source import OfficialSource
+from current_native_apk import CurrentNativeApk
 from prepare_battle_scene_appearance_runtime import identity, meta, write_changed
 
 DEST = ROOT / 'unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs'
-EXPORT_ROOT = ROOT / '.tools/source-packages/current/884_156692/native-conversion/native-export-all'
+EXPORT_ROOT = ROOT / '.tools/source-packages/current/native-conversion/native-export'
 EXPORT = EXPORT_ROOT / 'ExportedProject/Assets'
 GRAPH_RECEIPT = ROOT / 'assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json'
-RECEIPT = ROOT / 'assets/reference/battle-animation/legacy-animation-bindings-source-manifest.json'
+RECEIPT = ROOT / 'assets/reference/battle-animation/current-legacy-animation-bindings-source-manifest.json'
 NAME = 'Eff_Monster_3511_Skill02_3'
 PREFABS = tuple('Prefabs/EcEntity/Fight/FightSkill/63110/' + name + '.prefab'
                 for name in ('playable63110', 'playable63110up', 'playable63110down'))
@@ -21,12 +23,35 @@ def digest(raw):
     return sha256(raw).hexdigest()
 
 
+ANIMATION_BLOCK = re.compile(r'(?ms)^--- !u!111 &-?\d+\nAnimation:\n.*?(?=^--- !u!|\Z)')
+
+
+def bind_legacy_consumer(text, clip_guid, clone_guid):
+    replacements = 0
+
+    def replace(match):
+        nonlocal replacements
+        body = match[0]
+        if clip_guid in body or clone_guid in body:
+            replacements += 1
+            return body.replace('guid: ' + clip_guid, 'guid: ' + clone_guid)
+        return body
+
+    result = ANIMATION_BLOCK.sub(replace, text)
+    if replacements != 1:
+        raise ValueError('Expected one converted Animation consumer')
+    return result
+
+
 def prepare():
+    selected = OfficialSource()
     proof = json.loads(GRAPH_RECEIPT.read_text(encoding='utf-8'))
-    export_receipt = EXPORT_ROOT.parent / 'native-export-all-source-manifest.json'
+    export_receipt = EXPORT_ROOT.parent / 'native-export-source-manifest.json'
     exported = json.loads(export_receipt.read_text(encoding='utf-8'))
-    if proof['manifest'] != '884_156692' or exported['manifest'] != proof['manifest']:
+    if selected.version != '911_156995' or proof['manifest'] != selected.version or exported['manifest'] != proof['manifest']:
         raise ValueError('Review the active native animation input version.')
+    if identity(export_receipt) != proof['native_export_receipt']:
+        raise ValueError('Current native animation export receipt changed.')
     verified = {row['path']: row['sha256'] for row in exported['outputs']}
     records = {row['path']: row for row in proof['outputs']}
     inputs = []
@@ -54,7 +79,7 @@ def prepare():
     clip_guid = re.search(r'(?m)^guid: ([a-f0-9]{32})$', current(Path(str(clip) + '.meta')))[1]
     if text != original:
         raise ValueError('Review original animation curves before making a Legacy copy.')
-    apk = Apk.current()
+    apk = CurrentNativeApk(selected.prepared_path / 'native-conversion', selected.version)
     try:
         if apk.version != proof['manifest']:
             raise ValueError('Native animation inputs differ from the selected official version.')
@@ -77,7 +102,7 @@ def prepare():
     clone_guid = re.search(r'(?m)^guid: ([a-f0-9]{32})$', clone_meta.read_text(encoding='utf-8-sig'))[1]
     outputs = [clone, clone_meta]
     bindings = []
-    block = re.compile(r'(?ms)^--- !u!111 &\d+\nAnimation:\n.*?(?=^--- !u!|\Z)')
+    block = ANIMATION_BLOCK
     for relative in PREFABS:
         raw_source = source(relative)
         source(Path(relative).as_posix() + '.meta')
@@ -86,19 +111,7 @@ def prepare():
             raise ValueError('Expected one original Animation consumer in ' + relative)
         path = DEST / relative
         before = current(path)
-        replacements = 0
-
-        def replace(match):
-            nonlocal replacements
-            body = match[0]
-            if clip_guid in body or clone_guid in body:
-                replacements += 1
-                return body.replace('guid: ' + clip_guid, 'guid: ' + clone_guid)
-            return body
-
-        after = block.sub(replace, before)
-        if replacements != 1:
-            raise ValueError('Expected one converted Animation consumer in ' + relative)
+        after = bind_legacy_consumer(before, clip_guid, clone_guid)
         write_changed(path, after)
         records[path.relative_to(ROOT).as_posix()] = identity(path)
         outputs.append(path)

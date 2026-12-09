@@ -44,6 +44,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 编辑器与资源兼容性必须实际验证。依赖缺失、解码失败、脚本重绑定、shader 编译或渲染异常应逐项定位，不能以替代美术或修改来源凭据规避。
 
+原生片段同时被 `Animation` 与 `Animator` 使用时，按[当前双模式动画绑定](../assets/reference/battle-animation/current-legacy-animation-bindings-source-manifest.json)为 `Animation` 保留仅改变 Legacy 标记的副本，`Animator` 继续引用原片段；曲线、事件和其余设置保持一致，整组资源更新后须重新应用并核对该绑定。
+
 官方仅保留部分关键词组合的 shader，Windows 构建按实际保留的程序组合编译和过滤；新增原生 shader 时同步接入公共过滤器，同名 shader 的独立载荷也须分别登记。替换或删除载荷时同步移除失效绑定并重核程序域总数，不生成官方未提供的程序。
 
 官方对象完整字节相同且无外部引用时，可按[独立对象来源绑定](../assets/reference/current-inline-native-objects-source-manifest.json)沿用已有原生转换结果，保留文件与元数据。网格的外部流数据、对象引用及内容变化另行处理，不能只比较主对象就认定依赖也已迁移。

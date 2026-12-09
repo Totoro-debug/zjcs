@@ -41,6 +41,8 @@ def main(reviewed_views=None, basis_catalog=None, basis_receipt=None, resume_nat
         family='SkillGraphs', cache_name='native-conversion', generator=Path(__file__),
         external_assets=verified_noise_mask_binding(cache), restore_current_views=True, reviewed_views=reviewed_views,
         basis_catalog=basis_catalog, basis_receipt=basis_receipt, resume_native=resume_native)
+    from prepare_battle_legacy_animation_bindings import prepare as restore_legacy_bindings
+    restore_legacy_bindings()
     print('Current complete native skill graph family replaced.', flush=True)
 
 
