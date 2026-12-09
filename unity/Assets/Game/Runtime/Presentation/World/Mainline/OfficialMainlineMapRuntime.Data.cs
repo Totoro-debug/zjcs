@@ -93,6 +93,15 @@ namespace Zjcs.Presentation.World
             if (mapClassId == 10) OfficialIslandStoryCatalog.ApplyCurrentStories(storyDataValue);
 
             foreach (Map10RuntimeStage value in battles.stages) stages.Add(value.Id, value);
+            if (mapClassId == 10)
+            {
+                TextAsset entityRules = Resources.Load<TextAsset>("Map10/entity-rules");
+                var rules = entityRules == null ? null : JsonUtility.FromJson<Map10RuntimeStoryData>(entityRules.text);
+                if (rules == null || rules.manifest != "911_156995" || rules.mapClassId != 10
+                    || rules.entityTemplates == null || rules.entityTemplates.Length == 0)
+                    throw new InvalidDataException("Current island entity rules are missing or malformed.");
+                storyDataValue.entityTemplates = rules.entityTemplates;
+            }
             foreach (Map10RuntimeEntityTemplate template in storyDataValue.entityTemplates
                          ?? Array.Empty<Map10RuntimeEntityTemplate>())
             {
