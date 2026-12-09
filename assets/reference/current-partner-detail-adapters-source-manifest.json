@@ -1,0 +1,131 @@
+{
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "catalogs": [
+    {
+      "dependencies": [
+        {
+          "field": "talkPrefab",
+          "meta_sha256": "1e0cb9307f2281a6822cdb51115236470d271359a6968267397de1f0ff84d13f",
+          "path": "unity/Assets/Official/Partners/UI/DetailTalk/NpcDetailTalk.prefab",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "1e0cb9307f2281a6822cdb51115236470d271359a6968267397de1f0ff84d13f",
+            "pointer": "/outputs/0",
+            "receipt": "assets/reference/current-partner-detail-subtrees-source-manifest.json",
+            "sha256": "dff925980e38d3ccfa2359a851a01992f5ca9aa59621861ebbefd5958179b76f"
+          },
+          "reference": {
+            "fileID": 1089843903986396,
+            "guid": "14243569b8cb02d8432c39b3e883c846",
+            "type": 3
+          },
+          "sha256": "dff925980e38d3ccfa2359a851a01992f5ca9aa59621861ebbefd5958179b76f"
+        },
+        {
+          "field": "texts",
+          "meta_sha256": "36161244df31fbebd0c3141745e02d39818f1776894592d9367164510144a71a",
+          "path": "unity/Assets/Official/Partners/UI/DetailTalk/partner-detail-talk-texts.json",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "36161244df31fbebd0c3141745e02d39818f1776894592d9367164510144a71a",
+            "pointer": "/outputs/2",
+            "receipt": "assets/reference/current-partner-text-catalogs-source-manifest.json",
+            "sha256": "339d9386baafa82d75b74beaf022d9336c928bb4e664328fd9bb9079255a654f"
+          },
+          "reference": {
+            "fileID": 4900000,
+            "guid": "5fcf9e1b5b1346ada3d94e053166bb3c",
+            "type": 3
+          },
+          "sha256": "339d9386baafa82d75b74beaf022d9336c928bb4e664328fd9bb9079255a654f"
+        }
+      ],
+      "historical": [
+        {
+          "manifest": "884_156692",
+          "meta_sha256": null,
+          "pointer": "/installed_output_sha256/unity~1Assets~1Game~1Resources~1Partners~1OfficialPartnerDetailTalkAssetCatalog.asset",
+          "receipt": "assets/reference/partner-detail-talk-source-manifest.json",
+          "sha256": "83515355030b0aef25aa48fb18ed196f79c6b74f4ad53f10ad248f55873e0448"
+        }
+      ],
+      "installed_snapshot_sha256": "83515355030b0aef25aa48fb18ed196f79c6b74f4ad53f10ad248f55873e0448",
+      "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerDetailTalkAssetCatalog.asset",
+      "script": "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerDetailTalkAssetCatalog.cs"
+    },
+    {
+      "dependencies": [
+        {
+          "field": "entryPrefab",
+          "meta_sha256": "cd50236c4454acf8daf59db03920bbc4d1d65480955bfa7cc89be1b3d3afd559",
+          "path": "unity/Assets/Official/Partners/UI/DialogueEntry/NpcPanelDialogueEntry.prefab",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "cd50236c4454acf8daf59db03920bbc4d1d65480955bfa7cc89be1b3d3afd559",
+            "pointer": "/outputs/1",
+            "receipt": "assets/reference/current-partner-detail-subtrees-source-manifest.json",
+            "sha256": "cc494141b5d6d458b7b547fd2596152fa4d4de01be3d0499f9ba83975cd8eb07"
+          },
+          "reference": {
+            "fileID": 1711914853252429,
+            "guid": "065dcb7009060a908a1f9e6001b0a854",
+            "type": 3
+          },
+          "sha256": "cc494141b5d6d458b7b547fd2596152fa4d4de01be3d0499f9ba83975cd8eb07"
+        }
+      ],
+      "historical": [
+        {
+          "manifest": "884_156692",
+          "meta_sha256": null,
+          "pointer": "/installed_output_sha256/unity~1Assets~1Game~1Resources~1Partners~1OfficialPartnerDialogueAssetCatalog.asset",
+          "receipt": "assets/reference/partner-dialogue-entry-native-source-manifest.json",
+          "sha256": "c419f29f1ca17259b3d369dcf96e43fd696926545df009fd85cadd37f1dec740"
+        }
+      ],
+      "installed_snapshot_sha256": "c419f29f1ca17259b3d369dcf96e43fd696926545df009fd85cadd37f1dec740",
+      "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerDialogueAssetCatalog.asset",
+      "script": "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerDialogueAssetCatalog.cs"
+    }
+  ],
+  "format_changed": false,
+  "inputs": {
+    "assets/reference/current-partner-detail-subtrees-source-manifest.json": "a510960c58a24a23b148ba302be179ee3edbf155cab75a208576ffba8ffaf4f2",
+    "assets/reference/current-partner-text-catalogs-source-manifest.json": "dc3c69cf0baba3f25c719d5b600830e3b925a5ddc8b6b21bb6c5431c48bc7cd5",
+    "assets/reference/partner-detail-talk-source-manifest.json": "55be12c6d06ec21f3a5a515fcfe31c12f450f13b658e5a82c9149b97dad6d6d8",
+    "assets/reference/partner-dialogue-entry-native-source-manifest.json": "f58a26eeca241b9157134ba1896106b2083a33a6994105ce3eff0c8073d58846",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "output/validation/resource-refresh-c54fe41685a04c8dbc9866f54104bdc5/catalog-reference-guid-paths.json": "c720fb1baf9f0655f0b61da6b1828910b474b2fe185fc152471ba5d2c1762181",
+    "scripts/bind_current_partner_detail_adapters.py": "4c3b26c54e5f35d2c85451509a556132e22648232bf4455c724ddcec51c8f2ba",
+    "scripts/inventory_resource_source_versions.py": "64ce7cf8ff9700c4421bae653b42ef35a176d311b925ec32f2cc878b3d229918",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerDetailTalkAssetCatalog.asset": "83515355030b0aef25aa48fb18ed196f79c6b74f4ad53f10ad248f55873e0448",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerDetailTalkAssetCatalog.asset.meta": "d1aa98078e2f6582fe6cdd6ff4b87b7d13accf4f8da97e665944bb25afa0d3fa",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerDialogueAssetCatalog.asset": "c419f29f1ca17259b3d369dcf96e43fd696926545df009fd85cadd37f1dec740",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerDialogueAssetCatalog.asset.meta": "a521cca42992f9721e3ff38ab0f376cda8124e6e4a395c4532435ace7102e21e",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerDetailTalkAssetCatalog.cs": "0b9119e7c33b03f9d4cd47274da9297f24859182d658aa73bba74aadf15beb69",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerDetailTalkAssetCatalog.cs.meta": "dd7bb420219dc8fefa5a0c953ddf279541bfadea0ce832fa548b2d2a40167c8f",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerDialogueAssetCatalog.cs": "b06db321414b09bae6ec30aae4b8b413a1ee81f307e872f6bb60906a7b7706ce",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerDialogueAssetCatalog.cs.meta": "254109179a82ea1238d79ed7baebb8a33cb9e1ff82c3580acdf885f075db6fda",
+    "unity/Assets/Official/Partners/UI/DetailTalk/NpcDetailTalk.prefab": "dff925980e38d3ccfa2359a851a01992f5ca9aa59621861ebbefd5958179b76f",
+    "unity/Assets/Official/Partners/UI/DetailTalk/NpcDetailTalk.prefab.meta": "1e0cb9307f2281a6822cdb51115236470d271359a6968267397de1f0ff84d13f",
+    "unity/Assets/Official/Partners/UI/DetailTalk/partner-detail-talk-texts.json": "339d9386baafa82d75b74beaf022d9336c928bb4e664328fd9bb9079255a654f",
+    "unity/Assets/Official/Partners/UI/DetailTalk/partner-detail-talk-texts.json.meta": "36161244df31fbebd0c3141745e02d39818f1776894592d9367164510144a71a",
+    "unity/Assets/Official/Partners/UI/DialogueEntry/NpcPanelDialogueEntry.prefab": "cc494141b5d6d458b7b547fd2596152fa4d4de01be3d0499f9ba83975cd8eb07",
+    "unity/Assets/Official/Partners/UI/DialogueEntry/NpcPanelDialogueEntry.prefab.meta": "cd50236c4454acf8daf59db03920bbc4d1d65480955bfa7cc89be1b3d3afd559"
+  },
+  "installed": true,
+  "manifest": "911_156995",
+  "operation": "Bind only existing local adapter reference fields whose exact payloads have independent current source proofs. Preserve all catalog bytes, GUIDs, field names and object IDs. This does not certify the associated runtime implementation.",
+  "outputs": [
+    {
+      "meta_sha256": "d1aa98078e2f6582fe6cdd6ff4b87b7d13accf4f8da97e665944bb25afa0d3fa",
+      "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerDetailTalkAssetCatalog.asset",
+      "sha256": "83515355030b0aef25aa48fb18ed196f79c6b74f4ad53f10ad248f55873e0448"
+    },
+    {
+      "meta_sha256": "a521cca42992f9721e3ff38ab0f376cda8124e6e4a395c4532435ace7102e21e",
+      "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerDialogueAssetCatalog.asset",
+      "sha256": "c419f29f1ca17259b3d369dcf96e43fd696926545df009fd85cadd37f1dec740"
+    }
+  ]
+}

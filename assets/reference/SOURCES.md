@@ -26,6 +26,8 @@
 
 [武器与伙伴的外观管理配置](current-appearance-manager-configs-source-manifest.json)在染色着色器和默认骨骼材质均具备当前来源凭据后同步来源；保留既有配置字段、GUID 和对象编号，不扩展外观选择，运行代码及其他外观资源分别维护来源。
 
+[伙伴通话、对话入口及星神列表子树](current-partner-detail-subtrees-source-manifest.json)按完整原生字段和实际引用目标关联当前来源，保留相同格式的既有载荷与父级脱离适配。[通话和对话入口加载目录](current-partner-detail-adapters-source-manifest.json)关联当前子树及文案，沿用字段和加载身份；属性、赠礼及其他结构变化的子树单独迁移。
+
 [既有数量按钮与伙伴名册子树](current-reindexed-control-subtrees-source-manifest.json)按完整原生字段、浮点位值及实际引用目标对应当前来源；引用编号重排时保留原载荷、GUID 和父级适配。[伙伴名册适配目录](current-partner-roster-adapter-source-manifest.json)关联当前子树与规则、文案，保留既有字段和加载身份。数量滑条及其他结构变化的子树独立迁移，不由此凭据覆盖。
 
 
