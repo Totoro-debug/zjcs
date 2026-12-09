@@ -32,6 +32,8 @@
 
 [伙伴详情送礼面板](current-partner-gift-prefab-source-manifest.json)按当前完整子树移除已取消的遮罩子对象，保留其他字段、引用及加载身份；格式变化经原生选择、赠礼、隔离存档提交与恢复、失败回滚、等级限制及溢出确认验证。外部弹窗内容和完整详情窗口另行维护来源。
 
+[完整伙伴详情窗口](current-partner-detail-window-prefab-source-manifest.json)按完整原生对象图同步组件、字体与材质引用、文字及布局，沿用本地对象身份和窗口适配；动画包位置变化沿当前独立动画凭据解析。格式变化经实际页签、立绘与高清纹理、赠礼及档案／成就奖励保存、全屏查看和关闭重开验证。新增品质组件保留官方空目标配置及其诊断分支。
+
 [伙伴赠礼和详情属性的加载目录](current-partner-property-gift-adapters-source-manifest.json)关联已替换的当前子树及各自文案、图片、字体和物品配置；依赖按顺序核对，保留原目录字段、GUID 和对象编号。目录内容及格式相同时直接沿用。
 
 [既有数量按钮与伙伴名册子树](current-reindexed-control-subtrees-source-manifest.json)按完整原生字段、浮点位值及实际引用目标对应当前来源；引用编号重排时保留原载荷、GUID 和父级适配。[伙伴名册适配目录](current-partner-roster-adapter-source-manifest.json)关联当前子树与规则、文案，保留既有字段和加载身份。数量滑条及其他结构变化的子树独立迁移，不由此凭据覆盖。
