@@ -10,6 +10,8 @@
 
 ## 结识与名册
 
+名册既有列表沿[当前完整子树](../../../assets/reference/current-reindexed-control-subtrees-source-manifest.json)维护；[适配目录](../../../assets/reference/current-partner-roster-adapter-source-manifest.json)关联当前列表、规则和文案。完整字段与实际引用一致时保留本地载荷及加载身份。
+
 - 详情页分别记录名册显示、等待结识与实际结识条件。创角和读档后按原条件补查未结识的自动伙伴。星神从独立入口展示。伙伴卡片、档案和称谓已接入本地流程，称谓通过原字符与长度校验后保存。
 - 「部分完成」表示已有本地接入，单个伙伴从结识到展示、送礼、通话分支、回看、跨日与冷读恢复的 Windows Player 流程待验证。「暂停开放」沿用已确认的联动范围。见[离线政策](../../common/offline-access.md#暂不开放的联动活动及伙伴)。
 - 伙伴界面中的玩家模型复用经核验的场景占位贴图，High 贴图、染色图及加载映射按固定来源更新。NPC 与职业图像共用原生资源。见[贴图来源](../../../assets/reference/partner-ui-high-textures-source-manifest.json)与[战斗表现约定](../../combat/battle-execution.md#表现与恢复)。
