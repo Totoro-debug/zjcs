@@ -1,0 +1,2547 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Resources/World/Native/mini-map-panel-data.asset": "52341fcc31479054f2108b8c56325f7303d6decf4789336b9eff4f8ae202f986",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Resources/World/Native/mini-map-panel-data.asset.meta": "63448c4fe86c9675a9b50bd6913cdd7b4c777455d16bca8c96540497e8b5bea7",
+    "assets/reference/official-map/mainline-current-minimap-panel-source-manifest.json": "5b619053d5611b5391a9c486e0763d39f377d4d3550b8845d12598e04fc7a26c",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/C_MiniMap_Business.asset": "5c3181d9eb910677d7e143830a52cca201c00d6dbe8bd2a4c46ed8dba73851dd",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/C_MiniMap_Business.asset.meta": "4a1a63da5b4389209d95561990f8bc397360d6cf8f338859bb7c6124a9b82caa",
+    "assets/reference/current-existing-sprites-source-manifest.json": "646fcdb66f15f97e74c2efa35a384ba5856b055dd5672fd2674541646a8ee137",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/C_MiniMap_Challengestela.asset": "faab83cb3f06d9fd66c7941623483368320c405ec46c230cc90de656ecd29f45",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/C_MiniMap_Challengestela.asset.meta": "c61a4cd1972a65d96b2bc799d5c9ede2b767189badae129259082fff544c61c3",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/C_MiniMap_Ladder_ON.asset": "ab9470d5b5bde3cd70748efa2b4ddd673d92937d51c3524d8952bd245a84a531",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/C_MiniMap_Ladder_ON.asset.meta": "0a199e9fea3e2da0ca032df82dbca183ea6242137d04437f74e371bdeff5a02a",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/C_MiniMap_Skill.asset": "82ee780c267be67ddce30a3a8971279b2a04360486e121ac276ac28dce8cfd82",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/C_MiniMap_Skill.asset.meta": "d0f8ea4af22b1ca99067ed9be29deacf3b60515f7c850dd3876148f62a33b4a6",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Arena.asset": "62f778f92b06d84528768d5afc84337eab2f6fd2f19b8c9b482657839b042f5a",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Arena.asset.meta": "cc3c9d537bf95740af70597d7c3fd2917d942381e5c0e2e435de4731801340de",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Battlefield_1.asset": "a356580c68df678034d2ef5626c727e87af3ba04a0d0b7aea9ffbedfb42c7081",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Battlefield_1.asset.meta": "6f8fde4a45edcc787a5f0e4e06622b45aae8460776a9b456906513d2e1c8b0f9",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Battlefield_2.asset": "ad5b30f060c48343fa702ef3aecff9d7f5941887f2d5432e06c1f29d03ff6ef0",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Battlefield_2.asset.meta": "443034f81f979f636c1ef886e9516e4b77975aae344fcaf3b49633ca5ec7958a",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Battlefield_3.asset": "ec6a02a069d3021dde2eeedde09d307c3429d8d691e318f55eb8a67f8cfb3525",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Battlefield_3.asset.meta": "652d01e8fd8cf77f519c455900a83a3644c28145519570f0f1badd0a5decbd5c",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Battlefield_4.asset": "f18db9b478cad547e9a34df13697e225cc3f1037d7eaa310129775aaa9a3b27c",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Battlefield_4.asset.meta": "ab7c12f5c426b091805d01545bcc9e0ef11707e7577dd091bbe978f577a62458",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Cave.asset": "7eb1cc78f508b6a1a8990c649b8b9a1901ea73a83a82deecd2412a8ed2ec4ccf",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Cave.asset.meta": "88fe76721279f6b262a1cb1c38259f8647b7e4210a4f549f844e07139a34f046",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_1.asset": "260fca4865bea527b17d7fc580f24e3376df3fe3b9409ba8beb52ee2e08b3cc0",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_1.asset.meta": "5b2d9c0776fbce04a5a8af5ab20891e3d66a30019289969f4abe6f2948e7846b",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_10.asset": "798977b7890f7727f021b2feca1c1e62f89744c1ce15aca738cfb9eb51fd36d9",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_10.asset.meta": "90e91ecbba4a5e3151cbf4d457fca4b191273cebf6dc5a9e67c79d9ed2397781",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_12.asset": "7815565731309895f456ce8b98cac0ebc2de6b22bad528a8b5004f39487f6baa",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_12.asset.meta": "22a07137c093d975296131e08f0ad6b360668caa6d0c4eb84e25d23e691584ff",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_13.asset": "8844e409a5ba13ca2f13f0108ab81efc298b6b6976012f0799d4dd972d5f61e1",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_13.asset.meta": "a005a6d85c050fc62f854e00f2db65b21ed5c36380935f2866d10c73a1b7a1bc",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_14.asset": "e47c341f0f5898260908f05b8e4abdc93f074c8a17667f206739a27dcd402701",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_14.asset.meta": "0cc19359cec21c8200235164fd542a08ad211f13ee87c99ccee2b02fc736cb44",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_15.asset": "e2430d1417c536f69f1b32ee9e1e129f5380748a72c0b4cc18a8f561d6ffd011",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_15.asset.meta": "c448d51b24507101e819f467909a1e394df911d4d8fea7a149aaf3bacc94f61e",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_16.asset": "ea4fcdf82bf04be4132d2a068d3f3947bd79585cb4a4c60fb2f94e080e9bafe9",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_16.asset.meta": "ad01fced9c7ad1926a0da2dfcbf8c9d412be8e588a6837be5fa1ce59e349dc79",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_17.asset": "80a27ac25ed4f3f4d84909999eb108aa66ee712280a3ccb0be2558808a12443f",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_17.asset.meta": "1bf2ef3bb2b81d6a23bec746c174d220688b9b16bb07f2433262c3d9a7d2ec3c",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_18.asset": "f36daa4a35b9c00859d5cc18499f344b931143d562574bd52ac211d832a306ed",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_18.asset.meta": "6797f072c9945d2d19348ddf55ff92091e92df1f6a3e25f64f049329150141b3",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_19.asset": "5d4297550464be50429676a473ab8cf5cd97f31f24a5be36ff1da04d7c8d82bb",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_19.asset.meta": "eabb3c515289788d6073e5ba3827b23a42d411394c80dd2469bf07460e40be09",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_20.asset": "1ae57d04722b059d612a30da785773d78ae6038ea8c46271eae65555f26f6933",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_20.asset.meta": "b161dbeaacb4cb50c718dd075053093f8e809d0f125e11773ee613c11cdb9b90",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_21.asset": "d906729f1ef084c7c328942e8dd1456f9ece1b324111dd2f19922d27b8167eda",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_21.asset.meta": "fced3d084162fd00b2a1a162ff5bdf51a72ed1d001936445fbc276e07ab0ad5a",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_22.asset": "0f22a00acb48651607c6d00b33fea1e8d9d32af944c8cb8502404213e88cb866",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_22.asset.meta": "12332c7fff4c9fe5a02cd3bf60ad2feb6c01ba0c221ff2acfa456f58f97a4d8b",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_23.asset": "b824b1587a7dae47f45643c1ea5132b8adc281c2df2e75ec0a7f236dc667fa7f",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_23.asset.meta": "396c27368cf2fee7132ada34e3e268fd4416e2f4f7a246ff91712fa57050acf6",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_24.asset": "11ee3360c3244ff3756c6ee6450c57c00dac2ac198d9579e75b00a6e35f62830",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_24.asset.meta": "71f0348d668427e3d961ab8c5e9315715a46734e2f37efc74b18a8504529d419",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_25.asset": "d967939c7214a0e7a13b76b0f2d3e4103eb66355aaea47465dbf3417a6ffa854",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_25.asset.meta": "6ad0e3bf486eb8ca0cd237fcd14096022d725c6eaf73e8b3d2aab4d83e3e06db",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_26.asset": "574c93ef053d84514565e43c94571b2409c3c11726d328f1808e4a774c93a3c0",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_26.asset.meta": "536b2dfd8ace55522384cd255b0f9400fa7557d9825f0aea66e23d4001e59563",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_27.asset": "ab54c28a6f163a36cd760de241379bfa78baad693353458f3587c52138696263",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_27.asset.meta": "9dc005dbd664d7b0b4230e543d2e75568325076e5a75ee6ed40ab7b2740d6d0a",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_28.asset": "65d691102962c8709aa81b2bc90005a1ab5e4f00b6474d8f51a58e9b9b3248da",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_28.asset.meta": "051b33ec719cc212ab1275e8b4216dcd8bd5f8a038607767154b0a0630e691c9",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_29.asset": "34ec04bdd58439364db2d70cddefa830330e8ac53048f9b67c95a14b4765b8d0",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_29.asset.meta": "cda21ed3aac4baa36f24d8bf1e21fa3af1a16a3d9f7332af65c9d95833066bf4",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_3.asset": "485f1291b52ccd8a764d5281f136359d569d24758f8ccb3549b26612858c356c",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_3.asset.meta": "a9fe8a16d57edbd7afbec172fca40c23743b7865bd78b617444f7ec89ea670b8",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_30.asset": "9fe12ac10e4ff7f8dd2528bef738ba115802fa44c463527ee9a8c5ef61062194",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_30.asset.meta": "351d28299608bde8e33a43a7f3b391ce1c8c4fc0e43af99cc8b332e632c7b207",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_31.asset": "3717b1858269493655d08b24fc1dc7a26bf18cb04795f4986a020690a805fb70",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_31.asset.meta": "b7d81d7994adb5e2f176e9ea19eeaeb505f9aaecbfb9658337ccf60b037058f6",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_32.asset": "3d4722ac99d3483d60350220ea573fcd74ca0d5940556bbd7433c77d4251c954",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_32.asset.meta": "a9a4f86d3cca18c654ceb3ebd92edf0d750c5ed2541eee36dd7c99c235e6f575",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_33.asset": "a33608050e18e01cecbbcc5289204cd61f98d6fb40d014d074cdeb59db967f96",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_33.asset.meta": "593ee5235a4519e5630f8e3efa6a9afb761a68e0262c8614636cbb9ab9bb8a2d",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_35.asset": "f7bf7728e41b4daf18c85f4ef33ba8a83a0fce1d4b826be40638048f58824a44",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_35.asset.meta": "97bdddf3cfd925d13783369776189cc2c2039acb8a051fbf5061016d3a7b697c",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_36.asset": "6da8fa70ce9d1c000c538d09903dcb00e200338165445e1386155707bbf6bded",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_36.asset.meta": "deff616769477b0595fe5a2ad5f0c028fb15db7008b2f25238fee623bd5bcb0c",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_37.asset": "5851e260264b78792d9b4c94a7f2153fe8ccee63551aeef760ed2494ed3f437e",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_37.asset.meta": "a498bf2cd09ec3c111a60f3eb61a13c048753318ec07a384378b91158d5121eb",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_38.asset": "6d797da4f8ba72e8a0a36c6a01b904bae68ab6fe3369072e00622ab6bfc9a2ab",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_38.asset.meta": "3c7cdc8d682d852497c08b8194a12b985734dadf1cc33c5d22216eca7b5d89d1",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_39.asset": "43bdb99ed692db8bd3b5ca8e886bd48584eeac9e5ef903c4dd32707fb3641aa4",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_39.asset.meta": "701c56d47f14ddba20b95f0d9472e4ba62e3a09645783f8f5b13b4b07b51b50e",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_4.asset": "28add3cc7fc62d5b60992b7ae9e4c6622d6e3b9f6a03d30b937254745b466997",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_4.asset.meta": "4f8b9b94c87c75cfd8665189b41b16d63b509385cd0226bd0bbf1ff2c2f1c57c",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_40.asset": "82f66f0f7cfb91819bc4b605d1a47cf7c9ea79dfb712eead7474db1f78be8646",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_40.asset.meta": "771473aa9b9a43eee19bb15119607084d09e1d4243ba74010db193a7318ec0cc",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_41.asset": "015a733c0f86e744f0938a0d4bb0e9d57caf55b61629ef6ddad7b9a338a3102a",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_41.asset.meta": "2cdb047b76c2aa8d4f732ccd292db81fbfa3377f0c2a3d9ccc54eb120f584a45",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_5.asset": "ca437f9229c550c1ee1d13bbf2e057eb5c75541cfcf3c2801af2f315f8bfa132",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_5.asset.meta": "73ccac17b77b19e399e09e3e1467341a0b881d57a372f365ad3e793ad552b5d0",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_6.asset": "6c625926e15e0e4e349287fbe49d59b9992f924e3bc7813c759679282a679cf3",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_6.asset.meta": "3dcd1ff084494941c03482c651d428f159da426f6346af3ce972c09ea08b0973",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_7.asset": "71bf31a6440de4737de2b38d921e24a6c1ebf48c72f3b4adfa463e2618b5b23b",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_7.asset.meta": "ada1cb03ece37ade1ecbb540f9f1f0ce10e3fee39903f8108845d972dd5df180",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_8.asset": "f5ccc1fb111c97c522453f6c7cbab9fce26bc57ec162af7f178ea88c16f2489d",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_8.asset.meta": "e1eb5cf2895d3eed07c1be3381125b480559e0e0c6d0babad480bed2bb3fd69d",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_9.asset": "730543bbec66ac4bcfc02f5c304127d367e3f0927c21cdbefd7a793339c0ebc2",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_9.asset.meta": "2498b8db901de07f9d158bd2a0904a501b396d5478df8d54aeda66cdac159254",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Entry.asset": "87b950b04321c56226d4214b3f479835a3eccb718772143c27b6df8366aee718",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Entry.asset.meta": "98cbd7c227b1847e5d852f7810f573e7eb8dcbc14a2c5940b491728f11111c5a",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateKey.asset": "953d627678205a5d24f0132f86f6cdf0690b0cd168e86d555377e2af24a7ce63",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateKey.asset.meta": "61981c5f673a736c3a3aeb3d4ff981a8843e6f018abd786baf3c8d6a10832890",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateLevel.asset": "1746f5ca7df1cee9e5449f8198c7efde44aacb2af35b92440edfbe6f5b697a5c",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateLevel.asset.meta": "5701bbd6963ae1bb764aa65dec9d2bfb94a8664caf1bc922849330142551d486",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GatePower.asset": "d99842fc7b11d70243fb979ded17305c11a816d8567e1f12759827898f607c86",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GatePower.asset.meta": "241b218bd08ac0ec8b2c300dc3dd9ef2e83de99daf9c9f896eff7b6c31ffc7b0",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GatePower_19.asset": "6ec726b2d9d8686b6794794d269039aa88652addae571d6d2877c8b3e0fa5a80",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GatePower_19.asset.meta": "3371eeac0fc772447b0b3ef9f8b2619d4eb97990d32a787157f9fb2c02e480e7",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank.asset": "fe528f251e707dcd41f972f9edaa878776b8e6db28dc3a9da639064d82fe1540",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank.asset.meta": "a8d1c77e3d511bbe428bbeec8fe233b697162f388f6ceac939511d49e335573f",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_21_1.asset": "2d31b9237a23497fae97a121d0403452d36f8a6dc5665322ddf70eed4fdd83ae",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_21_1.asset.meta": "cd34ebed297e94843a8ea95313d6c70fcf92fe5b6d8fc4378317fd7d94ecf654",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_21_2.asset": "87d7e2fadeeddd8d11a02a5fe28bc0b417f565faaedee493b2ed0573f8031971",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_21_2.asset.meta": "ca8f4c1f9462397f6b9c5a177c57a0b0794f8eaf5e503a4022d22019103fa906",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_23_1.asset": "a1bd42c8211c6b6ae51fec43a08a3a2c97b61b953af934ca0a48ef4d92ae7717",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_23_1.asset.meta": "8a11d7b94abb38673c466ba4fabd308e97a92f441b6bac4101c375aee6174f46",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_23_2.asset": "c1425ad3df9f0047ac0f0f32a30b044abac23f9686493db255ed3ac9ec07204e",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_23_2.asset.meta": "11b1e095daefd9959a19b72ff06d98fe3bc138b95f7dbd8c47491f11509b88fd",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_23_3.asset": "ef1c97424dc94e79a06ecee0e5d91c1cf32bec30811c80ca2b8e5ac6db93a839",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_23_3.asset.meta": "04875d4ca805a2d55ad188c5490319d7f4efd4835988d7937b36930043416fcf",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Gate_Element1.asset": "571031b406e4ff918ff4ba3ac969b4c317a7f0216e79146294e25364ae0b4b09",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Gate_Element1.asset.meta": "cd34812b3cf24810516914348a37f8ed9939c31188878998063f2cbe9cdb058b",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Gate_Element2.asset": "6076f0d32260c85e1be7bca52b841a86a868f887e2e26581b66ffbe9ed3d60cd",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Gate_Element2.asset.meta": "0c59f94aad5a26b77d6cf2d91c792dbf1f1b605ee1487b14c5b6dac2151d4eec",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Goddess.asset": "82a216ad3ac464b1c8d8c4d76cdee9dbe8ead03f2e7dba0f578cf6611b875927",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Goddess.asset.meta": "a1a11893d6bf473ccc47f0a6540fe5f0450cb11aaf2700e2f6ac46aac9bada57",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Grave.asset": "682d88b765e15d2be7ca24fabd05745c3f1bcec3c8cac8e7fd715d370f67bcf7",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Grave.asset.meta": "96ef15a4a10c1bac64d8b64d3966c1cec8d8fc448f44504c29fb6a38e12f5781",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Grave2.asset": "b4f78ab8133a2421768e68af036e5bb88c08f09a18e343862713da16fe55e655",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Grave2.asset.meta": "2c35caa3c56fd90eb0c8dd968bb523bd93f5362f8c621013fbecb38df7a0fabe",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Herostatue.asset": "c447af561f552ced6563357c9d879ca5db9b227fa33026c197b756522eb9a5e3",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Herostatue.asset.meta": "d949aba7afb7a6ecdae7afa8895617fa6c7e47c3d3a7c61dd951ce309e1ade55",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Mine_Gold.asset": "b6ac5530334a71911ced95729217a15ba072d662f391b0a36e6c32a061668ec5",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Mine_Gold.asset.meta": "84a806d9ab3b888f3de800fd9935a7be33ea4147f087972e3e8c4646b63969f0",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Mine_Iron.asset": "8a97185bd80f8ed70fa542d2bcdc31b50bde6950f729cf8e5f6bab240395cd84",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Mine_Iron.asset.meta": "b69b6dc8961b55ca69af7761f164f4fe11b4073de8e8bcc30c7a1d81d48eb02d",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Mine_Sand.asset": "dc5eacd7bd57692ae10a61616fdc67b615e42028a89af2a36e99a213a37080a3",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Mine_Sand.asset.meta": "dd60fc8b0bc2faa2f6b28b26281843e416cc20078935e40159f57ff50997e841",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Misfortune.asset": "559c03b3d8348111c430cceb502447a21732fcef5a46e963a323ceef3f597590",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Misfortune.asset.meta": "9213a8d01f62a328e0033c55e476b71c6fca5f9eb9e3af2761a6a385d53d45da",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_NPC.asset": "42351fb6b5f94f0d240551f69e0e19ba15a6b9ce0ad50f0f70e47ed78084968e",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_NPC.asset.meta": "459d276574b8ce7986c362c6216abf54ab5632637d08a1c37e9ff8788a8de4c2",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Roulette.asset": "3dc8c09d19456f465cc6da6caaa5c8e585cbbd13d1582179612b4aef08b86c43",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Roulette.asset.meta": "17c3fe4496aee5526444cc88bfaec33324a2dc29a7a3dd8bd247416293fe4b77",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Spaceship19_ON.asset": "c9aa9bd3a51209e48bcf76797a85533b6537b57be5f7228320b9e62fc7c78af2",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Spaceship19_ON.asset.meta": "dfd3f394555dbf2ac6a3fd5d79bcd16fa5cdf6bcd2fa5974c08b310cf064b458",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Stele.asset": "a1adefc28fbc1ec65351c9d4408a72476c277ac27ad15582ba776dbe2a77e23e",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Stele.asset.meta": "6e02713c3d82f1e43eb5a07e3e8754cf67438d67112340fe1b19404e99fd7a74",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Stele3.asset": "df03b4474b1501e932ec1005ab42068d5b5a5de713025df9f1361ea24cdde2c7",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Stele3.asset.meta": "b78cdc74d0610eaad44a7be95c45dda3c8642c18d07ce4056b9f5bd61e17a463",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Stele4.asset": "edc1ee5cd788db07f6dc3d546d2bcdd3c09635b8a102c3a505ac71d62b6b46bc",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Stele4.asset.meta": "916d02f8c9804e4152fb5886028ba6fa84d4f0e36f621bb6f829e094daf3b91a",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Storystela.asset": "154cbcfe61503a2e9754151504478d1e6a30302efbcb7f576b1f02dbd5a96f14",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Storystela.asset.meta": "39b06dfdeaef89d359c9a29ee99b7e6b7ef76d434639b69395a5798d2f3c1e62",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Storystela2.asset": "54dfdecb4e74c527cfa000bc4b903ba4c4345562632c960ed454369457e5e67e",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Storystela2.asset.meta": "ff01bf80804e692d3000bc21ceb922eabc06c7d9cd6d48b94f323d73ba9d53e2",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapFlower.asset": "c276b7872fcc8d28a81bbb17892c737bd5839e3c661572f4f4c267b358f9cee8",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapFlower.asset.meta": "aaa94be941c2a6bdce73019d25b29837f14cb819c9a3421920f0c7fa7dc07965",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapGold.asset": "2ff3e74c458fac2df8cc8868ccfb7317c9f7b473f494398596c38bda43feefec",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapGold.asset.meta": "7c4a2817e83d9fe03497958b4a2f93977734dd9b69319d1869369313660fbdad",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapHpgrass1.asset": "bfc4f6f4e37e10c2cb7643fd554e4723d9dae033b6592e0a5ed02bf586f0d6e2",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapHpgrass1.asset.meta": "59f1474a258ac568ea6d5ba68752aa88fbfc0f67f74afd3e1778834433021fea",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapHpgrass2.asset": "8edfd980813b6a4f3f6c0fca79c834bff38b5f7b7c4fc91ed5648c0a81182dae",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapHpgrass2.asset.meta": "ea750f1229f3f8c1198d03ec2399a6c3c4d6db5bab3b514d44423578418536ad",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapIron.asset": "cf2bf0d1edcd3f9e96ecf480282e036759f46cbcbd6d8ed45b0c4a6705268229",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapIron.asset.meta": "96d5898ecaf9cea43082136c79b524c74f3d0ea25304e1f7c49a81dd12b2b17d",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapSand.asset": "f1ea5d5d2f8d8eefcf8a74b7bbce4343217488efa7fe2e188645caf436101e6b",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapSand.asset.meta": "5fd2dbc2d31043e846df72587c2648587d471f460c9c6f3db8e3ec7257d724da",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Temple.asset": "7f41f83da033aba75d2a2f02371207db816d6c9a26feb322e2b3e6357d684cba",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Temple.asset.meta": "11f27748fbfbfffb769f01a297b05bb96b06dba98feb2fe432f1315055fbe1bb",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Transport.asset": "b930c9a7f6c2a7fcb80fc67c04f04e49217cd8afed4d704bf843913ddeb56bf7",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Transport.asset.meta": "360092adb6c58eafa8e624818284321508d110006cb7e1a2c48c935d038bda5f",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Transport3.asset": "688c8b58f64bc09da2dd2286702538c91814c02e3341d3a1cd530d8ca152d6ee",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Transport3.asset.meta": "74e9fac1b2b57337de929de4c4a271dbc1fd90f7ce55cfe3f17ce91306a96690",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Transport4.asset": "3762dd597ceac4e14a32bc324fd8062c88d908fc00419331b54dbd2f29d480c4",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Transport4.asset.meta": "8ca08a738756e622cf24afc07258b5354e6dd66c282888673bade91de9bc8a99",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Transport6.asset": "166fb99d5e534505e13af757d8d77d8201f087fe56a67b3b421529b165771d47",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Transport6.asset.meta": "7eb714489fb8071729facd60b6432710cd7d77ff60cf804d7fe822d59ff12021",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_0.asset": "57c497357161b8e644a12bac07042c98ae633e35ac1427550e40993772d3c4bf",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_0.asset.meta": "91a75696993c4d68d0ecd389e07a08749ec6ee5b55af9e9c2cf4c3fa44fd8fd4",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_1.asset": "321b58480613eb94b310f7fb3333685a8cd731b06ca38675a7f712f91c828068",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_1.asset.meta": "4de531969029a9fd6ffe22dd7a6afedef2e12da3040c440b66a2fcbfee060c6b",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_11.asset": "c482dad6954560976760c7f01c4805d772e54c8f00b318c4c588cefd44cebd5a",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_11.asset.meta": "48bcf8274acaea1e3942160bc2b881d9b8e70da7725c23b5c4d7b77b35615795",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_12.asset": "7035ed025565ae7f87b0dea4b5aeca84ec8ed465ba84815eef6bbd5edcfa70b0",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_12.asset.meta": "a5a26b1b063285352b785345aadf3eb55e24d166e68d8c9154fee54af2324e12",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_2.asset": "49a66a6ac55365c165ac7d4ec2b89cce636f874371e91de02698f323c4beadd7",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_2.asset.meta": "9a2a69f0781957a29dfea76fa42e887e98f8b780b0114d6c94faa26844e6aa99",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_3.asset": "9a00bda1a8e831ae77d50efd57ec6b1dc0b44867469c0a3f58cfc8d5eca38d0f",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_3.asset.meta": "e598b56ea983d285018b0010055c99bd6b9e5965e95f97ce253d2ea919bdf037",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_4.asset": "a22004380c7f0735b40129e9188392ed77758676c4ff653ecbac04fd6d518bfa",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_4.asset.meta": "5de85ab445bef9ff3c91f9d788ccb00fa72a8221500805c8c0d8518250b962b1",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_7.asset": "58a711ab16a0649db243aa071f8dd4f66c0f135b4e565615e51472979bcb2c62",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_7.asset.meta": "39176a9950c2e639ea63094e00505577a1865f72a3e5a54a297f0fd4afb75805",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_9.asset": "7f1d987b7a04f75e5d70c485032b9eb4633524baa27d5ac512dd0e19df8eeddf",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_9.asset.meta": "36f6218c6cf03af7aae98cb971091b552ac514e6f6c637d074b915c1071c2fed",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/TbMapInfo.cs": "3f5ff8066210e476594228d13935eceb269ff19d6b332febc5f5b50fd9147d60",
+    ".tools/source-packages/current/official-code/common-source/Common/MapInfo.cs": "0c1dc90d480dbd62594bdab01b5604a3bdf4e883961ea2c5ade49434088cab70",
+    ".tools/source-packages/current/official-code/common-source/Common/TbMiniMapMarkInfo.cs": "905dd2b7e60ce128aef74c8fa4dbd70d7bdc2796679c81f45d44851ea3b7b87c",
+    ".tools/source-packages/current/official-code/common-source/Common/MiniMapMarkInfo.cs": "8c43c86cf5b0e323006a81ed44b72f5fdbb05c15603f49b216ba5fa5f3fe23d7",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/refresh_current_minimap_panel_data.py": "fd29dcf3e39cd7360ad4424c47237cd21a33b3af7fee76301044d32885d3c713",
+    "scripts/official_tables.py": "df2b357649272fd7883707e1f490d6e7e98ff664224f2e3fecabfd50ce894372",
+    "scripts/official_metadata.py": "4e8066a7300d2512ca6807d7bbbe7798c48fb4178aeaeb33fc8478140f722657",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4",
+    "scripts/refresh_current_weapon_meshes.py": "9a5ba7eaf235aac80ac0bd35623fe18bcc287ee803880e5d209837372ec300be",
+    "scripts/stage_current_partner_detail_window_prefab.py": "985f90d2132b60cfd4c5d8a4a45a8c46b613b3c38a9b8bca6b390281971b26f8"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Resources/World/Native/mini-map-panel-data.asset",
+      "previous_sha256": "52341fcc31479054f2108b8c56325f7303d6decf4789336b9eff4f8ae202f986",
+      "sha256": "79c3957fe0919e45418fb75c3685a99d0a6271c02a2dffbd8b057d5176790f20",
+      "meta_sha256": "63448c4fe86c9675a9b50bd6913cdd7b4c777455d16bca8c96540497e8b5bea7"
+    }
+  ],
+  "format_changed": false,
+  "native_tables": {
+    "Maps": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_map.bundle",
+        "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+        "path_id": "8484321971040082196",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 222861,
+        "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+      },
+      "object_sha256": "ecdb49b66a65dd58eca9952bde6103cfed29118c66167363a108714dfe5d1372",
+      "payload_sha256": "32c57b81441bea57ee6e60c1d76e3fa19d972215e4a9654d7fb510ac3f43eb62",
+      "fields": [
+        "ClassId",
+        "MapGroupId",
+        "MiniMapSwitchTabGroup",
+        "MiniMapIcon"
+      ],
+      "selected_identities": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        23,
+        42178,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        41099,
+        41001,
+        41002,
+        41003,
+        41004,
+        41005,
+        41006,
+        41011,
+        41012,
+        41013,
+        41014,
+        41015,
+        41016,
+        41021,
+        41022,
+        41023,
+        41024,
+        41025,
+        41026,
+        41031,
+        41032,
+        41033,
+        41034,
+        41035,
+        41036,
+        41041,
+        41042,
+        41043,
+        41044,
+        41045,
+        41046,
+        41107,
+        41108,
+        41109,
+        41110,
+        41111,
+        41112,
+        41113,
+        41114,
+        41115,
+        41116,
+        41117,
+        41118,
+        41119,
+        41120,
+        41121,
+        41122,
+        41123,
+        41124,
+        41125,
+        41126,
+        41127,
+        41128,
+        41129,
+        41130,
+        41131,
+        41132,
+        41133,
+        41134,
+        41135,
+        41136,
+        41207,
+        41208,
+        41209,
+        41210,
+        41211,
+        41212,
+        41213,
+        41214,
+        41215,
+        41216,
+        41217,
+        41218,
+        41307,
+        41308,
+        41309,
+        41310,
+        41311,
+        41312,
+        41313,
+        41314,
+        41315,
+        41316,
+        41317,
+        41318,
+        41319,
+        41320,
+        41321,
+        41322,
+        41323,
+        41324,
+        41325,
+        41326,
+        41327,
+        41328,
+        41329,
+        41330,
+        41507,
+        41508,
+        41509,
+        41510,
+        41511,
+        41512,
+        41513,
+        41514,
+        41515,
+        41516,
+        41517,
+        41518,
+        41519,
+        41520,
+        41521,
+        41522,
+        41523,
+        41524,
+        41601,
+        41602,
+        41603,
+        41604,
+        41605,
+        41606,
+        41607,
+        41608,
+        41609,
+        41610,
+        41611,
+        41612,
+        41613,
+        41614,
+        41615,
+        41616,
+        41617,
+        41618,
+        41619,
+        41620,
+        41621,
+        41622,
+        41623,
+        41624,
+        41625,
+        41626,
+        41627,
+        41628,
+        41629,
+        41630,
+        41980,
+        41981,
+        41982,
+        41983,
+        41984,
+        41991,
+        41992,
+        41993,
+        41994,
+        41995,
+        41996,
+        41997,
+        42001,
+        42002,
+        42003,
+        42004,
+        42005,
+        42006,
+        42007,
+        42008,
+        42009,
+        42010,
+        42011,
+        42012,
+        42013,
+        42061,
+        42064,
+        42014,
+        42015,
+        42016,
+        42017,
+        42018,
+        42019,
+        42020,
+        42021,
+        42022,
+        42023,
+        42024,
+        42025,
+        42026,
+        42027,
+        42062,
+        42065,
+        42028,
+        42029,
+        42030,
+        42031,
+        42032,
+        42033,
+        42034,
+        42035,
+        42036,
+        42037,
+        42038,
+        42039,
+        42040,
+        42041,
+        42063,
+        42066,
+        42042,
+        42043,
+        42044,
+        42045,
+        42046,
+        42047,
+        42048,
+        42049,
+        42050,
+        42051,
+        42052,
+        42053,
+        42101,
+        42109,
+        42103,
+        42102,
+        42110,
+        42117,
+        42105,
+        42111,
+        42143,
+        42118,
+        42106,
+        42122,
+        42149,
+        42125,
+        42107,
+        42128,
+        42134,
+        42144,
+        42140,
+        42154,
+        42137,
+        42146,
+        42131,
+        42123,
+        42126,
+        42138,
+        42150,
+        42135,
+        42147,
+        42152,
+        42127,
+        42130,
+        42141,
+        42145,
+        42132,
+        42121,
+        42136,
+        42133,
+        42153,
+        42129,
+        42155,
+        42142,
+        42139,
+        42148,
+        42151,
+        42156,
+        42158,
+        42159,
+        42157,
+        42160,
+        42161,
+        42162,
+        42171,
+        42172,
+        42173,
+        42174,
+        20,
+        42067,
+        42068,
+        42069,
+        42070,
+        42071,
+        42072,
+        42073,
+        42074,
+        42075,
+        42076,
+        42077,
+        42078,
+        42079,
+        42080,
+        42081,
+        42088,
+        42089,
+        42090,
+        42091,
+        42092,
+        42093,
+        42094,
+        42095,
+        42096,
+        42097,
+        42098,
+        42099,
+        42181,
+        42182,
+        42183,
+        42184,
+        42185,
+        42186,
+        42187,
+        42188,
+        42189,
+        42190,
+        42191,
+        42192,
+        42193,
+        42201,
+        42202,
+        42203,
+        42204,
+        42205,
+        42206,
+        42207,
+        42208,
+        42209,
+        42210,
+        42211,
+        42212,
+        42213,
+        42214,
+        42216,
+        42217,
+        42218,
+        42219,
+        42220,
+        42221,
+        42222,
+        42223,
+        42224,
+        42225,
+        42226,
+        42227,
+        42228,
+        42229,
+        22,
+        42231,
+        42232,
+        42233,
+        42234,
+        42235,
+        42236,
+        42238,
+        42239,
+        24
+      ],
+      "excluded_unused_identities": [
+        25,
+        42241,
+        42242,
+        42243,
+        26
+      ]
+    },
+    "Marks": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-3823201182923160889",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "object_sha256": "eab6db6497b549b60ccf4d660adc12393fcdc7d261611e044667839a85326ff4",
+      "payload_sha256": "8efba709eb8c2e6afc6547024486e18b120f1ba8d37013f59ee86b15641722cf",
+      "fields": [
+        "Name",
+        "Image",
+        "Description",
+        "ShowOnFilterEntry",
+        "ShowOnMapGroupId",
+        "ShowOnMapClassId"
+      ],
+      "selected_identities": [
+        "MiniMapMonster1",
+        "MiniMapMonster2",
+        "MiniMapMonster3",
+        "MiniMapMonster4",
+        "MiniMapMonster5",
+        "MiniMapChest",
+        "MiniMapChallengestela",
+        "MiniMapCollection",
+        "MiniMapEntry",
+        "MiniMapTransport1",
+        "MiniMapTransport2",
+        "MiniMapTransport3",
+        "MiniMapTransport4",
+        "MiniMapTransport5",
+        "MiniMapSpaceship",
+        "MiniMapSpaceship_19",
+        "MiniMapGoddess",
+        "MiniMapGoddesslittle",
+        "MiniMapStele",
+        "MiniMapStele2",
+        "MiniMapLadder",
+        "MiniMapNPC",
+        "MiniMapNPC_Shop_19",
+        "MiniMapNPC_Skill_19",
+        "MiniMapGrave",
+        "MiniMapGrave2",
+        "MiniMapTemple",
+        "MiniMapCave",
+        "MiniMapCave1",
+        "MiniMapMineGold",
+        "MiniMapMineIron",
+        "MiniMapMineSand",
+        "MiniMapGateBlock1",
+        "MiniMapGateBlock2",
+        "MiniMapGateBlock3",
+        "MiniMapGateBlock4",
+        "MiniMapGateBlock5",
+        "MiniMapGateBlock6",
+        "MiniMapGateBlock7",
+        "MiniMapGateBlock8",
+        "MiniMapGateRank",
+        "MiniMapGateLevel",
+        "MiniMapGatePower",
+        "MiniMapGatePower_19",
+        "MiniMapTransport6",
+        "MiniMapGateRank_19",
+        "MiniMapGateRank_21_1",
+        "MiniMapGateRank_21_2",
+        "MiniMapGateRank_23_1",
+        "MiniMapGateRank_23_2",
+        "MiniMapGateRank_23_3",
+        "MiniMapCrystal23",
+        "MiniMapWindCrystal23",
+        "MiniMapGateKey",
+        "MiniMapGateElement1",
+        "MiniMapGateElement2",
+        "MiniMapGateIceFire",
+        "MiniMapBattlefield_1",
+        "MiniMapBattlefield_2",
+        "MiniMapBattlefield_3",
+        "MiniMapBattlefield_4",
+        "MiniMapDailyDungeon_1",
+        "MiniMapDailyDungeon_3",
+        "MiniMapDailyDungeon_4",
+        "MiniMapDailyDungeon_5",
+        "MiniMapDailyDungeon_6",
+        "MiniMapDailyDungeon_7",
+        "MiniMapDailyDungeon_8",
+        "MiniMapDailyDungeon_9",
+        "MiniMapDailyDungeon_10",
+        "MiniMapDailyDungeon_12",
+        "MiniMapDailyDungeon_13",
+        "MiniMapDailyDungeon_14",
+        "MiniMapDailyDungeon_15",
+        "MiniMapDailyDungeon_16",
+        "MiniMapDailyDungeon_17",
+        "MiniMapDailyDungeon_18",
+        "MiniMapDailyDungeon_19",
+        "MiniMapDailyDungeon_20",
+        "MiniMapDailyDungeon_21",
+        "MiniMapDailyDungeon_22",
+        "MiniMapDailyDungeon_23",
+        "MiniMapDailyDungeon_24",
+        "MiniMapDailyDungeon_25",
+        "MiniMapDailyDungeon_26",
+        "MiniMapDailyDungeon_27",
+        "MiniMapDailyDungeon_28",
+        "MiniMapDailyDungeon_29",
+        "MiniMapDailyDungeon_30",
+        "MiniMapDailyDungeon_31",
+        "MiniMapDailyDungeon_32",
+        "MiniMapDailyDungeon_33",
+        "MiniMapDailyDungeon_35",
+        "MiniMapDailyDungeon_36",
+        "MiniMapDailyDungeon_37",
+        "MiniMapDailyDungeon_38",
+        "MiniMapDailyDungeon_39",
+        "MiniMapDailyDungeon_40",
+        "MiniMapDailyDungeon_41",
+        "MiniMapStele3",
+        "MiniMapStele4",
+        "MiniMapArena",
+        "MiniMapRoulette",
+        "MiniMapStorystela",
+        "MiniMapStorystela_19",
+        "MiniMapMisfortune",
+        "MiniMapHerostatue",
+        "MiniMapFootpath",
+        "MiniMapGearstela",
+        "MiniMapSokoban_1",
+        "MiniMapSokoban_2",
+        "MiniMapCrystalLamp",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "7",
+        "690",
+        "790",
+        "795",
+        "799",
+        "201",
+        "203",
+        "204",
+        "205",
+        "206",
+        "207",
+        "213",
+        "214",
+        "215",
+        "216",
+        "217",
+        "218",
+        "219",
+        "290",
+        "301",
+        "302",
+        "303",
+        "304",
+        "305",
+        "306",
+        "307",
+        "308",
+        "309",
+        "310",
+        "311",
+        "312",
+        "313",
+        "314",
+        "315",
+        "316",
+        "317",
+        "318",
+        "319",
+        "390",
+        "401",
+        "402",
+        "403",
+        "404",
+        "405",
+        "406",
+        "407",
+        "408",
+        "409",
+        "410",
+        "411",
+        "412",
+        "413",
+        "414",
+        "415",
+        "416",
+        "417",
+        "419",
+        "490",
+        "501",
+        "502",
+        "503",
+        "504",
+        "505",
+        "506",
+        "507",
+        "508",
+        "509",
+        "510",
+        "511",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "520",
+        "521",
+        "522",
+        "523",
+        "524",
+        "525",
+        "590"
+      ],
+      "excluded_unused_identities": [
+        "MiniMapGateBlock9",
+        "MiniMapGateRank_25_1",
+        "MiniMapGateRank_25_2",
+        "MiniMapDailyDungeon_42",
+        "MiniMapDailyDungeon_43",
+        "MiniMapDailyDungeon_44",
+        "MiniMapDailyDungeon_45",
+        "MiniMapDailyDungeon_46",
+        "MiniMapDailyDungeon_47",
+        "MiniMapDailyDungeon_48",
+        "MiniMapElevator",
+        "MiniMapElevator2",
+        "MiniMapStorystela_26",
+        "825"
+      ]
+    }
+  },
+  "canvas_scaler": {
+    "source": {
+      "bundle": "defaultpackage_assets_prefabs_ui_map_world.bundle",
+      "bundle_hash": "744d068451d36a0ea5e58c4ec9421d40",
+      "path_id": "-5577238138850565774",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/744d068451d36a0ea5e58c4ec9421d40.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 401341,
+      "bundle_sha256": "6b3761b481db4013671b4496c2845cb7ea4db8e437c310c8da6767bfb671fa41"
+    },
+    "object_sha256": "ae5fef4d3ba9385f6ff2265b063fb164d9c2a88c39362075cbf45a991c6e1ec7",
+    "fields": {
+      "ReferenceResolution": {
+        "x": 1080.0,
+        "y": 1920.0
+      },
+      "ScaleMode": 1,
+      "ScreenMatchMode": 1,
+      "ReferencePixelsPerUnit": 100.0,
+      "ScaleFactor": 1.0,
+      "MatchWidthOrHeight": 0.0
+    }
+  },
+  "changes": [
+    {
+      "table": "Marks",
+      "identity": "MiniMapChallengestela",
+      "fields": {
+        "ShowOnMapGroupId": {
+          "before": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            21,
+            23
+          ],
+          "after": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            21,
+            23,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "table": "Marks",
+      "identity": "MiniMapEntry",
+      "fields": {
+        "ShowOnMapGroupId": {
+          "before": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "after": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        }
+      }
+    },
+    {
+      "table": "Marks",
+      "identity": "MiniMapTransport1",
+      "fields": {
+        "Description": {
+          "before": "entity_6032_name",
+          "after": "entity_6032_group"
+        },
+        "ShowOnMapGroupId": {
+          "before": [
+            17
+          ],
+          "after": [
+            17,
+            26
+          ]
+        }
+      }
+    },
+    {
+      "table": "Marks",
+      "identity": "MiniMapTransport3",
+      "fields": {
+        "Description": {
+          "before": "entity_6032_name",
+          "after": "entity_6036_group"
+        },
+        "ShowOnMapGroupId": {
+          "before": [
+            17
+          ],
+          "after": [
+            17,
+            26
+          ]
+        }
+      }
+    },
+    {
+      "table": "Marks",
+      "identity": "MiniMapGoddess",
+      "fields": {
+        "ShowOnMapGroupId": {
+          "before": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            21,
+            23
+          ],
+          "after": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            21,
+            23,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "table": "Marks",
+      "identity": "MiniMapGoddesslittle",
+      "fields": {
+        "ShowOnMapGroupId": {
+          "before": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "after": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        }
+      }
+    },
+    {
+      "table": "Marks",
+      "identity": "MiniMapNPC",
+      "fields": {
+        "ShowOnMapGroupId": {
+          "before": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            21,
+            23
+          ],
+          "after": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            21,
+            23,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "table": "Marks",
+      "identity": "MiniMapGatePower",
+      "fields": {
+        "ShowOnMapGroupId": {
+          "before": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            21,
+            23
+          ],
+          "after": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            21,
+            23,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "table": "Marks",
+      "identity": "MiniMapGateKey",
+      "fields": {
+        "ShowOnMapGroupId": {
+          "before": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            21,
+            23
+          ],
+          "after": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            21,
+            23,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "table": "Marks",
+      "identity": "MiniMapRoulette",
+      "fields": {
+        "ShowOnMapClassId": {
+          "before": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            21,
+            23
+          ],
+          "after": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            21,
+            23,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "table": "Marks",
+      "identity": "1",
+      "fields": {
+        "ShowOnMapGroupId": {
+          "before": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            21,
+            23
+          ],
+          "after": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            21,
+            23,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "table": "Marks",
+      "identity": "2",
+      "fields": {
+        "ShowOnMapGroupId": {
+          "before": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            21,
+            23
+          ],
+          "after": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            21,
+            23,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "table": "Marks",
+      "identity": "3",
+      "fields": {
+        "ShowOnMapGroupId": {
+          "before": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            21,
+            23
+          ],
+          "after": [
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            21,
+            23,
+            25
+          ]
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "key": "MapWorld/MiniMap_Atlas/C_MiniMap_Business",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/C_MiniMap_Business.asset",
+      "sha256": "5c3181d9eb910677d7e143830a52cca201c00d6dbe8bd2a4c46ed8dba73851dd",
+      "meta_sha256": "4a1a63da5b4389209d95561990f8bc397360d6cf8f338859bb7c6124a9b82caa",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/678",
+        "manifest": "911_156995",
+        "sha256": "5c3181d9eb910677d7e143830a52cca201c00d6dbe8bd2a4c46ed8dba73851dd",
+        "meta_sha256": "4a1a63da5b4389209d95561990f8bc397360d6cf8f338859bb7c6124a9b82caa"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/C_MiniMap_Challengestela",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/C_MiniMap_Challengestela.asset",
+      "sha256": "faab83cb3f06d9fd66c7941623483368320c405ec46c230cc90de656ecd29f45",
+      "meta_sha256": "c61a4cd1972a65d96b2bc799d5c9ede2b767189badae129259082fff544c61c3",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/693",
+        "manifest": "911_156995",
+        "sha256": "faab83cb3f06d9fd66c7941623483368320c405ec46c230cc90de656ecd29f45",
+        "meta_sha256": "c61a4cd1972a65d96b2bc799d5c9ede2b767189badae129259082fff544c61c3"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/C_MiniMap_Ladder_ON",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/C_MiniMap_Ladder_ON.asset",
+      "sha256": "ab9470d5b5bde3cd70748efa2b4ddd673d92937d51c3524d8952bd245a84a531",
+      "meta_sha256": "0a199e9fea3e2da0ca032df82dbca183ea6242137d04437f74e371bdeff5a02a",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/661",
+        "manifest": "911_156995",
+        "sha256": "ab9470d5b5bde3cd70748efa2b4ddd673d92937d51c3524d8952bd245a84a531",
+        "meta_sha256": "0a199e9fea3e2da0ca032df82dbca183ea6242137d04437f74e371bdeff5a02a"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/C_MiniMap_Skill",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/C_MiniMap_Skill.asset",
+      "sha256": "82ee780c267be67ddce30a3a8971279b2a04360486e121ac276ac28dce8cfd82",
+      "meta_sha256": "d0f8ea4af22b1ca99067ed9be29deacf3b60515f7c850dd3876148f62a33b4a6",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/617",
+        "manifest": "911_156995",
+        "sha256": "82ee780c267be67ddce30a3a8971279b2a04360486e121ac276ac28dce8cfd82",
+        "meta_sha256": "d0f8ea4af22b1ca99067ed9be29deacf3b60515f7c850dd3876148f62a33b4a6"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Arena",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Arena.asset",
+      "sha256": "62f778f92b06d84528768d5afc84337eab2f6fd2f19b8c9b482657839b042f5a",
+      "meta_sha256": "cc3c9d537bf95740af70597d7c3fd2917d942381e5c0e2e435de4731801340de",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/534",
+        "manifest": "911_156995",
+        "sha256": "62f778f92b06d84528768d5afc84337eab2f6fd2f19b8c9b482657839b042f5a",
+        "meta_sha256": "cc3c9d537bf95740af70597d7c3fd2917d942381e5c0e2e435de4731801340de"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Battlefield_1",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Battlefield_1.asset",
+      "sha256": "a356580c68df678034d2ef5626c727e87af3ba04a0d0b7aea9ffbedfb42c7081",
+      "meta_sha256": "6f8fde4a45edcc787a5f0e4e06622b45aae8460776a9b456906513d2e1c8b0f9",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/586",
+        "manifest": "911_156995",
+        "sha256": "a356580c68df678034d2ef5626c727e87af3ba04a0d0b7aea9ffbedfb42c7081",
+        "meta_sha256": "6f8fde4a45edcc787a5f0e4e06622b45aae8460776a9b456906513d2e1c8b0f9"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Battlefield_2",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Battlefield_2.asset",
+      "sha256": "ad5b30f060c48343fa702ef3aecff9d7f5941887f2d5432e06c1f29d03ff6ef0",
+      "meta_sha256": "443034f81f979f636c1ef886e9516e4b77975aae344fcaf3b49633ca5ec7958a",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/499",
+        "manifest": "911_156995",
+        "sha256": "ad5b30f060c48343fa702ef3aecff9d7f5941887f2d5432e06c1f29d03ff6ef0",
+        "meta_sha256": "443034f81f979f636c1ef886e9516e4b77975aae344fcaf3b49633ca5ec7958a"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Battlefield_3",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Battlefield_3.asset",
+      "sha256": "ec6a02a069d3021dde2eeedde09d307c3429d8d691e318f55eb8a67f8cfb3525",
+      "meta_sha256": "652d01e8fd8cf77f519c455900a83a3644c28145519570f0f1badd0a5decbd5c",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/665",
+        "manifest": "911_156995",
+        "sha256": "ec6a02a069d3021dde2eeedde09d307c3429d8d691e318f55eb8a67f8cfb3525",
+        "meta_sha256": "652d01e8fd8cf77f519c455900a83a3644c28145519570f0f1badd0a5decbd5c"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Battlefield_4",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Battlefield_4.asset",
+      "sha256": "f18db9b478cad547e9a34df13697e225cc3f1037d7eaa310129775aaa9a3b27c",
+      "meta_sha256": "ab7c12f5c426b091805d01545bcc9e0ef11707e7577dd091bbe978f577a62458",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/622",
+        "manifest": "911_156995",
+        "sha256": "f18db9b478cad547e9a34df13697e225cc3f1037d7eaa310129775aaa9a3b27c",
+        "meta_sha256": "ab7c12f5c426b091805d01545bcc9e0ef11707e7577dd091bbe978f577a62458"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Cave",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Cave.asset",
+      "sha256": "7eb1cc78f508b6a1a8990c649b8b9a1901ea73a83a82deecd2412a8ed2ec4ccf",
+      "meta_sha256": "88fe76721279f6b262a1cb1c38259f8647b7e4210a4f549f844e07139a34f046",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/718",
+        "manifest": "911_156995",
+        "sha256": "7eb1cc78f508b6a1a8990c649b8b9a1901ea73a83a82deecd2412a8ed2ec4ccf",
+        "meta_sha256": "88fe76721279f6b262a1cb1c38259f8647b7e4210a4f549f844e07139a34f046"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_1",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_1.asset",
+      "sha256": "260fca4865bea527b17d7fc580f24e3376df3fe3b9409ba8beb52ee2e08b3cc0",
+      "meta_sha256": "5b2d9c0776fbce04a5a8af5ab20891e3d66a30019289969f4abe6f2948e7846b",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/720",
+        "manifest": "911_156995",
+        "sha256": "260fca4865bea527b17d7fc580f24e3376df3fe3b9409ba8beb52ee2e08b3cc0",
+        "meta_sha256": "5b2d9c0776fbce04a5a8af5ab20891e3d66a30019289969f4abe6f2948e7846b"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_10",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_10.asset",
+      "sha256": "798977b7890f7727f021b2feca1c1e62f89744c1ce15aca738cfb9eb51fd36d9",
+      "meta_sha256": "90e91ecbba4a5e3151cbf4d457fca4b191273cebf6dc5a9e67c79d9ed2397781",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/544",
+        "manifest": "911_156995",
+        "sha256": "798977b7890f7727f021b2feca1c1e62f89744c1ce15aca738cfb9eb51fd36d9",
+        "meta_sha256": "90e91ecbba4a5e3151cbf4d457fca4b191273cebf6dc5a9e67c79d9ed2397781"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_12",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_12.asset",
+      "sha256": "7815565731309895f456ce8b98cac0ebc2de6b22bad528a8b5004f39487f6baa",
+      "meta_sha256": "22a07137c093d975296131e08f0ad6b360668caa6d0c4eb84e25d23e691584ff",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/641",
+        "manifest": "911_156995",
+        "sha256": "7815565731309895f456ce8b98cac0ebc2de6b22bad528a8b5004f39487f6baa",
+        "meta_sha256": "22a07137c093d975296131e08f0ad6b360668caa6d0c4eb84e25d23e691584ff"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_13",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_13.asset",
+      "sha256": "8844e409a5ba13ca2f13f0108ab81efc298b6b6976012f0799d4dd972d5f61e1",
+      "meta_sha256": "a005a6d85c050fc62f854e00f2db65b21ed5c36380935f2866d10c73a1b7a1bc",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/480",
+        "manifest": "911_156995",
+        "sha256": "8844e409a5ba13ca2f13f0108ab81efc298b6b6976012f0799d4dd972d5f61e1",
+        "meta_sha256": "a005a6d85c050fc62f854e00f2db65b21ed5c36380935f2866d10c73a1b7a1bc"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_14",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_14.asset",
+      "sha256": "e47c341f0f5898260908f05b8e4abdc93f074c8a17667f206739a27dcd402701",
+      "meta_sha256": "0cc19359cec21c8200235164fd542a08ad211f13ee87c99ccee2b02fc736cb44",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/683",
+        "manifest": "911_156995",
+        "sha256": "e47c341f0f5898260908f05b8e4abdc93f074c8a17667f206739a27dcd402701",
+        "meta_sha256": "0cc19359cec21c8200235164fd542a08ad211f13ee87c99ccee2b02fc736cb44"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_15",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_15.asset",
+      "sha256": "e2430d1417c536f69f1b32ee9e1e129f5380748a72c0b4cc18a8f561d6ffd011",
+      "meta_sha256": "c448d51b24507101e819f467909a1e394df911d4d8fea7a149aaf3bacc94f61e",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/630",
+        "manifest": "911_156995",
+        "sha256": "e2430d1417c536f69f1b32ee9e1e129f5380748a72c0b4cc18a8f561d6ffd011",
+        "meta_sha256": "c448d51b24507101e819f467909a1e394df911d4d8fea7a149aaf3bacc94f61e"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_16",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_16.asset",
+      "sha256": "ea4fcdf82bf04be4132d2a068d3f3947bd79585cb4a4c60fb2f94e080e9bafe9",
+      "meta_sha256": "ad01fced9c7ad1926a0da2dfcbf8c9d412be8e588a6837be5fa1ce59e349dc79",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/547",
+        "manifest": "911_156995",
+        "sha256": "ea4fcdf82bf04be4132d2a068d3f3947bd79585cb4a4c60fb2f94e080e9bafe9",
+        "meta_sha256": "ad01fced9c7ad1926a0da2dfcbf8c9d412be8e588a6837be5fa1ce59e349dc79"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_17",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_17.asset",
+      "sha256": "80a27ac25ed4f3f4d84909999eb108aa66ee712280a3ccb0be2558808a12443f",
+      "meta_sha256": "1bf2ef3bb2b81d6a23bec746c174d220688b9b16bb07f2433262c3d9a7d2ec3c",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/597",
+        "manifest": "911_156995",
+        "sha256": "80a27ac25ed4f3f4d84909999eb108aa66ee712280a3ccb0be2558808a12443f",
+        "meta_sha256": "1bf2ef3bb2b81d6a23bec746c174d220688b9b16bb07f2433262c3d9a7d2ec3c"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_18",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_18.asset",
+      "sha256": "f36daa4a35b9c00859d5cc18499f344b931143d562574bd52ac211d832a306ed",
+      "meta_sha256": "6797f072c9945d2d19348ddf55ff92091e92df1f6a3e25f64f049329150141b3",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/625",
+        "manifest": "911_156995",
+        "sha256": "f36daa4a35b9c00859d5cc18499f344b931143d562574bd52ac211d832a306ed",
+        "meta_sha256": "6797f072c9945d2d19348ddf55ff92091e92df1f6a3e25f64f049329150141b3"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_19",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_19.asset",
+      "sha256": "5d4297550464be50429676a473ab8cf5cd97f31f24a5be36ff1da04d7c8d82bb",
+      "meta_sha256": "eabb3c515289788d6073e5ba3827b23a42d411394c80dd2469bf07460e40be09",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/563",
+        "manifest": "911_156995",
+        "sha256": "5d4297550464be50429676a473ab8cf5cd97f31f24a5be36ff1da04d7c8d82bb",
+        "meta_sha256": "eabb3c515289788d6073e5ba3827b23a42d411394c80dd2469bf07460e40be09"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_20",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_20.asset",
+      "sha256": "1ae57d04722b059d612a30da785773d78ae6038ea8c46271eae65555f26f6933",
+      "meta_sha256": "b161dbeaacb4cb50c718dd075053093f8e809d0f125e11773ee613c11cdb9b90",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/655",
+        "manifest": "911_156995",
+        "sha256": "1ae57d04722b059d612a30da785773d78ae6038ea8c46271eae65555f26f6933",
+        "meta_sha256": "b161dbeaacb4cb50c718dd075053093f8e809d0f125e11773ee613c11cdb9b90"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_21",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_21.asset",
+      "sha256": "d906729f1ef084c7c328942e8dd1456f9ece1b324111dd2f19922d27b8167eda",
+      "meta_sha256": "fced3d084162fd00b2a1a162ff5bdf51a72ed1d001936445fbc276e07ab0ad5a",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/529",
+        "manifest": "911_156995",
+        "sha256": "d906729f1ef084c7c328942e8dd1456f9ece1b324111dd2f19922d27b8167eda",
+        "meta_sha256": "fced3d084162fd00b2a1a162ff5bdf51a72ed1d001936445fbc276e07ab0ad5a"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_22",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_22.asset",
+      "sha256": "0f22a00acb48651607c6d00b33fea1e8d9d32af944c8cb8502404213e88cb866",
+      "meta_sha256": "12332c7fff4c9fe5a02cd3bf60ad2feb6c01ba0c221ff2acfa456f58f97a4d8b",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/571",
+        "manifest": "911_156995",
+        "sha256": "0f22a00acb48651607c6d00b33fea1e8d9d32af944c8cb8502404213e88cb866",
+        "meta_sha256": "12332c7fff4c9fe5a02cd3bf60ad2feb6c01ba0c221ff2acfa456f58f97a4d8b"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_23",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_23.asset",
+      "sha256": "b824b1587a7dae47f45643c1ea5132b8adc281c2df2e75ec0a7f236dc667fa7f",
+      "meta_sha256": "396c27368cf2fee7132ada34e3e268fd4416e2f4f7a246ff91712fa57050acf6",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/518",
+        "manifest": "911_156995",
+        "sha256": "b824b1587a7dae47f45643c1ea5132b8adc281c2df2e75ec0a7f236dc667fa7f",
+        "meta_sha256": "396c27368cf2fee7132ada34e3e268fd4416e2f4f7a246ff91712fa57050acf6"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_24",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_24.asset",
+      "sha256": "11ee3360c3244ff3756c6ee6450c57c00dac2ac198d9579e75b00a6e35f62830",
+      "meta_sha256": "71f0348d668427e3d961ab8c5e9315715a46734e2f37efc74b18a8504529d419",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/546",
+        "manifest": "911_156995",
+        "sha256": "11ee3360c3244ff3756c6ee6450c57c00dac2ac198d9579e75b00a6e35f62830",
+        "meta_sha256": "71f0348d668427e3d961ab8c5e9315715a46734e2f37efc74b18a8504529d419"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_25",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_25.asset",
+      "sha256": "d967939c7214a0e7a13b76b0f2d3e4103eb66355aaea47465dbf3417a6ffa854",
+      "meta_sha256": "6ad0e3bf486eb8ca0cd237fcd14096022d725c6eaf73e8b3d2aab4d83e3e06db",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/548",
+        "manifest": "911_156995",
+        "sha256": "d967939c7214a0e7a13b76b0f2d3e4103eb66355aaea47465dbf3417a6ffa854",
+        "meta_sha256": "6ad0e3bf486eb8ca0cd237fcd14096022d725c6eaf73e8b3d2aab4d83e3e06db"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_26",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_26.asset",
+      "sha256": "574c93ef053d84514565e43c94571b2409c3c11726d328f1808e4a774c93a3c0",
+      "meta_sha256": "536b2dfd8ace55522384cd255b0f9400fa7557d9825f0aea66e23d4001e59563",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/574",
+        "manifest": "911_156995",
+        "sha256": "574c93ef053d84514565e43c94571b2409c3c11726d328f1808e4a774c93a3c0",
+        "meta_sha256": "536b2dfd8ace55522384cd255b0f9400fa7557d9825f0aea66e23d4001e59563"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_27",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_27.asset",
+      "sha256": "ab54c28a6f163a36cd760de241379bfa78baad693353458f3587c52138696263",
+      "meta_sha256": "9dc005dbd664d7b0b4230e543d2e75568325076e5a75ee6ed40ab7b2740d6d0a",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/542",
+        "manifest": "911_156995",
+        "sha256": "ab54c28a6f163a36cd760de241379bfa78baad693353458f3587c52138696263",
+        "meta_sha256": "9dc005dbd664d7b0b4230e543d2e75568325076e5a75ee6ed40ab7b2740d6d0a"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_28",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_28.asset",
+      "sha256": "65d691102962c8709aa81b2bc90005a1ab5e4f00b6474d8f51a58e9b9b3248da",
+      "meta_sha256": "051b33ec719cc212ab1275e8b4216dcd8bd5f8a038607767154b0a0630e691c9",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/635",
+        "manifest": "911_156995",
+        "sha256": "65d691102962c8709aa81b2bc90005a1ab5e4f00b6474d8f51a58e9b9b3248da",
+        "meta_sha256": "051b33ec719cc212ab1275e8b4216dcd8bd5f8a038607767154b0a0630e691c9"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_29",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_29.asset",
+      "sha256": "34ec04bdd58439364db2d70cddefa830330e8ac53048f9b67c95a14b4765b8d0",
+      "meta_sha256": "cda21ed3aac4baa36f24d8bf1e21fa3af1a16a3d9f7332af65c9d95833066bf4",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/491",
+        "manifest": "911_156995",
+        "sha256": "34ec04bdd58439364db2d70cddefa830330e8ac53048f9b67c95a14b4765b8d0",
+        "meta_sha256": "cda21ed3aac4baa36f24d8bf1e21fa3af1a16a3d9f7332af65c9d95833066bf4"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_3",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_3.asset",
+      "sha256": "485f1291b52ccd8a764d5281f136359d569d24758f8ccb3549b26612858c356c",
+      "meta_sha256": "a9fe8a16d57edbd7afbec172fca40c23743b7865bd78b617444f7ec89ea670b8",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/536",
+        "manifest": "911_156995",
+        "sha256": "485f1291b52ccd8a764d5281f136359d569d24758f8ccb3549b26612858c356c",
+        "meta_sha256": "a9fe8a16d57edbd7afbec172fca40c23743b7865bd78b617444f7ec89ea670b8"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_30",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_30.asset",
+      "sha256": "9fe12ac10e4ff7f8dd2528bef738ba115802fa44c463527ee9a8c5ef61062194",
+      "meta_sha256": "351d28299608bde8e33a43a7f3b391ce1c8c4fc0e43af99cc8b332e632c7b207",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/543",
+        "manifest": "911_156995",
+        "sha256": "9fe12ac10e4ff7f8dd2528bef738ba115802fa44c463527ee9a8c5ef61062194",
+        "meta_sha256": "351d28299608bde8e33a43a7f3b391ce1c8c4fc0e43af99cc8b332e632c7b207"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_31",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_31.asset",
+      "sha256": "3717b1858269493655d08b24fc1dc7a26bf18cb04795f4986a020690a805fb70",
+      "meta_sha256": "b7d81d7994adb5e2f176e9ea19eeaeb505f9aaecbfb9658337ccf60b037058f6",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/483",
+        "manifest": "911_156995",
+        "sha256": "3717b1858269493655d08b24fc1dc7a26bf18cb04795f4986a020690a805fb70",
+        "meta_sha256": "b7d81d7994adb5e2f176e9ea19eeaeb505f9aaecbfb9658337ccf60b037058f6"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_32",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_32.asset",
+      "sha256": "3d4722ac99d3483d60350220ea573fcd74ca0d5940556bbd7433c77d4251c954",
+      "meta_sha256": "a9a4f86d3cca18c654ceb3ebd92edf0d750c5ed2541eee36dd7c99c235e6f575",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/649",
+        "manifest": "911_156995",
+        "sha256": "3d4722ac99d3483d60350220ea573fcd74ca0d5940556bbd7433c77d4251c954",
+        "meta_sha256": "a9a4f86d3cca18c654ceb3ebd92edf0d750c5ed2541eee36dd7c99c235e6f575"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_33",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_33.asset",
+      "sha256": "a33608050e18e01cecbbcc5289204cd61f98d6fb40d014d074cdeb59db967f96",
+      "meta_sha256": "593ee5235a4519e5630f8e3efa6a9afb761a68e0262c8614636cbb9ab9bb8a2d",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/671",
+        "manifest": "911_156995",
+        "sha256": "a33608050e18e01cecbbcc5289204cd61f98d6fb40d014d074cdeb59db967f96",
+        "meta_sha256": "593ee5235a4519e5630f8e3efa6a9afb761a68e0262c8614636cbb9ab9bb8a2d"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_35",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_35.asset",
+      "sha256": "f7bf7728e41b4daf18c85f4ef33ba8a83a0fce1d4b826be40638048f58824a44",
+      "meta_sha256": "97bdddf3cfd925d13783369776189cc2c2039acb8a051fbf5061016d3a7b697c",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/474",
+        "manifest": "911_156995",
+        "sha256": "f7bf7728e41b4daf18c85f4ef33ba8a83a0fce1d4b826be40638048f58824a44",
+        "meta_sha256": "97bdddf3cfd925d13783369776189cc2c2039acb8a051fbf5061016d3a7b697c"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_36",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_36.asset",
+      "sha256": "6da8fa70ce9d1c000c538d09903dcb00e200338165445e1386155707bbf6bded",
+      "meta_sha256": "deff616769477b0595fe5a2ad5f0c028fb15db7008b2f25238fee623bd5bcb0c",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/715",
+        "manifest": "911_156995",
+        "sha256": "6da8fa70ce9d1c000c538d09903dcb00e200338165445e1386155707bbf6bded",
+        "meta_sha256": "deff616769477b0595fe5a2ad5f0c028fb15db7008b2f25238fee623bd5bcb0c"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_37",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_37.asset",
+      "sha256": "5851e260264b78792d9b4c94a7f2153fe8ccee63551aeef760ed2494ed3f437e",
+      "meta_sha256": "a498bf2cd09ec3c111a60f3eb61a13c048753318ec07a384378b91158d5121eb",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/723",
+        "manifest": "911_156995",
+        "sha256": "5851e260264b78792d9b4c94a7f2153fe8ccee63551aeef760ed2494ed3f437e",
+        "meta_sha256": "a498bf2cd09ec3c111a60f3eb61a13c048753318ec07a384378b91158d5121eb"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_38",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_38.asset",
+      "sha256": "6d797da4f8ba72e8a0a36c6a01b904bae68ab6fe3369072e00622ab6bfc9a2ab",
+      "meta_sha256": "3c7cdc8d682d852497c08b8194a12b985734dadf1cc33c5d22216eca7b5d89d1",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/539",
+        "manifest": "911_156995",
+        "sha256": "6d797da4f8ba72e8a0a36c6a01b904bae68ab6fe3369072e00622ab6bfc9a2ab",
+        "meta_sha256": "3c7cdc8d682d852497c08b8194a12b985734dadf1cc33c5d22216eca7b5d89d1"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_39",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_39.asset",
+      "sha256": "43bdb99ed692db8bd3b5ca8e886bd48584eeac9e5ef903c4dd32707fb3641aa4",
+      "meta_sha256": "701c56d47f14ddba20b95f0d9472e4ba62e3a09645783f8f5b13b4b07b51b50e",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/636",
+        "manifest": "911_156995",
+        "sha256": "43bdb99ed692db8bd3b5ca8e886bd48584eeac9e5ef903c4dd32707fb3641aa4",
+        "meta_sha256": "701c56d47f14ddba20b95f0d9472e4ba62e3a09645783f8f5b13b4b07b51b50e"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_4",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_4.asset",
+      "sha256": "28add3cc7fc62d5b60992b7ae9e4c6622d6e3b9f6a03d30b937254745b466997",
+      "meta_sha256": "4f8b9b94c87c75cfd8665189b41b16d63b509385cd0226bd0bbf1ff2c2f1c57c",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/650",
+        "manifest": "911_156995",
+        "sha256": "28add3cc7fc62d5b60992b7ae9e4c6622d6e3b9f6a03d30b937254745b466997",
+        "meta_sha256": "4f8b9b94c87c75cfd8665189b41b16d63b509385cd0226bd0bbf1ff2c2f1c57c"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_40",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_40.asset",
+      "sha256": "82f66f0f7cfb91819bc4b605d1a47cf7c9ea79dfb712eead7474db1f78be8646",
+      "meta_sha256": "771473aa9b9a43eee19bb15119607084d09e1d4243ba74010db193a7318ec0cc",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/564",
+        "manifest": "911_156995",
+        "sha256": "82f66f0f7cfb91819bc4b605d1a47cf7c9ea79dfb712eead7474db1f78be8646",
+        "meta_sha256": "771473aa9b9a43eee19bb15119607084d09e1d4243ba74010db193a7318ec0cc"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_41",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_41.asset",
+      "sha256": "015a733c0f86e744f0938a0d4bb0e9d57caf55b61629ef6ddad7b9a338a3102a",
+      "meta_sha256": "2cdb047b76c2aa8d4f732ccd292db81fbfa3377f0c2a3d9ccc54eb120f584a45",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/664",
+        "manifest": "911_156995",
+        "sha256": "015a733c0f86e744f0938a0d4bb0e9d57caf55b61629ef6ddad7b9a338a3102a",
+        "meta_sha256": "2cdb047b76c2aa8d4f732ccd292db81fbfa3377f0c2a3d9ccc54eb120f584a45"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_5",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_5.asset",
+      "sha256": "ca437f9229c550c1ee1d13bbf2e057eb5c75541cfcf3c2801af2f315f8bfa132",
+      "meta_sha256": "73ccac17b77b19e399e09e3e1467341a0b881d57a372f365ad3e793ad552b5d0",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/553",
+        "manifest": "911_156995",
+        "sha256": "ca437f9229c550c1ee1d13bbf2e057eb5c75541cfcf3c2801af2f315f8bfa132",
+        "meta_sha256": "73ccac17b77b19e399e09e3e1467341a0b881d57a372f365ad3e793ad552b5d0"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_6",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_6.asset",
+      "sha256": "6c625926e15e0e4e349287fbe49d59b9992f924e3bc7813c759679282a679cf3",
+      "meta_sha256": "3dcd1ff084494941c03482c651d428f159da426f6346af3ce972c09ea08b0973",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/551",
+        "manifest": "911_156995",
+        "sha256": "6c625926e15e0e4e349287fbe49d59b9992f924e3bc7813c759679282a679cf3",
+        "meta_sha256": "3dcd1ff084494941c03482c651d428f159da426f6346af3ce972c09ea08b0973"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_7",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_7.asset",
+      "sha256": "71bf31a6440de4737de2b38d921e24a6c1ebf48c72f3b4adfa463e2618b5b23b",
+      "meta_sha256": "ada1cb03ece37ade1ecbb540f9f1f0ce10e3fee39903f8108845d972dd5df180",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/552",
+        "manifest": "911_156995",
+        "sha256": "71bf31a6440de4737de2b38d921e24a6c1ebf48c72f3b4adfa463e2618b5b23b",
+        "meta_sha256": "ada1cb03ece37ade1ecbb540f9f1f0ce10e3fee39903f8108845d972dd5df180"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_8",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_8.asset",
+      "sha256": "f5ccc1fb111c97c522453f6c7cbab9fce26bc57ec162af7f178ea88c16f2489d",
+      "meta_sha256": "e1eb5cf2895d3eed07c1be3381125b480559e0e0c6d0babad480bed2bb3fd69d",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/535",
+        "manifest": "911_156995",
+        "sha256": "f5ccc1fb111c97c522453f6c7cbab9fce26bc57ec162af7f178ea88c16f2489d",
+        "meta_sha256": "e1eb5cf2895d3eed07c1be3381125b480559e0e0c6d0babad480bed2bb3fd69d"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_9",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Dungeon_9.asset",
+      "sha256": "730543bbec66ac4bcfc02f5c304127d367e3f0927c21cdbefd7a793339c0ebc2",
+      "meta_sha256": "2498b8db901de07f9d158bd2a0904a501b396d5478df8d54aeda66cdac159254",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/648",
+        "manifest": "911_156995",
+        "sha256": "730543bbec66ac4bcfc02f5c304127d367e3f0927c21cdbefd7a793339c0ebc2",
+        "meta_sha256": "2498b8db901de07f9d158bd2a0904a501b396d5478df8d54aeda66cdac159254"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Entry",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Entry.asset",
+      "sha256": "87b950b04321c56226d4214b3f479835a3eccb718772143c27b6df8366aee718",
+      "meta_sha256": "98cbd7c227b1847e5d852f7810f573e7eb8dcbc14a2c5940b491728f11111c5a",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/567",
+        "manifest": "911_156995",
+        "sha256": "87b950b04321c56226d4214b3f479835a3eccb718772143c27b6df8366aee718",
+        "meta_sha256": "98cbd7c227b1847e5d852f7810f573e7eb8dcbc14a2c5940b491728f11111c5a"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_GateKey",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateKey.asset",
+      "sha256": "953d627678205a5d24f0132f86f6cdf0690b0cd168e86d555377e2af24a7ce63",
+      "meta_sha256": "61981c5f673a736c3a3aeb3d4ff981a8843e6f018abd786baf3c8d6a10832890",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/530",
+        "manifest": "911_156995",
+        "sha256": "953d627678205a5d24f0132f86f6cdf0690b0cd168e86d555377e2af24a7ce63",
+        "meta_sha256": "61981c5f673a736c3a3aeb3d4ff981a8843e6f018abd786baf3c8d6a10832890"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_GateLevel",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateLevel.asset",
+      "sha256": "1746f5ca7df1cee9e5449f8198c7efde44aacb2af35b92440edfbe6f5b697a5c",
+      "meta_sha256": "5701bbd6963ae1bb764aa65dec9d2bfb94a8664caf1bc922849330142551d486",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/658",
+        "manifest": "911_156995",
+        "sha256": "1746f5ca7df1cee9e5449f8198c7efde44aacb2af35b92440edfbe6f5b697a5c",
+        "meta_sha256": "5701bbd6963ae1bb764aa65dec9d2bfb94a8664caf1bc922849330142551d486"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_GatePower",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GatePower.asset",
+      "sha256": "d99842fc7b11d70243fb979ded17305c11a816d8567e1f12759827898f607c86",
+      "meta_sha256": "241b218bd08ac0ec8b2c300dc3dd9ef2e83de99daf9c9f896eff7b6c31ffc7b0",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/623",
+        "manifest": "911_156995",
+        "sha256": "d99842fc7b11d70243fb979ded17305c11a816d8567e1f12759827898f607c86",
+        "meta_sha256": "241b218bd08ac0ec8b2c300dc3dd9ef2e83de99daf9c9f896eff7b6c31ffc7b0"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_GatePower_19",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GatePower_19.asset",
+      "sha256": "6ec726b2d9d8686b6794794d269039aa88652addae571d6d2877c8b3e0fa5a80",
+      "meta_sha256": "3371eeac0fc772447b0b3ef9f8b2619d4eb97990d32a787157f9fb2c02e480e7",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/633",
+        "manifest": "911_156995",
+        "sha256": "6ec726b2d9d8686b6794794d269039aa88652addae571d6d2877c8b3e0fa5a80",
+        "meta_sha256": "3371eeac0fc772447b0b3ef9f8b2619d4eb97990d32a787157f9fb2c02e480e7"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_GateRank",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank.asset",
+      "sha256": "fe528f251e707dcd41f972f9edaa878776b8e6db28dc3a9da639064d82fe1540",
+      "meta_sha256": "a8d1c77e3d511bbe428bbeec8fe233b697162f388f6ceac939511d49e335573f",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/681",
+        "manifest": "911_156995",
+        "sha256": "fe528f251e707dcd41f972f9edaa878776b8e6db28dc3a9da639064d82fe1540",
+        "meta_sha256": "a8d1c77e3d511bbe428bbeec8fe233b697162f388f6ceac939511d49e335573f"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_21_1",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_21_1.asset",
+      "sha256": "2d31b9237a23497fae97a121d0403452d36f8a6dc5665322ddf70eed4fdd83ae",
+      "meta_sha256": "cd34ebed297e94843a8ea95313d6c70fcf92fe5b6d8fc4378317fd7d94ecf654",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/646",
+        "manifest": "911_156995",
+        "sha256": "2d31b9237a23497fae97a121d0403452d36f8a6dc5665322ddf70eed4fdd83ae",
+        "meta_sha256": "cd34ebed297e94843a8ea95313d6c70fcf92fe5b6d8fc4378317fd7d94ecf654"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_21_2",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_21_2.asset",
+      "sha256": "87d7e2fadeeddd8d11a02a5fe28bc0b417f565faaedee493b2ed0573f8031971",
+      "meta_sha256": "ca8f4c1f9462397f6b9c5a177c57a0b0794f8eaf5e503a4022d22019103fa906",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/580",
+        "manifest": "911_156995",
+        "sha256": "87d7e2fadeeddd8d11a02a5fe28bc0b417f565faaedee493b2ed0573f8031971",
+        "meta_sha256": "ca8f4c1f9462397f6b9c5a177c57a0b0794f8eaf5e503a4022d22019103fa906"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_23_1",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_23_1.asset",
+      "sha256": "a1bd42c8211c6b6ae51fec43a08a3a2c97b61b953af934ca0a48ef4d92ae7717",
+      "meta_sha256": "8a11d7b94abb38673c466ba4fabd308e97a92f441b6bac4101c375aee6174f46",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/647",
+        "manifest": "911_156995",
+        "sha256": "a1bd42c8211c6b6ae51fec43a08a3a2c97b61b953af934ca0a48ef4d92ae7717",
+        "meta_sha256": "8a11d7b94abb38673c466ba4fabd308e97a92f441b6bac4101c375aee6174f46"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_23_2",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_23_2.asset",
+      "sha256": "c1425ad3df9f0047ac0f0f32a30b044abac23f9686493db255ed3ac9ec07204e",
+      "meta_sha256": "11b1e095daefd9959a19b72ff06d98fe3bc138b95f7dbd8c47491f11509b88fd",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/645",
+        "manifest": "911_156995",
+        "sha256": "c1425ad3df9f0047ac0f0f32a30b044abac23f9686493db255ed3ac9ec07204e",
+        "meta_sha256": "11b1e095daefd9959a19b72ff06d98fe3bc138b95f7dbd8c47491f11509b88fd"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_23_3",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_GateRank_23_3.asset",
+      "sha256": "ef1c97424dc94e79a06ecee0e5d91c1cf32bec30811c80ca2b8e5ac6db93a839",
+      "meta_sha256": "04875d4ca805a2d55ad188c5490319d7f4efd4835988d7937b36930043416fcf",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/577",
+        "manifest": "911_156995",
+        "sha256": "ef1c97424dc94e79a06ecee0e5d91c1cf32bec30811c80ca2b8e5ac6db93a839",
+        "meta_sha256": "04875d4ca805a2d55ad188c5490319d7f4efd4835988d7937b36930043416fcf"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Gate_Element1",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Gate_Element1.asset",
+      "sha256": "571031b406e4ff918ff4ba3ac969b4c317a7f0216e79146294e25364ae0b4b09",
+      "meta_sha256": "cd34812b3cf24810516914348a37f8ed9939c31188878998063f2cbe9cdb058b",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/659",
+        "manifest": "911_156995",
+        "sha256": "571031b406e4ff918ff4ba3ac969b4c317a7f0216e79146294e25364ae0b4b09",
+        "meta_sha256": "cd34812b3cf24810516914348a37f8ed9939c31188878998063f2cbe9cdb058b"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Gate_Element2",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Gate_Element2.asset",
+      "sha256": "6076f0d32260c85e1be7bca52b841a86a868f887e2e26581b66ffbe9ed3d60cd",
+      "meta_sha256": "0c59f94aad5a26b77d6cf2d91c792dbf1f1b605ee1487b14c5b6dac2151d4eec",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/591",
+        "manifest": "911_156995",
+        "sha256": "6076f0d32260c85e1be7bca52b841a86a868f887e2e26581b66ffbe9ed3d60cd",
+        "meta_sha256": "0c59f94aad5a26b77d6cf2d91c792dbf1f1b605ee1487b14c5b6dac2151d4eec"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Goddess",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Goddess.asset",
+      "sha256": "82a216ad3ac464b1c8d8c4d76cdee9dbe8ead03f2e7dba0f578cf6611b875927",
+      "meta_sha256": "a1a11893d6bf473ccc47f0a6540fe5f0450cb11aaf2700e2f6ac46aac9bada57",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/532",
+        "manifest": "911_156995",
+        "sha256": "82a216ad3ac464b1c8d8c4d76cdee9dbe8ead03f2e7dba0f578cf6611b875927",
+        "meta_sha256": "a1a11893d6bf473ccc47f0a6540fe5f0450cb11aaf2700e2f6ac46aac9bada57"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Grave",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Grave.asset",
+      "sha256": "682d88b765e15d2be7ca24fabd05745c3f1bcec3c8cac8e7fd715d370f67bcf7",
+      "meta_sha256": "96ef15a4a10c1bac64d8b64d3966c1cec8d8fc448f44504c29fb6a38e12f5781",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/565",
+        "manifest": "911_156995",
+        "sha256": "682d88b765e15d2be7ca24fabd05745c3f1bcec3c8cac8e7fd715d370f67bcf7",
+        "meta_sha256": "96ef15a4a10c1bac64d8b64d3966c1cec8d8fc448f44504c29fb6a38e12f5781"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Grave2",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Grave2.asset",
+      "sha256": "b4f78ab8133a2421768e68af036e5bb88c08f09a18e343862713da16fe55e655",
+      "meta_sha256": "2c35caa3c56fd90eb0c8dd968bb523bd93f5362f8c621013fbecb38df7a0fabe",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/672",
+        "manifest": "911_156995",
+        "sha256": "b4f78ab8133a2421768e68af036e5bb88c08f09a18e343862713da16fe55e655",
+        "meta_sha256": "2c35caa3c56fd90eb0c8dd968bb523bd93f5362f8c621013fbecb38df7a0fabe"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Herostatue",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Herostatue.asset",
+      "sha256": "c447af561f552ced6563357c9d879ca5db9b227fa33026c197b756522eb9a5e3",
+      "meta_sha256": "d949aba7afb7a6ecdae7afa8895617fa6c7e47c3d3a7c61dd951ce309e1ade55",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/639",
+        "manifest": "911_156995",
+        "sha256": "c447af561f552ced6563357c9d879ca5db9b227fa33026c197b756522eb9a5e3",
+        "meta_sha256": "d949aba7afb7a6ecdae7afa8895617fa6c7e47c3d3a7c61dd951ce309e1ade55"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Mine_Gold",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Mine_Gold.asset",
+      "sha256": "b6ac5530334a71911ced95729217a15ba072d662f391b0a36e6c32a061668ec5",
+      "meta_sha256": "84a806d9ab3b888f3de800fd9935a7be33ea4147f087972e3e8c4646b63969f0",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/703",
+        "manifest": "911_156995",
+        "sha256": "b6ac5530334a71911ced95729217a15ba072d662f391b0a36e6c32a061668ec5",
+        "meta_sha256": "84a806d9ab3b888f3de800fd9935a7be33ea4147f087972e3e8c4646b63969f0"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Mine_Iron",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Mine_Iron.asset",
+      "sha256": "8a97185bd80f8ed70fa542d2bcdc31b50bde6950f729cf8e5f6bab240395cd84",
+      "meta_sha256": "b69b6dc8961b55ca69af7761f164f4fe11b4073de8e8bcc30c7a1d81d48eb02d",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/512",
+        "manifest": "911_156995",
+        "sha256": "8a97185bd80f8ed70fa542d2bcdc31b50bde6950f729cf8e5f6bab240395cd84",
+        "meta_sha256": "b69b6dc8961b55ca69af7761f164f4fe11b4073de8e8bcc30c7a1d81d48eb02d"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Mine_Sand",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Mine_Sand.asset",
+      "sha256": "dc5eacd7bd57692ae10a61616fdc67b615e42028a89af2a36e99a213a37080a3",
+      "meta_sha256": "dd60fc8b0bc2faa2f6b28b26281843e416cc20078935e40159f57ff50997e841",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/549",
+        "manifest": "911_156995",
+        "sha256": "dc5eacd7bd57692ae10a61616fdc67b615e42028a89af2a36e99a213a37080a3",
+        "meta_sha256": "dd60fc8b0bc2faa2f6b28b26281843e416cc20078935e40159f57ff50997e841"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Misfortune",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Misfortune.asset",
+      "sha256": "559c03b3d8348111c430cceb502447a21732fcef5a46e963a323ceef3f597590",
+      "meta_sha256": "9213a8d01f62a328e0033c55e476b71c6fca5f9eb9e3af2761a6a385d53d45da",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/673",
+        "manifest": "911_156995",
+        "sha256": "559c03b3d8348111c430cceb502447a21732fcef5a46e963a323ceef3f597590",
+        "meta_sha256": "9213a8d01f62a328e0033c55e476b71c6fca5f9eb9e3af2761a6a385d53d45da"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_NPC",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_NPC.asset",
+      "sha256": "42351fb6b5f94f0d240551f69e0e19ba15a6b9ce0ad50f0f70e47ed78084968e",
+      "meta_sha256": "459d276574b8ce7986c362c6216abf54ab5632637d08a1c37e9ff8788a8de4c2",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/700",
+        "manifest": "911_156995",
+        "sha256": "42351fb6b5f94f0d240551f69e0e19ba15a6b9ce0ad50f0f70e47ed78084968e",
+        "meta_sha256": "459d276574b8ce7986c362c6216abf54ab5632637d08a1c37e9ff8788a8de4c2"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Roulette",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Roulette.asset",
+      "sha256": "3dc8c09d19456f465cc6da6caaa5c8e585cbbd13d1582179612b4aef08b86c43",
+      "meta_sha256": "17c3fe4496aee5526444cc88bfaec33324a2dc29a7a3dd8bd247416293fe4b77",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/593",
+        "manifest": "911_156995",
+        "sha256": "3dc8c09d19456f465cc6da6caaa5c8e585cbbd13d1582179612b4aef08b86c43",
+        "meta_sha256": "17c3fe4496aee5526444cc88bfaec33324a2dc29a7a3dd8bd247416293fe4b77"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Spaceship19_ON",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Spaceship19_ON.asset",
+      "sha256": "c9aa9bd3a51209e48bcf76797a85533b6537b57be5f7228320b9e62fc7c78af2",
+      "meta_sha256": "dfd3f394555dbf2ac6a3fd5d79bcd16fa5cdf6bcd2fa5974c08b310cf064b458",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/677",
+        "manifest": "911_156995",
+        "sha256": "c9aa9bd3a51209e48bcf76797a85533b6537b57be5f7228320b9e62fc7c78af2",
+        "meta_sha256": "dfd3f394555dbf2ac6a3fd5d79bcd16fa5cdf6bcd2fa5974c08b310cf064b458"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Stele",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Stele.asset",
+      "sha256": "a1adefc28fbc1ec65351c9d4408a72476c277ac27ad15582ba776dbe2a77e23e",
+      "meta_sha256": "6e02713c3d82f1e43eb5a07e3e8754cf67438d67112340fe1b19404e99fd7a74",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/516",
+        "manifest": "911_156995",
+        "sha256": "a1adefc28fbc1ec65351c9d4408a72476c277ac27ad15582ba776dbe2a77e23e",
+        "meta_sha256": "6e02713c3d82f1e43eb5a07e3e8754cf67438d67112340fe1b19404e99fd7a74"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Stele3",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Stele3.asset",
+      "sha256": "df03b4474b1501e932ec1005ab42068d5b5a5de713025df9f1361ea24cdde2c7",
+      "meta_sha256": "b78cdc74d0610eaad44a7be95c45dda3c8642c18d07ce4056b9f5bd61e17a463",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/572",
+        "manifest": "911_156995",
+        "sha256": "df03b4474b1501e932ec1005ab42068d5b5a5de713025df9f1361ea24cdde2c7",
+        "meta_sha256": "b78cdc74d0610eaad44a7be95c45dda3c8642c18d07ce4056b9f5bd61e17a463"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Stele4",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Stele4.asset",
+      "sha256": "edc1ee5cd788db07f6dc3d546d2bcdd3c09635b8a102c3a505ac71d62b6b46bc",
+      "meta_sha256": "916d02f8c9804e4152fb5886028ba6fa84d4f0e36f621bb6f829e094daf3b91a",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/555",
+        "manifest": "911_156995",
+        "sha256": "edc1ee5cd788db07f6dc3d546d2bcdd3c09635b8a102c3a505ac71d62b6b46bc",
+        "meta_sha256": "916d02f8c9804e4152fb5886028ba6fa84d4f0e36f621bb6f829e094daf3b91a"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Storystela",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Storystela.asset",
+      "sha256": "154cbcfe61503a2e9754151504478d1e6a30302efbcb7f576b1f02dbd5a96f14",
+      "meta_sha256": "39b06dfdeaef89d359c9a29ee99b7e6b7ef76d434639b69395a5798d2f3c1e62",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/662",
+        "manifest": "911_156995",
+        "sha256": "154cbcfe61503a2e9754151504478d1e6a30302efbcb7f576b1f02dbd5a96f14",
+        "meta_sha256": "39b06dfdeaef89d359c9a29ee99b7e6b7ef76d434639b69395a5798d2f3c1e62"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Storystela2",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Storystela2.asset",
+      "sha256": "54dfdecb4e74c527cfa000bc4b903ba4c4345562632c960ed454369457e5e67e",
+      "meta_sha256": "ff01bf80804e692d3000bc21ceb922eabc06c7d9cd6d48b94f323d73ba9d53e2",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/560",
+        "manifest": "911_156995",
+        "sha256": "54dfdecb4e74c527cfa000bc4b903ba4c4345562632c960ed454369457e5e67e",
+        "meta_sha256": "ff01bf80804e692d3000bc21ceb922eabc06c7d9cd6d48b94f323d73ba9d53e2"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_TapFlower",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapFlower.asset",
+      "sha256": "c276b7872fcc8d28a81bbb17892c737bd5839e3c661572f4f4c267b358f9cee8",
+      "meta_sha256": "aaa94be941c2a6bdce73019d25b29837f14cb819c9a3421920f0c7fa7dc07965",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/601",
+        "manifest": "911_156995",
+        "sha256": "c276b7872fcc8d28a81bbb17892c737bd5839e3c661572f4f4c267b358f9cee8",
+        "meta_sha256": "aaa94be941c2a6bdce73019d25b29837f14cb819c9a3421920f0c7fa7dc07965"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_TapGold",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapGold.asset",
+      "sha256": "2ff3e74c458fac2df8cc8868ccfb7317c9f7b473f494398596c38bda43feefec",
+      "meta_sha256": "7c4a2817e83d9fe03497958b4a2f93977734dd9b69319d1869369313660fbdad",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/492",
+        "manifest": "911_156995",
+        "sha256": "2ff3e74c458fac2df8cc8868ccfb7317c9f7b473f494398596c38bda43feefec",
+        "meta_sha256": "7c4a2817e83d9fe03497958b4a2f93977734dd9b69319d1869369313660fbdad"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_TapHpgrass1",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapHpgrass1.asset",
+      "sha256": "bfc4f6f4e37e10c2cb7643fd554e4723d9dae033b6592e0a5ed02bf586f0d6e2",
+      "meta_sha256": "59f1474a258ac568ea6d5ba68752aa88fbfc0f67f74afd3e1778834433021fea",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/494",
+        "manifest": "911_156995",
+        "sha256": "bfc4f6f4e37e10c2cb7643fd554e4723d9dae033b6592e0a5ed02bf586f0d6e2",
+        "meta_sha256": "59f1474a258ac568ea6d5ba68752aa88fbfc0f67f74afd3e1778834433021fea"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_TapHpgrass2",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapHpgrass2.asset",
+      "sha256": "8edfd980813b6a4f3f6c0fca79c834bff38b5f7b7c4fc91ed5648c0a81182dae",
+      "meta_sha256": "ea750f1229f3f8c1198d03ec2399a6c3c4d6db5bab3b514d44423578418536ad",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/573",
+        "manifest": "911_156995",
+        "sha256": "8edfd980813b6a4f3f6c0fca79c834bff38b5f7b7c4fc91ed5648c0a81182dae",
+        "meta_sha256": "ea750f1229f3f8c1198d03ec2399a6c3c4d6db5bab3b514d44423578418536ad"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_TapIron",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapIron.asset",
+      "sha256": "cf2bf0d1edcd3f9e96ecf480282e036759f46cbcbd6d8ed45b0c4a6705268229",
+      "meta_sha256": "96d5898ecaf9cea43082136c79b524c74f3d0ea25304e1f7c49a81dd12b2b17d",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/476",
+        "manifest": "911_156995",
+        "sha256": "cf2bf0d1edcd3f9e96ecf480282e036759f46cbcbd6d8ed45b0c4a6705268229",
+        "meta_sha256": "96d5898ecaf9cea43082136c79b524c74f3d0ea25304e1f7c49a81dd12b2b17d"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_TapSand",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_TapSand.asset",
+      "sha256": "f1ea5d5d2f8d8eefcf8a74b7bbce4343217488efa7fe2e188645caf436101e6b",
+      "meta_sha256": "5fd2dbc2d31043e846df72587c2648587d471f460c9c6f3db8e3ec7257d724da",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/615",
+        "manifest": "911_156995",
+        "sha256": "f1ea5d5d2f8d8eefcf8a74b7bbce4343217488efa7fe2e188645caf436101e6b",
+        "meta_sha256": "5fd2dbc2d31043e846df72587c2648587d471f460c9c6f3db8e3ec7257d724da"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Temple",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Temple.asset",
+      "sha256": "7f41f83da033aba75d2a2f02371207db816d6c9a26feb322e2b3e6357d684cba",
+      "meta_sha256": "11f27748fbfbfffb769f01a297b05bb96b06dba98feb2fe432f1315055fbe1bb",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/508",
+        "manifest": "911_156995",
+        "sha256": "7f41f83da033aba75d2a2f02371207db816d6c9a26feb322e2b3e6357d684cba",
+        "meta_sha256": "11f27748fbfbfffb769f01a297b05bb96b06dba98feb2fe432f1315055fbe1bb"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Transport",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Transport.asset",
+      "sha256": "b930c9a7f6c2a7fcb80fc67c04f04e49217cd8afed4d704bf843913ddeb56bf7",
+      "meta_sha256": "360092adb6c58eafa8e624818284321508d110006cb7e1a2c48c935d038bda5f",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/515",
+        "manifest": "911_156995",
+        "sha256": "b930c9a7f6c2a7fcb80fc67c04f04e49217cd8afed4d704bf843913ddeb56bf7",
+        "meta_sha256": "360092adb6c58eafa8e624818284321508d110006cb7e1a2c48c935d038bda5f"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Transport3",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Transport3.asset",
+      "sha256": "688c8b58f64bc09da2dd2286702538c91814c02e3341d3a1cd530d8ca152d6ee",
+      "meta_sha256": "74e9fac1b2b57337de929de4c4a271dbc1fd90f7ce55cfe3f17ce91306a96690",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/634",
+        "manifest": "911_156995",
+        "sha256": "688c8b58f64bc09da2dd2286702538c91814c02e3341d3a1cd530d8ca152d6ee",
+        "meta_sha256": "74e9fac1b2b57337de929de4c4a271dbc1fd90f7ce55cfe3f17ce91306a96690"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Transport4",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Transport4.asset",
+      "sha256": "3762dd597ceac4e14a32bc324fd8062c88d908fc00419331b54dbd2f29d480c4",
+      "meta_sha256": "8ca08a738756e622cf24afc07258b5354e6dd66c282888673bade91de9bc8a99",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/524",
+        "manifest": "911_156995",
+        "sha256": "3762dd597ceac4e14a32bc324fd8062c88d908fc00419331b54dbd2f29d480c4",
+        "meta_sha256": "8ca08a738756e622cf24afc07258b5354e6dd66c282888673bade91de9bc8a99"
+      }
+    },
+    {
+      "key": "MapWorld/MiniMap_Atlas/S_MiniMap_Transport6",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/MapWorld/MiniMap_Atlas/S_MiniMap_Transport6.asset",
+      "sha256": "166fb99d5e534505e13af757d8d77d8201f087fe56a67b3b421529b165771d47",
+      "meta_sha256": "7eb714489fb8071729facd60b6432710cd7d77ff60cf804d7fe822d59ff12021",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/618",
+        "manifest": "911_156995",
+        "sha256": "166fb99d5e534505e13af757d8d77d8201f087fe56a67b3b421529b165771d47",
+        "meta_sha256": "7eb714489fb8071729facd60b6432710cd7d77ff60cf804d7fe822d59ff12021"
+      }
+    },
+    {
+      "key": "UI/MiniMap/ImgMapSwitch_0",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_0.asset",
+      "sha256": "57c497357161b8e644a12bac07042c98ae633e35ac1427550e40993772d3c4bf",
+      "meta_sha256": "91a75696993c4d68d0ecd389e07a08749ec6ee5b55af9e9c2cf4c3fa44fd8fd4",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/219",
+        "manifest": "911_156995",
+        "sha256": "57c497357161b8e644a12bac07042c98ae633e35ac1427550e40993772d3c4bf",
+        "meta_sha256": "91a75696993c4d68d0ecd389e07a08749ec6ee5b55af9e9c2cf4c3fa44fd8fd4"
+      }
+    },
+    {
+      "key": "UI/MiniMap/ImgMapSwitch_1",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_1.asset",
+      "sha256": "321b58480613eb94b310f7fb3333685a8cd731b06ca38675a7f712f91c828068",
+      "meta_sha256": "4de531969029a9fd6ffe22dd7a6afedef2e12da3040c440b66a2fcbfee060c6b",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/215",
+        "manifest": "911_156995",
+        "sha256": "321b58480613eb94b310f7fb3333685a8cd731b06ca38675a7f712f91c828068",
+        "meta_sha256": "4de531969029a9fd6ffe22dd7a6afedef2e12da3040c440b66a2fcbfee060c6b"
+      }
+    },
+    {
+      "key": "UI/MiniMap/ImgMapSwitch_11",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_11.asset",
+      "sha256": "c482dad6954560976760c7f01c4805d772e54c8f00b318c4c588cefd44cebd5a",
+      "meta_sha256": "48bcf8274acaea1e3942160bc2b881d9b8e70da7725c23b5c4d7b77b35615795",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/218",
+        "manifest": "911_156995",
+        "sha256": "c482dad6954560976760c7f01c4805d772e54c8f00b318c4c588cefd44cebd5a",
+        "meta_sha256": "48bcf8274acaea1e3942160bc2b881d9b8e70da7725c23b5c4d7b77b35615795"
+      }
+    },
+    {
+      "key": "UI/MiniMap/ImgMapSwitch_12",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_12.asset",
+      "sha256": "7035ed025565ae7f87b0dea4b5aeca84ec8ed465ba84815eef6bbd5edcfa70b0",
+      "meta_sha256": "a5a26b1b063285352b785345aadf3eb55e24d166e68d8c9154fee54af2324e12",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/236",
+        "manifest": "911_156995",
+        "sha256": "7035ed025565ae7f87b0dea4b5aeca84ec8ed465ba84815eef6bbd5edcfa70b0",
+        "meta_sha256": "a5a26b1b063285352b785345aadf3eb55e24d166e68d8c9154fee54af2324e12"
+      }
+    },
+    {
+      "key": "UI/MiniMap/ImgMapSwitch_2",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_2.asset",
+      "sha256": "49a66a6ac55365c165ac7d4ec2b89cce636f874371e91de02698f323c4beadd7",
+      "meta_sha256": "9a2a69f0781957a29dfea76fa42e887e98f8b780b0114d6c94faa26844e6aa99",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/235",
+        "manifest": "911_156995",
+        "sha256": "49a66a6ac55365c165ac7d4ec2b89cce636f874371e91de02698f323c4beadd7",
+        "meta_sha256": "9a2a69f0781957a29dfea76fa42e887e98f8b780b0114d6c94faa26844e6aa99"
+      }
+    },
+    {
+      "key": "UI/MiniMap/ImgMapSwitch_3",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_3.asset",
+      "sha256": "9a00bda1a8e831ae77d50efd57ec6b1dc0b44867469c0a3f58cfc8d5eca38d0f",
+      "meta_sha256": "e598b56ea983d285018b0010055c99bd6b9e5965e95f97ce253d2ea919bdf037",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/221",
+        "manifest": "911_156995",
+        "sha256": "9a00bda1a8e831ae77d50efd57ec6b1dc0b44867469c0a3f58cfc8d5eca38d0f",
+        "meta_sha256": "e598b56ea983d285018b0010055c99bd6b9e5965e95f97ce253d2ea919bdf037"
+      }
+    },
+    {
+      "key": "UI/MiniMap/ImgMapSwitch_4",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_4.asset",
+      "sha256": "a22004380c7f0735b40129e9188392ed77758676c4ff653ecbac04fd6d518bfa",
+      "meta_sha256": "5de85ab445bef9ff3c91f9d788ccb00fa72a8221500805c8c0d8518250b962b1",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/238",
+        "manifest": "911_156995",
+        "sha256": "a22004380c7f0735b40129e9188392ed77758676c4ff653ecbac04fd6d518bfa",
+        "meta_sha256": "5de85ab445bef9ff3c91f9d788ccb00fa72a8221500805c8c0d8518250b962b1"
+      }
+    },
+    {
+      "key": "UI/MiniMap/ImgMapSwitch_7",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_7.asset",
+      "sha256": "58a711ab16a0649db243aa071f8dd4f66c0f135b4e565615e51472979bcb2c62",
+      "meta_sha256": "39176a9950c2e639ea63094e00505577a1865f72a3e5a54a297f0fd4afb75805",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/216",
+        "manifest": "911_156995",
+        "sha256": "58a711ab16a0649db243aa071f8dd4f66c0f135b4e565615e51472979bcb2c62",
+        "meta_sha256": "39176a9950c2e639ea63094e00505577a1865f72a3e5a54a297f0fd4afb75805"
+      }
+    },
+    {
+      "key": "UI/MiniMap/ImgMapSwitch_9",
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Image/UI/MiniMap/MiniMap_Atlas/ImgMapSwitch_9.asset",
+      "sha256": "7f1d987b7a04f75e5d70c485032b9eb4633524baa27d5ac512dd0e19df8eeddf",
+      "meta_sha256": "36f6218c6cf03af7aae98cb971091b552ac514e6f6c637d074b915c1071c2fed",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
+        "pointer": "/outputs/239",
+        "manifest": "911_156995",
+        "sha256": "7f1d987b7a04f75e5d70c485032b9eb4633524baa27d5ac512dd0e19df8eeddf",
+        "meta_sha256": "36f6218c6cf03af7aae98cb971091b552ac514e6f6c637d074b915c1071c2fed"
+      }
+    }
+  ],
+  "operation": "Refresh every current consumed field of the existing map and mark rows only. Preserve selected row identities/order, scalar/list schema, all existing icon pointers, CanvasScaler settings, GUID and editor envelope. Update current visibility lists and description keys; do not add unused new map/mark entries or convert their images. Current tables are completely decoded with authenticated official constructors. Same resource schema: direct replacement without runtime validation; chapter/window hosts and localization providers retain their own ownership."
+}

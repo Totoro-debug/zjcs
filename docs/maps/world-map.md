@@ -20,6 +20,8 @@
 
 小地图的既有筛选条目按[当前完整输入绑定](../../assets/reference/current-additional-identical-prefab-inputs-source-manifest.json)保留原生层级、载荷和 GUID；依赖素材与筛选规则分别维护来源。
 
+[小地图面板既有索引](../../assets/reference/official-map/current-minimap-panel-data-source-manifest.json)沿当前完整官方表更新已有地图与标记行的可见范围和描述键，保留原行顺序、图标引用、缩放参数及资源身份。只维护已安装的索引行，不接入尚未使用的新行和图片；字段结构相同则直接替换，章节宿主与本地化服务分别维护。
+
 通天塔入口与鲸背岛的现有玩家视图、相机描述按[当前公共预制体来源](../../assets/reference/official-map/current-map15-map16-player-views-source-manifest.json)维护；完整参数与当前输入一致，沿用原载荷与资源身份。
 
 已使用的主线共享交互、区域配置、雕像属性和体力奖励按[当前来源](../../assets/reference/official-map/current-shared-mainline-interactions-source-manifest.json)维护；各地图专用交互数据分别绑定来源。
