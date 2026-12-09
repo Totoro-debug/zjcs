@@ -248,3 +248,5 @@
 原生材质引用发生移包的既有详情预制体，按[当前材质引用来源](../../../assets/reference/current-relocated-partner-prefab-materials-source-manifest.json)核对完整层级、字段及既有本地材质 GUID；已有材质已迁移且绑定正确时保留原预制体，处理约定见[官方来源](../../../assets/reference/SOURCES.md)。
 
 详情预制体按[当前组件层级来源](../../../assets/reference/current-partner-detail-prefab-components-source-manifest.json)移除官方已删除的旧 Bloom 组件，保留其余原生节点、字段、引用与渲染初始化绑定；格式变化沿实际模型渲染、动画、立绘交互和纹理释放验证后迁移，处理约定见[官方来源](../../../assets/reference/SOURCES.md)。
+
+伙伴的既有输入对话框沿[当前原生布局来源](../../../assets/reference/current-partner-input-dialog-prefab-source-manifest.json)迁移，保留输入、重置、提交、取消和关闭回调以及加载身份；层级与布局变化须完成原生交互和实际文字渲染验证后安装，其他界面和业务规则分别维护来源。
