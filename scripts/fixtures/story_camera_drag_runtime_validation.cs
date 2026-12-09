@@ -3,9 +3,11 @@ using System.Collections;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using Zjcs.Presentation.World;
+using Zjcs.Offline.World.NativeCamera;
 using Input = Zjcs.Official.HomeCamera.CameraPointerInput;
 
 public static class StoryCameraDragRuntimeValidation
@@ -17,10 +19,37 @@ public static class StoryCameraDragRuntimeValidation
 
     public static IEnumerator Check(OfficialMainlineMapRuntime runtime)
     {
-        runtime.AutoStartPaused = true;
-        if (!(bool)Field(runtime, "storyRunning")) Call(runtime, "StartStoryGraph", "DragCameraGuide", null, null);
-        Require((string)Field(runtime, "activeStoryRootKey") == "DragCameraGuide", "FirstBattle leads to the authored DragCameraGuide");
         float deadline = Time.realtimeSinceStartup + 30;
+        Require(!runtime.AutoStartPaused && (int)Call(runtime, "GetStoryPlayCount", "FirstBattle") == 1,
+            "The completed first battle leaves the real story scheduler enabled");
+        while ((string)Field(runtime, "activeStoryRootKey") != "DragCameraGuide")
+        {
+            Require(Time.realtimeSinceStartup < deadline,
+                "FirstBattle automatically starts DragCameraGuide through its authored conditions; current="
+                    + Field(runtime, "activeStoryRootKey"));
+            yield return null;
+        }
+        runtime.AutoStartPaused = true;
+        var graph = (Map10RuntimeStory)((IDictionary)Field(runtime, "stories"))["DragCameraGuide"];
+        var source = JObject.Parse(Resources.Load<TextAsset>("StoryCameraValidation/island-stories").text);
+        var row = source["storyRows"].Single(value => (string)value["StoryName"] == graph.key);
+        var projectedGraph = JObject.Parse(graph.graphJson);
+        foreach (var property in ((JObject)projectedGraph["nodes"]).Properties())
+        foreach (string field in new[] { "position", "Mono", "IsMonoShow" }) ((JObject)property.Value).Remove(field);
+        Require(JToken.DeepEquals(projectedGraph["nodes"], source["graphs"][graph.key]["nodes"])
+            && graph.order == (int)row["Order"] && graph.maxCount == (int)row["MaxCount"]
+            && graph.autoRunOnMeetCondition == ((int)row["AutoRunOnMeetCondition"] != 0),
+            "The actual scheduler loads every current gameplay field and original trigger metadata");
+        foreach (var group in graph.dialogueGroups)
+        foreach (var line in group.Lines)
+        {
+            var original = source["dialogues"].Single(value => (string)value["StoryName"] == graph.key
+                && (int)value["Id"] == group.Id && (int)value["Order"] == line.Order);
+            Require(line.RoleId == (int)original["RoleId"] && line.VoiceEventKey == (string)original["VoiceEventKey"]
+                && line.Text == (string)source["localization"][$"dialog_{graph.key}_{group.Id}_{line.Order}"],
+                "The actual guide retains its original speaker, text, voice and dialogue order");
+        }
+        Debug.Log("STORY_CAMERA_DRAG_AUTO_START_PASSED");
         while (Field(runtime, "storyCameraDrag") == null)
         {
             Require(Time.realtimeSinceStartup < deadline, "The source camera guide reaches its real drag node");
@@ -34,6 +63,9 @@ public static class StoryCameraDragRuntimeValidation
             yield return null;
         }
         for (int frame = 0; frame < 20; frame++) yield return null;
+        var npc = ((IDictionary)Field(runtime, "storyEntities"))[52] as GameObject;
+        Require(npc && npc.GetComponent<OfficialNativeMapNpcModel>()?.IsReady == true,
+            "The authored guide displays the shared native FeiLe NPC");
         Require(ReferenceEquals(Field(runtime, "storyCameraDrag"), session) && !(bool)session.GetType().GetProperty("Completed").GetValue(session),
             "The authored guide stays pending without a real drag");
         ScreenCapture.CaptureScreenshot(Path.Combine(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"), "story-camera-drag-guide.png"));
@@ -49,6 +81,9 @@ public static class StoryCameraDragRuntimeValidation
         var previousUp = Input.MouseButtonUp;
         var previousHeld = Input.MouseButton;
         var previousPosition = Input.Position;
+        var camera = ((OfflineWorldCameraSession)Field(runtime, "nativeWorldCamera")).CameraControlBrain;
+        Vector3 beforeDrag = camera.GetViewPos();
+        float cameraTravel = 0f;
         try
         {
             Input.MouseButtonDown = button => button == 0 && down;
@@ -68,9 +103,11 @@ public static class StoryCameraDragRuntimeValidation
             {
                 position = Vector3.Lerp(RectTransformUtility.WorldToScreenPoint(null, start.position), target, step / 12f);
                 yield return null;
+                cameraTravel = Mathf.Max(cameraTravel, Vector3.Distance(beforeDrag, camera.GetViewPos()));
             }
             held = false; up = true; yield return null; up = false;
             yield return null;
+            Require(cameraTravel > .01f, "The guided pointer drag moves the actual world camera");
         }
         finally
         {
@@ -88,7 +125,6 @@ public static class StoryCameraDragRuntimeValidation
             "The guide closes and records exactly one authored completion");
         var module = Field(runtime, "nativeWorldCameraInput");
         int callbacks = ((IDictionary)Field(module, "mSignaturesMatcher")).Count;
-        var graph = (Map10RuntimeStory)((IDictionary)Field(runtime, "stories"))["DragCameraGuide"];
         var node = graph.nodes.Single(value => value.type == "GuideDragCameraNode");
         var cancelled = (IEnumerator)Call(runtime, "WaitForStoryCameraDrag", node);
         Require(cancelled.MoveNext(), "Start an independent cancellation probe with the actual authored node");

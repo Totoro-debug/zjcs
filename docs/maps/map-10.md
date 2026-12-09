@@ -8,7 +8,7 @@
 
 既有宝箱网格复用[当前官方共享资源](../../assets/reference/official-map/current-map10-shared-chest-geometry-source-manifest.json)，保持原有网格格式、贴图引用和资源身份。 既有建筑、NPC 与怪物等放置实体网格和所用贴图按[当前原生来源](../../assets/reference/official-map/current-map10-map11-placed-geometry-source-manifest.json)绑定。
 
-既有背景音乐、对白与演出音效按[当前音频来源](../../assets/reference/official-map/current-map10-audio-source-manifest.json)接入 `911_156995`，保留各文件现有 WAV 或 Ogg 格式、GUID 与路径，只处理已使用的音频范围。
+既有背景音乐、对白与演出音效素材按[当前音频来源](../../assets/reference/official-map/current-map10-audio-source-manifest.json)接入 `911_156995`，保留各文件现有 WAV 或 Ogg 格式、GUID 与路径，只处理已使用的音频范围。正式地图音频入口尚未挂载初始岛，背景音乐、对白与演出音效的实际播放链仍须接入并验证。
 
 地图主界面与对白窗口使用[当前原生界面来源](../../assets/reference/official-map/current-map10-native-ui-source-manifest.json)恢复的层级、精灵及组件绑定，复用正式地图的共用导入器与 HUD 模块。剧情空间查询读取[当前原生实体标签、注册键与空间设置](../../assets/reference/official-map/current-map10-story-spatial-source-manifest.json)，遮罩提示文本复用[初始剧情约定](../character/character-creation.md)。完整控件服务、剧情窗口等待与逐条剧情游玩仍须继续联合验证。
 
@@ -46,7 +46,7 @@
 
 剧情镜头按[当前环境来源](../../assets/reference/official-map/story-camera-environment-source-manifest.json)保留节点引用、强制进入／退出和重置规则；输入阻断仅释放本次持有的请求。救小鸡的镜头揭雾节点保留目标格截断、曲线、等待与云层揭开顺序，解锁结果进入共用格子可见性存档。其他剧情环境与完整调度顺序仍待迁移。
 
-拖镜头引导按[当前代码来源](../../assets/reference/official-map/story-camera-drag-runtime-source-manifest.json)和[原生面板来源](../../assets/reference/official-map/story-camera-drag-assets-source-manifest.json)显示官方手势提示，等待实际拖动结束后检查原始屏幕距离阈值。方向只决定提示起止点，不增加方向限制；未达到距离时恢复提示，结束或取消时关闭面板并解除本次监听及输入阻断，完成次数仍由剧情原始结束节点记录。
+拖镜头引导按[当前代码来源](../../assets/reference/official-map/story-camera-drag-runtime-source-manifest.json)和[原生面板来源](../../assets/reference/official-map/story-camera-drag-assets-source-manifest.json)显示官方手势提示，按首战实际完成次数自然触发，等待实际拖动结束后检查原始屏幕距离阈值。方向只决定提示起止点，不增加方向限制；未达到距离时恢复提示，结束或取消时关闭面板并解除本次监听及输入阻断，完成次数仍由剧情原始结束节点记录。
 
 人物视图复用正式地图的挂载模块，其模型偏移、缩放和原生排序按[当前人物挂载来源](../../assets/reference/official-map/current-opening-island-player-view-source-manifest.json)与当前 3001 预制体核对；其他外观与视图组件继续维护各自来源。
 
@@ -212,7 +212,7 @@ NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/of
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="DragCameraGuide",Status=2))；条件链：#14 PlayerOnMapCondition(MapClassId=10,RegionId=0,mAllowMetSplashHiding=0) → #42 StoryCount{"StoryKey":"FirstBattle","Count":1,"Op":">="} → #26 AllNoTipWinClosedCondition() → #47 StoryCount{"StoryKey":"WorldDieConfirm","Count":0,"Op":"<="} → #48 WaitNotInBattleCondition() → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：否（共用弹窗等待与剧情环境仍未完整接入）。
 - 实现要点：原顺序 Order=7；不可跳过；允许战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`、`WaitNotInBattleConditionNode`。
 
 #### FirstGetTaskReward

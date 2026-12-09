@@ -195,7 +195,14 @@ public static class OpeningIslandEntryValidation
     {
         string failure;
         void Observe(string message, string stack, LogType type)
-        { if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) failure ??= message; }
+        {
+            if (type != LogType.Error && type != LogType.Exception && type != LogType.Assert) return;
+            failure ??= message;
+            // Unity runs yielded child iterators outside this runner's MoveNext
+            // catch. Their assertion failures must terminate this owned process.
+            SessionState.SetBool(Active, false);
+            EditorApplication.Exit(1);
+        }
         IEnumerator Start()
         {
             Application.runInBackground = true; AudioListener.volume = 0;

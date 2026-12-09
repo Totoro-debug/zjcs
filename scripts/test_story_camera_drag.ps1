@@ -15,6 +15,7 @@ try {
     $result = Wait-UnityOnIsolatedDesktop -Launch $launch -Log $log -TimeoutMinutes 30
     if ($result.ExitCode -ne 0 -or
         (Select-String -LiteralPath $log -Pattern '^[\w.]*Exception:|error CS\d+' -Quiet) -or
+        -not (Select-String -LiteralPath $log -SimpleMatch 'STORY_CAMERA_DRAG_AUTO_START_PASSED' -Quiet) -or
         -not (Select-String -LiteralPath $log -SimpleMatch 'STORY_CAMERA_DRAG_RUNTIME_PASSED' -Quiet) -or
         -not (Select-String -LiteralPath $log -SimpleMatch 'STORY_CAMERA_DRAG_RESTORE_PASSED' -Quiet) -or
         -not (Select-String -LiteralPath $log -SimpleMatch 'OPENING_ISLAND_ENTRY_RUNTIME_PASSED' -Quiet)) {
