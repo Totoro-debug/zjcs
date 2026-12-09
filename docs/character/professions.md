@@ -24,7 +24,7 @@
 
 武器原生加载器及高清资源绑定中的已有材质，完整字段与当前固定来源一致时直接沿用现有文件；实际纹理、着色器引用须同时匹配当前对象身份。范围见[武器材质绑定](../../assets/reference/current-weapon-materials-source-manifest.json)。预制体内既有特效材质见[特效材质绑定](../../assets/reference/current-weapon-effect-materials-source-manifest.json)，数值按原生字段类型比较并保留原材质写法，贴图来源沿当前实际引用选择；这些绑定不代表预制体层级已全部迁移。
 
-图集材质索引与高、低清加载器保留原有载体及 GUID，顺序和映射取自当前原生配置，见[图集与加载器绑定](../../assets/reference/current-weapon-loader-assets-source-manifest.json)。占位纹理必须与材质使用同一 Unity 对象；新增映射仅引用已安装的当前资源。
+图集材质索引与高、低清加载器保留原有载体及 GUID，顺序和映射取自当前原生配置，见[图集与加载器绑定](../../assets/reference/current-weapon-loader-assets-source-manifest.json)。占位纹理必须与材质使用同一 Unity 对象；新增映射仅引用已安装的当前资源。 职业界面独立副本按[职业图集与高清加载器来源](../../assets/reference/profession-ui/current-weapon-loaders-source-manifest.json)维护同一原生顺序，保留已有独立材质及占位纹理引用；仅补齐当前映射所需的既有资源，不扩展实际高清贴图加载范围。
 
 现有武器预制体和完整层级记录取自当前原生对象，见[预制体与层级绑定](../../assets/reference/current-weapon-prefabs-source-manifest.json)。保留加载路径、GUID、根对象编号以及已有绘制端点；节点、粒子和原生字段沿官方配置更新，标准依赖复用项目已迁移资源，G_073 的显式低清加载器沿当前映射绑定。同格式替换不扩展预制体范围。
 
