@@ -1,0 +1,52 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "format_changed": false,
+  "inputs": {
+    "assets/reference/current-home-screen-frame-source-manifest.json": "fb049795aa6571d883cb9ab0ea4fddeb97a816809f17dc81c928c04055533171",
+    "unity/Assets/Game/Resources/Home/OfficialHomeScreenAssetCatalog.asset": "573590cc6591501051fef65e3a03dae4ef740ee81d5f1e95fdef67706bee7ef0",
+    "unity/Assets/Game/Resources/Home/OfficialHomeScreenAssetCatalog.asset.meta": "6a788bf42aa20821ed6ad5ef0095519e94ff059def09eebf6484c49fa7f9b825",
+    "assets/reference/home-screen-native-source-manifest.json": "2be23bb7941e48e46095e09ff8aa9b9c893393ea3a5653117954de541f620df2",
+    "unity/Assets/Game/Runtime/Official/HomeScreenUI/OfficialHomeScreenAssetCatalog.cs": "522b4bdf4065881b7461b2cf6131223ebf731157c6cf92a64c52275116c894a0",
+    "unity/Assets/Game/Runtime/Official/HomeScreenUI/OfficialHomeScreenAssetCatalog.cs.meta": "b73cdb5edffc476d1ca4f1b0e6951882c4cefbef74a45f0c958ff9474b15dec2",
+    "unity/Assets/Official/Home/UI/ScreenFrame/HomeScreenFrame.prefab": "cf96b7a53cab34e440f6b2124cb76ceaa84f4788f3a998e23d5df6eb0ca78f64",
+    "unity/Assets/Official/Home/UI/ScreenFrame/HomeScreenFrame.prefab.meta": "f779f3fe376f6f86a442f4cebe107cde6b3f807640fa0d67a654269f26695f9b",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/bind_current_pointer_adapter_catalogs.py": "61e14c9cc1767490bd35474697697ef5dbabe66fae76d66561c3faa72dc6997d"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Home/OfficialHomeScreenAssetCatalog.asset",
+      "sha256": "573590cc6591501051fef65e3a03dae4ef740ee81d5f1e95fdef67706bee7ef0",
+      "meta_sha256": "6a788bf42aa20821ed6ad5ef0095519e94ff059def09eebf6484c49fa7f9b825",
+      "historical": [
+        {
+          "receipt": "assets/reference/home-screen-native-source-manifest.json",
+          "pointer": "/installed_output_sha256/unity~1Assets~1Game~1Resources~1Home~1OfficialHomeScreenAssetCatalog.asset",
+          "manifest": "884_156692",
+          "sha256": "573590cc6591501051fef65e3a03dae4ef740ee81d5f1e95fdef67706bee7ef0",
+          "meta_sha256": null
+        }
+      ],
+      "script": "unity/Assets/Game/Runtime/Official/HomeScreenUI/OfficialHomeScreenAssetCatalog.cs",
+      "bindings": {
+        "framePrefab": "unity/Assets/Official/Home/UI/ScreenFrame/HomeScreenFrame.prefab"
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "unity/Assets/Official/Home/UI/ScreenFrame/HomeScreenFrame.prefab",
+      "sha256": "cf96b7a53cab34e440f6b2124cb76ceaa84f4788f3a998e23d5df6eb0ca78f64",
+      "meta_sha256": "f779f3fe376f6f86a442f4cebe107cde6b3f807640fa0d67a654269f26695f9b",
+      "proof": {
+        "receipt": "assets/reference/current-home-screen-frame-source-manifest.json",
+        "pointer": "/output",
+        "manifest": "911_156995",
+        "sha256": "cf96b7a53cab34e440f6b2124cb76ceaa84f4788f3a998e23d5df6eb0ca78f64",
+        "meta_sha256": "f779f3fe376f6f86a442f4cebe107cde6b3f807640fa0d67a654269f26695f9b"
+      }
+    }
+  ],
+  "operation": "Existing local reference-only adapter catalogs: every non-system field is a non-null resource pointer with a current complete installed output proof. Verify historical installed bytes, exact GUIDs and local object IDs, preserve catalog bytes and loading identity. Native prefab format changes are validated by their own receipts; adapter format and content are identical and need no additional runtime validation. Scalar settings, business logic and unreferenced resources are excluded."
+}

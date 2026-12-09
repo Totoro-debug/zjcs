@@ -13,7 +13,7 @@ SYSTEM_FIELDS = {'m_ObjectHideFlags', 'm_CorrespondingSourceObject', 'm_PrefabIn
     'm_GameObject', 'm_Enabled', 'm_EditorHideFlags', 'm_Script', 'm_Name', 'm_EditorClassIdentifier'}
 
 
-def bind(work, targets, receipt):
+def bind(work, targets, receipt, current_proofs=()):
     work = work.resolve()
     assert work.parent == ROOT / 'output/validation'
     assert re.fullmatch(r'assets/reference/current-[a-z0-9-]+-source-manifest.json', receipt)
@@ -33,6 +33,16 @@ def bind(work, targets, receipt):
     assert selection['manifest'] == source.version
     covered = {r['path']: r['proofs'] for r in selection['covered']}
     remaining = {r['path']: r for r in selection['remaining']}
+    for name in current_proofs:
+        assert name.startswith('assets/reference/') and name.endswith('-source-manifest.json')
+        encoded = read(name)
+        document = json.loads(encoded)
+        assert document['manifest'] == source.version and document['apk_sha256'] == source.apk_sha256
+        selection['receipts'][name] = sha(encoded)
+        for path, digest, version, pointer, meta in records(document):
+            if version == source.version:
+                covered.setdefault(path, []).append(dict(receipt=name, pointer=pointer,
+                    manifest=version, sha256=digest, meta_sha256=meta))
     lookup = json.loads((work / 'guid-paths.json').read_bytes())
 
     def dependency(reference):
@@ -95,5 +105,6 @@ if __name__ == '__main__':
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--target', action='append', required=True)
     parser.add_argument('--receipt', required=True)
+    parser.add_argument('--current-proof', action='append', default=[], help='Committed current receipt added since the inventory snapshot')
     args = parser.parse_args()
-    bind(args.work, args.target, args.receipt)
+    bind(args.work, args.target, args.receipt, args.current_proof)

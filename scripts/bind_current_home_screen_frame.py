@@ -73,7 +73,7 @@ def bind(work):
     lookup = json.loads((work / 'guid-paths.json').read_bytes())
     covered = {r['path']: r['proofs'] for r in selection['covered']}
     dependencies = []
-    pending = [r['guid'] for row in sprites for r in [row]]
+    pending = [row['guid'] for row in sprites]
     visited = set()
     while pending:
         guid = pending.pop()
