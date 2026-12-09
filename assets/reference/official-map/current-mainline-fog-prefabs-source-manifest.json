@@ -1,0 +1,706 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "format_changed": false,
+  "inputs": {
+    "assets/reference/official-map/mainline-grid-fog-source-manifest.json": "96d06bd0d3cf95b1f728927885465ecea20b6c714fea7bb3ee7fd16ea8282a44",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map10.prefab": "d468a74a17d547b2e83849e2810e41f5e04488c082de4ffaa4177ce678a383bc",
+    "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map10.prefab.meta": "c9c8f630c2bae2e178d2e6db45898c3aeed1295a0e161eb7dc9db6cbe8d48f4d",
+    "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map11.prefab": "3f4ff1d9f74ba9efa43d03dd091dc811af23f92b583707dd846eb0cd9e7d165d",
+    "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map11.prefab.meta": "ed97eee519b37adebf675912f8e551e2737528abf7d24b7eae087e79fff11527",
+    "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map12.prefab": "5a129290159d3bc5a46cded1b395e066cdfa2fc86086be58e9d8a5dae193034f",
+    "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map12.prefab.meta": "c7e49994cdc6c43e1f606bab9eb520a9109b2a2b30f17df137cfe9db2994c6e9",
+    "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map13.prefab": "c60e76e80b59324bc8817fb1b8832f5eac37286df4d1d65eda5281873bb799e9",
+    "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map13.prefab.meta": "6b9c0331c5fc5d455a728198789c1ad7baa593779c6bc21f57fb0c3eee7d1eda",
+    "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map14.prefab": "312c52ef1148f5f4e534d7171866977b74d0eeb4df25de7178473ef1e8f3594f",
+    "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map14.prefab.meta": "c338bc70e199b9b96f28acdb989cddff1b24ee222090a6dfe56014cd9cfa94ba",
+    "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map16.prefab": "3d4a4ad96671e962a9ea8aa77584e3849a14bbbcd07bef8df10f19a38e893899",
+    "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map16.prefab.meta": "e0a51cc90415941f41227031b73b9683d49af6d17de9978a3dd0252ef460e1ac",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/bind_current_mainline_fog_prefabs.py": "1e6f1d8a2a90b6dbb9009621aa12f1e1d498de6308fde2cbd7a72a8911ff8100",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/bind_current_884_shifted_ui_prefabs.py": "c525b56cfb0029cf87b74468e0e01d2182ce98c3012cd6f6f7b72d5fea7c27a0",
+    "scripts/bind_current_unchanged_map14_prefab_graphs.py": "01156171c0333ccda13c8564fc5fe9ab8d31bda74941e737b483909bec375f60"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map10.prefab",
+      "sha256": "d468a74a17d547b2e83849e2810e41f5e04488c082de4ffaa4177ce678a383bc",
+      "meta_sha256": "c9c8f630c2bae2e178d2e6db45898c3aeed1295a0e161eb7dc9db6cbe8d48f4d",
+      "mapClassId": 10,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_map_maproot_maproot_10.bundle",
+        "bundle_hash": "fea3a459cd1a2edb5b31a231847c2c71",
+        "path_id": "8661900735518593413",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/fea3a459cd1a2edb5b31a231847c2c71.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2976,
+        "bundle_sha256": "8228f1535a265201bbef596a692f445f3b0f5d2a2521fd60b8e206b828686051"
+      },
+      "native_objects": {
+        "8661900735518593413": {
+          "type": "GameObject",
+          "sha256": "c153861d73de65976852286d0c6f445a01a2057946c1abc1af58d6677b8f3c05"
+        },
+        "5222195988317720965": {
+          "type": "Transform",
+          "sha256": "064c0c58b0a36db33383f7c3e2478aefd736accb2724755cbbea0212d9a631ae"
+        },
+        "-6826650931627896443": {
+          "type": "MonoBehaviour",
+          "sha256": "5f5b50bbef172ad1a3e53542381f0370a9716fc4de8011c500e807b39dd862e4"
+        },
+        "-1945836583947021947": {
+          "type": "GameObject",
+          "sha256": "53de0eec6e00ccc44a6e0023cf25d0092b55da2e0564ff515cba7c19dc110b76"
+        },
+        "8945870231440052613": {
+          "type": "Transform",
+          "sha256": "ed25c6b75bed653681bc5a5043248a07972423548f8e7456ae137f1d20732a9b"
+        },
+        "-5964359049587535483": {
+          "type": "MeshFilter",
+          "sha256": "8c67f59a6a02b9f7af9c121dc4fc2e8ea1cac58fb74153fdd98a95cd5435894e"
+        },
+        "-5298554638756884091": {
+          "type": "MeshRenderer",
+          "sha256": "1f6ad142dc2570afa965e6691fd40479f5b1507305586f19f54d19f621f484ff"
+        },
+        "-8212568685526331003": {
+          "type": "GameObject",
+          "sha256": "76cdc1c97356804d00f0fe63b1d62c9462e8b6b46778c371667a6890a99b8543"
+        },
+        "-4937496504191102587": {
+          "type": "Transform",
+          "sha256": "700cd00579be6d739df8c27f8d789cb205341ffe9587d156d0045c2b196af91f"
+        },
+        "-1712104472743259771": {
+          "type": "SpriteRenderer",
+          "sha256": "a529c4ebeb9527fb7069b1703c2fdb9856d6a7b43066cb9ac21a1f34048411bc"
+        }
+      },
+      "previous_external": [
+        "archive:/CAB-88f81a27d26535e17d6dc837d6d592a1/CAB-88f81a27d26535e17d6dc837d6d592a1",
+        "archive:/CAB-9da8dad83c15f98e78dce6938dd350b7/CAB-9da8dad83c15f98e78dce6938dd350b7",
+        "Library/unity default resources",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-eaa358cf9769fc093e4daa6663e0710a/CAB-eaa358cf9769fc093e4daa6663e0710a",
+        "archive:/CAB-a135ca2a6efb7f6df465f8f7346a5136/CAB-a135ca2a6efb7f6df465f8f7346a5136"
+      ],
+      "current_external": [
+        "archive:/CAB-88f81a27d26535e17d6dc837d6d592a1/CAB-88f81a27d26535e17d6dc837d6d592a1",
+        "archive:/CAB-9da8dad83c15f98e78dce6938dd350b7/CAB-9da8dad83c15f98e78dce6938dd350b7",
+        "Library/unity default resources",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-eaa358cf9769fc093e4daa6663e0710a/CAB-eaa358cf9769fc093e4daa6663e0710a",
+        "archive:/CAB-a135ca2a6efb7f6df465f8f7346a5136/CAB-a135ca2a6efb7f6df465f8f7346a5136"
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map11.prefab",
+      "sha256": "3f4ff1d9f74ba9efa43d03dd091dc811af23f92b583707dd846eb0cd9e7d165d",
+      "meta_sha256": "ed97eee519b37adebf675912f8e551e2737528abf7d24b7eae087e79fff11527",
+      "mapClassId": 11,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_map_maproot_maproot_11.bundle",
+        "bundle_hash": "ce062f5c256a9caea5a98fbde6d20fd6",
+        "path_id": "-2774397254449827696",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ce062f5c256a9caea5a98fbde6d20fd6.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 3043,
+        "bundle_sha256": "be58b7c3d3fc78356a3df0f45c57886e4c248a7f7e0efa3c1abaadd9e9954d59"
+      },
+      "native_objects": {
+        "-2774397254449827696": {
+          "type": "GameObject",
+          "sha256": "c4d44cb71a6a64d4453a6ea503b4376eda1ae7d2cf1648fe483e98a80c46c55b"
+        },
+        "-7607628004756688752": {
+          "type": "Transform",
+          "sha256": "605dca33b3f3994bb1f2f8800cd9f898a0b0e4364add58232768c3beecd14588"
+        },
+        "3212864228240453776": {
+          "type": "MonoBehaviour",
+          "sha256": "35723f0b4647bc39ab6b22c29cfe5220441a15cfa64bca8b39f524c6f6f8b7ff"
+        },
+        "-7782242374517591920": {
+          "type": "GameObject",
+          "sha256": "2e54c224b707aae72204dcdfc3f21a06dd1ea88bb22a5c78823c76449c4cb322"
+        },
+        "2751143193671954576": {
+          "type": "Transform",
+          "sha256": "b70d29eebaac3af7b048831a0e3cff25c1474a8748cbe4dff14fa55a387874be"
+        },
+        "4314483498577293456": {
+          "type": "MeshFilter",
+          "sha256": "baa4e38e651735a64c410d0e6179198b801a3ee1b60912506ce76cd7897ffb3f"
+        },
+        "6715132257262694544": {
+          "type": "MeshRenderer",
+          "sha256": "ccdf15caaa335ddf68e6ac8a29e51514a4436a372741dcf55d989ea731f77c96"
+        },
+        "-8797325418464218992": {
+          "type": "GameObject",
+          "sha256": "170f8e0535ba7ac75cbbd00e1f4a86e90d287aae2790a431a469d1c5827a2b58"
+        },
+        "207579257461338256": {
+          "type": "Transform",
+          "sha256": "291d5effe78a928fe241f415f7f37026e1b55e0c298147e648516557c7b8122b"
+        },
+        "7536783762300203152": {
+          "type": "SpriteRenderer",
+          "sha256": "3fa817e6f1cc1c178fa72383363da47b3396db6e41c01b66092017b17c7b159f"
+        }
+      },
+      "previous_external": [
+        "archive:/CAB-88f81a27d26535e17d6dc837d6d592a1/CAB-88f81a27d26535e17d6dc837d6d592a1",
+        "archive:/CAB-9da8dad83c15f98e78dce6938dd350b7/CAB-9da8dad83c15f98e78dce6938dd350b7",
+        "archive:/CAB-a135ca2a6efb7f6df465f8f7346a5136/CAB-a135ca2a6efb7f6df465f8f7346a5136",
+        "archive:/CAB-eaa358cf9769fc093e4daa6663e0710a/CAB-eaa358cf9769fc093e4daa6663e0710a",
+        "Library/unity default resources"
+      ],
+      "current_external": [
+        "archive:/CAB-88f81a27d26535e17d6dc837d6d592a1/CAB-88f81a27d26535e17d6dc837d6d592a1",
+        "archive:/CAB-9da8dad83c15f98e78dce6938dd350b7/CAB-9da8dad83c15f98e78dce6938dd350b7",
+        "archive:/CAB-a135ca2a6efb7f6df465f8f7346a5136/CAB-a135ca2a6efb7f6df465f8f7346a5136",
+        "archive:/CAB-eaa358cf9769fc093e4daa6663e0710a/CAB-eaa358cf9769fc093e4daa6663e0710a",
+        "Library/unity default resources"
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map12.prefab",
+      "sha256": "5a129290159d3bc5a46cded1b395e066cdfa2fc86086be58e9d8a5dae193034f",
+      "meta_sha256": "c7e49994cdc6c43e1f606bab9eb520a9109b2a2b30f17df137cfe9db2994c6e9",
+      "mapClassId": 12,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_map_maproot_maproot_12.bundle",
+        "bundle_hash": "dd3e46cedc3c2be3e102c98983a50fd9",
+        "path_id": "4410472894704396867",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/dd3e46cedc3c2be3e102c98983a50fd9.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 3006,
+        "bundle_sha256": "08d832f292343b6d6e5fec56233a906272a7428f939bc170e514671021dce3db"
+      },
+      "native_objects": {
+        "4410472894704396867": {
+          "type": "GameObject",
+          "sha256": "544b210f2f844259ac54bcefb412444e600e07f394a85e67f4285b3eaab58a37"
+        },
+        "1579643721543002691": {
+          "type": "Transform",
+          "sha256": "89bb700b57afe3b71f070b0f47e54804ff9b3d754fbb5d4473c4e79556097f11"
+        },
+        "977795095284623939": {
+          "type": "MonoBehaviour",
+          "sha256": "35cdf344eba43685ef2649c4a6006aebc52b9c67af48cf18ee8141983831fc36"
+        },
+        "2298588621264202307": {
+          "type": "GameObject",
+          "sha256": "24babb9ac482117207d75e67b5c28c7dd01b445c62b3da832d4d7106e25e18dc"
+        },
+        "-4708904011151168957": {
+          "type": "Transform",
+          "sha256": "26a31e7c7c472ed2191276c4fe39d515e52d25f82209dc320e27487d042114ce"
+        },
+        "-3621751705817241021": {
+          "type": "MeshFilter",
+          "sha256": "92f5622b30958e6481fb71dd56be03a4f1d18553834b0947bafbbe77dd4c4d24"
+        },
+        "1691760016528779843": {
+          "type": "MeshRenderer",
+          "sha256": "33a7c7ed1fe5b7cc5e321ac7cf192336ae71da63a9a8d659eb2a619e3bcccf3b"
+        },
+        "2475169527883573827": {
+          "type": "GameObject",
+          "sha256": "fa2f916eb2d6652e3ff9ed04d9fc7c104b66c9e49e8e8b62490d7fd293c78f49"
+        },
+        "-1140299194719589821": {
+          "type": "Transform",
+          "sha256": "f5d453eabde385d632be63289fa6f1506e6f021338099bc0e782f9c53970827b"
+        },
+        "-3536594793313981885": {
+          "type": "SpriteRenderer",
+          "sha256": "5c2e2540ad1dfc552892a496cd65676e542bca5e24c3678728df82e3abd432e8"
+        }
+      },
+      "previous_external": [
+        "archive:/CAB-a135ca2a6efb7f6df465f8f7346a5136/CAB-a135ca2a6efb7f6df465f8f7346a5136",
+        "Library/unity default resources",
+        "archive:/CAB-88f81a27d26535e17d6dc837d6d592a1/CAB-88f81a27d26535e17d6dc837d6d592a1",
+        "archive:/CAB-eaa358cf9769fc093e4daa6663e0710a/CAB-eaa358cf9769fc093e4daa6663e0710a",
+        "archive:/CAB-9da8dad83c15f98e78dce6938dd350b7/CAB-9da8dad83c15f98e78dce6938dd350b7"
+      ],
+      "current_external": [
+        "archive:/CAB-a135ca2a6efb7f6df465f8f7346a5136/CAB-a135ca2a6efb7f6df465f8f7346a5136",
+        "Library/unity default resources",
+        "archive:/CAB-88f81a27d26535e17d6dc837d6d592a1/CAB-88f81a27d26535e17d6dc837d6d592a1",
+        "archive:/CAB-eaa358cf9769fc093e4daa6663e0710a/CAB-eaa358cf9769fc093e4daa6663e0710a",
+        "archive:/CAB-9da8dad83c15f98e78dce6938dd350b7/CAB-9da8dad83c15f98e78dce6938dd350b7"
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map13.prefab",
+      "sha256": "c60e76e80b59324bc8817fb1b8832f5eac37286df4d1d65eda5281873bb799e9",
+      "meta_sha256": "6b9c0331c5fc5d455a728198789c1ad7baa593779c6bc21f57fb0c3eee7d1eda",
+      "mapClassId": 13,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_map_maproot_maproot_13.bundle",
+        "bundle_hash": "e9fe9f70cc70a66709e88bb055c0e5e3",
+        "path_id": "-9176292602916588229",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/e9fe9f70cc70a66709e88bb055c0e5e3.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 3008,
+        "bundle_sha256": "f4473a44d7bcd1f723e41d341ce07928c20a468809ca09c1d6eab0347a7b766a"
+      },
+      "native_objects": {
+        "-9176292602916588229": {
+          "type": "GameObject",
+          "sha256": "93a0f3e417c323acc7a208d31d05a4ffb1e180e7cc404a51e3570a3ee91d8268"
+        },
+        "-7690058840973331141": {
+          "type": "Transform",
+          "sha256": "53fd5fcc454cf59e8e611d2cf63f40f3431279e41ec5fc6c0df705296b4a6e2b"
+        },
+        "-1299017259676748485": {
+          "type": "MonoBehaviour",
+          "sha256": "8d6bfbac614d22419bbe16103c8890cf7f2b792bbe4095ffab89f5acf377ac4d"
+        },
+        "-339129499806943941": {
+          "type": "GameObject",
+          "sha256": "1c22fc34c6d2dd8f8a35adddc858bc806f83df2451e5534a29abe51241568771"
+        },
+        "-2912885154815363781": {
+          "type": "Transform",
+          "sha256": "977a2a20381ff13744276e9da462a590be838dd89578038c3c30d2dd7cc10b30"
+        },
+        "-2847871273864219333": {
+          "type": "MeshFilter",
+          "sha256": "309e47a40f9652f7d14ccb239bd7fd70778c085ca9f4b8b9b31f35737c2b7ab1"
+        },
+        "-6601903198542252741": {
+          "type": "MeshRenderer",
+          "sha256": "5553b0f20cd32feba4530af1e925514cc419e8bf6467e0814dae1e90a14533b0"
+        },
+        "-584684807355779781": {
+          "type": "GameObject",
+          "sha256": "d270edaadb181029de7ea38d9bbb50a0fa1936add6911de44af91ea107461a4c"
+        },
+        "61018755479549243": {
+          "type": "Transform",
+          "sha256": "d37b23aedfb74c76764371866271709d902e782096c1e4623dba1c3fe1ef549c"
+        },
+        "2422908581828080955": {
+          "type": "SpriteRenderer",
+          "sha256": "07bace6711c4918f1672ed4bede3adb2dfbf6be78a57b7e059b2a25a93308cea"
+        }
+      },
+      "previous_external": [
+        "archive:/CAB-9da8dad83c15f98e78dce6938dd350b7/CAB-9da8dad83c15f98e78dce6938dd350b7",
+        "Library/unity default resources",
+        "archive:/CAB-88f81a27d26535e17d6dc837d6d592a1/CAB-88f81a27d26535e17d6dc837d6d592a1",
+        "archive:/CAB-a135ca2a6efb7f6df465f8f7346a5136/CAB-a135ca2a6efb7f6df465f8f7346a5136",
+        "archive:/CAB-eaa358cf9769fc093e4daa6663e0710a/CAB-eaa358cf9769fc093e4daa6663e0710a"
+      ],
+      "current_external": [
+        "archive:/CAB-9da8dad83c15f98e78dce6938dd350b7/CAB-9da8dad83c15f98e78dce6938dd350b7",
+        "Library/unity default resources",
+        "archive:/CAB-88f81a27d26535e17d6dc837d6d592a1/CAB-88f81a27d26535e17d6dc837d6d592a1",
+        "archive:/CAB-a135ca2a6efb7f6df465f8f7346a5136/CAB-a135ca2a6efb7f6df465f8f7346a5136",
+        "archive:/CAB-eaa358cf9769fc093e4daa6663e0710a/CAB-eaa358cf9769fc093e4daa6663e0710a"
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map14.prefab",
+      "sha256": "312c52ef1148f5f4e534d7171866977b74d0eeb4df25de7178473ef1e8f3594f",
+      "meta_sha256": "c338bc70e199b9b96f28acdb989cddff1b24ee222090a6dfe56014cd9cfa94ba",
+      "mapClassId": 14,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_map_maproot_maproot_14.bundle",
+        "bundle_hash": "8d7aa4a1de390e72dc646fd9d771e6b2",
+        "path_id": "5945232211378065072",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/8d7aa4a1de390e72dc646fd9d771e6b2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 3009,
+        "bundle_sha256": "e26958e0abdffc0ab991573a2faf63f59c4d4cec75151a943ab7ebef8b79c862"
+      },
+      "native_objects": {
+        "5945232211378065072": {
+          "type": "GameObject",
+          "sha256": "05532138c29b67c87496577b0439850b852ebce9c2a206db0d3fe0c0b68c660a"
+        },
+        "6760396335488716464": {
+          "type": "Transform",
+          "sha256": "0b6aab0827b1ecb7f1e7344075326b133b9c91e1a817aa4d5b40c64c0ecf5b8f"
+        },
+        "-6957712640104575312": {
+          "type": "MonoBehaviour",
+          "sha256": "dede5c1c84d46645f1e6d0f6ae2e1a13bdbb6826cc56ea84c8e8001859ed4cd9"
+        },
+        "-9180669491673346384": {
+          "type": "GameObject",
+          "sha256": "7ab22771604fad554ff4dbb0eccccb3a6e2bc3c98eade674a8b0a825a0edfe8a"
+        },
+        "5565298206817210032": {
+          "type": "Transform",
+          "sha256": "6037758f13a01002596f2a0e5029a8cf01da11fd01e26c2a3382510b7ee5411a"
+        },
+        "826033956853468848": {
+          "type": "MeshFilter",
+          "sha256": "9fb404bcf956263fbe6bb0c76d033f9a74df5439f60a05ebd0f0dd05a93f6dcb"
+        },
+        "-4125667668582576464": {
+          "type": "MeshRenderer",
+          "sha256": "13a636533e5c137336179baeb4fe24c9bccde43cb1e633c8092e7d8fb2111a7f"
+        },
+        "1036233733220814512": {
+          "type": "GameObject",
+          "sha256": "0e7ec411d571324a0c8f376a67212d0ec3f9ce0a98b86dc527914df3d7bab2fa"
+        },
+        "7207615696256716464": {
+          "type": "Transform",
+          "sha256": "0cb7ff861089d39420aa887cf9fe818ce6e323a3d82d41ddb5831cb21bdde308"
+        },
+        "-7092556720369807696": {
+          "type": "SpriteRenderer",
+          "sha256": "ffc1e0c4751f9e0d1e585a8fef7706975f6ef7de44c6604b19478d29ce6dc777"
+        }
+      },
+      "previous_external": [
+        "archive:/CAB-88f81a27d26535e17d6dc837d6d592a1/CAB-88f81a27d26535e17d6dc837d6d592a1",
+        "archive:/CAB-eaa358cf9769fc093e4daa6663e0710a/CAB-eaa358cf9769fc093e4daa6663e0710a",
+        "archive:/CAB-9da8dad83c15f98e78dce6938dd350b7/CAB-9da8dad83c15f98e78dce6938dd350b7",
+        "archive:/CAB-a135ca2a6efb7f6df465f8f7346a5136/CAB-a135ca2a6efb7f6df465f8f7346a5136",
+        "Library/unity default resources"
+      ],
+      "current_external": [
+        "archive:/CAB-88f81a27d26535e17d6dc837d6d592a1/CAB-88f81a27d26535e17d6dc837d6d592a1",
+        "archive:/CAB-eaa358cf9769fc093e4daa6663e0710a/CAB-eaa358cf9769fc093e4daa6663e0710a",
+        "archive:/CAB-9da8dad83c15f98e78dce6938dd350b7/CAB-9da8dad83c15f98e78dce6938dd350b7",
+        "archive:/CAB-a135ca2a6efb7f6df465f8f7346a5136/CAB-a135ca2a6efb7f6df465f8f7346a5136",
+        "Library/unity default resources"
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/World/Mainline/Fog/Resources/World/Mainline/Fog/Map16.prefab",
+      "sha256": "3d4a4ad96671e962a9ea8aa77584e3849a14bbbcd07bef8df10f19a38e893899",
+      "meta_sha256": "e0a51cc90415941f41227031b73b9683d49af6d17de9978a3dd0252ef460e1ac",
+      "mapClassId": 16,
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_map_maproot_maproot_16.bundle",
+        "bundle_hash": "1d2115c69c98edc1b4a94991c95eba7d",
+        "path_id": "-3736877809665640967",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/1d2115c69c98edc1b4a94991c95eba7d.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2989,
+        "bundle_sha256": "d0431598749759d084e2c7fd095ee3c8e763016445b4de42ce28f69641c133b6"
+      },
+      "native_objects": {
+        "-3736877809665640967": {
+          "type": "GameObject",
+          "sha256": "c6ea6315e1ea1a68f8bca0f67005275749a4947434754f442ee453fba7f8d2b5"
+        },
+        "-6028976244557810183": {
+          "type": "Transform",
+          "sha256": "1e88e22df055eb09f11f8f6f6305ad99294b7a6a246be649a5b8b7d43754d3dd"
+        },
+        "-1045534793159281159": {
+          "type": "MonoBehaviour",
+          "sha256": "a58fe511781314b6440017c561de6f6c170e3af949a5fae8dd6a782e6c5a9503"
+        },
+        "-8504939599514110471": {
+          "type": "GameObject",
+          "sha256": "1b1ce099755106bceb09283affd2ae81ab6caca9ca4a47a962f568f3b5f6316d"
+        },
+        "8280179840457045497": {
+          "type": "Transform",
+          "sha256": "cdb5d5d2a4816be0fc4afa2917ae3b6abf9ac17aa52ebe73d635c97a8c062269"
+        },
+        "4662261020651812345": {
+          "type": "MeshFilter",
+          "sha256": "113b5e7807b64e37664b0138e4996f146b300dd490663b935ae3ba352d9129a5"
+        },
+        "-2522834606051559943": {
+          "type": "MeshRenderer",
+          "sha256": "ed88c0660300e698068d00731f40ad54899dfaeb172e2420caa4b2953997d4e1"
+        },
+        "-8721752655724939783": {
+          "type": "GameObject",
+          "sha256": "a34e7d535b9879654e2bd07e03ba10a0b9ff6a9cb055d93c61b720a26a56698d"
+        },
+        "4042039529914627577": {
+          "type": "Transform",
+          "sha256": "054c12a4c9c255e3b610bf8b0806ea2cfe83d78269094e98c5922c1424166864"
+        },
+        "1737015579129083385": {
+          "type": "SpriteRenderer",
+          "sha256": "92f82ea450668b333d68d9f11e60e537b825cf5b4b6f06897832be6ba7e8c23a"
+        }
+      },
+      "previous_external": [
+        "archive:/CAB-9da8dad83c15f98e78dce6938dd350b7/CAB-9da8dad83c15f98e78dce6938dd350b7",
+        "archive:/CAB-88f81a27d26535e17d6dc837d6d592a1/CAB-88f81a27d26535e17d6dc837d6d592a1",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-a135ca2a6efb7f6df465f8f7346a5136/CAB-a135ca2a6efb7f6df465f8f7346a5136",
+        "archive:/CAB-eaa358cf9769fc093e4daa6663e0710a/CAB-eaa358cf9769fc093e4daa6663e0710a",
+        "Library/unity default resources"
+      ],
+      "current_external": [
+        "archive:/CAB-9da8dad83c15f98e78dce6938dd350b7/CAB-9da8dad83c15f98e78dce6938dd350b7",
+        "archive:/CAB-88f81a27d26535e17d6dc837d6d592a1/CAB-88f81a27d26535e17d6dc837d6d592a1",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-a135ca2a6efb7f6df465f8f7346a5136/CAB-a135ca2a6efb7f6df465f8f7346a5136",
+        "archive:/CAB-eaa358cf9769fc093e4daa6663e0710a/CAB-eaa358cf9769fc093e4daa6663e0710a",
+        "Library/unity default resources"
+      ]
+    }
+  ],
+  "historical_bundles": [
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_map_maproot_maproot_10.bundle",
+        "bundle_hash": "d06fb1350f106c2b6296018a35f8dae9",
+        "path_id": "1833840808160514437",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/d06fb1350f106c2b6296018a35f8dae9.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 2947,
+        "bundle_sha256": "96febc3abcfc110a027cc455d1012da4319029d0286e9b56783602785745ae79"
+      },
+      "sha256": "96febc3abcfc110a027cc455d1012da4319029d0286e9b56783602785745ae79",
+      "size": 2947
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_map_maproot_maproot_11.bundle",
+        "bundle_hash": "ceddc0e3975126d068884b9690eccff4",
+        "path_id": "-3918786204313718640",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/ceddc0e3975126d068884b9690eccff4.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 3009,
+        "bundle_sha256": "1eaff8529a74bbf5efbe2c59381b42b3695b0a50a73ac77c7d6d66560748c131"
+      },
+      "sha256": "1eaff8529a74bbf5efbe2c59381b42b3695b0a50a73ac77c7d6d66560748c131",
+      "size": 3009
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_map_maproot_maproot_12.bundle",
+        "bundle_hash": "43b4a5543a9a6721578f5c6c8f0537a0",
+        "path_id": "5778308820361685571",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/43b4a5543a9a6721578f5c6c8f0537a0.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 2982,
+        "bundle_sha256": "6e3e9cd71f7f9ff3997f05c0a64dfe6ecc86d3bb72741a8189c9cfa4a9eec5f6"
+      },
+      "sha256": "6e3e9cd71f7f9ff3997f05c0a64dfe6ecc86d3bb72741a8189c9cfa4a9eec5f6",
+      "size": 2982
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_map_maproot_maproot_13.bundle",
+        "bundle_hash": "3cb5995945731170f76c32f581866176",
+        "path_id": "475951840286324027",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/3cb5995945731170f76c32f581866176.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 2977,
+        "bundle_sha256": "3f697d31a5efc5a87f98238dce5e5cfa3f2cfa35e7320f6f67272672b51a2492"
+      },
+      "sha256": "3f697d31a5efc5a87f98238dce5e5cfa3f2cfa35e7320f6f67272672b51a2492",
+      "size": 2977
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_map_maproot_maproot_14.bundle",
+        "bundle_hash": "707fca7ec2f49dc0e09111bbea676bb2",
+        "path_id": "-3445641948031267152",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/707fca7ec2f49dc0e09111bbea676bb2.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 2976,
+        "bundle_sha256": "9602ab3d644827131e6329fd4f8b15ff1ee391780415db723b3e294cad387899"
+      },
+      "sha256": "9602ab3d644827131e6329fd4f8b15ff1ee391780415db723b3e294cad387899",
+      "size": 2976
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_map_maproot_maproot_16.bundle",
+        "bundle_hash": "291306239d0df6146104de33d1397fa7",
+        "path_id": "3333357410591503865",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/291306239d0df6146104de33d1397fa7.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 2958,
+        "bundle_sha256": "2e51aea3aab063f0be789dbd0d9f0832ed7bc0aee586e3386baa7a6d8baaef2a"
+      },
+      "sha256": "2e51aea3aab063f0be789dbd0d9f0832ed7bc0aee586e3386baa7a6d8baaef2a",
+      "size": 2958
+    }
+  ],
+  "schemas": {
+    "Assembly-CSharp:CloudController2": [
+      {
+        "level": 0,
+        "type": "CloudController2",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SpriteRenderer>",
+        "name": "CloudTemplate",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "DiffusionSpeed",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Material>",
+        "name": "DisappearMat",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Material>",
+        "name": "CloudMat",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$MeshRenderer>",
+        "name": "Cloud",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Material>",
+        "name": "CloudMaskMat",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ]
+  },
+  "operation": "Bind only installed map fog subtree prefabs to current complete native objects. Authenticate historical bundles and installed outputs, compare every native object byte and full hierarchy, and resolve all typed external references through each ordered table. Preserve existing parent detachment, file IDs, metadata and loading paths. Same content and format need no runtime validation. Shared material, sprite, texture and shader payloads and runtime implementation retain separate provenance; maps without an installed fog subtree are not converted."
+}
