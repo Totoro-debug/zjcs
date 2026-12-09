@@ -1,0 +1,6140 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
+    "unity/Assets/Official/Home/UI/DownloadEntry/HomeDownloadEntry.prefab": "d71c5050e713982ff38096ba902849d149893f95be8cecefcfc7fd97b96acba3",
+    "unity/Assets/Official/Home/UI/DownloadEntry/HomeDownloadEntry.prefab.meta": "3acef5d37bbbffadfe89992a1aea11db7e1dc45e8315b1155402f15d1753acd6",
+    "assets/reference/home-hud-infrastructure-native-source-manifest.json": "38e903c0062853dc381ea3c3882f2150b45b7378b37b3fee191db2ae703ed380",
+    "unity/Assets/Official/Home/UI/PinnedTasks/HomePinnedTasks.prefab": "e5c1af2f0bd592e7a17be573b4e05256a7ebcd068cc01e42a8e556c67905bac9",
+    "unity/Assets/Official/Home/UI/PinnedTasks/HomePinnedTasks.prefab.meta": "a66fc4f76398dc7269997bf83fb696315583cf9b4ca8a84a3fdc8fd33a44dcc4",
+    "assets/reference/home-task-ui-native-source-manifest.json": "4aa8dc534bf82c7a4fe8157dbb3dd982db8bd8fd1361235cd3fe6739bb55716a",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/official_unity_schema.py": "5cafca361f53d5fd56ef6259967c7aae7ff3118675bebb9ec941d41389d93d64",
+    "scripts/bind_current_884_shifted_ui_prefabs.py": "c525b56cfb0029cf87b74468e0e01d2182ce98c3012cd6f6f7b72d5fea7c27a0",
+    "scripts/bind_current_unchanged_map14_prefab_graphs.py": "01156171c0333ccda13c8564fc5fe9ab8d31bda74941e737b483909bec375f60",
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4",
+    "scripts/inventory_resource_source_versions.py": "64ce7cf8ff9700c4421bae653b42ef35a176d311b925ec32f2cc878b3d229918",
+    "scripts/bind_current_reindexed_home_subtrees.py": "f131247b6b0d66ae6dcae9c2f6a8418a801b9ab1af5a49bbf6b929bedcd1db22"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Home/UI/DownloadEntry/HomeDownloadEntry.prefab",
+      "sha256": "d71c5050e713982ff38096ba902849d149893f95be8cecefcfc7fd97b96acba3",
+      "meta_sha256": "3acef5d37bbbffadfe89992a1aea11db7e1dc45e8315b1155402f15d1753acd6",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_main.bundle",
+        "bundle_hash": "c0c008fff237b5ee659d9cd6a193e208",
+        "path_id": "1983704934773984302",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/c0c008fff237b5ee659d9cd6a193e208.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 278422,
+        "bundle_sha256": "c7aaed91dfd30a4ea14d58603206792377184981a57b77511ebed086fe87e3e5"
+      },
+      "native_root": "cab-d7435d57fb7db8da4142a826a5c4727c:1983704934773984302",
+      "historical_record": {
+        "receipt": "assets/reference/home-hud-infrastructure-native-source-manifest.json",
+        "pointer": "/installed_output_sha256/unity~1Assets~1Official~1Home~1UI~1DownloadEntry~1HomeDownloadEntry.prefab",
+        "manifest": "884_156692",
+        "sha256": "d71c5050e713982ff38096ba902849d149893f95be8cecefcfc7fd97b96acba3",
+        "meta_sha256": null
+      },
+      "historical_owner": {
+        "bundle": "defaultpackage_assets_prefabs_ui_main.bundle",
+        "bundle_hash": "c4df72c37795db5f9200e82d45ea5b4d",
+        "path_id": "6413929700635151406",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/c4df72c37795db5f9200e82d45ea5b4d.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 276563,
+        "bundle_sha256": "bd76163b05d1d74f1739405ca4564dcf133d72f95785cfb52778e706c0b249e7"
+      },
+      "historical_bundle": {
+        "sha256": "bd76163b05d1d74f1739405ca4564dcf133d72f95785cfb52778e706c0b249e7",
+        "size": 276563
+      },
+      "historical_external": [
+        "archive:/CAB-526ee235adb487199248718bd5d737cc/CAB-526ee235adb487199248718bd5d737cc",
+        "archive:/CAB-cfebe2ffdbf3d486feaaecee723f2954/CAB-cfebe2ffdbf3d486feaaecee723f2954",
+        "archive:/CAB-2e8011d07f53647f66aa968380d87f5f/CAB-2e8011d07f53647f66aa968380d87f5f",
+        "archive:/CAB-4e4d07c025b4946bc015415b94d99057/CAB-4e4d07c025b4946bc015415b94d99057",
+        "archive:/CAB-8d7407b904a4fdb9062d5d0a055298eb/CAB-8d7407b904a4fdb9062d5d0a055298eb",
+        "archive:/CAB-1ca49063e180642cb204b29cbf16dcb0/CAB-1ca49063e180642cb204b29cbf16dcb0",
+        "archive:/CAB-ab1aa06a606a0798a200c2c20ebb31bf/CAB-ab1aa06a606a0798a200c2c20ebb31bf",
+        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
+        "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
+        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
+        "archive:/CAB-f68963a08ea97f99680eeb1fd99871a7/CAB-f68963a08ea97f99680eeb1fd99871a7",
+        "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
+        "archive:/CAB-7d4e1738fd2c38d4c62db598c87053fd/CAB-7d4e1738fd2c38d4c62db598c87053fd",
+        "archive:/CAB-7fa3e4d733d06b0df9889be9fe60604a/CAB-7fa3e4d733d06b0df9889be9fe60604a",
+        "archive:/CAB-7af410e92aee661255c0d5e4b673d172/CAB-7af410e92aee661255c0d5e4b673d172",
+        "archive:/CAB-9adaa81f48473efc2deba2fe107929c3/CAB-9adaa81f48473efc2deba2fe107929c3",
+        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
+        "archive:/CAB-f5ac5b97ac1a970de5d7f5244ba4cf34/CAB-f5ac5b97ac1a970de5d7f5244ba4cf34",
+        "archive:/CAB-4c5080f26aff757e99bd37f87c67f6f6/CAB-4c5080f26aff757e99bd37f87c67f6f6",
+        "archive:/CAB-e68cb7ebdee8f28d1b622e6c24a687db/CAB-e68cb7ebdee8f28d1b622e6c24a687db",
+        "archive:/CAB-a5793799a60a3d47ab715c21c5c50156/CAB-a5793799a60a3d47ab715c21c5c50156",
+        "archive:/CAB-fae735c2ceb3404cfd774705eaa8361e/CAB-fae735c2ceb3404cfd774705eaa8361e",
+        "archive:/CAB-b8fd6e0b9ea4e5c94226168dfe95060c/CAB-b8fd6e0b9ea4e5c94226168dfe95060c",
+        "archive:/CAB-52f2437543a0f8f2ea25ed78ee24ff3f/CAB-52f2437543a0f8f2ea25ed78ee24ff3f",
+        "archive:/CAB-115f5f8a04f05bd94dd9ef194cba04d3/CAB-115f5f8a04f05bd94dd9ef194cba04d3",
+        "archive:/CAB-69ac7f58472e172053058c235481f311/CAB-69ac7f58472e172053058c235481f311",
+        "archive:/CAB-60cef8f6e9fe6fd38ae6e3b0901dad67/CAB-60cef8f6e9fe6fd38ae6e3b0901dad67",
+        "archive:/CAB-aea353584f0497ade2148105c63849b5/CAB-aea353584f0497ade2148105c63849b5",
+        "archive:/CAB-a2c4f09f99260a07c59f45c168545083/CAB-a2c4f09f99260a07c59f45c168545083",
+        "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+        "archive:/CAB-df2aeaaf7d1990adb45e7207b2a8e825/CAB-df2aeaaf7d1990adb45e7207b2a8e825",
+        "archive:/CAB-ef8db37253a4e68a5ca220d7afdfba89/CAB-ef8db37253a4e68a5ca220d7afdfba89",
+        "archive:/CAB-56deab17f1ded7ecb0b3af57751ee994/CAB-56deab17f1ded7ecb0b3af57751ee994",
+        "archive:/CAB-5c3671ad8926e78e90fc1457d5e09229/CAB-5c3671ad8926e78e90fc1457d5e09229",
+        "archive:/CAB-f5d69289fb5710cc1fb3720c57ca4a53/CAB-f5d69289fb5710cc1fb3720c57ca4a53",
+        "archive:/CAB-0e839cfcaa1bb6f4eb7b3eb71d8ceffc/CAB-0e839cfcaa1bb6f4eb7b3eb71d8ceffc",
+        "archive:/CAB-8daefd89f09404f5a7f6cd5355df5718/CAB-8daefd89f09404f5a7f6cd5355df5718",
+        "archive:/CAB-da39c0c9304a9616c6f877e522010371/CAB-da39c0c9304a9616c6f877e522010371",
+        "archive:/CAB-c1ed94144d2c341d1e1e1f8f2b84f6d4/CAB-c1ed94144d2c341d1e1e1f8f2b84f6d4",
+        "archive:/CAB-2ddda210f2b38736a72bc6340bd987a8/CAB-2ddda210f2b38736a72bc6340bd987a8",
+        "archive:/CAB-db5de8dcaa0ee99c51e2f0b107134c0e/CAB-db5de8dcaa0ee99c51e2f0b107134c0e",
+        "archive:/CAB-f3ab840671e7be3cf9b7a02419f215d3/CAB-f3ab840671e7be3cf9b7a02419f215d3",
+        "archive:/CAB-31f3b9cd76e5df7e07828182c64b3aa3/CAB-31f3b9cd76e5df7e07828182c64b3aa3",
+        "archive:/CAB-ae2d5c3f68ce955e06f5f85d19eb6498/CAB-ae2d5c3f68ce955e06f5f85d19eb6498",
+        "archive:/CAB-f9dd096a6fbd5dd2d8c960a4ff763d73/CAB-f9dd096a6fbd5dd2d8c960a4ff763d73",
+        "archive:/CAB-a27db8b955802d7d7390ccbcff32da8c/CAB-a27db8b955802d7d7390ccbcff32da8c",
+        "archive:/CAB-b9b195732642a82fc1018772a9405415/CAB-b9b195732642a82fc1018772a9405415",
+        "archive:/CAB-42a14b0b6c33aaea5ab90bda9d132eab/CAB-42a14b0b6c33aaea5ab90bda9d132eab",
+        "archive:/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4",
+        "archive:/CAB-9dc472c663989556f2bfef39e5c143a9/CAB-9dc472c663989556f2bfef39e5c143a9",
+        "archive:/CAB-7f2ea1078dc296e2901fe730d848119a/CAB-7f2ea1078dc296e2901fe730d848119a",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-f4e70d5d249a8a1fb841ae9dd878a1e7/CAB-f4e70d5d249a8a1fb841ae9dd878a1e7",
+        "archive:/CAB-012dfe043d1ed2a024aa3aaceb31e8e8/CAB-012dfe043d1ed2a024aa3aaceb31e8e8",
+        "archive:/CAB-033a05e8835cd9106ad2a1bb97c94fa9/CAB-033a05e8835cd9106ad2a1bb97c94fa9",
+        "archive:/CAB-0d27206e5c5abe452069c5359c965983/CAB-0d27206e5c5abe452069c5359c965983",
+        "archive:/CAB-1381c8f02572395625107831364c9df2/CAB-1381c8f02572395625107831364c9df2",
+        "archive:/CAB-170bcc3fb8ae495b97450808be2854d4/CAB-170bcc3fb8ae495b97450808be2854d4",
+        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
+        "archive:/CAB-28ab96f4ace3ae4850b84f8e25b35e6f/CAB-28ab96f4ace3ae4850b84f8e25b35e6f",
+        "archive:/CAB-3b85065bb3e5f09017a98fedbe937cf2/CAB-3b85065bb3e5f09017a98fedbe937cf2",
+        "archive:/CAB-484301618baa2cb6358db013df68ab2c/CAB-484301618baa2cb6358db013df68ab2c",
+        "archive:/CAB-53d62a72450c1115b075978010d4adbe/CAB-53d62a72450c1115b075978010d4adbe",
+        "archive:/CAB-5507fb7ef17be32ba3efff4ebfc322c0/CAB-5507fb7ef17be32ba3efff4ebfc322c0",
+        "archive:/CAB-67cd32ce118c7b4c36114addfe598bb2/CAB-67cd32ce118c7b4c36114addfe598bb2",
+        "archive:/CAB-7128316645868f82eb90aea82b27f79b/CAB-7128316645868f82eb90aea82b27f79b",
+        "archive:/CAB-7a79619a603a89282a0b8f225d782b32/CAB-7a79619a603a89282a0b8f225d782b32",
+        "archive:/CAB-85a055abe5a54f98b175d195c96a60a3/CAB-85a055abe5a54f98b175d195c96a60a3",
+        "archive:/CAB-a9645ebdaa9236e02b520023d45ce786/CAB-a9645ebdaa9236e02b520023d45ce786",
+        "archive:/CAB-b3d4c273c014f70d0733efbc64a8d4be/CAB-b3d4c273c014f70d0733efbc64a8d4be",
+        "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc",
+        "archive:/CAB-b87bc926f26e2fa12718da129cd5d063/CAB-b87bc926f26e2fa12718da129cd5d063",
+        "archive:/CAB-cafb691b2b00dcb8909714797fcb6795/CAB-cafb691b2b00dcb8909714797fcb6795",
+        "archive:/CAB-d2ce599107d52c472324af23a58415e9/CAB-d2ce599107d52c472324af23a58415e9",
+        "archive:/CAB-e7f9beabec2f42c12744d3d750a28005/CAB-e7f9beabec2f42c12744d3d750a28005",
+        "archive:/CAB-e9abbe19ed065da1fc288a30da11e51d/CAB-e9abbe19ed065da1fc288a30da11e51d",
+        "archive:/CAB-fbe81314e31fb98c1f86da870a11ff3c/CAB-fbe81314e31fb98c1f86da870a11ff3c"
+      ],
+      "current_external": [
+        "archive:/CAB-526ee235adb487199248718bd5d737cc/CAB-526ee235adb487199248718bd5d737cc",
+        "archive:/CAB-cfebe2ffdbf3d486feaaecee723f2954/CAB-cfebe2ffdbf3d486feaaecee723f2954",
+        "archive:/CAB-2e8011d07f53647f66aa968380d87f5f/CAB-2e8011d07f53647f66aa968380d87f5f",
+        "archive:/CAB-4e4d07c025b4946bc015415b94d99057/CAB-4e4d07c025b4946bc015415b94d99057",
+        "archive:/CAB-8d7407b904a4fdb9062d5d0a055298eb/CAB-8d7407b904a4fdb9062d5d0a055298eb",
+        "archive:/CAB-1ca49063e180642cb204b29cbf16dcb0/CAB-1ca49063e180642cb204b29cbf16dcb0",
+        "archive:/CAB-ab1aa06a606a0798a200c2c20ebb31bf/CAB-ab1aa06a606a0798a200c2c20ebb31bf",
+        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
+        "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
+        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
+        "archive:/CAB-f68963a08ea97f99680eeb1fd99871a7/CAB-f68963a08ea97f99680eeb1fd99871a7",
+        "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
+        "archive:/CAB-7d4e1738fd2c38d4c62db598c87053fd/CAB-7d4e1738fd2c38d4c62db598c87053fd",
+        "archive:/CAB-7fa3e4d733d06b0df9889be9fe60604a/CAB-7fa3e4d733d06b0df9889be9fe60604a",
+        "archive:/CAB-7af410e92aee661255c0d5e4b673d172/CAB-7af410e92aee661255c0d5e4b673d172",
+        "archive:/CAB-9adaa81f48473efc2deba2fe107929c3/CAB-9adaa81f48473efc2deba2fe107929c3",
+        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
+        "archive:/CAB-f5ac5b97ac1a970de5d7f5244ba4cf34/CAB-f5ac5b97ac1a970de5d7f5244ba4cf34",
+        "archive:/CAB-bfe4e12150641661758764a8dcbad09d/CAB-bfe4e12150641661758764a8dcbad09d",
+        "archive:/CAB-e68cb7ebdee8f28d1b622e6c24a687db/CAB-e68cb7ebdee8f28d1b622e6c24a687db",
+        "archive:/CAB-a5793799a60a3d47ab715c21c5c50156/CAB-a5793799a60a3d47ab715c21c5c50156",
+        "archive:/CAB-fae735c2ceb3404cfd774705eaa8361e/CAB-fae735c2ceb3404cfd774705eaa8361e",
+        "archive:/CAB-b8fd6e0b9ea4e5c94226168dfe95060c/CAB-b8fd6e0b9ea4e5c94226168dfe95060c",
+        "archive:/CAB-52f2437543a0f8f2ea25ed78ee24ff3f/CAB-52f2437543a0f8f2ea25ed78ee24ff3f",
+        "archive:/CAB-115f5f8a04f05bd94dd9ef194cba04d3/CAB-115f5f8a04f05bd94dd9ef194cba04d3",
+        "archive:/CAB-69ac7f58472e172053058c235481f311/CAB-69ac7f58472e172053058c235481f311",
+        "archive:/CAB-60cef8f6e9fe6fd38ae6e3b0901dad67/CAB-60cef8f6e9fe6fd38ae6e3b0901dad67",
+        "archive:/CAB-bde002cfba025b192f22c27a4932de9a/CAB-bde002cfba025b192f22c27a4932de9a",
+        "archive:/CAB-a2c4f09f99260a07c59f45c168545083/CAB-a2c4f09f99260a07c59f45c168545083",
+        "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+        "archive:/CAB-df2aeaaf7d1990adb45e7207b2a8e825/CAB-df2aeaaf7d1990adb45e7207b2a8e825",
+        "archive:/CAB-ef8db37253a4e68a5ca220d7afdfba89/CAB-ef8db37253a4e68a5ca220d7afdfba89",
+        "archive:/CAB-56deab17f1ded7ecb0b3af57751ee994/CAB-56deab17f1ded7ecb0b3af57751ee994",
+        "archive:/CAB-5c3671ad8926e78e90fc1457d5e09229/CAB-5c3671ad8926e78e90fc1457d5e09229",
+        "archive:/CAB-f5d69289fb5710cc1fb3720c57ca4a53/CAB-f5d69289fb5710cc1fb3720c57ca4a53",
+        "archive:/CAB-0e839cfcaa1bb6f4eb7b3eb71d8ceffc/CAB-0e839cfcaa1bb6f4eb7b3eb71d8ceffc",
+        "archive:/CAB-8daefd89f09404f5a7f6cd5355df5718/CAB-8daefd89f09404f5a7f6cd5355df5718",
+        "archive:/CAB-da39c0c9304a9616c6f877e522010371/CAB-da39c0c9304a9616c6f877e522010371",
+        "archive:/CAB-c1ed94144d2c341d1e1e1f8f2b84f6d4/CAB-c1ed94144d2c341d1e1e1f8f2b84f6d4",
+        "archive:/CAB-2ddda210f2b38736a72bc6340bd987a8/CAB-2ddda210f2b38736a72bc6340bd987a8",
+        "archive:/CAB-db5de8dcaa0ee99c51e2f0b107134c0e/CAB-db5de8dcaa0ee99c51e2f0b107134c0e",
+        "archive:/CAB-f3ab840671e7be3cf9b7a02419f215d3/CAB-f3ab840671e7be3cf9b7a02419f215d3",
+        "archive:/CAB-31f3b9cd76e5df7e07828182c64b3aa3/CAB-31f3b9cd76e5df7e07828182c64b3aa3",
+        "archive:/CAB-ae2d5c3f68ce955e06f5f85d19eb6498/CAB-ae2d5c3f68ce955e06f5f85d19eb6498",
+        "archive:/CAB-f9dd096a6fbd5dd2d8c960a4ff763d73/CAB-f9dd096a6fbd5dd2d8c960a4ff763d73",
+        "archive:/CAB-a27db8b955802d7d7390ccbcff32da8c/CAB-a27db8b955802d7d7390ccbcff32da8c",
+        "archive:/CAB-f1e6985da900706f2fd708db42f2af2a/CAB-f1e6985da900706f2fd708db42f2af2a",
+        "archive:/CAB-b9b195732642a82fc1018772a9405415/CAB-b9b195732642a82fc1018772a9405415",
+        "archive:/CAB-42a14b0b6c33aaea5ab90bda9d132eab/CAB-42a14b0b6c33aaea5ab90bda9d132eab",
+        "archive:/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4",
+        "archive:/CAB-9dc472c663989556f2bfef39e5c143a9/CAB-9dc472c663989556f2bfef39e5c143a9",
+        "archive:/CAB-7f2ea1078dc296e2901fe730d848119a/CAB-7f2ea1078dc296e2901fe730d848119a",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-f4e70d5d249a8a1fb841ae9dd878a1e7/CAB-f4e70d5d249a8a1fb841ae9dd878a1e7",
+        "archive:/CAB-012dfe043d1ed2a024aa3aaceb31e8e8/CAB-012dfe043d1ed2a024aa3aaceb31e8e8",
+        "archive:/CAB-033a05e8835cd9106ad2a1bb97c94fa9/CAB-033a05e8835cd9106ad2a1bb97c94fa9",
+        "archive:/CAB-0d27206e5c5abe452069c5359c965983/CAB-0d27206e5c5abe452069c5359c965983",
+        "archive:/CAB-1381c8f02572395625107831364c9df2/CAB-1381c8f02572395625107831364c9df2",
+        "archive:/CAB-170bcc3fb8ae495b97450808be2854d4/CAB-170bcc3fb8ae495b97450808be2854d4",
+        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
+        "archive:/CAB-28ab96f4ace3ae4850b84f8e25b35e6f/CAB-28ab96f4ace3ae4850b84f8e25b35e6f",
+        "archive:/CAB-3b85065bb3e5f09017a98fedbe937cf2/CAB-3b85065bb3e5f09017a98fedbe937cf2",
+        "archive:/CAB-484301618baa2cb6358db013df68ab2c/CAB-484301618baa2cb6358db013df68ab2c",
+        "archive:/CAB-53d62a72450c1115b075978010d4adbe/CAB-53d62a72450c1115b075978010d4adbe",
+        "archive:/CAB-5507fb7ef17be32ba3efff4ebfc322c0/CAB-5507fb7ef17be32ba3efff4ebfc322c0",
+        "archive:/CAB-677aa424ece417453e2d07124ff0d1f7/CAB-677aa424ece417453e2d07124ff0d1f7",
+        "archive:/CAB-67cd32ce118c7b4c36114addfe598bb2/CAB-67cd32ce118c7b4c36114addfe598bb2",
+        "archive:/CAB-7128316645868f82eb90aea82b27f79b/CAB-7128316645868f82eb90aea82b27f79b",
+        "archive:/CAB-7a79619a603a89282a0b8f225d782b32/CAB-7a79619a603a89282a0b8f225d782b32",
+        "archive:/CAB-85a055abe5a54f98b175d195c96a60a3/CAB-85a055abe5a54f98b175d195c96a60a3",
+        "archive:/CAB-a9645ebdaa9236e02b520023d45ce786/CAB-a9645ebdaa9236e02b520023d45ce786",
+        "archive:/CAB-b3d4c273c014f70d0733efbc64a8d4be/CAB-b3d4c273c014f70d0733efbc64a8d4be",
+        "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc",
+        "archive:/CAB-b87bc926f26e2fa12718da129cd5d063/CAB-b87bc926f26e2fa12718da129cd5d063",
+        "archive:/CAB-cafb691b2b00dcb8909714797fcb6795/CAB-cafb691b2b00dcb8909714797fcb6795",
+        "archive:/CAB-d2ce599107d52c472324af23a58415e9/CAB-d2ce599107d52c472324af23a58415e9",
+        "archive:/CAB-e9abbe19ed065da1fc288a30da11e51d/CAB-e9abbe19ed065da1fc288a30da11e51d",
+        "archive:/CAB-fbe81314e31fb98c1f86da870a11ff3c/CAB-fbe81314e31fb98c1f86da870a11ff3c"
+      ],
+      "native_objects": [
+        {
+          "path_id": "-1132533983222330322",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "6326cca0c34c1555dfe975fd51491d4b328455ce5b1549f1c6b75f7c5790e7bf"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "6326cca0c34c1555dfe975fd51491d4b328455ce5b1549f1c6b75f7c5790e7bf"
+          },
+          "canonical_fields_sha256": "c8218ff694b6ec7a8127c333f3e5add217f6b987f3cde992bbd41283e99fd360",
+          "script": null
+        },
+        {
+          "path_id": "-1362899657919001554",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "7f87e2856d2dd0633ed96bcf39d6e23ba22e45297c854b397cccec265f2705b8"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "7f87e2856d2dd0633ed96bcf39d6e23ba22e45297c854b397cccec265f2705b8"
+          },
+          "canonical_fields_sha256": "b18565c20a2010e651f93a28b038d78dd9a348b438603640205bed458fc598e0",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.ContentSizeFitter"
+          }
+        },
+        {
+          "path_id": "-13660603993256914",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "f5b5fc545478a804b5841f0177f80d1458c8f36a85a1be52e9f8907beb8a51fe"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "f5b5fc545478a804b5841f0177f80d1458c8f36a85a1be52e9f8907beb8a51fe"
+          },
+          "canonical_fields_sha256": "af7560c1f986a4444e81b828098fd793e453e190d6f07eceedff8933f26c6271",
+          "script": null
+        },
+        {
+          "path_id": "-1450374877487199186",
+          "type": "CanvasRenderer",
+          "old_sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "ad632593b2d4297ec40822080de9523dd17575cfc465221f8fb294dc054221e9"
+          },
+          "sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "ad632593b2d4297ec40822080de9523dd17575cfc465221f8fb294dc054221e9"
+          },
+          "canonical_fields_sha256": "ec6bdf37c2216d68bcdb7f048fc3ac79cc63ce2fe91c3b12d0705516f89655d8",
+          "script": null
+        },
+        {
+          "path_id": "-1484634621339530194",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "8cdf435328d20205970529266d5941f47e6b08c1f54769a0dbd1968a74fceb7c"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "8cdf435328d20205970529266d5941f47e6b08c1f54769a0dbd1968a74fceb7c"
+          },
+          "canonical_fields_sha256": "3bee1a1f149a73e3757bb907b2e05906ea6e0ced93002b5077e6530a489fdfb6",
+          "script": {
+            "assembly": "Framework.FirstPass.Runtime",
+            "name": "MultiLanguageText"
+          }
+        },
+        {
+          "path_id": "-170137736389293010",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "a35b09dae85e66818f8205d6aa504b691c701793d4237c17fc689c7ea3cd078f"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "a35b09dae85e66818f8205d6aa504b691c701793d4237c17fc689c7ea3cd078f"
+          },
+          "canonical_fields_sha256": "21b4b0a0e6425bcaea79acb82f078758e3c3aecb1ed5d38a9dffb204204065c9",
+          "script": {
+            "assembly": "Assembly-CSharp",
+            "name": "CountRedDotImage"
+          }
+        },
+        {
+          "path_id": "-2060679951431070674",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "aacf157a6dbdc4c7b8bdb22a3c2606cd79a72dca5543fbe021a636845fa9a43c"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "aacf157a6dbdc4c7b8bdb22a3c2606cd79a72dca5543fbe021a636845fa9a43c"
+          },
+          "canonical_fields_sha256": "4d9b3a75b0d42dd8a3f032f9bda0028ac3ff5587abeb3a348197dbe7b28e6f94",
+          "script": null
+        },
+        {
+          "path_id": "-2472841952117158866",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "51e249e97c290d85de1df7cc243c4bbb5778df88f842e25d70da79eca6fc13ff"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "51e249e97c290d85de1df7cc243c4bbb5778df88f842e25d70da79eca6fc13ff"
+          },
+          "canonical_fields_sha256": "bb18fd8fd3e20a972e4216558e1bafbd4cc44f077af833d89df96bf86111f506",
+          "script": {
+            "assembly": "Unity.TextMeshPro",
+            "name": "TMPro.TextMeshProUGUI"
+          }
+        },
+        {
+          "path_id": "-2594225650591167442",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "f8ff066b08ed0893c609757a2ba343462034feed065427e8996ed4618f53f548"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "f8ff066b08ed0893c609757a2ba343462034feed065427e8996ed4618f53f548"
+          },
+          "canonical_fields_sha256": "bcd43fccf3a16ff702bc2efadaa110c550ebb34bebeb7ba9638eba7fb7f9bb19",
+          "script": null
+        },
+        {
+          "path_id": "-2774748876525040594",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "198f9d0ad08bcfadcbcc201d5538657d41805607806369cea114a6569ee15e6c"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "198f9d0ad08bcfadcbcc201d5538657d41805607806369cea114a6569ee15e6c"
+          },
+          "canonical_fields_sha256": "166fa3540cf519c882000e492342056257f984702a09a0424b61a253f6771fe6",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.LayoutElement"
+          }
+        },
+        {
+          "path_id": "-2878415701587030994",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "059bbe916090112805c0407a1359b3c38760a17e9584b5a20985874b8a01b452"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "059bbe916090112805c0407a1359b3c38760a17e9584b5a20985874b8a01b452"
+          },
+          "canonical_fields_sha256": "4cc61f2230ab46b436ab9c9ad619a7aff8d2a55c7e64f4f02b54866f1dd1c4c5",
+          "script": null
+        },
+        {
+          "path_id": "-2966657175257117650",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "09809a81b71a21ef7ff4d5b58760fc59cec2003ea414b2c3709a2683561a9bd5"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "09809a81b71a21ef7ff4d5b58760fc59cec2003ea414b2c3709a2683561a9bd5"
+          },
+          "canonical_fields_sha256": "4fdabf5cbcb6c8c92314378eed5ec098ab1e257a69990156228887a45f9d05ed",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.Image"
+          }
+        },
+        {
+          "path_id": "-2989912552973300690",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "fb2fdd4f5ca6fa301a57c5ecd23a9fc881a507347a513604983da233676dcf06"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "fb2fdd4f5ca6fa301a57c5ecd23a9fc881a507347a513604983da233676dcf06"
+          },
+          "canonical_fields_sha256": "1f9ed1dbb35c00bde0ee94b0ef3ae216ddae0865f698e4d9ba14e14c058a1d76",
+          "script": null
+        },
+        {
+          "path_id": "-3058579648255521746",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "14ffb54b1fa1cb7dfb02f2c1d17a9602d54c1bbca745040ac85c3823ebbea15d"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "14ffb54b1fa1cb7dfb02f2c1d17a9602d54c1bbca745040ac85c3823ebbea15d"
+          },
+          "canonical_fields_sha256": "00a23888ecd9d43307e262e23997ac2597a8942cfb0995c53e7330de3659e855",
+          "script": {
+            "assembly": "Framework.FirstPass.Runtime",
+            "name": "MultiLanguageText"
+          }
+        },
+        {
+          "path_id": "-313483217085101010",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "c4a959222c3c8c6d42547983bae11950c6423280e223ed6408f1e65bbf83be3a"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "c4a959222c3c8c6d42547983bae11950c6423280e223ed6408f1e65bbf83be3a"
+          },
+          "canonical_fields_sha256": "472d2bed3ade6591f1a078f621e1e1f95f67d25aec958db343e66f130ebebe34",
+          "script": null
+        },
+        {
+          "path_id": "-3160136633063863250",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "fe6a161c0b45cb7d616a475f958551a1526fd949446884dd92f5b76b1bce312f"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "fe6a161c0b45cb7d616a475f958551a1526fd949446884dd92f5b76b1bce312f"
+          },
+          "canonical_fields_sha256": "fec441d76142d44630f827e016fb7525a69de3ac375c5cc298590ec1bbbff1a5",
+          "script": {
+            "assembly": "Framework.FirstPass.Runtime",
+            "name": "ButtonSound"
+          }
+        },
+        {
+          "path_id": "-3521411083533579218",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "3fddacb5d68a9b075168b4dc905fa00e8b623dc61f04117961611d71b72ce8ce"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "3fddacb5d68a9b075168b4dc905fa00e8b623dc61f04117961611d71b72ce8ce"
+          },
+          "canonical_fields_sha256": "d3c86221537413a1b05f7dc33e78f427e0c1e340fdb70f0d8b58e2d22f79ba87",
+          "script": null
+        },
+        {
+          "path_id": "-3713424695258018770",
+          "type": "CanvasRenderer",
+          "old_sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "fafd5ba32dc3ac68755e463d8ad21731c2f3269e60a048515e4ddfe0953eb483"
+          },
+          "sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "fafd5ba32dc3ac68755e463d8ad21731c2f3269e60a048515e4ddfe0953eb483"
+          },
+          "canonical_fields_sha256": "11a6cb9a929e452d553bc81d34d239e400634cbc43a222532f7a3d4f67241596",
+          "script": null
+        },
+        {
+          "path_id": "-3816238912970060754",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "fa334903859c507e691ca9ac9033e50ea05c7af728d25ea209f021a35685e636"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "fa334903859c507e691ca9ac9033e50ea05c7af728d25ea209f021a35685e636"
+          },
+          "canonical_fields_sha256": "b3db61e99d858ecf2e9850e0b68398a21e19ebbdf85624977d89aae2e250f8d4",
+          "script": null
+        },
+        {
+          "path_id": "-3824579157521298386",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "ff3bd064341d457605a617ad12da097ee9b40e00d470865115745c37e604bbd2"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "ff3bd064341d457605a617ad12da097ee9b40e00d470865115745c37e604bbd2"
+          },
+          "canonical_fields_sha256": "42fbe3075b4fffd6403c721cd2b17df850746b8eece1ea0c73ab9f691b044161",
+          "script": null
+        },
+        {
+          "path_id": "-4509975582124700626",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "0276b93ba38ed350a86c604a9a3c62cd9a31c0b556c814d6184fbaf050298094"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "0276b93ba38ed350a86c604a9a3c62cd9a31c0b556c814d6184fbaf050298094"
+          },
+          "canonical_fields_sha256": "448a326c3df4f9e93934cabaca81f9c9cfb118d1c9bf8504375b2fa9e87a077e",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.LayoutElement"
+          }
+        },
+        {
+          "path_id": "-454425528981550034",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "8a1d68f79c459eeea2acd4bf429676d66e48b52eca95c34a8249a6f1e13cdd5b"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "8a1d68f79c459eeea2acd4bf429676d66e48b52eca95c34a8249a6f1e13cdd5b"
+          },
+          "canonical_fields_sha256": "3eb2a2c9d845cc970643844efd54e225fdc18679b4cb98433fdaf293ccaa1558",
+          "script": {
+            "assembly": "Assembly-CSharp",
+            "name": "TipDotObject"
+          }
+        },
+        {
+          "path_id": "-4775890811727082450",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "4482f6b6ca58c9dbecdc1cdd884c6737c29fc6ef2c58de98f7eacf21547d69cc"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "4482f6b6ca58c9dbecdc1cdd884c6737c29fc6ef2c58de98f7eacf21547d69cc"
+          },
+          "canonical_fields_sha256": "cacbfb2e4587775924ff7c92aff8dd89835a86250f03d543117dfe4289fba061",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.LayoutElement"
+          }
+        },
+        {
+          "path_id": "-5060560763156263890",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "1980beb2e1e17a2064bf0b0efd3eaf8216f16cf57333c80029ac8bf31f2e79aa"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "1980beb2e1e17a2064bf0b0efd3eaf8216f16cf57333c80029ac8bf31f2e79aa"
+          },
+          "canonical_fields_sha256": "63d6de970040d08db98b171dfc280c61de3e5a50171d022f50851a5a22f50baa",
+          "script": null
+        },
+        {
+          "path_id": "-5064851192490980306",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "cb9a651ebd0c268e6d5395c80d10f9b899eeba8e6220cff6b82a9a777017dc84"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "cb9a651ebd0c268e6d5395c80d10f9b899eeba8e6220cff6b82a9a777017dc84"
+          },
+          "canonical_fields_sha256": "12a8c0ed998e2debde102351577c80900d768403ddf71c008cba367d195cf71f",
+          "script": null
+        },
+        {
+          "path_id": "-5150189518353101778",
+          "type": "CanvasRenderer",
+          "old_sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "1a381af68421dd1d9138bdcbe97d6416c41223c980f7d250c6e3372442988d05"
+          },
+          "sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "1a381af68421dd1d9138bdcbe97d6416c41223c980f7d250c6e3372442988d05"
+          },
+          "canonical_fields_sha256": "1a453bada8cb32f58dd03155c17a18dc28b42c05e1680253249267366f26f293",
+          "script": null
+        },
+        {
+          "path_id": "-5218807646607143890",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "0173ffc777567b1c7b465997a3adca44e7f6e368ff7c09a755872f7d1f8f797b"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "0173ffc777567b1c7b465997a3adca44e7f6e368ff7c09a755872f7d1f8f797b"
+          },
+          "canonical_fields_sha256": "6ac19f787d10eb9d04a2abe3361ee36a10e3de532380f9ab9ab2482b75abf796",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.Mask"
+          }
+        },
+        {
+          "path_id": "-5444822776759022546",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "35d1e7f36fa053d54bd4b5d425bb4d04f40083966df01096c5126065dca65b75"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "35d1e7f36fa053d54bd4b5d425bb4d04f40083966df01096c5126065dca65b75"
+          },
+          "canonical_fields_sha256": "7f51b5826a7d1c6b0d7e1b2fa1c9f886582cf8657278f8b21a60d52b64c1d40e",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.HorizontalLayoutGroup"
+          }
+        },
+        {
+          "path_id": "-5481104569289569234",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "1562c3d3fbb980d75fb4b1ea0aeac454e3ffb31eda09a1268c1c81bd14f0ac43"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "1562c3d3fbb980d75fb4b1ea0aeac454e3ffb31eda09a1268c1c81bd14f0ac43"
+          },
+          "canonical_fields_sha256": "95755acedc9254fcfc408b6316b44f7c9fb5307d0c47e4a1b17da50cfca24b54",
+          "script": {
+            "assembly": "Unity.TextMeshPro",
+            "name": "TMPro.TextMeshProUGUI"
+          }
+        },
+        {
+          "path_id": "-5838998321899205586",
+          "type": "CanvasRenderer",
+          "old_sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "96ed2e2118a72b05051e8c450b5ae75f2c42a5631d4d4b8e43f225efc565aeec"
+          },
+          "sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "96ed2e2118a72b05051e8c450b5ae75f2c42a5631d4d4b8e43f225efc565aeec"
+          },
+          "canonical_fields_sha256": "6e6e250cf83c4d7d80fb27ab4c81efafb2dd9d2051cbb8ee03ee1f79ab9a4753",
+          "script": null
+        },
+        {
+          "path_id": "-6217207103470728146",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "cbd4d889cc6c04d9ccf5cb517541abc32cc646cce15f12ef8a92356e373eec70"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "cbd4d889cc6c04d9ccf5cb517541abc32cc646cce15f12ef8a92356e373eec70"
+          },
+          "canonical_fields_sha256": "0bb498f6c1aee36eb3edc730ab8f7a770099e165ccb4e6629a14d1a537c11e51",
+          "script": null
+        },
+        {
+          "path_id": "-6600290488359220178",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "665f7a53166ca4f14055c0c1c5367f6f5d344d0463850f2a147ce97ca41ae6dc"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "665f7a53166ca4f14055c0c1c5367f6f5d344d0463850f2a147ce97ca41ae6dc"
+          },
+          "canonical_fields_sha256": "95b2280e4d553ca2dfab6f975f4aabed0acc29dc52fda797b23836c5988cf47a",
+          "script": null
+        },
+        {
+          "path_id": "-6928154843024159698",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "2ea31722b8558277a5d3c45b61357ed4e6d63761152196aa5b5304a392971faa"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "2ea31722b8558277a5d3c45b61357ed4e6d63761152196aa5b5304a392971faa"
+          },
+          "canonical_fields_sha256": "35138c57a26fd9cf62cbe716669cb5a2752fd522970c3b5cdba6776c8248a274",
+          "script": null
+        },
+        {
+          "path_id": "-6946543199811498962",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "d7679cc84c54b921a6e285a930a03e7dde28e33d754dd223c002dcd1e21bc386"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "d7679cc84c54b921a6e285a930a03e7dde28e33d754dd223c002dcd1e21bc386"
+          },
+          "canonical_fields_sha256": "28fb83113eeda50961d3ab7826f6e9ad5ef8b1c3be013005e24acf388e05e55c",
+          "script": null
+        },
+        {
+          "path_id": "-718098110716474322",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "61641b15f71011d8fc78390408e6768b1ac3ae6985e6453bcf94f842a129cbf3"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "61641b15f71011d8fc78390408e6768b1ac3ae6985e6453bcf94f842a129cbf3"
+          },
+          "canonical_fields_sha256": "0a0f23a6901a158a07799173a9acefbddfbb2a5de24b22c27b7e2d863de3f7f2",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.ContentSizeFitter"
+          }
+        },
+        {
+          "path_id": "-7309983249936839634",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "5fe0e9ca1f1003cbc400f45edb5c697736fcb4d6853b2f687f0c84ea812c44c8"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "5fe0e9ca1f1003cbc400f45edb5c697736fcb4d6853b2f687f0c84ea812c44c8"
+          },
+          "canonical_fields_sha256": "3666651cbf74bdea8cbe8e5823fa95719a4746aa98e9d540cbc8b48f4931808b",
+          "script": null
+        },
+        {
+          "path_id": "-7667369232394187730",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "155d23d8421900fb1fe03ca845b89140a958a8de6bf1b2af024ba601925450fd"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "155d23d8421900fb1fe03ca845b89140a958a8de6bf1b2af024ba601925450fd"
+          },
+          "canonical_fields_sha256": "a6d50d781a126971b0f4a1fc6a1825c15d90c4d4a6525f71cff64806d51c164c",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.Button"
+          }
+        },
+        {
+          "path_id": "-7679008922780201938",
+          "type": "CanvasRenderer",
+          "old_sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "33042d3cc6524f59c502af49d3d8cd8d76a0d1b3983c644876b172fdaa4fce10"
+          },
+          "sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "33042d3cc6524f59c502af49d3d8cd8d76a0d1b3983c644876b172fdaa4fce10"
+          },
+          "canonical_fields_sha256": "3ae901b38dac192df4ad03dc63fc10b6ad60cbcf14fe5a18dbe60c22a1635e84",
+          "script": null
+        },
+        {
+          "path_id": "-7692974730555782098",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "1008135893f1bd228dd64d84750f745c5b604ab95b85365d6c11ebde911dfc54"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "1008135893f1bd228dd64d84750f745c5b604ab95b85365d6c11ebde911dfc54"
+          },
+          "canonical_fields_sha256": "ea165c3a1b0c3052bc1c0907d0b5647e05c49b11b5f5506a651b4c83452fb24e",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.Image"
+          }
+        },
+        {
+          "path_id": "-8004373115160982482",
+          "type": "CanvasRenderer",
+          "old_sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "27fea94d4bbb2a30e5801d930e9318f5bf9dc0ecfce0cd9df3657c26a3d71f11"
+          },
+          "sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "27fea94d4bbb2a30e5801d930e9318f5bf9dc0ecfce0cd9df3657c26a3d71f11"
+          },
+          "canonical_fields_sha256": "bb03cc8d9b2942fa51e956bd6c3ab64376a147a1e11631aca07d8ff9de8997ea",
+          "script": null
+        },
+        {
+          "path_id": "-8026082087290827730",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "1d08cf07d2ad6df0478d481eaea924f669afa6ed9469dd8a59c48fe19b5dfac2"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "1d08cf07d2ad6df0478d481eaea924f669afa6ed9469dd8a59c48fe19b5dfac2"
+          },
+          "canonical_fields_sha256": "d0dd81efa809c788721932560771e86dece8ef5244afe3e157d9e9952ce47e28",
+          "script": {
+            "assembly": "Framework.FirstPass.Runtime",
+            "name": "NoDrawingRayCast"
+          }
+        },
+        {
+          "path_id": "-8207884733384324050",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "6f936be3ec6af5d8584c566d327095fef497ea51ed509ae411ddeb1869c4b14d"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "6f936be3ec6af5d8584c566d327095fef497ea51ed509ae411ddeb1869c4b14d"
+          },
+          "canonical_fields_sha256": "0b2f20185f54bd9e5ba813c5c54edced16d81a4c6dd0fef0966fa0c95ea3c47d",
+          "script": null
+        },
+        {
+          "path_id": "-821850269099193298",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "4216980770d45170d890ecf22b1bc54e86eab64320e14d524de1185f2a4afb9e"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "4216980770d45170d890ecf22b1bc54e86eab64320e14d524de1185f2a4afb9e"
+          },
+          "canonical_fields_sha256": "6b229149fec3ecb0fbc5bb283fd40355ba55cec06a62f59094fda44795c0100b",
+          "script": null
+        },
+        {
+          "path_id": "-82445410322904018",
+          "type": "CanvasRenderer",
+          "old_sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "fc87890cb4dd3531343b157144a280c94820e988788bc757719d9d153c9c16d2"
+          },
+          "sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "fc87890cb4dd3531343b157144a280c94820e988788bc757719d9d153c9c16d2"
+          },
+          "canonical_fields_sha256": "a28b4c6603cf3cb7be26e4b44b6066b9c3a992e486ac446bd7ddf9dc22dcfdfb",
+          "script": null
+        },
+        {
+          "path_id": "-8311488208962483154",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "41a58bcd973bc3905921587c8f6d794086c7c2b399ba1a59d038be1dc0d08ea8"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "41a58bcd973bc3905921587c8f6d794086c7c2b399ba1a59d038be1dc0d08ea8"
+          },
+          "canonical_fields_sha256": "cdbb1290afa8f943f8db67ce83508bfbde2b3faf924f598349e42b3cb6bcafa3",
+          "script": {
+            "assembly": "Framework.FirstPass.Runtime",
+            "name": "MultiLanguageText"
+          }
+        },
+        {
+          "path_id": "-8976720076731806674",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "46971e977de09017af30b5c067bad89ddfbf791537f6782dac8179c1f2c6f8ad"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "46971e977de09017af30b5c067bad89ddfbf791537f6782dac8179c1f2c6f8ad"
+          },
+          "canonical_fields_sha256": "06559badc4974e97e74e09ab032fc8f374b711938f78ea26ede3b36dc1f6d947",
+          "script": null
+        },
+        {
+          "path_id": "-9090137201609634770",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "f6cd594f9e09f8465db19a8478cf4a11c6b1c77419ff9ecd1ab64f996573a922"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "f6cd594f9e09f8465db19a8478cf4a11c6b1c77419ff9ecd1ab64f996573a922"
+          },
+          "canonical_fields_sha256": "488ed9330c1ae6da2b3bfeeecb437cbecfaea4ed957856abdb130b58fab43ef2",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.HorizontalLayoutGroup"
+          }
+        },
+        {
+          "path_id": "-9196037233194857426",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "b9569687f391d14cfd600e42c8932d9ccf524059b6000c89bed185c1f120245c"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "b9569687f391d14cfd600e42c8932d9ccf524059b6000c89bed185c1f120245c"
+          },
+          "canonical_fields_sha256": "91993a199b7c0a0040cf5a70d9270c6504a90f58583e9df24cc52223854d6c6b",
+          "script": null
+        },
+        {
+          "path_id": "-973516830546031570",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "066b6c658e466b4c15344636d399a93c5a6da7af574bf619c35e77535244c7e1"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "066b6c658e466b4c15344636d399a93c5a6da7af574bf619c35e77535244c7e1"
+          },
+          "canonical_fields_sha256": "63365f262ff7b902696ee04b6611a8932d966a22fd9d13c1524c4c48b3de2080",
+          "script": null
+        },
+        {
+          "path_id": "1016429399980018734",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "aa438539cbc28259450fabf093f07d08a353801ac24f02bc47c4f62b97c328d8"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "aa438539cbc28259450fabf093f07d08a353801ac24f02bc47c4f62b97c328d8"
+          },
+          "canonical_fields_sha256": "eb2e374c9ea91a0ec1baf7281ca62492f212c173924d93759873c9ce24ec51e2",
+          "script": null
+        },
+        {
+          "path_id": "1201407121321397294",
+          "type": "CanvasRenderer",
+          "old_sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "e53fd19d0cc4f0226d112a7bf2b3ff391648d8a1fbda19593f325b7b95cff616"
+          },
+          "sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "e53fd19d0cc4f0226d112a7bf2b3ff391648d8a1fbda19593f325b7b95cff616"
+          },
+          "canonical_fields_sha256": "afc4f385b320df7f4e2833db8f8e4a8eacfd18c57120982850dcc8114a36ca9c",
+          "script": null
+        },
+        {
+          "path_id": "1690890639199145006",
+          "type": "CanvasRenderer",
+          "old_sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "2ef5458e7983d29b58c39030934189f205d3e983065281b7465389ba18f9fd8f"
+          },
+          "sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "2ef5458e7983d29b58c39030934189f205d3e983065281b7465389ba18f9fd8f"
+          },
+          "canonical_fields_sha256": "f7eb688f3cc96e3d7f1c1015d660259752621a9181c673ea488694a8032a7d17",
+          "script": null
+        },
+        {
+          "path_id": "170306471326747694",
+          "type": "CanvasRenderer",
+          "old_sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "54dcfd24f61fd8331507153f174dc321450ec14271fba8eea7ab44079082dca1"
+          },
+          "sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "54dcfd24f61fd8331507153f174dc321450ec14271fba8eea7ab44079082dca1"
+          },
+          "canonical_fields_sha256": "b4c8e85ac7a5ea2a5bde79c56c580b1fdc8b12d70188fecfa9d200c5f8774a8f",
+          "script": null
+        },
+        {
+          "path_id": "1903533124575792174",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "617b78c9c5ea7e654d3d52dd258871323aba84596e1e89ab31fb2c1ea17eb231"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "617b78c9c5ea7e654d3d52dd258871323aba84596e1e89ab31fb2c1ea17eb231"
+          },
+          "canonical_fields_sha256": "0976cb86a7742524923c224d4bed64c39ef7beaf8168f73f600ab0fce8884e91",
+          "script": null
+        },
+        {
+          "path_id": "1983704934773984302",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "79438774847d3b2e9d791beb158bc39f3d5cdaf6648bc16bdc8c62482ce73d9c"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "79438774847d3b2e9d791beb158bc39f3d5cdaf6648bc16bdc8c62482ce73d9c"
+          },
+          "canonical_fields_sha256": "a412185fed058d767de5d6e827dd7126fde7ab2b0a823bad17d49a794fe4bc86",
+          "script": null
+        },
+        {
+          "path_id": "3051355537938156590",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "7f1bef79ca8fdc23b516e450e3b0057adb280ac7e731c5f19661121fafdcc17f"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "7f1bef79ca8fdc23b516e450e3b0057adb280ac7e731c5f19661121fafdcc17f"
+          },
+          "canonical_fields_sha256": "78296424de2f1740f1a8f3843855b374c5cf7bacba0cf1a0ca5288747bc19628",
+          "script": {
+            "assembly": "Assembly-CSharp",
+            "name": "MaintainGlobalScaleUI"
+          }
+        },
+        {
+          "path_id": "3207641841825778734",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "08b58f22b26745e89811ee36bb05bd1989e9a2f75fb72c07d60f8653556961a6"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "08b58f22b26745e89811ee36bb05bd1989e9a2f75fb72c07d60f8653556961a6"
+          },
+          "canonical_fields_sha256": "419c1b93b711775914587ba3fd743598e341418303d944b9c5e3208018b4571b",
+          "script": null
+        },
+        {
+          "path_id": "3528680502018280494",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "4aa8116e510a9c7922d42acb8663d2fdd23644ef80ea7166df7c531166462648"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "4aa8116e510a9c7922d42acb8663d2fdd23644ef80ea7166df7c531166462648"
+          },
+          "canonical_fields_sha256": "d8f573c55fc116caa0a8d8476e488b6c8a82b537a5df9103c7724c137ecb546a",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.Image"
+          }
+        },
+        {
+          "path_id": "3611998729570257966",
+          "type": "CanvasRenderer",
+          "old_sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "c6086e6b3ef10329c55e8456a682e468c77d902719823f594eeaa78c06c9e3a4"
+          },
+          "sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "c6086e6b3ef10329c55e8456a682e468c77d902719823f594eeaa78c06c9e3a4"
+          },
+          "canonical_fields_sha256": "39927bb8f4cdfa5d7cbdcd7c62222f63159d38b6b68e654b37e5753383c5b853",
+          "script": null
+        },
+        {
+          "path_id": "3800407339751476270",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "a299ea31f2a4b9f5b0bf5aa2a70d6475dfe16c0de03985d5f0ae7598a8268fbe"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "a299ea31f2a4b9f5b0bf5aa2a70d6475dfe16c0de03985d5f0ae7598a8268fbe"
+          },
+          "canonical_fields_sha256": "c0c4cb61561ebb48b2491f98bc04dceb4d6c504ebae1ee2c4926c167be36e9f9",
+          "script": {
+            "assembly": "Framework.FirstPass.Runtime",
+            "name": "MultiLanguageText"
+          }
+        },
+        {
+          "path_id": "3886590177707396142",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "1ad677d308c75568a80c393aaedfdc652f5aaf58065f8ffcd87e7cb75375ad63"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "1ad677d308c75568a80c393aaedfdc652f5aaf58065f8ffcd87e7cb75375ad63"
+          },
+          "canonical_fields_sha256": "feee47b85c2435098657625b3f399b083bb176d508465c0594b9c486e4b23bca",
+          "script": {
+            "assembly": "Unity.TextMeshPro",
+            "name": "TMPro.TMPEffect"
+          }
+        },
+        {
+          "path_id": "3908512367205125166",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "9d8bd2f5d380c19dc9454222fc312bee6edf17005de68ab4bb2f1e0237c9de7d"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "9d8bd2f5d380c19dc9454222fc312bee6edf17005de68ab4bb2f1e0237c9de7d"
+          },
+          "canonical_fields_sha256": "8554afc4bb9ee9199317d173af8a01204def2daf070e8b52f05029712979277e",
+          "script": null
+        },
+        {
+          "path_id": "4275454745507040302",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "8e6c02938be43b459c633865646e50a7965f5b4cdb48db95f4c7a4422c51afeb"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "8e6c02938be43b459c633865646e50a7965f5b4cdb48db95f4c7a4422c51afeb"
+          },
+          "canonical_fields_sha256": "33ec75b78398be30415c2f5dc1a30e45f01dbaceaf128dff137e0f47e50f681c",
+          "script": {
+            "assembly": "Assembly-CSharp",
+            "name": "MaintainGlobalScaleUI"
+          }
+        },
+        {
+          "path_id": "4294096087203351598",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "4e75d4ec60a38d1b44dff941e2312a7711a1fbeb6d0b071b40e30da6b89c3c7e"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "4e75d4ec60a38d1b44dff941e2312a7711a1fbeb6d0b071b40e30da6b89c3c7e"
+          },
+          "canonical_fields_sha256": "a60706576e092062dd73798070094db0b4c079d9d7988ae229eac113c0da7dec",
+          "script": null
+        },
+        {
+          "path_id": "4371397190898519086",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "83683119cd8a9c1402905d3aa312d8d4f1cb7c8163045ab077be26daba69f012"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "83683119cd8a9c1402905d3aa312d8d4f1cb7c8163045ab077be26daba69f012"
+          },
+          "canonical_fields_sha256": "bd883f949cbd5e07c848c8d79a2692412f799eb4eddebe3834e712ed031e3df0",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.Image"
+          }
+        },
+        {
+          "path_id": "4588677560663510062",
+          "type": "CanvasRenderer",
+          "old_sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "de7657e901bb791eef8f84b0e31e0ed8d3c60e392b94e2c52e359d7e1d60e8b3"
+          },
+          "sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "de7657e901bb791eef8f84b0e31e0ed8d3c60e392b94e2c52e359d7e1d60e8b3"
+          },
+          "canonical_fields_sha256": "9eafe8abc169bf2ab01b03a837a8e98d651dab99896348d5bd45bb47d9384035",
+          "script": null
+        },
+        {
+          "path_id": "4658435501768281134",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "4e06e48ca024bcc0590bb8c2863525d67211c7729ec1ea822339bcb020274648"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "6ec786713bd9c49c8a5cf383cf46fa80c9e7f0ed52fb697196e1bc681bacc9bb"
+          },
+          "canonical_fields_sha256": "8a470a6dd6140c2d8fbf54e42a1657ca48c6323fb2c3022d90c849c4e552cb7d",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.Image"
+          }
+        },
+        {
+          "path_id": "4736293569026755630",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "13ab7ea6ee49ba0624c2dfebe44067c22fc254971098cef50306e031c6ef96ae"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "13ab7ea6ee49ba0624c2dfebe44067c22fc254971098cef50306e031c6ef96ae"
+          },
+          "canonical_fields_sha256": "81c00e5cb75fda992f655668f1900ce6cb3eebb1f577d2027ed00bb121893c97",
+          "script": {
+            "assembly": "Unity.TextMeshPro",
+            "name": "TMPro.TMPEffect"
+          }
+        },
+        {
+          "path_id": "4930917133465390126",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "858686dc16c411fc2bbf063e57dab5e5bbc030829a02f912f110939898e77c59"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "74d61306eb1457a4ac7d8f06daab65c0129cafebceaedf89fead7302f29b0ec2"
+          },
+          "canonical_fields_sha256": "0b25db4039c2b6db43f1d7bce194be7f704fb73fa07fa3643396805e0c9599c3",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.Image"
+          }
+        },
+        {
+          "path_id": "5212936097503874094",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "61b210905da4380e19d75c81cafb0674506060a8173f140fea6ef991dbfd9174"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "61b210905da4380e19d75c81cafb0674506060a8173f140fea6ef991dbfd9174"
+          },
+          "canonical_fields_sha256": "0eaf59fbcf5ae6a38c57b8aa0d20cfb0a1bdcd73caef9f2ee24928bc795d1d13",
+          "script": null
+        },
+        {
+          "path_id": "5553497896077659182",
+          "type": "CanvasRenderer",
+          "old_sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "704b85082743ca8e75fa835e056df0aba0550f9e0fadc52324c28a66284f178f"
+          },
+          "sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "704b85082743ca8e75fa835e056df0aba0550f9e0fadc52324c28a66284f178f"
+          },
+          "canonical_fields_sha256": "ee493910d299dd04a12290e4bc25532d2e3b9c3f8aa40013aeaec05361299756",
+          "script": null
+        },
+        {
+          "path_id": "5588330061727042606",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "0f441a2f47382d432d325e4a6c2ccccd2600d55e51eb121cb1beae6af5c271ee"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "0f441a2f47382d432d325e4a6c2ccccd2600d55e51eb121cb1beae6af5c271ee"
+          },
+          "canonical_fields_sha256": "175525612e172e71760b2ce377257a4d99b0473f2286e746549575f03f69e38c",
+          "script": null
+        },
+        {
+          "path_id": "61447759308164142",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "e5220f7ca6210791181ec34e67212ed01d6cdd05c3234adaaf2f4effd93f9fa2"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "e5220f7ca6210791181ec34e67212ed01d6cdd05c3234adaaf2f4effd93f9fa2"
+          },
+          "canonical_fields_sha256": "a318cfa559864a7ebd74cba3719c6d4e7c68da597641c827b19438ac45f64e6e",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.Image"
+          }
+        },
+        {
+          "path_id": "6165555972432104494",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "2513576db134d79a85abf91e94df21202f9679e31df11ad643e8d854e30a1f0f"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "61e246b8c17322a411e80ad2eab16ecb1cd714a083ebbdf7a983f9ab97157d58"
+          },
+          "canonical_fields_sha256": "4622897973c3b65282044dda3c1dcd47a0f25fc60c6326600901de06b106636e",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.Image"
+          }
+        },
+        {
+          "path_id": "6593719652710124590",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "8d7cf7de537763e195192602d0d73790f716334023a212ce18a488a5b5b1d93e"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "8d7cf7de537763e195192602d0d73790f716334023a212ce18a488a5b5b1d93e"
+          },
+          "canonical_fields_sha256": "c907fdb6dd9c123efdf7696d998bd1f0a863126de43bf7f00a7eb367fffa3662",
+          "script": {
+            "assembly": "Unity.TextMeshPro",
+            "name": "TMPro.TextMeshProUGUI"
+          }
+        },
+        {
+          "path_id": "6962178862576012334",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "c89a4ab7a0947472d27642645ac9c43bb7971db7e01126b67831a28967dbc38b"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "c89a4ab7a0947472d27642645ac9c43bb7971db7e01126b67831a28967dbc38b"
+          },
+          "canonical_fields_sha256": "f09f2e0a9f1d3f32cd0e309c3466fef4dcdc47938f63d344f248942c3b6d6a14",
+          "script": {
+            "assembly": "Assembly-CSharp",
+            "name": "LayoutElementClamper"
+          }
+        },
+        {
+          "path_id": "7041564229490019374",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "a7c3d709fbcfe81a5d182c6d3fce2c3bb852fe485fb47b6af48d91472134eccc"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "a7c3d709fbcfe81a5d182c6d3fce2c3bb852fe485fb47b6af48d91472134eccc"
+          },
+          "canonical_fields_sha256": "8e7426f78305161f894c9920080f0152db40fa2bab662db80b0c649e84be11d2",
+          "script": null
+        },
+        {
+          "path_id": "7156705976837377070",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "11c993f15456846aa634ba10a036c8373e73bbbb138eb3b243decaa65774432c"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "29ce165d4b1448866f28c9ea3073d3aa2f4e42d98e29e10bce41d71f3597f20b"
+          },
+          "canonical_fields_sha256": "e52e2430309173e3df99ef05c028214fc393d35155f1314866dac0c9fcb6c9e5",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.Image"
+          }
+        },
+        {
+          "path_id": "7374670820914727982",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "49799b5e354312f697553eee2d0276207d74805f946cfbeb15e9254bc92289f1"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "49799b5e354312f697553eee2d0276207d74805f946cfbeb15e9254bc92289f1"
+          },
+          "canonical_fields_sha256": "c0c96ba56e251e1b98b9e6d48e0ccb3695f87561ea0e6d0eedbbfa8add457350",
+          "script": null
+        },
+        {
+          "path_id": "7846957150549150766",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "3eef7582d9a8ab77bc514785bef1eae6e49a39826ffe41f5f43fd94c629478b2"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "3eef7582d9a8ab77bc514785bef1eae6e49a39826ffe41f5f43fd94c629478b2"
+          },
+          "canonical_fields_sha256": "60addd304a67e840f894e815dccbbefe76df3056beacb74782af2f59eb507ad0",
+          "script": {
+            "assembly": "Assembly-CSharp",
+            "name": "MaintainGlobalScaleUI"
+          }
+        },
+        {
+          "path_id": "7850410615575186478",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "0b970e64d567c037264e042ae17a9d0ce8a32d4f16a6b7db645766c62d714ef0"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "0b970e64d567c037264e042ae17a9d0ce8a32d4f16a6b7db645766c62d714ef0"
+          },
+          "canonical_fields_sha256": "1fee7f554a0a067db81695dbff18a90b7c06095a2451c059b2806bcb4723921e",
+          "script": null
+        },
+        {
+          "path_id": "7948145454970014766",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "632a7e33c0b2a4e9e02b9176bd6d382b431bcd495cc82494e749288300d2a53c"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "632a7e33c0b2a4e9e02b9176bd6d382b431bcd495cc82494e749288300d2a53c"
+          },
+          "canonical_fields_sha256": "0efb86a188bcbf582f84e43fa1119fdb5c4bd7ff156b16a138d3981adccb9ed3",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.ContentSizeFitter"
+          }
+        },
+        {
+          "path_id": "7996712527913716782",
+          "type": "CanvasRenderer",
+          "old_sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "8e8f9369f182c2fdf0c761e71266df4b5f114315d2ee988e0e1d440402dab509"
+          },
+          "sha256": {
+            "type": "CanvasRenderer",
+            "sha256": "8e8f9369f182c2fdf0c761e71266df4b5f114315d2ee988e0e1d440402dab509"
+          },
+          "canonical_fields_sha256": "05918d9c538817ad18cfe6d04ac1411fbf475b9919472c9ba8ecfd3157960560",
+          "script": null
+        },
+        {
+          "path_id": "8091176631777594414",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "631cfd5ad8a32537e5794db83eb274aaeee53b9c776a759008be8d5557465099"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "631cfd5ad8a32537e5794db83eb274aaeee53b9c776a759008be8d5557465099"
+          },
+          "canonical_fields_sha256": "9cd0669832ea296af143c2fe8e763e8f606b7b847a3a1099bfe66a3d9ac8689a",
+          "script": null
+        },
+        {
+          "path_id": "8351422988930223150",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "8e3b9b36f3327c9e309861f58d2c6befca730c2ef51c833331ac94164632f7ff"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "8e3b9b36f3327c9e309861f58d2c6befca730c2ef51c833331ac94164632f7ff"
+          },
+          "canonical_fields_sha256": "99ec5edd015312b09d30e0ed847a1cf623e792f0da399eb6e1d312bd7b4b7c1f",
+          "script": null
+        },
+        {
+          "path_id": "8371417288564313134",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "8ed76085134aba87d9b24e5ca161decc6053d2f6880ca203b47683d7a872da17"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "8ed76085134aba87d9b24e5ca161decc6053d2f6880ca203b47683d7a872da17"
+          },
+          "canonical_fields_sha256": "62b9eb9a965c647037d0c7c2c77dc6fbc314259788f3b7a65e32dc8322d82b82",
+          "script": {
+            "assembly": "Assembly-CSharp",
+            "name": "PlayAsYouDownloadEntry"
+          }
+        },
+        {
+          "path_id": "8490304891420707886",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "801c88ecbe4c22ac3d531f92bcfa5d823533c0f1b54f3b2aef7985ef1177c0a2"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "801c88ecbe4c22ac3d531f92bcfa5d823533c0f1b54f3b2aef7985ef1177c0a2"
+          },
+          "canonical_fields_sha256": "7719f2505146d06f239889ebae7e144239c42de0826e6a7798956b40cdd60da3",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.HorizontalLayoutGroup"
+          }
+        },
+        {
+          "path_id": "8921417124680141870",
+          "type": "Animation",
+          "old_sha256": {
+            "type": "Animation",
+            "sha256": "6648576a7bb2d694a11e3a0abd4ecdadece3eed18c9afb93b429349c30967df2"
+          },
+          "sha256": {
+            "type": "Animation",
+            "sha256": "6127d5f7c59391bf861c1bb4a08875e3476542ff8a7b5a0f4e28b9b321a82771"
+          },
+          "canonical_fields_sha256": "1d9e0efcf62fa7d1cd54f40ea49a0bb467b5e9689022c9dda3ee7dd4e7dfddf9",
+          "script": null
+        },
+        {
+          "path_id": "8967828901687495726",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "5ffb59c142fbbf1808fb6724378e19946ece75aa01b52885cf9d480939c2e71e"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "5ffb59c142fbbf1808fb6724378e19946ece75aa01b52885cf9d480939c2e71e"
+          },
+          "canonical_fields_sha256": "e6479c60b049ca5bb04e8f124b3bf03fddc69a93c21dc429ab8a8d20e88b5d35",
+          "script": null
+        },
+        {
+          "path_id": "9009117859700575278",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "b804efb54b0717aa42e0ab67a0b53811f1ab1d782be529b282227cdb98a54b1d"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "b804efb54b0717aa42e0ab67a0b53811f1ab1d782be529b282227cdb98a54b1d"
+          },
+          "canonical_fields_sha256": "d6c6739a55e660bf8b8885627c3758b097c665e21670b4f2e4eeedce56391723",
+          "script": {
+            "assembly": "Unity.TextMeshPro",
+            "name": "TMPro.TextMeshProUGUI"
+          }
+        }
+      ],
+      "raw_changed_objects": [
+        "8921417124680141870",
+        "7156705976837377070",
+        "4930917133465390126",
+        "6165555972432104494",
+        "4658435501768281134"
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/PinnedTasks/HomePinnedTasks.prefab",
+      "sha256": "e5c1af2f0bd592e7a17be573b4e05256a7ebcd068cc01e42a8e556c67905bac9",
+      "meta_sha256": "a66fc4f76398dc7269997bf83fb696315583cf9b4ca8a84a3fdc8fd33a44dcc4",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_main.bundle",
+        "bundle_hash": "c0c008fff237b5ee659d9cd6a193e208",
+        "path_id": "4794764509072821294",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/c0c008fff237b5ee659d9cd6a193e208.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 278422,
+        "bundle_sha256": "c7aaed91dfd30a4ea14d58603206792377184981a57b77511ebed086fe87e3e5"
+      },
+      "native_root": "cab-d7435d57fb7db8da4142a826a5c4727c:4794764509072821294",
+      "historical_record": {
+        "receipt": "assets/reference/home-task-ui-native-source-manifest.json",
+        "pointer": "/installed_output_sha256/unity~1Assets~1Official~1Home~1UI~1PinnedTasks~1HomePinnedTasks.prefab",
+        "manifest": "884_156692",
+        "sha256": "e5c1af2f0bd592e7a17be573b4e05256a7ebcd068cc01e42a8e556c67905bac9",
+        "meta_sha256": null
+      },
+      "historical_owner": {
+        "bundle": "defaultpackage_assets_prefabs_ui_main.bundle",
+        "bundle_hash": "c4df72c37795db5f9200e82d45ea5b4d",
+        "path_id": "6413929700635151406",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/c4df72c37795db5f9200e82d45ea5b4d.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 276563,
+        "bundle_sha256": "bd76163b05d1d74f1739405ca4564dcf133d72f95785cfb52778e706c0b249e7"
+      },
+      "historical_bundle": {
+        "sha256": "bd76163b05d1d74f1739405ca4564dcf133d72f95785cfb52778e706c0b249e7",
+        "size": 276563
+      },
+      "historical_external": [
+        "archive:/CAB-526ee235adb487199248718bd5d737cc/CAB-526ee235adb487199248718bd5d737cc",
+        "archive:/CAB-cfebe2ffdbf3d486feaaecee723f2954/CAB-cfebe2ffdbf3d486feaaecee723f2954",
+        "archive:/CAB-2e8011d07f53647f66aa968380d87f5f/CAB-2e8011d07f53647f66aa968380d87f5f",
+        "archive:/CAB-4e4d07c025b4946bc015415b94d99057/CAB-4e4d07c025b4946bc015415b94d99057",
+        "archive:/CAB-8d7407b904a4fdb9062d5d0a055298eb/CAB-8d7407b904a4fdb9062d5d0a055298eb",
+        "archive:/CAB-1ca49063e180642cb204b29cbf16dcb0/CAB-1ca49063e180642cb204b29cbf16dcb0",
+        "archive:/CAB-ab1aa06a606a0798a200c2c20ebb31bf/CAB-ab1aa06a606a0798a200c2c20ebb31bf",
+        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
+        "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
+        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
+        "archive:/CAB-f68963a08ea97f99680eeb1fd99871a7/CAB-f68963a08ea97f99680eeb1fd99871a7",
+        "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
+        "archive:/CAB-7d4e1738fd2c38d4c62db598c87053fd/CAB-7d4e1738fd2c38d4c62db598c87053fd",
+        "archive:/CAB-7fa3e4d733d06b0df9889be9fe60604a/CAB-7fa3e4d733d06b0df9889be9fe60604a",
+        "archive:/CAB-7af410e92aee661255c0d5e4b673d172/CAB-7af410e92aee661255c0d5e4b673d172",
+        "archive:/CAB-9adaa81f48473efc2deba2fe107929c3/CAB-9adaa81f48473efc2deba2fe107929c3",
+        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
+        "archive:/CAB-f5ac5b97ac1a970de5d7f5244ba4cf34/CAB-f5ac5b97ac1a970de5d7f5244ba4cf34",
+        "archive:/CAB-4c5080f26aff757e99bd37f87c67f6f6/CAB-4c5080f26aff757e99bd37f87c67f6f6",
+        "archive:/CAB-e68cb7ebdee8f28d1b622e6c24a687db/CAB-e68cb7ebdee8f28d1b622e6c24a687db",
+        "archive:/CAB-a5793799a60a3d47ab715c21c5c50156/CAB-a5793799a60a3d47ab715c21c5c50156",
+        "archive:/CAB-fae735c2ceb3404cfd774705eaa8361e/CAB-fae735c2ceb3404cfd774705eaa8361e",
+        "archive:/CAB-b8fd6e0b9ea4e5c94226168dfe95060c/CAB-b8fd6e0b9ea4e5c94226168dfe95060c",
+        "archive:/CAB-52f2437543a0f8f2ea25ed78ee24ff3f/CAB-52f2437543a0f8f2ea25ed78ee24ff3f",
+        "archive:/CAB-115f5f8a04f05bd94dd9ef194cba04d3/CAB-115f5f8a04f05bd94dd9ef194cba04d3",
+        "archive:/CAB-69ac7f58472e172053058c235481f311/CAB-69ac7f58472e172053058c235481f311",
+        "archive:/CAB-60cef8f6e9fe6fd38ae6e3b0901dad67/CAB-60cef8f6e9fe6fd38ae6e3b0901dad67",
+        "archive:/CAB-aea353584f0497ade2148105c63849b5/CAB-aea353584f0497ade2148105c63849b5",
+        "archive:/CAB-a2c4f09f99260a07c59f45c168545083/CAB-a2c4f09f99260a07c59f45c168545083",
+        "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+        "archive:/CAB-df2aeaaf7d1990adb45e7207b2a8e825/CAB-df2aeaaf7d1990adb45e7207b2a8e825",
+        "archive:/CAB-ef8db37253a4e68a5ca220d7afdfba89/CAB-ef8db37253a4e68a5ca220d7afdfba89",
+        "archive:/CAB-56deab17f1ded7ecb0b3af57751ee994/CAB-56deab17f1ded7ecb0b3af57751ee994",
+        "archive:/CAB-5c3671ad8926e78e90fc1457d5e09229/CAB-5c3671ad8926e78e90fc1457d5e09229",
+        "archive:/CAB-f5d69289fb5710cc1fb3720c57ca4a53/CAB-f5d69289fb5710cc1fb3720c57ca4a53",
+        "archive:/CAB-0e839cfcaa1bb6f4eb7b3eb71d8ceffc/CAB-0e839cfcaa1bb6f4eb7b3eb71d8ceffc",
+        "archive:/CAB-8daefd89f09404f5a7f6cd5355df5718/CAB-8daefd89f09404f5a7f6cd5355df5718",
+        "archive:/CAB-da39c0c9304a9616c6f877e522010371/CAB-da39c0c9304a9616c6f877e522010371",
+        "archive:/CAB-c1ed94144d2c341d1e1e1f8f2b84f6d4/CAB-c1ed94144d2c341d1e1e1f8f2b84f6d4",
+        "archive:/CAB-2ddda210f2b38736a72bc6340bd987a8/CAB-2ddda210f2b38736a72bc6340bd987a8",
+        "archive:/CAB-db5de8dcaa0ee99c51e2f0b107134c0e/CAB-db5de8dcaa0ee99c51e2f0b107134c0e",
+        "archive:/CAB-f3ab840671e7be3cf9b7a02419f215d3/CAB-f3ab840671e7be3cf9b7a02419f215d3",
+        "archive:/CAB-31f3b9cd76e5df7e07828182c64b3aa3/CAB-31f3b9cd76e5df7e07828182c64b3aa3",
+        "archive:/CAB-ae2d5c3f68ce955e06f5f85d19eb6498/CAB-ae2d5c3f68ce955e06f5f85d19eb6498",
+        "archive:/CAB-f9dd096a6fbd5dd2d8c960a4ff763d73/CAB-f9dd096a6fbd5dd2d8c960a4ff763d73",
+        "archive:/CAB-a27db8b955802d7d7390ccbcff32da8c/CAB-a27db8b955802d7d7390ccbcff32da8c",
+        "archive:/CAB-b9b195732642a82fc1018772a9405415/CAB-b9b195732642a82fc1018772a9405415",
+        "archive:/CAB-42a14b0b6c33aaea5ab90bda9d132eab/CAB-42a14b0b6c33aaea5ab90bda9d132eab",
+        "archive:/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4",
+        "archive:/CAB-9dc472c663989556f2bfef39e5c143a9/CAB-9dc472c663989556f2bfef39e5c143a9",
+        "archive:/CAB-7f2ea1078dc296e2901fe730d848119a/CAB-7f2ea1078dc296e2901fe730d848119a",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-f4e70d5d249a8a1fb841ae9dd878a1e7/CAB-f4e70d5d249a8a1fb841ae9dd878a1e7",
+        "archive:/CAB-012dfe043d1ed2a024aa3aaceb31e8e8/CAB-012dfe043d1ed2a024aa3aaceb31e8e8",
+        "archive:/CAB-033a05e8835cd9106ad2a1bb97c94fa9/CAB-033a05e8835cd9106ad2a1bb97c94fa9",
+        "archive:/CAB-0d27206e5c5abe452069c5359c965983/CAB-0d27206e5c5abe452069c5359c965983",
+        "archive:/CAB-1381c8f02572395625107831364c9df2/CAB-1381c8f02572395625107831364c9df2",
+        "archive:/CAB-170bcc3fb8ae495b97450808be2854d4/CAB-170bcc3fb8ae495b97450808be2854d4",
+        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
+        "archive:/CAB-28ab96f4ace3ae4850b84f8e25b35e6f/CAB-28ab96f4ace3ae4850b84f8e25b35e6f",
+        "archive:/CAB-3b85065bb3e5f09017a98fedbe937cf2/CAB-3b85065bb3e5f09017a98fedbe937cf2",
+        "archive:/CAB-484301618baa2cb6358db013df68ab2c/CAB-484301618baa2cb6358db013df68ab2c",
+        "archive:/CAB-53d62a72450c1115b075978010d4adbe/CAB-53d62a72450c1115b075978010d4adbe",
+        "archive:/CAB-5507fb7ef17be32ba3efff4ebfc322c0/CAB-5507fb7ef17be32ba3efff4ebfc322c0",
+        "archive:/CAB-67cd32ce118c7b4c36114addfe598bb2/CAB-67cd32ce118c7b4c36114addfe598bb2",
+        "archive:/CAB-7128316645868f82eb90aea82b27f79b/CAB-7128316645868f82eb90aea82b27f79b",
+        "archive:/CAB-7a79619a603a89282a0b8f225d782b32/CAB-7a79619a603a89282a0b8f225d782b32",
+        "archive:/CAB-85a055abe5a54f98b175d195c96a60a3/CAB-85a055abe5a54f98b175d195c96a60a3",
+        "archive:/CAB-a9645ebdaa9236e02b520023d45ce786/CAB-a9645ebdaa9236e02b520023d45ce786",
+        "archive:/CAB-b3d4c273c014f70d0733efbc64a8d4be/CAB-b3d4c273c014f70d0733efbc64a8d4be",
+        "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc",
+        "archive:/CAB-b87bc926f26e2fa12718da129cd5d063/CAB-b87bc926f26e2fa12718da129cd5d063",
+        "archive:/CAB-cafb691b2b00dcb8909714797fcb6795/CAB-cafb691b2b00dcb8909714797fcb6795",
+        "archive:/CAB-d2ce599107d52c472324af23a58415e9/CAB-d2ce599107d52c472324af23a58415e9",
+        "archive:/CAB-e7f9beabec2f42c12744d3d750a28005/CAB-e7f9beabec2f42c12744d3d750a28005",
+        "archive:/CAB-e9abbe19ed065da1fc288a30da11e51d/CAB-e9abbe19ed065da1fc288a30da11e51d",
+        "archive:/CAB-fbe81314e31fb98c1f86da870a11ff3c/CAB-fbe81314e31fb98c1f86da870a11ff3c"
+      ],
+      "current_external": [
+        "archive:/CAB-526ee235adb487199248718bd5d737cc/CAB-526ee235adb487199248718bd5d737cc",
+        "archive:/CAB-cfebe2ffdbf3d486feaaecee723f2954/CAB-cfebe2ffdbf3d486feaaecee723f2954",
+        "archive:/CAB-2e8011d07f53647f66aa968380d87f5f/CAB-2e8011d07f53647f66aa968380d87f5f",
+        "archive:/CAB-4e4d07c025b4946bc015415b94d99057/CAB-4e4d07c025b4946bc015415b94d99057",
+        "archive:/CAB-8d7407b904a4fdb9062d5d0a055298eb/CAB-8d7407b904a4fdb9062d5d0a055298eb",
+        "archive:/CAB-1ca49063e180642cb204b29cbf16dcb0/CAB-1ca49063e180642cb204b29cbf16dcb0",
+        "archive:/CAB-ab1aa06a606a0798a200c2c20ebb31bf/CAB-ab1aa06a606a0798a200c2c20ebb31bf",
+        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
+        "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
+        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
+        "archive:/CAB-f68963a08ea97f99680eeb1fd99871a7/CAB-f68963a08ea97f99680eeb1fd99871a7",
+        "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
+        "archive:/CAB-7d4e1738fd2c38d4c62db598c87053fd/CAB-7d4e1738fd2c38d4c62db598c87053fd",
+        "archive:/CAB-7fa3e4d733d06b0df9889be9fe60604a/CAB-7fa3e4d733d06b0df9889be9fe60604a",
+        "archive:/CAB-7af410e92aee661255c0d5e4b673d172/CAB-7af410e92aee661255c0d5e4b673d172",
+        "archive:/CAB-9adaa81f48473efc2deba2fe107929c3/CAB-9adaa81f48473efc2deba2fe107929c3",
+        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
+        "archive:/CAB-f5ac5b97ac1a970de5d7f5244ba4cf34/CAB-f5ac5b97ac1a970de5d7f5244ba4cf34",
+        "archive:/CAB-bfe4e12150641661758764a8dcbad09d/CAB-bfe4e12150641661758764a8dcbad09d",
+        "archive:/CAB-e68cb7ebdee8f28d1b622e6c24a687db/CAB-e68cb7ebdee8f28d1b622e6c24a687db",
+        "archive:/CAB-a5793799a60a3d47ab715c21c5c50156/CAB-a5793799a60a3d47ab715c21c5c50156",
+        "archive:/CAB-fae735c2ceb3404cfd774705eaa8361e/CAB-fae735c2ceb3404cfd774705eaa8361e",
+        "archive:/CAB-b8fd6e0b9ea4e5c94226168dfe95060c/CAB-b8fd6e0b9ea4e5c94226168dfe95060c",
+        "archive:/CAB-52f2437543a0f8f2ea25ed78ee24ff3f/CAB-52f2437543a0f8f2ea25ed78ee24ff3f",
+        "archive:/CAB-115f5f8a04f05bd94dd9ef194cba04d3/CAB-115f5f8a04f05bd94dd9ef194cba04d3",
+        "archive:/CAB-69ac7f58472e172053058c235481f311/CAB-69ac7f58472e172053058c235481f311",
+        "archive:/CAB-60cef8f6e9fe6fd38ae6e3b0901dad67/CAB-60cef8f6e9fe6fd38ae6e3b0901dad67",
+        "archive:/CAB-bde002cfba025b192f22c27a4932de9a/CAB-bde002cfba025b192f22c27a4932de9a",
+        "archive:/CAB-a2c4f09f99260a07c59f45c168545083/CAB-a2c4f09f99260a07c59f45c168545083",
+        "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+        "archive:/CAB-df2aeaaf7d1990adb45e7207b2a8e825/CAB-df2aeaaf7d1990adb45e7207b2a8e825",
+        "archive:/CAB-ef8db37253a4e68a5ca220d7afdfba89/CAB-ef8db37253a4e68a5ca220d7afdfba89",
+        "archive:/CAB-56deab17f1ded7ecb0b3af57751ee994/CAB-56deab17f1ded7ecb0b3af57751ee994",
+        "archive:/CAB-5c3671ad8926e78e90fc1457d5e09229/CAB-5c3671ad8926e78e90fc1457d5e09229",
+        "archive:/CAB-f5d69289fb5710cc1fb3720c57ca4a53/CAB-f5d69289fb5710cc1fb3720c57ca4a53",
+        "archive:/CAB-0e839cfcaa1bb6f4eb7b3eb71d8ceffc/CAB-0e839cfcaa1bb6f4eb7b3eb71d8ceffc",
+        "archive:/CAB-8daefd89f09404f5a7f6cd5355df5718/CAB-8daefd89f09404f5a7f6cd5355df5718",
+        "archive:/CAB-da39c0c9304a9616c6f877e522010371/CAB-da39c0c9304a9616c6f877e522010371",
+        "archive:/CAB-c1ed94144d2c341d1e1e1f8f2b84f6d4/CAB-c1ed94144d2c341d1e1e1f8f2b84f6d4",
+        "archive:/CAB-2ddda210f2b38736a72bc6340bd987a8/CAB-2ddda210f2b38736a72bc6340bd987a8",
+        "archive:/CAB-db5de8dcaa0ee99c51e2f0b107134c0e/CAB-db5de8dcaa0ee99c51e2f0b107134c0e",
+        "archive:/CAB-f3ab840671e7be3cf9b7a02419f215d3/CAB-f3ab840671e7be3cf9b7a02419f215d3",
+        "archive:/CAB-31f3b9cd76e5df7e07828182c64b3aa3/CAB-31f3b9cd76e5df7e07828182c64b3aa3",
+        "archive:/CAB-ae2d5c3f68ce955e06f5f85d19eb6498/CAB-ae2d5c3f68ce955e06f5f85d19eb6498",
+        "archive:/CAB-f9dd096a6fbd5dd2d8c960a4ff763d73/CAB-f9dd096a6fbd5dd2d8c960a4ff763d73",
+        "archive:/CAB-a27db8b955802d7d7390ccbcff32da8c/CAB-a27db8b955802d7d7390ccbcff32da8c",
+        "archive:/CAB-f1e6985da900706f2fd708db42f2af2a/CAB-f1e6985da900706f2fd708db42f2af2a",
+        "archive:/CAB-b9b195732642a82fc1018772a9405415/CAB-b9b195732642a82fc1018772a9405415",
+        "archive:/CAB-42a14b0b6c33aaea5ab90bda9d132eab/CAB-42a14b0b6c33aaea5ab90bda9d132eab",
+        "archive:/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4",
+        "archive:/CAB-9dc472c663989556f2bfef39e5c143a9/CAB-9dc472c663989556f2bfef39e5c143a9",
+        "archive:/CAB-7f2ea1078dc296e2901fe730d848119a/CAB-7f2ea1078dc296e2901fe730d848119a",
+        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+        "archive:/CAB-f4e70d5d249a8a1fb841ae9dd878a1e7/CAB-f4e70d5d249a8a1fb841ae9dd878a1e7",
+        "archive:/CAB-012dfe043d1ed2a024aa3aaceb31e8e8/CAB-012dfe043d1ed2a024aa3aaceb31e8e8",
+        "archive:/CAB-033a05e8835cd9106ad2a1bb97c94fa9/CAB-033a05e8835cd9106ad2a1bb97c94fa9",
+        "archive:/CAB-0d27206e5c5abe452069c5359c965983/CAB-0d27206e5c5abe452069c5359c965983",
+        "archive:/CAB-1381c8f02572395625107831364c9df2/CAB-1381c8f02572395625107831364c9df2",
+        "archive:/CAB-170bcc3fb8ae495b97450808be2854d4/CAB-170bcc3fb8ae495b97450808be2854d4",
+        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
+        "archive:/CAB-28ab96f4ace3ae4850b84f8e25b35e6f/CAB-28ab96f4ace3ae4850b84f8e25b35e6f",
+        "archive:/CAB-3b85065bb3e5f09017a98fedbe937cf2/CAB-3b85065bb3e5f09017a98fedbe937cf2",
+        "archive:/CAB-484301618baa2cb6358db013df68ab2c/CAB-484301618baa2cb6358db013df68ab2c",
+        "archive:/CAB-53d62a72450c1115b075978010d4adbe/CAB-53d62a72450c1115b075978010d4adbe",
+        "archive:/CAB-5507fb7ef17be32ba3efff4ebfc322c0/CAB-5507fb7ef17be32ba3efff4ebfc322c0",
+        "archive:/CAB-677aa424ece417453e2d07124ff0d1f7/CAB-677aa424ece417453e2d07124ff0d1f7",
+        "archive:/CAB-67cd32ce118c7b4c36114addfe598bb2/CAB-67cd32ce118c7b4c36114addfe598bb2",
+        "archive:/CAB-7128316645868f82eb90aea82b27f79b/CAB-7128316645868f82eb90aea82b27f79b",
+        "archive:/CAB-7a79619a603a89282a0b8f225d782b32/CAB-7a79619a603a89282a0b8f225d782b32",
+        "archive:/CAB-85a055abe5a54f98b175d195c96a60a3/CAB-85a055abe5a54f98b175d195c96a60a3",
+        "archive:/CAB-a9645ebdaa9236e02b520023d45ce786/CAB-a9645ebdaa9236e02b520023d45ce786",
+        "archive:/CAB-b3d4c273c014f70d0733efbc64a8d4be/CAB-b3d4c273c014f70d0733efbc64a8d4be",
+        "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc",
+        "archive:/CAB-b87bc926f26e2fa12718da129cd5d063/CAB-b87bc926f26e2fa12718da129cd5d063",
+        "archive:/CAB-cafb691b2b00dcb8909714797fcb6795/CAB-cafb691b2b00dcb8909714797fcb6795",
+        "archive:/CAB-d2ce599107d52c472324af23a58415e9/CAB-d2ce599107d52c472324af23a58415e9",
+        "archive:/CAB-e9abbe19ed065da1fc288a30da11e51d/CAB-e9abbe19ed065da1fc288a30da11e51d",
+        "archive:/CAB-fbe81314e31fb98c1f86da870a11ff3c/CAB-fbe81314e31fb98c1f86da870a11ff3c"
+      ],
+      "native_objects": [
+        {
+          "path_id": "-3187251094710023122",
+          "type": "Canvas",
+          "old_sha256": {
+            "type": "Canvas",
+            "sha256": "896c604eb170a5c2c7f93ce9c710e6f3430c9d00aa27439720354687ede055f3"
+          },
+          "sha256": {
+            "type": "Canvas",
+            "sha256": "896c604eb170a5c2c7f93ce9c710e6f3430c9d00aa27439720354687ede055f3"
+          },
+          "canonical_fields_sha256": "2240cf0e0554fc35f99dfe24fad20631e28a00678600c2b7bd20f0b8c0565e2c",
+          "script": null
+        },
+        {
+          "path_id": "-4198305421372060626",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "f53237646656392501e4ca0fc32101be6e85beb613fcaaca42eb8de1525ffb40"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "f53237646656392501e4ca0fc32101be6e85beb613fcaaca42eb8de1525ffb40"
+          },
+          "canonical_fields_sha256": "dc6babe956c3a62b26d36a6a30b6f25da53d2fe78816120db563ad9a432171af",
+          "script": null
+        },
+        {
+          "path_id": "-6554486169238008786",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "55a36e21cff44fa416b14288fcc6ed2089ad1bec31cfc824621b828f0ecd78e9"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "55a36e21cff44fa416b14288fcc6ed2089ad1bec31cfc824621b828f0ecd78e9"
+          },
+          "canonical_fields_sha256": "21454718a1f8c791fa7d84b27813a45e9ff5812c2d5bc6c6a44f990446c90203",
+          "script": {
+            "assembly": "Framework",
+            "name": "PreviewTool"
+          }
+        },
+        {
+          "path_id": "-7137887255124276178",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "964fabb3718cc7a6be22eb688ff9186d2bf7e802a8314764e979cd4f87caed28"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "964fabb3718cc7a6be22eb688ff9186d2bf7e802a8314764e979cd4f87caed28"
+          },
+          "canonical_fields_sha256": "5699885c686c047cf06a8239b50d1911dba14a5debae34c8f7da310a193e2981",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.VerticalLayoutGroup"
+          }
+        },
+        {
+          "path_id": "-8650672402618086354",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "c24ce9d2c1d7f3b26f3d690e6a2d55ea17379503f4c43384aaf8a498e025d8db"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "c24ce9d2c1d7f3b26f3d690e6a2d55ea17379503f4c43384aaf8a498e025d8db"
+          },
+          "canonical_fields_sha256": "6f3dda87ac41ebf96870d1e43e43c5d9ed520db4d10ca2d5767d6cb2edd5b1eb",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.GraphicRaycaster"
+          }
+        },
+        {
+          "path_id": "2606142466563410990",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "c64aeaa0ea9f26356b82e6a985d83d987d16847c533b560497a41feac9afba22"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "c64aeaa0ea9f26356b82e6a985d83d987d16847c533b560497a41feac9afba22"
+          },
+          "canonical_fields_sha256": "9249771304f5ef1b2fec021102c48b5a5fefc4f7d4bb62051f420baae9e2dc7a",
+          "script": {
+            "assembly": "UnityEngine.UI",
+            "name": "UnityEngine.UI.VerticalLayoutGroup"
+          }
+        },
+        {
+          "path_id": "3434773872294005806",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "651251ebe88c1af7d3ecbc9fd683ca40d478724b8743c8bc4510190c205d6d42"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "651251ebe88c1af7d3ecbc9fd683ca40d478724b8743c8bc4510190c205d6d42"
+          },
+          "canonical_fields_sha256": "a6f5ea7e7c1c72ecc9cba498777ec2918d19fa8ed56caa02ce9cc064096082c4",
+          "script": null
+        },
+        {
+          "path_id": "4794764509072821294",
+          "type": "GameObject",
+          "old_sha256": {
+            "type": "GameObject",
+            "sha256": "45b50243d4430a41fdbccb0e1d5fbcec41681f5136e2634516b3edc0a91e2a5c"
+          },
+          "sha256": {
+            "type": "GameObject",
+            "sha256": "45b50243d4430a41fdbccb0e1d5fbcec41681f5136e2634516b3edc0a91e2a5c"
+          },
+          "canonical_fields_sha256": "e932d1dd59f0d58b38b67ccac210f5a5047cf01eca2bc441afd9ab68ad622a54",
+          "script": null
+        },
+        {
+          "path_id": "650935812272524334",
+          "type": "MonoBehaviour",
+          "old_sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "4bc9a41eac82a81e878b714ee0a16dc733fa783cce5a1fb97cf833c189539bac"
+          },
+          "sha256": {
+            "type": "MonoBehaviour",
+            "sha256": "035dbb96366728a4da249ed8775943a596cb8e2ce8ecbfb1ba64ec37b74d85a0"
+          },
+          "canonical_fields_sha256": "2562bf8b17cda42549a8757ccf42414f5a5f280911bf5bc6f4f7990d30ea6f92",
+          "script": {
+            "assembly": "Assembly-CSharp",
+            "name": "PinnedTaskPanel"
+          }
+        },
+        {
+          "path_id": "8645357442503248942",
+          "type": "RectTransform",
+          "old_sha256": {
+            "type": "RectTransform",
+            "sha256": "d4f4328c78f6af47ddc4cecaadb90f4d1e628701086d4fbc82d145a505aa0a1e"
+          },
+          "sha256": {
+            "type": "RectTransform",
+            "sha256": "d4f4328c78f6af47ddc4cecaadb90f4d1e628701086d4fbc82d145a505aa0a1e"
+          },
+          "canonical_fields_sha256": "743102806a31731aca0e540bc8207c3de9fc38d3db076c969638f2680270d1e1",
+          "script": null
+        }
+      ],
+      "raw_changed_objects": [
+        "650935812272524334"
+      ]
+    }
+  ],
+  "format_changed": false,
+  "component_schemas": {
+    "UnityEngine.UI:UnityEngine.UI.ContentSizeFitter": [
+      {
+        "level": 0,
+        "type": "ContentSizeFitter",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_HorizontalFit",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_VerticalFit",
+        "flags": 0
+      }
+    ],
+    "Framework.FirstPass.Runtime:MultiLanguageText": [
+      {
+        "level": 0,
+        "type": "MultiLanguageText",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "myKey",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:CountRedDotImage": [
+      {
+        "level": 0,
+        "type": "CountRedDotImage",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$MultiLanguageText>",
+        "name": "mCountLanguage",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Unity.TextMeshPro:TMPro.TextMeshProUGUI": [
+      {
+        "level": 0,
+        "type": "TextMeshProUGUI",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Material>",
+        "name": "m_Material",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "m_Color",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_RaycastTarget",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "Vector4",
+        "name": "m_RaycastPadding",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "z",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "w",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Maskable",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "CullStateChangedEvent",
+        "name": "m_OnCullStateChanged",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "PersistentCallGroup",
+        "name": "m_PersistentCalls",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "vector",
+        "name": "m_Calls",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "PersistentCall",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "PPtr<$Object>",
+        "name": "m_Target",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "m_TargetAssemblyTypeName",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "m_MethodName",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_Mode",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "ArgumentCache",
+        "name": "m_Arguments",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "PPtr<$Object>",
+        "name": "m_ObjectArgument",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "string",
+        "name": "m_ObjectArgumentAssemblyTypeName",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 9,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "m_IntArgument",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "float",
+        "name": "m_FloatArgument",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "string",
+        "name": "m_StringArgument",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 9,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "UInt8",
+        "name": "m_BoolArgument",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_CallState",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_text",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_isRightToLeft",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$TMP_FontAsset>",
+        "name": "m_fontAsset",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Material>",
+        "name": "m_sharedMaterial",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "m_fontSharedMaterials",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$Material>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Material>",
+        "name": "m_fontMaterial",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "m_fontMaterials",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$Material>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color32",
+        "name": "m_fontColor32",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "unsigned int",
+        "name": "rgba",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "m_fontColor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_enableVertexGradient",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_colorMode",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "VertexGradient",
+        "name": "m_fontColorGradient",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Color",
+        "name": "topLeft",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Color",
+        "name": "topRight",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Color",
+        "name": "bottomLeft",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Color",
+        "name": "bottomRight",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$TMP_ColorGradient>",
+        "name": "m_fontColorGradientPreset",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$TMP_SpriteAsset>",
+        "name": "m_spriteAsset",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_tintAllSprites",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$TMP_StyleSheet>",
+        "name": "m_StyleSheet",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_TextStyleHashCode",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_overrideHtmlColors",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "Color32",
+        "name": "m_faceColor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "unsigned int",
+        "name": "rgba",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_fontSize",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_fontSizeBase",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_fontWeight",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_enableAutoSizing",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_fontSizeMin",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_fontSizeMax",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_fontStyle",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_HorizontalAlignment",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_VerticalAlignment",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_textAlignment",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_characterSpacing",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_wordSpacing",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_lineSpacing",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_lineSpacingMax",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_paragraphSpacing",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_charWidthMaxAdj",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_enableWordWrapping",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_wordWrappingRatios",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_overflowMode",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$TMP_Text>",
+        "name": "m_linkedTextComponent",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$TMP_Text>",
+        "name": "parentLinkedComponent",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_enableKerning",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_enableExtraPadding",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "checkPaddingRequired",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_isRichText",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_parseCtrlCharacters",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_isOrthographic",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_isCullingEnabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_horizontalMapping",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_verticalMapping",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_uvLineOffset",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_geometrySortingOrder",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_IsTextObjectScaleStatic",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_VertexBufferAutoSizeReduction",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_useMaxVisibleDescender",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_pageToDisplay",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Vector4",
+        "name": "m_margin",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "z",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "w",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_isUsingLegacyAnimationComponent",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_isVolumetricText",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_hasFontAssetChanged",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Material>",
+        "name": "m_baseMaterial",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Vector4",
+        "name": "m_maskOffset",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "z",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "w",
+        "flags": 0
+      }
+    ],
+    "UnityEngine.UI:UnityEngine.UI.LayoutElement": [
+      {
+        "level": 0,
+        "type": "LayoutElement",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_IgnoreLayout",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_MinWidth",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_MinHeight",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_PreferredWidth",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_PreferredHeight",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_FlexibleWidth",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_FlexibleHeight",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_LayoutPriority",
+        "flags": 0
+      }
+    ],
+    "UnityEngine.UI:UnityEngine.UI.Image": [
+      {
+        "level": 0,
+        "type": "Image",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Material>",
+        "name": "m_Material",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "m_Color",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_RaycastTarget",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "Vector4",
+        "name": "m_RaycastPadding",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "z",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "w",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Maskable",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "CullStateChangedEvent",
+        "name": "m_OnCullStateChanged",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "PersistentCallGroup",
+        "name": "m_PersistentCalls",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "vector",
+        "name": "m_Calls",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "PersistentCall",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "PPtr<$Object>",
+        "name": "m_Target",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "m_TargetAssemblyTypeName",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "m_MethodName",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_Mode",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "ArgumentCache",
+        "name": "m_Arguments",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "PPtr<$Object>",
+        "name": "m_ObjectArgument",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "string",
+        "name": "m_ObjectArgumentAssemblyTypeName",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 9,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "m_IntArgument",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "float",
+        "name": "m_FloatArgument",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "string",
+        "name": "m_StringArgument",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 9,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "UInt8",
+        "name": "m_BoolArgument",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_CallState",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Sprite>",
+        "name": "m_Sprite",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_Type",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_PreserveAspect",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_FillCenter",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_FillMethod",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_FillAmount",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_FillClockwise",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_FillOrigin",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_UseSpriteMesh",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_PixelsPerUnitMultiplier",
+        "flags": 0
+      }
+    ],
+    "Framework.FirstPass.Runtime:ButtonSound": [
+      {
+        "level": 0,
+        "type": "ButtonSound",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "Event",
+        "name": "ClickEvent",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "idInternal",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "valueGuidInternal",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "UInt8",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "PPtr<$WwiseEventReference>",
+        "name": "WwiseObjectReference",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:TipDotObject": [
+      {
+        "level": 0,
+        "type": "TipDotObject",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Image>",
+        "name": "mTipDotImage",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SpriteRenderer>",
+        "name": "mTipDotSprite",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "UnityEngine.UI:UnityEngine.UI.Mask": [
+      {
+        "level": 0,
+        "type": "Mask",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_ShowMaskGraphic",
+        "flags": 16384
+      }
+    ],
+    "UnityEngine.UI:UnityEngine.UI.HorizontalLayoutGroup": [
+      {
+        "level": 0,
+        "type": "HorizontalLayoutGroup",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "RectOffset",
+        "name": "m_Padding",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_Left",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_Right",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_Top",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_Bottom",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_ChildAlignment",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_Spacing",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_ChildForceExpandWidth",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_ChildForceExpandHeight",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_ChildControlWidth",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_ChildControlHeight",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_ChildScaleWidth",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_ChildScaleHeight",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_ReverseArrangement",
+        "flags": 16384
+      }
+    ],
+    "UnityEngine.UI:UnityEngine.UI.Button": [
+      {
+        "level": 0,
+        "type": "Button",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "Navigation",
+        "name": "m_Navigation",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_Mode",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "UInt8",
+        "name": "m_WrapAround",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "PPtr<$Selectable>",
+        "name": "m_SelectOnUp",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "PPtr<$Selectable>",
+        "name": "m_SelectOnDown",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "PPtr<$Selectable>",
+        "name": "m_SelectOnLeft",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "PPtr<$Selectable>",
+        "name": "m_SelectOnRight",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_Transition",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "ColorBlock",
+        "name": "m_Colors",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Color",
+        "name": "m_NormalColor",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Color",
+        "name": "m_HighlightedColor",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Color",
+        "name": "m_PressedColor",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Color",
+        "name": "m_SelectedColor",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Color",
+        "name": "m_DisabledColor",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "m_ColorMultiplier",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "m_FadeDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "SpriteState",
+        "name": "m_SpriteState",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "PPtr<$Sprite>",
+        "name": "m_HighlightedSprite",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "PPtr<$Sprite>",
+        "name": "m_PressedSprite",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "PPtr<$Sprite>",
+        "name": "m_SelectedSprite",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "PPtr<$Sprite>",
+        "name": "m_DisabledSprite",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "AnimationTriggers",
+        "name": "m_AnimationTriggers",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "m_NormalTrigger",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "m_HighlightedTrigger",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "m_PressedTrigger",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "m_SelectedTrigger",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "m_DisabledTrigger",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Interactable",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Graphic>",
+        "name": "m_TargetGraphic",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "ButtonClickedEvent",
+        "name": "m_OnClick",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "PersistentCallGroup",
+        "name": "m_PersistentCalls",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "vector",
+        "name": "m_Calls",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "PersistentCall",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "PPtr<$Object>",
+        "name": "m_Target",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "m_TargetAssemblyTypeName",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "m_MethodName",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_Mode",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "ArgumentCache",
+        "name": "m_Arguments",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "PPtr<$Object>",
+        "name": "m_ObjectArgument",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "string",
+        "name": "m_ObjectArgumentAssemblyTypeName",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 9,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "m_IntArgument",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "float",
+        "name": "m_FloatArgument",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "string",
+        "name": "m_StringArgument",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 9,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "UInt8",
+        "name": "m_BoolArgument",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_CallState",
+        "flags": 0
+      }
+    ],
+    "Framework.FirstPass.Runtime:NoDrawingRayCast": [
+      {
+        "level": 0,
+        "type": "NoDrawingRayCast",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Material>",
+        "name": "m_Material",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "m_Color",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_RaycastTarget",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "Vector4",
+        "name": "m_RaycastPadding",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "z",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "w",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:MaintainGlobalScaleUI": [
+      {
+        "level": 0,
+        "type": "MaintainGlobalScaleUI",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "Vector3",
+        "name": "mFixedGlobalScale",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "z",
+        "flags": 0
+      }
+    ],
+    "Unity.TextMeshPro:TMPro.TMPEffect": [
+      {
+        "level": 0,
+        "type": "TMPEffect",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "dilate",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "linearDodge",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "useVertexColor",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "RealtimeUpdate",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "outline",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "outlineColor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "outlineWidth",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "outline2",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "outlineColor2",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "outlineWidth2",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "underlay",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "underlayColor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "shadowAngle",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "shadowDis",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "shadowBlur",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "glow",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "glowColor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "glowOffset",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "glowInner",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "glowOuter",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "glowPower",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "gray",
+        "flags": 16384
+      }
+    ],
+    "Assembly-CSharp:LayoutElementClamper": [
+      {
+        "level": 0,
+        "type": "LayoutElementClamper",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mMaxPreferredWidth",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mMaxPreferredHeight",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:PlayAsYouDownloadEntry": [
+      {
+        "level": 0,
+        "type": "PlayAsYouDownloadEntry",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mRoot",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$LayoutElement>",
+        "name": "mLayoutElement",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$MultiLanguageText>",
+        "name": "mProgress",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mProgressRectTransform",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$RectTransform>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mHeightMin",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mHeightMax",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Button>",
+        "name": "mButton",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mRedDotGo",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$MultiLanguageText>",
+        "name": "mDownloadStateText",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Framework:PreviewTool": [
+      {
+        "level": 0,
+        "type": "PreviewTool",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      }
+    ],
+    "UnityEngine.UI:UnityEngine.UI.VerticalLayoutGroup": [
+      {
+        "level": 0,
+        "type": "VerticalLayoutGroup",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "RectOffset",
+        "name": "m_Padding",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_Left",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_Right",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_Top",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_Bottom",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_ChildAlignment",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "m_Spacing",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_ChildForceExpandWidth",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_ChildForceExpandHeight",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_ChildControlWidth",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_ChildControlHeight",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_ChildScaleWidth",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_ChildScaleHeight",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_ReverseArrangement",
+        "flags": 16384
+      }
+    ],
+    "UnityEngine.UI:UnityEngine.UI.GraphicRaycaster": [
+      {
+        "level": 0,
+        "type": "GraphicRaycaster",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_IgnoreReversedGraphics",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "m_BlockingObjects",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "LayerMask",
+        "name": "m_BlockingMask",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "unsigned int",
+        "name": "m_Bits",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:PinnedTaskPanel": [
+      {
+        "level": 0,
+        "type": "PinnedTaskPanel",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Transform>",
+        "name": "myTaskItemSlot",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$TaskListItem>",
+        "name": "myTaskItemTemplate",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ]
+  },
+  "operation": "Only the two existing installed 884 template subtrees are selected. Authenticate original complete bundles and historical installed output hashes; strictly decode every complete object on both sides with the current official field schema. Object sets, fields, IEEE floating-point values and actual canonical PPtr targets all match. Raw differences only reindex references; retain local projection, GUIDs, subtree adapters and loading identity. External payload contents and runtime rules keep independent provenance. No runtime verification or unused resource conversion for identical content and format."
+}

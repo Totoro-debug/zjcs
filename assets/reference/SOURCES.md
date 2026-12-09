@@ -494,3 +494,5 @@
 [既有主城剧情角色组与任务奖励附件](current-home-story-reward-prefab-graphs-source-manifest.json)逐项对应完整历史输入、当前原生对象图及实际引用；对象字节和引用目标一致时保留本地投影、子树父级适配及加载身份。历史输入只用于核对原转换，不切换当前替换来源；[角色组目录](current-home-story-character-catalog-source-manifest.json)和[奖励附件目录](current-home-task-attachment-catalog-source-manifest.json)逐项关联当前预制体与原始资源地址，保留原有配置和加载标识。外部素材及脚本分别维护来源。
 
 [补充的既有界面子树与剧情预制体](current-recovered-subtree-prefabs-source-manifest.json)沿已记录原生根节点或实际安装模板子树核对完整历史输入、当前对象字节和有序引用表，并核对安装层级的对象类型、节点名称及范围。内容一致时保留已有投影、GUID 与节点编号；引用索引使用当前官方字段解析后分别对应新旧外部表，避免按缓存路径推测对象身份。对象图变化、外部素材及运行规则继续分别迁移。
+
+[主城既有下载入口与固定任务槽](current-reindexed-home-subtrees-source-manifest.json)逐个完整解码新旧原生对象，按实际外部表还原引用目标，并保留浮点位级差异的判定。字段、数值及目标一致且仅引用编号重排时，保留现有模板投影、父级适配、GUID 和节点编号；外部载荷及运行规则分别维护来源。
