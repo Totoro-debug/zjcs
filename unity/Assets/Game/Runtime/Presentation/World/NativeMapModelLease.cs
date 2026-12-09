@@ -87,6 +87,13 @@ namespace Zjcs.Presentation.World
         private async UniTask ReleaseBindings()
         {
             await UniTask.NextFrame();
+            // YooAssetTextureLoader is an original shared ScriptableObject. A
+            // successor NPC may still use requests acquired by this binding,
+            // even after this instance's renderers have returned their handles.
+            // Keep that resource endpoint registered until the last actual user
+            // releases it; destruction of one model does not end the shared load.
+            while (Appearance != null && (Appearance.OpenAssetHandles != 0 || Appearance.OpenTextureHandles != 0))
+                await UniTask.NextFrame();
             Appearance?.Dispose();
             materials?.Dispose(); materials = null;
         }

@@ -1,0 +1,30 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/DragGuide.cs": "f48ab40140a99593d01840de1c4a4423d75ca42f7635fb59ab5a4522c8225f42",
+    ".tools/source-packages/current/official-code/client-source/GuideCameraDragPanel.cs": "f60456efd591b0c63d3f7a6188a37d185f4bd4ae56e8fa2d2a5ad65919a02028",
+    ".tools/source-packages/current/official-code/client-source/GuideDragCameraNode.cs": "525ca766aa0ec89b9e4336558d24e91f5f7687368dbed91019191e6b7f7829cd",
+    ".tools/source-packages/current/official-code/client-source/DragGuideNode.cs": "f3c9acd264d8bd6fe1b7613ed03d065dc0d2ab0f4231e6b03b5e347abd577f11",
+    ".tools/source-packages/current/official-code/client-source/UIUtils.cs": "b6a88b20df5a8222afafd086f2ae949a5dc661380901bfed6f92449802f57fcf",
+    ".tools/source-packages/current/official-code/client-source/AppearanceSystem.Runtime/YooAssetTextureLoader.cs": "b0c14f447e124812fc0db4afb7de0d48c0ddaccb5e9f4275d2dbbff277cd7605",
+    ".tools/source-packages/current/official-code/client-source/AppearanceAssetManager.cs": "1a6ab8d07fe0c4cd8026497cf6e8df085e69bfb0cb444e3f3d2f084af1d82fe8",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/StoryMasks/DragGuide.cs": "fd1527789cde35056aedb56f8eaf4d687a166319e4ac824a23abeb707d2226e7",
+    "unity/Assets/Game/Runtime/Official/StoryMasks/DragGuide.cs.meta": "f975ae3dc209e2c0770036a0e832636a1c6f2c8592c6c689470bf53cb2d1f53c",
+    "unity/Assets/Game/Runtime/Official/StoryMasks/GuideCameraDragPanel.cs": "a90e44ff0164bd821327eef2fad3b7e2fe1db7fa18f3e6ecd980ca6d4026ac53",
+    "unity/Assets/Game/Runtime/Official/StoryMasks/GuideCameraDragPanel.cs.meta": "ebbde6fb28b72a534f1d3fcdc8319ff73cbe5e90dc2dd0c4974f018b67517ab7",
+    "unity/Assets/Game/Runtime/Official/StoryMasks/Zjcs.Official.StoryMasks.asmdef": "9b2411244588f71de280508ce1111b815f0accafc8811d07362a7dfa20625bcc",
+    "unity/Assets/Game/Runtime/Presentation/World/StoryCameraDragSession.cs": "d81cb7f5a8b12d4cfbcc300113b902702873fb6237ba938cd8613bfa6a57aa18",
+    "unity/Assets/Game/Runtime/Presentation/World/StoryCameraDragSession.cs.meta": "2969e6dd7f917c6fa96c23a001b90f4db7216c923e72055798ecb14331f5f3db",
+    "unity/Assets/Game/Runtime/Presentation/World/NativeMapModelLease.cs": "46662f6c4cf9a5925d939925a350390680306d0519cd682c878ce58b7ae06416",
+    "unity/Assets/Game/Runtime/Presentation/World/NativeMapModelLease.cs.meta": "651b9425f3cc47562839f787a973a6ccfc601b3ece8465b4e8354e3da528db64",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryCameraDrag.cs": "4696df19ae73a0007c1239b2326e0d082145a89d98f5ed4f3d90439c4bdd6c7b",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryCameraDrag.cs.meta": "e78b859eeeb32442cb2cc55238b5c3bfa91cf22093ea62bd394bbadca124938b"
+  },
+  "generator_sha256": "90e0250516042094b8c6ad4b67ad9c5ff2d1bcaddb81bfdc2e7b6306f9925c60",
+  "adaptation": "Complete original indicator and panel; preserve serialized fields, sixty-frame animation, pause/restart behavior, direction ordering and game-object input block. UI camera comes from the actual canvas; world projection retains UIUtils formula. The scene host binds the input module before Init."
+}

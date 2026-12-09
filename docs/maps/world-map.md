@@ -50,6 +50,8 @@
 
 原生怪物与 NPC 模型共用实例化入口，在组件启用前配置原始按需纹理加载，保留预制体变换及动画控制器。外观请求由所属 NPC 或地图池持有并释放。[初始岛怪物模型](../../assets/reference/official-map/current-island-monster-models-source-manifest.json)按当前摆放和关卡配置覆盖所需种类，再按 `MonsterInfo.TempEntityId` 选取原始资源；其材质沿用原生 URP 2D 管线与地图灯光。
 
+相邻模型可以共用原始纹理加载器；单个模型销毁后，其资源绑定保持到实际请求全部归还，避免仍在显示的其他模型失去资源端点。生命周期适配及当前原始加载器的依据见[共用模型与剧情指引来源](../../assets/reference/official-map/story-camera-drag-runtime-source-manifest.json)。
+
 [当前原始怪物池](../../assets/reference/official-map/current-map-monster-pooling-source-manifest.json)共用已有的原版 TTL 对象池，保留模型与阴影的 60 秒空闲回收、借出计数和低内存清理顺序；阴影使用[当前原生引用](../../assets/reference/official-map/current-map-monster-shadow-source-manifest.json)的预制体及骨骼跟随器。所属地图提供原版低内存策略与时钟调度，更新共用外观管理器，在实体加载器归还模型后释放地图池。完整实体、关卡视图及正式入口仍须接入。
 
 [关卡怪物视图](../../assets/reference/official-map/current-stage-monster-views-source-manifest.json)复用已有的关卡行为基类，读取同一原始实体的关卡索引和怪物列表，并直接调用共享世界的主怪物公式。共享实体快照在显示和追踪模块启动前调用原始关卡解析器生成怪物数据；追踪模块只读取这份数据。原版动画器视图先创建父级控制器，再加载怪物；助战节点、奖励标志、显示延迟和卸载顺序保留原始配置。[完整怪物预制体](../../assets/reference/official-map/current-world-monster-view-5001-source-manifest.json)保留根对象、视图驱动、退场演出和雷达提示依赖，所属场景仍须接入完整实体生命周期与正式交互。

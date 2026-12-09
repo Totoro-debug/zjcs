@@ -899,6 +899,7 @@ namespace Zjcs.Presentation.World
 
         private void FinishStoryGraph(bool invokeCompletion)
         {
+            CancelStoryCameraDrag();
             CancelNativeStoryCamera();
             storyModule?.Cancel();
             CleanStoryTimelines();

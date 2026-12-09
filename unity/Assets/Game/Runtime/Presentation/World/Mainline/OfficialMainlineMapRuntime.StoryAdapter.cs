@@ -466,6 +466,9 @@ namespace Zjcs.Presentation.World
                 case "WaitMapIsFront":
                     StartStoryMapFrontWait(node);
                     return StoryTransition<Map10RuntimeStory>.Wait;
+                case "GuideDragCameraNode":
+                    StartStoryWait(ContinueStoryAfterUi(WaitForStoryCameraDrag(node), node));
+                    return StoryTransition<Map10RuntimeStory>.Wait;
                 case "RankBreakThroughGuideNode":
                 case "RankBreakThroughGuideInMapNode":
                 case "RepairFurnitureNode":

@@ -34,6 +34,8 @@
 
 剧情镜头按[当前环境来源](../../assets/reference/official-map/story-camera-environment-source-manifest.json)保留节点引用、强制进入／退出和重置规则；输入阻断仅释放本次持有的请求。救小鸡的镜头揭雾节点保留目标格截断、曲线、等待与云层揭开顺序，解锁结果进入共用格子可见性存档。其他剧情环境与完整调度顺序仍待迁移。
 
+拖镜头引导按[当前代码来源](../../assets/reference/official-map/story-camera-drag-runtime-source-manifest.json)和[原生面板来源](../../assets/reference/official-map/story-camera-drag-assets-source-manifest.json)显示官方手势提示，等待实际拖动结束后检查原始屏幕距离阈值。方向只决定提示起止点，不增加方向限制；未达到距离时恢复提示，结束或取消时关闭面板并解除本次监听及输入阻断，完成次数仍由剧情原始结束节点记录。
+
 人物视图复用正式地图的挂载模块，其模型偏移、缩放和原生排序按[当前人物挂载来源](../../assets/reference/official-map/current-opening-island-player-view-source-manifest.json)与当前 3001 预制体核对；其他外观与视图组件继续维护各自来源。
 
 初始岛原始导航与生成器均选择 3001 号玩家模板，地图角色状态与生命周期复用[共用角色模块](world-map.md)。完整玩家层级、图标、外观、原生扩展及正式入口的联合接入仍待完成。

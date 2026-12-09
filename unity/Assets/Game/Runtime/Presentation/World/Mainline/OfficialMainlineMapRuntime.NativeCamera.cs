@@ -39,7 +39,8 @@ namespace Zjcs.Presentation.World
             var events = nativeWorldCameraEvents;
             nativeWorldCameraInput = new HomeCamera.InputOperationModule(new HomeCamera.IInputOperation[] {
                 new HomeCamera.IgnoreUIClickOperation { EventSystemManager = events },
-                new HomeCamera.GlobalZoomOperation(), new HomeCamera.GlobalDragEndOperation(), new HomeCamera.GlobalDragOperation(),
+                new HomeCamera.GlobalZoomOperation(), new HomeCamera.GlobalDragBeginOperation(),
+                new HomeCamera.GlobalDragEndOperation(), new HomeCamera.GlobalDragOperation(),
                 new HomeCamera.GameObjectDragBeginOperation { EventSystemManager = events },
                 new HomeCamera.GameObjectDragEndOperation { EventSystemManager = events },
                 new HomeCamera.GameObjectZoomBeginOperation { EventSystemManager = events },
@@ -92,6 +93,7 @@ namespace Zjcs.Presentation.World
 
         private void DisposeOpeningIslandCamera()
         {
+            CancelStoryCameraDrag();
             CancelNativeStoryCamera();
             nativeStoryClickBlock?.Reset(); nativeStoryClickBlock?.Dispose(); nativeStoryClickBlock = null;
             if (nativeWorldCameraInput != null)
