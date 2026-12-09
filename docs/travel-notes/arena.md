@@ -11,4 +11,6 @@
 
 竞技场[结算窗口](../../assets/reference/current-arena-result-panel-prefab-source-manifest.json)按当前组件结构更新，保留原生角色、排名和奖励绑定；[结算文字与时序](../../assets/reference/current-arena-result-bindings-source-manifest.json)使用当前官方配置。
 
+[结算资源与音频目录](../../assets/reference/current-result-asset-catalogs-source-manifest.json)关联当前窗口、字体、文案及实际音频，逐项保留音效事件、停止目标、淡入淡出和曲线；只停止声音的事件沿同一完整原生音频库核对。目录内容、格式和资源身份保持原样。
+
 战力信息控件采用固定来源的原生层级与文字绑定，按客户端的紧凑数字格式刷新；竞技场主窗口的迁移仍单独核验。

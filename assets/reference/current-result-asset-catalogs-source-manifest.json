@@ -1,0 +1,645 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/current-existing-native-audio-source-manifest.json": "a1b61174a203041f4e1af540b6e5d65594abee1965511b1f4777a1950cdc7848",
+    "assets/reference/current-existing-font-copies-source-manifest.json": "347a4a14125f688eaf8acdfdf3d66c5cfa4b2f87fd01fbb238a30c34cde31fff",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "assets/reference/arena-result-native-source-manifest.json": "d2d5bf053a0f18f355882b2556845ffa4da7d49795ebc4a77519f48b7e9d667c",
+    "unity/Assets/Official/Combat/ArenaResult/Resources/Combat/ArenaResult/audio.asset": "3e6ce5e2d56c22241d9f286afae09b45b1921c0ee4dba690a9392139315632e5",
+    "unity/Assets/Official/Combat/ArenaResult/Resources/Combat/ArenaResult/audio.asset.meta": "938b716cd2095a51b4f58350513c39554033d809d6998bd28a28bb4e8623c55d",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionAudioCatalog.cs": "211c800f4d0ee051a7787674511b48b03636adf22513d68854948eb5f4619c4d",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionAudioCatalog.cs.meta": "01c5eddfa7059dcf440b6d63dc4f59cab5c5420a5e13142605a9fd6c1b240c87",
+    "unity/Assets/Official/Combat/ArenaResult/Audio/Arena_Fail.wav": "e00c9780dfd6933730409973ac1b547b77cde4f8aed2ac8429d230b244a77596",
+    "unity/Assets/Official/Combat/ArenaResult/Audio/Arena_Fail.wav.meta": "bd8eaa8677b3d18c031091890cde10f8893b647e6cfbb49449533bdd1a650e06",
+    "unity/Assets/Official/Combat/ArenaResult/Audio/Arena_Success.wav": "ab72df22763df217807afec1fcfdbb2acd9df98df821ae9571d83eb3d2dff594",
+    "unity/Assets/Official/Combat/ArenaResult/Audio/Arena_Success.wav.meta": "c1ce2bde33c081057eee8eb2734d874275160f796cec0df56e942090be9258db",
+    "unity/Assets/Official/Combat/ArenaResult/Resources/Combat/ArenaResult/catalog.asset": "cacbd0451bb85fb3788de554847a4b48b0367c23551dad2d058eac590266b867",
+    "unity/Assets/Official/Combat/ArenaResult/Resources/Combat/ArenaResult/catalog.asset.meta": "43efe9c153c9b8bb09982f36082d8ac9655d7d8e1f08b5084a86749943a7fb71",
+    "unity/Assets/Game/Runtime/Presentation/Home/OfficialArenaResultAssets.cs": "32d062a89dca5ed9761ad0c3ea832673fac8e58bef1cb9e34542b3a3a4685c62",
+    "unity/Assets/Game/Runtime/Presentation/Home/OfficialArenaResultAssets.cs.meta": "e66ce88821929a0b67048852ae832071b0a05f2bf2959b0554920172909e7ef1",
+    "unity/Assets/Official/Combat/ArenaResult/GameEndPanelArena.prefab": "5d65a837054a2b8d59d058f1af54ea05c7f5724bb60ac78e5b8ba8ec37339938",
+    "unity/Assets/Official/Combat/ArenaResult/GameEndPanelArena.prefab.meta": "be085027e9e6d15a055b57615a67fa680942996e7c3b52aec38ff62dd93fbe18",
+    "assets/reference/current-arena-result-panel-prefab-source-manifest.json": "3004715fcd37cb08438209b6437d12cb1e05ce058514c14528b5396f97d81b19",
+    "unity/Assets/Official/Combat/ArenaResult/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset": "a299e8ea768eeec3a2b45390b434f3673749f4b5af15c37830c02405d504bbff",
+    "unity/Assets/Official/Combat/ArenaResult/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset.meta": "315fcb9e7bffff2171d460bfce195a5b899ae4ec33d11d9a9186ad8a782f4a70",
+    "assets/reference/current-existing-sdf-fonts-source-manifest.json": "6b6e1db1e1ecd6b08f6048856d7e93ab61615334aed2b9378f577f8775ca84cc",
+    "unity/Assets/Official/Combat/ArenaResult/bindings.json": "0366ca682b866719344d995d13bf0305c599488fcf84ded4534b447388362134",
+    "unity/Assets/Official/Combat/ArenaResult/bindings.json.meta": "de8470c729050f499651e8f74c98fc55a50bfa038827158965e013f107ddca9e",
+    "assets/reference/current-arena-result-bindings-source-manifest.json": "a0b3b60d4399ff743e9de74a531692fe96d435cfe6fec4d464e396aee10fb0ee",
+    "assets/reference/demon-result-native-source-manifest.json": "ec1c93124b735bd8bf54905a35f5b41a6652e88d63b06ac19691c892494eaf04",
+    "unity/Assets/Official/Combat/DemonResult/Resources/Combat/DemonResult/audio.asset": "29946d09bc9d0d6bb299639da14205c9a66b0b655ae7f713574728d343169c14",
+    "unity/Assets/Official/Combat/DemonResult/Resources/Combat/DemonResult/audio.asset.meta": "c6995ea67012786c2951298c70bb27965065ff1b891bfc63d49d920d06d2c641",
+    "unity/Assets/Official/Combat/DemonResult/Audio/Battle_Success_1.wav": "ab72df22763df217807afec1fcfdbb2acd9df98df821ae9571d83eb3d2dff594",
+    "unity/Assets/Official/Combat/DemonResult/Audio/Battle_Success_1.wav.meta": "25c5effea00192172e4bf57e53336ed3b12cf4036c770260fa64583aa08bb39b",
+    "unity/Assets/Official/Combat/DemonResult/Audio/SubSystem_LikeButton_03.wav": "9ad5424e74f22cb1481a18919236bd55481db82c49617763d3df54d6d0aeff71",
+    "unity/Assets/Official/Combat/DemonResult/Audio/SubSystem_LikeButton_03.wav.meta": "a004edf205bd040e38216a00b001bd11e8dc004c1e7b1951cbec0a8714699dc7",
+    "unity/Assets/Official/Combat/DemonResult/Audio/SubSystem_LikeButton_02.wav": "56593fe6b8255b593392e8dda3c7f09f590ed5e197ae9e2afb78f1f581b330d6",
+    "unity/Assets/Official/Combat/DemonResult/Audio/SubSystem_LikeButton_02.wav.meta": "c5c562b78fbed6259cb7fef0aca69568f6d9340fd7582bde06bb0f2493cd489f",
+    "unity/Assets/Official/Combat/DemonResult/Audio/SubSystem_LikeButton_01.wav": "526de197b25084ef59d5470575c52e56fe0cf9f532d8cf93409d8de24e2d42cc",
+    "unity/Assets/Official/Combat/DemonResult/Audio/SubSystem_LikeButton_01.wav.meta": "c251b2e65934082bba59ef671f5b8890bc6bf20bc4ec112638431f343d931ae1",
+    "unity/Assets/Official/Combat/DemonResult/Audio/Main_Cursor_Normal.wav": "5924b1dbe481566a9b0dc0d40ef24c5e01dadc53a6dd88f178de0ca1bfcc759e",
+    "unity/Assets/Official/Combat/DemonResult/Audio/Main_Cursor_Normal.wav.meta": "a852c49058819c5be6085acaf294858eb16af6c5c89e47cf5c2afbfa5ead3905",
+    "unity/Assets/Official/Combat/DemonResult/Resources/Combat/DemonResult/catalog.asset": "125c3cc8a07ee084066f70d1b33dd3aecae67932177273ed2602135924090d3d",
+    "unity/Assets/Official/Combat/DemonResult/Resources/Combat/DemonResult/catalog.asset.meta": "c63e0f975570937da9acc9c9ae397732ba8b38c163a2c2a6aaa2e16edc285485",
+    "unity/Assets/Game/Runtime/Presentation/Home/OfficialDemonResultAssets.cs": "7e2e893539146572b28fc150733dc4bd16c1fd8761277a87e9c0fd969f60b6c0",
+    "unity/Assets/Game/Runtime/Presentation/Home/OfficialDemonResultAssets.cs.meta": "2380d1546cc751e4df66b291718559e4f2dd04a7999385ee3fb3a8a345b88530",
+    "unity/Assets/Official/Combat/DemonResult/GameEndPanelDemonKing.prefab": "439577253da1a2bab94330e232d92ed546118dc485f1ea9633b399e5674c06b4",
+    "unity/Assets/Official/Combat/DemonResult/GameEndPanelDemonKing.prefab.meta": "a220026b0a5d18c04af5b211e66294248c65e1260ef1fccd3256b43ec844b182",
+    "assets/reference/current-demon-result-panel-prefab-source-manifest.json": "fe91f201f0cd3d9982a3c175abaa5a1dbc02982140be28daef3afe801af22e2e",
+    "unity/Assets/Official/Combat/DemonResult/ItemAwardIcon.prefab": "c07be1e8e41ee87df22629a4a5c3c3e559937deb0e33635d78736846471a990d",
+    "unity/Assets/Official/Combat/DemonResult/ItemAwardIcon.prefab.meta": "59e3208b453e7b823809522140261da9320578d4a35ccac1e8a173e7b6b48429",
+    "assets/reference/current-884-shared-ui-prefabs-source-manifest.json": "45b732d09fa3e99bcba7830986ac7fcb17cb7b33a8fdf162d5191057af033140",
+    "unity/Assets/Official/Combat/DemonResult/ItemIconDefault.prefab": "48ccc2f6bf356aeaaea040e9ff0c2c62cd1c57dcacc5c5f611e6721e7481d7c5",
+    "unity/Assets/Official/Combat/DemonResult/ItemIconDefault.prefab.meta": "57ace54b71399749821af855473f7a0314e227cd391ecb0f6a5c51a3ef80f27c",
+    "unity/Assets/Official/Combat/DemonResult/MonsterIcon_3803.prefab": "78ca640ce10a083f3acb1395084ea3ac9c478ff3d2984914e25886bbd41ce3ca",
+    "unity/Assets/Official/Combat/DemonResult/MonsterIcon_3803.prefab.meta": "3f7a69b3e6ba5c8c6734cde9c9d917f1661fb83dacb72c7ac8f38cf82d09fd00",
+    "assets/reference/current-884-additional-ui-prefabs-source-manifest.json": "f0e1f5b30db4304cc5ed8f5b7579a2a13d9b0fb622b3cfadf07a433ab6bfc85c",
+    "unity/Assets/Official/Combat/DemonResult/ScriptableConfig/Modules/ItemIcon/ItemIconConfig.asset": "5b64b870ec8e25f54bc9c96c34d89570524d773d8e931260ba8701f6b57c7f3d",
+    "unity/Assets/Official/Combat/DemonResult/ScriptableConfig/Modules/ItemIcon/ItemIconConfig.asset.meta": "1c35417dfa9ae26c81fa51c2dd3c2c1879b32c52f6de1085048b1304198217a7",
+    "assets/reference/current-identical-native-assets-source-manifest.json": "1cae6f5752095651344a838a5c2f169521e5cdd0c668969df959c525f7f4ceeb",
+    "unity/Assets/Official/Combat/DemonResult/Image/ItemIcon/Materials/Public_NoAtlas/item_41021.asset": "5cc8cc29140deea0065377fc31c14d5cbbfbd419bc7cdde3ba38b720b2d4828a",
+    "unity/Assets/Official/Combat/DemonResult/Image/ItemIcon/Materials/Public_NoAtlas/item_41021.asset.meta": "8ebea0cfabeaaf145c92265a843a114362fd81073106d6282b775057c0b73492",
+    "assets/reference/current-demon-result-images-source-manifest.json": "a17f0e64c641e85f45c64b73b64bf3adc6bda264e7476076f8d9f7245b106436",
+    "unity/Assets/Official/Combat/DemonResult/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset": "d859f650f114d76cedbbcab6c24ac704fbdf9675529e5531e5505dcae42870cd",
+    "unity/Assets/Official/Combat/DemonResult/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset.meta": "082f96e5d6968fe70bd2b9e920afa90f242fabe3485737ec25491315918bf7ee",
+    "unity/Assets/Official/Combat/DemonResult/ItemDetailDialog.prefab": "b6ed5c694e2db8263fdd34098ada380d317f8c64068c9d5d3fcab1d539966b62",
+    "unity/Assets/Official/Combat/DemonResult/ItemDetailDialog.prefab.meta": "5b0cad32d519b9bd2e3d8b2e13315138730ad1d2f710cb168be52e7713cb84ad",
+    "assets/reference/current-demon-result-item-detail-prefab-source-manifest.json": "26fbc213ba2b62959642244e7bec512a9415c628b5f31f4eb971bac7d6c20cd2",
+    "unity/Assets/Official/Combat/DemonResult/Image/UI/ItemDetailDialog/ImgPurple_PopUps.asset": "8132418ebbfd0d6172f819c185de4ac6e880fb2fa15e4ba326edb35da126fd32",
+    "unity/Assets/Official/Combat/DemonResult/Image/UI/ItemDetailDialog/ImgPurple_PopUps.asset.meta": "8e5fd152cc70c692ae1ca9c23c2681cf46a95405b6671afb7be215807b504bdc",
+    "unity/Assets/Official/Combat/DemonResult/ScriptableConfig/Modules/ItemIcon/ItemIconAttachmentConfig.asset": "1a4272f85f30ae433406f48ce6fa48ada97dcb30a578022359d04c96bcd57355",
+    "unity/Assets/Official/Combat/DemonResult/ScriptableConfig/Modules/ItemIcon/ItemIconAttachmentConfig.asset.meta": "ba277fe7950ad80fdc18e634e521bcad2975c8a25e8c8eb91b6dfccec88c3e2f",
+    "unity/Assets/Official/Combat/DemonResult/ExtraGetGo.prefab": "04453eafaf8354ff762a64249b18e0ccfa4e259548dc39599f4feec3235db0bd",
+    "unity/Assets/Official/Combat/DemonResult/ExtraGetGo.prefab.meta": "49bb781a21c727926994574cff71a5ab195a95448cf84e5894ae6c7f719c86a7",
+    "unity/Assets/Official/Combat/DemonResult/CenterHintContent.prefab": "fef1116724e79ecba02fdbc39967965d8700451bf1b35d677f4da5ffe788fdbb",
+    "unity/Assets/Official/Combat/DemonResult/CenterHintContent.prefab.meta": "49a32371f8e812fddde5466ec1e5f9eb89277b664c111a96aaa197c3f4d09dd6",
+    "unity/Assets/Official/Combat/DemonResult/bindings.json": "093c1910a2cf7a957590f6a4f95d5aa1cf86f26e90fa0f8ee4a346a6017f343e",
+    "unity/Assets/Official/Combat/DemonResult/bindings.json.meta": "87dbb99342fff5788dd2ae8bfbf89e96f398ecb0a9ee4b212e69ce6d077b021e",
+    "assets/reference/current-demon-result-bindings-source-manifest.json": "1faa86ec6dd8e876956dcb4a560388bfc64fa432300ecea8b7b8b84e0496bfdd",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/bind_current_result_asset_catalogs.py": "a7c2d423dbd92a2108053264e1078b841d4b08ffa3cbab8eac19aaaf6440ea90",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4",
+    "scripts/bind_current_pointer_adapter_catalogs.py": "61e14c9cc1767490bd35474697697ef5dbabe66fae76d66561c3faa72dc6997d"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/ArenaResult/Resources/Combat/ArenaResult/audio.asset",
+      "sha256": "3e6ce5e2d56c22241d9f286afae09b45b1921c0ee4dba690a9392139315632e5",
+      "meta_sha256": "938b716cd2095a51b4f58350513c39554033d809d6998bd28a28bb4e8623c55d",
+      "historical": [
+        {
+          "receipt": "assets/reference/arena-result-native-source-manifest.json",
+          "pointer": "/installed_output_sha256/unity~1Assets~1Official~1Combat~1ArenaResult~1Resources~1Combat~1ArenaResult~1audio.asset",
+          "manifest": "884_156692",
+          "sha256": "3e6ce5e2d56c22241d9f286afae09b45b1921c0ee4dba690a9392139315632e5",
+          "meta_sha256": null
+        }
+      ],
+      "script": "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionAudioCatalog.cs",
+      "events": [
+        {
+          "event_id": 1949434252,
+          "source": {
+            "bundle": "defaultpackage_assets_wwise_scriptableobjects_event.bundle",
+            "bundle_hash": "9d184a0c4a15fca51eceb792d2fed996",
+            "path_id": "-9217697609279653326",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9d184a0c4a15fca51eceb792d2fed996.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 455694,
+            "bundle_sha256": "051082508b72becd0c80b686831ed676e0b78cff04cfb52154b4add34679823c"
+          },
+          "object_sha256": "402e20493a5ac6050bcd57791e82e5dead14b892019805c7a0bf5b619e96308e",
+          "clip": null,
+          "current_audio_module": 0,
+          "historical_event": "cab-8ede2c00df79c3aff9bab2859b047085:-9217697609279653326",
+          "actions": [
+            {
+              "kind": 258,
+              "target": 402280749,
+              "seconds": 0.25,
+              "curve": 1
+            }
+          ]
+        },
+        {
+          "event_id": 2220187861,
+          "source": {
+            "bundle": "defaultpackage_assets_wwise_scriptableobjects_event.bundle",
+            "bundle_hash": "9d184a0c4a15fca51eceb792d2fed996",
+            "path_id": "-2039068856398941534",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9d184a0c4a15fca51eceb792d2fed996.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 455694,
+            "bundle_sha256": "051082508b72becd0c80b686831ed676e0b78cff04cfb52154b4add34679823c"
+          },
+          "object_sha256": "0e82de58b8df0128e2a09303735b61284499d94127e69b40b4b21b81f2e4ba12",
+          "clip": "unity/Assets/Official/Combat/ArenaResult/Audio/Arena_Fail.wav",
+          "current_audio_module": 0,
+          "historical_event": "cab-8ede2c00df79c3aff9bab2859b047085:-2039068856398941534",
+          "actions": [
+            {
+              "kind": 258,
+              "target": 947257528,
+              "seconds": 0,
+              "curve": 1
+            },
+            {
+              "kind": 1027,
+              "target": 277788926,
+              "seconds": 0.25,
+              "curve": 1
+            }
+          ]
+        },
+        {
+          "event_id": 2817602138,
+          "source": {
+            "bundle": "defaultpackage_assets_wwise_scriptableobjects_event.bundle",
+            "bundle_hash": "9d184a0c4a15fca51eceb792d2fed996",
+            "path_id": "-2533734416503715132",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9d184a0c4a15fca51eceb792d2fed996.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 455694,
+            "bundle_sha256": "051082508b72becd0c80b686831ed676e0b78cff04cfb52154b4add34679823c"
+          },
+          "object_sha256": "ee0696ca37fe89825bdfb95dd40ca1ec82575bd4cd139e9ad237ca2078e8fcab",
+          "clip": "unity/Assets/Official/Combat/ArenaResult/Audio/Arena_Success.wav",
+          "current_audio_module": 0,
+          "historical_event": "cab-8ede2c00df79c3aff9bab2859b047085:-2533734416503715132",
+          "actions": [
+            {
+              "kind": 258,
+              "target": 947257528,
+              "seconds": 0,
+              "curve": 1
+            },
+            {
+              "kind": 1027,
+              "target": 372993409,
+              "seconds": 0.25,
+              "curve": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ArenaResult/Resources/Combat/ArenaResult/catalog.asset",
+      "sha256": "cacbd0451bb85fb3788de554847a4b48b0367c23551dad2d058eac590266b867",
+      "meta_sha256": "43efe9c153c9b8bb09982f36082d8ac9655d7d8e1f08b5084a86749943a7fb71",
+      "historical": [
+        {
+          "receipt": "assets/reference/arena-result-native-source-manifest.json",
+          "pointer": "/installed_output_sha256/unity~1Assets~1Official~1Combat~1ArenaResult~1Resources~1Combat~1ArenaResult~1catalog.asset",
+          "manifest": "884_156692",
+          "sha256": "cacbd0451bb85fb3788de554847a4b48b0367c23551dad2d058eac590266b867",
+          "meta_sha256": null
+        }
+      ],
+      "script": "unity/Assets/Game/Runtime/Presentation/Home/OfficialArenaResultAssets.cs",
+      "bindings": {
+        "Panel": "unity/Assets/Official/Combat/ArenaResult/GameEndPanelArena.prefab",
+        "Font": "unity/Assets/Official/Combat/ArenaResult/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
+        "Audio": "unity/Assets/Official/Combat/ArenaResult/Resources/Combat/ArenaResult/audio.asset",
+        "Bindings": "unity/Assets/Official/Combat/ArenaResult/bindings.json"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/Resources/Combat/DemonResult/audio.asset",
+      "sha256": "29946d09bc9d0d6bb299639da14205c9a66b0b655ae7f713574728d343169c14",
+      "meta_sha256": "c6995ea67012786c2951298c70bb27965065ff1b891bfc63d49d920d06d2c641",
+      "historical": [
+        {
+          "receipt": "assets/reference/demon-result-native-source-manifest.json",
+          "pointer": "/installed_output_sha256/unity~1Assets~1Official~1Combat~1DemonResult~1Resources~1Combat~1DemonResult~1audio.asset",
+          "manifest": "884_156692",
+          "sha256": "29946d09bc9d0d6bb299639da14205c9a66b0b655ae7f713574728d343169c14",
+          "meta_sha256": null
+        }
+      ],
+      "script": "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionAudioCatalog.cs",
+      "events": [
+        {
+          "event_id": 662330091,
+          "source": {
+            "bundle": "defaultpackage_assets_wwise_scriptableobjects_event.bundle",
+            "bundle_hash": "9d184a0c4a15fca51eceb792d2fed996",
+            "path_id": "5931232207459377704",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9d184a0c4a15fca51eceb792d2fed996.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 455694,
+            "bundle_sha256": "051082508b72becd0c80b686831ed676e0b78cff04cfb52154b4add34679823c"
+          },
+          "object_sha256": "38a80ff0f640964ccac6b37ab37287cd3acbf578122d9ffdd9af83129422b440",
+          "clip": "unity/Assets/Official/Combat/DemonResult/Audio/Battle_Success_1.wav",
+          "current_audio_module": 7,
+          "historical_event": "cab-8ede2c00df79c3aff9bab2859b047085:5931232207459377704",
+          "actions": null
+        },
+        {
+          "event_id": 3406024700,
+          "source": {
+            "bundle": "defaultpackage_assets_wwise_scriptableobjects_event.bundle",
+            "bundle_hash": "9d184a0c4a15fca51eceb792d2fed996",
+            "path_id": "-7144213104826243625",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9d184a0c4a15fca51eceb792d2fed996.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 455694,
+            "bundle_sha256": "051082508b72becd0c80b686831ed676e0b78cff04cfb52154b4add34679823c"
+          },
+          "object_sha256": "415f548e6f56cf95cec4b902aa79ed1bbe511d5f0ab071850513398a0acc516d",
+          "clip": "unity/Assets/Official/Combat/DemonResult/Audio/SubSystem_LikeButton_03.wav",
+          "current_audio_module": 7,
+          "historical_event": "cab-8ede2c00df79c3aff9bab2859b047085:-7144213104826243625",
+          "actions": null
+        },
+        {
+          "event_id": 3406024701,
+          "source": {
+            "bundle": "defaultpackage_assets_wwise_scriptableobjects_event.bundle",
+            "bundle_hash": "9d184a0c4a15fca51eceb792d2fed996",
+            "path_id": "-8763560975810489650",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9d184a0c4a15fca51eceb792d2fed996.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 455694,
+            "bundle_sha256": "051082508b72becd0c80b686831ed676e0b78cff04cfb52154b4add34679823c"
+          },
+          "object_sha256": "111a20106362ba66ec43034c906327c7631190f4e378a4022511c9d70e11a75c",
+          "clip": "unity/Assets/Official/Combat/DemonResult/Audio/SubSystem_LikeButton_02.wav",
+          "current_audio_module": 7,
+          "historical_event": "cab-8ede2c00df79c3aff9bab2859b047085:-8763560975810489650",
+          "actions": null
+        },
+        {
+          "event_id": 3406024702,
+          "source": {
+            "bundle": "defaultpackage_assets_wwise_scriptableobjects_event.bundle",
+            "bundle_hash": "9d184a0c4a15fca51eceb792d2fed996",
+            "path_id": "-8839123565725576767",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9d184a0c4a15fca51eceb792d2fed996.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 455694,
+            "bundle_sha256": "051082508b72becd0c80b686831ed676e0b78cff04cfb52154b4add34679823c"
+          },
+          "object_sha256": "d946b5148433d40fe08cd3a6431e806f47e4205bb595b71c6c9d326ff63f650b",
+          "clip": "unity/Assets/Official/Combat/DemonResult/Audio/SubSystem_LikeButton_01.wav",
+          "current_audio_module": 7,
+          "historical_event": "cab-8ede2c00df79c3aff9bab2859b047085:-8839123565725576767",
+          "actions": null
+        },
+        {
+          "event_id": 3772241779,
+          "source": {
+            "bundle": "defaultpackage_assets_wwise_scriptableobjects_event.bundle",
+            "bundle_hash": "9d184a0c4a15fca51eceb792d2fed996",
+            "path_id": "5924382417553736613",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9d184a0c4a15fca51eceb792d2fed996.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 455694,
+            "bundle_sha256": "051082508b72becd0c80b686831ed676e0b78cff04cfb52154b4add34679823c"
+          },
+          "object_sha256": "aa98c17ed13ff350c43219d39320b67f9927ab0ac8c844b798e80bdda51f3dfe",
+          "clip": "unity/Assets/Official/Combat/DemonResult/Audio/Main_Cursor_Normal.wav",
+          "current_audio_module": 7,
+          "historical_event": "cab-8ede2c00df79c3aff9bab2859b047085:5924382417553736613",
+          "actions": null
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/Resources/Combat/DemonResult/catalog.asset",
+      "sha256": "125c3cc8a07ee084066f70d1b33dd3aecae67932177273ed2602135924090d3d",
+      "meta_sha256": "c63e0f975570937da9acc9c9ae397732ba8b38c163a2c2a6aaa2e16edc285485",
+      "historical": [
+        {
+          "receipt": "assets/reference/demon-result-native-source-manifest.json",
+          "pointer": "/installed_output_sha256/unity~1Assets~1Official~1Combat~1DemonResult~1Resources~1Combat~1DemonResult~1catalog.asset",
+          "manifest": "884_156692",
+          "sha256": "125c3cc8a07ee084066f70d1b33dd3aecae67932177273ed2602135924090d3d",
+          "meta_sha256": null
+        }
+      ],
+      "script": "unity/Assets/Game/Runtime/Presentation/Home/OfficialDemonResultAssets.cs",
+      "bindings": {
+        "Panel": "unity/Assets/Official/Combat/DemonResult/GameEndPanelDemonKing.prefab",
+        "AwardIcon": "unity/Assets/Official/Combat/DemonResult/ItemAwardIcon.prefab",
+        "ItemIcon": "unity/Assets/Official/Combat/DemonResult/ItemIconDefault.prefab",
+        "Boss": "unity/Assets/Official/Combat/DemonResult/MonsterIcon_3803.prefab",
+        "ItemConfig": "unity/Assets/Official/Combat/DemonResult/ScriptableConfig/Modules/ItemIcon/ItemIconConfig.asset",
+        "RewardIcon": "unity/Assets/Official/Combat/DemonResult/Image/ItemIcon/Materials/Public_NoAtlas/item_41021.asset",
+        "Font": "unity/Assets/Official/Combat/DemonResult/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
+        "Audio": "unity/Assets/Official/Combat/DemonResult/Resources/Combat/DemonResult/audio.asset",
+        "ItemDetail": "unity/Assets/Official/Combat/DemonResult/ItemDetailDialog.prefab",
+        "DetailQualityBackground": "unity/Assets/Official/Combat/DemonResult/Image/UI/ItemDetailDialog/ImgPurple_PopUps.asset",
+        "AttachmentConfig": "unity/Assets/Official/Combat/DemonResult/ScriptableConfig/Modules/ItemIcon/ItemIconAttachmentConfig.asset",
+        "AttachmentPrefabs": [
+          "unity/Assets/Official/Combat/DemonResult/ExtraGetGo.prefab",
+          "unity/Assets/Official/Combat/DemonResult/CenterHintContent.prefab"
+        ],
+        "Bindings": "unity/Assets/Official/Combat/DemonResult/bindings.json"
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "unity/Assets/Official/Combat/ArenaResult/Audio/Arena_Fail.wav",
+      "sha256": "e00c9780dfd6933730409973ac1b547b77cde4f8aed2ac8429d230b244a77596",
+      "meta_sha256": "bd8eaa8677b3d18c031091890cde10f8893b647e6cfbb49449533bdd1a650e06",
+      "proof": {
+        "receipt": "assets/reference/current-existing-native-audio-source-manifest.json",
+        "pointer": "/outputs/2",
+        "manifest": "911_156995",
+        "sha256": "e00c9780dfd6933730409973ac1b547b77cde4f8aed2ac8429d230b244a77596",
+        "meta_sha256": null
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ArenaResult/Audio/Arena_Success.wav",
+      "sha256": "ab72df22763df217807afec1fcfdbb2acd9df98df821ae9571d83eb3d2dff594",
+      "meta_sha256": "c1ce2bde33c081057eee8eb2734d874275160f796cec0df56e942090be9258db",
+      "proof": {
+        "receipt": "assets/reference/current-existing-native-audio-source-manifest.json",
+        "pointer": "/outputs/0",
+        "manifest": "911_156995",
+        "sha256": "ab72df22763df217807afec1fcfdbb2acd9df98df821ae9571d83eb3d2dff594",
+        "meta_sha256": null
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ArenaResult/GameEndPanelArena.prefab",
+      "sha256": "5d65a837054a2b8d59d058f1af54ea05c7f5724bb60ac78e5b8ba8ec37339938",
+      "meta_sha256": "be085027e9e6d15a055b57615a67fa680942996e7c3b52aec38ff62dd93fbe18",
+      "proof": {
+        "receipt": "assets/reference/current-arena-result-panel-prefab-source-manifest.json",
+        "pointer": "/output",
+        "manifest": "911_156995",
+        "sha256": "5d65a837054a2b8d59d058f1af54ea05c7f5724bb60ac78e5b8ba8ec37339938",
+        "meta_sha256": "be085027e9e6d15a055b57615a67fa680942996e7c3b52aec38ff62dd93fbe18"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ArenaResult/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
+      "sha256": "a299e8ea768eeec3a2b45390b434f3673749f4b5af15c37830c02405d504bbff",
+      "meta_sha256": "315fcb9e7bffff2171d460bfce195a5b899ae4ec33d11d9a9186ad8a782f4a70",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sdf-fonts-source-manifest.json",
+        "pointer": "/outputs/0",
+        "manifest": "911_156995",
+        "sha256": "a299e8ea768eeec3a2b45390b434f3673749f4b5af15c37830c02405d504bbff",
+        "meta_sha256": "315fcb9e7bffff2171d460bfce195a5b899ae4ec33d11d9a9186ad8a782f4a70"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ArenaResult/bindings.json",
+      "sha256": "0366ca682b866719344d995d13bf0305c599488fcf84ded4534b447388362134",
+      "meta_sha256": "de8470c729050f499651e8f74c98fc55a50bfa038827158965e013f107ddca9e",
+      "proof": {
+        "receipt": "assets/reference/current-arena-result-bindings-source-manifest.json",
+        "pointer": "/outputs/0",
+        "manifest": "911_156995",
+        "sha256": "0366ca682b866719344d995d13bf0305c599488fcf84ded4534b447388362134",
+        "meta_sha256": "de8470c729050f499651e8f74c98fc55a50bfa038827158965e013f107ddca9e"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/Audio/Battle_Success_1.wav",
+      "sha256": "ab72df22763df217807afec1fcfdbb2acd9df98df821ae9571d83eb3d2dff594",
+      "meta_sha256": "25c5effea00192172e4bf57e53336ed3b12cf4036c770260fa64583aa08bb39b",
+      "proof": {
+        "receipt": "assets/reference/current-existing-native-audio-source-manifest.json",
+        "pointer": "/outputs/18",
+        "manifest": "911_156995",
+        "sha256": "ab72df22763df217807afec1fcfdbb2acd9df98df821ae9571d83eb3d2dff594",
+        "meta_sha256": null
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/Audio/SubSystem_LikeButton_03.wav",
+      "sha256": "9ad5424e74f22cb1481a18919236bd55481db82c49617763d3df54d6d0aeff71",
+      "meta_sha256": "a004edf205bd040e38216a00b001bd11e8dc004c1e7b1951cbec0a8714699dc7",
+      "proof": {
+        "receipt": "assets/reference/current-existing-native-audio-source-manifest.json",
+        "pointer": "/outputs/26",
+        "manifest": "911_156995",
+        "sha256": "9ad5424e74f22cb1481a18919236bd55481db82c49617763d3df54d6d0aeff71",
+        "meta_sha256": null
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/Audio/SubSystem_LikeButton_02.wav",
+      "sha256": "56593fe6b8255b593392e8dda3c7f09f590ed5e197ae9e2afb78f1f581b330d6",
+      "meta_sha256": "c5c562b78fbed6259cb7fef0aca69568f6d9340fd7582bde06bb0f2493cd489f",
+      "proof": {
+        "receipt": "assets/reference/current-existing-native-audio-source-manifest.json",
+        "pointer": "/outputs/24",
+        "manifest": "911_156995",
+        "sha256": "56593fe6b8255b593392e8dda3c7f09f590ed5e197ae9e2afb78f1f581b330d6",
+        "meta_sha256": null
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/Audio/SubSystem_LikeButton_01.wav",
+      "sha256": "526de197b25084ef59d5470575c52e56fe0cf9f532d8cf93409d8de24e2d42cc",
+      "meta_sha256": "c251b2e65934082bba59ef671f5b8890bc6bf20bc4ec112638431f343d931ae1",
+      "proof": {
+        "receipt": "assets/reference/current-existing-native-audio-source-manifest.json",
+        "pointer": "/outputs/22",
+        "manifest": "911_156995",
+        "sha256": "526de197b25084ef59d5470575c52e56fe0cf9f532d8cf93409d8de24e2d42cc",
+        "meta_sha256": null
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/Audio/Main_Cursor_Normal.wav",
+      "sha256": "5924b1dbe481566a9b0dc0d40ef24c5e01dadc53a6dd88f178de0ca1bfcc759e",
+      "meta_sha256": "a852c49058819c5be6085acaf294858eb16af6c5c89e47cf5c2afbfa5ead3905",
+      "proof": {
+        "receipt": "assets/reference/current-existing-native-audio-source-manifest.json",
+        "pointer": "/outputs/20",
+        "manifest": "911_156995",
+        "sha256": "5924b1dbe481566a9b0dc0d40ef24c5e01dadc53a6dd88f178de0ca1bfcc759e",
+        "meta_sha256": null
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/GameEndPanelDemonKing.prefab",
+      "sha256": "439577253da1a2bab94330e232d92ed546118dc485f1ea9633b399e5674c06b4",
+      "meta_sha256": "a220026b0a5d18c04af5b211e66294248c65e1260ef1fccd3256b43ec844b182",
+      "proof": {
+        "receipt": "assets/reference/current-demon-result-panel-prefab-source-manifest.json",
+        "pointer": "/output",
+        "manifest": "911_156995",
+        "sha256": "439577253da1a2bab94330e232d92ed546118dc485f1ea9633b399e5674c06b4",
+        "meta_sha256": "a220026b0a5d18c04af5b211e66294248c65e1260ef1fccd3256b43ec844b182"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/ItemAwardIcon.prefab",
+      "sha256": "c07be1e8e41ee87df22629a4a5c3c3e559937deb0e33635d78736846471a990d",
+      "meta_sha256": "59e3208b453e7b823809522140261da9320578d4a35ccac1e8a173e7b6b48429",
+      "proof": {
+        "receipt": "assets/reference/current-884-shared-ui-prefabs-source-manifest.json",
+        "pointer": "/outputs/0",
+        "manifest": "911_156995",
+        "sha256": "c07be1e8e41ee87df22629a4a5c3c3e559937deb0e33635d78736846471a990d",
+        "meta_sha256": "59e3208b453e7b823809522140261da9320578d4a35ccac1e8a173e7b6b48429"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/ItemIconDefault.prefab",
+      "sha256": "48ccc2f6bf356aeaaea040e9ff0c2c62cd1c57dcacc5c5f611e6721e7481d7c5",
+      "meta_sha256": "57ace54b71399749821af855473f7a0314e227cd391ecb0f6a5c51a3ef80f27c",
+      "proof": {
+        "receipt": "assets/reference/current-884-shared-ui-prefabs-source-manifest.json",
+        "pointer": "/outputs/1",
+        "manifest": "911_156995",
+        "sha256": "48ccc2f6bf356aeaaea040e9ff0c2c62cd1c57dcacc5c5f611e6721e7481d7c5",
+        "meta_sha256": "57ace54b71399749821af855473f7a0314e227cd391ecb0f6a5c51a3ef80f27c"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/MonsterIcon_3803.prefab",
+      "sha256": "78ca640ce10a083f3acb1395084ea3ac9c478ff3d2984914e25886bbd41ce3ca",
+      "meta_sha256": "3f7a69b3e6ba5c8c6734cde9c9d917f1661fb83dacb72c7ac8f38cf82d09fd00",
+      "proof": {
+        "receipt": "assets/reference/current-884-additional-ui-prefabs-source-manifest.json",
+        "pointer": "/outputs/0",
+        "manifest": "911_156995",
+        "sha256": "78ca640ce10a083f3acb1395084ea3ac9c478ff3d2984914e25886bbd41ce3ca",
+        "meta_sha256": "3f7a69b3e6ba5c8c6734cde9c9d917f1661fb83dacb72c7ac8f38cf82d09fd00"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/ScriptableConfig/Modules/ItemIcon/ItemIconConfig.asset",
+      "sha256": "5b64b870ec8e25f54bc9c96c34d89570524d773d8e931260ba8701f6b57c7f3d",
+      "meta_sha256": "1c35417dfa9ae26c81fa51c2dd3c2c1879b32c52f6de1085048b1304198217a7",
+      "proof": {
+        "receipt": "assets/reference/current-identical-native-assets-source-manifest.json",
+        "pointer": "/outputs/160",
+        "manifest": "911_156995",
+        "sha256": "5b64b870ec8e25f54bc9c96c34d89570524d773d8e931260ba8701f6b57c7f3d",
+        "meta_sha256": "1c35417dfa9ae26c81fa51c2dd3c2c1879b32c52f6de1085048b1304198217a7"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/Image/ItemIcon/Materials/Public_NoAtlas/item_41021.asset",
+      "sha256": "5cc8cc29140deea0065377fc31c14d5cbbfbd419bc7cdde3ba38b720b2d4828a",
+      "meta_sha256": "8ebea0cfabeaaf145c92265a843a114362fd81073106d6282b775057c0b73492",
+      "proof": {
+        "receipt": "assets/reference/current-demon-result-images-source-manifest.json",
+        "pointer": "/sprites/77",
+        "manifest": "911_156995",
+        "sha256": "5cc8cc29140deea0065377fc31c14d5cbbfbd419bc7cdde3ba38b720b2d4828a",
+        "meta_sha256": "8ebea0cfabeaaf145c92265a843a114362fd81073106d6282b775057c0b73492"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
+      "sha256": "d859f650f114d76cedbbcab6c24ac704fbdf9675529e5531e5505dcae42870cd",
+      "meta_sha256": "082f96e5d6968fe70bd2b9e920afa90f242fabe3485737ec25491315918bf7ee",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sdf-fonts-source-manifest.json",
+        "pointer": "/outputs/24",
+        "manifest": "911_156995",
+        "sha256": "d859f650f114d76cedbbcab6c24ac704fbdf9675529e5531e5505dcae42870cd",
+        "meta_sha256": "082f96e5d6968fe70bd2b9e920afa90f242fabe3485737ec25491315918bf7ee"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/ItemDetailDialog.prefab",
+      "sha256": "b6ed5c694e2db8263fdd34098ada380d317f8c64068c9d5d3fcab1d539966b62",
+      "meta_sha256": "5b0cad32d519b9bd2e3d8b2e13315138730ad1d2f710cb168be52e7713cb84ad",
+      "proof": {
+        "receipt": "assets/reference/current-demon-result-item-detail-prefab-source-manifest.json",
+        "pointer": "/output",
+        "manifest": "911_156995",
+        "sha256": "b6ed5c694e2db8263fdd34098ada380d317f8c64068c9d5d3fcab1d539966b62",
+        "meta_sha256": "5b0cad32d519b9bd2e3d8b2e13315138730ad1d2f710cb168be52e7713cb84ad"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/Image/UI/ItemDetailDialog/ImgPurple_PopUps.asset",
+      "sha256": "8132418ebbfd0d6172f819c185de4ac6e880fb2fa15e4ba326edb35da126fd32",
+      "meta_sha256": "8e5fd152cc70c692ae1ca9c23c2681cf46a95405b6671afb7be215807b504bdc",
+      "proof": {
+        "receipt": "assets/reference/current-demon-result-images-source-manifest.json",
+        "pointer": "/sprites/53",
+        "manifest": "911_156995",
+        "sha256": "8132418ebbfd0d6172f819c185de4ac6e880fb2fa15e4ba326edb35da126fd32",
+        "meta_sha256": "8e5fd152cc70c692ae1ca9c23c2681cf46a95405b6671afb7be215807b504bdc"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/ScriptableConfig/Modules/ItemIcon/ItemIconAttachmentConfig.asset",
+      "sha256": "1a4272f85f30ae433406f48ce6fa48ada97dcb30a578022359d04c96bcd57355",
+      "meta_sha256": "ba277fe7950ad80fdc18e634e521bcad2975c8a25e8c8eb91b6dfccec88c3e2f",
+      "proof": {
+        "receipt": "assets/reference/current-identical-native-assets-source-manifest.json",
+        "pointer": "/outputs/161",
+        "manifest": "911_156995",
+        "sha256": "1a4272f85f30ae433406f48ce6fa48ada97dcb30a578022359d04c96bcd57355",
+        "meta_sha256": "ba277fe7950ad80fdc18e634e521bcad2975c8a25e8c8eb91b6dfccec88c3e2f"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/ExtraGetGo.prefab",
+      "sha256": "04453eafaf8354ff762a64249b18e0ccfa4e259548dc39599f4feec3235db0bd",
+      "meta_sha256": "49bb781a21c727926994574cff71a5ab195a95448cf84e5894ae6c7f719c86a7",
+      "proof": {
+        "receipt": "assets/reference/current-884-shared-ui-prefabs-source-manifest.json",
+        "pointer": "/outputs/2",
+        "manifest": "911_156995",
+        "sha256": "04453eafaf8354ff762a64249b18e0ccfa4e259548dc39599f4feec3235db0bd",
+        "meta_sha256": "49bb781a21c727926994574cff71a5ab195a95448cf84e5894ae6c7f719c86a7"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/CenterHintContent.prefab",
+      "sha256": "fef1116724e79ecba02fdbc39967965d8700451bf1b35d677f4da5ffe788fdbb",
+      "meta_sha256": "49a32371f8e812fddde5466ec1e5f9eb89277b664c111a96aaa197c3f4d09dd6",
+      "proof": {
+        "receipt": "assets/reference/current-884-shared-ui-prefabs-source-manifest.json",
+        "pointer": "/outputs/3",
+        "manifest": "911_156995",
+        "sha256": "fef1116724e79ecba02fdbc39967965d8700451bf1b35d677f4da5ffe788fdbb",
+        "meta_sha256": "49a32371f8e812fddde5466ec1e5f9eb89277b664c111a96aaa197c3f4d09dd6"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/bindings.json",
+      "sha256": "093c1910a2cf7a957590f6a4f95d5aa1cf86f26e90fa0f8ee4a346a6017f343e",
+      "meta_sha256": "87dbb99342fff5788dd2ae8bfbf89e96f398ecb0a9ee4b212e69ce6d077b021e",
+      "proof": {
+        "receipt": "assets/reference/current-demon-result-bindings-source-manifest.json",
+        "pointer": "/outputs/0",
+        "manifest": "911_156995",
+        "sha256": "093c1910a2cf7a957590f6a4f95d5aa1cf86f26e90fa0f8ee4a346a6017f343e",
+        "meta_sha256": "87dbb99342fff5788dd2ae8bfbf89e96f398ecb0a9ee4b212e69ce6d077b021e"
+      }
+    }
+  ],
+  "format_changed": false,
+  "operation": "Bind only existing arena/demon result audio and asset catalogs. Verify every current native event, PCM binding and the arena stop/fade/target settings against its unchanged complete bank. Result references, including private fonts, point to complete current installed outputs. Retain original directory bytes, native event IDs, ordered actions, GUIDs and adapters. Same content and format: no unused conversion or additional runtime validation."
+}
