@@ -27,6 +27,7 @@ namespace Zjcs.Offline.Story
         public void SetActiveUIVisible(object reference, bool visible)
         {
             if (!(visible ? hiddenReferences.Remove(reference) : hiddenReferences.Add(reference))) return;
+            if (!MainCanvasGroup) return;
             bool show = hiddenReferences.Count <= 0;
             MainCanvasGroup.alpha = show ? 1 : 0;
             MainCanvasGroup.interactable = show;
@@ -36,7 +37,7 @@ namespace Zjcs.Offline.Story
         {
             // This map scope has the original WorldUIRoot. Home roots and the
             // home bottom bar are owned by their own scene services.
-            if (visible) worldPanel.ShowUI(); else worldPanel.HideUI();
+            if (worldPanel) { if (visible) worldPanel.ShowUI(); else worldPanel.HideUI(); }
         }
         public void ResetStory()
         {

@@ -26,7 +26,7 @@
 
 完整小地图使用同一原生窗口容器，打开时只隐藏地图 HUD，保留容器所在画布；缩放、图例筛选和已访问地图切换复用正式地图模块。窗口关闭或关闭全部窗口时恢复当前地图几何与 HUD，并释放所属相机和视图引用。小地图自身的按钮分别绑定所属操作，不能由通用入口规则重复绑定为打开小地图。
 
-剧情主界面显隐使用原生 `WorldUIRoot` 指定的 `MainCanvasGroup`，保留强制显隐锁和各节点的隐藏引用；其他界面显隐独立调用原生位置的 `WorldPanel`。隐藏 HUD 不停用世界画布或弹窗容器。对白与选项按各自节点的隐藏配置持有和释放引用，结束或取消剧情时清理所属环境状态；这项共用接入不代表其余剧情整图已经完成游玩验证。
+剧情主界面显隐使用原生 `WorldUIRoot` 指定的 `MainCanvasGroup`，保留强制显隐锁和各节点的隐藏引用；其他界面显隐独立调用原生位置的 `WorldPanel`。隐藏 HUD 不停用世界画布或弹窗容器。对白与选项按各自节点的隐藏配置持有和释放引用，结束或取消剧情时清理所属环境状态；场景根对象先销毁时，清理只释放引用，不再访问已销毁的画布与面板。这项共用接入不代表其余剧情整图已经完成游玩验证。
 
 剧情页签与宅邸底栏查询按[当前查询来源](../../assets/reference/official-map/story-ui-queries-source-manifest.json)读取剧情注册对象的原生选中状态及共享底栏的实际显隐。查询不以可见性替代选中状态，未注册的页签不满足任一目标状态；条件输入保留原图连接。完整条件通知、跨场景调度及所属宅邸引导仍须继续接入与游玩验证。
 
@@ -93,6 +93,8 @@
 原始[地图聊天处理器](../../assets/reference/official-map/current-player-bubble-chat-handlers-source-manifest.json)保留发送者、频道、机器人、格子距离与系统规则的筛选顺序，通过同一共享玩家的接收回调驱动提示；场景停用、提示完成和实体移除沿用原始停止、回收与退订顺序。主角控制器及共享格子由所属场景提供，完整玩家挂载仍待接入。
 
 NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/official-map/current-island-npc-playables-source-manifest.json)读取官方注册表，保留对应预制体、粒子、材质和声音事件，复用经当前代码核对的公共演出类。退场按[当前删除处理器来源](../../assets/reference/official-map/current-story-npc-removal-source-manifest.json)并行等待各实体的演出停止，保留超时及跳过时直接删除的分支。原始 NPC 视图、容器与正式剧情调度的完整接入仍待完成。
+
+莓莓跑动使用[当前原生跑动序列](../../assets/reference/official-map/map10-chick-run-playable-source-manifest.json)的完整层级、定时引用和来源绑定，保留无限持续及停止时恢复原有 `run` 参数的配置；播放与回收复用公共原生 Playable 管理器。这项资源恢复尚未完成莓莓模型、剧情移动节点及整段救助流程的正式接入。
 
 绯乐根对象与完整视图按[当前原生来源](../../assets/reference/official-map/current-island-npc-views-source-manifest.json)保留层级、组件、状态配置和资源依赖，模型复用正式 NPC 的完整动画载荷及公共外观加载模块。实体生命周期与显示加载使用[共用平台绑定](world-map.md)。[气泡控制器](../../assets/reference/official-map/current-npc-bubble-tips-source-manifest.json)保留原始队列、打字、循环与停止分支，所属地图须注入实际台词及语言服务。
 

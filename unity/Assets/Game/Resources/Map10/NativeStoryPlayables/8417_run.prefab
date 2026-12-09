@@ -1,0 +1,146 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &9131027575528749421
+GameObject:
+  m_Component:
+  - component:
+      fileID: 3234379346674383213
+  - component:
+      fileID: -5183250668900583059
+  m_Layer: 0
+  m_Name: 8417_run
+  m_Tag: 0
+  m_IsActive: true
+--- !u!4 &3234379346674383213
+Transform:
+  m_GameObject:
+    fileID: 9131027575528749421
+  m_LocalRotation:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  m_LocalPosition:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  m_LocalScale:
+    x: 1.0
+    y: 1.0
+    z: 1.0
+  m_Children:
+  - fileID: 754160468616608109
+  m_Father:
+    fileID: 0
+--- !u!114 &-5183250668900583059
+MonoBehaviour:
+  m_GameObject:
+    fileID: 9131027575528749421
+  m_Enabled: 1
+  m_Name: ''
+  Prefab:
+    fileID: 0
+  mySource:
+    fileID: 0
+  myTarget:
+    fileID: 0
+  myApplyComponent:
+    fileID: 0
+  myEndDestroy: 1
+  DestroyOnRemove: 1
+  mySpeed: 1.0
+  myFadeInDuration: 0.0
+  myFadeOutDuration: 0.0
+  myTriggerList: []
+  myFadeoutTrigerList: []
+  myEndTrigerList: []
+  myPlayables:
+  - myTime: 0.0
+    myPlayable:
+      fileID: 1940867907223222637
+  m_Script:
+    fileID: 11500000
+    guid: bce1c23b143625ac322a4b9f11594d67
+    type: 3
+--- !u!1 &6497972109827635565
+GameObject:
+  m_Component:
+  - component:
+      fileID: 754160468616608109
+  - component:
+      fileID: 1940867907223222637
+  - component:
+      fileID: -55258169952568979
+  m_Layer: 0
+  m_Name: anim
+  m_Tag: 0
+  m_IsActive: true
+--- !u!4 &754160468616608109
+Transform:
+  m_GameObject:
+    fileID: 6497972109827635565
+  m_LocalRotation:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  m_LocalPosition:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  m_LocalScale:
+    x: 1.0
+    y: 1.0
+    z: 1.0
+  m_Children: []
+  m_Father:
+    fileID: 3234379346674383213
+--- !u!114 &1940867907223222637
+MonoBehaviour:
+  m_GameObject:
+    fileID: 6497972109827635565
+  m_Enabled: 1
+  m_Name: ''
+  Prefab:
+    fileID: 0
+  mySource:
+    fileID: 0
+  myTarget:
+    fileID: 0
+  myApplyComponent:
+    fileID: 0
+  myEndDestroy: 1
+  DestroyOnRemove: 1
+  mySpeed: 1.0
+  myFadeInDuration: 0.0
+  myFadeOutDuration: 0.0
+  myTriggerList: []
+  myFadeoutTrigerList: []
+  myEndTrigerList: []
+  myBoolParam: run
+  myBoolValue: 1
+  myFloatParam: ''
+  myFloatValue: 0.0
+  IntParam: ''
+  IntValue: 0
+  myTriggerParam: ''
+  PreStateNameAllowList: []
+  myDuration: -1.0
+  LayerName: ''
+  LayerWeight: 0.0
+  myEndResumeParam: 1
+  m_Script:
+    fileID: 11500000
+    guid: 48e0a7dd9c2fa77dda83de3b7e3dce53
+    type: 3
+--- !u!114 &-55258169952568979
+MonoBehaviour:
+  m_GameObject:
+    fileID: 6497972109827635565
+  m_Enabled: 1
+  m_Name: ''
+  ApplyTargetOfNullAttr: 0
+  m_Script:
+    fileID: 11500000
+    guid: 8811547e645bd6980ca21c58c99b9a4a
+    type: 3
