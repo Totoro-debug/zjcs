@@ -40,6 +40,8 @@
 
 既有角色战斗控制器按当前原生来源绑定，保留对象 GUID、序列化布局及既有片段加载入口；见[角色控制器来源](../../assets/reference/battle-animation/current-game-controllers-source-manifest.json)。
 
+[既有动画命名与控制器目录](../../assets/reference/battle-animation/current-appearance-animation-catalogs-source-manifest.json)逐项对应当前原生命名规则及官方控制器地址；保留规则顺序、占位参数、目录引用和资源身份。内容与格式一致时沿用现有载荷，角色动作的实际执行继续由所属流程维护。
+
 ## 自定义实现
 
 自由转职生成三组方案后取消不消耗转职石，最终确认才扣：免费方案零个、非免费一个。免费间隔沿原 168 小时，生成免费方案时推进，放弃不重置；费用、方案、职业和奖励同笔保存。
