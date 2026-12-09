@@ -47,6 +47,7 @@ foreach($relative in $paths){
     $proof[$relative]=$expected
 }
 foreach($relative in @('Offline/ProfessionUI/OfflineNativeInventoryView.cs','Offline/ProfessionUI/OfflineNativeInventoryView.cs.meta',
+    'Offline/ProfessionUI/OfflineInactiveUiFactory.cs','Offline/ProfessionUI/OfflineInactiveUiFactory.cs.meta',
     'Offline/Cooking/OfflineCookingService.cs','Offline/Cooking/OfflineCookingService.cs.meta')){
     $key='unity/Assets/Game/Runtime/'+$relative;$source=Join-Path $repository $key;$target=Join-Path $project ('Assets/Game/Runtime/'+$relative)
     Copy-Item -LiteralPath $source -Destination $target -Force

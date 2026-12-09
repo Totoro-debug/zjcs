@@ -24,7 +24,8 @@ namespace Zjcs.Offline.CookingUI
     }
     public sealed class OfflineCookingPageView : IDisposable
     {
-        private GameObject page, staging;
+        private GameObject page;
+        private OfflineInactiveUiFactory factory;
         private OfflineCookingPageContext context;
         private IDisposable pageBinding, stagingBinding;
         private ItemIconAttachmentManager attachments;
@@ -43,11 +44,10 @@ namespace Zjcs.Offline.CookingUI
                 throw new ArgumentException("Bind the complete original cooking page before activation.");
             page = root; Assets = assets; context = value; closing = false;
             try {
-                staging = new GameObject("Inactive original cooking injection", typeof(RectTransform));
-                staging.SetActive(false); staging.transform.SetParent(root.transform, false);
-                pageBinding = Register(root); stagingBinding = Register(staging);
+                factory = new OfflineInactiveUiFactory(root.transform, "Inactive original cooking injection", BindTree);
+                pageBinding = Register(root); stagingBinding = Register(factory.Staging);
                 Materials = new OfflineNativeMaterialIcons(assets.IconConfig, id => assets.Item(id),
-                    info => assets.Item(info.ClassId).ItemType, assets.TypePrefab, assets.IdPrefab, staging.transform,
+                    info => assets.Item(info.ClassId).ItemType, assets.TypePrefab, assets.IdPrefab, factory.Staging.transform,
                     (prefab, parent, reset, active) => Instantiate(prefab, parent, false, reset, active), assets.LightRed);
                 Services = value.CreateServices(this) ?? throw new InvalidOperationException("Bind actual cooking transactions.");
                 Items = value.CreateItems(this) ?? throw new InvalidOperationException("Bind actual cooking item icons.");
@@ -85,14 +85,8 @@ namespace Zjcs.Offline.CookingUI
         }
         public GameObject Instantiate(GameObject prefab, Transform parent, bool world = false, bool reset = false, bool active = true)
         {
-            if (!staging || closing) throw new InvalidOperationException("The original cooking page is closing.");
-            var root = UnityEngine.Object.Instantiate(prefab, staging.transform, false);
-            try {
-                BindTree(root); root.transform.SetParent(parent, world);
-                if (reset) { root.transform.localPosition = Vector3.zero; root.transform.localRotation = Quaternion.identity; root.transform.localScale = Vector3.one; }
-                root.SetActive(active); return root;
-            }
-            catch { UnityEngine.Object.Destroy(root); throw; }
+            if (factory == null || closing) throw new InvalidOperationException("The original cooking page is closing.");
+            return factory.Create(prefab, parent, world, reset, active);
         }
         public void Dispose()
         {
@@ -106,8 +100,8 @@ namespace Zjcs.Offline.CookingUI
             Materials?.Dispose(); Materials = null;
             attachments?.Dispose(); attachments = null;
             pageBinding?.Dispose(); stagingBinding?.Dispose(); pageBinding = stagingBinding = null;
-            if (staging) UnityEngine.Object.Destroy(staging);
-            page = staging = null; Services = null; Items = null; Assets = null; context = null;
+            factory?.Dispose(); factory = null;
+            page = null; Services = null; Items = null; Assets = null; context = null;
         }
     }
 }

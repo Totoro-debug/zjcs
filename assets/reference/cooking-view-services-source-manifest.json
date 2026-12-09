@@ -49,10 +49,13 @@
     }
   },
   "runtime_bindings": {
-    "scripts/prepare_cooking_view_services.py": "557b6c2c5ff8810f7b905f9a5259453d6ca9ec485a25317ddf28010eb9b65551",
-    "scripts/test_cooking_ui_controls.ps1": "5504aec0643a42a330fda1bd9eb31e30e76040675eb984c92417817b38a5eb86",
+    "scripts/prepare_cooking_view_services.py": "e51f4651e8e5c9283ec48c6cf69665e76eae20ba1e57c24c11d0733346f51bb8",
+    "scripts/test_cooking_ui_controls.ps1": "2e88761842280bab8ea4339a1ba1e825dee7d5470993e8385274c0a06b980001",
     "scripts/fixtures/cooking_ui_controls_validation.cs": "b5c758e42fa956e9074529172d97b0b75a9513b3e3f8e8c758d7f424bf6becf9",
     "scripts/fixtures/cooking_view_services_validation.cs": "3c5fa78b6b3ec13bd25a73ce69f9af54c66e46d23067214a7511b1e511f71e87",
+    "scripts/test_cooking_detail_native.ps1": "1305c475335e1613fdfedcfc73ea95bfd8b444d4cc144503b714d71dd5737cff",
+    "scripts/prepare_cooking_detail_native_validation.py": "a2c5ab37180d4c6e80c8fc01748cfbf845842f131892ac9cc1795c5a3cd1c29f",
+    "scripts/fixtures/cooking_detail_native_validation.cs": "43fd57ec84df24d7798f55d07d196c4588b283b9de965d28925f046d2848a1c8",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingAssets.cs": "bb64ab485beec6b4a0ced5a988414c6c77c3d89473dfa267291c94e9f222b17d",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingAssets.cs.meta": "c386e22053ab998050884686731c41b86fec0b513ae01eac9ce179f08cecccf6",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingDescriptions.cs": "ecdbdf1b1c2f1b64f3d6dc5a80d8e123349e85c75a840b8cbf46f0bdf531b83b",
@@ -63,9 +66,11 @@
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingDetailConfiguration.cs.meta": "2779470594c80a47ad8e99f06c97e08caa3b8e04aa9f79e56bd9da76350cb96e",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingDetailServices.cs": "cdbe0bacd83a6e145052532b59f9a10a311a738f1f8626298b90c26c29114bbd",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingDetailServices.cs.meta": "f75a47de24b18fe35e575b88c3a4674a254c20fcd7dbee57a8885c9514af2015",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingDetailView.cs": "654b675e65480d06debe3dd307d30e651268a9352df19bbabdaf4c18612e16d7",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingDetailView.cs.meta": "96fdcf030ab87cfefbe4e998ee02dd6b09d5dbd5a3acd995f65a795a339096e5",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingFormulaUseServices.cs": "ff7b312b46cfa2711284fe11bbb05d800001b3071dc9644759c36fa927653683",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingFormulaUseServices.cs.meta": "9db17b37a2ea151c3f855fbd7ec2b7950d34545cb524dac5b7b570e4f44d1b36",
-    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingPageView.cs": "300c544aa0c62cbf39a92a203a840f585d52987cfd3baf62b989b4395b5f6fd9",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingPageView.cs": "65a29368cf7565bc8d443dd965fbab29d94a93676f21398a34d90995399551c8",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingPageView.cs.meta": "a7cd2c824b87128ee1564950bdce4b102008e02b7a7db96b750c62fb17cca54c",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingPlayerView.cs": "05a572564eec0f286e2bc2c502b71dd144055469fd0f913f6bb82f41c52adbef",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingPlayerView.cs.meta": "5e9134fb348f2ba7084eb82fc52b1c35342a37fcfbbca66cc21a5273e91a521d",
@@ -75,6 +80,8 @@
     "unity/Assets/Game/Runtime/Offline/CookingUI/Zjcs.Offline.CookingUI.asmdef.meta": "6b3c9ce9355c8740ddde0df4260a7f20913f02d713750dd4b3724edc7afb0e00",
     "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineNativeInventoryView.cs": "5c3ab4fd07840df3ef58470acd24512cfad6baa577fe58fbed09aa369d48a6f8",
     "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineNativeInventoryView.cs.meta": "bc854d7824ca6d7b1930ddcc142943bf944c87104217a6afc898b5b3381b04db",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineInactiveUiFactory.cs": "c7b226d644cdaf0b1a8b3abba908ce80f15ae1843dd76f142ea60adaa0e00757",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineInactiveUiFactory.cs.meta": "d7ea77ec05841d4c6aac14cb98a44e3fc02e46d3dc5776bf814e8dba55941a9b",
     "unity/Assets/Game/Runtime/Offline/Cooking/OfflineCookingService.cs": "6e28b2ee7739410dea79af6ab30bc86593c4a92a2ba694c502ef0a0b1d321cb1",
     "unity/Assets/Game/Runtime/Offline/Cooking/OfflineCookingService.cs.meta": "3cb52bce0ec4a0b40ac027bc0ecc921bdf35f2629f913f6451f7bac3a9a42c94"
   },
@@ -84,7 +91,7 @@
     "Original recipe CanMake checks the Always condition and material capacity; unlock qualification remains a separate query.",
     "Original cooking descriptions share the current effect data, skill-property calculator and permanent-property formula; the role supplies scope qualification.",
     "Committed local cooking updates original material IDs then output before source-specific award presentation and asynchronous request completion.",
-    "Native page injection occurs while inactive, including pooled loop rows; the application must supply actual item detail, description, sound and window owners.",
+    "Native page and detail scopes share inactive clone injection, preserving requested local/world transforms and binding pooled rows before Awake; the application supplies actual item detail, description, sound and window owners.",
     "Original formula-use content commits learning on the existing role, publishes inventory/new-mark updates, then completes asynchronously before broadcasting the learned cooking name; native content owns its shared award subscription."
   ],
   "scope": "Native cooking service and inactive page binding modules; full native page interaction and the complete furnace building remain separate."

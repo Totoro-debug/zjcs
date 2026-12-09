@@ -40,9 +40,12 @@ def prepare(check=False):
         inputs[proof.relative_to(ROOT).as_posix()] = sha(proof)
     runtime = ROOT / 'unity/Assets/Game/Runtime'
     paths = [Path(__file__), ROOT / 'scripts/test_cooking_ui_controls.ps1',
-        ROOT / 'scripts/fixtures/cooking_ui_controls_validation.cs', ROOT / 'scripts/fixtures/cooking_view_services_validation.cs']
+        ROOT / 'scripts/fixtures/cooking_ui_controls_validation.cs', ROOT / 'scripts/fixtures/cooking_view_services_validation.cs',
+        ROOT / 'scripts/test_cooking_detail_native.ps1', ROOT / 'scripts/prepare_cooking_detail_native_validation.py',
+        ROOT / 'scripts/fixtures/cooking_detail_native_validation.cs']
     paths.extend(path for path in (runtime / 'Offline/CookingUI').iterdir() if path.is_file())
-    for name in ('Offline/ProfessionUI/OfflineNativeInventoryView.cs', 'Offline/Cooking/OfflineCookingService.cs'):
+    for name in ('Offline/ProfessionUI/OfflineNativeInventoryView.cs', 'Offline/ProfessionUI/OfflineInactiveUiFactory.cs',
+                 'Offline/Cooking/OfflineCookingService.cs'):
         paths.extend((runtime / name, runtime / (name + '.meta')))
     record = dict(manifest=source.version, inputs=inputs, methods=methods,
         runtime_bindings={path.relative_to(ROOT).as_posix(): sha(path) for path in paths},
@@ -52,7 +55,7 @@ def prepare(check=False):
             'Original recipe CanMake checks the Always condition and material capacity; unlock qualification remains a separate query.',
             'Original cooking descriptions share the current effect data, skill-property calculator and permanent-property formula; the role supplies scope qualification.',
             'Committed local cooking updates original material IDs then output before source-specific award presentation and asynchronous request completion.',
-            'Native page injection occurs while inactive, including pooled loop rows; the application must supply actual item detail, description, sound and window owners.',
+            'Native page and detail scopes share inactive clone injection, preserving requested local/world transforms and binding pooled rows before Awake; the application supplies actual item detail, description, sound and window owners.',
             'Original formula-use content commits learning on the existing role, publishes inventory/new-mark updates, then completes asynchronously before broadcasting the learned cooking name; native content owns its shared award subscription.'
         ], scope='Native cooking service and inactive page binding modules; full native page interaction and the complete furnace building remain separate.')
     raw = (json.dumps(record, ensure_ascii=False, indent=2) + '\n').encode()
