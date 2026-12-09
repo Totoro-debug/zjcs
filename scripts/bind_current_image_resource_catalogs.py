@@ -22,7 +22,7 @@ RECEIPT = 'assets/reference/current-image-resource-catalogs-source-manifest.json
 EXTRA = 'assets/reference/current-partner-got-gray-prefab-source-manifest.json'
 
 
-def stage(work, selection_path):
+def stage(work, selection_path, targets=TARGETS, receipt=RECEIPT):
     assert work.parent == ROOT / 'output/validation' and selection_path.is_relative_to(ROOT / 'output/validation')
     assert Path(json.loads((work / '.zjcs-validation.json').read_text(encoding='utf-8-sig'))['repository']).resolve() == ROOT
     source = OfficialSource()
@@ -100,7 +100,9 @@ def stage(work, selection_path):
             proof=dict(path=selected['receipt'], sha256=inputs[selected['receipt']], pointer=selected['pointer'], output_sha256=selected['sha256']))
         return dependencies[local]
     catalogs, outputs = [], []
-    for target in TARGETS:
+    assert targets and len(targets) == len(set(targets))
+    assert re.fullmatch(r'assets/reference/current-[a-z0-9-]+-source-manifest\.json', receipt)
+    for target in targets:
         raw, meta = read(target), read(target + '.meta')
         assert any(row['manifest'] == '884_156692' and row['sha256'] == sha(raw) for row in remaining[target]['historical'])
         data = yaml.load(raw.split(b'\n', 3)[3], Loader=yaml.CSafeLoader)['MonoBehaviour']
@@ -144,7 +146,7 @@ def stage(work, selection_path):
     folder = work / 'image-resource-catalogs-current'
     folder.mkdir(exist_ok=True)
     (folder / 'plan.json').write_bytes(json_bytes(dict(manifest=source.version, apk_sha256=source.apk_sha256, format_changed=False,
-        inputs=inputs, current_asset_manifest_sha256=sha(manifest_raw), catalogs=catalogs, outputs=outputs,
+        inputs=inputs, receipt=receipt, current_asset_manifest_sha256=sha(manifest_raw), catalogs=catalogs, outputs=outputs,
         operation='Bind only existing image/prefab catalog entries to current asset paths/addresses and current resource payload proofs. Preserve catalog bytes, local aliases, ordered references and GUIDs; local GUID aliases remain local keys and are not reported as original official asset GUIDs.')))
 
 
@@ -154,7 +156,9 @@ def install(work):
     plan = json.loads((work / 'image-resource-catalogs-current/plan.json').read_bytes())
     source = OfficialSource()
     assert plan['manifest'] == source.version and plan['apk_sha256'] == source.apk_sha256
-    assert not plan['format_changed'] and not (ROOT / RECEIPT).exists()
+    receipt = plan.get('receipt', RECEIPT)
+    assert re.fullmatch(r'assets/reference/current-[a-z0-9-]+-source-manifest\.json', receipt)
+    assert not plan['format_changed'] and not (ROOT / receipt).exists()
     for name, expected in plan['inputs'].items():
         assert sha((ROOT / name).read_bytes()) == expected, name
     for row in plan['outputs']:
@@ -162,7 +166,7 @@ def install(work):
         raw = path.read_bytes()
         assert sha(raw) == row['sha256'] and sha(Path(str(path) + '.meta').read_bytes()) == row['meta_sha256']
         path.write_bytes(raw)
-    (ROOT / RECEIPT).write_bytes(json_bytes(dict(plan, installed=True)))
+    (ROOT / receipt).write_bytes(json_bytes(dict(plan, installed=True)))
     print('Bound current existing resource catalogs:', len(plan['outputs']), flush=True)
 
 
@@ -171,9 +175,11 @@ if __name__ == '__main__':
     parser.add_argument('mode', choices=('stage', 'install'))
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--selection', type=Path)
+    parser.add_argument('--target', action='append')
+    parser.add_argument('--receipt', default=RECEIPT)
     args = parser.parse_args()
     if args.mode == 'stage':
         assert args.selection
-        stage(args.work.resolve(), args.selection.resolve())
+        stage(args.work.resolve(), args.selection.resolve(), args.target or TARGETS, args.receipt)
     else:
         install(args.work.resolve())
