@@ -45,6 +45,39 @@ namespace Zjcs.Offline.HomeTaskUI
         public TaskUI.ICondition Acquisition(int classId)
             => Create(data.Task(classId).CopyOriginalRow()["AcquestCondition"] as JObject, null);
 
+        // Shared by task rows in Home and World. Read providers retain the
+        // original condition's met/progress order and description-only clamp.
+        public static TaskUI.ConditionDescComponent DescribeProgress(string type, string key,
+            Func<bool> isMet, Func<(long current, long target)> progress,
+            string metColor, string notMetColor, int mapClassId = 0, int region = 0)
+        {
+            var result = new TaskUI.ConditionDescComponent {
+                Key = key,
+                TextProcessor = new TextProcessor(isMet() ? metColor : notMetColor)
+            };
+            switch (type) {
+                case "WorldMapProgressCondition": {
+                    var value = progress();
+                    result.Args = new object[] { new CultureTextArg($"region_{mapClassId}_{region}"),
+                        $"{value.current}%", $"{value.target}%" };
+                    break;
+                }
+                case "MapGameTotalCountCondition":
+                case "TotalOpenChestCondition":
+                case "DemonBattleLayerPassCondition": {
+                    var value = progress();
+                    result.Args = new object[] { Math.Min(value.current, value.target), value.target };
+                    break;
+                }
+                case "MapLogicEntityEndByTagCondition": {
+                    var value = progress();
+                    result.Args = new object[] { value.current, value.target };
+                    break;
+                }
+            }
+            return result;
+        }
+
         internal IHomeConditionNotification RequireNotification(TaskUI.ICondition condition)
         {
             if (condition is Condition leaf && ReferenceEquals(leaf.value.Owner, this)) return leaf;
@@ -138,32 +171,11 @@ namespace Zjcs.Offline.HomeTaskUI
             public bool Met() { var value = Progress(); return value.current >= value.target; }
             public TaskUI.ConditionDescComponent Description(string metColor, string notMetColor)
             {
-                // Selected ICondition.GetDescComponent / ConditionTextUtils.
-                var result = new TaskUI.ConditionDescComponent {
-                    Key = key ?? "condition_" + Type.Substring(0, Type.Length - "Condition".Length) + "_desc",
-                    TextProcessor = new TextProcessor(Met() ? metColor : notMetColor)
-                };
-                switch (Type) {
-                    case "WorldMapProgressCondition": {
-                        var value = Progress();
-                        result.Args = new object[] { new CultureTextArg($"region_{Map}_{Region}"),
-                            $"{value.current}%", $"{value.target}%" };
-                        break;
-                    }
-                    case "MapGameTotalCountCondition":
-                    case "TotalOpenChestCondition":
-                    case "DemonBattleLayerPassCondition": {
-                        var value = Progress();
-                        result.Args = new object[] { Math.Min(value.current, value.target), value.target };
-                        break;
-                    }
-                    case "MapLogicEntityEndByTagCondition": {
-                        var value = Progress();
-                        result.Args = new object[] { value.current, value.target };
-                        break;
-                    }
-                }
-                return result;
+                return DescribeProgress(Type,
+                    key ?? "condition_" + Type.Substring(0, Type.Length - "Condition".Length) + "_desc",
+                    Met, Progress, metColor, notMetColor,
+                    Type == "WorldMapProgressCondition" ? Map : 0,
+                    Type == "WorldMapProgressCondition" ? Region : 0);
             }
         }
 

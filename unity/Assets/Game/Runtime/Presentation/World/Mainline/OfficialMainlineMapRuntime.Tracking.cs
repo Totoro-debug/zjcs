@@ -207,6 +207,7 @@ namespace Zjcs.Presentation.World
                     previousTaskProgress = progress;
                 }
             }
+            public void RefreshTaskState() => RefreshPlayer(true);
             public void Tick()
             {
                 if (disposed) return;

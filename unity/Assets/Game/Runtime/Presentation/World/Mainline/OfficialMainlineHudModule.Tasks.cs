@@ -34,7 +34,11 @@ namespace Zjcs.Presentation.World
                     host.progressionSave.GetCurrentTask(out var task, out bool ready);
                     if (task == null || !ready) return;
                     var result = host.progressionSave.ClaimTask(task.classId);
-                    if (result.IsApplied) UpdateWorldLabels();
+                    if (result.IsApplied)
+                    {
+                        host.tracking?.RefreshTaskState();
+                        UpdateWorldLabels();
+                    }
                 });
                 TaskObject(pinnedTaskFields.mTraceBtn).GetComponent<Button>().onClick.AddListener(() => {
                     host.TrackCurrentMapTask(); RefreshPinnedWorldTask();
@@ -65,10 +69,23 @@ namespace Zjcs.Presentation.World
                 var goal = taskUiData.components.Single(value => value.panel == "TaskListItem" && value.type == "TaskGoal").fields;
                 var item = taskUiData.components.Single(value => value.panel == "TaskListItem" && value.type == "TaskConditionItem").fields;
                 TaskObject(pinnedTaskFields.myTaskTitle).GetComponent<TMP_Text>().text = TaskText("task_" + task.classId + "_title");
-                string region = condition.type == "WorldMapProgressCondition" ? TaskText("region_" + condition.mapClassId + "_" + condition.region) : string.Empty;
                 host.progressionSave.GetTaskProgress(condition, out long current, out long target);
+                var description = Zjcs.Offline.HomeTaskUI.OfflineHomeTaskConditionReader.DescribeProgress(
+                    condition.type, "task_" + task.classId + "_progress", () => ready,
+                    () => {
+                        if (condition.type != "WorldMapProgressCondition") return (current, target);
+                        int raw = host.progressionSave.Save.World.Maps.FirstOrDefault(map => map.MapClassId == condition.mapClassId)
+                            ?.Regions.FirstOrDefault(region => region.Region == condition.region)?.Progress ?? 0;
+                        return ((long)(int)((float)raw / 10000f * 100f),
+                            (long)(int)((float)condition.progress / 10000f * 100f));
+                    }, ColorUtility.ToHtmlStringRGB(new Color(taskUiData.enoughColor[0], taskUiData.enoughColor[1],
+                        taskUiData.enoughColor[2], taskUiData.enoughColor[3])),
+                    ColorUtility.ToHtmlStringRGB(new Color(taskUiData.lackColor[0], taskUiData.lackColor[1],
+                        taskUiData.lackColor[2], taskUiData.lackColor[3])), condition.mapClassId, condition.region);
+                object[] arguments = description.Args?.Select(value => value is Zjcs.Official.World.NativeLabelUI.Framework.CultureTextArg text
+                    ? (object)TaskText(text.KeyOrText) : value).ToArray() ?? Array.Empty<object>();
                 TaskObject(item.mText).GetComponent<TMP_Text>().text = string.Format(CultureInfo.CurrentCulture,
-                    TaskText("task_" + task.classId + "_progress"), region, target, current);
+                    description.TextProcessor.Process(TaskText(description.Key)), arguments);
                 TMP_Text progress = TaskObject(goal.ProgressText).GetComponent<TMP_Text>();
                 bool showProgress = condition.type == "WorldMapProgressCondition";
                 if (showProgress) { current /= 100; target /= 100; }

@@ -1,0 +1,45 @@
+{
+  "manifest": "911_156995",
+  "verified_code_inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/ICondition.cs": "60fa9a7988cc1b976cef01d606f36bacd936d7879949dae145f3674ae5e749cd",
+    ".tools/source-packages/current/official-code/common-source/Common/ConditionTextUtils.cs": "bd926f6466d89b960fd241a1336bc2ecce542cc5d72ebc5c47ae9825c268e62d",
+    ".tools/source-packages/current/official-code/common-source/Common/ConditionTextProcessor.cs": "be06a74639d5196a9013cc4527a46e867278fdd6aefc534d351ff47ca973d46d",
+    ".tools/source-packages/current/official-code/common-source/Common/TextUnchangedProcessor.cs": "1407db477eff3a6f6f895c8611c570ecafc96ef92f6a9ff380787e3a63395c88",
+    ".tools/source-packages/current/official-code/common-source/Common/LanguageUtils.cs": "9247a48d4b6bc6616ca676576ffdc7898e4c74b44aace89fb36f000a910d24b3",
+    ".tools/source-packages/current/official-code/common-source/Common/MapGameTotalCountCondition.cs": "321f14f06d2c5895e750e2c40016f22644c2b3361723d6e317999ea6f2abcde3",
+    ".tools/source-packages/current/official-code/common-source/Common/TotalOpenChestCondition.cs": "4bb6ac7466d2acb0829e17c4c454a00337ac3477496bac3de1813b62cc53da57",
+    ".tools/source-packages/current/official-code/common-source/Common/DemonBattleLayerPassCondition.cs": "a4414a78f9797708208e869feda58d7c1cc53e0213535e4fa240553f383d6a3c",
+    ".tools/source-packages/current/official-code/client-source/ClientMapLogicEntityEndByTagCondition.cs": "7d58c102a9f49089d86fa8e71d897eb55cd8f5b20b49d983692934a9eaefb380",
+    ".tools/source-packages/current/official-code/client-source/ClientWorldMapProgressCondition.cs": "fdeaa5bd443988d886e49b71911a54dfb7221e7641ed5a6005671851495783a8",
+    ".tools/source-packages/current/official-code/client-source/TaskConditionItem.cs": "21dd44dc015797b22407c83c8286c148dc087cf47f87043281ceb7576abe0651",
+    ".tools/source-packages/current/official-code/client-source/TaskConditionItemBase.cs": "4c7418225479f3741c619bd6ea2bdc802e11bc73a20a95ae4cd818f77a9a94d9",
+    ".tools/source-packages/current/official-code/client-source/TaskListItem.cs": "3c3c01b60b484df32f60f10222e263b9d01ee5a429c798dd1d055160d3401c13",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "inputs": {
+    "scripts/prepare_current_world_task_descriptions.py": "df68efdc7e83e0509a92770c7114ea97de4f19831ded08833a03eb492aef9c6a",
+    "assets/reference/home-task-condition-reader-source-manifest.json": "34a7dd1baa67bf0ba6f30067f5293aaba27de5d061ca70f0c26ba9b2eb147ae1",
+    "scripts/fixtures/map10_task_guides_validation.cs": "3fd73a48e8052cabbf37378d1c256f6d4f24f961ca7c606278c92960e39390da",
+    "assets/reference/official-map/current-map10-native-ui-source-manifest.json": "17039e6750d412d6d4898266f9245681adc3267ad0d9d67a3be67195c874ab20"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Offline/HomeTaskUI/OfflineHomeTaskConditionReader.cs": "6df877947ada140634dcff74e89009637a5c7c6aa79a80f43704bf25c7fc4376",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.Tracking.cs": "8d58dc41c1a25f5f5045ca18469098f18ba0f2184f07154a8675a4bee3967ef3"
+  },
+  "adapter": {
+    "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineHudModule.Tasks.cs",
+    "start": "                var description = ",
+    "end": "                TMP_Text progress = ",
+    "sha256": "1488d31b00c2b93c1a43f75c1be40e1a6416972518d964873c5e82dc1d624ea8"
+  },
+  "claim_binding": {
+    "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineHudModule.Tasks.cs",
+    "start": "                    var result = host.progressionSave.ClaimTask(task.classId);",
+    "end": "                TaskObject(pinnedTaskFields.mTraceBtn)",
+    "sha256": "9a6291a2e4dcef7907e4039e7fff82329cab6e1230f60556926689e85b81a2a0"
+  },
+  "scope": "Share the existing Home condition descriptor with World rows, verifying the current description arguments, description-only count clamp and condition colors. Synchronize the shared tracker after a real claim before refreshing the next task row. Runtime guide inputs use an isolated profile and the automatic condition evaluator; declared win-count and 75-percent preconditions are not successful battle/area playthrough claims. Later automatic story triggers remain separate integration work."
+}
