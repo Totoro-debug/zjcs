@@ -441,6 +441,7 @@ namespace Zjcs.Presentation.World
 
             public void SetAvatarPosition(MapGridPoint point)
             {
+                host.RecordStoryRegionPosition(currentGrid, point);
                 currentGrid = point;
                 if (host.avatar != null) host.avatar.transform.position = GridToWorld(point);
                 if (host.localSave != null)

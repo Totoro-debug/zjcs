@@ -25,12 +25,14 @@ def prepare(work):
     shutil.copy2(source, destination)
     fixture = ROOT / 'scripts/fixtures/map10_region_catalog_validation.cs'
     shutil.copy2(fixture, folder / 'Map10RegionCatalogValidation.cs')
+    shutil.copy2(ROOT / 'scripts/fixtures/map10_region_entry_validation.cs', folder / 'Map10RegionEntryValidation.cs')
     entry = (ROOT / 'scripts/fixtures/opening_island_entry_validation.cs').read_text('utf-8-sig')
     marker = '                VerifyFirstBattleRegionGate(runtime);'
     if entry.count(marker) != 1:
         raise ValueError('Review the changed opening validation insertion point')
     (folder / 'OpeningIslandEntryValidation.cs').write_text(entry.replace(marker,
-        marker + '\n                Map10RegionCatalogValidation.Check(runtime);'), encoding='utf8')
+        marker + '\n                Map10RegionCatalogValidation.Check(runtime);'
+        + '\n                Map10RegionEntryValidation.Check(runtime);'), encoding='utf8')
 
 
 if __name__ == '__main__':

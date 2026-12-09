@@ -114,6 +114,7 @@ namespace Zjcs.Presentation.World
             {
                 MapGridPoint previous = host.navigation.currentGrid;
                 host.navigation.currentGrid = point;
+                host.RecordStoryRegionPosition(previous, point);
                 if (RulesSession == null) return;
                 RulesSession.CharacterMoved(point, previous);
                 SynchronizePuzzleEntities();
@@ -227,6 +228,8 @@ namespace Zjcs.Presentation.World
                 MapPuzzleEntityState[] states = RulesSession?.Save();
                 Action restoreAdditionalState = CaptureAdditionalStateRollback();
                 MapGridPoint player = host.navigation.currentGrid;
+                MapGridPoint? storyPrevious = host.storyRegionPreviousGrid;
+                bool storyMoved = host.storyRegionIsMove;
                 byte[] visibilityBefore = host.mapGridVisibility?.Snapshot();
                 bool progressPendingBefore = RegionProgressPending;
                 mutationActive = true;
@@ -237,6 +240,8 @@ namespace Zjcs.Presentation.World
                     if (states != null) RestoreSession(states);
                     restoreAdditionalState?.Invoke();
                     host.navigation.SetAvatarPosition(player);
+                    host.storyRegionPreviousGrid = storyPrevious;
+                    host.storyRegionIsMove = storyMoved;
                     if (RulesSession != null) SynchronizePuzzleEntities();
                     if (visibilityBefore != null) host.RestoreMapVisibility(visibilityBefore);
                     RegionProgressPending = progressPendingBefore;

@@ -184,6 +184,7 @@ namespace Zjcs.Presentation.World
 
             protected override void OnEntryReady()
             {
+                Host.InitializeStoryRegionEntry();
                 Host.storyAutoTriggerLastRegion = Host.QueryStoryMapRegion(Host.navigation.currentGrid);
                 Host.EvaluateAutoStartStories();
             }

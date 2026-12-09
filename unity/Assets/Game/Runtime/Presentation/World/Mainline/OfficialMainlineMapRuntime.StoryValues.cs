@@ -249,6 +249,8 @@ namespace Zjcs.Presentation.World
                     return handInItems.TryGetValue(input.handInItemId, out Map13RuntimeHandInItem handIn)
                         && progressionSave.CanHandInItem(handIn.Id, handIn.CanHandTimes);
                 case "CheckMapEntityStateNode": return CheckStoryMapEntityState(input);
+                case "EnterMapRegionConditionNode":
+                    return IsStoryRegionEntryMet(input);
                 case "PlayerOnMapConditionNode":
                     StoryBooleanFields playerMap = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
                     return battleController == null && IsPlayerInStoryMap(playerMap.MapClassId, playerMap.RegionId);
