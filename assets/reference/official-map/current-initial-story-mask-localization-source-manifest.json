@@ -1,0 +1,18 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    "assets/reference/character-creation/initial-mask-hints-source-manifest.json": "614f328e67faa92b17572fa0fa4abf753d6ab26019fc3322a79eea6a2cb9ccc3",
+    "assets/reference/official-map/story-mask-native-source-manifest.json": "c0f747bfef232823980b725102af961e24c547286d9163609d87ed0737021b72",
+    "assets/reference/official-map/story-mask-runtime-source-manifest.json": "ea980b3ab082d2e1eb59448ecbe132eeeb6175eb3126debe59783231376251ca",
+    "scripts/fixtures/map10_story_mask_hints_validation.cs": "a4e1cc78857b5db326fcba88fdf0c8b9bb50c882abe64798c936303d352f6846",
+    "scripts/prepare_current_story_mask_hints_validation.py": "474c5294378867548baaa9873610a838943df7e6d0a4ff887facfcc1750fe98a"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Presentation/World/NativeStoryMaskHost.cs": "fc0231886503c679e2e49d81a3499981006a6eed93419235a166effc2bb4441c",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.FurnitureStoryHints.cs": "b4b0ad8d4514d1e5ddd095c0fa142f6508d74fa9002352ee16d31f98aaa181fa",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryUI.cs": "599e1c27f318b0ba64816a350e7060e97b7613df3fcaa34ab5cac8c0775562a3",
+    "unity/Assets/Game/Resources/StoryUI/initial-mask-hints.json": "e28f67ea51f8802de2011725a318cd51bdaf6ae1518c54d1b7510f723b58b07b",
+    "unity/Assets/Game/Resources/StoryUI/initial-mask-hints.json.meta": "7dac53de0de9c82c7370354be4fd6a8c0c9feea58d4899020b69b631d12be3d9"
+  },
+  "scope": "Home onboarding and the initial island share the original referenced tip translations and the existing native mask localizer. Original hint parameters and full story/window integration remain separate."
+}

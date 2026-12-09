@@ -84,7 +84,7 @@
 
 按原始家具拥有状态执行修复或跳过已拥有家具的修复。小推车与储物箱的拥有判断统一见[家园约定](../city-and-home/decoration/standalone.md)，不再用“无条件、无费用”推断已拥有。已有小推车物品的原始分支可直接进入查看小推车段。
 
-修复遮罩绑定原始家具控制器及剧情偏移，提示气泡沿原始语言键显示官方中文；见[提示文本来源](../../assets/reference/character-creation/initial-mask-hints-source-manifest.json)。
+修复遮罩绑定原始家具控制器及剧情偏移。初始剧情与初始岛共用[提示文本加载器](../../assets/reference/official-map/current-initial-story-mask-localization-source-manifest.json)，提示气泡按两处原始图引用的语言键读取官方中文；见[提示文本来源](../../assets/reference/character-creation/initial-mask-hints-source-manifest.json)。
 
 > 让我看看小推车里都有什么。
 

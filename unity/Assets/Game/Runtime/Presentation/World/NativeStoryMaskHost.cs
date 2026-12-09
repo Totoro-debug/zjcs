@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Zjcs.Offline.Story;
 using Zjcs.Official.StoryMasks;
@@ -10,6 +12,23 @@ namespace Zjcs.Presentation.World
     // overlay root; no chapter creates mask geometry or simulates button input.
     public sealed class NativeStoryMaskHost : MonoBehaviour, IStoryMaskHost
     {
+        [Serializable] private sealed class HintEntry { public string Key, Text; }
+        [Serializable] private sealed class HintDocument { public string Manifest; public HintEntry[] Entries; }
+        private static Dictionary<string, string> initialHints;
+
+        public static string LocalizeInitialHint(string key)
+        {
+            if (initialHints == null)
+            {
+                var asset = Resources.Load<TextAsset>("StoryUI/initial-mask-hints");
+                var data = asset ? JsonUtility.FromJson<HintDocument>(asset.text) : null;
+                if (data == null || data.Manifest != "911_156995" || data.Entries == null)
+                    throw new InvalidOperationException("Selected original onboarding mask hints are unavailable.");
+                initialHints = data.Entries.ToDictionary(entry => entry.Key, entry => entry.Text);
+            }
+            return initialHints.TryGetValue(key, out var text) ? text : null;
+        }
+
         private Transform windowsRoot;
         private GameObject lastWindow;
         private bool opening;

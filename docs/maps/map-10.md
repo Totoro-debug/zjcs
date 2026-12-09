@@ -10,7 +10,7 @@
 
 既有背景音乐、对白与演出音效按[当前音频来源](../../assets/reference/official-map/current-map10-audio-source-manifest.json)接入 `911_156995`，保留各文件现有 WAV 或 Ogg 格式、GUID 与路径，只处理已使用的音频范围。
 
-地图主界面与对白窗口使用[当前原生界面来源](../../assets/reference/official-map/current-map10-native-ui-source-manifest.json)恢复的层级、精灵及组件绑定，复用正式地图的共用导入器与 HUD 模块。剧情空间查询读取[当前原生实体标签、注册键与空间设置](../../assets/reference/official-map/current-map10-story-spatial-source-manifest.json)。完整控件服务、剧情窗口等待与逐条剧情游玩仍须继续联合验证。
+地图主界面与对白窗口使用[当前原生界面来源](../../assets/reference/official-map/current-map10-native-ui-source-manifest.json)恢复的层级、精灵及组件绑定，复用正式地图的共用导入器与 HUD 模块。剧情空间查询读取[当前原生实体标签、注册键与空间设置](../../assets/reference/official-map/current-map10-story-spatial-source-manifest.json)，遮罩提示文本复用[初始剧情约定](../character/character-creation.md)。完整控件服务、剧情窗口等待与逐条剧情游玩仍须继续联合验证。
 
 岛内剧情及配套引导的原始图、对白、选项、固定奖励和客户端导出的服务端节点记录按[当前剧情来源](../../assets/reference/official-map/current-map10-story-source-manifest.json)核对。来源数据与运行适配分开保存；取得完整输入不代表旧有手写流程已完成迁移。`ChickChat2` 的原始对白节点 27（对白 0）在当前对白表中没有对应记录。已确认的单机处理：该空对白节点直接继续原始后续节点，保留原图，不补写对白或单独记录剧情完成；其他缺失对白仍报错。
 

@@ -78,7 +78,8 @@ namespace Zjcs.Presentation.World
                 if (storyUi == null)
                 {
                     storyUiBindings = new NativeStoryUiBindings(hud.ui.OverlayRoot, storyUiNodes);
-                    storyMasks = NativeStoryMaskHost.Create(hud.ui.OverlayRoot);
+                    storyMasks = NativeStoryMaskHost.Create(hud.ui.OverlayRoot,
+                        key => NativeStoryMaskHost.LocalizeInitialHint(key) ?? key);
                     storyUi = new StoryUiModule(storyUiBindings.FindWindow, storyUiBindings.Nodes, storyMasks.Manager);
                 }
                 return storyUi;

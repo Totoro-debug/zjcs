@@ -31,15 +31,22 @@ def prepare(work):
                 visit(child)
 
     visit(json.loads(graph.read_bytes())['graphs'])
+    island = ROOT / 'unity/Assets/Official/World/Map/10/Source/island-stories.json'
+    island_receipt = ROOT / 'assets/reference/official-map/current-map10-story-source-manifest.json'
+    island_evidence = json.loads(island_receipt.read_bytes())
+    if hashlib.sha256(island.read_bytes()).hexdigest() != island_evidence['output']['sha256']:
+        raise ValueError('Selected original island graphs changed')
+    visit(json.loads(island.read_bytes())['graphs'])
     with Apk.current() as apk:
-        if evidence['manifest'] != apk.version:
+        if evidence['manifest'] != apk.version or island_evidence['manifest'] != apk.version:
             raise ValueError('Use the selected original onboarding graphs')
         localized, language = decode_localization(apk, keys, keys)
         output = ROOT / 'unity/Assets/Game/Resources/StoryUI/initial-mask-hints.json'
         raw = (json.dumps(dict(Manifest=apk.version, Entries=[dict(Key=key, Text=localized[key])
             for key in sorted(keys)]), ensure_ascii=False, indent=2) + '\n').encode()
         sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
-        sources = [graph, graph_receipt, Path(__file__).resolve(), ROOT / 'scripts/prepare_map16_story_source.py']
+        sources = [graph, graph_receipt, island, island_receipt,
+                   Path(__file__).resolve(), ROOT / 'scripts/prepare_map16_story_source.py']
         code = apk.source.prepared_path / 'official-code/common-source/Common/LanguageUtils.cs'
         proof = dict(manifest=apk.version, language=language,
             inputs={p.relative_to(ROOT).as_posix(): sha(p) for p in sources},
