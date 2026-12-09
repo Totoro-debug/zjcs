@@ -33,7 +33,7 @@ def prepare(check=False):
     methods = {path: {signature: hashlib.sha256(original_method((code / path).read_text('utf-8-sig'), signature).encode()).hexdigest()
         for signature in wanted} for path, wanted in signatures.items()}
     for name in ('cooking-query-rules', 'cooking-ui-controls', 'item-merge-ui-controls', 'item-merge-view-services',
-                 'cooking-effect-rules', 'current-cooking-effect-data'):
+                 'cooking-effect-rules', 'current-cooking-effect-data', 'cooking-detail-data'):
         proof = ROOT / ('assets/reference/' + name + '-source-manifest.json')
         if json.loads(proof.read_bytes())['manifest'] != source.version:
             raise ValueError('Bind the pinned cooking dependency: ' + name)

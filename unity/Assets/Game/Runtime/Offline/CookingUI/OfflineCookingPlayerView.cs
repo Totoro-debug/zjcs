@@ -24,6 +24,7 @@ namespace Zjcs.Offline.CookingUI
         private readonly Dictionary<int, int> formulas;
         private readonly NewMarkManager newMarks;
         public OfflineCookingService Operations { get; }
+        internal OfflineMainlineProgressSession Profile => profile;
         public ICookingNewMarkManager NewMarks => newMarks;
         public IReadOnlyDictionary<int, int> Formula2CookingLookup => formulas;
         public event Action<IProfessionItemData, long, object> OnItemCountUpdate {

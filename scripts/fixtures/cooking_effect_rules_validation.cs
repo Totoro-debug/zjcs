@@ -15,6 +15,10 @@ using Zjcs.Offline.Equipment;
 using Zjcs.Offline.Progression;
 using Zjcs.Offline.State;
 using Zjcs.Official.Cooking;
+using Zjcs.Official.CookingDetailUI;
+using Zjcs.Official.ProfessionUI;
+using Zjcs.Official.WorldUI;
+using Zjcs.Offline.ProfessionUI;
 using Zjcs.Official.World.NativeLabelUI.Framework;
 using R = CookingEffectReference;
 
@@ -138,13 +142,33 @@ public static class CookingEffectRulesValidation
         }
         foreach (var recipe in parser.CookingInfoParser.Rows.Values.Where(row => row.HaveEffect(R.CookingEffectType.Prop))) {
             Require(parser.CookingPropEffectFullInfoParser.TryGetInfos(recipe.Id, out var tiers), "Every original permanent recipe retains its effect tiers.");
+            Require(effects.TryGetTiers(recipe.Id, out var currentTiers) && currentTiers.Count == tiers.Count
+                && currentTiers.Select(row => (row.StartCount, row.EndCount, row.Efficiency)).SequenceEqual(tiers.Select(row => (row.StartCount, row.EndCount, row.Efficiency))),
+                "Native efficiency rows read the same original initialized tiers as permanent properties.");
             var counts = new HashSet<long> { long.MinValue, -1, 0, 1, 2, 1000000, long.MaxValue };
             foreach (var tier in tiers) foreach (long value in new[] { tier.StartCount, tier.EndCount })
                 foreach (long offset in new[] { -1L, 0L, 1L }) counts.Add(value + offset);
             foreach (long count in counts) {
+                bool found = parser.CookingPropEffectFullInfoParser.TryGetInfoInRange(recipe.Id, count, out var originalTier);
+                Require(effects.TryGetTierInRange(recipe.Id, count, out var actualTier) == found
+                    && (!found || actualTier.StartCount == originalTier.StartCount && actualTier.EndCount == originalTier.EndCount && actualTier.Efficiency == originalTier.Efficiency),
+                    "Native next-use efficiency query retains original boundary selection: " + recipe.Id + "/" + count);
                 var expected = new Dictionary<R.PropType, long>(); R.BattleFormula.Instance.CalcCookingPropValue(recipe, count, ref expected);
                 Equal(expected, effects.PermanentProperties(recipe.Id, count), "Permanent properties retain original tier boundaries, zero entries, float conversion and unchecked accumulation: " + recipe.Id + "/" + count);
             }
+        }
+        Require(!effects.TryGetTiers(-1, out var absent) && absent == null && !effects.TryGetTierInRange(-1, 1, out var absentTier) && absentTier == null,
+            "Absent efficiency configurations retain the original failed lookup with null output.");
+        var percent = new R.FormulaHandler();
+        foreach (string name in new[] { "zh-CN", "en-US", "fr-FR" }) {
+            var priorCulture = CultureInfo.CurrentCulture;
+            try {
+                CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(name);
+                foreach (int value in new[] { int.MinValue, -10000, -150, -50, 0, 50, 150, 5000, 10000, int.MaxValue })
+                    Require(OfficialCookingEffects.GetPercentText(value) == percent.GetPercentText(value), "Original fixed-point percentage and midpoint rounding: " + value);
+                foreach (float value in new[] { -1.5f, -.015f, -.005f, 0f, .005f, .015f, .5f, 1f, 1.5f })
+                    Require(OfficialCookingEffects.GetPercentText(value) == percent.GetPercentText(value), "Original float percentage format: " + value);
+            } finally { CultureInfo.CurrentCulture = priorCulture; }
         }
     }
     static void CheckDescriptions(OfflineCookingEffectCatalog effects)
@@ -205,6 +229,91 @@ public static class CookingEffectRulesValidation
         var cold = OfflineMainlineProgressSession.OpenCharacter(profiles, slot);
         Equal(expected, source.CalculateProps(cold.Save.Player), "Separate disk reload restores actual use counts and recomputes the same original property chunk.");
         Require(JsonUtility.ToJson(cold.Save) == saved, "Cold use-count recovery preserves the complete saved role.");
+        CheckDetails(profile, profiles, slot, effects);
+    }
+    static void CheckDetails(OfflineMainlineProgressSession profile, ProfileSlotCatalog profiles, string slot, OfflineCookingEffectCatalog effects)
+    {
+        var cooking = OfficialCookingCatalog.LoadDefault();
+        var assets = OfflineCookingAssets.LoadDefault();
+        var detailAssets = OfflineCookingDetailAssets.LoadDefault();
+        var metadata = OfflineCookingDetailConfiguration.LoadDefault();
+        var originalDetails = Map(OfficialEquipmentJson.Parse(File.ReadAllText(Path.Combine(Work,"cooking-detail-reference-inputs.json"))));
+        foreach(var row in Rows(originalDetails,"Items"))
+            R.Parsers.Instance.ItemInfoParser.Rows.Add(Int(row,"ClassId"),new R.ItemInfo {Rank=Int(row,"Rank"),ItemType=(R.ItemType)Int(row,"ItemType")});
+        foreach(int type in Ints(originalDetails["SkillPieceTypes"])) R.Parsers.GameSettings.SkillPieceTypes.Add((R.ItemType)type);
+        foreach(var row in Rows(originalDetails,"Items"))
+            Require(metadata.Item(Int(row,"ClassId")).DescriptionKey==R.LanguageUtils.GetItemDescKey(Int(row,"ClassId")),
+                "Every actual cooking item detail retains the original description-key branch.");
+        var words = new Dictionary<string,string>();
+        foreach(var set in new[]{effects.Texts, assets.Texts, detailAssets.Words, metadata.Texts})
+            foreach(var pair in set) words[pair.Key]=pair.Value;
+        var replacer = new WorldTextReplacer(key=>words.TryGetValue(key,out var value)?value:key);
+        string Text(string key) => replacer.ReplaceText(words.TryGetValue(key,out var value)?value:key);
+        var descriptions = new OfflineCookingDescriptions(cooking,effects,Text,(key,args)=>string.Format(Text(key),args),()=>true,_=>scopeMet);
+        var staging = new GameObject("Inactive actual cooking detail query",typeof(RectTransform));staging.SetActive(false);
+        try {
+            using var player = new OfflineCookingPlayerView(profile,cooking,assets,()=>1000,id=>false,_=>false,()=>{});
+            using var icons = new OfflineNativeMaterialIcons(assets.IconConfig,assets.Item,
+                info=>assets.Item(info.ClassId).ItemType,assets.TypePrefab,assets.IdPrefab,staging.transform,
+                (prefab,parent,reset,active)=>UnityEngine.Object.Instantiate(prefab,parent,false),assets.LightRed);
+            var actions = new List<string>();
+            using var detail = new OfflineCookingDetailServices(player,cooking,effects,metadata,descriptions,new OfflineCookingDetailContext {
+                Icons=icons,PlayerAvailable=()=>true,Text=Text,DisplayRemainTimes=id=>throw new InvalidOperationException("The actual status owner is independent of query verification."),
+                Red=()=>throw new InvalidOperationException("Original scene palette is bound by the native window owner."),
+                PopupEntry=id=>actions.Add("entry:"+id),PopupFullEffect=(owner,id)=>actions.Add("full:"+id),
+                TradeLimited=()=>false,TradingInteractionLimited=()=>false,TradeLimitText=()=>"trade-limit-probe",
+                Broadcast=text=>actions.Add("broadcast:"+text),PopupAuctionSell=()=>actions.Add("auction"),
+                PopupSplit=(item,done)=>{actions.Add("split:"+item.Id);done();},Close=root=>actions.Add("close")
+            });
+            string before = JsonUtility.ToJson(profile.Save);
+            foreach(var recipe in cooking.Recipes) {
+                var actual = detail.GetRecipe(recipe.id);
+                Require(actual.Id==recipe.id && actual.Materials.SequenceEqual(player.Get(recipe.id).Materials)
+                    && actual.EffectInfos.Keys.Select(value=>(int)value).SequenceEqual(recipe.effects.Select(value=>value.type)),
+                    "Native details retain the owning catalog's material and effect order: "+recipe.id);
+                var saved = profile.Save.Player.CharacterProperties.CookingUses.FirstOrDefault(row=>row.CookingId==recipe.id);
+                Require(detail.TryGetCookingData(recipe.id,out var data)==(saved!=null)
+                    && (saved==null ? data==null : data.Id==saved.CookingId && data.UseTimes==saved.UseTimes),
+                    "Native detail queries read actual persisted use records, including zero counts.");
+                if(data!=null) data.UseTimes=long.MaxValue;
+                if(recipe.effects.Any(effect=>effect.type==2)) {
+                    var values = new Dictionary<ProfessionPropertyType,long>{{ProfessionPropertyType.MaxHp,long.MaxValue}};
+                    var expectedValues = effects.PermanentProperties(recipe.id,3);
+                    detail.CalculateCookingPropValue(recipe.id,3,ref values);
+                    Require(expectedValues.All(pair=>values[(ProfessionPropertyType)pair.Key]==unchecked(pair.Value+((ProfessionPropertyType)pair.Key==ProfessionPropertyType.MaxHp?long.MaxValue:0))),
+                        "Native detail accumulation shares permanent-property formulas and unchecked merging.");
+                }
+                foreach(bool limited in new[]{false,true}) {
+                    scopeMet=limited;R.MeManager.MainPlayer=new R.Player();R.LanguageManager.Instance.Text=Text;
+                    Require(detail.VisibleScopesName(recipe.id)==R.LanguageUtils.GetCookingVaildShowScopesName(R.MeManager.MainPlayer,recipe.id),
+                        "Native cooking use description retains original visible-scope names, ordering and punctuation.");
+                }
+            }
+            Require(JsonUtility.ToJson(profile.Save)==before,"Every detail lookup and detached UI record leaves the actual saved role unchanged.");
+            var key="CookingPropEffectFullRule";
+            Require(detail.RuleTips.GetTitleKey(key)=="rule_tip_"+key+"_0"
+                && detail.RuleTips.GetTipsKey(key).SequenceEqual(new[]{"rule_tip_"+key+"_1","rule_tip_"+key+"_2","rule_tip_"+key+"_3"}),
+                "Original efficiency rule title and ordered tips resolve to actual Chinese text.");
+            foreach(string text in detail.RuleTips.GetTipsKey(key)) Require(metadata.Texts.ContainsKey(text),"Original rule text is present: "+text);
+            int changedId=profile.Save.Player.CharacterProperties.CookingUses.First().CookingId;
+            int notifications=0;
+            detail.CookingDataUpdated+=data=> {
+                notifications++;Require(data.Id==changedId && detail.TryGetCookingData(changedId,out var current) && current.UseTimes==data.UseTimes,
+                    "Detail subscribers observe the installed complete committed use state.");
+            };
+            Require(profile.ApplyCharacterMutation(playerState=>playerState.CharacterProperties.CookingUses.First(row=>row.CookingId==changedId).UseTimes++,"detail-query:changed").IsApplied,
+                "Commit a changed original use record through the actual profile owner.");
+            detail.SynchronizeCommittedPlayer();detail.SynchronizeCommittedPlayer();
+            Require(notifications==1,"Detail synchronization emits only a changed committed record, with no replay.");
+            var reloaded=OfflineMainlineProgressSession.OpenCharacter(profiles,slot);
+            Require(JsonUtility.ToJson(reloaded.Save)==JsonUtility.ToJson(profile.Save),"Native detail use records recover through a separate disk reader.");
+            profile.Reload();detail.SynchronizeCommittedPlayer();Require(notifications==1,"Reloading an unchanged committed role does not duplicate detail updates.");
+            detail.PopupEntry(detail.CookingBuffCommonEntryId);
+            detail.PopupFullEffect(null,changedId);
+            Require(actions.SequenceEqual(new[]{"entry:"+metadata.CookingBuffCommonEntryId,"full:"+changedId}),"Detail entry and efficiency actions route to their actual supplied owners.");
+            bool rejected=false;try{detail.PopupEntry(-1);}catch(InvalidOperationException){rejected=true;}
+            Require(rejected && actions.Count==2,"Unbound entries cannot dispatch a fabricated window route.");
+        } finally {UnityEngine.Object.DestroyImmediate(staging);}
     }
     static void CheckInputIdentity()
     {

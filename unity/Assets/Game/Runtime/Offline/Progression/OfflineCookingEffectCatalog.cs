@@ -98,6 +98,14 @@ namespace Zjcs.Offline.Progression
         }
         public CookingDescriptionStatus Status(int id) => statuses.TryGetValue(id, out var status) ? status : null;
         public string PropertyNameKey(int baseProperty) => "PropType." + propNames[baseProperty];
+        public bool TryGetTiers(int cookingId, out IReadOnlyList<CookingEffectTier> values)
+        {
+            bool found = tiers.TryGetValue(cookingId, out var rows);
+            values = rows;
+            return found;
+        }
+        public bool TryGetTierInRange(int cookingId, long count, out CookingEffectTier tier)
+            => OfficialCookingEffects.TryGetTierInRange(tiers, cookingId, count, out tier);
         public bool ScopeLimited(int id, bool playerAvailable, Func<Dictionary<string, object>, bool> isMet)
         {
             var condition = conditions[id];

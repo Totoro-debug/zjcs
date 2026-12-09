@@ -25,6 +25,8 @@ if(Test-Path -LiteralPath $work){
 if($LASTEXITCODE -ne 0){throw 'Original cooking effect methods differ.'}
 & $Python (Join-Path $PSScriptRoot 'prepare_current_cooking_effect_data.py') --reference-work $work
 if($LASTEXITCODE -ne 0){throw 'Current cooking effect inputs differ.'}
+& $Python (Join-Path $PSScriptRoot 'prepare_cooking_detail_data.py') --check --reference-work $work
+if($LASTEXITCODE -ne 0){throw 'Current cooking detail metadata differs.'}
 $record=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/current-cooking-effect-data-source-manifest.json') -Raw|ConvertFrom-Json
 @'
 import hashlib,json,pathlib,sys
@@ -48,6 +50,7 @@ foreach($relative in @('Offline/Progression/OfflineCookingEffectCatalog.cs','Off
     $paths+='unity/Assets/Game/Runtime/'+$relative;$paths+='unity/Assets/Game/Runtime/'+$relative+'.meta'
 }
 $paths+='unity/Assets/StreamingAssets/Cooking/cooking.json';$paths+='unity/Assets/StreamingAssets/Cooking/cooking.json.meta'
+$paths+='unity/Assets/Game/Resources/Cooking/cooking-detail-current.json';$paths+='unity/Assets/Game/Resources/Cooking/cooking-detail-current.json.meta'
 $paths+=$record.outputs.PSObject.Properties.Name
 $proof=@{}
 foreach($relative in $paths|Select-Object -Unique){
@@ -66,9 +69,11 @@ Copy-Item -LiteralPath $sourceFixture -Destination (Join-Path $fixture 'CookingE
 $proof['scripts/fixtures/cooking_effect_rules_validation.cs']=(Get-FileHash -LiteralPath $sourceFixture -Algorithm SHA256).Hash.ToLowerInvariant()
 $proof['oracle/CookingEffectReference.cs']=(Get-FileHash -LiteralPath (Join-Path $work 'CookingEffectReference.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $proof['oracle/cooking-effect-reference-inputs.json']=(Get-FileHash -LiteralPath (Join-Path $work 'cooking-effect-reference-inputs.json') -Algorithm SHA256).Hash.ToLowerInvariant()
+$proof['oracle/cooking-detail-reference-inputs.json']=(Get-FileHash -LiteralPath (Join-Path $work 'cooking-detail-reference-inputs.json') -Algorithm SHA256).Hash.ToLowerInvariant()
 @{name='CookingEffectRulesValidation';includePlatforms=@('Editor');references=@('Zjcs.Official.Cooking','Zjcs.Offline.Cooking',
     'Zjcs.Offline.CookingUI','Zjcs.Offline.Progression','Zjcs.Offline.Equipment','Zjcs.Offline.State','Zjcs.Offline.CharacterCreation',
-    'Zjcs.Combat.Official','Zjcs.Official.World.NativeLabelUI')}|ConvertTo-Json|
+    'Zjcs.Combat.Official','Zjcs.Official.World.NativeLabelUI','Zjcs.Official.CookingDetailUI','Zjcs.Official.CookingUI',
+    'Zjcs.Official.ProfessionUI','Zjcs.Official.WorldUI','Zjcs.Offline.ProfessionUI','Zjcs.Offline.ItemMergeUI')}|ConvertTo-Json|
     Set-Content -LiteralPath (Join-Path $fixture 'CookingEffectRulesValidation.asmdef') -Encoding utf8
 $proof|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $work 'staged-source.json') -Encoding utf8
 $names=@('ZJCS_COOKING_EFFECT_PROJECT','ZJCS_COOKING_EFFECT_OUTPUT','ZJCS_BATTLE_INPUT_AUTOMATION');$prior=@{}

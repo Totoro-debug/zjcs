@@ -25,7 +25,8 @@ def source_methods(source):
         'CookingExtraInfoBuff.cs': ['public override string GetCookingExtraInfoDesc('],
         'CookingExtraInfoProp.cs': ['public override string GetCookingExtraInfoDesc('],
         'CookingPropEffectFullInfo.cs': ['public long GetEffectCount(', 'public bool InRange('],
-        'CookingPropEffectFullInfoParser.cs': ['protected override void PostParse('],
+        'CookingPropEffectFullInfoParser.cs': ['protected override void PostParse(', 'public bool TryGetInfoInRange(', 'public bool TryGetInfos('],
+        'FormulaHandler.cs': ['public string GetPercentText(int val)', 'public string GetPercentText(float value)'],
         'StatusEffectInfo.cs': ['public List<int> GetVaildShowScopes('],
         'StatusEffectScopeInfoParser.cs': ['public bool IsLimit('],
         'EnumExt.cs': ['public static PropType ToBasePropType('],
@@ -41,10 +42,11 @@ def source_methods(source):
             'private readonly struct MergePropsVisitor'],
         'Formula.cs': ['public static float Int2Float(', 'public static double Long2Double('],
         'LanguageUtils.cs': ['public static void SetCookingFormulaDesc(', 'public static string GetPropTypeNameKey(',
-            'public static string GetStatusEffectScopeNameKey('],
+            'public static string GetStatusEffectScopeNameKey(', 'public static string GetItemDescKey(',
+            'public static string GetCookingVaildShowScopesName(', 'public static string GetStatusEffectVaildShowScopesName('],
     }
     paths = [code / name for name in signatures]
-    paths.extend(code / name for name in ('PropType.cs', 'StatusEffectActivateModeType.cs'))
+    paths.extend(code / name for name in ('PropType.cs', 'StatusEffectActivateModeType.cs', 'ItemType.cs'))
     inputs = source.verify_code_files(paths)
     methods = {name: {signature: original_method((code / name).read_text('utf-8-sig'), signature)
         for signature in wanted} for name, wanted in signatures.items()}
@@ -122,6 +124,13 @@ def render(code, methods):
     base_type = base_type.replace('public static PropType ', 'public static int ')
     base_type = re.sub(r'PropType\.(\w+)', lambda match: str(names[match[1]]), base_type)
     int2float = method('Formula.cs', 'public static float Int2Float(')
+    tier_query = method('CookingPropEffectFullInfoParser.cs', 'public bool TryGetInfoInRange(')
+    tier_query = tier_query.replace('public bool TryGetInfoInRange(int cookingId, long count, out CookingPropEffectFullInfo info)',
+        'public static bool TryGetTierInRange(IReadOnlyDictionary<int, List<CookingEffectTier>> tiers, int cookingId, long count, out CookingEffectTier info)')
+    tier_query = tier_query.replace('TryGetInfos(cookingId, out var infos)', 'tiers.TryGetValue(cookingId, out var infos)')
+    tier_query = tier_query.replace('CookingPropEffectFullInfo', 'CookingEffectTier')
+    percentages = '\n'.join(methods['FormulaHandler.cs'].values()).replace('public string GetPercentText(', 'public static string GetPercentText(')
+    percentages = percentages.replace('Formula.Int2Float(', 'Int2Float(')
     body = '''using System;
 using System.Collections.Generic;
 
@@ -165,7 +174,7 @@ namespace Zjcs.Official.Cooking
     // localization and scope qualification through explicit ports.
     public static class OfficialCookingEffects
     {
-''' + '\n\n'.join((tiers, calc, merge, int2float, recovery, buff, permanent, base_type)) + '\n    }\n}\n'
+''' + '\n\n'.join((tiers, tier_query, calc, merge, int2float, percentages, recovery, buff, permanent, base_type)) + '\n    }\n}\n'
     for token in ('Parsers.', 'LanguageManager.', 'BattleFormula.', 'MeManager.', 'LanguageUtils.',
                   'PropType', 'CookingInfo ', 'Utils.', 'SubRank.'):
         if token in body.replace('PropTypes', '').replace('ToBasePropType', ''):
@@ -178,6 +187,7 @@ def reference_source(code, methods):
         return methods[name][signature]
     prop_enum = original_method((code / 'PropType.cs').read_text('utf-8-sig'), 'public enum PropType')
     mode_enum = original_method((code / 'StatusEffectActivateModeType.cs').read_text('utf-8-sig'), 'public enum StatusEffectActivateModeType')
+    item_enum = original_method((code / 'ItemType.cs').read_text('utf-8-sig'), 'public enum ItemType')
     visitor = method('BattleFormulaHandler.cs', 'private readonly struct MergePropsVisitor')
     visitor = visitor.replace('MergePropsVisitor(Dictionary<PropType, long> props)', 'MergePropsVisitor')
     visitor = visitor.replace('private readonly Dictionary<PropType, long> mProps = props;',
@@ -187,7 +197,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 namespace CookingEffectReference {
-''' + prop_enum + '\n' + mode_enum + '''
+''' + prop_enum + '\n' + mode_enum + '\n' + item_enum + '''
 public enum CookingEffectType { Recovery, Buff, Prop }
 public enum SubRank { None, Norank }
 public sealed class Player { }
@@ -226,6 +236,9 @@ public sealed class LevelPropParser {
 public class Formula {
 ''' + method('Formula.cs', 'public static float Int2Float(') + '\n' + method('Formula.cs', 'public static double Long2Double(') + '''
 }
+public class FormulaHandler {
+''' + '\n'.join(methods['FormulaHandler.cs'].values()) + '''
+}
 public static class ListPool<T> { public static List<T> Rent()=>new List<T>();public static void Return(List<T> list){} }
 ''' + method('IPropVisitor.cs', 'public interface IPropVisitor') + '''
 public sealed class PropDictionaryForCustom:Dictionary<PropType,long> { }
@@ -243,8 +256,7 @@ public static class Utils { public static void AddToDictCollection<TKey,TValue>(
 public sealed class CookingPropEffectFullInfoParser:LubanCsvParser<CookingPropEffectFullInfo> {
  private Dictionary<int,List<CookingPropEffectFullInfo>> mCooking2FullInfos;
  public void Initialize(CookingPropEffectFullInfo[] rows)=>PostParse(rows);
- public bool TryGetInfos(int id,out List<CookingPropEffectFullInfo> rows)=>mCooking2FullInfos.TryGetValue(id,out rows);
-''' + method('CookingPropEffectFullInfoParser.cs', 'protected override void PostParse(') + '''
+''' + '\n'.join(methods['CookingPropEffectFullInfoParser.cs'].values()) + '''
 }
 public abstract class CookingExtraInfoBase { public abstract string GetCookingExtraInfoDesc(int cookId); }
 public sealed class CookingExtraInfoRecovery:CookingExtraInfoBase {
@@ -259,7 +271,9 @@ public sealed class CookingExtraInfoProp:CookingExtraInfoBase {
  public int PropId;public List<PropType> PropTypes;
 ''' + method('CookingExtraInfoProp.cs', 'public override string GetCookingExtraInfoDesc(') + '''
 }
-public sealed class ItemInfo { public int Rank; }
+public sealed class ItemInfo { public int Rank;public ItemType ItemType; }
+public sealed class ItemInfoParser { public readonly Dictionary<int,ItemInfo> Rows=new Dictionary<int,ItemInfo>();public ItemInfo Get(int id)=>Rows[id]; }
+public sealed class GameSettings { public readonly HashSet<ItemType> SkillPieceTypes=new HashSet<ItemType>(); }
 public sealed class CookingInfo { public int Id;public ItemInfo ItemInfo;public Dictionary<CookingEffectType,CookingExtraInfoBase> EffectInfos=new Dictionary<CookingEffectType,CookingExtraInfoBase>();
  public T GetExtraInfo<T>(CookingEffectType type) where T:CookingExtraInfoBase=>EffectInfos.TryGetValue(type,out var value)?value as T:null;
  public bool HaveEffect(CookingEffectType type)=>EffectInfos.ContainsKey(type);
@@ -268,6 +282,8 @@ public sealed class PlayerCookingDataWrap { public CookingInfo Info;public long 
 public sealed class CookingInfoParser { public readonly Dictionary<int,CookingInfo> Rows=new Dictionary<int,CookingInfo>();public CookingInfo Get(int id)=>Rows.TryGetValue(id,out var value)?value:null; }
 public sealed class Parsers {
  public static readonly Parsers Instance=new Parsers();
+ public static readonly GameSettings GameSettings=new GameSettings();
+ public readonly ItemInfoParser ItemInfoParser=new ItemInfoParser();
  public readonly CookingInfoParser CookingInfoParser=new CookingInfoParser();
  public readonly CookingPropEffectFullInfoParser CookingPropEffectFullInfoParser=new CookingPropEffectFullInfoParser();
  public readonly StatusEffectScopeInfoParser StatusEffectScopeInfoParser=new StatusEffectScopeInfoParser();

@@ -108,6 +108,24 @@ public static Dictionary<int, List<CookingEffectTier>> PrepareTiers(IEnumerable<
 	return mCooking2FullInfos;
     }
 
+public static bool TryGetTierInRange(IReadOnlyDictionary<int, List<CookingEffectTier>> tiers, int cookingId, long count, out CookingEffectTier info)
+	{
+		info = null;
+		if (!tiers.TryGetValue(cookingId, out var infos))
+		{
+			return false;
+		}
+		foreach (CookingEffectTier item in infos)
+		{
+			if (item.InRange(count))
+			{
+				info = item;
+				return true;
+			}
+		}
+		return false;
+	}
+
 public static void CalcCookingPropValue(CookingPermanentRecipe info, long count, ref Dictionary<int, long> propDict,
         IReadOnlyDictionary<int, List<CookingEffectTier>> tiers, Func<int, int, int, long> readProp)
 	{
@@ -148,6 +166,16 @@ private static void MergePropsInPlace(Dictionary<int, long> dest, (int, long) ad
 public static float Int2Float(int val)
 	{
 		return (float)val / 10000f;
+	}
+
+public static string GetPercentText(int val)
+	{
+		float value = Int2Float(val);
+		return GetPercentText(value);
+	}
+public static string GetPercentText(float value)
+	{
+		return (int)Math.Round(value * 100f) + "%";
 	}
 
 public static string Recovery(float CurePercent, double CureValue, ICookingDescriptionServices services)
