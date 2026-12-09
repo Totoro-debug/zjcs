@@ -1,0 +1,594 @@
+{
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "catalogs": [
+    {
+      "dependencies": [
+        {
+          "field": "prefab",
+          "meta_sha256": "a0f5b6fccdf11036098b663809df9be953f1574fb0867b7177b82999332c4f08",
+          "path": "unity/Assets/Official/Home/UI/LevelUp/LevelUpNotifyTip.prefab",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "a0f5b6fccdf11036098b663809df9be953f1574fb0867b7177b82999332c4f08",
+            "pointer": "/output",
+            "receipt": "assets/reference/current-home-level-up-notification-prefab-source-manifest.json",
+            "sha256": "a2620f28e4a274d31461480b68f080fc4da0cbd01a14c3be18ee9b290f4c343e"
+          },
+          "reference": {
+            "fileID": 1709254077376921,
+            "guid": "efd9feefaf1b838f319ae440a236a7bb",
+            "type": 3
+          },
+          "sha256": "a2620f28e4a274d31461480b68f080fc4da0cbd01a14c3be18ee9b290f4c343e"
+        },
+        {
+          "field": "texts",
+          "meta_sha256": "8af0772caaf19f055fc40f0be16eeddf22ffc1a5ddd3c767dde7772832681e6c",
+          "path": "unity/Assets/Official/Home/UI/LevelUp/home-level-up-texts.json",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "8af0772caaf19f055fc40f0be16eeddf22ffc1a5ddd3c767dde7772832681e6c",
+            "pointer": "/outputs/13",
+            "receipt": "assets/reference/current-home-text-catalogs-source-manifest.json",
+            "sha256": "ebfe993121a1fa678ab7a42f815d378f9c0e8b8cf0c745d8d55d764a2284e025"
+          },
+          "reference": {
+            "fileID": 4900000,
+            "guid": "5dacecf7b53372fa8ad24b061e1bc0fd",
+            "type": 3
+          },
+          "sha256": "ebfe993121a1fa678ab7a42f815d378f9c0e8b8cf0c745d8d55d764a2284e025"
+        },
+        {
+          "field": "images",
+          "meta_sha256": "94f2803e161793809a1fa49507e96188ff823e38b85a6574b63b6798c272060a",
+          "path": "unity/Assets/Game/Resources/Home/HomeLevelUpImages.asset",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "94f2803e161793809a1fa49507e96188ff823e38b85a6574b63b6798c272060a",
+            "pointer": "/outputs/1",
+            "receipt": "assets/reference/current-image-resource-catalogs-source-manifest.json",
+            "sha256": "f33e18026fd35dd61579b90f927ac6912557431d89dfbd813e9803d0fa7b3d22"
+          },
+          "reference": {
+            "fileID": 11400000,
+            "guid": "2221bb5b80d5f148896f5f0b68c3f53e",
+            "type": 2
+          },
+          "sha256": "f33e18026fd35dd61579b90f927ac6912557431d89dfbd813e9803d0fa7b3d22"
+        },
+        {
+          "field": "sound",
+          "meta_sha256": "eb1118af3b360c9cf101119f2e8c65306fc553a91938e1762fd3af537712b305",
+          "path": "unity/Assets/Official/Home/UI/LevelUp/Audio/GrowUp_LevelUp.wav",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": null,
+            "pointer": "/outputs/56",
+            "receipt": "assets/reference/current-existing-native-audio-source-manifest.json",
+            "sha256": "48fe95de2559efa856479a788d18bf85b054db6b284e670e43efcec7cd365667"
+          },
+          "reference": {
+            "fileID": 8300000,
+            "guid": "85aa088ea47eb689e783e40ed7e4744e",
+            "type": 3
+          },
+          "sha256": "48fe95de2559efa856479a788d18bf85b054db6b284e670e43efcec7cd365667"
+        }
+      ],
+      "historical": [
+        {
+          "manifest": "884_156692",
+          "meta_sha256": null,
+          "pointer": "/output_sha256/unity~1Assets~1Game~1Resources~1Home~1HomeLevelUpAssets.asset",
+          "receipt": "assets/reference/home-level-up-windows-source-manifest.json",
+          "sha256": "5efee76a3ab83d0181f1941f9b9e68023cea6d3c9216f847489e3cb185db42be"
+        }
+      ],
+      "installed_snapshot_sha256": "5efee76a3ab83d0181f1941f9b9e68023cea6d3c9216f847489e3cb185db42be",
+      "path": "unity/Assets/Game/Resources/Home/HomeLevelUpAssets.asset",
+      "script": "unity/Assets/Game/Runtime/Offline/HomeLevelUpUI/OfflineHomeLevelUpAssets.cs"
+    },
+    {
+      "dependencies": [
+        {
+          "field": "EntryPrefab",
+          "meta_sha256": "a371ed78410da0c39fe6c19c1f1eb51c066faedde3d689aba2569a2146f51845",
+          "path": "unity/Assets/Official/Home/UI/ActivityEntry/ActivityEntryBtn.prefab",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "a371ed78410da0c39fe6c19c1f1eb51c066faedde3d689aba2569a2146f51845",
+            "pointer": "/items/0/output",
+            "receipt": "assets/reference/current-884-index-shifted-ui-prefabs-source-manifest.json",
+            "sha256": "30d64280eebfe46c80f0d675f251c3a641a5fe49451c4a7f31e6cfab5d494a4e"
+          },
+          "reference": {
+            "fileID": 1709254077376921,
+            "guid": "f91a9de9741ef9557f269a7d4b514685",
+            "type": 3
+          },
+          "sha256": "30d64280eebfe46c80f0d675f251c3a641a5fe49451c4a7f31e6cfab5d494a4e"
+        },
+        {
+          "field": "Texts",
+          "meta_sha256": "5f7caa69df358f85bb3576150327b255403cd855670e827201de5b8eeb7b708b",
+          "path": "unity/Assets/Official/Home/UI/ActivityEntry/home-activity-entry-texts.json",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "5f7caa69df358f85bb3576150327b255403cd855670e827201de5b8eeb7b708b",
+            "pointer": "/outputs/2",
+            "receipt": "assets/reference/current-home-text-catalogs-source-manifest.json",
+            "sha256": "ba0df71adf0ce55c0db4891c649da485616dff1f1df87577c4fab0b4508c9b76"
+          },
+          "reference": {
+            "fileID": 4900000,
+            "guid": "e482152d12931ee4a7cfa3ab455261cf",
+            "type": 3
+          },
+          "sha256": "ba0df71adf0ce55c0db4891c649da485616dff1f1df87577c4fab0b4508c9b76"
+        },
+        {
+          "field": "TipSourceObjects",
+          "meta_sha256": "b34e7a274f9317f65a327ae2dfa4499419a696347511f6fcf80a1cd031b23445",
+          "path": "unity/Assets/Official/Home/UI/ActivityEntry/home-activity-tip-source-objects.json",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "b34e7a274f9317f65a327ae2dfa4499419a696347511f6fcf80a1cd031b23445",
+            "pointer": "/outputs/0",
+            "receipt": "assets/reference/current-home-tip-graph-snapshots-source-manifest.json",
+            "sha256": "28424a577dd12eca2fed3c5ac8e3000edfc0d6c911d158f2d5f10ecc498de082"
+          },
+          "reference": {
+            "fileID": 4900000,
+            "guid": "7f7f10e0af65efaab02c43fb608f2a5b",
+            "type": 3
+          },
+          "sha256": "28424a577dd12eca2fed3c5ac8e3000edfc0d6c911d158f2d5f10ecc498de082"
+        }
+      ],
+      "historical": [
+        {
+          "manifest": "884_156692",
+          "meta_sha256": null,
+          "pointer": "/runtime_bindings/unity~1Assets~1Game~1Resources~1Home~1OfflineHomeActivityEntryAssets.asset",
+          "receipt": "assets/reference/home-activity-entry-native-source-manifest.json",
+          "sha256": "c17eb013da4e3bb8972e6ea7dd2cb777ced343012c5e082d63fda4e8a1aefd18"
+        }
+      ],
+      "installed_snapshot_sha256": "c17eb013da4e3bb8972e6ea7dd2cb777ced343012c5e082d63fda4e8a1aefd18",
+      "path": "unity/Assets/Game/Resources/Home/OfflineHomeActivityEntryAssets.asset",
+      "script": "unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeActivityEntryAssets.cs"
+    },
+    {
+      "dependencies": [
+        {
+          "field": "EntryPrefab",
+          "meta_sha256": "3c4b337742e54e129c71769e078be6e05f852f9d68bc82c2dbff839f12efd81c",
+          "path": "unity/Assets/Official/Home/UI/FirstPayEntry/FirstPayBtn.prefab",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "3c4b337742e54e129c71769e078be6e05f852f9d68bc82c2dbff839f12efd81c",
+            "pointer": "/items/2/output",
+            "receipt": "assets/reference/current-884-index-shifted-ui-prefabs-source-manifest.json",
+            "sha256": "04fbe7b0d1e7846d02a581fce4da11cf6efebf8c8faeb76c87f1b0a567b9f9f9"
+          },
+          "reference": {
+            "fileID": 1709254077376921,
+            "guid": "499bcac0946c4648c4c7722052701b71",
+            "type": 3
+          },
+          "sha256": "04fbe7b0d1e7846d02a581fce4da11cf6efebf8c8faeb76c87f1b0a567b9f9f9"
+        },
+        {
+          "field": "Texts",
+          "meta_sha256": "db99372f4b602d3070a5b9889f5092088eea08df274b856b74c5ea0117305058",
+          "path": "unity/Assets/Official/Home/UI/FirstPayEntry/home-first-pay-entry-texts.json",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "db99372f4b602d3070a5b9889f5092088eea08df274b856b74c5ea0117305058",
+            "pointer": "/outputs/9",
+            "receipt": "assets/reference/current-home-text-catalogs-source-manifest.json",
+            "sha256": "8b545df5aa9484a904fa3ad6a9aae3b085a319ad1b77c7a9b24815af58f1cf4f"
+          },
+          "reference": {
+            "fileID": 4900000,
+            "guid": "bc19be5e1734fae79e5979b8aeb36739",
+            "type": 3
+          },
+          "sha256": "8b545df5aa9484a904fa3ad6a9aae3b085a319ad1b77c7a9b24815af58f1cf4f"
+        },
+        {
+          "field": "TipSourceObjects",
+          "meta_sha256": "793a8a67e2344036bd4995ea4415e9574edc17b8b67e4ae1b049656539f1dcc4",
+          "path": "unity/Assets/Official/Home/UI/FirstPayEntry/home-first-pay-tip-source-objects.json",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "793a8a67e2344036bd4995ea4415e9574edc17b8b67e4ae1b049656539f1dcc4",
+            "pointer": "/outputs/1",
+            "receipt": "assets/reference/current-home-tip-source-objects-source-manifest.json",
+            "sha256": "1caa443597b37a44d3572d0378cc8cd339d1827bd3822e05873edd47dc0276f0"
+          },
+          "reference": {
+            "fileID": 4900000,
+            "guid": "44bf8a04b17b3e4d2742da74b1ce0f33",
+            "type": 3
+          },
+          "sha256": "1caa443597b37a44d3572d0378cc8cd339d1827bd3822e05873edd47dc0276f0"
+        }
+      ],
+      "historical": [
+        {
+          "manifest": "884_156692",
+          "meta_sha256": null,
+          "pointer": "/runtime_bindings/unity~1Assets~1Game~1Resources~1Home~1OfflineHomeFirstPayEntryAssets.asset",
+          "receipt": "assets/reference/home-first-pay-entry-native-source-manifest.json",
+          "sha256": "ff477f283412c2800699ec3abfbeecd5776af81535d7424bebdf3451364518a8"
+        }
+      ],
+      "installed_snapshot_sha256": "ff477f283412c2800699ec3abfbeecd5776af81535d7424bebdf3451364518a8",
+      "path": "unity/Assets/Game/Resources/Home/OfflineHomeFirstPayEntryAssets.asset",
+      "script": "unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeFirstPayEntryAssets.cs"
+    },
+    {
+      "dependencies": [
+        {
+          "field": "configuration",
+          "meta_sha256": "8e0e7a6a3c39aa9191cf75b9550cd7b41d0db510a1ce84b570b97200e14dcf15",
+          "path": "unity/Assets/Official/Home/UI/FunctionMenu/home-function-menu-rules.json",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "8e0e7a6a3c39aa9191cf75b9550cd7b41d0db510a1ce84b570b97200e14dcf15",
+            "pointer": "/outputs/0",
+            "receipt": "assets/reference/current-home-function-menu-rules-source-manifest.json",
+            "sha256": "7560122af7a74cecd5f5aff8f6093ac67a1ab6ac1d282f7f2d0fb8cc06d3cb5b"
+          },
+          "reference": {
+            "fileID": 4900000,
+            "guid": "72c8f88d55c48b208a4299bca4e05e78",
+            "type": 3
+          },
+          "sha256": "7560122af7a74cecd5f5aff8f6093ac67a1ab6ac1d282f7f2d0fb8cc06d3cb5b"
+        }
+      ],
+      "historical": [
+        {
+          "manifest": "884_156692",
+          "meta_sha256": null,
+          "pointer": "/outputs/unity~1Assets~1Game~1Resources~1Home~1OfflineHomeFunctionMenuConfiguration.asset",
+          "receipt": "assets/reference/home-function-menu-configuration-source-manifest.json",
+          "sha256": "e17ffe5ad336434542cc128e272f597fbe7edd5cb3b818ca1cb5c5ee2286f1db"
+        }
+      ],
+      "installed_snapshot_sha256": "e17ffe5ad336434542cc128e272f597fbe7edd5cb3b818ca1cb5c5ee2286f1db",
+      "path": "unity/Assets/Game/Resources/Home/OfflineHomeFunctionMenuConfiguration.asset",
+      "script": "unity/Assets/Game/Runtime/Offline/HomeUI/OfficialCurrentHomeRuleAssetCatalog.cs"
+    },
+    {
+      "dependencies": [
+        {
+          "field": "rules",
+          "meta_sha256": "ae9b821dffe7f697855702c598fc1dc14487678e15329c761e208b5d3e3dd9d3",
+          "path": "unity/Assets/Official/Partners/partner-dialogue-rules.json",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": null,
+            "pointer": "/source_sha256/unity~1Assets~1Official~1Partners~1partner-dialogue-rules.json",
+            "receipt": "assets/reference/partner-conversation-world-source-manifest.json",
+            "sha256": "7768faa50de422b414504c8f054649ebe37e586c2f1d13bb487b6f7abfc9d2b8"
+          },
+          "reference": {
+            "fileID": 4900000,
+            "guid": "aac809a0f4f6b051e817f1bb11edfebd",
+            "type": 3
+          },
+          "sha256": "7768faa50de422b414504c8f054649ebe37e586c2f1d13bb487b6f7abfc9d2b8"
+        }
+      ],
+      "historical": [
+        {
+          "manifest": "884_156692",
+          "meta_sha256": null,
+          "pointer": "/installed_output_sha256/unity~1Assets~1Game~1Resources~1Partners~1OfficialPartnerConversationAssetCatalog.asset",
+          "receipt": "assets/reference/partner-dialogue-rules-source-manifest.json",
+          "sha256": "3305f006f834008e75a7c3649bed4448c8854b52892ffea51cf98f6da1579252"
+        }
+      ],
+      "installed_snapshot_sha256": "3305f006f834008e75a7c3649bed4448c8854b52892ffea51cf98f6da1579252",
+      "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerConversationAssetCatalog.asset",
+      "script": "unity/Assets/Game/Runtime/Offline/Progression/OfficialPartnerConversationAssetCatalog.cs"
+    },
+    {
+      "dependencies": [
+        {
+          "field": "propertyConfiguration",
+          "meta_sha256": "ea94308e638567e9bdce05527c56fbd21b2d3d1693b971b0a05907c8f8d2e51e",
+          "path": "unity/Assets/Official/Partners/partner-property-ui.json",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "ea94308e638567e9bdce05527c56fbd21b2d3d1693b971b0a05907c8f8d2e51e",
+            "pointer": "/output",
+            "receipt": "assets/reference/current-partner-property-ui-projections-source-manifest.json",
+            "sha256": "248cb46ddf9f333645ad0142150d5c0ea5995ab25204e659a177fd21b356d7c3"
+          },
+          "reference": {
+            "fileID": 4900000,
+            "guid": "f3434dc38b071702ef9d6b7670c6c6af",
+            "type": 3
+          },
+          "sha256": "248cb46ddf9f333645ad0142150d5c0ea5995ab25204e659a177fd21b356d7c3"
+        },
+        {
+          "field": "propertyTexts",
+          "meta_sha256": "ad2d7a22d960bf6064c0429c093acf7e5c84a75cf74fd0c7b3cc524ae4e911ab",
+          "path": "unity/Assets/Official/Partners/partner-property-texts.json",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "ad2d7a22d960bf6064c0429c093acf7e5c84a75cf74fd0c7b3cc524ae4e911ab",
+            "pointer": "/outputs/9",
+            "receipt": "assets/reference/current-partner-text-catalogs-source-manifest.json",
+            "sha256": "a86a289cae47b060feecaf30afec2c4a6eb1f24ecf29c1fb8c2fadbccbf0871b"
+          },
+          "reference": {
+            "fileID": 4900000,
+            "guid": "b6a85d4dcfb8fe2426801957ddd868e1",
+            "type": 3
+          },
+          "sha256": "a86a289cae47b060feecaf30afec2c4a6eb1f24ecf29c1fb8c2fadbccbf0871b"
+        },
+        {
+          "field": "dialogTexts",
+          "meta_sha256": "959fbf991ef216d77f90630cc28428d7970cd80254c70b2520341bb86c7735a1",
+          "path": "unity/Assets/Official/Partners/UI/FriendshipDialog/partner-friendship-dialog-texts.json",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "959fbf991ef216d77f90630cc28428d7970cd80254c70b2520341bb86c7735a1",
+            "pointer": "/outputs/3",
+            "receipt": "assets/reference/current-partner-text-catalogs-source-manifest.json",
+            "sha256": "a6a9d7e2854f081bd3743ef1c1d2c879f6dd898ba55289bacd11b234823a0d3b"
+          },
+          "reference": {
+            "fileID": 4900000,
+            "guid": "7842998ad5fbea3ce57a7405aef04deb",
+            "type": 3
+          },
+          "sha256": "a6a9d7e2854f081bd3743ef1c1d2c879f6dd898ba55289bacd11b234823a0d3b"
+        },
+        {
+          "field": "dialogPrefab",
+          "meta_sha256": "802a719e8c087b6438fb2d51e9695a30cf99e7224eeb8c8b3c6798ac379c2b4e",
+          "path": "unity/Assets/Official/Partners/UI/FriendshipDialog/NpcFriendshipDialog.prefab",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "802a719e8c087b6438fb2d51e9695a30cf99e7224eeb8c8b3c6798ac379c2b4e",
+            "pointer": "/output",
+            "receipt": "assets/reference/current-partner-friendship-dialog-prefab-source-manifest.json",
+            "sha256": "f94613d347a40b5edb701919b644f515ea78f0a52ee4ef75c6690da1d7631dbb"
+          },
+          "reference": {
+            "fileID": 1709254077376921,
+            "guid": "954642c5bf4390709bcd694df7ebbe7a",
+            "type": 3
+          },
+          "sha256": "f94613d347a40b5edb701919b644f515ea78f0a52ee4ef75c6690da1d7631dbb"
+        },
+        {
+          "field": "giftIconPrefab",
+          "meta_sha256": "a83133a0828a44f2668388637b8d050bb216a5c3fbede61ae5064450bcc7d941",
+          "path": "unity/Assets/Official/Partners/UI/Gifts/ItemIconNpcGift.prefab",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "a83133a0828a44f2668388637b8d050bb216a5c3fbede61ae5064450bcc7d941",
+            "pointer": "/outputs/9",
+            "receipt": "assets/reference/current-884-shared-ui-prefabs-source-manifest.json",
+            "sha256": "bc910de578ba4731fcbf861cd58a78b0214178b0bca39bcecea128fb69b197e3"
+          },
+          "reference": {
+            "fileID": 1709254077376921,
+            "guid": "ca0c918237af515d88d86cfa280e53c7",
+            "type": 3
+          },
+          "sha256": "bc910de578ba4731fcbf861cd58a78b0214178b0bca39bcecea128fb69b197e3"
+        }
+      ],
+      "historical": [
+        {
+          "manifest": "884_156692",
+          "meta_sha256": null,
+          "pointer": "/outputs/unity~1Assets~1Game~1Resources~1Partners~1OfficialPartnerFriendshipAssetCatalog.asset",
+          "receipt": "assets/reference/partner-friendship-services-source-manifest.json",
+          "sha256": "d013583dd0b00b402974381a19626ff14e76ea1f44c433686225290c7a00296d"
+        }
+      ],
+      "installed_snapshot_sha256": "a96bcd1dcf3db78a3bcb93bf7c7bf4e22bee39132577f580700c30a0988ab67b",
+      "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerFriendshipAssetCatalog.asset",
+      "script": "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerFriendshipAssetCatalog.cs"
+    },
+    {
+      "dependencies": [
+        {
+          "field": "configuration",
+          "meta_sha256": "09a5b67456ebd83196c3976bfd44026af985116cff0c729b1bb4f6e5b7db8e11",
+          "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerAssetCatalog.asset",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": null,
+            "pointer": "/installed_sha256/unity~1Assets~1Game~1Resources~1Partners~1OfficialPartnerAssetCatalog.asset",
+            "receipt": "assets/reference/partner-properties-source-manifest.json",
+            "sha256": "ebe09b364f26c210f398e8e7a99f4059e7a4f52e09da3db6f83dd6eba9a17618"
+          },
+          "reference": {
+            "fileID": 11400000,
+            "guid": "8d0fd82b98a667886a6b7a4ed98a317b",
+            "type": 2
+          },
+          "sha256": "ebe09b364f26c210f398e8e7a99f4059e7a4f52e09da3db6f83dd6eba9a17618"
+        },
+        {
+          "field": "customCharacters",
+          "meta_sha256": "331fcc7e091ce73a140df9d9f8b16c8b4645070745b72ca1681e6c2471a3bd3d",
+          "path": "unity/Assets/Official/Partners/partner-custom-characters.txt",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "331fcc7e091ce73a140df9d9f8b16c8b4645070745b72ca1681e6c2471a3bd3d",
+            "pointer": "/outputs/59",
+            "receipt": "assets/reference/current-identical-native-payloads-source-manifest.json",
+            "sha256": "aa014998f49525ac47e63286168545af758912920bc6fcad0634c7575b233462"
+          },
+          "reference": {
+            "fileID": 4900000,
+            "guid": "939198827a81cc79ce7aeef822a7897c",
+            "type": 3
+          },
+          "sha256": "aa014998f49525ac47e63286168545af758912920bc6fcad0634c7575b233462"
+        }
+      ],
+      "historical": [
+        {
+          "manifest": "884_156692",
+          "meta_sha256": null,
+          "pointer": "/outputs/unity~1Assets~1Game~1Resources~1Partners~1OfficialPartnerGiftAssetCatalog.asset",
+          "receipt": "assets/reference/partner-gift-configuration-source-manifest.json",
+          "sha256": "66615db42d66bed848a1c751d5f6f98ba625bde952fdc4854592f4cceb29fa4e"
+        }
+      ],
+      "installed_snapshot_sha256": "66615db42d66bed848a1c751d5f6f98ba625bde952fdc4854592f4cceb29fa4e",
+      "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerGiftAssetCatalog.asset",
+      "script": "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerGiftAssetCatalog.cs"
+    }
+  ],
+  "format_changed": false,
+  "inputs": {
+    "assets/reference/current-884-index-shifted-ui-prefabs-source-manifest.json": "e0e1be60243f73d0ad2402a51eabc84c5fa389cea2c632e0290415cdd235c940",
+    "assets/reference/current-884-shared-ui-prefabs-source-manifest.json": "45b732d09fa3e99bcba7830986ac7fcb17cb7b33a8fdf162d5191057af033140",
+    "assets/reference/current-existing-native-audio-source-manifest.json": "a1b61174a203041f4e1af540b6e5d65594abee1965511b1f4777a1950cdc7848",
+    "assets/reference/current-home-function-menu-rules-source-manifest.json": "f9506ee3fcca80f16f3e149fc0a15f56fca13b00b983cdc6a65bbe0cc3235f08",
+    "assets/reference/current-home-level-up-notification-prefab-source-manifest.json": "e43f5ac5550a3fdbf668ea2be91e0e6671c719719b42efe12ebdfcbc20e9e514",
+    "assets/reference/current-home-text-catalogs-source-manifest.json": "daab73aab56867828bafab088737630cc544dc30c7ef40983e47b0e969a32f55",
+    "assets/reference/current-home-tip-graph-snapshots-source-manifest.json": "c8290985766f85703d50cd53e89faceb57cc168c9cdca37f9752fa4e59c201e6",
+    "assets/reference/current-home-tip-source-objects-source-manifest.json": "9803bc75dd98f8183b38b5b808efa24e1540a712e2f4e0ecff9f6323ba7a67a9",
+    "assets/reference/current-identical-native-payloads-source-manifest.json": "ceee0a0c212b2c972c5a321d6f95221bfd5286eb4af5870f678fa6f2cdba5fab",
+    "assets/reference/current-image-resource-catalogs-source-manifest.json": "8b7bbed5dd796ebd486a512a333cb1c184d1985c8568ef1b08ca53025847a833",
+    "assets/reference/current-partner-friendship-dialog-prefab-source-manifest.json": "a16cbdab11401687d9d16c31b2a0b0a17fd0b8184f5779c2882707aaa0e3ee5d",
+    "assets/reference/current-partner-property-ui-projections-source-manifest.json": "c086d4713572e0a615f4c330686e25febc256d79141cc89c56b1aacc00dd5a64",
+    "assets/reference/current-partner-text-catalogs-source-manifest.json": "dc3c69cf0baba3f25c719d5b600830e3b925a5ddc8b6b21bb6c5431c48bc7cd5",
+    "assets/reference/home-activity-entry-native-source-manifest.json": "624606ae89e46d91038e1ffac4d6f99a187a8ef87e210d35ced7ef7d0829aa49",
+    "assets/reference/home-first-pay-entry-native-source-manifest.json": "1881c7ebe6ea6091372dee3b39778c67d1201306e844c66e7d66cb9428399365",
+    "assets/reference/home-function-menu-configuration-source-manifest.json": "c9b69db4825176546b74a279fc084e701c7a15ed8bd50516903be8be88c1b2a5",
+    "assets/reference/home-level-up-windows-source-manifest.json": "946f7b34585a697d4147e35b9a73fb6e7ca5e79f0df8ad23ed14632fd06c745f",
+    "assets/reference/partner-conversation-world-source-manifest.json": "30a402c841c6e8d3aa130739b905be89c5a35990d5cae5eab35c20b7dc273322",
+    "assets/reference/partner-dialogue-rules-source-manifest.json": "07a1f883bde0eb601b0bbde78e4150c24ead0315828f2fc625f196a737b686d8",
+    "assets/reference/partner-friendship-services-source-manifest.json": "739c3429b07c62ccd58953a80ebe9d85fb13d1ca8a5b828abff654cb8dc44f0d",
+    "assets/reference/partner-gift-configuration-source-manifest.json": "a69bc68ab1a87bab1060b5b3f2243404db5a3d4082dcbfc9a0879f9968f08437",
+    "assets/reference/partner-properties-source-manifest.json": "de5db4d2257755ed602fcc4795103182c478055158b3e29c798562e7b7a5e139",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "output/validation/current-home-image-catalogs-30939fd6505c474ab2760b17b2efffdc/catalog-reference-guid-paths.json": "08e2578b378408c1f9f909919ff5c4445c878277a85f59b4b6cef584a2ff0a8d",
+    "scripts/bind_current_reference_only_catalogs.py": "b2ae88bfacb4d56f5b051fbc27be395837fca9f022034c04838ffba3dfc40275",
+    "scripts/inventory_resource_source_versions.py": "64ce7cf8ff9700c4421bae653b42ef35a176d311b925ec32f2cc878b3d229918",
+    "unity/Assets/Game/Resources/Home/HomeLevelUpAssets.asset": "5efee76a3ab83d0181f1941f9b9e68023cea6d3c9216f847489e3cb185db42be",
+    "unity/Assets/Game/Resources/Home/HomeLevelUpAssets.asset.meta": "a32960f1abb745f52b03256059f7cd2db4d15891dac3f949bb0218e9f016871a",
+    "unity/Assets/Game/Resources/Home/HomeLevelUpImages.asset": "f33e18026fd35dd61579b90f927ac6912557431d89dfbd813e9803d0fa7b3d22",
+    "unity/Assets/Game/Resources/Home/HomeLevelUpImages.asset.meta": "94f2803e161793809a1fa49507e96188ff823e38b85a6574b63b6798c272060a",
+    "unity/Assets/Game/Resources/Home/OfflineHomeActivityEntryAssets.asset": "c17eb013da4e3bb8972e6ea7dd2cb777ced343012c5e082d63fda4e8a1aefd18",
+    "unity/Assets/Game/Resources/Home/OfflineHomeActivityEntryAssets.asset.meta": "8e440bed3413b65c0b43f6b64518c1bb5b998a9250f69a98d496b7aea97d71ef",
+    "unity/Assets/Game/Resources/Home/OfflineHomeFirstPayEntryAssets.asset": "ff477f283412c2800699ec3abfbeecd5776af81535d7424bebdf3451364518a8",
+    "unity/Assets/Game/Resources/Home/OfflineHomeFirstPayEntryAssets.asset.meta": "6bf8de5953d8a4b4afb63218ab7ca960e7d9ff4f31f7f4800171c0d849233622",
+    "unity/Assets/Game/Resources/Home/OfflineHomeFunctionMenuConfiguration.asset": "e17ffe5ad336434542cc128e272f597fbe7edd5cb3b818ca1cb5c5ee2286f1db",
+    "unity/Assets/Game/Resources/Home/OfflineHomeFunctionMenuConfiguration.asset.meta": "3800d8380957dff38b36aaee633588fb40822371a733b485a37e713c43b3501c",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerAssetCatalog.asset": "ebe09b364f26c210f398e8e7a99f4059e7a4f52e09da3db6f83dd6eba9a17618",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerAssetCatalog.asset.meta": "09a5b67456ebd83196c3976bfd44026af985116cff0c729b1bb4f6e5b7db8e11",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerConversationAssetCatalog.asset": "3305f006f834008e75a7c3649bed4448c8854b52892ffea51cf98f6da1579252",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerConversationAssetCatalog.asset.meta": "fd8eb6a9c9b0ca41a85d12c4afafa6cb3109752e3efc373d4a2c5cd476a3150e",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerFriendshipAssetCatalog.asset": "a96bcd1dcf3db78a3bcb93bf7c7bf4e22bee39132577f580700c30a0988ab67b",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerFriendshipAssetCatalog.asset.meta": "b25b7163268dd64c7fb748ab5a92666a8fa2b84f71d4ccc33e47b9840ebea726",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerGiftAssetCatalog.asset": "66615db42d66bed848a1c751d5f6f98ba625bde952fdc4854592f4cceb29fa4e",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerGiftAssetCatalog.asset.meta": "c923577c9082d65c9392f3576264299a98970d84d90a925f74abb95e1df64097",
+    "unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeActivityEntryAssets.cs": "6b4013f34ba4511f06a5287af76b5aadf2e98bb57c2c52ef858f02147287d35b",
+    "unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeActivityEntryAssets.cs.meta": "4d43fef10882826bd6c8221fcac51315954e2efc7e43bff015f61891f57071de",
+    "unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeFirstPayEntryAssets.cs": "6e95d65a72b9e5035f2e98e8d8e2d89ca4104e00da8613f958eafaeb436d42cd",
+    "unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeFirstPayEntryAssets.cs.meta": "0588b6c8d9ead21bbc6c53e12fe9993d53d1f67789db35e2487758e64222193b",
+    "unity/Assets/Game/Runtime/Offline/HomeLevelUpUI/OfflineHomeLevelUpAssets.cs": "849251a767c6b3d50d1747f50f46a5ce5efd4490b63c6da7dcc0366f56411d8a",
+    "unity/Assets/Game/Runtime/Offline/HomeLevelUpUI/OfflineHomeLevelUpAssets.cs.meta": "5aef3b7d128096fc14759cb042affac9ebbfcc018f472e93c66accac332134ab",
+    "unity/Assets/Game/Runtime/Offline/HomeUI/OfficialCurrentHomeRuleAssetCatalog.cs": "4b6c47e3e2a077e0b64e2a499eb28d27f47468ecfe47a828d02aeaa6eae4ab83",
+    "unity/Assets/Game/Runtime/Offline/HomeUI/OfficialCurrentHomeRuleAssetCatalog.cs.meta": "09ec8321ae5d415915393613939721cca3eb4d8ea7c60823101dda6f05e9530e",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerFriendshipAssetCatalog.cs": "17e7bd1ba14ab37931546b446ed3d6c356d0a2f150b15817e562cbf871f94e81",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerFriendshipAssetCatalog.cs.meta": "beda92da460fc27e5cf7b660a6da57d4098ad6660f79b72d66a969d6947fe9cb",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerGiftAssetCatalog.cs": "138aab5726c1f406b5425b5d9f794dcfc9efa7a5f2e22a885906d1eab4fa32b7",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerGiftAssetCatalog.cs.meta": "c67ea92e0f50741bbb6b6927853ea156042d69ddf4a6ad6bf8c8c1230ce8da65",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialPartnerConversationAssetCatalog.cs": "501a3924692925da7d80c7bb7bbedd73555d90776011fb4cfbcd8c7dddf85313",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialPartnerConversationAssetCatalog.cs.meta": "b0cbd8944e2577b2d66f80a452bb35ead3096be01d3294f3cd86cfc088ec882b",
+    "unity/Assets/Official/Home/UI/ActivityEntry/ActivityEntryBtn.prefab": "30d64280eebfe46c80f0d675f251c3a641a5fe49451c4a7f31e6cfab5d494a4e",
+    "unity/Assets/Official/Home/UI/ActivityEntry/ActivityEntryBtn.prefab.meta": "a371ed78410da0c39fe6c19c1f1eb51c066faedde3d689aba2569a2146f51845",
+    "unity/Assets/Official/Home/UI/ActivityEntry/home-activity-entry-texts.json": "ba0df71adf0ce55c0db4891c649da485616dff1f1df87577c4fab0b4508c9b76",
+    "unity/Assets/Official/Home/UI/ActivityEntry/home-activity-entry-texts.json.meta": "5f7caa69df358f85bb3576150327b255403cd855670e827201de5b8eeb7b708b",
+    "unity/Assets/Official/Home/UI/ActivityEntry/home-activity-tip-source-objects.json": "28424a577dd12eca2fed3c5ac8e3000edfc0d6c911d158f2d5f10ecc498de082",
+    "unity/Assets/Official/Home/UI/ActivityEntry/home-activity-tip-source-objects.json.meta": "b34e7a274f9317f65a327ae2dfa4499419a696347511f6fcf80a1cd031b23445",
+    "unity/Assets/Official/Home/UI/FirstPayEntry/FirstPayBtn.prefab": "04fbe7b0d1e7846d02a581fce4da11cf6efebf8c8faeb76c87f1b0a567b9f9f9",
+    "unity/Assets/Official/Home/UI/FirstPayEntry/FirstPayBtn.prefab.meta": "3c4b337742e54e129c71769e078be6e05f852f9d68bc82c2dbff839f12efd81c",
+    "unity/Assets/Official/Home/UI/FirstPayEntry/home-first-pay-entry-texts.json": "8b545df5aa9484a904fa3ad6a9aae3b085a319ad1b77c7a9b24815af58f1cf4f",
+    "unity/Assets/Official/Home/UI/FirstPayEntry/home-first-pay-entry-texts.json.meta": "db99372f4b602d3070a5b9889f5092088eea08df274b856b74c5ea0117305058",
+    "unity/Assets/Official/Home/UI/FirstPayEntry/home-first-pay-tip-source-objects.json": "1caa443597b37a44d3572d0378cc8cd339d1827bd3822e05873edd47dc0276f0",
+    "unity/Assets/Official/Home/UI/FirstPayEntry/home-first-pay-tip-source-objects.json.meta": "793a8a67e2344036bd4995ea4415e9574edc17b8b67e4ae1b049656539f1dcc4",
+    "unity/Assets/Official/Home/UI/FunctionMenu/home-function-menu-rules.json": "7560122af7a74cecd5f5aff8f6093ac67a1ab6ac1d282f7f2d0fb8cc06d3cb5b",
+    "unity/Assets/Official/Home/UI/FunctionMenu/home-function-menu-rules.json.meta": "8e0e7a6a3c39aa9191cf75b9550cd7b41d0db510a1ce84b570b97200e14dcf15",
+    "unity/Assets/Official/Home/UI/LevelUp/Audio/GrowUp_LevelUp.wav": "48fe95de2559efa856479a788d18bf85b054db6b284e670e43efcec7cd365667",
+    "unity/Assets/Official/Home/UI/LevelUp/Audio/GrowUp_LevelUp.wav.meta": "eb1118af3b360c9cf101119f2e8c65306fc553a91938e1762fd3af537712b305",
+    "unity/Assets/Official/Home/UI/LevelUp/LevelUpNotifyTip.prefab": "a2620f28e4a274d31461480b68f080fc4da0cbd01a14c3be18ee9b290f4c343e",
+    "unity/Assets/Official/Home/UI/LevelUp/LevelUpNotifyTip.prefab.meta": "a0f5b6fccdf11036098b663809df9be953f1574fb0867b7177b82999332c4f08",
+    "unity/Assets/Official/Home/UI/LevelUp/home-level-up-texts.json": "ebfe993121a1fa678ab7a42f815d378f9c0e8b8cf0c745d8d55d764a2284e025",
+    "unity/Assets/Official/Home/UI/LevelUp/home-level-up-texts.json.meta": "8af0772caaf19f055fc40f0be16eeddf22ffc1a5ddd3c767dde7772832681e6c",
+    "unity/Assets/Official/Partners/UI/FriendshipDialog/NpcFriendshipDialog.prefab": "f94613d347a40b5edb701919b644f515ea78f0a52ee4ef75c6690da1d7631dbb",
+    "unity/Assets/Official/Partners/UI/FriendshipDialog/NpcFriendshipDialog.prefab.meta": "802a719e8c087b6438fb2d51e9695a30cf99e7224eeb8c8b3c6798ac379c2b4e",
+    "unity/Assets/Official/Partners/UI/FriendshipDialog/partner-friendship-dialog-texts.json": "a6a9d7e2854f081bd3743ef1c1d2c879f6dd898ba55289bacd11b234823a0d3b",
+    "unity/Assets/Official/Partners/UI/FriendshipDialog/partner-friendship-dialog-texts.json.meta": "959fbf991ef216d77f90630cc28428d7970cd80254c70b2520341bb86c7735a1",
+    "unity/Assets/Official/Partners/UI/Gifts/ItemIconNpcGift.prefab": "bc910de578ba4731fcbf861cd58a78b0214178b0bca39bcecea128fb69b197e3",
+    "unity/Assets/Official/Partners/UI/Gifts/ItemIconNpcGift.prefab.meta": "a83133a0828a44f2668388637b8d050bb216a5c3fbede61ae5064450bcc7d941",
+    "unity/Assets/Official/Partners/partner-custom-characters.txt": "aa014998f49525ac47e63286168545af758912920bc6fcad0634c7575b233462",
+    "unity/Assets/Official/Partners/partner-custom-characters.txt.meta": "331fcc7e091ce73a140df9d9f8b16c8b4645070745b72ca1681e6c2471a3bd3d",
+    "unity/Assets/Official/Partners/partner-dialogue-rules.json": "7768faa50de422b414504c8f054649ebe37e586c2f1d13bb487b6f7abfc9d2b8",
+    "unity/Assets/Official/Partners/partner-dialogue-rules.json.meta": "ae9b821dffe7f697855702c598fc1dc14487678e15329c761e208b5d3e3dd9d3",
+    "unity/Assets/Official/Partners/partner-property-texts.json": "a86a289cae47b060feecaf30afec2c4a6eb1f24ecf29c1fb8c2fadbccbf0871b",
+    "unity/Assets/Official/Partners/partner-property-texts.json.meta": "ad2d7a22d960bf6064c0429c093acf7e5c84a75cf74fd0c7b3cc524ae4e911ab",
+    "unity/Assets/Official/Partners/partner-property-ui.json": "248cb46ddf9f333645ad0142150d5c0ea5995ab25204e659a177fd21b356d7c3",
+    "unity/Assets/Official/Partners/partner-property-ui.json.meta": "ea94308e638567e9bdce05527c56fbd21b2d3d1693b971b0a05907c8f8d2e51e"
+  },
+  "installed": true,
+  "manifest": "911_156995",
+  "operation": "Bind only existing local adapter reference fields whose exact payloads have independent current source proofs. Preserve all catalog bytes, GUIDs, field names and object IDs. This does not certify the associated runtime implementation.",
+  "outputs": [
+    {
+      "meta_sha256": "a32960f1abb745f52b03256059f7cd2db4d15891dac3f949bb0218e9f016871a",
+      "path": "unity/Assets/Game/Resources/Home/HomeLevelUpAssets.asset",
+      "sha256": "5efee76a3ab83d0181f1941f9b9e68023cea6d3c9216f847489e3cb185db42be"
+    },
+    {
+      "meta_sha256": "8e440bed3413b65c0b43f6b64518c1bb5b998a9250f69a98d496b7aea97d71ef",
+      "path": "unity/Assets/Game/Resources/Home/OfflineHomeActivityEntryAssets.asset",
+      "sha256": "c17eb013da4e3bb8972e6ea7dd2cb777ced343012c5e082d63fda4e8a1aefd18"
+    },
+    {
+      "meta_sha256": "6bf8de5953d8a4b4afb63218ab7ca960e7d9ff4f31f7f4800171c0d849233622",
+      "path": "unity/Assets/Game/Resources/Home/OfflineHomeFirstPayEntryAssets.asset",
+      "sha256": "ff477f283412c2800699ec3abfbeecd5776af81535d7424bebdf3451364518a8"
+    },
+    {
+      "meta_sha256": "3800d8380957dff38b36aaee633588fb40822371a733b485a37e713c43b3501c",
+      "path": "unity/Assets/Game/Resources/Home/OfflineHomeFunctionMenuConfiguration.asset",
+      "sha256": "e17ffe5ad336434542cc128e272f597fbe7edd5cb3b818ca1cb5c5ee2286f1db"
+    },
+    {
+      "meta_sha256": "fd8eb6a9c9b0ca41a85d12c4afafa6cb3109752e3efc373d4a2c5cd476a3150e",
+      "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerConversationAssetCatalog.asset",
+      "sha256": "3305f006f834008e75a7c3649bed4448c8854b52892ffea51cf98f6da1579252"
+    },
+    {
+      "meta_sha256": "b25b7163268dd64c7fb748ab5a92666a8fa2b84f71d4ccc33e47b9840ebea726",
+      "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerFriendshipAssetCatalog.asset",
+      "sha256": "a96bcd1dcf3db78a3bcb93bf7c7bf4e22bee39132577f580700c30a0988ab67b"
+    },
+    {
+      "meta_sha256": "c923577c9082d65c9392f3576264299a98970d84d90a925f74abb95e1df64097",
+      "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerGiftAssetCatalog.asset",
+      "sha256": "66615db42d66bed848a1c751d5f6f98ba625bde952fdc4854592f4cceb29fa4e"
+    }
+  ]
+}

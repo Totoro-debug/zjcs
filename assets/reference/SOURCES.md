@@ -58,6 +58,8 @@
 
 [货币和任务奖励图片目录](current-home-reward-currency-image-catalogs-source-manifest.json)沿当前官方路径、地址关联已安装图片及附件，保留原条目和加载身份；不扩展未使用资源。
 
+[仅含本地对象引用的既有目录](current-reference-only-catalogs-source-manifest.json)在全部直接依赖具备当前来源凭据后关联固定来源，保留原字段、GUID 和对象编号。历史清单与已提交安装快照分别保留摘要，不将历史调整回写成原始输出。
+
 [既有纯文本目录](current-existing-pure-texts-source-manifest.json)仅同步已经安装的键及当前官方简中条目，保留原有 JSON 结构；没有版本字段的目录不额外添加字段，来源由对应凭据维护。包含其他配置的文件与缺少官方条目或原生占位符依据的目录分别处理。
 
 [既有 Wwise 引用资源](current-wwise-reference-assets-source-manifest.json)按官方内在 GUID 定位当前事件、开关及分组，核对完整字段、实际分组指针与本地脚本类型；字段一致时保留原文件。DLL 脚本通过静态类型、继承字段及 Unity 对象编号核对，声音包、媒体、代码和 DLL 内容另行维护来源。

@@ -24,6 +24,8 @@
 
 升级提示的[既有图片目录](../../assets/reference/current-image-resource-catalogs-source-manifest.json)关联当前官方资源及载荷来源，保留原加载键、本地 GUID 与序列化格式。
 
+升级提示的[本地资源目录](../../assets/reference/current-reference-only-catalogs-source-manifest.json)同步关联当前窗口、文字、图片目录及音效，保留原字段、对象编号与 GUID。
+
 ## 自定义实现
 
 - 所有属性来源、战力和显示共用官方计算规则，变化须同步人物、比较、详情及实战，不另算一套展示数值。
