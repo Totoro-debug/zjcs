@@ -1,0 +1,922 @@
+{
+  "manifest": "911_156995",
+  "sdk_version": "2022.1.18.8567",
+  "mapClassId": 10,
+  "packages": [
+    {
+      "file": "Map_BGM_00.pck",
+      "bank": "Map_BGM_00",
+      "language": ""
+    },
+    {
+      "file": "Map_SFX_01.pck",
+      "bank": "Map_SFX_01",
+      "language": ""
+    },
+    {
+      "file": "Voice_Chapter_01.pck",
+      "bank": "Voice_Chapter_01",
+      "language": "zh_CN"
+    },
+    {
+      "file": "Voice_Prologue.pck",
+      "bank": "Voice_Prologue",
+      "language": "zh_CN"
+    }
+  ],
+  "music": {
+    "PlayEventKey": "Map_10_Play",
+    "StopEventKey": "Map_10_Stop",
+    "PauseEventKey": "Map_10_Pause",
+    "ResumeEventKey": "Map_10_Resume"
+  },
+  "stopVoiceEvent": "Voice_StopAll",
+  "voices": [
+    "chapter_1_guide_10_01",
+    "chapter_1_guide_10_02",
+    "chapter_1_guide_11_01",
+    "chapter_1_guide_11_02",
+    "chapter_1_guide_12_01",
+    "chapter_1_guide_12_02",
+    "chapter_1_guide_12_03",
+    "chapter_1_guide_12_04",
+    "chapter_1_guide_12_05",
+    "chapter_1_guide_12_06",
+    "chapter_1_guide_13_01",
+    "chapter_1_guide_13_02",
+    "chapter_1_guide_13_03",
+    "chapter_1_guide_14_01",
+    "chapter_1_guide_15_01",
+    "chapter_1_guide_15_02",
+    "chapter_1_guide_16_01",
+    "chapter_1_guide_16_02",
+    "chapter_1_guide_17_01",
+    "chapter_1_guide_17_02",
+    "chapter_1_guide_17_03",
+    "chapter_1_guide_17_04",
+    "chapter_1_guide_17_05",
+    "chapter_1_guide_18_01",
+    "chapter_1_guide_18_02",
+    "chapter_1_guide_18_03",
+    "chapter_1_guide_18_04",
+    "chapter_1_guide_19_01",
+    "chapter_1_guide_19_02",
+    "chapter_1_guide_20_01",
+    "chapter_1_guide_20_02",
+    "chapter_1_guide_20_03",
+    "chapter_1_guide_20_04",
+    "chapter_1_guide_4_01",
+    "chapter_1_guide_4_02",
+    "chapter_1_guide_4_03",
+    "chapter_1_guide_4_04",
+    "chapter_1_guide_4_05",
+    "chapter_1_guide_4_06",
+    "chapter_1_guide_5_01",
+    "chapter_1_guide_5_02",
+    "chapter_1_guide_6_01",
+    "chapter_1_guide_6_02",
+    "chapter_1_guide_6_03",
+    "chapter_1_guide_6_04",
+    "chapter_1_guide_7_01",
+    "chapter_1_guide_8_01",
+    "chapter_1_guide_8_02",
+    "chapter_1_guide_8_03",
+    "chapter_1_guide_8_04",
+    "chapter_1_guide_9_01",
+    "chapter_1_main_1_01",
+    "chapter_1_main_1_02",
+    "chapter_1_main_1_03",
+    "chapter_1_main_2_01",
+    "chapter_1_main_2_02",
+    "chapter_1_main_2_03",
+    "chapter_1_main_2_04",
+    "chapter_1_main_2_05",
+    "chapter_1_main_2_06",
+    "chapter_1_main_2_07",
+    "chapter_1_main_3_01",
+    "chapter_1_main_3_02",
+    "chapter_1_main_4_01",
+    "chapter_1_main_4_02",
+    "chapter_1_main_4_03",
+    "chapter_1_main_5_01",
+    "chapter_1_main_5_02",
+    "chapter_1_main_5_03",
+    "chapter_1_main_5_04",
+    "chapter_1_main_7_01",
+    "chapter_1_main_7_02",
+    "chapter_1_main_7_03"
+  ],
+  "events": [
+    {
+      "name": "Map_10_Pause",
+      "id": 2641636332,
+      "banks": [
+        "Map_BGM_00"
+      ],
+      "actions": [
+        893294960
+      ]
+    },
+    {
+      "name": "Map_10_Play",
+      "id": 493558436,
+      "banks": [
+        "Map_BGM_00"
+      ],
+      "actions": [
+        919216380
+      ]
+    },
+    {
+      "name": "Map_10_Resume",
+      "id": 4172564831,
+      "banks": [
+        "Map_BGM_00"
+      ],
+      "actions": [
+        531321562
+      ]
+    },
+    {
+      "name": "Map_10_Stop",
+      "id": 3266005662,
+      "banks": [
+        "Map_BGM_00"
+      ],
+      "actions": [
+        101483452
+      ]
+    },
+    {
+      "name": "Map_Action_BlueFlash_2",
+      "id": 1758751830,
+      "banks": [
+        "Map_SFX_01"
+      ],
+      "actions": [
+        978481866
+      ]
+    },
+    {
+      "name": "Map_Action_PinkFlash_1",
+      "id": 2315213593,
+      "banks": [
+        "Map_SFX_01"
+      ],
+      "actions": [
+        442660077
+      ]
+    },
+    {
+      "name": "Map_Action_PinkFlash_2",
+      "id": 2315213594,
+      "banks": [
+        "Map_SFX_01"
+      ],
+      "actions": [
+        958541213
+      ]
+    },
+    {
+      "name": "Voice_StopAll",
+      "id": 2070320669,
+      "banks": [
+        "Voice_Prologue"
+      ],
+      "actions": [
+        324747491,
+        387253839
+      ]
+    },
+    {
+      "name": "chapter_1_guide_10_01",
+      "id": 289544399,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        595207943
+      ]
+    },
+    {
+      "name": "chapter_1_guide_10_02",
+      "id": 289544396,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        715809276
+      ]
+    },
+    {
+      "name": "chapter_1_guide_11_01",
+      "id": 350090456,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        140575576
+      ]
+    },
+    {
+      "name": "chapter_1_guide_11_02",
+      "id": 350090459,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        507622044
+      ]
+    },
+    {
+      "name": "chapter_1_guide_12_01",
+      "id": 968308613,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        614270650
+      ]
+    },
+    {
+      "name": "chapter_1_guide_12_02",
+      "id": 968308614,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        671051083
+      ]
+    },
+    {
+      "name": "chapter_1_guide_12_03",
+      "id": 968308615,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        452246023
+      ]
+    },
+    {
+      "name": "chapter_1_guide_12_04",
+      "id": 968308608,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        35484501
+      ]
+    },
+    {
+      "name": "chapter_1_guide_12_05",
+      "id": 968308609,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        810773235
+      ]
+    },
+    {
+      "name": "chapter_1_guide_12_06",
+      "id": 968308610,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        914123130
+      ]
+    },
+    {
+      "name": "chapter_1_guide_13_01",
+      "id": 1059985646,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        1034714146
+      ]
+    },
+    {
+      "name": "chapter_1_guide_13_02",
+      "id": 1059985645,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        678315309
+      ]
+    },
+    {
+      "name": "chapter_1_guide_13_03",
+      "id": 1059985644,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        953084464
+      ]
+    },
+    {
+      "name": "chapter_1_guide_14_01",
+      "id": 3143933091,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        1011753429
+      ]
+    },
+    {
+      "name": "chapter_1_guide_15_01",
+      "id": 1635404396,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        299495686
+      ]
+    },
+    {
+      "name": "chapter_1_guide_15_02",
+      "id": 1635404399,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        391478485
+      ]
+    },
+    {
+      "name": "chapter_1_guide_16_01",
+      "id": 3874616633,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        284401857
+      ]
+    },
+    {
+      "name": "chapter_1_guide_16_02",
+      "id": 3874616634,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        1005369030
+      ]
+    },
+    {
+      "name": "chapter_1_guide_17_01",
+      "id": 3955950914,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        225913604
+      ]
+    },
+    {
+      "name": "chapter_1_guide_17_02",
+      "id": 3955950913,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        1053204813
+      ]
+    },
+    {
+      "name": "chapter_1_guide_17_03",
+      "id": 3955950912,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        835660643
+      ]
+    },
+    {
+      "name": "chapter_1_guide_17_04",
+      "id": 3955950919,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        578708487
+      ]
+    },
+    {
+      "name": "chapter_1_guide_17_05",
+      "id": 3955950918,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        319200858
+      ]
+    },
+    {
+      "name": "chapter_1_guide_18_01",
+      "id": 413678215,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        579606108
+      ]
+    },
+    {
+      "name": "chapter_1_guide_18_02",
+      "id": 413678212,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        852360244
+      ]
+    },
+    {
+      "name": "chapter_1_guide_18_03",
+      "id": 413678213,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        484783662
+      ]
+    },
+    {
+      "name": "chapter_1_guide_18_04",
+      "id": 413678210,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        299272672
+      ]
+    },
+    {
+      "name": "chapter_1_guide_19_01",
+      "id": 3179328560,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        957815063
+      ]
+    },
+    {
+      "name": "chapter_1_guide_19_02",
+      "id": 3179328563,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        169764515
+      ]
+    },
+    {
+      "name": "chapter_1_guide_20_01",
+      "id": 946596444,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        378059244
+      ]
+    },
+    {
+      "name": "chapter_1_guide_20_02",
+      "id": 946596447,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        287036663
+      ]
+    },
+    {
+      "name": "chapter_1_guide_20_03",
+      "id": 946596446,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        640677031
+      ]
+    },
+    {
+      "name": "chapter_1_guide_20_04",
+      "id": 946596441,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        421520972
+      ]
+    },
+    {
+      "name": "chapter_1_guide_4_01",
+      "id": 1810240562,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        91555542
+      ]
+    },
+    {
+      "name": "chapter_1_guide_4_02",
+      "id": 1810240561,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        989377052
+      ]
+    },
+    {
+      "name": "chapter_1_guide_4_03",
+      "id": 1810240560,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        823787167
+      ]
+    },
+    {
+      "name": "chapter_1_guide_4_04",
+      "id": 1810240567,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        279291913
+      ]
+    },
+    {
+      "name": "chapter_1_guide_4_05",
+      "id": 1810240566,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        755951361
+      ]
+    },
+    {
+      "name": "chapter_1_guide_4_06",
+      "id": 1810240565,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        317430655
+      ]
+    },
+    {
+      "name": "chapter_1_guide_5_01",
+      "id": 3865995625,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        649816229
+      ]
+    },
+    {
+      "name": "chapter_1_guide_5_02",
+      "id": 3865995626,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        438133084
+      ]
+    },
+    {
+      "name": "chapter_1_guide_6_01",
+      "id": 1658017500,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        523186526
+      ]
+    },
+    {
+      "name": "chapter_1_guide_6_02",
+      "id": 1658017503,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        731346994
+      ]
+    },
+    {
+      "name": "chapter_1_guide_6_03",
+      "id": 1658017502,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        320002413
+      ]
+    },
+    {
+      "name": "chapter_1_guide_6_04",
+      "id": 1658017497,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        762501932
+      ]
+    },
+    {
+      "name": "chapter_1_guide_7_01",
+      "id": 3176888787,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        581372698
+      ]
+    },
+    {
+      "name": "chapter_1_guide_8_01",
+      "id": 3932625206,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        724918604
+      ]
+    },
+    {
+      "name": "chapter_1_guide_8_02",
+      "id": 3932625205,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        814927251
+      ]
+    },
+    {
+      "name": "chapter_1_guide_8_03",
+      "id": 3932625204,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        283682662
+      ]
+    },
+    {
+      "name": "chapter_1_guide_8_04",
+      "id": 3932625203,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        1039635306
+      ]
+    },
+    {
+      "name": "chapter_1_guide_9_01",
+      "id": 1156529101,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        375614261
+      ]
+    },
+    {
+      "name": "chapter_1_main_1_01",
+      "id": 3620348622,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        109040068
+      ]
+    },
+    {
+      "name": "chapter_1_main_1_02",
+      "id": 3620348621,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        886263805
+      ]
+    },
+    {
+      "name": "chapter_1_main_1_03",
+      "id": 3620348620,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        500049617
+      ]
+    },
+    {
+      "name": "chapter_1_main_2_01",
+      "id": 2808330799,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        331603943
+      ]
+    },
+    {
+      "name": "chapter_1_main_2_02",
+      "id": 2808330796,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        929926918
+      ]
+    },
+    {
+      "name": "chapter_1_main_2_03",
+      "id": 2808330797,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        598704238
+      ]
+    },
+    {
+      "name": "chapter_1_main_2_04",
+      "id": 2808330794,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        525597140
+      ]
+    },
+    {
+      "name": "chapter_1_main_2_05",
+      "id": 2808330795,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        507649701
+      ]
+    },
+    {
+      "name": "chapter_1_main_2_06",
+      "id": 2808330792,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        750923877
+      ]
+    },
+    {
+      "name": "chapter_1_main_2_07",
+      "id": 2808330793,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        401313546
+      ]
+    },
+    {
+      "name": "chapter_1_main_3_01",
+      "id": 2889665208,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        705245290
+      ]
+    },
+    {
+      "name": "chapter_1_main_3_02",
+      "id": 2889665211,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        685744600
+      ]
+    },
+    {
+      "name": "chapter_1_main_4_01",
+      "id": 2119223961,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        431237365
+      ]
+    },
+    {
+      "name": "chapter_1_main_4_02",
+      "id": 2119223962,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        698303508
+      ]
+    },
+    {
+      "name": "chapter_1_main_4_03",
+      "id": 2119223963,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        981079349
+      ]
+    },
+    {
+      "name": "chapter_1_main_5_01",
+      "id": 32234786,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        470058770
+      ]
+    },
+    {
+      "name": "chapter_1_main_5_02",
+      "id": 32234785,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        575963046
+      ]
+    },
+    {
+      "name": "chapter_1_main_5_03",
+      "id": 32234784,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        309239856
+      ]
+    },
+    {
+      "name": "chapter_1_main_5_04",
+      "id": 32234791,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        8946473
+      ]
+    },
+    {
+      "name": "chapter_1_main_7_01",
+      "id": 4174979020,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        497170810
+      ]
+    },
+    {
+      "name": "chapter_1_main_7_02",
+      "id": 4174979023,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        853821657
+      ]
+    },
+    {
+      "name": "chapter_1_main_7_03",
+      "id": 4174979022,
+      "banks": [
+        "Voice_Chapter_01"
+      ],
+      "actions": [
+        841102790
+      ]
+    }
+  ]
+}

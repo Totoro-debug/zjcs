@@ -8,5 +8,6 @@ if ((Split-Path -Parent $taskWorkspace) -ne (Join-Path $taskRoot 'output/validat
 }
 Add-Type -IgnoreWarnings -WarningAction SilentlyContinue -Path @(
     (Join-Path $taskRoot 'unity/Assets/Game/Editor/BattleSounds/OfficialBattleWwisePackageBuild.cs'),
+    (Join-Path $taskRoot 'unity/Assets/Game/Editor/BattleSounds/OfficialBattleWwisePackageBuild.Map10.cs'),
     (Join-Path $PSScriptRoot 'fixtures/battle_wwise_package_build_harness.cs'))
 [BattleWwisePackageBuildHarness]::Run($taskWorkspace)

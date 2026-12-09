@@ -360,7 +360,7 @@ namespace Zjcs.Presentation.World
                 if (dialoguePanelKey == "TalkDialog")
                 {
                     hud.ui.SetPanelActive(dialoguePanelKey, false);
-                    mapVoice?.StopVoice();
+                    StopMapDialogueVoice();
                     dialoguePortraits?.Clear();
                 }
                 else hud.ui.SetNodeActive(dialoguePanelKey, "/OptionTalkDialog/NextBtn", false);
@@ -410,7 +410,7 @@ namespace Zjcs.Presentation.World
                 string path = "/" + panel + "/Content/CharacterAndTalkContent/TalkContent/";
                 hud.ui.SetText(panel, path + "TalkText", text);
                 hud.ui.SetText(panel, path + "NpcName/NpcNameText", role.RoleName);
-                mapVoice?.RefreshVoice(voice);
+                RefreshMapDialogueVoice(voice);
                 if (!MapProfile.HasNativeUi) return;
                 var node = hud.ui.Find(panel, path + "TalkText");
                 dialogueTypeWriter = node.GetComponent<WorldDialogueTypeWriter>() ?? node.AddComponent<WorldDialogueTypeWriter>();

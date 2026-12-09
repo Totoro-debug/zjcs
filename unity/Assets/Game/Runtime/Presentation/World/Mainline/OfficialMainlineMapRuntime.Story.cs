@@ -909,7 +909,7 @@ namespace Zjcs.Presentation.World
             storyWaitingForMapClick = false;
             navigation.UnlockPlayerMovementForStory();
             if (mapClassId == 13 || mapClassId == 16) CleanMainlineStoryPlayables();
-            mapVoice?.StopVoice();
+            StopMapDialogueVoice();
             Action completed = invokeCompletion ? storyFinished : null;
             if (!invokeCompletion && MapProfile.HasNativeUi && !string.IsNullOrEmpty(activeStoryRootKey)
                 && progressionSave.StoryStatus(activeStoryRootKey) == 1)

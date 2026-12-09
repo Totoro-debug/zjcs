@@ -12,8 +12,9 @@ namespace UnityEngine
     public static class Resources
     {
         public static string Catalog;
+        public static string Map10Catalog;
         public static T Load<T>(string path) where T : class
-            => new TextAsset { text = Catalog } as T;
+            => new TextAsset { text = path == "Map10/Audio/native-sound" ? Map10Catalog : Catalog } as T;
     }
     public static class JsonUtility
     {
@@ -72,6 +73,20 @@ public static class BattleWwisePackageBuildHarness
         routingPath = Path.Combine(root, "assets/reference/battle-animation/windows-sound-routing-source-manifest.json");
         Directory.CreateDirectory(Path.GetDirectoryName(packagePath));
         Directory.CreateDirectory(Path.GetDirectoryName(baselinePath));
+        Write(Path.Combine(root, "official-source.json"), new { active = "current-source" });
+        string mapPackage = "unity/" + Zjcs.Offline.BattleNativePlayables.OfflineBattleWwisePackages.AssetDirectory + "/Map_BGM_00.pck";
+        byte[] mapBytes = Encoding.UTF8.GetBytes("original island native music bank");
+        File.WriteAllBytes(Path.Combine(root, mapPackage), mapBytes);
+        UnityEngine.Resources.Map10Catalog = JsonSerializer.Serialize(new {
+            manifest = "current-source", sdk_version = "2022.1.18.8567",
+            packages = new[] { new { file = "Map_BGM_00.pck", bank = "Map_BGM_00" } } });
+        string mapCatalog = "unity/Assets/Official/World/Map/10/Resources/Map10/Audio/native-sound.json";
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(root, mapCatalog)));
+        File.WriteAllText(Path.Combine(root, mapCatalog), UnityEngine.Resources.Map10Catalog);
+        string mapReceipt = Path.Combine(root, "assets/reference/official-map/map10-native-audio-source-manifest.json");
+        Directory.CreateDirectory(Path.GetDirectoryName(mapReceipt));
+        Write(mapReceipt, new { manifest = "current-source", outputs = new[] {
+            Identity(mapPackage, mapBytes), Identity(mapCatalog, File.ReadAllBytes(Path.Combine(root, mapCatalog))) } });
         byte[] oldBytes = Encoding.UTF8.GetBytes("original official routing");
         byte[] newBytes = Encoding.UTF8.GetBytes("current official routing with changed equalizer");
         string relative = "unity/" + Zjcs.Offline.BattleNativePlayables.OfflineBattleWwisePackages.AssetDirectory + "/Minimum.pck";
@@ -161,6 +176,14 @@ public static class BattleWwisePackageBuildHarness
                 throw new Exception("Changed player package was not replaced atomically");
             if (Hash(File.ReadAllBytes(Path.Combine(root, "Player/Zjcs_Data/StreamingAssets/Combat/Wwise/Battle_ME_00.pck"))) != Hash(addedBytes))
                 throw new Exception("Current added package was not delivered to the isolated player");
+            if (Hash(File.ReadAllBytes(Path.Combine(root, "Player/Zjcs_Data/StreamingAssets/Combat/Wwise/Map_BGM_00.pck"))) != Hash(mapBytes))
+                throw new Exception("Original island package was not delivered to the isolated player");
+            File.WriteAllBytes(Path.Combine(root, mapPackage), new byte[mapBytes.Length]);
+            Reject(Zjcs.Editor.OfficialBattleWwisePackageBuild.Validate, "corrupt original island package");
+            File.WriteAllBytes(Path.Combine(root, mapPackage), mapBytes);
+            File.AppendAllText(Path.Combine(root, mapCatalog), " ");
+            Reject(Zjcs.Editor.OfficialBattleWwisePackageBuild.Validate, "changed original island catalog without receipt");
+            File.WriteAllText(Path.Combine(root, mapCatalog), UnityEngine.Resources.Map10Catalog);
         }
         finally { Environment.SetEnvironmentVariable("ZJCS_WINDOWS_RELEASE_EXE", previousEnvironment); }
         return "Windows Wwise package sources passed: historical/current bindings, active-source additions, corrupt source/package and directory escape rejections, verified delivery and replacement.";

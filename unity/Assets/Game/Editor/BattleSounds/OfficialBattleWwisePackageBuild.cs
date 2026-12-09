@@ -12,7 +12,7 @@ namespace Zjcs.Editor
 {
     // Copy raw packages after BuildPlayer; do not duplicate them in the source
     // StreamingAssets tree or pass native package bytes through Unity importers.
-    public sealed class OfficialBattleWwisePackageBuild : IPreprocessBuildWithReport, IPostprocessBuildWithReport
+    public sealed partial class OfficialBattleWwisePackageBuild : IPreprocessBuildWithReport, IPostprocessBuildWithReport
     {
         [Serializable] private sealed class Entry { public string file, bank; }
         [Serializable] private sealed class Catalog { public string manifest, sdk_version, current_packages; public Entry[] packages; }
@@ -117,6 +117,7 @@ namespace Zjcs.Editor
             }
             if (!minimum || expected.Count != 0)
                 throw new BuildFailedException("The original Minimum/Init package chain is incomplete.");
+            AddMap10Packages(root, result);
             return result;
         }
 

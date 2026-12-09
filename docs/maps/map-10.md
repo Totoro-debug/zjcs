@@ -8,7 +8,7 @@
 
 既有宝箱网格复用[当前官方共享资源](../../assets/reference/official-map/current-map10-shared-chest-geometry-source-manifest.json)，保持原有网格格式、贴图引用和资源身份。 既有建筑、NPC 与怪物等放置实体网格和所用贴图按[当前原生来源](../../assets/reference/official-map/current-map10-map11-placed-geometry-source-manifest.json)绑定。
 
-既有背景音乐、对白与演出音效素材按[当前音频来源](../../assets/reference/official-map/current-map10-audio-source-manifest.json)接入 `911_156995`，保留各文件现有 WAV 或 Ogg 格式、GUID 与路径，只处理已使用的音频范围。正式地图音频入口尚未挂载初始岛，背景音乐、对白与演出音效的实际播放链仍须接入并验证。
+背景音乐与岛内对白按[当前原生音频来源](../../assets/reference/official-map/map10-native-audio-source-manifest.json)接入正式地图共用的 Windows Wwise 引擎及原始音乐栈，保留官方音频包中的事件、淡入淡出、总线、DSP、RTPC 与媒体。对白切换先执行原始停止事件，地图退出释放所属播放句柄；战斗使用同一音乐栈。既有解码素材按[当前音频来源](../../assets/reference/official-map/current-map10-audio-source-manifest.json)保留；演出音效的原生事件与依赖已提取，NPC／Playable 的实际时序绑定仍须继续接入并验证。
 
 地图主界面与对白窗口使用[当前原生界面来源](../../assets/reference/official-map/current-map10-native-ui-source-manifest.json)恢复的层级、精灵及组件绑定，复用正式地图的共用导入器与 HUD 模块。剧情空间查询读取[当前原生实体标签、注册键与空间设置](../../assets/reference/official-map/current-map10-story-spatial-source-manifest.json)，遮罩提示文本复用[初始剧情约定](../character/character-creation.md)。完整控件服务、剧情窗口等待与逐条剧情游玩仍须继续联合验证。
 

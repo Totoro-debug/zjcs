@@ -13,7 +13,7 @@ namespace Zjcs.Offline.BattleNativePlayables
     /// keeps this alive until all registered scene objects and graph pools are released.
     /// Listener hierarchy, camera following and saved volume ownership remain with the caller.
     /// </summary>
-    public sealed class OfflineBattleWwiseSoundHost : IProfessionSoundHost, IProfessionSoundObjectHost, IBgmPlayback, IDisposable
+    public sealed partial class OfflineBattleWwiseSoundHost : IProfessionSoundHost, IProfessionSoundObjectHost, IBgmPlayback, IDisposable
     {
         [Serializable] private sealed class Package { public string file, bank, language; }
         [Serializable] private sealed class Catalog { public string sdk_version; public Package[] packages; }
@@ -91,13 +91,17 @@ namespace Zjcs.Offline.BattleNativePlayables
         private static ulong Id(GameObject value) => AkSoundEngine.GetAkGameObjectID(value);
         private void LoadPackage(string file)
         {
+            if (loadedPackageFiles.Contains(file)) return;
             Check(AkSoundEngine.LoadFilePackage(file, out uint id), "Load " + file);
             packages.Add(id);
+            loadedPackageFiles.Add(file);
         }
         private void LoadBank(string bank)
         {
+            if (loadedBankNames.Contains(bank)) return;
             Check(AkSoundEngine.LoadBank(bank, out uint id), "Load " + bank);
             banks.Add(id);
+            loadedBankNames.Add(bank);
         }
 
         public uint PostEvent(uint eventId, GameObject emitter)
