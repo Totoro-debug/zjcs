@@ -23,7 +23,11 @@ def prepare(check=False):
     original = code / 'client-source/ItemIconGem.cs'
     language = code / 'common-source/Common/LanguageUtils.cs'
     position = code / 'common-source/Common/EquipPos.cs'
-    inputs = source.verify_code_files([original, language, position])
+    resources = code / 'framework-firstpass-source/ResourceLoaderExtensions.cs'
+    inputs = source.verify_code_files([original, language, position, resources])
+    load_sprite = original_method(resources.read_text('utf-8-sig'), 'public static AssetOperationHandle<Sprite> LoadSprite(this IResourceLoader resourceLoader, string spriteName)')
+    if 'returnresourceLoader.LoadAsset<Sprite>("Assets/Image/"+spriteName);' not in re.sub(r'\s+', '', load_sprite):
+        raise ValueError('Reconcile the original sprite address prefix')
     text = re.sub(r'^using [^\n]+\n', '', original.read_text('utf-8-sig'), flags=re.M)
     text = text.replace('private DisposableBag mDisposableBag;',
                         'private ProfessionResourceOperationBag mDisposableBag;')
@@ -35,7 +39,7 @@ def prepare(check=False):
                         'new ProfessionItemText { Key = "GemItem.Rank", Args = new object[] { rank } }')
     text = text.replace('myInfo.Rank', 'Services.GetRank(myInfo)')
     text = text.replace('Disposable.AddTo<AssetOperationHandle<Sprite>>(ResourceLoader.LoadSprite(LanguageUtils.GetInlaidIcon(pos)), ref mDisposableBag)',
-                        'mDisposableBag.Add(Services.Resources.LoadAsset<Sprite>(GemItemIconLanguage.GetInlaidIcon(pos)))')
+                        'mDisposableBag.Add(Services.Resources.LoadAsset<Sprite>("Assets/Image/" + GemItemIconLanguage.GetInlaidIcon(pos)))')
     text = text.replace('mDisposableBag.Dispose();', 'mDisposableBag?.Dispose();')
     for token in (r'\bDisposableBag\b', r'\[Inject\]', r'\bIResourceLoader\b', r'LanguageUtils\.', r'\bAssetOperationHandle\b', r'\bItemInfo info'):
         if re.search(token, text):

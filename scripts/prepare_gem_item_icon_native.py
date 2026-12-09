@@ -93,7 +93,7 @@ def stage_images(work):
             obj, = [pointer.deref() for path, pointer in apk.container(entry['bundle'])
                     if path.casefold() == entry['path'].casefold() and pointer.deref().type.name == 'Sprite']
             native = converter.sprite(obj)
-            bindings.append(dict(Path=entry['path'], AssetGuid=entry['guid'],
+            bindings.append(dict(Path=entry['path'].removesuffix('.png'), AssetGuid=entry['guid'],
                 Asset=dict(fileID=21300000, guid=native['guid'], type=2)))
         keys = {'GemItem.Rank'} | {'item_' + str(row['ClassId']) + '_name' for row in items}
         texts, language_inputs = decode_localization(apk, keys, keys)
@@ -146,7 +146,21 @@ def install(work, validation):
         raise ValueError('Use the selected original gem icon source')
     for row in [*proof['runtime_scripts'].values(), *proof['images'], proof['language_font']]:
         if identity(ROOT / row['path'])['sha256'] != row['sha256']:
-            raise ValueError('Original gem icon input changed: ' + row['path'])
+            if row != proof['language_font']:
+                raise ValueError('Original gem icon input changed: ' + row['path'])
+            # Native text effects may change the shared live material. Verify
+            # every font/atlas field against the retained source, as staging does.
+            from prepare_current_partner_native import documents
+            git_dir = Path(subprocess.check_output(['git', 'rev-parse', '--absolute-git-dir'], cwd=ROOT, text=True).strip())
+            token = row['sha256']
+            original = (git_dir / 'lfs/objects' / token[:2] / token[2:4] / token).read_bytes()
+            if hashlib.sha256(original).hexdigest() != token:
+                raise ValueError('Verified gem font source bytes differ')
+            canonical = documents(original.decode('utf-8-sig'))
+            live = documents((ROOT / row['path']).read_text('utf-8-sig'))
+            if ({k:v for k,v in canonical.items() if 'Material' not in v}
+                    != {k:v for k,v in live.items() if 'Material' not in v}):
+                raise ValueError('The live font or atlas differs from the verified gem dependency')
         if row.get('meta_sha256') and identity(ROOT / (row['path'] + '.meta'))['sha256'] != row['meta_sha256']:
             raise ValueError('Original gem icon metadata changed: ' + row['path'])
     for path, token in proof['native_inputs'].items():

@@ -10,6 +10,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Zjcs.Offline.CharacterCreation;
 using Zjcs.Offline.HomeHudUI;
+using Zjcs.Offline.HomeCurrencyUI;
 using Zjcs.Offline.PartnersUI;
 using Zjcs.Offline.ProfessionUI;
 using Zjcs.Official.ProfessionUI;
@@ -76,7 +77,9 @@ public static class GemItemIconValidation {
         home.TutorialAutoStartEnabled = false;
         for (int i = 0; i < 15; i++) yield return null;
         var parent = new GameObject("Native gem icon component", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster));
-        parent.transform.SetParent(home.Hud.CanvasTransform, false);
+        var windows = (OfflineHomeCurrencyWindows)typeof(HomeHudView).GetField("nativeCurrencyWindows", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(home.Hud);
+        var binding = (OfflineHomeCurrencyWindowBindings)typeof(OfflineHomeCurrencyWindows).GetField("bindings", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(windows);
+        parent.transform.SetParent(binding.Canvas.transform, false);
         var canvas = parent.GetComponent<Canvas>(); canvas.overrideSorting = true; canvas.sortingOrder = 30000;
         var rect = (RectTransform)parent.transform; rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.sizeDelta = Vector2.zero;
         var inactive = new GameObject("Inactive native binding", typeof(RectTransform)); inactive.transform.SetParent(parent.transform, false); inactive.SetActive(false);
@@ -115,8 +118,8 @@ public static class GemItemIconValidation {
             icon.ShowInlaid(EquipPos.Weapon, false); Require(!icon.InlaidObj.activeSelf, "Unlaid state hides marker");
             if (info == data.items[0] || info == data.items[data.items.Length - 1]) {
                 icon.ShowInlaid(EquipPos.Weapon, true); icon.SetClickPopupInfoDialog(); yield return null;
-                HomeValidationInput.ClickVisible(icon.Button, Require);
                 yield return HomeValidationRuntime.Capture(Work, "gem-" + info.ClassId, Require);
+                HomeValidationInput.ClickVisible(icon.Button, Require);
             }
             icon.Clear(); icon.Clear();
             Require(leases.Loaded == leases.Released, "Each retained original inlaid resource releases exactly once");

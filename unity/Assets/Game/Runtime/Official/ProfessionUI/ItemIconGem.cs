@@ -53,7 +53,7 @@ public class ItemIconGem : ItemIcon
 		InlaidObj.SetActive(inlaid);
 		if (inlaid)
 		{
-			InlaidIconImage.sprite = mDisposableBag.Add(Services.Resources.LoadAsset<Sprite>(GemItemIconLanguage.GetInlaidIcon(pos))).Result;
+			InlaidIconImage.sprite = mDisposableBag.Add(Services.Resources.LoadAsset<Sprite>("Assets/Image/" + GemItemIconLanguage.GetInlaidIcon(pos))).Result;
 		}
 		return this;
 	}
