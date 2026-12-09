@@ -22,7 +22,7 @@ RECEIPT = 'assets/reference/current-image-resource-catalogs-source-manifest.json
 EXTRA = 'assets/reference/current-partner-got-gray-prefab-source-manifest.json'
 
 
-def stage(work, selection_path, targets=TARGETS, receipt=RECEIPT):
+def stage(work, selection_path, targets=TARGETS, receipt=RECEIPT, current_proofs=()):
     assert work.parent == ROOT / 'output/validation' and selection_path.is_relative_to(ROOT / 'output/validation')
     assert Path(json.loads((work / '.zjcs-validation.json').read_text(encoding='utf-8-sig'))['repository']).resolve() == ROOT
     source = OfficialSource()
@@ -37,6 +37,16 @@ def stage(work, selection_path, targets=TARGETS, receipt=RECEIPT):
     assert selection['manifest'] == source.version
     covered = {row['path']: row for row in selection['covered']}
     remaining = {row['path']: row for row in selection['remaining']}
+    for name in current_proofs:
+        assert name.startswith('assets/reference/') and name.endswith('-source-manifest.json')
+        encoded = read(name)
+        document = json.loads(encoded)
+        assert document['manifest'] == source.version and document['apk_sha256'] == source.apk_sha256
+        selection['receipts'][name] = sha(encoded)
+        for path, digest, version, pointer, meta in records(document):
+            if version == source.version:
+                covered.setdefault(path, dict(proofs=[]))['proofs'].append(dict(receipt=name, pointer=pointer,
+                    manifest=version, sha256=digest, meta_sha256=meta))
     extra_raw = read(EXTRA)
     extra = json.loads(extra_raw)
     assert extra['manifest'] == source.version and extra['installed']
@@ -177,9 +187,10 @@ if __name__ == '__main__':
     parser.add_argument('--selection', type=Path)
     parser.add_argument('--target', action='append')
     parser.add_argument('--receipt', default=RECEIPT)
+    parser.add_argument('--current-proof', action='append', default=[], help='Committed current receipt added since the inventory snapshot')
     args = parser.parse_args()
     if args.mode == 'stage':
         assert args.selection
-        stage(args.work.resolve(), args.selection.resolve(), args.target or TARGETS, args.receipt)
+        stage(args.work.resolve(), args.selection.resolve(), args.target or TARGETS, args.receipt, args.current_proof)
     else:
         install(args.work.resolve())
