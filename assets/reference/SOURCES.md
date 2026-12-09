@@ -38,6 +38,8 @@
 
 [伙伴成就独立面板](current-partner-achievement-prefab-source-manifest.json)按当前完整原生子树同步泛光组件、字体、字号与领取文字，保留本地对象和资源身份。格式变化经五行排序、进度与状态颜色、实际奖励点击、写盘失败回滚和重试、隔离读档及普通／星神奖励独立性验证；状态配置中的图形引用须保持 Unity 内联对象格式。
 
+[成就独立面板的加载目录](current-partner-achievement-adapter-source-manifest.json)沿当前子树、奖励图标、文案、图片与共用配置维护；字段和内容相同时保留原载荷和资源身份。
+
 [完整伙伴详情窗口](current-partner-detail-window-prefab-source-manifest.json)按完整原生对象图同步组件、字体与材质引用、文字及布局，沿用本地对象身份和窗口适配；动画包位置变化沿当前独立动画凭据解析。格式变化经实际页签、立绘与高清纹理、赠礼及档案／成就奖励保存、全屏查看和关闭重开验证。新增品质组件保留官方空目标配置及其诊断分支。
 
 [完整详情窗口的加载目录](current-partner-detail-window-adapter-source-manifest.json)关联当前已替换的窗口与官方简中文案，保留既有文本键、顺序、字段和原生根引用；内容及格式一致时沿用原载荷。

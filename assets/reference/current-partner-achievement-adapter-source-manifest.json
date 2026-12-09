@@ -1,0 +1,148 @@
+{
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "catalogs": [
+    {
+      "dependencies": [
+        {
+          "field": "panelPrefab",
+          "meta_sha256": "25fc267c07805e41d1b77014bf8d89425b62ff06f8a2c2106b9c138d6de8067d",
+          "path": "unity/Assets/Official/Partners/UI/Achievements/NpcDetailAchievementContent.prefab",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "25fc267c07805e41d1b77014bf8d89425b62ff06f8a2c2106b9c138d6de8067d",
+            "pointer": "/outputs/0",
+            "receipt": "assets/reference/current-partner-achievement-prefab-source-manifest.json",
+            "sha256": "fe1b383d3cf5389b8d12424699594d88e89292ee579acce616df2773d8d899a9"
+          },
+          "reference": {
+            "fileID": 1663898806329775,
+            "guid": "6704e49e20359a41617ef982e93963ee",
+            "type": 3
+          },
+          "sha256": "fe1b383d3cf5389b8d12424699594d88e89292ee579acce616df2773d8d899a9"
+        },
+        {
+          "field": "rewardIconPrefab",
+          "meta_sha256": "bf49dbc01528f29ee16de1b4e328041e2ac8a8cebd7e070b94e3ebf853d0de3d",
+          "path": "unity/Assets/Official/Partners/UI/Gifts/ItemIconDefault.prefab",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "bf49dbc01528f29ee16de1b4e328041e2ac8a8cebd7e070b94e3ebf853d0de3d",
+            "pointer": "/outputs/8",
+            "receipt": "assets/reference/current-884-shared-ui-prefabs-source-manifest.json",
+            "sha256": "812cf13a8a423f5485e0650d2598a2c4ec17b3d0657050ab5ac6bb3520e7cd90"
+          },
+          "reference": {
+            "fileID": 1709254077376921,
+            "guid": "cd505ec36fb41aa7d5fc54da51135055",
+            "type": 3
+          },
+          "sha256": "812cf13a8a423f5485e0650d2598a2c4ec17b3d0657050ab5ac6bb3520e7cd90"
+        },
+        {
+          "field": "texts",
+          "meta_sha256": "2ce499ac245aa8a9d75315f6662fc15b86540005c5bd8df6c52254a2bd3f189b",
+          "path": "unity/Assets/Official/Partners/UI/Achievements/partner-achievement-texts.json",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "2ce499ac245aa8a9d75315f6662fc15b86540005c5bd8df6c52254a2bd3f189b",
+            "pointer": "/outputs/0",
+            "receipt": "assets/reference/current-partner-text-catalogs-source-manifest.json",
+            "sha256": "71f09a6c0d437e73f917e22331a7b0cc2562bd6a557ffe5e1de1246b37aa4a56"
+          },
+          "reference": {
+            "fileID": 4900000,
+            "guid": "cddb21b328c56e0ad4dc9247b97e919f",
+            "type": 3
+          },
+          "sha256": "71f09a6c0d437e73f917e22331a7b0cc2562bd6a557ffe5e1de1246b37aa4a56"
+        },
+        {
+          "field": "images",
+          "meta_sha256": "26ac29919c2c99072f11d5cabc68c086ef8fb4b0538533c038ea9e0e65ae52e8",
+          "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerAchievementImages.asset",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "26ac29919c2c99072f11d5cabc68c086ef8fb4b0538533c038ea9e0e65ae52e8",
+            "pointer": "/outputs/2",
+            "receipt": "assets/reference/current-image-resource-catalogs-source-manifest.json",
+            "sha256": "e0b751798bff1a2856d29c6bbf80225109bf0aa536d2c4f1ad3b381194cffa68"
+          },
+          "reference": {
+            "fileID": 11400000,
+            "guid": "7603f8539fd80403114036506c4cbdb5",
+            "type": 2
+          },
+          "sha256": "e0b751798bff1a2856d29c6bbf80225109bf0aa536d2c4f1ad3b381194cffa68"
+        },
+        {
+          "field": "common",
+          "meta_sha256": "b570e6f4ffba579ef601451e78e29193e5eeacdd8a9756d3b807f0edd8dfdac8",
+          "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerGiftPageAssetCatalog.asset",
+          "proof": {
+            "manifest": "911_156995",
+            "meta_sha256": "b570e6f4ffba579ef601451e78e29193e5eeacdd8a9756d3b807f0edd8dfdac8",
+            "pointer": "/catalogs/1/dependencies/2",
+            "receipt": "assets/reference/current-partner-property-gift-adapters-source-manifest.json",
+            "sha256": "91e6c489d3d53774b815d91722384a518816b9a8c7a3a30e50a90e95e080a4d8"
+          },
+          "reference": {
+            "fileID": 11400000,
+            "guid": "910d39e6c5f03ac5e6752c2e24224209",
+            "type": 2
+          },
+          "sha256": "91e6c489d3d53774b815d91722384a518816b9a8c7a3a30e50a90e95e080a4d8"
+        }
+      ],
+      "historical": [
+        {
+          "manifest": "884_156692",
+          "meta_sha256": null,
+          "pointer": "/outputs/unity~1Assets~1Game~1Resources~1Partners~1OfficialPartnerAchievementAssetCatalog.asset",
+          "receipt": "assets/reference/partner-achievement-ui-source-manifest.json",
+          "sha256": "85b658c39fe51b8eb9849450ce793a998a2f54618ce6ec7e62502d79a7cb9c2c"
+        }
+      ],
+      "installed_snapshot_sha256": "85b658c39fe51b8eb9849450ce793a998a2f54618ce6ec7e62502d79a7cb9c2c",
+      "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerAchievementAssetCatalog.asset",
+      "script": "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerAchievementAssetCatalog.cs"
+    }
+  ],
+  "format_changed": false,
+  "inputs": {
+    "assets/reference/current-884-shared-ui-prefabs-source-manifest.json": "45b732d09fa3e99bcba7830986ac7fcb17cb7b33a8fdf162d5191057af033140",
+    "assets/reference/current-image-resource-catalogs-source-manifest.json": "8b7bbed5dd796ebd486a512a333cb1c184d1985c8568ef1b08ca53025847a833",
+    "assets/reference/current-partner-achievement-prefab-source-manifest.json": "1937f4e288e7107cb710743557868398f618c73e7089e879089aa41584326414",
+    "assets/reference/current-partner-property-gift-adapters-source-manifest.json": "4480cfc5d98e6f647ffa503e098c96d3c2c435d6190815a795162270d56eba9e",
+    "assets/reference/current-partner-text-catalogs-source-manifest.json": "dc3c69cf0baba3f25c719d5b600830e3b925a5ddc8b6b21bb6c5431c48bc7cd5",
+    "assets/reference/partner-achievement-ui-source-manifest.json": "3250f6fc01f0d7cbfcfd08595f25377477e740091ae7b186ffc721d8d6ad4e46",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "output/validation/resource-refresh-c54fe41685a04c8dbc9866f54104bdc5/catalog-reference-guid-paths.json": "c720fb1baf9f0655f0b61da6b1828910b474b2fe185fc152471ba5d2c1762181",
+    "scripts/bind_current_partner_achievement_adapter.py": "eb0a77ac2fd3587c0dabff4b2c1c8aa0c9b1b4a9849721cf807a3746db2916f3",
+    "scripts/inventory_resource_source_versions.py": "64ce7cf8ff9700c4421bae653b42ef35a176d311b925ec32f2cc878b3d229918",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerAchievementAssetCatalog.asset": "85b658c39fe51b8eb9849450ce793a998a2f54618ce6ec7e62502d79a7cb9c2c",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerAchievementAssetCatalog.asset.meta": "9ef11376558ee76202f9c727c1462af2cd1f67f2b0e6f0fe8de1094ec7da212a",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerAchievementImages.asset": "e0b751798bff1a2856d29c6bbf80225109bf0aa536d2c4f1ad3b381194cffa68",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerAchievementImages.asset.meta": "26ac29919c2c99072f11d5cabc68c086ef8fb4b0538533c038ea9e0e65ae52e8",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerGiftPageAssetCatalog.asset": "91e6c489d3d53774b815d91722384a518816b9a8c7a3a30e50a90e95e080a4d8",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerGiftPageAssetCatalog.asset.meta": "b570e6f4ffba579ef601451e78e29193e5eeacdd8a9756d3b807f0edd8dfdac8",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerAchievementAssetCatalog.cs": "02f90ed0e8e27e6bd77dedf1f6c6aa6cfcb75fcc20b278dd4c8ecd2f541dd008",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerAchievementAssetCatalog.cs.meta": "873919182b6feb255674f6e436759064ae7e0dda4a7ff914f94b6a47cf319cb4",
+    "unity/Assets/Official/Partners/UI/Achievements/NpcDetailAchievementContent.prefab": "fe1b383d3cf5389b8d12424699594d88e89292ee579acce616df2773d8d899a9",
+    "unity/Assets/Official/Partners/UI/Achievements/NpcDetailAchievementContent.prefab.meta": "25fc267c07805e41d1b77014bf8d89425b62ff06f8a2c2106b9c138d6de8067d",
+    "unity/Assets/Official/Partners/UI/Achievements/partner-achievement-texts.json": "71f09a6c0d437e73f917e22331a7b0cc2562bd6a557ffe5e1de1246b37aa4a56",
+    "unity/Assets/Official/Partners/UI/Achievements/partner-achievement-texts.json.meta": "2ce499ac245aa8a9d75315f6662fc15b86540005c5bd8df6c52254a2bd3f189b",
+    "unity/Assets/Official/Partners/UI/Gifts/ItemIconDefault.prefab": "812cf13a8a423f5485e0650d2598a2c4ec17b3d0657050ab5ac6bb3520e7cd90",
+    "unity/Assets/Official/Partners/UI/Gifts/ItemIconDefault.prefab.meta": "bf49dbc01528f29ee16de1b4e328041e2ac8a8cebd7e070b94e3ebf853d0de3d"
+  },
+  "installed": true,
+  "manifest": "911_156995",
+  "operation": "Bind only existing local adapter reference fields whose exact payloads have independent current source proofs. Preserve all catalog bytes, GUIDs, field names and object IDs. This does not certify the associated runtime implementation.",
+  "outputs": [
+    {
+      "meta_sha256": "9ef11376558ee76202f9c727c1462af2cd1f67f2b0e6f0fe8de1094ec7da212a",
+      "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerAchievementAssetCatalog.asset",
+      "sha256": "85b658c39fe51b8eb9849450ce793a998a2f54618ce6ec7e62502d79a7cb9c2c"
+    }
+  ]
+}
