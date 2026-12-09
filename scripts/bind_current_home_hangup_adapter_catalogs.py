@@ -1,4 +1,4 @@
-"""Bind existing fast hang-up and bed window adapters to current dependencies."""
+"""Bind existing fast hang-up, bed window and repair adapters to current dependencies."""
 import argparse
 import json
 from pathlib import Path
@@ -12,6 +12,7 @@ from inventory_resource_source_versions import records, sha
 
 RECEIPT = 'assets/reference/current-home-hangup-adapter-catalogs-source-manifest.json'
 TARGETS = {
+    'Home/OfficialHomeRepairAssetCatalog': 'repairPrefab repairedNotifyPrefab texts icons',
     'Home/OfficialHomeFastHangUpAssetCatalog': 'selectionPrefab itemIconPrefab hintPrefab iconConfig attachmentConfig texts rules images',
     'Home/OfficialHomeHangUpWindowAssetCatalog': 'bedPrefab blessingRulePrefab texts bedRewardImagePath bedRewardImage fastHangUpEventId fastHangUpClip',
 }
@@ -20,7 +21,6 @@ AUDIO = 'assets/reference/current-native-layered-audio-source-manifest.json'
 
 def bind(work):
     assert work.resolve().parent == (ROOT / 'output/validation').resolve()
-    assert not (ROOT / RECEIPT).exists()
     source = OfficialSource()
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
     tracked = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0'))
@@ -41,6 +41,9 @@ def bind(work):
     assert audio['manifest'] == source.version and audio['apk_sha256'] == source.apk_sha256
     asset_raw = source.manifest_bytes('DefaultPackage')
     assets = {r['guid']: r for r in read_asset_manifest(asset_raw)}
+    enum_path = source.prepared_path / 'official-code/common-source/Common/EFurniture.cs'
+    inputs.update(source.verify_code_files([enum_path]))
+    furniture = {int(number): name for name, number in re.findall(r'(\w+) = (\d+)', read(enum_path.relative_to(ROOT).as_posix()).decode())}
     dependencies, outputs = {}, []
 
     def dependency(ref):
@@ -96,7 +99,15 @@ def bind(work):
         assert set(fields) == set(schema.split())
         sounds, aliases = [], []
         for field, value in fields.items():
-            if field == 'images':
+            if field == 'icons':
+                for entry in value:
+                    assert set(entry) == {'furniture', 'prefab'}
+                    name = furniture[entry['furniture']]
+                    asset, = [r for r in assets.values() if r['path'] == 'Assets/Prefabs/UI/Home/Furniture/' + name + '.prefab']
+                    path = dependency(entry['prefab'])
+                    assert Path(path).stem == name
+                    aliases.append(dict(furniture=entry['furniture'], current_asset=asset, path=path))
+            elif field == 'images':
                 for entry in value:
                     assert set(entry) == {'path', 'assetGuid', 'sprite'}
                     asset = assets[entry['assetGuid']]
@@ -120,7 +131,7 @@ def bind(work):
         assert sha((ROOT / name).read_bytes()) == digest, ('Concurrent change', name)
     proof = dict(manifest=source.version, apk_sha256=source.apk_sha256, format_changed=False,
                  current_asset_manifest_sha256=sha(asset_raw), inputs=inputs, dependencies=list(dependencies.values()), outputs=outputs,
-                 operation='Existing fast hang-up and bed window adapter catalogs only: all resource pointers have current complete output proofs; image addresses and original GUIDs resolve in the current official manifest; the sound event maps to the exact installed clip in the current audio receipt. Retain local fields, ordered references, GUIDs and object IDs without runtime validation for identical format. Runtime code and other catalogs retain separate provenance; no unused assets added.')
+                 operation='Existing fast hang-up, bed window and repair adapter catalogs only: all resource pointers have current complete output proofs; image addresses and original GUIDs resolve in the current official manifest; the sound event maps to the exact installed clip in the current audio receipt; repair icons resolve through the current official furniture enum and prefab addresses. Retain local fields, ordered references, GUIDs and object IDs without runtime validation for identical format. Runtime code and other catalogs retain separate provenance; no unused assets added.')
     for name, payload in plans.items():
         (ROOT / name).write_bytes(payload)
     (ROOT / RECEIPT).write_bytes((json.dumps(proof, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
