@@ -1,0 +1,58 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "format_changed": false,
+  "inputs": {
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerDetailWindowAssetCatalog.asset": "9bced3677ace83b6645a42cd5cb711a7941aa76eb671b43ebadd0d0b025beb76",
+    "unity/Assets/Game/Resources/Partners/OfficialPartnerDetailWindowAssetCatalog.asset.meta": "edf700e077a7c575799f0ed5132da809c475432331d9f4f12a64ac96e91df9a1",
+    "assets/reference/partner-detail-window-native-source-manifest.json": "4b809a759b396ed4464acc53d6f3caf7c1187e53ef6c99dabf136946aeae5e8b",
+    "assets/reference/current-partner-detail-window-prefab-source-manifest.json": "4f1cdd8e22a81c8dbf5553d8e1122690cf4ec2faea245dae4c96f3dbd451b2de",
+    "unity/Assets/Official/Partners/UI/DetailWindow/NpcDetailPanel.prefab": "3d197358f7cbb1a3b33c6ba04c7a47bfc3153a0d950827f91e22a1a3b029349d",
+    "unity/Assets/Official/Partners/UI/DetailWindow/NpcDetailPanel.prefab.meta": "482cb42a3eb33c0c08cad74af760259a58994527da5a4dcb9cd5b18c91fb65c2",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerDetailWindowAssetCatalog.cs.meta": "74cb71429783d94bbb88c8f4a182bd81a2ff8f92a3d923b0aa6761bdc56b44a8",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfficialPartnerDetailWindowAssetCatalog.cs": "7b5af301bc8540222aa2e090ce53cfe30d8bdbfb4c2216ce4eb010870b4809ab",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/bind_current_partner_detail_window_adapter.py": "6fc49f17cbe7c1ac32f0cee555718c4d81f10cde8ca20624b5b5b0315883a47f",
+    "scripts/npc_travel_language.py": "02c527f1c536fa87004f7b4cf5cb475562bc356fd384725ca43f4b52242cc121",
+    "scripts/official_bundle_reader.py": "29e0015bcef7317e220159e0be13aeed990f94d09397b1ac7814131dc343e477"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerDetailWindowAssetCatalog.asset",
+      "previous_sha256": "9bced3677ace83b6645a42cd5cb711a7941aa76eb671b43ebadd0d0b025beb76",
+      "sha256": "9bced3677ace83b6645a42cd5cb711a7941aa76eb671b43ebadd0d0b025beb76",
+      "meta_sha256": "edf700e077a7c575799f0ed5132da809c475432331d9f4f12a64ac96e91df9a1"
+    }
+  ],
+  "panel_proof": {
+    "receipt": "assets/reference/current-partner-detail-window-prefab-source-manifest.json",
+    "output": {
+      "path": "unity/Assets/Official/Partners/UI/DetailWindow/NpcDetailPanel.prefab",
+      "previous_sha256": "0669c309d95d05786e2703750f1e8962015cdc14cdd4dc00c377ee89901111f6",
+      "sha256": "3d197358f7cbb1a3b33c6ba04c7a47bfc3153a0d950827f91e22a1a3b029349d",
+      "meta_sha256": "482cb42a3eb33c0c08cad74af760259a58994527da5a4dcb9cd5b18c91fb65c2",
+      "staged": "output/validation/resource-refresh-c54fe41685a04c8dbc9866f54104bdc5/partner-detail-window-candidate.prefab"
+    }
+  },
+  "language_inputs": {
+    "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "apk_zip",
+      "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "raw_size": 5556,
+      "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+    },
+    "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+      "manifest": "911_156995",
+      "size": 5862572,
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+    }
+  },
+  "changed_texts": [],
+  "operation": "Only the existing 884 complete-detail adapter is selected. Authenticate its committed snapshot, unchanged panel GUID/root, current validated complete native window, and every existing official Chinese key. Preserve ordered text rows and all references/schema; replace changed text content directly in the same format. Other controllers and payloads retain independent provenance; no unused keys or resource conversion."
+}
