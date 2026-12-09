@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
-    [Parameter(Mandatory)][string]$NativeWork,
+    [string]$NativeWork='',
     [string]$Editor='D:/Tool/Unity/Editor/Unity.exe',
     [string]$Python='D:/miniconda3/envs/comm/python.exe'
 )
@@ -14,11 +14,18 @@ if(@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'"|Where-Object {$_.C
 if($LASTEXITCODE -ne 0){throw 'Original cooking controller provenance differs.'}
 & $Python (Join-Path $PSScriptRoot 'prepare_cooking_view_services.py') --check
 if($LASTEXITCODE -ne 0){throw 'Original cooking service contracts differ.'}
-$native=[IO.Path]::GetFullPath($NativeWork)
-$record=Get-Content -LiteralPath (Join-Path $native 'source-manifest.json') -Raw|ConvertFrom-Json
 $validationRoot=[IO.Path]::GetFullPath((Join-Path $repository 'output/validation'))
-if((Split-Path $native -Parent) -ne $validationRoot -or $record.manifest -ne '911_156995'){throw 'Use the owned fixed-source cooking native stage.'}
-& $Python (Join-Path $PSScriptRoot 'verify_home_native_inputs.py') (Join-Path $native 'source-manifest.json')
+$installed=-not $NativeWork
+if($installed){
+    $receipt=Join-Path $repository 'assets/reference/cooking-native-assets-source-manifest.json'
+}else{
+    $native=[IO.Path]::GetFullPath($NativeWork)
+    if((Split-Path $native -Parent) -ne $validationRoot){throw 'Use the owned cooking native stage.'}
+    $receipt=Join-Path $native 'source-manifest.json'
+}
+$record=Get-Content -LiteralPath $receipt -Raw|ConvertFrom-Json
+if($record.manifest -ne '911_156995'){throw 'Use the fixed-source cooking native resources.'}
+& $Python (Join-Path $PSScriptRoot 'verify_home_native_inputs.py') $receipt
 if($LASTEXITCODE -ne 0){throw 'Original cooking native inputs differ.'}
 $work=Join-Path $validationRoot ('cooking-ui-controls-'+[guid]::NewGuid().ToString('N'))
 [void](New-Item -ItemType Directory -Path $work)
@@ -47,9 +54,15 @@ foreach($relative in @('Offline/ProfessionUI/OfflineNativeInventoryView.cs','Off
     if((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected){throw ('Shared cooking inventory stage differs: '+$relative)}
     $proof[$key]=$expected
 }
-$staged=Join-Path $repository $record.staged
-foreach($entry in $record.staged_outputs.PSObject.Properties){
-    $source=Join-Path $staged $entry.Name;$target=Join-Path (Join-Path $project 'Assets/Game/Resources/Cooking/Native') $entry.Name
+$entries=if($installed){$record.outputs.PSObject.Properties}else{$record.staged_outputs.PSObject.Properties}
+foreach($entry in $entries){
+    if($installed){
+        if(-not $entry.Name.StartsWith('unity/Assets/')){throw 'Installed cooking asset escapes Assets.'}
+        $source=Join-Path $repository $entry.Name;$target=Join-Path $project $entry.Name.Substring(6)
+    }else{
+        $source=Join-Path (Join-Path $repository $record.staged) $entry.Name
+        $target=Join-Path (Join-Path $project 'Assets/Game/Resources/Cooking/Native') $entry.Name
+    }
     if((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Value){throw ('Cooking native stage differs: '+$entry.Name)}
     [void](New-Item -ItemType Directory -Path (Split-Path $target -Parent) -Force)
     if((Test-Path -LiteralPath $target) -and (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Value){throw ('Preserve another native cooking asset: '+$target)}
@@ -63,7 +76,7 @@ Copy-Item -LiteralPath $sourceFixture -Destination (Join-Path $fixture 'CookingU
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/cooking_view_services_validation.cs') -Destination (Join-Path $fixture 'CookingViewServicesValidation.cs') -Force
 $proof['scripts/fixtures/cooking_view_services_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/cooking_view_services_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $proof['scripts/fixtures/cooking_ui_controls_validation.cs']=(Get-FileHash -LiteralPath $sourceFixture -Algorithm SHA256).Hash.ToLowerInvariant()
-@{name='CookingUIControlsValidation';includePlatforms=@('Editor');references=@('Zjcs.Offline.CharacterCreation','Zjcs.Offline.State','Zjcs.Offline.Progression','Zjcs.Official.ItemMergeUI','Zjcs.Official.TreasurePanelData','Zjcs.Official.CookingUI','Zjcs.Official.ProfessionUI','Zjcs.Official.WorldUI','Zjcs.Official.HomeCountControlsUI','Zjcs.Offline.CookingUI','Zjcs.Offline.Cooking','Zjcs.Offline.ItemMergeUI','Zjcs.Offline.ProfessionUI','Unity.ugui','Unity.TextMeshPro')}|ConvertTo-Json|Set-Content (Join-Path $fixture 'CookingUIControlsValidation.asmdef') -Encoding utf8
+@{name='CookingUIControlsValidation';includePlatforms=@('Editor');references=@('Zjcs.Offline.CharacterCreation','Zjcs.Offline.State','Zjcs.Offline.Progression','Zjcs.Official.ItemMergeUI','Zjcs.Official.TreasurePanelData','Zjcs.Official.CookingUI','Zjcs.Official.ItemDetailUI','Zjcs.Official.ProfessionUI','Zjcs.Official.WorldUI','Zjcs.Official.HomeCountControlsUI','Zjcs.Offline.CookingUI','Zjcs.Offline.Cooking','Zjcs.Offline.ItemMergeUI','Zjcs.Offline.ProfessionUI','Unity.ugui','Unity.TextMeshPro')}|ConvertTo-Json|Set-Content (Join-Path $fixture 'CookingUIControlsValidation.asmdef') -Encoding utf8
 $proof|ConvertTo-Json|Set-Content (Join-Path $work 'staged-source.json') -Encoding utf8
 $names=@('ZJCS_COOKING_UI_PROJECT','ZJCS_COOKING_UI_OUTPUT','ZJCS_BATTLE_INPUT_AUTOMATION');$prior=@{}
 foreach($name in $names){$prior[$name]=[Environment]::GetEnvironmentVariable($name)}

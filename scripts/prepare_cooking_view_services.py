@@ -26,6 +26,8 @@ def prepare(check=False):
         'common-source/ItemComparerBase.cs': ['public virtual int DefaultComparer(PlayerItemDataWrap',
             'protected int Comparer(PlayerItemDataWrap'],
         'common-source/Common/CookingInfo.cs': ['public bool CanMake(Player player)', 'public bool CanMake()'],
+        'client-source/ItemUseEffect.cs': ['public virtual bool IsCanUse(', 'public virtual string GetUseBtnTextKey()'],
+        'client-source/ItemUseEffectCookingFormula.cs': ['public override void UseItemImpl('],
     }
     inputs = source.verify_code_files([code / path for path in signatures])
     methods = {path: {signature: hashlib.sha256(original_method((code / path).read_text('utf-8-sig'), signature).encode()).hexdigest()
@@ -50,7 +52,8 @@ def prepare(check=False):
             'Original recipe CanMake checks the Always condition and material capacity; unlock qualification remains a separate query.',
             'Original cooking descriptions share the current effect data, skill-property calculator and permanent-property formula; the role supplies scope qualification.',
             'Committed local cooking updates original material IDs then output before source-specific award presentation and asynchronous request completion.',
-            'Native page injection occurs while inactive, including pooled loop rows; the application must supply actual item detail, description, sound and window owners.'
+            'Native page injection occurs while inactive, including pooled loop rows; the application must supply actual item detail, description, sound and window owners.',
+            'Original formula-use content commits learning on the existing role, publishes inventory/new-mark updates, then completes asynchronously before broadcasting the learned cooking name; native content owns its shared award subscription.'
         ], scope='Native cooking service and inactive page binding modules; full native page interaction and the complete furnace building remain separate.')
     raw = (json.dumps(record, ensure_ascii=False, indent=2) + '\n').encode()
     if check:

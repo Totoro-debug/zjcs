@@ -12,6 +12,7 @@ using Zjcs.Offline.State;
 using Zjcs.Official.CookingUI;
 using Zjcs.Official.ItemMergeUI;
 using Zjcs.Official.ProfessionUI;
+using Zjcs.Official.ItemDetailUI;
 using ItemType = Zjcs.Official.TreasurePanelData.ItemType;
 
 public static class CookingViewServicesValidation
@@ -121,7 +122,75 @@ public static class CookingViewServicesValidation
                     "Reopening page services preserves role-owned new marks and does not replay an already handled reward.");
                 player.NewMarks.RemoveNewMark(learned); require(changed == 2 && !player.NewMarks.IsNew(learned), "Original new-mark removal publishes exactly one role notification.");
             }
+            CheckFormulaUse(assets, cooking, require, profiles, slot, profile, player, formulas, awards);
         }
         finally { UnityEngine.Object.DestroyImmediate(staging); }
     }
+
+    static void CheckFormulaUse(OfflineCookingAssets assets, OfficialCookingCatalog cooking, Action<bool,string> require,
+        ProfileSlotCatalog profiles, string slot, OfflineMainlineProgressSession profile, OfflineCookingPlayerView player,
+        OfficialCookingRecipe[] formulas, ProfessionAwardManager<object> awards)
+    {
+        var recipe=formulas.First(row=>!player.Operations.IsUnlocked(row));
+        int id=recipe.formulaItemId;
+        require(profile.ApplyInventoryTransaction("formula-use:fund", save=> {
+            save.Player.Inventory.RemoveAll(row=>row.ItemId==id);
+            if(!OfflineInventoryOperations.Grant(save.Player,id,3,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).IsApplied)
+                throw new InvalidOperationException("Cannot fund the actual native formula use.");
+        }).IsApplied,"Fund actual native formula use through the role transaction.");
+        player.Synchronize();
+        var calls=new List<string>();var responses=new Queue<Action>();
+        var service=new OfflineCookingFormulaUseServices(player,cooking,assets,new OfflineCookingFormulaUseContext {
+            Awards=awards,DispatchResponse=action=>responses.Enqueue(action),Failed=result=>calls.Add("failed:"+result.Status),
+            ItemName=item=>"name:"+item,
+            Broadcast=(key,args)=>calls.Add(key+":"+args.Single()),
+            ItemNotEnough=item=>calls.Add("not-enough:"+item),CloseParent=root=>calls.Add("close"),
+            MergeAndShowAward=(award,owner)=>calls.Add("award")
+        });
+        foreach(var formula in formulas) {
+            var source=cooking.Items.Single(item=>item.id==formula.formulaItemId);
+            require(service.CanUseInBatches(source.id)==source.canUseInBatches && service.CanOverlap(source.id)==assets.Item(source.id).CanOverlap,
+                "Native formula use reads the original item flags.");
+            require(service.IsCanUse(source.id,1) && service.UseButtonText(source.id)==null,
+                "Formula effect retains its original default qualification and button text.");
+        }
+        require(service.ItemBatchUseMinCount==cooking.Data.minBatchUseCount && service.ItemBatchUseMaxCount==cooking.Data.maxBatchUseCount,
+            "Native formula use shares original batch boundaries.");
+        string saved=JsonUtility.ToJson(profile.Save);
+        service.UseItem(id,0,null,_=>calls.Add("unexpected"));
+        require(calls.SequenceEqual(new[]{"failed:InvalidAmount"}) && responses.Count==0 && JsonUtility.ToJson(profile.Save)==saved,
+            "Invalid native use count cannot commit or report success.");
+        calls.Clear();
+        Action<IProfessionItemData,long,object> observer=(item,before,source)=> {
+            if(item.Id!=id)return;
+            require(before==3 && item.Count==2 && profile.InventoryCount(id)==2,
+                "Formula count notification carries exact committed before/after amounts.");
+            var cold=OfflineMainlineProgressSession.OpenCharacter(profiles,slot);
+            require(new OfflineCookingService(cold,cooking).IsUnlocked(recipe) && cold.InventoryCount(id)==2,
+                "Formula notification observes the complete disk commit.");
+            calls.Add("count");
+        };
+        player.OnItemCountUpdate+=observer;
+        try { service.UseItem(id,1,null,count=> {require(count==1,"Original formula success forwards the requested UI count.");calls.Add("callback");}); }
+        finally {player.OnItemCountUpdate-=observer;}
+        require(calls.SequenceEqual(new[]{"count"}) && responses.Count==1 && player.NewMarks.IsNew(recipe.id),
+            "Actual formula consumption and role new mark precede async success feedback.");
+        responses.Dequeue()();
+        require(calls.SequenceEqual(new[]{"count","callback","ui_cooking_use_formula:name:"+recipe.id}),
+            "Original formula callback precedes the localized learned-cooking broadcast.");
+        calls.Clear();saved=JsonUtility.ToJson(profile.Save);
+        service.UseItem(id,1,null,_=>calls.Add("unexpected"));
+        require(calls.SequenceEqual(new[]{"failed:Locked"}) && responses.Count==0 && JsonUtility.ToJson(profile.Save)==saved,
+            "Relearning through original content services neither consumes nor broadcasts success.");
+        int handled=0;var award=new Award();
+        var registration=service.RegisterAwardHandler(value=>{handled++;return true;});
+        awards.ShowAward(award);require(handled==1,"Native use registers with the real shared award manager.");
+        registration.Dispose();registration.Dispose();awards.ShowAward(award);
+        require(handled==1 && awards.GetPlayerAwardMsgListByMatch(value=>ReferenceEquals(value,award)).Count==1,
+            "Closing native use removes its award listener exactly once.");
+        bool rejected=false;
+        try {service.IsCanUse(recipe.id,1);}catch(ArgumentException){rejected=true;}
+        require(rejected,"A formula-specific service cannot silently accept cooking or ordinary items.");
+    }
+    sealed class Award : IItemUseAward {public bool IsOpenChest=>true;}
 }
