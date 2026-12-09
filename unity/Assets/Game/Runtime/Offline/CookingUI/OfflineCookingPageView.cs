@@ -5,6 +5,8 @@ using UnityEngine.UI;
 using Zjcs.Offline.PartnersUI;
 using Zjcs.Offline.ProfessionUI;
 using Zjcs.Official.CookingUI;
+using Zjcs.Official.HomeCountControlsUI;
+using Zjcs.Official.HomeMainUiControls;
 using Zjcs.Official.ProfessionUI;
 using Zjcs.Official.WorldUI;
 using Zjcs.Official.World.NativeLabelUI.Framework;
@@ -17,6 +19,8 @@ namespace Zjcs.Offline.CookingUI
         public Func<OfflineCookingPageView, IProfessionItemIconContext> CreateItems;
         public IProfessionImageResourceLoader Images;
         public IProfessionSoundHost Sound;
+        public IHomeCountColors CountColors;
+        public IProfessionTipDotSystem TipDots;
         public TMP_FontAsset Font;
         public Func<string, string> LocalizeFallback;
         public Action<GameObject> BindNativeTree;
@@ -39,7 +43,7 @@ namespace Zjcs.Offline.CookingUI
         {
             if (context != null) throw new InvalidOperationException("Original cooking page is already bound.");
             if (!root || root.activeInHierarchy || !assets || value == null || value.CreateServices == null || value.CreateItems == null
-                || value.Images == null || value.Sound == null || !value.Font || value.LocalizeFallback == null
+                || value.Images == null || value.Sound == null || value.CountColors == null || value.TipDots == null || !value.Font || value.LocalizeFallback == null
                 || value.BindNativeTree == null || value.PostSound == null)
                 throw new ArgumentException("Bind the complete original cooking page before activation.");
             page = root; Assets = assets; context = value; closing = false;
@@ -75,6 +79,8 @@ namespace Zjcs.Offline.CookingUI
                 text.Localizer = Localize; text.FontProvider = () => context.Font;
             }
             foreach (var progress in root.GetComponentsInChildren<WorldItemProgress>(true)) progress.Compact = count => Items.Compact(count).ToString();
+            foreach (var count in root.GetComponentsInChildren<SetCountSlider>(true)) count.GlobalColors = context.CountColors;
+            foreach (var dot in root.GetComponentsInChildren<TipDotObject>(true)) dot.TipDotSystem = context.TipDots;
             foreach (var panel in root.GetComponentsInChildren<CookingPanel>(true)) panel.Configure(Services);
             foreach (var item in root.GetComponentsInChildren<CookingPanelItem>(true)) item.Configure(Services);
             foreach (var scroll in root.GetComponentsInChildren<LoopScrollRect>(true))

@@ -53,7 +53,7 @@ def build(reference_work=None):
         raise ValueError('Restore every original cooking detail item')
     count_limits = {row['ClassId']: row for row in tables['item_count_limit']}
     auction = {row['ClassId'] for row in tables['auction_goods']}
-    keys = {'ui_common_comma', 'ui_cooking_use_formula', 'ui_cooking_use', '{0}', 'ui_common_prop_plus', 'ui_space_before_value'}
+    keys = {'ui_common_comma', 'ui_cooking_use_formula', 'ui_cooking_use', '{0}', 'ui_common_prop_plus', 'ui_space_before_value', 'ui_common_contrast_1'}
     definitions = []
     for row in items:
         number = row['ClassId']
@@ -104,7 +104,7 @@ def build(reference_work=None):
         keys.add('PropType.' + prop_names[number])
     texts, origins = language(keys - {'{0}'}, source)
     inputs.update(origins)
-    required = {row['NameKey'] for row in definitions} | {'ui_common_comma'}
+    required = {row['NameKey'] for row in definitions} | {'ui_common_comma', 'ui_common_contrast_1'}
     required.update('rule_tip_' + row['RuleKey'] + '_' + str(row['Order']) for row in rules)
     required.update('PropType.' + prop_names[number] for number in used_props)
     if required - texts.keys():

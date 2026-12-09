@@ -17,6 +17,7 @@ namespace Zjcs.Offline.ProfessionUI
         public Action<GameObject, bool> Gray { get; set; }
         public Func<int, IReadOnlyList<IProfessionItemSource>> SourceData { get; set; }
         public Func<int, string> ItemNameKey { get; set; }
+        public Func<string, object> CultureTextOverride { get; set; }
         public Func<int, object> LocationInfos { get; set; }
         public Func<int, bool, bool> MergeAvailability { get; set; }
         public ItemIconConfig Config { get; }
@@ -41,7 +42,7 @@ namespace Zjcs.Offline.ProfessionUI
         public IProfessionItemInfo GetItemInfo(int itemId) => readInfo(itemId)
             ?? throw new InvalidOperationException("Original scene item definition is absent: " + itemId);
         public object Compact(long count) => common.Compact(count);
-        public object CultureText(string key) => common.CultureText(key);
+        public object CultureText(string key) => CultureTextOverride != null ? CultureTextOverride(key) : common.CultureText(key);
         public string GetItemNameKey(int itemId) => ItemNameKey != null ? ItemNameKey(itemId) : common.GetItemNameKey(itemId);
         public bool TryGetSourceData(int itemId, out IReadOnlyList<IProfessionItemSource> sources)
         {

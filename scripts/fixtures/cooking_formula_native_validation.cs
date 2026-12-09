@@ -19,6 +19,7 @@ using Zjcs.Offline.Progression;
 using Zjcs.Offline.State;
 using Zjcs.Offline.TreasureUI;
 using Zjcs.Official.CookingDetailUI;
+using Zjcs.Official.CookingUI;
 using Zjcs.Official.ItemDetailUI;
 using Zjcs.Official.ProfessionUI;
 using Zjcs.Official.SystemMessages;
@@ -28,6 +29,16 @@ using Object = UnityEngine.Object;
 
 public sealed partial class HomeCurrencyWindowsNativeRunner
 {
+    // Explicit global UI display input for this isolated component exercise.
+    sealed class CookingTipVisibility : IProfessionTipDotSystem
+    {
+        public bool IsShowTipDot => true;
+        public bool TempLimitShowTip => false;
+        public Action OnTipDotShowChanged { get; set; }
+        public SafeAction OnTipDotSystemInited { get; set; } = new SafeAction();
+        public SafeAction OnTipDotSystemPreClear { get; set; } = new SafeAction();
+        public TipDotGraphType? GetGraphType(string name) => throw new InvalidOperationException("Icon visibility does not own tip graphs.");
+    }
     IEnumerator CookingFormulaExercise()
     {
         var cooking = OfficialCookingCatalog.LoadDefault(); var ui = OfflineCookingAssets.LoadDefault();
@@ -40,6 +51,7 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         foreach (var pair in ui.Texts) words[pair.Key] = pair.Value;
         foreach (var pair in detailAssets.Words) words[pair.Key] = pair.Value;
         foreach (var pair in metadata.Texts) words[pair.Key] = pair.Value;
+        foreach (var pair in effects.Texts) words[pair.Key] = pair.Value;
         var locale = new OfflinePartnerLocalizationService(new TextAsset(new JObject {
             ["texts"] = new JArray(words.Select(pair => new JObject { ["key"] = pair.Key, ["text"] = pair.Value })) }.ToString()));
         LanguageManager.Initialize(locale);
@@ -81,7 +93,7 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         CookingRequire(cooking.Items.Where(row => row.itemType == OfflineCookingService.CookingFormulaItemType)
             .All(row => sourceData.Get(row.id) != null), "Every original formula has a verified source list.");
         var holder = new GameObject("Inactive actual formula content owner", typeof(RectTransform)); holder.SetActive(false);
-        OfflineCookingDetailView view = null; OfflineInactiveUiFactory factory = null;
+        OfflineInactiveUiFactory factory = null;
         OfflineSceneItemIconContext items = null; ItemIconAttachmentManager attachments = null;
         factory = new OfflineInactiveUiFactory(holder.transform, "Inactive original formula children", node => {
             foreach (var icon in node.GetComponentsInChildren<ItemIcon>(true)) icon.Bind(items);
@@ -94,7 +106,9 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         items = new OfflineSceneItemIconContext(this, ui.IconConfig, player, ui.Item,
             (prefab, parent, flag) => factory.Create(prefab, parent),
             (_, __, ___, ____) => throw new InvalidOperationException("Material detail navigation outside this learning exercise."),
-            (_, __, ___, ____) => throw new InvalidOperationException("Material detail navigation outside this learning exercise."));
+            (_, __, ___, ____) => throw new InvalidOperationException("Material detail navigation outside this learning exercise.")) {
+                CultureTextOverride = key => new CultureTextArg(key), ItemNameKey = item => ui.Item(item).NameKey
+            };
         attachments = new ItemIconAttachmentManager(images, () => ui.AttachmentConfig, new GAction());
         using var ownedAttachments = attachments;
         using var icons = new OfflineNativeMaterialIcons(ui.IconConfig, ui.Item, info => ui.Item(info.ClassId).ItemType,
@@ -135,9 +149,7 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
             CloseParent = child => windows.Close(child.GetComponentInParent<WorldPopupWindow>().gameObject),
             MergeAndShowAward = (_, __) => throw new InvalidOperationException("Formula learning has no chest award.")
         });
-        for (int phase = 0; phase < 2; phase++) {
-            view = new OfflineCookingDetailView();
-            var root = windows.Popup(detailAssets.Formula, Text, node => view.Bind(node, new OfflineCookingDetailViewContext {
+        using var formulaWindows = new OfflineCookingFormulaWindows(windows, detailAssets, selected => new OfflineCookingDetailViewContext {
                 Services = services, Details = details, Use = use, Images = images, Font = OfflineHomeHudAssets.LoadDefault().defaultFont,
                 Localize = Text, BindNativeTree = child => {
                     foreach (var icon in child.GetComponentsInChildren<ItemIcon>(true)) icon.Bind(items);
@@ -145,9 +157,39 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
                     foreach (var click in child.GetComponentsInChildren<UIClickSound>(true)) click.AkEvent.InstanceHost = sound;
                     foreach (var gm in child.GetComponentsInChildren<ItemDetailGmTools>(true)) gm.BindReleaseActor(false, false);
                     foreach (var button in child.GetComponentsInChildren<Zjcs.Official.ItemDetailUI.OutputAdditionDetailButton>(true))
-                        button.BindNoOutputGroup(details.Detail(id));
+                        button.BindNoOutputGroup(details.Detail(selected));
                 }
-            }), node => node.GetComponent<CookingFormulaUseDetailDialog>().Init(player.GetItemData(id)));
+            }, player.GetItemData, Text);
+        int awardCount = 0;
+        var pageRoot = Object.Instantiate(ui.Panel, holder.transform, false);
+        var pageView = new OfflineCookingPageView();
+        pageView.BindEmbedded(pageRoot, ui, new OfflineCookingPageContext {
+            Images = images, Sound = sound, CountColors = windows, TipDots = new CookingTipVisibility(), Font = OfflineHomeHudAssets.LoadDefault().defaultFont,
+            LocalizeFallback = Text, BindNativeTree = _ => { }, PostSound = (_, __) => { },
+            CreateItems = _ => items,
+            CreateServices = view => new OfflineCookingViewServices(player, cooking, ui, new OfflineCookingViewContext {
+                Icons = view.Materials, Awards = awards,
+                ShowAward = (reward, title) => {
+                    CookingRequire(reward.ItemId == recipe.id && title == "ui_cooking_make_success", "Native crafting dispatches its actual source-specific committed reward.");
+                    awardCount++;
+                }, DispatchResponse = responses.Enqueue,
+                Failed = result => throw new InvalidOperationException("Unexpected native cooking failure: " + result.Status),
+                SetDescription = descriptions.SetDescription, PopupFormula = formulaWindows.Popup, ShowFormulaUse = formulaWindows.ShowUse,
+                CanGet = (_, __) => throw new InvalidOperationException("Funded crafting does not query missing-material navigation."),
+                Compact = count => items.Compact(count), Broadcast = (key, args) => feedback.Add(string.Format(Text(key), args))
+            })
+        });
+        pageRoot.transform.SetParent(canvas.transform, false); pageRoot.SetActive(true);
+        yield return null; yield return null;
+        for (int phase = 0; phase < 2; phase++) {
+            GameObject root;
+            if (phase == 0) {
+                var row = pageRoot.GetComponentsInChildren<CookingPanelItem>().Single(value => Field<int>(value, "mId") == id);
+                CookingCapture("cooking-page-formula.png");
+                Click(Field<ItemIcon>(row, "mItemIcon").GetComponent<Button>()); yield return null;
+                root = canvas.GetComponentsInChildren<CookingFormulaUseDetailDialog>(true).Single().gameObject;
+            }
+            else root = formulaWindows.Show(id);
             yield return Open(root); yield return null;
             var panel = root.GetComponent<CookingFormulaUseDetailDialog>();
             File.WriteAllText(Path.Combine(CookingOutput, "formula-property-rows-" + phase + ".json"), new JArray(root.GetComponentsInChildren<ProfessionPlayerPropItem>(true).Select(row => new JObject {
@@ -191,10 +233,53 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
                 var mask = canvas.GetComponentsInChildren<WorldWindowBlurMask>().Single(value => value.AttachWindow == popup);
                 Click(mask.Button, new Vector2(12, 12)); yield return WaitClosed();
             }
-            view.Dispose();
+
             var cold = OfflineMainlineProgressSession.OpenCharacter(profiles, slot);
             CookingRequire(new OfflineCookingService(cold, cooking).IsUnlocked(recipe) && cold.InventoryCount(id) == 1, "Separate disk reload retains actual learned formula and one deduction.");
         }
+        CookingRequire(Field<List<IProfessionItemData>>(pageView.Panel, "mFormulaList").All(row => row.Id != id)
+            && Field<List<ICookingViewRecipe>>(pageView.Panel, "mItemInfoList").Any(row => row.Id == recipe.id),
+            "Learning replaces the formula row with its actual unlocked cooking row in the active original list.");
+        CookingRequire(role.ApplyInventoryTransaction("native-cooking:fund", save => {
+            foreach (var material in recipe.materials) {
+                save.Player.Inventory.RemoveAll(row => row.ItemId == material.itemId);
+                if (!OfflineInventoryOperations.Grant(save.Player, material.itemId, checked(material.count * 7), DateTimeOffset.UtcNow.ToUnixTimeSeconds()).IsApplied)
+                    throw new InvalidOperationException("Fund the exact native cooking materials.");
+            }
+        }).IsApplied, "Save seven real original cooking recipes for the native quantity exercise.");
+        player.Synchronize(); player.PublishCounts(recipe.materials.Select(row => row.itemId), null);
+        var originalRecipes = Field<List<Zjcs.Official.CookingUI.ICookingViewRecipe>>(pageView.Panel, "mItemInfoList");
+        int targetIndex = Field<List<IProfessionItemData>>(pageView.Panel, "mFormulaList").Count + originalRecipes.FindIndex(row => row.Id == recipe.id);
+        pageView.Panel.ScrollRect.RefillCells(targetIndex); yield return null;
+        var cookingRow = pageRoot.GetComponentsInChildren<CookingPanelItem>().Single(row => Field<int>(row, "mId") == recipe.id);
+        Click(Field<ItemIcon>(cookingRow, "mItemIcon").GetComponent<Button>()); yield return null;
+        CookingRequire(pageView.Panel.SelectedId == recipe.id && pageView.Panel.SetCountSlider.CurrentCount == 1, "Actual original recipe-row pointer selects its detail and initializes quantity.");
+        Click(pageView.Panel.SetCountSlider.MaxBtn); yield return null;
+        CookingRequire(pageView.Panel.SetCountSlider.CurrentCount == 7, "Native maximum uses the actual inventory material capacity.");
+        for (int step = 0; step < 4; step++) { Click(pageView.Panel.SetCountSlider.MinusBtn); yield return null; }
+        CookingRequire(pageView.Panel.SetCountSlider.CurrentCount == 3, "Native minus updates the actual recipe quantity.");
+        CookingRequire(descriptions.TryGetDescription(recipe.id, out string expectedDescription)
+            && pageView.Panel.ItemDesc.GetComponent<TMP_Text>().text == expectedDescription, "Native page displays the shared original recovery/buff/permanent description.");
+        long outputBefore = role.InventoryCount(recipe.id);
+        CookingCapture("cooking-page-ready.png");
+        Click(pageView.Panel.Btn); yield return null;
+        CookingRequire(role.InventoryCount(recipe.id) == outputBefore + recipe.count * 3 && awardCount == 1 && responses.Count == 1,
+            "Original make pointer commits products once and routes one source-specific reward before its completion callback.");
+        foreach (var material in recipe.materials)
+            CookingRequire(role.InventoryCount(material.itemId) == material.count * 4, "One atomic actual crafting transaction saves the exact material debit.");
+        responses.Dequeue()(); yield return null;
+        CookingRequire(pageView.Panel.SetCountSlider.CurrentCount == 1, "Committed material notifications clamp the original quantity to the remaining capacity.");
+        var restored = OfflineMainlineProgressSession.OpenCharacter(profiles, slot);
+        CookingRequire(restored.InventoryCount(recipe.id) == outputBefore + recipe.count * 3
+            && new OfflineCookingService(restored, cooking).IsUnlocked(recipe), "Independent cold save read preserves both learned recipe and actual crafted products.");
+        CookingCapture("cooking-page-crafted.png");
+        pageRoot.SetActive(false); pageView.Dispose(); Object.Destroy(pageRoot);
+        var closingFormula = formulaWindows.Show(id);
+        yield return Open(closingFormula);
+        formulaWindows.Dispose();
+        CookingRequire(!formulaWindows.IsReleased, "Disposing a visible native formula retains binding scopes through its original hide animation.");
+        yield return WaitClosed();
+        CookingRequire(formulaWindows.IsReleased, "Original formula coordinator releases scopes after its final native window closes.");
         messageRoot.SetActive(false); Object.Destroy(messageRoot); Object.Destroy(holder); Object.Destroy(sound.gameObject); Object.Destroy(soundAssets); Object.Destroy(catalog); yield return null;
         File.WriteAllText(Path.Combine(CookingOutput, "result.json"), "{\"success\":true,\"checks\":" + cookingChecks + "}");
     }
