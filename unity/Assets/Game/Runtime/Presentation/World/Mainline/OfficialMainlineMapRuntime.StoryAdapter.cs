@@ -463,6 +463,9 @@ namespace Zjcs.Presentation.World
                     }
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
+                case "WaitMapIsFront":
+                    StartStoryMapFrontWait(node);
+                    return StoryTransition<Map10RuntimeStory>.Wait;
                 case "RankBreakThroughGuideNode":
                 case "RankBreakThroughGuideInMapNode":
                 case "RepairFurnitureNode":
