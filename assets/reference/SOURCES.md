@@ -24,6 +24,9 @@
 
 ## 必要来源凭据
 
+[既有数量按钮与伙伴名册子树](current-reindexed-control-subtrees-source-manifest.json)按完整原生字段、浮点位值及实际引用目标对应当前来源；引用编号重排时保留原载荷、GUID 和父级适配。数量滑条及其他结构变化的子树独立迁移，不由此凭据覆盖。
+
+
 [完整原生对象未变化的独立资源](current-unchanged-native-objects-source-manifest.json)逐字节比较历史与当前对象，并核对有序外部引用表及实际安装输出；一致时保留原载荷、GUID 和本地编号。外部素材内容、运行代码及含嵌入对象的载体分别维护来源。
 
 [战斗、主城和伙伴的既有预制体](current-884-additional-ui-prefabs-source-manifest.json)对比固定来源与历史完整原生对象图，并核对变化的外部引用是否被对象使用；对象一致时保留原载荷和 GUID，引用素材分别维护来源。
