@@ -26,7 +26,7 @@ namespace Zjcs.Official.HomeAwardUI
         public static OfficialHomeAwardQueueAssetCatalog LoadDefault()
         {
             var value = Resources.Load<OfficialHomeAwardQueueAssetCatalog>("Home/OfficialHomeAwardQueueAssetCatalog");
-            if (!value || value.manifest != "884_156692" || !value.queuePrefab || !value.defaultIconPrefab
+            if (!value || value.manifest != "911_156995" || !value.queuePrefab || !value.defaultIconPrefab
                 || !value.itemIconPrefab || !value.itemIconConfig || !value.hintPrefab || !value.extraGetPrefab
                 || value.itemPrefabs == null || value.itemPrefabs.Length != 2
                 || value.sounds == null || value.sounds.Length == 0)

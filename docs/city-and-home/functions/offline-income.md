@@ -20,6 +20,8 @@
 
 奖励队列的既有经验物品、文案和颜色配置按[当前奖励队列来源](../../../assets/reference/current-home-award-queue-data-source-manifest.json)维护；采用新版完整颜色字段，[当前原生面板](../../../assets/reference/current-home-award-queue-panel-prefab-source-manifest.json)、[已有条目](../../../assets/reference/current-home-award-queue-items-source-manifest.json)及[共享图标和提示](../../../assets/reference/current-home-award-queue-shared-prefabs-source-manifest.json)复用奖励合并、额外收益着色和队列生命周期。
 
+奖励队列的[加载目录](../../../assets/reference/current-home-partner-adapter-catalogs-source-manifest.json)与当前载荷来源一致，版本检查同步固定来源；原有条目 GUID、音效事件和本地引用保持对应，历史安装器禁止覆盖当前目录。
+
 产出加成的已有配置行及挂机增量、容量类型映射按[当前加成配置来源](../../../assets/reference/current-home-output-addition-rules-source-manifest.json)维护，保留原有字段、条目顺序及数据格式，不随配置同步扩展未使用条目。
 
 产出加成说明页的已有文案按[当前文本来源](../../../assets/reference/current-existing-fallback-text-catalogs-source-manifest.json)维护，保留现有目录结构及[共用缺省键约定](../../common/shared-ui.md)。

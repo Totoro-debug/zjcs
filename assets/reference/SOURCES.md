@@ -472,3 +472,5 @@
 [既有小地图标记目录](official-map/current-minimap-marker-catalog-source-manifest.json)按当前资源清单与预制体来源逐项对应，保留既有逻辑路径、对象引用和载荷，不新增尚未使用的标记。
 
 [伙伴通话奖励灰色标记附件](current-partner-got-gray-prefab-source-manifest.json)的完整原生层级和对象内容与当前来源一致；外部引用表变化仅涉及未使用项，保留原有载荷、图片绑定和资源身份。
+
+[主城与伙伴的既有适配目录](current-home-partner-adapter-catalogs-source-manifest.json)逐项关联当前预制体、配置、文案及音效载荷，并核对音效事件与实际本地文件的对应关系。奖励条目的原始 GUID 沿当前官方清单保留，目录版本与加载约束配套同步；同格式沿用已有字段、顺序和资源标识，历史安装器不得覆盖当前目录。

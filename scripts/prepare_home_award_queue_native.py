@@ -203,6 +203,8 @@ class HomeAwardQueueBinding(HomeBottomBarBinding):
 
 
 def install(work):
+    if (ROOT / 'assets/reference/current-home-partner-adapter-catalogs-source-manifest.json').exists():
+        raise ValueError('The installed award catalog uses current resources; do not reinstall the historical closure.')
     receipt_path = ROOT / 'assets/reference/home-award-queue-native-source-manifest.json'
     receipt = json.loads((work / receipt_path.name).read_bytes())
     if receipt['generator_sha256'] != sha(Path(__file__).read_bytes()):

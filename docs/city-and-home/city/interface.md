@@ -20,6 +20,8 @@
 
 活动、首充入口及菜单配置的[本地引用目录](../../../assets/reference/current-reference-only-catalogs-source-manifest.json)已关联各自当前预制体、文案、提示图和配置载荷，保持原字段与 GUID；目录来源不代表入口完整交互完成。
 
+头像与功能菜单的[既有适配目录](../../../assets/reference/current-home-partner-adapter-catalogs-source-manifest.json)关联当前预制体、文本、提示配置及音效，事件编号对应实际加载音频；保留原有引用与格式。
+
 既有主城文案取[当前官方中文目录](../../../assets/reference/current-home-text-catalogs-source-manifest.json)，按各自原有的列表或字典格式同步，保留文本键、顺序、资源 GUID 与预制体绑定；底栏目录读取器的版本检查与文案来源一致。
 
 生命提示的既有阈值、料理分类及物品类型映射按[当前生命界面配置来源](../../../assets/reference/current-home-health-configuration-source-manifest.json)维护，只替换原有条目，保留数据格式、顺序、资源路径及 GUID；不随配置同步扩展未使用的料理或物品。
