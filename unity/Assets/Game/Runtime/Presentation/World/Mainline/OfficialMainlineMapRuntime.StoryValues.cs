@@ -204,19 +204,7 @@ namespace Zjcs.Presentation.World
                 case "WaitStoryInStateConditionNode":
                     return progressionSave != null && progressionSave.StoryStatus(input.storyName) == input.storyStatus;
                 case "WaitMapEntityInStateConditionNode":
-                    StoryBooleanFields waitEntity = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
-                    int waitLogicId = waitEntity != null && !string.IsNullOrEmpty(waitEntity.Tag)
-                        ? (mapLogicTags.Values.FirstOrDefault(v => v.Tag == waitEntity.Tag)?.LogicId ?? waitEntity.LoEntityId)
-                        : (waitEntity?.LoEntityId ?? 0);
-                    if (waitLogicId <= 0 || !mapEntities.TryGetValue(waitLogicId, out Map10RuntimeEntity wEntity))
-                        return false;
-                    Map10RuntimeLogicTag wTag = mapLogicTags.TryGetValue(waitLogicId, out Map10RuntimeLogicTag wById)
-                        ? wById : mapLogicTags.Values.FirstOrDefault(v => v.LogicId == waitLogicId);
-                    Map10RuntimeMapLogicState wSaved = wTag == null ? null
-                        : localSave.mapLogicStates.FirstOrDefault(v => v != null && v.Tag == wTag.Tag);
-                    int wCurrentState = wTag != null && progressionSave.Save.World.CompletedEntityTags.Contains(wTag.Tag)
-                        ? -1 : wSaved?.State ?? wEntity.State;
-                    return wCurrentState == (waitEntity?.State ?? 0);
+                    return IsStoryEntityInState(input);
                 case "IsProfessionNode":
                     if (mapClassId != 13 || progressionSave == null)
                         throw new InvalidDataException("Official profession conditions are not loaded for Map" + mapClassId + ".");

@@ -1,0 +1,26 @@
+{
+  "manifest": "911_156995",
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/WaitMapEntityInStateConditionNode.cs",
+      "sha256": "aa14ae6458a0ab7d7461c38a065bb3c02c2c7ccfe62ce337d16190348837351a"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryEntityState.cs",
+      "sha256": "692b1cc0896d81823657af594aa531f65c71f4fc84bb2f516a058dc3dae965fc"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryEntityState.cs.meta",
+      "sha256": "f69ef2c50ec3f12fa8448adcad5d07f8cc5b8628f17fd3416a3058932cf616cc"
+    }
+  ],
+  "tools": [
+    {
+      "path": "scripts/record_story_entity_state_condition_source.py",
+      "sha256": "e04fd375cde1682019db4cd9d6317d1eb0bb0d37f806e7b1c7805f542533866b"
+    }
+  ],
+  "adaptation": "GetTargetLoEntityInfo retains invalid-tag and legacy-ID map-zero behavior. The shared map predicate checks tag map identity and entity presence before comparing the current stage state, using the existing offline stage-state persistence adapter. Story scheduling and event delivery remain owned by the shared graph runtime."
+}

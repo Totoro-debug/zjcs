@@ -30,6 +30,8 @@
 
 `PromotedZB` 与 `UnlockMonument` 的自动触发链复用[当前进入区域条件](../../assets/reference/official-map/story-region-entry-source-manifest.json)，按原顺序核对地图、上次位置、任意区域、移动、目标区域及公开／私人状态。入图注册重置移动标记；同区移动不算再次进入，位置保存失败时同步回滚条件状态。该条件接入不代表两条剧情的完整演出和后续玩法已经完成。
 
+`ClickFangBei` 与 `UnlockMonument` 的物件状态条件按[当前标签解析来源](../../assets/reference/official-map/story-entity-state-condition-source-manifest.json)核对标签所属地图与当前实体，再读取共用关卡状态存档。无效标签或旧实体 ID 保留官方地图零的行为，不回退匹配当前地图中的同号实体。完整剧情演出与事件调度仍须联合验证。
+
 治愈引导中的地图前台等待按[当前节点来源](../../assets/reference/official-map/story-map-front-wait-source-manifest.json)保留遮罩重置、输入阻断、地图前台与加载结束的联合条件及十秒游戏时间超时，不额外等待一帧。本地入口没有独立加载动画，加载结束读取共享世界与原生镜头的实际就绪状态；治愈窗口及完整引导仍须联合验证。
 
 首战入战及移动等待按[当前等待节点来源](../../assets/reference/official-map/story-state-waits-source-manifest.json)接入共用等待模块；入战读取正式战斗控制器的初始化状态，移动读取共用导航的实际移动状态。其他动作类型须接入原始动作代理后使用，不默认满足条件。
