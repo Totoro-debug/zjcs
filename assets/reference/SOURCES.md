@@ -502,6 +502,8 @@
 
 [伙伴通话奖励灰色标记附件](current-partner-got-gray-prefab-source-manifest.json)的完整原生层级和对象内容与当前来源一致；外部引用表变化仅涉及未使用项，保留原有载荷、图片绑定和资源身份。
 
+伙伴既有红点的[目录定义](current-partner-tipdot-catalog-source-manifest.json)按当前官方构造器核对已安装条目及顺序，逐项关联[当前原生图](current-partner-tipdot-graphs-source-manifest.json)，保留原有空引用及加载身份。新增未使用定义不接入，同格式沿用原载荷。
+
 [主城与伙伴的既有适配目录](current-home-partner-adapter-catalogs-source-manifest.json)逐项关联当前预制体、配置、文案及音效载荷，并核对音效事件与实际本地文件的对应关系。奖励条目的原始 GUID 沿当前官方清单保留，目录版本与加载约束配套同步；同格式沿用已有字段、顺序和资源标识，历史安装器不得覆盖当前目录。
 
 [补充的完整输入相同预制体](current-additional-identical-prefab-inputs-source-manifest.json)覆盖既有餐桌剧情碰撞体、玩家立绘摄影棚、小地图筛选条目及小推车外观。当前完整官方包与历史转换输入的 MD5、SHA256、长度相同，原生根对象与完整层级相符时保留安装载荷和 GUID；外部素材及业务规则继续独立维护来源。
