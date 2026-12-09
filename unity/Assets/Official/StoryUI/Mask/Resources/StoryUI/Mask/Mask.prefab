@@ -12,8 +12,6 @@ GameObject:
   - component: {fileID: 222705390221481576}
   - component: {fileID: 114977153420339851}
   - component: {fileID: 225336590748365959}
-  - component: {fileID: 114256069497284392}
-  - component: {fileID: 114161607090078389}
   m_Layer: 5
   m_Name: Mask
   m_TagString: Untagged
@@ -348,36 +346,6 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &114256069497284392
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1709254077376921}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c9dc286152c1567d7f491ad78cd7585c, type: 3}
-  m_Name: ''
-  m_EditorClassIdentifier: null
-  UIBloomGroup: {fileID: 114161607090078389}
-  Priority: 3
---- !u!114 &114161607090078389
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1709254077376921}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c803bfa2183a8c5bc8b8578de9ae788, type: 3}
-  m_Name: ''
-  m_EditorClassIdentifier: null
-  Masks:
-  - {fileID: 114313026266067498}
-  IsOverrideMask: 1
-  OccluderCount: 0
 --- !u!224 &224002669891404536
 RectTransform:
   serializedVersion: 2
