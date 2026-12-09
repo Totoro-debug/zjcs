@@ -38,6 +38,7 @@ namespace Zjcs.Presentation.World
                 ui = new OfficialWorldUiRenderer(uiCatalog);
                 ui.NativeWindowInjected += (name, window) => host.BindStoryUiWindow(window, name);
                 ui.NativeWindowClosed += host.OnNativeStoryWindowClosed;
+                ui.NativeWindowClosed += OnNativeFunctionWindowClosed;
                 ui.Mount(host.uiParent, BindWorldControl, host.mapClassId,
                     host.MapProfile.HasNativeUi ? host.NativeUi.Data : null);
                 if (host.MapProfile.HasNativeUi) InitializeNativeWorldHud();

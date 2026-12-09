@@ -15,6 +15,7 @@ if ($result.ExitCode -ne 0 -or (Select-String -LiteralPath $log -Pattern 'Except
 }
 foreach ($marker in @('MAP10_NATIVE_WINDOW_ALL_PREFABS_PASSED', 'MAP10_NATIVE_WINDOW_BINDINGS_PASSED',
     'MAP10_NATIVE_SCENE_WINDOW_ENTRY_PASSED', 'MAP10_NATIVE_SCENE_WINDOW_WAIT_AND_CAMERA_PASSED',
+    'MAP10_NATIVE_FUNCTION_MENU_PASSED',
     'MAP10_NATIVE_AUDIO_ALL_VOICES_PASSED', 'MAP10_NATIVE_AUDIO_BATTLE_RESUME_PASSED',
     'STORY_CAMERA_DRAG_RESTORE_PASSED', 'OPENING_ISLAND_ENTRY_RUNTIME_PASSED')) {
     if (-not (Select-String -LiteralPath $log -SimpleMatch $marker -Quiet)) { throw ('Missing native window result: ' + $marker) }

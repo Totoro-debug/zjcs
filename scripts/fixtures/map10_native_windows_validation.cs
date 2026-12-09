@@ -94,6 +94,79 @@ public static class Map10NativeWindowsValidation
         deadline = Time.realtimeSinceStartup + 5;
         while (!closed) { Require(Time.realtimeSinceStartup < deadline, "The native hide animation invokes the original typed close callback"); yield return null; }
         Debug.Log("MAP10_NATIVE_SCENE_WINDOW_WAIT_AND_CAMERA_PASSED");
+        yield return CheckFunctionMenu(runtime, ui, originalMask);
+    }
+    static IEnumerator CheckFunctionMenu(OfficialMainlineMapRuntime runtime, OfficialWorldUiRenderer ui, int originalCameraMask)
+    {
+        object hud = Read(runtime, "hud");
+        var entry = ui.Find("WorldCanvas", "/WorldCanvas").GetComponentsInChildren<Button>(true)
+            .Single(button => button.name == "EntryBtnFolded" && button.GetComponentsInParent<Transform>(true)
+                .Any(parent => parent.name == "FunctionEntryFunc"));
+        Require(entry.gameObject.activeInHierarchy, "Exercise the actual visible world function menu entry");
+        var manager = ui.NativeWindows.Manager;
+        var camera = ((OfflineWorldCameraSession)Read(runtime, "nativeWorldCamera")).Rig.Camera;
+        GameObject cached = null;
+        int requests = 0;
+        string requested = null;
+        var requestProperty = hud.GetType().GetProperty("FunctionRequested");
+        var previous = (Action<string>)requestProperty.GetValue(hud);
+        requestProperty.SetValue(hud, (Action<string>)(key => { requests++; requested = key; }));
+        try
+        {
+            // First close by the authored mask; then reopen the original cached
+            // popup, close through an entry callback, and finally its close button.
+            for (int pass = 0; pass < 3; pass++)
+            {
+                entry.onClick.Invoke();
+                float deadline = Time.realtimeSinceStartup + 10;
+                PopupWindow popup;
+                while (!(popup = manager.GetWindow("FunctionEntryDialog")) || popup.State != PopupWindow.EState.Show)
+                {
+                    Require(Time.realtimeSinceStartup < deadline, "Open the menu through the real HUD listener and source queue");
+                    yield return null;
+                }
+                Require(popup.WindowPath == "FunctionEntry/FunctionEntryDialog/FunctionEntryDialog"
+                    && popup.MaskType == (WindowMaskType)1 && !popup.FullScreen,
+                    "The live menu retains its current source path, normal mask and fullscreen setting");
+                Require(camera.cullingMask == originalCameraMask, "The source menu leaves the map camera visible");
+                Require(!(bool)Call(runtime, "AreStoryWindowsClosed"), "The live function menu blocks the actual story predicate");
+                if (cached == null) cached = popup.gameObject;
+                else Require(ReferenceEquals(cached, popup.gameObject), "The original non-duplicate factory reuses its cached menu");
+                Require(ReferenceEquals(Read(Read(hud, "worldFunctions"), "<Root>k__BackingField"), popup.gameObject),
+                    "Menu component bindings target the actual factory instance");
+                yield return new WaitForSeconds(.65f);
+                if (pass == 0)
+                {
+                    yield return new WaitForEndOfFrame();
+                    ScreenCapture.CaptureScreenshot(Path.Combine(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"), "map10-native-function-menu.png"));
+                    yield return new WaitForEndOfFrame();
+                    var container = popup.GetComponentInParent<WindowContainer>();
+                    container.ReadOnlyMaskList.Single(mask => (int)mask.MaskType == 1).GetComponent<Button>().onClick.Invoke();
+                }
+                else if (pass == 1)
+                {
+                    var button = popup.GetComponentsInChildren<Button>(true).First(value => value.name != "CloseBtn"
+                        && value.GetComponentsInParent<Transform>(true).Any(parent => parent.name.StartsWith("FunctionEntry", StringComparison.Ordinal)
+                            && parent.name != "FunctionEntryDialog" && parent.name != "FunctionEntryShopItem"));
+                    var owner = button.transform;
+                    while (!owner.name.StartsWith("FunctionEntry", StringComparison.Ordinal)) owner = owner.parent;
+                    string key = owner.name;
+                    button.onClick.Invoke();
+                    Require(requests == 1 && requested == key, "A reused menu invokes its bound feature once after native closure");
+                }
+                else popup.GetComponentsInChildren<Button>(true).Single(button => button.name == "CloseBtn").onClick.Invoke();
+                deadline = Time.realtimeSinceStartup + 5;
+                while (manager.GetWindow("FunctionEntryDialog") || popup.State != PopupWindow.EState.Hide)
+                {
+                    Require(Time.realtimeSinceStartup < deadline, "The original menu close animation returns the instance to its factory");
+                    yield return null;
+                }
+                Require(Read(hud, "worldFunctions") == null, "Mask, feature and close-button closure clear the view reference");
+                Require((bool)Call(runtime, "AreStoryWindowsClosed"), "Menu closure releases the actual story predicate");
+            }
+        }
+        finally { requestProperty.SetValue(hud, previous); }
+        Debug.Log("MAP10_NATIVE_FUNCTION_MENU_PASSED");
     }
     static async UniTask Verify()
     {
