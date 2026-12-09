@@ -45,8 +45,9 @@ namespace Zjcs.Presentation.World
                     if (nativeWorldCamera != null && graph.key == activeStoryRootKey)
                     {
                         SetNativeStoryCamera(StoryCameraFlag(node, "InStoryMode"), true);
-                        SetStoryWorldUiHidden(StoryCameraFlag(node, "HideMainUI"));
+                        if (hud.ui.NativeWindows == null) SetStoryWorldUiHidden(StoryCameraFlag(node, "HideMainUI"));
                     }
+                    if (graph.key == activeStoryRootKey) ApplyNativeStoryStartUi(node);
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "WaitStartStoryNode":
@@ -104,13 +105,22 @@ namespace Zjcs.Presentation.World
                     }
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "DialogNode":
-                    PlayStory(activeStory.key, node.dialogId, () => resume(StoryNext(node, "Exit")), node);
+                    ApplyNativeStoryDialogUi(node, true);
+                    PlayStory(activeStory.key, node.dialogId, () =>
+                    {
+                        ApplyNativeStoryDialogUi(node, false);
+                        resume(StoryNext(node, "Exit"));
+                    }, node);
                     return StoryTransition<Map10RuntimeStory>.Wait;
                 case "OptionDialogNode":
+                    ApplyNativeStoryDialogUi(node, true);
                     PlayStory(activeStory.key, node.dialogId, () =>
                         ShowStoryOptions(activeStory.key, node, index =>
+                        {
+                            ApplyNativeStoryDialogUi(node, false);
                             resume(StoryNext(node, "Options " + index)
-                                is int target && target > 0 ? target : StoryNext(node, "Exit"))), node);
+                                is int target && target > 0 ? target : StoryNext(node, "Exit"));
+                        }), node);
                     return StoryTransition<Map10RuntimeStory>.Wait;
                 case "IfNode":
                     nodeId = StoryNext(node, EvaluateStoryIf(activeStory, node) ? "True" : "False");

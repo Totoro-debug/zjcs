@@ -27,6 +27,8 @@ namespace Zjcs.Offline.Story
             public Color MaskColor;
             public string[] StoryNodeKeys;
             public Reference[] StoryNodes;
+            public Reference mMainCanvasGroup, mWorldPanel;
+            public Reference[] myHideUI, myWithoutCharacterUIs, myWithCharacterUIs, myLeaderUIs, myMemberUIs;
         }
         private readonly Document data;
         public NativeStoryWindowBindings(int mapClassId)
@@ -137,6 +139,33 @@ namespace Zjcs.Offline.Story
                 var view = popup.GetComponent<WorldPopupWindow>();
                 if (view && !view.HasNativeDriver) view.BindNativeDriver(new NativePopupWindowDriver(popup, manager));
             }
+        }
+
+        public NativeStorySceneUi BindSceneUi(GameObject root, string prefabName)
+        {
+            RequireInactive(root);
+            var binding = Array.Find(Find(prefabName).bindings, row => row.type == "WorldUIRoot")
+                ?? throw new InvalidDataException("Original world UI root binding is missing.");
+            var target = Resolve(root, binding.fields.mWorldPanel.path);
+            var source = Array.Find(Find(prefabName).bindings, row => row.type == "WorldPanel" && row.path == binding.fields.mWorldPanel.path)
+                ?? throw new InvalidDataException("Original world panel binding is missing.");
+            var panel = target.GetComponent<WorldPanel>() ?? target.AddComponent<WorldPanel>();
+            foreach (string name in new[] { "myHideUI", "myWithoutCharacterUIs", "myWithCharacterUIs", "myLeaderUIs", "myMemberUIs" })
+            {
+                var references = (Reference[])typeof(Fields).GetField(name).GetValue(source.fields);
+                Set(panel, name, Array.ConvertAll(references ?? Array.Empty<Reference>(), reference => Resolve(root, reference.path)));
+            }
+            var legacy = root.GetComponent<WorldPanel>();
+            if (legacy && legacy != panel)
+            {
+                panel.matchContents = legacy.matchContents;
+                panel.downloadContents = legacy.downloadContents;
+                // This is an inactive scene clone; replace the historical host
+                // attachment before either component can receive Awake.
+                UnityEngine.Object.DestroyImmediate(legacy);
+            }
+            return new NativeStorySceneUi(Resolve(root, binding.fields.mMainCanvasGroup.path).GetComponent<CanvasGroup>(),
+                panel);
         }
 
         public WindowContainer[] BindContainers(GameObject root, string prefabName, IWindowContainerManager manager,

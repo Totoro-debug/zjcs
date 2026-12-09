@@ -29,6 +29,7 @@ namespace Zjcs.Presentation.World
             };
             NativeWindows.ClosedWindow += window =>
             {
+                NativeWindows.SceneUi.SetActiveUIVisible(window, true);
                 NativeWindowClosed?.Invoke(window);
                 if (window && nativePanels.TryGetValue(window.name, out var current) && ReferenceEquals(current, window))
                     nativePanels.Remove(window.name);
@@ -37,18 +38,17 @@ namespace Zjcs.Presentation.World
             NativeWindowInjected?.Invoke("WorldCanvas", world);
         }
         public bool IsNativePanelOpen(string name) => NativeWindows != null && NativeWindows.Find(name);
-        public void OpenNativeDialogue(string name, Action showing)
+        public void OpenNativeDialogue(string name, Action showing, bool hideMainUi = true)
         {
-            NativeWindows.OpenPrefab(name, null, _ => { RefreshNativeWorldHudVisibility(); showing?.Invoke(); });
+            NativeWindows.OpenPrefab(name, null, window =>
+            {
+                NativeWindows.SceneUi.SetActiveUIVisible(window, !hideMainUi);
+                RefreshNativeWorldHudVisibility(); showing?.Invoke();
+            });
         }
         internal void RefreshNativeWorldHudVisibility()
         {
-            if (!nativePanels.TryGetValue("WorldCanvas", out var root) || !root) return;
-            bool visible = IsNativePanelOpen("TalkDialog") || IsNativePanelOpen("OptionTalkDialog")
-                || IsNativePanelOpen("MiniMapFullScreenPanel");
-            var world = root.GetComponent<Zjcs.Official.WorldUI.WorldPanel>();
-            if (visible) world.HideUI(); else world.ShowUI();
-            root.transform.Find("Content/Content/WorldPanel").gameObject.SetActive(!visible);
+            NativeWindows.SceneUi.SetActiveUIVisible(this, !IsNativePanelOpen("MiniMapFullScreenPanel"));
         }
     }
 }

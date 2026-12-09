@@ -31,7 +31,7 @@ def build(work):
         raise ValueError('Use the selected current island UI source')
     panels, records = [], []
     operation_outputs = []
-    selected = {'PopupWindow', 'WindowContainer', 'WindowMask', 'WindowBlurMask', 'WindowMaskEffectColor', 'StoryNodeRegister'}
+    selected = {'PopupWindow', 'WindowContainer', 'WindowMask', 'WindowBlurMask', 'WindowMaskEffectColor', 'StoryNodeRegister', 'WorldUIRoot', 'WorldPanel'}
     with Apk.current() as apk:
         code = apk.source.prepared_path / 'official-code'
         os.environ['PATH'] = str(ROOT / '.tools/dotnet') + os.pathsep + os.environ.get('PATH', '')
@@ -88,11 +88,14 @@ def build(work):
                 records.append(dict(prefab=name, path=path, type=kind, fields=raw, source=apk.provenance(obj)))
             if bindings:
                 panels.append(dict(name=name, originalPath=source['path'], bindings=bindings))
-        code_inputs = apk.source.verify_code_files([code / ('client-source' if name == 'StoryNodeRegister' else 'framework-firstpass-source') / ('Framework.UI/' if name == 'WindowContainer' else '') / (name + '.cs')
+        code_inputs = apk.source.verify_code_files([code / ('client-source' if name in ('StoryNodeRegister', 'WorldUIRoot', 'WorldPanel') else 'framework-firstpass-source') / ('Framework.UI/' if name == 'WindowContainer' else '') / (name + '.cs')
             for name in sorted(selected)] + [code / 'client-source' / (name + '.cs')
-            for name in ('OpenWindowNode', 'CloseWindowNode', 'CloseAllWindowNode')]
+            for name in ('OpenWindowNode', 'CloseWindowNode', 'CloseAllWindowNode', 'UIRootBase', 'UIRootScopeModule',
+                'UIRootManager', 'StoryPlayEnvMainUI', 'StoryPlayMainUIEnvParam', 'StoryPlayEnvOtherUI', 'StoryPlayEnvOtherUIParam',
+                'StartStoryNode', 'EnterStoryWorldCameraNode', 'ExitStoryWorldCameraNode', 'HideAllUINode', 'ShowAllUINode', 'DialogNode', 'OptionDialogNode')]
             + [code / 'framework-firstpass-source' / (name + '.cs') for name in (
-                'IWindowManagerExtensions', 'PopupWindowOperationExtensions', 'PopupWindowException', 'PopupWindowCancelException')])
+                'IWindowManagerExtensions', 'PopupWindowOperationExtensions', 'PopupWindowException', 'PopupWindowCancelException')]
+            + [code / 'framework-source/Framework/CanvasGroupExtensions.cs'])
         previous_path = work / 'map10-native-windows/source-manifest.json'
         previous = json.loads(previous_path.read_bytes()) if previous_path.exists() else {}
         known = {row['path']: row['sha256'] for row in previous.get('operationTaskOutputs', [])}

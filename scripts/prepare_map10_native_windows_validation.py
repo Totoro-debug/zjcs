@@ -14,6 +14,11 @@ SOURCES = [
     'Assets/Game/Runtime/Offline/StoryUI/NativeStoryWindowFactoryHost.cs',
     'Assets/Game/Runtime/Offline/StoryUI/NativeStoryWindowRuntime.cs',
     'Assets/Game/Runtime/Offline/StoryUI/NativePopupWindowDriver.cs',
+    'Assets/Game/Runtime/Offline/StoryUI/NativeStorySceneUi.cs',
+    'Assets/Game/Runtime/Offline/StoryUI/Zjcs.Offline.StoryUI.asmdef',
+    'Assets/Game/Runtime/Official/StoryUiEnvironment/StoryPlayEnvMainUI.cs',
+    'Assets/Game/Runtime/Official/StoryUiEnvironment/StoryPlayEnvOtherUI.cs',
+    'Assets/Game/Runtime/Official/StoryUiEnvironment/Zjcs.Official.StoryUiEnvironment.asmdef',
     'Assets/Game/Runtime/Official/WindowOperations/PopupWindowOperationExtensions.cs',
     'Assets/Game/Runtime/Official/WindowOperations/PopupWindowException.cs',
     'Assets/Game/Runtime/Official/WindowOperations/PopupWindowCancelException.cs',
@@ -26,6 +31,7 @@ SOURCES = [
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialWorldUiRenderer.cs',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialWorldUiRenderer.NativeWindows.cs',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeWindows.cs',
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryUiEnvironment.cs',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryUI.cs',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineHudModule.State.cs',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineHudModule.Functions.cs',
@@ -65,7 +71,7 @@ def prepare(work):
     definition = json.loads(assembly.read_bytes())
     definition['references'] = sorted(set(definition['references']) | {
         'Zjcs.Offline.StoryUI', 'Zjcs.Official.WindowContainers', 'Zjcs.Official.WindowOperations',
-        'Zjcs.Official.World.Map13MiniMapWindows', 'Zjcs.Official.StoryMasks', 'UniTask'})
+        'Zjcs.Official.World.Map13MiniMapWindows', 'Zjcs.Official.StoryMasks', 'Zjcs.Official.StoryUiEnvironment', 'UniTask'})
     assembly.write_text(json.dumps(definition), 'utf8')
     inputs = []
     for relative in SOURCES:
@@ -81,6 +87,7 @@ def prepare(work):
             # Field-binding provenance does not pin unrelated scene adapters or
             # other sessions' working changes in their large shared assemblies.
             if (relative.startswith('Assets/Game/Runtime/Offline/StoryUI/')
+                    or relative.startswith('Assets/Game/Runtime/Official/StoryUiEnvironment/')
                     or relative.startswith('Assets/Game/Runtime/Official/WindowOperations/') or relative.endswith('/WindowMask.cs')):
                 inputs.append(dict(path=original.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(original.read_bytes()).hexdigest()))
     for relative in ('Assets/Game/Runtime/Official/WindowContainers', 'Assets/Game/Runtime/Official/WindowOperations',

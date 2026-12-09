@@ -154,7 +154,7 @@ namespace Zjcs.Presentation.World
                         string relative = UnityPath(restored.transform, child);
                         bind?.Invoke("/" + panel.key + relative, child.gameObject);
                     }
-                    restored.GetComponent<Zjcs.Official.WorldUI.WorldPanel>().Initialize(false);
+                    (NativeWindows?.SceneUi.WorldPanel ?? restored.GetComponent<Zjcs.Official.WorldUI.WorldPanel>()).Initialize(false);
                     continue;
                 }
                 if (profile.HasNativeUi && (panel.key == "TalkDialog" || panel.key == "OptionTalkDialog"))

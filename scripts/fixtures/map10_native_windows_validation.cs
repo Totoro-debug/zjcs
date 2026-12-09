@@ -8,6 +8,7 @@ using Newtonsoft.Json.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using Zjcs.Offline.Story;
+using Zjcs.Official.StoryUiEnvironment;
 using Zjcs.Official.WindowContainers;
 using Zjcs.Official.WindowOperations;
 using Zjcs.Official.World.Map13MiniMapWindows;
@@ -41,6 +42,10 @@ public static class Map10NativeWindowsValidation
             yield return null;
         }
         var talk = manager.GetWindow("TalkDialog");
+        Require(ui.NativeWindows.SceneUi.MainCanvasGroup.transform == ui.Find("WorldCanvas", "/WorldCanvas").transform.Find("Content/Content")
+            && ui.NativeWindows.SceneUi.MainCanvasGroup.alpha == 0 && talk.gameObject.activeInHierarchy
+            && talk.GetComponentInParent<WindowContainer>().isActiveAndEnabled,
+            "Actual source dialogue hides the WorldUIRoot group while its original popup container stays active");
         Require(talk.WindowPath == "Story/TalkDialog" && talk.WindowType == WindowType.Dialog
             && talk.GetComponent<Zjcs.Official.WorldUI.WorldPopupWindow>().enabled == false,
             "The real current dialogue uses the original PopupWindow lifecycle");
@@ -96,6 +101,7 @@ public static class Map10NativeWindowsValidation
         Debug.Log("MAP10_NATIVE_SCENE_WINDOW_WAIT_AND_CAMERA_PASSED");
         yield return CheckFunctionMenu(runtime, ui, originalMask);
         yield return CheckFullMiniMap(runtime, ui);
+        yield return CheckSceneUiEnvironment(runtime, ui);
     }
     static IEnumerator CheckFunctionMenu(OfficialMainlineMapRuntime runtime, OfficialWorldUiRenderer ui, int originalCameraMask)
     {
@@ -195,7 +201,7 @@ public static class Map10NativeWindowsValidation
             Require(ReferenceEquals(Read(module, "fullMiniMapPanel"), popup.gameObject)
                 && ui.Find("WorldCanvas", "/WorldCanvas").activeInHierarchy,
                 "The native map window retains its live source container and uses the factory instance");
-            Require(!ui.Find("WorldCanvas", "/WorldCanvas").transform.Find("Content/Content/WorldPanel").gameObject.activeSelf,
+            Require(ui.NativeWindows.SceneUi.MainCanvasGroup.alpha == 0 && !ui.NativeWindows.SceneUi.MainCanvasGroup.interactable,
                 "The full map hides its world HUD without disabling the original window container");
             Require(!(bool)Call(runtime, "AreStoryWindowsClosed"), "The real full minimap blocks story window conditions");
             var camera = (Camera)Read(module, "fullMiniMapCamera");
@@ -242,10 +248,43 @@ public static class Map10NativeWindowsValidation
                 && Read(module, "fullMiniMapCamera") == null && !camera,
                 "Every source close path releases the full minimap view and its dedicated camera");
             Require((bool)Call(runtime, "AreStoryWindowsClosed") && small.activeInHierarchy
-                && ui.Find("WorldCanvas", "/WorldCanvas").transform.Find("Content/Content/WorldPanel").gameObject.activeSelf,
+                && ui.NativeWindows.SceneUi.MainCanvasGroup.alpha == 1 && ui.NativeWindows.SceneUi.MainCanvasGroup.interactable,
                 "Closing the full minimap restores the small map and real window predicate");
         }
         Debug.Log("MAP10_NATIVE_FULL_MINIMAP_PASSED");
+    }
+    static IEnumerator CheckSceneUiEnvironment(OfficialMainlineMapRuntime runtime, OfficialWorldUiRenderer ui)
+    {
+        var scene = ui.NativeWindows.SceneUi;
+        var group = scene.MainCanvasGroup;
+        scene.Main.Apply(new StoryPlayMainUIEnvParam { NodeId = 31, IsHide = true });
+        scene.Main.Apply(new StoryPlayMainUIEnvParam { NodeId = 32, IsHide = true });
+        scene.Main.Apply(new StoryPlayMainUIEnvParam { NodeId = 31 });
+        Require(group.alpha == 0 && !group.interactable && !group.blocksRaycasts && group.gameObject.activeInHierarchy,
+            "The original main UI environment retains other node references without deactivating the scene");
+        var operation = ui.NativeWindows.OpenPrefab("TalkDialog");
+        float deadline = Time.realtimeSinceStartup + 10;
+        while (!operation.IsDone || operation.PopupWindow.State != PopupWindow.EState.Show)
+        { Require(Time.realtimeSinceStartup < deadline, "The hidden scene can still open its actual source talk popup"); yield return null; }
+        Require(operation.GameObject.activeInHierarchy && !(bool)Call(runtime, "AreStoryWindowsClosed"),
+            "A live native story popup continues to block the actual wait while scene UI is hidden");
+        scene.Main.Apply(new StoryPlayMainUIEnvParam { IsForce = true, IsHide = true });
+        scene.Main.Apply(new StoryPlayMainUIEnvParam { NodeId = 32 });
+        Require(group.alpha == 0, "Force hiding clears node references and retains its independent source lock");
+        object external = new object();
+        scene.SetActiveUIVisible(external, false);
+        scene.Main.Apply(new StoryPlayMainUIEnvParam { IsForce = true });
+        Require(group.alpha == 0, "Main UI force-show retains another UI root manager owner");
+        scene.SetActiveUIVisible(external, true);
+        Require(group.alpha == 1 && group.interactable && group.blocksRaycasts, "The final original visibility owner restores all group input flags");
+        ui.NativeWindows.Close("TalkDialog", true);
+        scene.Other.Apply(new StoryPlayEnvOtherUIParam { RefSource = "scene-env-validation", IsShow = false });
+        var back = ui.Find("WorldCanvas", "/WorldCanvas").transform.Find("Content/Content/WorldPanel/Anim/Left/ReturnBtn/ReturnHomeBtn");
+        Require(!back.gameObject.activeSelf && group.alpha == 1, "Other UI hiding is independent of the main group visibility");
+        scene.ResetStory();
+        Require(back.gameObject.activeSelf && group.alpha == 1, "Original environment reset restores its retained other UI references");
+        yield return null;
+        Debug.Log("MAP10_NATIVE_SCENE_UI_ENVIRONMENT_PASSED");
     }
     static async UniTask Verify()
     {

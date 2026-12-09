@@ -127,6 +127,7 @@ namespace Zjcs.Presentation.World
 
         private void ShowNativeDialogText(Map10RuntimeNativeDialogNode node)
         {
+            if (QueueNativeDialogue("OptionTalkDialog", () => ShowNativeDialogText(node))) return;
             if (!dialogRoles.TryGetValue(node.RoleId, out Map10RuntimeDialogRole role))
                 throw new InvalidDataException("Official Map10 dialog role is missing: " + node.RoleId);
             nativeDialogChoicesWaiting = false;
@@ -135,7 +136,7 @@ namespace Zjcs.Presentation.World
             for (int i = 0; i < 5; i++) hud.ui.SetNodeActive("OptionTalkDialog", StoryOptionSlotPath(i), false);
             hud.ui.SetNodeActive("OptionTalkDialog", "/OptionTalkDialog/NextBtn", true);
             hud.ui.SetPanelActive("OptionTalkDialog", true);
-            optionDialoguePortraits ??= new OfficialMap10DialoguePortraitView(hud.ui, "OptionTalkDialog", mapClassId);
+            optionDialoguePortraits = DialoguePortraitsFor("OptionTalkDialog");
             ShowDialogueContent("OptionTalkDialog", optionDialoguePortraits, role, node.RoleFaceType, node.Text, null);
             GameObject next = hud.ui.Find("OptionTalkDialog", "/OptionTalkDialog/NextBtn");
             Button button = next == null ? null : next.GetComponent<Button>();
@@ -148,7 +149,9 @@ namespace Zjcs.Presentation.World
 
         private void ShowNativeDialogOptions(IEnumerable<int> nodeIds)
         {
-            dialogueTypeWriter?.StopType();
+            var requested = nodeIds.ToArray();
+            if (QueueNativeDialogue("OptionTalkDialog", () => ShowNativeDialogOptions(requested))) return;
+            if (dialogueTypeWriter) dialogueTypeWriter.StopType();
             nativeDialogChoiceTargets = nodeIds.Select(id => activeNativeDialog.Nodes.FirstOrDefault(value =>
                     value != null && value.NodeId == id))
                 .Where(value => value != null && value.NodeType == 1)
@@ -322,6 +325,7 @@ namespace Zjcs.Presentation.World
 
         private void PlayStory(string key, int groupId, Action complete, Map10RuntimeStoryNode graphNode = null)
         {
+            graphDialogueSourceNode = graphNode;
             if (!stories.TryGetValue(key, out Map10RuntimeStory story) && !storySubgraphs.TryGetValue(key, out story))
                 throw new InvalidDataException("Official Map10 story is missing: " + key);
             Map10RuntimeDialogueGroup group = story.dialogueGroups.FirstOrDefault(value => value.Id == groupId);
@@ -375,11 +379,10 @@ namespace Zjcs.Presentation.World
                 throw new InvalidDataException("Official Map10 dialogue references an unknown role: " + line.RoleId);
             string panel = dialoguePanelKey;
             string prefix = "/" + panel;
+            if (QueueNativeDialogue(panel, ShowDialogueLine, graphDialogueSourceNode == null)) return;
             if (panel == "OptionTalkDialog") hud.ui.SetOptionChoicesVisible(false);
             hud.ui.SetPanelActive(panel, true);
-            OfficialMap10DialoguePortraitView portraits;
-            if (panel == "TalkDialog") portraits = dialoguePortraits ??= new OfficialMap10DialoguePortraitView(hud.ui, panel, mapClassId);
-            else portraits = optionDialoguePortraits ??= new OfficialMap10DialoguePortraitView(hud.ui, panel, mapClassId);
+            OfficialMap10DialoguePortraitView portraits = DialoguePortraitsFor(panel);
             ShowDialogueContent(panel, portraits, role, line.RoleFaceType,
                 dialogueOverrides != null && dialogueOverrides.TryGetValue(line.Order, out string formatted) ? formatted : line.Text,
                 !dialogueVoiceSuppressed && line.DialogType == "Voice" ? line.VoiceEventKey : null);
@@ -402,7 +405,7 @@ namespace Zjcs.Presentation.World
         private void ShowDialogueContent(string panel, OfficialMap10DialoguePortraitView portraits,
             Map10RuntimeDialogRole role, string face, string text, string voice)
         {
-            dialogueTypeWriter?.StopType();
+            if (dialogueTypeWriter) dialogueTypeWriter.StopType();
             dialogueContentSwitchWaiting = true;
             portraits.SetSpeaker(role, face, () =>
             {

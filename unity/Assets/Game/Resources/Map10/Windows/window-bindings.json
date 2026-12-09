@@ -1391,6 +1391,59 @@
           }
         },
         {
+          "path": "/WorldCanvas",
+          "type": "WorldUIRoot",
+          "enabled": 1,
+          "fields": {
+            "mMainCanvasGroup": {
+              "path": "/WorldCanvas/Content/Content",
+              "type": "CanvasGroup"
+            },
+            "mWorldPanel": {
+              "path": "/WorldCanvas/Content/Content/WorldPanel",
+              "type": "WorldPanel"
+            }
+          }
+        },
+        {
+          "path": "/WorldCanvas/Content/Content/WorldPanel",
+          "type": "WorldPanel",
+          "enabled": 1,
+          "fields": {
+            "myHideUI": [
+              {
+                "path": "/WorldCanvas/Content/Content/WorldPanel/Anim/Left/ReturnBtn/ReturnHomeBtn",
+                "type": "GameObject"
+              },
+              {
+                "path": "/WorldCanvas/Content/Content/WorldPanel/Anim/Functions/DirectionGuider/UIDirectionGuider",
+                "type": "GameObject"
+              },
+              {
+                "path": "/WorldCanvas/Content/Content/WorldPanel/Anim/Right/BottomRight",
+                "type": "GameObject"
+              },
+              {
+                "path": "/WorldCanvas/Content/Content/WorldPanel/Anim/Left/LeftUpGo",
+                "type": "GameObject"
+              },
+              {
+                "path": "/WorldCanvas/Content/Content/WorldPanel/Anim/Left/PublicPlayerInfo",
+                "type": "GameObject"
+              }
+            ],
+            "myWithoutCharacterUIs": [],
+            "myWithCharacterUIs": [
+              {
+                "path": "/WorldCanvas/Content/Content/WorldPanel/Anim/Left/PublicPlayerInfo",
+                "type": "GameObject"
+              }
+            ],
+            "myLeaderUIs": [],
+            "myMemberUIs": []
+          }
+        },
+        {
           "path": "/WorldCanvas/Content/Content/WorldPanel",
           "type": "StoryNodeRegister",
           "enabled": 1,

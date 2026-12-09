@@ -721,6 +721,7 @@ namespace Zjcs.Presentation.World
 
         private void SetStoryWorldUiHidden(bool hidden)
         {
+            if (ApplyNativeStoryUiHidden(hidden)) return;
             if (storyWorldUiHidden == hidden) return;
             storyWorldUiHidden = hidden;
             if (hud.ui != null) hud.ui.SetPanelActive("WorldCanvas", !hidden);
@@ -915,6 +916,7 @@ namespace Zjcs.Presentation.World
                 && progressionSave.StoryStatus(activeStoryRootKey) == 1)
                 SetStoryStatus(activeStoryRootKey, 0);
             SetStoryWorldUiHidden(false);
+            hud.ui.NativeWindows?.SceneUi.ResetStory();
             storyCameraActive = false;
             nativeWorldCamera?.StoryCamera.Reset();
             nativeStoryClickBlock?.Reset();

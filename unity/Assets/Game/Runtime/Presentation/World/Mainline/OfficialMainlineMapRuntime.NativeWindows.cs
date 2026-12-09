@@ -64,7 +64,7 @@ namespace Zjcs.Presentation.World
             if (dialogueTypeWriter && dialogueTypeWriter.transform.IsChildOf(window.transform))
             { dialogueTypeWriter.StopType(); dialogueTypeWriter = null; }
         }
-        private bool QueueNativeDialogue(string panel, Action showing)
+        private bool QueueNativeDialogue(string panel, Action showing, bool hideMainUi = true)
         {
             if (mapClassId != 10 || hud.ui.IsNativePanelOpen(panel)) return false;
             dialogueContentSwitchWaiting = true;
@@ -78,7 +78,7 @@ namespace Zjcs.Presentation.World
                 dialogueContentSwitchWaiting = false;
                 try { showing(); }
                 catch (Exception error) { HandleStoryError(error); }
-            });
+            }, hideMainUi);
             return true;
         }
         private bool AreStoryWindowsClosed()

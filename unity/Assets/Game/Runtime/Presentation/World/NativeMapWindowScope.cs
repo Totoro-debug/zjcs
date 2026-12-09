@@ -21,6 +21,7 @@ namespace Zjcs.Presentation.World
         private bool disposed;
         public WindowManager Manager { get; }
         public NativeStoryWindowState State { get; }
+        public NativeStorySceneUi SceneUi { get; }
         public event Action<string, GameObject> InjectingWindow;
         public event Action<GameObject> ClosedWindow;
 
@@ -29,6 +30,7 @@ namespace Zjcs.Presentation.World
             Manager = NativeStoryWindowRuntime.GetOrCreate();
             State = new NativeStoryWindowState(Manager);
             bindings = new NativeStoryWindowBindings(mapClassId);
+            SceneUi = bindings.BindSceneUi(inactiveWorldCanvas, "WorldCanvas");
             host = new NativeStoryWindowFactoryHost(bindings, Manager, resourcePrefix,
                 (window, name) => InjectingWindow?.Invoke(name, window));
             factory = new PopupWindowsFactory(host);
@@ -74,6 +76,7 @@ namespace Zjcs.Presentation.World
             if (disposed) return;
             disposed = true;
             closeSubscription.Dispose();
+            SceneUi.ResetStory();
             foreach (var container in containers)
             {
                 if (!container) continue;
