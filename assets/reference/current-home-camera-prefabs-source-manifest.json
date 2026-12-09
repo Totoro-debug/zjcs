@@ -1,0 +1,1897 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/home-camera-native-source-manifest.json": "5ae3a7a0ed85969c774ecd0933b7e0748097bcf5750d2ad12b07fe05ad344191",
+    "unity/Assets/Official/Home/CameraNative/Main/MainCamera.prefab": "ccd591280d76a5bbd630e6e349dae10cbea41f7ff541397cf40a304d9ce1d6b6",
+    "unity/Assets/Official/Home/CameraNative/Main/MainCamera.prefab.meta": "2549acfba098fc7e4d92e54ad68c47f92dbeef4bc3f68eca33ee2a3fa9d61f60",
+    "unity/Assets/Official/Home/CameraNative/UI/UICamera.prefab": "ca7bc226affd112d9e44696fdb1f81f7897b36fa07221ce2ad07ea9371146672",
+    "unity/Assets/Official/Home/CameraNative/UI/UICamera.prefab.meta": "1b0999f21a431c43c32ffd69eaffe03ee2752c6899a28ce401bcb513b1731359",
+    "unity/Assets/Official/Home/CameraNative/UI/profile.asset": "c188929c6404f5d521c8e26bb3ca229fc2cebf8c341b777f387a884bf87e31a8",
+    "unity/Assets/Official/Home/CameraNative/UI/profile.asset.meta": "cd29388cbecbd54b7b7fcfe6c5d68daf756cb2f656adf8324948924135ced218",
+    "unity/Assets/Official/Home/CameraNative/UI/bloom.asset": "1ed22bdafb2e09f7a564a2df07b53128baa66ded384866e4bb72f71d1d2e07f6",
+    "unity/Assets/Official/Home/CameraNative/UI/bloom.asset.meta": "4c1f347694fb1546da5e37743dae1e93861608cae9f087c344f842be09835f62",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/bind_current_home_camera_prefabs.py": "a39f59b47601243c17ee1408614f9e6579812b649a56b3b85b8a53e3ea333db0",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Home/CameraNative/Main/MainCamera.prefab",
+      "sha256": "ccd591280d76a5bbd630e6e349dae10cbea41f7ff541397cf40a304d9ce1d6b6",
+      "meta_sha256": "2549acfba098fc7e4d92e54ad68c47f92dbeef4bc3f68eca33ee2a3fa9d61f60"
+    },
+    {
+      "path": "unity/Assets/Official/Home/CameraNative/UI/UICamera.prefab",
+      "sha256": "ca7bc226affd112d9e44696fdb1f81f7897b36fa07221ce2ad07ea9371146672",
+      "meta_sha256": "1b0999f21a431c43c32ffd69eaffe03ee2752c6899a28ce401bcb513b1731359"
+    },
+    {
+      "path": "unity/Assets/Official/Home/CameraNative/UI/profile.asset",
+      "sha256": "c188929c6404f5d521c8e26bb3ca229fc2cebf8c341b777f387a884bf87e31a8",
+      "meta_sha256": "cd29388cbecbd54b7b7fcfe6c5d68daf756cb2f656adf8324948924135ced218"
+    },
+    {
+      "path": "unity/Assets/Official/Home/CameraNative/UI/bloom.asset",
+      "sha256": "1ed22bdafb2e09f7a564a2df07b53128baa66ded384866e4bb72f71d1d2e07f6",
+      "meta_sha256": "4c1f347694fb1546da5e37743dae1e93861608cae9f087c344f842be09835f62"
+    }
+  ],
+  "historical_sources": [
+    {
+      "bundle": "3e14d3e22d0761d950555642bfa131c3",
+      "objects": 6086
+    },
+    {
+      "bundle": "afe55e80b7ead777dcda053d88485661",
+      "objects": 5
+    }
+  ],
+  "selections": [
+    {
+      "name": "HomeFreeCamera",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:605",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:612",
+      "objects": 19,
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "612",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "name": "Main Camera",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4",
+      "objects": 12,
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "4",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "name": "UICamera",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1105",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1116",
+      "objects": 10,
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "1116",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:605",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:612",
+      "type": "GameObject",
+      "previous_sha256": "5aca905814571a3951d1da99ca309e2ecf23ef9c7de940aea2738b3ef8807775",
+      "sha256": "6061d833d9b470509bf8342cbb60e708e1477db97145755113f32735a2105aac",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "612",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1316",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1329",
+      "type": "Transform",
+      "previous_sha256": "85080f710b0c4542a633962a4225436ecd8fb28878d70b2debbe1fe515ecebf4",
+      "sha256": "67a408c465f18af4539e199aaed6f32e0eb178542faf3f231a4b24a3d560685e",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "1329",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:738",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:744",
+      "type": "GameObject",
+      "previous_sha256": "b68c5b51fe4169f32508ed84d3074d64bb9e01a52396b2c8bc00b61cf857e69b",
+      "sha256": "2cd3d51d5f8f08f3a148dfdc1d525d49567aa1c3ed61cb7a1b24dc479d60f187",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "744",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1293",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1306",
+      "type": "Transform",
+      "previous_sha256": "031e6f9beb228f1e90ca8c0699ef2f109566c349902ae60879eaad3d96ae66c9",
+      "sha256": "12ef3ad98cdc148f7e18cd37d8610c015d3a491bab5be876e5f102f4bacec14c",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "1306",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5125",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5169",
+      "type": "MonoBehaviour",
+      "previous_sha256": "76e8bb791f9573f41ae89ed5deb76a7c1b44bdfa388b7481930466b37f86933e",
+      "sha256": "39edf66b15a7a303677c331f816ac911be51cf7f2692d4780913994651f3fc8d",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "5169",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5870",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5920",
+      "type": "MonoBehaviour",
+      "previous_sha256": "945e8e0e42576a434f5a0db3dde33bf596896ef7e76ec8775540024a695945a2",
+      "sha256": "3f9a8c953784077b3419368feaeea91a127f4052a9cc4b07b01bfca8654d2c74",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "5920",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:3755",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:3795",
+      "type": "MonoBehaviour",
+      "previous_sha256": "6e26c35db6677bb30df6c4c8c64963a3105ef481959e1db61fe7f279690fc68a",
+      "sha256": "a5932c086f57a02692dbee6565586de52e8b7821a3390d35e341a5711a24b8e4",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "3795",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4793",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4836",
+      "type": "MonoBehaviour",
+      "previous_sha256": "525f703e2caf802b4efbca7ded5fdab8904068a2d54a1fcf2168cd0dcdb08166",
+      "sha256": "3428eef0f06851a6b187d77d5d251b411196d40723256d3e32d1de82a8a362cf",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "4836",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:903",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:911",
+      "type": "GameObject",
+      "previous_sha256": "05f61d5915208e6e595e462b28d8330021fbd261ed54d94fb1800e69a9bcc860",
+      "sha256": "14699d9b0a1dcabda892407a44f5cb92d5d50a1a377cdd0e166eb088779fec81",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "911",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1337",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1350",
+      "type": "Transform",
+      "previous_sha256": "a54977941d046815cb7df7beaa629dea4309b7a3c326090137cd6c6cbae73154",
+      "sha256": "8743cff74b884fa09f01bb41dc85f5e7bf59a437a80ab54c3f4065e1b56214b3",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "1350",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4000",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4045",
+      "type": "MonoBehaviour",
+      "previous_sha256": "5cb83db93659002889e99348bb483d5b7fdd7cc5c0c6751288a6755bfab4450b",
+      "sha256": "abbf880eeed82a436167690bf7c612b0a489010ab845a2ee9bab33a5133de99a",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "4045",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5602",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5649",
+      "type": "MonoBehaviour",
+      "previous_sha256": "83502f0ad6c96ebd1640a6794e718a21384c5538282259b1dbe47ab240a3528c",
+      "sha256": "386f01c7f4446fb2f27ec941a4a61003a0678b8abd77eed1ada52f5725350513",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "5649",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:400",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:405",
+      "type": "GameObject",
+      "previous_sha256": "1a79e9d173a187506ec2641de60b2013ee2d0cfc0aab7dcf76e9fecee1aba339",
+      "sha256": "0c445f0571a525c89b7e74c98c7427f43843f70f9d84ff9a973a46d1a7885635",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "405",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1334",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1347",
+      "type": "Transform",
+      "previous_sha256": "04346628d8d18dd0452d1c7eff73983f238c180d04e73cfb23a52142bb0c78b1",
+      "sha256": "28cf2624d6a0ffee3e854dfffef8433177a711d36359b197038924e439f9f04c",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "1347",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:40",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:42",
+      "type": "GameObject",
+      "previous_sha256": "32f922dab818d1da17ac2ecc92cf023ff5d4f558675dd31d0fffa107b2713a0a",
+      "sha256": "cb0f5224dd1f68eb3c0194902fb36e4cde8f0aeb0cea12e28167fe3bb20b402f",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "42",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1355",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1368",
+      "type": "Transform",
+      "previous_sha256": "4d07289ec84767e26aaefeda77f2f01ebaede8e9531aa38cf55cc184eda6a573",
+      "sha256": "a32ecdbd2ff041eeb45a03fab321dfb925f1acf930fc3553c5b066b53200021d",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "1368",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4186",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4225",
+      "type": "MonoBehaviour",
+      "previous_sha256": "ed70cb3ca4fd01b94bf77a998e5b254ac69ac9293ee564b80e6b84e89ed26c7f",
+      "sha256": "c446287fe1ab82a131511ec5b53d971699a9806aec1113ad3ad09eafd23c5329",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "4225",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1378",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1392",
+      "type": "Animator",
+      "previous_sha256": "39526c984b8ef33e48782f9dbb2214f13634e584a8d85228ac17d81bccb9738e",
+      "sha256": "0cf7b3310466df69effc1d01dbabe8e8e6ddfc71ebbbf2270030560737f30d3a",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "1392",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4182",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4221",
+      "type": "MonoBehaviour",
+      "previous_sha256": "4fd1c3946fd65815cf25516104e950a3a112a832f163561854f58dcb8d6c7be3",
+      "sha256": "d79e57b059cbaa186c6300f8398c96191eecee351a9ca8323c2d98ed77e7e109",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "4221",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4",
+      "type": "GameObject",
+      "previous_sha256": "c27572227f560c9ab51774af151fe17f5032544d5b2650d29599eaf3ab0d7a8f",
+      "sha256": "efc9a2b6512d3e676e2442a2c5b82032336b52d6c2a502a2917a784ab007ab21",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "4",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1288",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1301",
+      "type": "Transform",
+      "previous_sha256": "cee461ab1cb9cbf02a6e4db7aaea9e7fdedbac1adcb4c6cb0e210d1c198f0904",
+      "sha256": "a3ff3834c9ab2043d425a8e5df4317d62ff31c42acab6c1fdd501a656ff598b9",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "1301",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1359",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1372",
+      "type": "Camera",
+      "previous_sha256": "3fe60c7509bac460ac96c69ceae70290d28c6b6c49c219ca366e08573f143604",
+      "sha256": "3fe60c7509bac460ac96c69ceae70290d28c6b6c49c219ca366e08573f143604",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "1372",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:3760",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:3800",
+      "type": "MonoBehaviour",
+      "previous_sha256": "3570d97b778f61c3a021c0da8fe68584ecc80a5adf86239fcbcb3786541e3739",
+      "sha256": "b4f2a7266304d88eeea7688f6d8324f8556d65bb8bc18e929c7255b3c50147c6",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "3800",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5872",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5922",
+      "type": "MonoBehaviour",
+      "previous_sha256": "a1d07060a432a40d69040ff8d7b0f5a327f7ebd352a26e9a7f1845a12a2b81c9",
+      "sha256": "9e7d603f3bc485d68b8c013f6ef1ede327cfd471aecc8e180a3df8a9d25dfb81",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "5922",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:3761",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:3801",
+      "type": "MonoBehaviour",
+      "previous_sha256": "76804bdfbd933b042a444355536a017e6339bd59a885ad4e4f273942a578a948",
+      "sha256": "392e461c69861d02ef69b02bbc16c89d44d9c978f698401b409e5b75ef2311f6",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "3801",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:3762",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:3802",
+      "type": "MonoBehaviour",
+      "previous_sha256": "c0731bd9ecf56f0e93d6de6668ac4fad385d511f2eb5943d674e2aeace8a3cf2",
+      "sha256": "4f4c43042e2471cda24323b9a0a56a3b8041069f5438ac572ea4c0824d595554",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "3802",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:6",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:6",
+      "type": "GameObject",
+      "previous_sha256": "1bc5c0fc2974e994de112965a04ecd6ffef4151d4bf5f31e19e57eefa88a1849",
+      "sha256": "49a6e2cb917bd933351eb50b9aa4040d284566c2b984bede252cd78f6a0055ed",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "6",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1290",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1303",
+      "type": "Transform",
+      "previous_sha256": "f73876ccb711245296fd0da2a467f81dd81104bfe99f0db893ea4d2e983b997a",
+      "sha256": "735d3401f5ca643bf3e37836396b4d3bb53f4d7aa89c64782ca36fc03ee11849",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "1303",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:3737",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:3777",
+      "type": "MonoBehaviour",
+      "previous_sha256": "bc205b086ee6908854ee5eaa0f06309422051f7b89495babdf09452b63b7afaa",
+      "sha256": "40ebb93203b6616fabb6387e82bca77b5c71a4db5fd30cb590ded047250af22a",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "3777",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:3735",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:3775",
+      "type": "MonoBehaviour",
+      "previous_sha256": "78883bb44b44229dab32ba34483e386afa48eb269b15c8df3fe7fbc8d042da7c",
+      "sha256": "b218d5af986e5a2d6f47a371175fb5e450f96c7b802edadbb1d12773cabdeae6",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "3775",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:3739",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:3779",
+      "type": "MonoBehaviour",
+      "previous_sha256": "05acb8531ed715372295931c2e0bb24fe241175e5355a776b8b9232b045ff42c",
+      "sha256": "808eaf2b497e5daca5a8f18cd78a794017ebda13ae1d976ced366f80abd5cf3c",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "3779",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1105",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1116",
+      "type": "GameObject",
+      "previous_sha256": "e3f5ddb3f2d87b23133f0289b8324df92a6052ece8ed68b9e0d9488acc9df19f",
+      "sha256": "86ff09562376b23a61795584cb8e35702aeaee677e58a65421f4d3bd449a8646",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "1116",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1354",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1367",
+      "type": "Transform",
+      "previous_sha256": "298352ff4a3bbdea938c32da5a8140c82b6bac7afa15101a30b8fd1a4928fbb5",
+      "sha256": "52914eb9226a53c555a7dfd831a0071dc41f70d12bc60ea2363fc0aff9d95344",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "1367",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1360",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1373",
+      "type": "Camera",
+      "previous_sha256": "6e79fc11418fcc993e30fbf2f279a29e879ef7ceeaf561a1865a81ce8c1ba586",
+      "sha256": "5f4f49125e76ea8d169d2c61782369d11963c647b19df5b70c985ea65765ec33",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "1373",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5188",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5232",
+      "type": "MonoBehaviour",
+      "previous_sha256": "87719f5ebfd0bf8b6bf55d7ea5ec00c06d37e9953a66d9e6d8107140e0bad874",
+      "sha256": "79056e7ea2de86ad1d1771e169cb1c5bd40f167dd3ecebd5069e80a2015d6d4a",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "5232",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4255",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4296",
+      "type": "MonoBehaviour",
+      "previous_sha256": "63cb5bbc303ec2ac531b6de64f51bd266487ae87238fbbe9d1cc27cbb5f36467",
+      "sha256": "3f91ef81c66b1cc1f863765dc50fa824c26a02ea6d2acc2e7f089bcf3079551e",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "4296",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:748",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:754",
+      "type": "GameObject",
+      "previous_sha256": "b85bd464d97f857f6e36f835aadadd99b63e7ec26edb8330551a580d2f3942bc",
+      "sha256": "803a0bdd381fedcdd67036bca9e1fce4954c378a688acac6d81e9da14f682f0c",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "754",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1353",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1366",
+      "type": "Transform",
+      "previous_sha256": "821992e615243d3a5266a552cb9128d983b0ee5997b46f28da247def348b2fba",
+      "sha256": "4d0cce07c47ed1dd5432c56901ee1f81385a5499584e2636695f41c079f75b02",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "1366",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1363",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1376",
+      "type": "BoxCollider",
+      "previous_sha256": "325cf3ab8f6120ea1b5f706f6ea7356de3c6670dbb5ba05551a5cf1e9683b0a2",
+      "sha256": "773fb181e43f795914c35e9572082a26f3e9802c967b3d22e99bf1050780ccd1",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "1376",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5036",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5080",
+      "type": "MonoBehaviour",
+      "previous_sha256": "0d23284ac9015979f12039892bea5a8083d23d25be63a5115bbd6ad79fd60acb",
+      "sha256": "434c983186e048537e43bf9ba6efd575cb66aaa98a1a25ec1f2774938881583a",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "5080",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5784",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5834",
+      "type": "MonoBehaviour",
+      "previous_sha256": "305852a0da2593d5ee88b10607c6a6874600cea9b9d0138e539f4a9086e98a20",
+      "sha256": "8adafe9962530e8313561adf10952aab9c8ffc9f31c7df9387defffe6d0f06c6",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "5834",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-323a117dc8db04c0afd7311450f6bd54:3900065981425626151",
+      "current": "cab-323a117dc8db04c0afd7311450f6bd54:3900065981425626151",
+      "type": "MonoBehaviour",
+      "previous_sha256": "e49f72012950e383fb4c978765a14bf771ee0bc705455d0caf7de0900082e31c",
+      "sha256": "e49f72012950e383fb4c978765a14bf771ee0bc705455d0caf7de0900082e31c",
+      "source": {
+        "bundle": "defaultpackage_share_fd146d208382130e36623ce8021fe042.bundle",
+        "bundle_hash": "afe55e80b7ead777dcda053d88485661",
+        "path_id": "3900065981425626151",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/afe55e80b7ead777dcda053d88485661.bundle",
+        "raw_size": 747,
+        "raw_sha256": "c0b5258e033280741dcd356d80201d70a457bae2c14fbf287bed6eb7003046f3"
+      }
+    },
+    {
+      "previous": "cab-323a117dc8db04c0afd7311450f6bd54:6832283170305387559",
+      "current": "cab-323a117dc8db04c0afd7311450f6bd54:6832283170305387559",
+      "type": "MonoBehaviour",
+      "previous_sha256": "79d64e6d8ff274efaac0fa1218ed7099fc4704506fc54c6304e8691561b64a14",
+      "sha256": "79d64e6d8ff274efaac0fa1218ed7099fc4704506fc54c6304e8691561b64a14",
+      "source": {
+        "bundle": "defaultpackage_share_fd146d208382130e36623ce8021fe042.bundle",
+        "bundle_hash": "afe55e80b7ead777dcda053d88485661",
+        "path_id": "6832283170305387559",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/afe55e80b7ead777dcda053d88485661.bundle",
+        "raw_size": 747,
+        "raw_sha256": "c0b5258e033280741dcd356d80201d70a457bae2c14fbf287bed6eb7003046f3"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:132",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:129",
+      "type": "MonoScript",
+      "previous_sha256": "c4421c4f02ce07d021623c6fcc1d6d9a95d9bff0e75882862942608f66306635",
+      "sha256": "c4421c4f02ce07d021623c6fcc1d6d9a95d9bff0e75882862942608f66306635",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "129",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:136",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:133",
+      "type": "MonoScript",
+      "previous_sha256": "4d4c5dc087dbcfa78cd1fc6a15acc6f52c412dd0b05142a0813edd723ffc0588",
+      "sha256": "4d4c5dc087dbcfa78cd1fc6a15acc6f52c412dd0b05142a0813edd723ffc0588",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "133",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:76",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:77",
+      "type": "MonoScript",
+      "previous_sha256": "5fc50faa4eb95822448011f457949053ed286da52b2b04bc7b52cefe62922268",
+      "sha256": "5fc50faa4eb95822448011f457949053ed286da52b2b04bc7b52cefe62922268",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "77",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:78",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:79",
+      "type": "MonoScript",
+      "previous_sha256": "5bb1882ecafb4a9c10308d3cfc01d7886760b4602c9571ede8f4d95207e45294",
+      "sha256": "5bb1882ecafb4a9c10308d3cfc01d7886760b4602c9571ede8f4d95207e45294",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "79",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:103",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:104",
+      "type": "MonoScript",
+      "previous_sha256": "c2fcd09dd07eff61593f6dfb854f51cc2cf307d887fb1b56513c0e6c1ccdaeac",
+      "sha256": "c2fcd09dd07eff61593f6dfb854f51cc2cf307d887fb1b56513c0e6c1ccdaeac",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "104",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:119",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:117",
+      "type": "MonoScript",
+      "previous_sha256": "d870e60b0d973677b159a89244e44acb6b6e22730420fb07fca209ba11f5c214",
+      "sha256": "d870e60b0d973677b159a89244e44acb6b6e22730420fb07fca209ba11f5c214",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "117",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:126",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:125",
+      "type": "MonoScript",
+      "previous_sha256": "4df0c3775425542ecb95f6889c37d492c8a19971281ade6dc2ba52f52d9dfaf7",
+      "sha256": "4df0c3775425542ecb95f6889c37d492c8a19971281ade6dc2ba52f52d9dfaf7",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "125",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:59",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:61",
+      "type": "MonoScript",
+      "previous_sha256": "b9ae934ae21fbf1ccf0aff84617199b4de2ea46f78b3b8d02174bbf341c93545",
+      "sha256": "b9ae934ae21fbf1ccf0aff84617199b4de2ea46f78b3b8d02174bbf341c93545",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "61",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:164",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:161",
+      "type": "MonoScript",
+      "previous_sha256": "b91a257065545d270a23e88819aeaf2e0de06ad5591e72f55d65fed874440f78",
+      "sha256": "b91a257065545d270a23e88819aeaf2e0de06ad5591e72f55d65fed874440f78",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "161",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:40",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:42",
+      "type": "MonoScript",
+      "previous_sha256": "c6208909bd87d0df9adcbb738ec0f6cb165bbf32321f8c094ba996ce3ae67fd3",
+      "sha256": "c6208909bd87d0df9adcbb738ec0f6cb165bbf32321f8c094ba996ce3ae67fd3",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "42",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:118",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:116",
+      "type": "MonoScript",
+      "previous_sha256": "b8478612d4ad98fb82684558a351716effba8752bc0bfc347d029cb40712ccc9",
+      "sha256": "b8478612d4ad98fb82684558a351716effba8752bc0bfc347d029cb40712ccc9",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "116",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:82",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:83",
+      "type": "MonoScript",
+      "previous_sha256": "0c54aa68339997c26314ded189e2fbed9b1cedc57d2b8caa6fc83c4c270e45d6",
+      "sha256": "0c54aa68339997c26314ded189e2fbed9b1cedc57d2b8caa6fc83c4c270e45d6",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "83",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:167",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:164",
+      "type": "MonoScript",
+      "previous_sha256": "4be2d3d09df41959a216bd46e53f10c1b49a20e054982186e7d9ea7c750f6811",
+      "sha256": "4be2d3d09df41959a216bd46e53f10c1b49a20e054982186e7d9ea7c750f6811",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "164",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:33",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:35",
+      "type": "MonoScript",
+      "previous_sha256": "5742e91fb2e40643e65a38f4b847dcd1dfa98cb50d5fd26deb2b7c35bfa08fd0",
+      "sha256": "5742e91fb2e40643e65a38f4b847dcd1dfa98cb50d5fd26deb2b7c35bfa08fd0",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "35",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      }
+    }
+  ],
+  "mapping": {
+    "cab-751fab858e3d97e99b41c72f3fe69e13:605": "cab-751fab858e3d97e99b41c72f3fe69e13:612",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:1316": "cab-751fab858e3d97e99b41c72f3fe69e13:1329",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:738": "cab-751fab858e3d97e99b41c72f3fe69e13:744",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:1293": "cab-751fab858e3d97e99b41c72f3fe69e13:1306",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:5125": "cab-751fab858e3d97e99b41c72f3fe69e13:5169",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:5870": "cab-751fab858e3d97e99b41c72f3fe69e13:5920",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:3755": "cab-751fab858e3d97e99b41c72f3fe69e13:3795",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:4793": "cab-751fab858e3d97e99b41c72f3fe69e13:4836",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:903": "cab-751fab858e3d97e99b41c72f3fe69e13:911",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:1337": "cab-751fab858e3d97e99b41c72f3fe69e13:1350",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:4000": "cab-751fab858e3d97e99b41c72f3fe69e13:4045",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:5602": "cab-751fab858e3d97e99b41c72f3fe69e13:5649",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:400": "cab-751fab858e3d97e99b41c72f3fe69e13:405",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:1334": "cab-751fab858e3d97e99b41c72f3fe69e13:1347",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:40": "cab-751fab858e3d97e99b41c72f3fe69e13:42",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:1355": "cab-751fab858e3d97e99b41c72f3fe69e13:1368",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:4186": "cab-751fab858e3d97e99b41c72f3fe69e13:4225",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:1378": "cab-751fab858e3d97e99b41c72f3fe69e13:1392",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:4182": "cab-751fab858e3d97e99b41c72f3fe69e13:4221",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:4": "cab-751fab858e3d97e99b41c72f3fe69e13:4",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:1288": "cab-751fab858e3d97e99b41c72f3fe69e13:1301",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:1359": "cab-751fab858e3d97e99b41c72f3fe69e13:1372",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:3760": "cab-751fab858e3d97e99b41c72f3fe69e13:3800",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:5872": "cab-751fab858e3d97e99b41c72f3fe69e13:5922",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:3761": "cab-751fab858e3d97e99b41c72f3fe69e13:3801",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:3762": "cab-751fab858e3d97e99b41c72f3fe69e13:3802",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:6": "cab-751fab858e3d97e99b41c72f3fe69e13:6",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:1290": "cab-751fab858e3d97e99b41c72f3fe69e13:1303",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:3737": "cab-751fab858e3d97e99b41c72f3fe69e13:3777",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:3735": "cab-751fab858e3d97e99b41c72f3fe69e13:3775",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:3739": "cab-751fab858e3d97e99b41c72f3fe69e13:3779",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:1105": "cab-751fab858e3d97e99b41c72f3fe69e13:1116",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:1354": "cab-751fab858e3d97e99b41c72f3fe69e13:1367",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:1360": "cab-751fab858e3d97e99b41c72f3fe69e13:1373",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:5188": "cab-751fab858e3d97e99b41c72f3fe69e13:5232",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:4255": "cab-751fab858e3d97e99b41c72f3fe69e13:4296",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:748": "cab-751fab858e3d97e99b41c72f3fe69e13:754",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:1353": "cab-751fab858e3d97e99b41c72f3fe69e13:1366",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:1363": "cab-751fab858e3d97e99b41c72f3fe69e13:1376",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:5036": "cab-751fab858e3d97e99b41c72f3fe69e13:5080",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:5784": "cab-751fab858e3d97e99b41c72f3fe69e13:5834",
+    "cab-323a117dc8db04c0afd7311450f6bd54:3900065981425626151": "cab-323a117dc8db04c0afd7311450f6bd54:3900065981425626151",
+    "cab-323a117dc8db04c0afd7311450f6bd54:6832283170305387559": "cab-323a117dc8db04c0afd7311450f6bd54:6832283170305387559",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:1347": "cab-751fab858e3d97e99b41c72f3fe69e13:1360",
+    "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:132": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:129",
+    "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:136": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:133",
+    "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:76": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:77",
+    "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:78": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:79",
+    "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:103": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:104",
+    "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:119": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:117",
+    "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:126": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:125",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:1289": "cab-751fab858e3d97e99b41c72f3fe69e13:1302",
+    "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:59": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:61",
+    "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:164": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:161",
+    "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:40": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:42",
+    "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:118": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:116",
+    "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:82": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:83",
+    "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:167": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:164",
+    "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:33": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:35",
+    "cab-751fab858e3d97e99b41c72f3fe69e13:1287": "cab-751fab858e3d97e99b41c72f3fe69e13:1300"
+  },
+  "references": [
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:612",
+      "field": "/m_Component/0/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1316",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1329"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1329",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:605",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:612"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1329",
+      "field": "/m_Children/0",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1293",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1306"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1329",
+      "field": "/m_Children/1",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1334",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1347"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1329",
+      "field": "/m_Children/2",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1355",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1368"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1329",
+      "field": "/m_Father",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1347",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1360"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:744",
+      "field": "/m_Component/0/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1293",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1306"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:744",
+      "field": "/m_Component/1/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5125",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5169"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:744",
+      "field": "/m_Component/2/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5870",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5920"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:744",
+      "field": "/m_Component/3/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:3755",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:3795"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:744",
+      "field": "/m_Component/4/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4793",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4836"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1306",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:738",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:744"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1306",
+      "field": "/m_Children/0",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1337",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1350"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1306",
+      "field": "/m_Father",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1316",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1329"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5169",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:738",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:744"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5169",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:132",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:129"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5169",
+      "field": "/m_Follow",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1334",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1347"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5169",
+      "field": "/m_ComponentOwner",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1337",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1350"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5920",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:738",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:744"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5920",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:136",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:133"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5920",
+      "field": "/Data/Target",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1334",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1347"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3795",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:738",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:744"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3795",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:76",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:77"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3795",
+      "field": "/MonoProxy/VirCamera",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5125",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5169"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3795",
+      "field": "/MonoProxy/CameraFollow",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1334",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1347"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3795",
+      "field": "/MonoProxy/DragController",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5870",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5920"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4836",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:738",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:744"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4836",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:78",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:79"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4836",
+      "field": "/ControlBrain",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:3755",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:3795"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4836",
+      "field": "/DragController",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5870",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5920"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4836",
+      "field": "/VirtualCamera",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5125",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5169"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4836",
+      "field": "/Adaptor/mCamera",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5125",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5169"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:911",
+      "field": "/m_Component/0/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1337",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1350"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:911",
+      "field": "/m_Component/1/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4000",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4045"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:911",
+      "field": "/m_Component/2/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5602",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5649"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1350",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:903",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:911"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1350",
+      "field": "/m_Father",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1293",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1306"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4045",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:903",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:911"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4045",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:103",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:104"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5649",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:903",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:911"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5649",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:119",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:117"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:405",
+      "field": "/m_Component/0/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1334",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1347"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1347",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:400",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:405"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1347",
+      "field": "/m_Father",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1316",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1329"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:42",
+      "field": "/m_Component/0/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1355",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1368"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:42",
+      "field": "/m_Component/1/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4186",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4225"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:42",
+      "field": "/m_Component/2/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1378",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1392"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:42",
+      "field": "/m_Component/3/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4182",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4221"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1368",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:40",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:42"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1368",
+      "field": "/m_Father",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1316",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1329"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4225",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:40",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:42"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4225",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:9",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:9"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4225",
+      "field": "/sharedProfile",
+      "previous": "cab-38be27e86f58151753c8cdc1fc93215b:3114153764899500196",
+      "current": "cab-38be27e86f58151753c8cdc1fc93215b:3114153764899500196"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1392",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:40",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:42"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4221",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:40",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:42"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4221",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:126",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:125"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4",
+      "field": "/m_Component/0/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1288",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1301"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4",
+      "field": "/m_Component/1/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1359",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1372"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4",
+      "field": "/m_Component/2/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:3760",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:3800"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4",
+      "field": "/m_Component/3/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5872",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5922"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4",
+      "field": "/m_Component/4/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:3761",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:3801"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4",
+      "field": "/m_Component/5/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:3762",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:3802"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1301",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1301",
+      "field": "/m_Children/0",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1290",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1303"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1301",
+      "field": "/m_Father",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1289",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1302"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1372",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3800",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3800",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:59",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:61"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3800",
+      "field": "/m_Cameras/0",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1360",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1373"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5922",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5922",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:164",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:161"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3801",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3801",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:40",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:42"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3801",
+      "field": "/mCamera",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1359",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1372"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3802",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3802",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:118",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:116"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:6",
+      "field": "/m_Component/0/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1290",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1303"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:6",
+      "field": "/m_Component/1/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:3737",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:3777"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:6",
+      "field": "/m_Component/2/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:3735",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:3775"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:6",
+      "field": "/m_Component/3/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:3739",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:3779"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1303",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:6",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:6"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1303",
+      "field": "/m_Father",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1288",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1301"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3777",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:6",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:6"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3777",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:82",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:83"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3775",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:6",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:6"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3775",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:167",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:164"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3779",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:6",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:6"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:3779",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:33",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:35"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1116",
+      "field": "/m_Component/0/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1354",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1367"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1116",
+      "field": "/m_Component/1/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1360",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1373"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1116",
+      "field": "/m_Component/2/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5188",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5232"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1116",
+      "field": "/m_Component/3/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:4255",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:4296"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1367",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1105",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1116"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1367",
+      "field": "/m_Children/0",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1353",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1366"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1367",
+      "field": "/m_Father",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1287",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1300"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1373",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1105",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1116"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5232",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1105",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1116"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5232",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:59",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:61"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5232",
+      "field": "/m_VolumeTrigger",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1353",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1366"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4296",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1105",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1116"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4296",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:110",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:110"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4296",
+      "field": "/mCam",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1360",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1373"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:4296",
+      "field": "/mVolume",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5036",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5080"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:754",
+      "field": "/m_Component/0/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1353",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1366"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:754",
+      "field": "/m_Component/1/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1363",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1376"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:754",
+      "field": "/m_Component/2/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5036",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5080"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:754",
+      "field": "/m_Component/3/component",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:5784",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:5834"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1366",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:748",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:754"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1366",
+      "field": "/m_Father",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1354",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1367"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:1376",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:748",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:754"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5080",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:748",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:754"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5080",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:9",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:9"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5080",
+      "field": "/sharedProfile",
+      "previous": "cab-323a117dc8db04c0afd7311450f6bd54:3900065981425626151",
+      "current": "cab-323a117dc8db04c0afd7311450f6bd54:3900065981425626151"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5834",
+      "field": "/m_GameObject",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:748",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:754"
+    },
+    {
+      "owner": "cab-751fab858e3d97e99b41c72f3fe69e13:5834",
+      "field": "/m_Script",
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:126",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13.sharedassets:125"
+    },
+    {
+      "owner": "cab-323a117dc8db04c0afd7311450f6bd54:3900065981425626151",
+      "field": "/m_Script",
+      "previous": "cab-323a117dc8db04c0afd7311450f6bd54:-4690247257066454038",
+      "current": "cab-323a117dc8db04c0afd7311450f6bd54:-4690247257066454038"
+    },
+    {
+      "owner": "cab-323a117dc8db04c0afd7311450f6bd54:3900065981425626151",
+      "field": "/components/0",
+      "previous": "cab-323a117dc8db04c0afd7311450f6bd54:6832283170305387559",
+      "current": "cab-323a117dc8db04c0afd7311450f6bd54:6832283170305387559"
+    },
+    {
+      "owner": "cab-323a117dc8db04c0afd7311450f6bd54:6832283170305387559",
+      "field": "/m_Script",
+      "previous": "cab-323a117dc8db04c0afd7311450f6bd54:8237308489571569010",
+      "current": "cab-323a117dc8db04c0afd7311450f6bd54:8237308489571569010"
+    }
+  ],
+  "context_targets": [
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1347",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1360",
+      "hierarchy": [
+        "HomeRoot",
+        "Home"
+      ],
+      "type": "Transform",
+      "previous_sha256": "4c14ae68288f0252e69b5d0fe28f310cb624a8aa6d0b37687d2f578a497a4b9b",
+      "sha256": "820941f6b5d8fddd04c7a5008c2fd3544ec9e78d8cc976afe78840fd56b493ba"
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1289",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1302",
+      "hierarchy": [
+        "HomeRoot"
+      ],
+      "type": "Transform",
+      "previous_sha256": "c751d2cd718c6493388ad3af2fc781c0c84993a7d1d79ed1b0db67c7341ec9b8",
+      "sha256": "65396fa39229b2316d898ad19561fc0714e22d168dd9fc5f11baefc6ba58657a"
+    },
+    {
+      "previous": "cab-751fab858e3d97e99b41c72f3fe69e13:1287",
+      "current": "cab-751fab858e3d97e99b41c72f3fe69e13:1300",
+      "hierarchy": [
+        "HomeRoot",
+        "UI"
+      ],
+      "type": "Transform",
+      "previous_sha256": "9126803d17c79d39fe0c7783a1ec5fc297ac80e99acf1ef3b00f644b9a1d2bf4",
+      "sha256": "ecd2057d8d9843f2a4f8aaff74abe96b45083e9600e9937836c516a10ac58005"
+    }
+  ],
+  "operation": "Compare complete native home camera hierarchies in authored component/child order, strict complete old/current field decoding, exact float bits, original MonoScript descriptors and all actual pointer targets. Pair external scene context only by its unique complete hierarchy path. Compare the original/current UI Volume profile and Bloom explicitly. Same content and format: retain the four authenticated installed payloads, metadata and existing local camera/audio/ancestor adaptations without runtime validation. HomeFreeCamera is inspected only to resolve shared camera bindings; its output is maintained by its own current receipt."
+}
