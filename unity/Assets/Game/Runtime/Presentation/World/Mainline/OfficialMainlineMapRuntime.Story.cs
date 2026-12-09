@@ -963,6 +963,7 @@ namespace Zjcs.Presentation.World
         private bool IsStoryWindowOpen(string windowPath)
         {
             if (string.IsNullOrEmpty(windowPath) || hud?.ui == null) return false;
+            if (hud.ui.NativeWindows != null) return hud.ui.NativeWindows.Find(windowPath);
             if (windowPath.EndsWith("OptionTalkDialog", StringComparison.Ordinal))
                 return hud.ui.Find("OptionTalkDialog", "/OptionTalkDialog")?.activeInHierarchy ?? false;
             return string.Equals(LastOpenedStoryWindowPath, windowPath, StringComparison.Ordinal);
@@ -973,9 +974,10 @@ namespace Zjcs.Presentation.World
             LastOpenedStoryWindowPath = windowPath;
         }
 
-        private void CloseStoryWindow(string windowPath)
+        private void CloseStoryWindow(string windowPath, bool instant = false)
         {
             if (string.IsNullOrEmpty(windowPath)) return;
+            hud?.ui?.NativeWindows?.Close(windowPath, instant);
             if (string.Equals(LastOpenedStoryWindowPath, windowPath, StringComparison.Ordinal))
                 LastOpenedStoryWindowPath = null;
             if (windowPath.EndsWith("OptionTalkDialog", StringComparison.Ordinal) && hud?.ui != null)
@@ -983,13 +985,14 @@ namespace Zjcs.Presentation.World
                 storyOptionsWaiting = false;
                 storyOptionSelected = null;
                 hud.ui.SetOptionChoicesVisible(false);
-                hud.ui.SetPanelActive("OptionTalkDialog", false);
+                if (hud.ui.NativeWindows == null) hud.ui.SetPanelActive("OptionTalkDialog", false);
                 optionDialoguePortraits?.Clear();
             }
         }
 
-        private void CloseAllStoryWindows(string excludeWindowPath)
+        private void CloseAllStoryWindows(string excludeWindowPath, bool instant = false)
         {
+            hud?.ui?.NativeWindows?.CloseAll(excludeWindowPath, instant);
             if (!string.IsNullOrEmpty(LastOpenedStoryWindowPath)
                 && !string.Equals(LastOpenedStoryWindowPath, excludeWindowPath, StringComparison.Ordinal))
                 LastOpenedStoryWindowPath = null;

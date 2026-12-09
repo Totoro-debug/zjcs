@@ -11,7 +11,8 @@ namespace Zjcs.Official.WorldUI
     public sealed class WorldPopupWindow : MonoBehaviour
     {
         public enum EState { None, Showing, Show, Hiding, Hide }
-        public EState State { get; private set; }
+        private EState localState;
+        public EState State { get => nativeDriver?.State ?? localState; private set => localState = value; }
         public bool IsVisible => gameObject.activeSelf;
         public string WindowName { get; set; }
         public AnimationClip mShowClip, mHideClip, mLoopClip;
@@ -28,35 +29,54 @@ namespace Zjcs.Official.WorldUI
         private float mShowStartTime;
         private Action mMaskClickAction;
         private Playable lastPlayable;
-        public bool IsPause { get; private set; }
+        private bool localPause;
+        public bool IsPause { get => nativeDriver?.IsPause ?? localPause; private set => localPause = value; }
+        private IWorldPopupWindowDriver nativeDriver;
+        public bool HasNativeDriver => nativeDriver != null;
+        public void BindNativeDriver(IWorldPopupWindowDriver driver)
+        {
+            if (nativeDriver != null) throw new InvalidOperationException("Original popup lifecycle is already bound.");
+            nativeDriver = driver ?? throw new ArgumentNullException(nameof(driver));
+            driver.Showing += () => OnShowing?.Invoke(this);
+            driver.Hiding += () => OnHiding?.Invoke(this);
+            driver.Shown += () => OnShow?.Invoke(this);
+            driver.Hidden += () => OnHide?.Invoke(this);
+            driver.SortingOrderChanged += () => OnCanvasSortingOrderChanged.Invoke();
+            driver.Paused += window => OnPauseEvent?.Invoke(window);
+            driver.Resumed += window => OnResumeEvent?.Invoke(window);
+            if (graph.IsValid()) graph.Destroy();
+        }
         public event Action<GameObject> OnPauseEvent, OnResumeEvent;
         [SerializeField] private bool mCloseByClickMask;
         [SerializeField] private int mMaskType;
         [SerializeField] private int mWindowType;
         [SerializeField] private bool mFullScreen;
-        public int MaskType => mMaskType;
-        public int WindowType => mWindowType;
-        public bool FullScreenDisplay => mFullScreen || mMaskType == 3;
-        public bool CloseByClickMask { get => mCloseByClickMask; set => mCloseByClickMask = value; }
+        public int MaskType => nativeDriver?.MaskType ?? mMaskType;
+        public int WindowType => nativeDriver?.WindowType ?? mWindowType;
+        public bool FullScreenDisplay => nativeDriver?.FullScreenDisplay ?? (mFullScreen || mMaskType == 3);
+        public bool CloseByClickMask { get => nativeDriver?.CloseByClickMask ?? mCloseByClickMask; set { if (nativeDriver != null) nativeDriver.CloseByClickMask = value; else mCloseByClickMask = value; } }
 
         private void Awake()
         {
+            if (nativeDriver != null) return;
             graph = PlayableGraph.Create(name);
             graph.SetTimeUpdateMode(DirectorUpdateMode.GameTime);
             output = AnimationPlayableOutput.Create(graph, name, GetComponent<Animator>());
         }
 
-        private void OnEnable() { graph.Play(); DisplayStateChanged?.Invoke(this); }
-        private void OnDisable() { if (graph.IsValid()) graph.Stop(); DisplayStateChanged?.Invoke(this); }
+        private void OnEnable() { if (nativeDriver != null) return; graph.Play(); DisplayStateChanged?.Invoke(this); }
+        private void OnDisable() { if (nativeDriver != null) return; if (graph.IsValid()) graph.Stop(); DisplayStateChanged?.Invoke(this); }
         private void OnDestroy()
         {
             if (graph.IsValid()) graph.Destroy();
+            nativeDriver?.Dispose(); nativeDriver = null;
             OnWindowDestory.SafeInvoke();
             DisplayStateChanged?.Invoke(this);
         }
 
         public void Show()
         {
+            if (nativeDriver != null) { nativeDriver.Show(); return; }
             closing = false;
             if (transition != null) StopCoroutine(transition);
             mShowStartTime = Time.time;
@@ -72,6 +92,7 @@ namespace Zjcs.Official.WorldUI
 
         public void Hide(Action completed)
         {
+            if (nativeDriver != null) { nativeDriver.Hide(completed); return; }
             if (closing) return;
             closing = true;
             State = EState.Hiding;
@@ -87,10 +108,11 @@ namespace Zjcs.Official.WorldUI
             }, false));
         }
 
-        public void SetMaskClickAction(Action action) => mMaskClickAction = action;
+        public void SetMaskClickAction(Action action) { if (nativeDriver != null) nativeDriver.SetMaskClickAction(action); else mMaskClickAction = action; }
 
         public bool Pause()
         {
+            if (nativeDriver != null) return nativeDriver.Pause();
             if (IsPause) return false;
             IsPause = true;
             lastPlayable = output.GetSourcePlayable();
@@ -102,6 +124,7 @@ namespace Zjcs.Official.WorldUI
 
         public bool Resume()
         {
+            if (nativeDriver != null) return nativeDriver.Resume();
             if (!IsPause) return false;
             IsPause = false;
             SetCanvasEnable(true);
@@ -120,6 +143,7 @@ namespace Zjcs.Official.WorldUI
 
         public void SetCanvasSortingOrder(int order)
         {
+            if (nativeDriver != null) { nativeDriver.SetCanvasSortingOrder(order); return; }
             Canvas.overrideSorting = true;
             Canvas.sortingOrder = order;
             OnCanvasSortingOrderChanged.Invoke();
@@ -127,6 +151,7 @@ namespace Zjcs.Official.WorldUI
 
         public void OnMaskClick()
         {
+            if (nativeDriver != null) { nativeDriver.OnMaskClick(); return; }
             if (!CanCloseByMask()) return;
             if (mMaskClickAction != null) mMaskClickAction();
             else Hide(null);

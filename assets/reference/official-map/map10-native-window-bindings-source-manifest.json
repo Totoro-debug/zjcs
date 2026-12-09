@@ -8,10 +8,19 @@
     ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
     ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
     ".tools/source-packages/current/official-code/framework-firstpass-source/PopupWindow.cs": "10b8ac6305f45ec01dc6a0a66bb062cd4ff567d4d3a7b447570a2ca348b7873a",
+    ".tools/source-packages/current/official-code/client-source/StoryNodeRegister.cs": "d9d2962f28780506e846013a93225a9ca7d6a0e286ea8d4b661ff9e13a646155",
     ".tools/source-packages/current/official-code/framework-firstpass-source/WindowBlurMask.cs": "13b746d2455c3187f53207aea6650ee7343f91ea343f72d01b10412114d202fa",
     ".tools/source-packages/current/official-code/framework-firstpass-source/Framework.UI/WindowContainer.cs": "634a97487990ed27844d6b6f61287938f642c35a17106f2e433f9b123c4eb5a1",
     ".tools/source-packages/current/official-code/framework-firstpass-source/WindowMask.cs": "d6977050fcbd2310014e438315d1aeac75d89078677b859276bbd678da44c247",
     ".tools/source-packages/current/official-code/framework-firstpass-source/WindowMaskEffectColor.cs": "d289c7efe23fcf2900325fc9ccfffe997f43420839bade5e25fae261256a8919",
+    ".tools/source-packages/current/official-code/client-source/OpenWindowNode.cs": "42e637dfe8c626f51c010f3e4b9a228802bcb73ba57c4de4db4c52aab02529cd",
+    ".tools/source-packages/current/official-code/client-source/CloseWindowNode.cs": "c88ebfb5e3939d4e30d695b4615e23c5468adee6418802ff8be7f5c833204cad",
+    ".tools/source-packages/current/official-code/client-source/CloseAllWindowNode.cs": "5ac436fd1d22c4a2c2ee7a8116080d8d1c6aa24de558a25700d031f054a1722f",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/IWindowManagerExtensions.cs": "869f825d434e325e7c17b873c02eaaab663772f2b3a08ecc1b34f4fc208834de",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/PopupWindowOperationExtensions.cs": "31942ff1748cfb49e3f3775ca3e26c9813a5f31a6a49954e071ed2c0a1136820",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/PopupWindowException.cs": "9366e9269e131f7f3d390038a7a2070d204d31e3abc55c5d07a40014e3101317",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/PopupWindowCancelException.cs": "c8d2fb27c1f7acc85c654a481ec6682d78693e049222d44f21c6d74448a423df",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
     ".tools/source-packages/current/official-code/managed/decoded/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09"
   },
   "components": [
@@ -53,6 +62,42 @@
         "bundle": "defaultpackage_assets_prefabs_ui_confirmdialog.bundle",
         "bundle_hash": "e4d671c45f8e99ade7a4b66312d8ea70",
         "path_id": "-8341756504281934333",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/e4d671c45f8e99ade7a4b66312d8ea70.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 181751,
+        "bundle_sha256": "aa8544a44854404fd1f098e68961358f8e7d39cb3270050004fa333f7d3600a0"
+      }
+    },
+    {
+      "prefab": "CostItemConfirmDialog",
+      "path": "/CostItemConfirmDialog",
+      "type": "StoryNodeRegister",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 6907257067129050627
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -711665045149503606
+        },
+        "m_Name": "",
+        "StoryNodeKeys": [
+          "ConfirmDialog.ConfirmBtn"
+        ],
+        "StoryNodes": [
+          {
+            "m_FileID": 0,
+            "m_PathID": -564466625515317757
+          }
+        ]
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_confirmdialog.bundle",
+        "bundle_hash": "e4d671c45f8e99ade7a4b66312d8ea70",
+        "path_id": "6351880112084129283",
         "origin": "official_cdn",
         "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/e4d671c45f8e99ade7a4b66312d8ea70.bundle",
         "manifest": "911_156995",
@@ -721,6 +766,83 @@
       }
     },
     {
+      "prefab": "TaskListItem",
+      "path": "/TaskListItem",
+      "type": "StoryNodeRegister",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2356835200784575931
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -711665045149503606
+        },
+        "m_Name": "",
+        "StoryNodeKeys": [
+          "TaskListItem.ClaimBtn",
+          "TaskListItem.Itself"
+        ],
+        "StoryNodes": [
+          {
+            "m_FileID": 0,
+            "m_PathID": -7524810556379714117
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 2356835200784575931
+          }
+        ]
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_task.bundle",
+        "bundle_hash": "6c8c59b3a02090d636402df3f63a0df2",
+        "path_id": "-8623253255005229637",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/6c8c59b3a02090d636402df3f63a0df2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 314520,
+        "bundle_sha256": "2b421e68fef1a027411accfdeab7bac8f5b1a856ec9e241dfd1a91fbb1760494"
+      }
+    },
+    {
+      "prefab": "TaskListItem",
+      "path": "/TaskListItem/Content/TraceBtn",
+      "type": "StoryNodeRegister",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": -5340610933346161221
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -711665045149503606
+        },
+        "m_Name": "",
+        "StoryNodeKeys": [
+          "TaskListItem.TraceBtn"
+        ],
+        "StoryNodes": [
+          {
+            "m_FileID": 0,
+            "m_PathID": -5340610933346161221
+          }
+        ]
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_task.bundle",
+        "bundle_hash": "6c8c59b3a02090d636402df3f63a0df2",
+        "path_id": "5896733752419003835",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/6c8c59b3a02090d636402df3f63a0df2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 314520,
+        "bundle_sha256": "2b421e68fef1a027411accfdeab7bac8f5b1a856ec9e241dfd1a91fbb1760494"
+      }
+    },
+    {
       "prefab": "FunctionEntryDialog",
       "path": "/FunctionEntryDialog",
       "type": "PopupWindow",
@@ -803,6 +925,42 @@
         "bundle": "defaultpackage_assets_prefabs_ui_map_explore.bundle",
         "bundle_hash": "fdaf415423cb39f908e4a3f9e100ae54",
         "path_id": "8118485869323802319",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/fdaf415423cb39f908e4a3f9e100ae54.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 89649,
+        "bundle_sha256": "d36f743585d09fb30d470fda67d3ce9c9b8fbb8da70cba0e50f83987e59c1013"
+      }
+    },
+    {
+      "prefab": "ExploreConfirmDialog",
+      "path": "/ExploreConfirmDialog",
+      "type": "StoryNodeRegister",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 8716542968037562063
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -711665045149503606
+        },
+        "m_Name": "",
+        "StoryNodeKeys": [
+          "ConfirmDialog.ConfirmBtn"
+        ],
+        "StoryNodes": [
+          {
+            "m_FileID": 0,
+            "m_PathID": 5098729110125139663
+          }
+        ]
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_map_explore.bundle",
+        "bundle_hash": "fdaf415423cb39f908e4a3f9e100ae54",
+        "path_id": "6641102703010502351",
         "origin": "official_cdn",
         "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/fdaf415423cb39f908e4a3f9e100ae54.bundle",
         "manifest": "911_156995",
@@ -1418,6 +1576,93 @@
     },
     {
       "prefab": "WorldCanvas",
+      "path": "/WorldCanvas",
+      "type": "StoryNodeRegister",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 3681283045889155442
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 2,
+          "m_PathID": -711665045149503606
+        },
+        "m_Name": "",
+        "StoryNodeKeys": [
+          "WorldCanvas.ExploreBtn",
+          "WorldCanvas.PlayerIconBtn",
+          "WorldCanvas.ReturnHomeBtn",
+          "WorldCanvas"
+        ],
+        "StoryNodes": [
+          {
+            "m_FileID": 0,
+            "m_PathID": -2582729921844797070
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 4832203964426822002
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": -1271724089573367438
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 3681283045889155442
+          }
+        ]
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_map_world.bundle",
+        "bundle_hash": "744d068451d36a0ea5e58c4ec9421d40",
+        "path_id": "7850198705563443570",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/744d068451d36a0ea5e58c4ec9421d40.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 401341,
+        "bundle_sha256": "6b3761b481db4013671b4496c2845cb7ea4db8e437c310c8da6767bfb671fa41"
+      }
+    },
+    {
+      "prefab": "WorldCanvas",
+      "path": "/WorldCanvas/Content/Content/WorldPanel",
+      "type": "StoryNodeRegister",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": -7041388932048936590
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 2,
+          "m_PathID": -711665045149503606
+        },
+        "m_Name": "",
+        "StoryNodeKeys": [
+          "WorldPanel.ReturnBtn"
+        ],
+        "StoryNodes": [
+          {
+            "m_FileID": 0,
+            "m_PathID": -1271724089573367438
+          }
+        ]
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_map_world.bundle",
+        "bundle_hash": "744d068451d36a0ea5e58c4ec9421d40",
+        "path_id": "-1298572229653487246",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/744d068451d36a0ea5e58c4ec9421d40.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 401341,
+        "bundle_sha256": "6b3761b481db4013671b4496c2845cb7ea4db8e437c310c8da6767bfb671fa41"
+      }
+    },
+    {
+      "prefab": "WorldCanvas",
       "path": "/WorldCanvas/Content/Popup",
       "type": "WindowContainer",
       "fields": {
@@ -1572,14 +1817,28 @@
       }
     }
   ],
+  "operationTaskOutputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowOperations/PopupWindowOperationExtensions.cs",
+      "sha256": "90e84b8ae761238e327711d7d1a4f0357ca6ca1dee460d1765c3b0e35bfe1ac6"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowOperations/PopupWindowException.cs",
+      "sha256": "71c6c0f5d8694cb37ff22ab20de5094a1ebfdfa0feff9e52608eacfcd45afbb9"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowOperations/PopupWindowCancelException.cs",
+      "sha256": "f98e8c44d3943c546bbab0772d0fdf80efb718ce465121f34e22d4665f6538bb"
+    }
+  ],
   "generator": {
     "path": "scripts/prepare_map10_native_windows.py",
-    "sha256": "053437e3abef5695d802c49fc6370d40cc1e00eddea9f5dbae896b96c9481ecb"
+    "sha256": "bd038276226b00c23fb306f39762509e6929ab0ddc4ae13b3af2b9546a7347a3"
   },
   "inputs": [
     {
       "path": "unity/Assets/Game/Runtime/Offline/StoryUI/NativeStoryWindowBindings.cs",
-      "sha256": "da47e2e3a9c3336be50e7af2c5a799cdae16a4764352065f1bf5a3a09ca42174"
+      "sha256": "7fc070ea7a91621c672bf7cc569ec2309ad1c2bbd195e6cf247a7cc5fb0a875e"
     },
     {
       "path": "unity/Assets/Game/Runtime/Offline/StoryUI/NativeStoryWindowBindings.cs.meta",
@@ -1587,11 +1846,59 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Offline/StoryUI/NativeStoryWindowFactoryHost.cs",
-      "sha256": "b422d3a9af86c35b7311a058606e4d4fd54ed12677a17cf29010ba40de2d6e3c"
+      "sha256": "db4dd3a0afcb7218702fe4965b45c5749cb43f33bed78bc802e2d15d5caaf458"
     },
     {
       "path": "unity/Assets/Game/Runtime/Offline/StoryUI/NativeStoryWindowFactoryHost.cs.meta",
       "sha256": "8183c261e028a2abbb9c0b5ef0a5120e1f4d929c4c0cde2fc4b12242211fc2c7"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/StoryUI/NativeStoryWindowRuntime.cs",
+      "sha256": "ce28d0500796208f7211f39b79d93d0b99e950458160430841ebbfaf44bfc9ec"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/StoryUI/NativeStoryWindowRuntime.cs.meta",
+      "sha256": "54baa91ab3bd65a30a0fd368e1ac2055ed320faeaffe933b4b3bc3f894f8ac62"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/StoryUI/NativePopupWindowDriver.cs",
+      "sha256": "247ff91f0a9905808c4eccab6f922c4486b7512098cd16cefa2044666bb2dd3e"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/StoryUI/NativePopupWindowDriver.cs.meta",
+      "sha256": "99e5910f41ddef47a4a0e0dc679d7acb1541c03a3f9f9e820ba247588982af38"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowOperations/PopupWindowOperationExtensions.cs",
+      "sha256": "90e84b8ae761238e327711d7d1a4f0357ca6ca1dee460d1765c3b0e35bfe1ac6"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowOperations/PopupWindowOperationExtensions.cs.meta",
+      "sha256": "5262c240e8074c7ec6679a91aa8dcc8fd4ffb484063612cbb5ec98d324538023"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowOperations/PopupWindowException.cs",
+      "sha256": "71c6c0f5d8694cb37ff22ab20de5094a1ebfdfa0feff9e52608eacfcd45afbb9"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowOperations/PopupWindowException.cs.meta",
+      "sha256": "b4c45730b3cb2f5e2a4e7da12f209d085f3f78b61249bb57770930299a3c82ee"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowOperations/PopupWindowCancelException.cs",
+      "sha256": "f98e8c44d3943c546bbab0772d0fdf80efb718ce465121f34e22d4665f6538bb"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowOperations/PopupWindowCancelException.cs.meta",
+      "sha256": "ccb1380f79b365cb6cbb34cfb3c3c06fd3424dfd975103bb89e7b2b2b0647dee"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowOperations/Zjcs.Official.WindowOperations.asmdef",
+      "sha256": "1acf5d11b231803ffd649ac33cba6e9278b5deb4fe2c4cd5b6de6ad85443a2e7"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowOperations/Zjcs.Official.WindowOperations.asmdef.meta",
+      "sha256": "4d5638b169cbe1c897cd1f212534a1205bb62036b3ab8ad52a0e01b967f371a6"
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/World/Map13MiniMapWindows/WindowMask.cs",
@@ -1605,7 +1912,7 @@
   "outputs": [
     {
       "path": "unity/Assets/Game/Resources/Map10/Windows/window-bindings.json",
-      "sha256": "32d458da43e1aaffc908df4fa8270c4602ae799d8c98b9fab3ed3fd45599e0c7"
+      "sha256": "01a81da246038a655c1add4bcfef85a7a6ab4cad39bef111be6ecfd4a0c6c514"
     },
     {
       "path": "unity/Assets/Game/Resources/Map10/Windows/window-bindings.json.meta",
@@ -1618,7 +1925,7 @@
   ],
   "installer": {
     "path": "scripts/install_map10_native_windows.py",
-    "sha256": "72fb8838afffaa84db5f7fa25e58583c9c87ed4d88f173389a856bfb3406c568"
+    "sha256": "36f85e81cc141760d4c27f18adb9afc92acbac5a551c4ca03be2aaec34fb56a6"
   },
-  "scope": "Current native popup/container serialized bindings and original ordinary-mask implementation. Actual original factory/container show, mask, close and story-wait behavior with source prefabs was verified. Full production map window routing and scene ownership remain separate required integration."
+  "scope": "Current native popup/container serialized bindings and original ordinary-mask implementation. Actual original factory/container show, mask, close and story-wait behavior with source prefabs was verified. Production island dialogue and story window entry points use the application manager, original scene container and factory; existing typed views delegate to that original owner. Native wait/cancellation, close callbacks and actual fullscreen camera behavior are exercised. Other feature-window routing remains separate required integration."
 }

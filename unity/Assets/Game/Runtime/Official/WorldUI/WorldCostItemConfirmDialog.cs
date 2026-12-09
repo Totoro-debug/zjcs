@@ -45,7 +45,7 @@ namespace Zjcs.Official.WorldUI
             CancelBtn.onClick.RemoveAllListeners();
             ConfirmBtn.onClick.AddListener(Confirm);
             CancelBtn.onClick.AddListener(Cancel);
-            PopupWindow.Show();
+            if (!PopupWindow.HasNativeDriver) PopupWindow.Show();
         }
 
         public void Confirm()

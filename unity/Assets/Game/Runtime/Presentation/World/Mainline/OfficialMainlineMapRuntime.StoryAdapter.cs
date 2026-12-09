@@ -50,10 +50,12 @@ namespace Zjcs.Presentation.World
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "WaitStartStoryNode":
-                case "WaitAllNoTipWindowClosedNode":
                 case "FinishStoryConditionNode":
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
+                case "WaitAllNoTipWindowClosedNode":
+                    StartStoryAllWindowsWait(node);
+                    return StoryTransition<Map10RuntimeStory>.Wait;
                 case "WaitMapInitedNode":
                     // Begin finishes map/view binding before story input is
                     // enabled, so the original Initialized wait is satisfied.
@@ -429,18 +431,25 @@ namespace Zjcs.Presentation.World
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "OpenWindowNode":
+                    if (hud.ui.NativeWindows != null)
+                    {
+                        StartNativeStoryWindowOpen(node);
+                        return StoryTransition<Map10RuntimeStory>.Wait;
+                    }
                     StoryBooleanFields openWin = JsonUtility.FromJson<StoryBooleanFields>(node.sourceJson);
                     OpenStoryWindow(openWin?.WindowPrefab?.mWindowPath);
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "CloseWindowNode":
                     StoryBooleanFields closeWin = JsonUtility.FromJson<StoryBooleanFields>(node.sourceJson);
-                    CloseStoryWindow(closeWin?.WindowPrefab?.mWindowPath);
+                    CloseStoryWindow(closeWin?.WindowPrefab?.mWindowPath,
+                        JsonUtility.FromJson<NativeStoryWindowFields>(node.sourceJson).Instant != 0);
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "CloseAllWindowNode":
                     StoryBooleanFields closeAllWin = JsonUtility.FromJson<StoryBooleanFields>(node.sourceJson);
-                    CloseAllStoryWindows(closeAllWin?.ExcludeWindowPrefab?.mWindowPath);
+                    CloseAllStoryWindows(closeAllWin?.ExcludeWindowPrefab?.mWindowPath,
+                        JsonUtility.FromJson<NativeStoryWindowFields>(node.sourceJson).Instant != 0);
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "CheckBreakThroughRankNode":

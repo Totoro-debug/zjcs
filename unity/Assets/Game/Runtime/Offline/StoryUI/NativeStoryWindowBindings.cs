@@ -25,6 +25,8 @@ namespace Zjcs.Offline.Story
             public int mMaskType, mWindowType, mFullScreen, mCloseByClickMask, mAutoCloseWhenContainerDisable, mIsDuplicate;
             public int mContainerType, ContainerPriority;
             public Color MaskColor;
+            public string[] StoryNodeKeys;
+            public Reference[] StoryNodes;
         }
         private readonly Document data;
         public NativeStoryWindowBindings(int mapClassId)
@@ -41,6 +43,14 @@ namespace Zjcs.Offline.Story
         {
             var prefab = Array.Find(data.prefabs, row => row.originalPath == "Assets/Prefabs/" + path);
             return prefab?.name ?? throw new InvalidDataException("Unbound original popup asset: " + path);
+        }
+        public string WindowPathForPrefab(string name)
+        {
+            string path = Find(name).originalPath;
+            const string prefix = "Assets/Prefabs/UI/";
+            if (!path.StartsWith(prefix, StringComparison.Ordinal) || !path.EndsWith(".prefab", StringComparison.Ordinal))
+                throw new InvalidDataException("Original window asset path differs: " + path);
+            return path.Substring(prefix.Length, path.Length - prefix.Length - ".prefab".Length);
         }
         private static GameObject Resolve(GameObject root, string path)
         {
@@ -98,9 +108,35 @@ namespace Zjcs.Offline.Story
                     effect.MaskColor = binding.fields.MaskColor;
                     effect.enabled = binding.enabled != 0;
                 }
-                else throw new InvalidDataException("Unexpected original popup binding: " + binding.type);
+                else if (binding.type != "StoryNodeRegister") throw new InvalidDataException("Unexpected original popup binding: " + binding.type);
             }
             return result ? result : throw new InvalidDataException("Original root PopupWindow is missing: " + prefabName);
+        }
+
+        public void BindRegistrations(GameObject root, string prefabName, Zjcs.Official.ProfessionUI.IProfessionStoryNodeRegister nodes)
+        {
+            RequireInactive(root);
+            foreach (var binding in Find(prefabName).bindings)
+            {
+                if (binding.type != "StoryNodeRegister") continue;
+                var owner = Resolve(root, binding.path);
+                var registration = owner.GetComponent<Zjcs.Official.ProfessionUI.StoryNodeRegister>()
+                    ?? owner.AddComponent<Zjcs.Official.ProfessionUI.StoryNodeRegister>();
+                registration.StoryNodeKeys = new List<string>(binding.fields.StoryNodeKeys);
+                registration.StoryNodes = new List<GameObject>();
+                foreach (var reference in binding.fields.StoryNodes)
+                    registration.StoryNodes.Add(string.IsNullOrEmpty(reference?.path) ? null : Resolve(root, reference.path));
+                registration.enabled = binding.enabled != 0;
+                registration.Init(nodes);
+            }
+        }
+        public static void BindViewDrivers(GameObject root, IMap13PopupWindowHost manager)
+        {
+            foreach (var popup in root.GetComponentsInChildren<PopupWindow>(true))
+            {
+                var view = popup.GetComponent<WorldPopupWindow>();
+                if (view && !view.HasNativeDriver) view.BindNativeDriver(new NativePopupWindowDriver(popup, manager));
+            }
         }
 
         public WindowContainer[] BindContainers(GameObject root, string prefabName, IWindowContainerManager manager,

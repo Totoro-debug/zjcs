@@ -6,7 +6,7 @@ using Zjcs.Presentation.Combat;
 
 namespace Zjcs.Presentation.World
 {
-    public class OfficialWorldUiRenderer : IDisposable
+    public partial class OfficialWorldUiRenderer : IDisposable
     {
         public Transform OverlayRoot => canvasObject.transform;
         private readonly OfficialMap10UiCatalog catalog;
@@ -121,14 +121,24 @@ namespace Zjcs.Presentation.World
             {
                 if (profile.HasNativeUi && panel.key == "WorldCanvas")
                 {
+                    var staging = mapClassId == 10 ? new GameObject("Inactive original world window binding") : null;
+                    if (staging) staging.SetActive(false);
                     GameObject restored = UnityEngine.Object.Instantiate(Resources.Load<GameObject>(profile.NativeUi("WorldCanvas")),
-                        (Transform)null, false);
+                        staging ? staging.transform : null, false);
                     restored.name = panel.key;
+                    if (mapClassId == 10)
+                    {
+                        restored.SetActive(false);
+                        InitializeNativeWindows(restored, mapClassId, profile.NativeUiRoot, bind);
+                        restored.transform.SetParent(null, false);
+                        restored.SetActive(true);
+                        UnityEngine.Object.Destroy(staging);
+                    }
                     // The official prefab is a root screen canvas. Unity drives its
                     // serialized zero size/scale only when it remains a root canvas.
                     Canvas worldCanvas = restored.GetComponent<Canvas>();
                     worldCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
-                    worldCanvas.sortingOrder = 99;
+                    if (mapClassId != 10) worldCanvas.sortingOrder = 99;
                     CanvasScaler worldScaler = restored.AddComponent<CanvasScaler>();
                     worldScaler.uiScaleMode = scaler.uiScaleMode;
                     worldScaler.referenceResolution = scaler.referenceResolution;
@@ -149,6 +159,7 @@ namespace Zjcs.Presentation.World
                 }
                 if (profile.HasNativeUi && (panel.key == "TalkDialog" || panel.key == "OptionTalkDialog"))
                 {
+                    if (mapClassId == 10) continue; // The original factory creates these per popup operation.
                     GameObject prefab = Resources.Load<GameObject>(profile.NativeUi("") + panel.key);
                     if (prefab == null) throw new System.IO.InvalidDataException("Native dialogue prefab missing: Map11/UI/" + panel.key);
                     GameObject restored = UnityEngine.Object.Instantiate(prefab,
@@ -208,6 +219,7 @@ namespace Zjcs.Presentation.World
         {
             if (nativePanels.TryGetValue(panelKey, out GameObject panel))
             {
+                if (!panel) return null;
                 string relative = path.Substring(("/" + panelKey).Length).TrimStart('/');
                 return relative.Length == 0 ? panel : panel.transform.Find(relative)?.gameObject;
             }
@@ -266,6 +278,13 @@ namespace Zjcs.Presentation.World
         public bool SetPanelActive(string panelKey, bool active)
         {
             if (canvasObject == null) throw new InvalidOperationException("Mount the official Map10 UI before changing panel state.");
+            if (NativeWindows != null && (panelKey == "TalkDialog" || panelKey == "OptionTalkDialog"))
+            {
+                if (active) { if (!IsNativePanelOpen(panelKey)) OpenNativeDialogue(panelKey, null); }
+                else NativeWindows.Close(panelKey);
+                RefreshNativeStoryVisibility();
+                return true;
+            }
             if (nativePanels.TryGetValue(panelKey, out GameObject native))
             {
                 native.SetActive(active);
@@ -290,6 +309,7 @@ namespace Zjcs.Presentation.World
 
         public void Dispose()
         {
+            NativeWindows?.Dispose(); NativeWindows = null;
             renderers.Clear();
             foreach (GameObject native in nativePanels.Values)
                 if (native != null) UnityEngine.Object.Destroy(native);

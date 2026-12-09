@@ -36,6 +36,8 @@ namespace Zjcs.Presentation.World
             {
                 uiCatalog = OfficialMap10UiCatalog.LoadDefault();
                 ui = new OfficialWorldUiRenderer(uiCatalog);
+                ui.NativeWindowInjected += (name, window) => host.BindStoryUiWindow(window, name);
+                ui.NativeWindowClosed += host.OnNativeStoryWindowClosed;
                 ui.Mount(host.uiParent, BindWorldControl, host.mapClassId,
                     host.MapProfile.HasNativeUi ? host.NativeUi.Data : null);
                 if (host.MapProfile.HasNativeUi) InitializeNativeWorldHud();

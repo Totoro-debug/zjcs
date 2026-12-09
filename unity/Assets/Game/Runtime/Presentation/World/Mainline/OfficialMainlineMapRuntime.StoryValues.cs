@@ -274,9 +274,7 @@ namespace Zjcs.Presentation.World
                     return storyAutoTriggerLastRegion == leaveFields.RegionId
                         && QueryStoryMapRegion(navigation.currentGrid) != leaveFields.RegionId;
                 case "AllNoTipWinClosedConditionNode":
-                    // The offline HUD has no server tip-window queue; once the
-                    // current story callback is running this condition is met.
-                    return true;
+                    return AreStoryWindowsClosed();
                 case "IsPlayerHasFollowerIdsNode":
                     int[] followerIds = JsonUtility.FromJson<StoryFollowerFields>(input.sourceJson)?.FollowerClassId;
                     if (followerIds == null)

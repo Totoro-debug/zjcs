@@ -30,7 +30,8 @@ def build(work):
     if sources['manifest'] != '911_156995':
         raise ValueError('Use the selected current island UI source')
     panels, records = [], []
-    selected = {'PopupWindow', 'WindowContainer', 'WindowMask', 'WindowBlurMask', 'WindowMaskEffectColor'}
+    operation_outputs = []
+    selected = {'PopupWindow', 'WindowContainer', 'WindowMask', 'WindowBlurMask', 'WindowMaskEffectColor', 'StoryNodeRegister'}
     with Apk.current() as apk:
         code = apk.source.prepared_path / 'official-code'
         os.environ['PATH'] = str(ROOT / '.tools/dotnet') + os.pathsep + os.environ.get('PATH', '')
@@ -87,11 +88,29 @@ def build(work):
                 records.append(dict(prefab=name, path=path, type=kind, fields=raw, source=apk.provenance(obj)))
             if bindings:
                 panels.append(dict(name=name, originalPath=source['path'], bindings=bindings))
-        code_inputs = apk.source.verify_code_files([code / 'framework-firstpass-source' / ('Framework.UI/' if name == 'WindowContainer' else '') / (name + '.cs')
-            for name in sorted(selected)])
+        code_inputs = apk.source.verify_code_files([code / ('client-source' if name == 'StoryNodeRegister' else 'framework-firstpass-source') / ('Framework.UI/' if name == 'WindowContainer' else '') / (name + '.cs')
+            for name in sorted(selected)] + [code / 'client-source' / (name + '.cs')
+            for name in ('OpenWindowNode', 'CloseWindowNode', 'CloseAllWindowNode')]
+            + [code / 'framework-firstpass-source' / (name + '.cs') for name in (
+                'IWindowManagerExtensions', 'PopupWindowOperationExtensions', 'PopupWindowException', 'PopupWindowCancelException')])
+        previous_path = work / 'map10-native-windows/source-manifest.json'
+        previous = json.loads(previous_path.read_bytes()) if previous_path.exists() else {}
+        known = {row['path']: row['sha256'] for row in previous.get('operationTaskOutputs', [])}
+        for name in ('PopupWindowOperationExtensions', 'PopupWindowException', 'PopupWindowCancelException'):
+            text = (code / 'framework-firstpass-source' / (name + '.cs')).read_text('utf8')
+            if name == 'PopupWindowOperationExtensions':
+                text = text.replace('ref token)', 'out token)').replace('sPool.TryPop(ref popupWindowOperationTaskSource)',
+                    'sPool.TryPop(out popupWindowOperationTaskSource)')
+            raw = ('// Migrated current source; see map10-native-window-bindings-source-manifest.json.\n'
+                'namespace Zjcs.Official.WindowOperations\n{\n' + text + '\n}\n').encode()
+            path = ROOT / 'unity/Assets/Game/Runtime/Official/WindowOperations' / (name + '.cs')
+            if path.exists() and path.read_bytes() != raw and sha(path.read_bytes()) != known.get(path.relative_to(ROOT).as_posix()):
+                raise ValueError('Preserve a changed native window operation source: ' + str(path))
+            path.write_bytes(raw)
+            operation_outputs.append(dict(path=path.relative_to(ROOT).as_posix(), sha256=sha(raw)))
     payload = dict(manifest='911_156995', mapClassId=10, prefabs=panels)
     proof = dict(manifest='911_156995', uiSource=dict(path=inputs.relative_to(ROOT).as_posix(), sha256=sha(inputs.read_bytes())),
-        originalCode=code_inputs, components=records,
+        originalCode=code_inputs, components=records, operationTaskOutputs=operation_outputs,
         generator=dict(path=Path(__file__).resolve().relative_to(ROOT).as_posix(), sha256=sha(Path(__file__).read_bytes())))
     target = work / 'map10-native-windows'
     target.mkdir(exist_ok=True)

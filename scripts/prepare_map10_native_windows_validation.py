@@ -12,6 +12,24 @@ from prepare_map10_native_windows import build
 SOURCES = [
     'Assets/Game/Runtime/Offline/StoryUI/NativeStoryWindowBindings.cs',
     'Assets/Game/Runtime/Offline/StoryUI/NativeStoryWindowFactoryHost.cs',
+    'Assets/Game/Runtime/Offline/StoryUI/NativeStoryWindowRuntime.cs',
+    'Assets/Game/Runtime/Offline/StoryUI/NativePopupWindowDriver.cs',
+    'Assets/Game/Runtime/Official/WindowOperations/PopupWindowOperationExtensions.cs',
+    'Assets/Game/Runtime/Official/WindowOperations/PopupWindowException.cs',
+    'Assets/Game/Runtime/Official/WindowOperations/PopupWindowCancelException.cs',
+    'Assets/Game/Runtime/Official/WindowOperations/Zjcs.Official.WindowOperations.asmdef',
+    'Assets/Game/Runtime/Official/WorldUI/IWorldPopupWindowDriver.cs',
+    'Assets/Game/Runtime/Official/WorldUI/WorldPopupWindow.cs',
+    'Assets/Game/Runtime/Official/WorldUI/WorldCostItemConfirmDialog.cs',
+    'Assets/Game/Runtime/Presentation/World/NativeMapWindowScope.cs',
+    'Assets/Game/Runtime/Presentation/World/Zjcs.Presentation.World.asmdef',
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialWorldUiRenderer.cs',
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialWorldUiRenderer.NativeWindows.cs',
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeWindows.cs',
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryUI.cs',
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineHudModule.State.cs',
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryValues.cs',
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeCamera.cs',
     'Assets/Game/Runtime/Official/World/Map13MiniMapWindows/WindowMask.cs']
 
 
@@ -27,6 +45,14 @@ def prepare(work):
     if text.count(marker) != 1:
         raise ValueError('Review changed island entry before adding source container exercise')
     text = text.replace(marker, '            yield return Map10NativeWindowsValidation.Check();\n' + marker)
+    marker = 'yield return Map10NativeAudioValidation.CheckEntry(runtime);'
+    if text.count(marker) != 1:
+        raise ValueError('Review changed audio entry before checking actual native window readiness')
+    text = text.replace(marker, 'yield return Map10NativeWindowsValidation.CheckEntry(runtime);\n                ' + marker)
+    marker = 'yield return StoryCameraDragRuntimeValidation.Check(runtime);'
+    if text.count(marker) != 1:
+        raise ValueError('Review changed camera guide before checking the native scene popup lifecycle')
+    text = text.replace(marker, marker + '\n                    yield return Map10NativeWindowsValidation.CheckAfterStory(runtime);')
     # The entry observer exits immediately; persist its diagnostic before the
     # native logger can be interrupted by that exit.
     text = text.replace('            failure ??= message;', '            failure ??= message;\n'
@@ -49,10 +75,19 @@ def prepare(work):
             target = project / original.relative_to(ROOT / 'unity')
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(original, target)
-            inputs.append(dict(path=original.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(original.read_bytes()).hexdigest()))
+            # Field-binding provenance does not pin unrelated scene adapters or
+            # other sessions' working changes in their large shared assemblies.
+            if (relative.startswith('Assets/Game/Runtime/Offline/StoryUI/')
+                    or relative.startswith('Assets/Game/Runtime/Official/WindowOperations/') or relative.endswith('/WindowMask.cs')):
+                inputs.append(dict(path=original.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(original.read_bytes()).hexdigest()))
     for relative in ('Assets/Game/Runtime/Official/WindowContainers', 'Assets/Game/Runtime/Official/WindowOperations',
         'Assets/Game/Runtime/Official/World/Map13MiniMapWindows', 'Assets/Game/Runtime/Offline/StoryUI'):
         shutil.copytree(ROOT / 'unity' / relative, project / relative, dirs_exist_ok=True)
+    for suffix in ('', '.meta'):
+        relative = 'Assets/Official/World/Shared/WindowQueueCurrent/Resources/Window/WindowQueuePrioritySettings.asset' + suffix
+        target = project / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / 'unity' / relative, target)
     target = project / 'Assets/Game/Resources/Map10/Windows/window-bindings.json'
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(work / 'map10-native-windows/bindings.json', target)

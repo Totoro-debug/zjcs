@@ -210,15 +210,34 @@ namespace Zjcs.Presentation.World
         {
             private readonly HomeCamera.IBloomIntensityService bloom;
             private HashSet<GameObject> shown = new HashSet<GameObject>();
+            private readonly List<IDisposable> nativeWindowEvents = new List<IDisposable>();
             public NativeWorldCameraEvents(HomeCamera.IBloomIntensityService bloom)
-            { this.bloom = bloom; WorldPopupWindow.DisplayStateChanged += WindowChanged; }
+            {
+                this.bloom = bloom; WorldPopupWindow.DisplayStateChanged += WindowChanged;
+                Zjcs.Offline.Story.NativeStoryWindowRuntime.Created += BindNativeWindows;
+                if (Zjcs.Official.WindowContainers.WindowManager.Instance != null)
+                    BindNativeWindows(Zjcs.Official.WindowContainers.WindowManager.Instance);
+            }
+            private void BindNativeWindows(Zjcs.Official.WindowContainers.WindowManager manager)
+            {
+                foreach (var subscription in nativeWindowEvents) subscription.Dispose();
+                nativeWindowEvents.Clear();
+                nativeWindowEvents.Add(manager.OnWindowOpened.Subscribe(window => OnWindowOpened?.Invoke(window)));
+                nativeWindowEvents.Add(manager.OnWindowClosing.Subscribe(window => OnWindowClosing?.Invoke(window)));
+                nativeWindowEvents.Add(manager.OnWindowFullScreenDisplayChanged.Subscribe(window => OnWindowFullScreenDisplayChanged?.Invoke(window)));
+            }
             public bool BloomEnabled => bloom.BloomEnabled;
             public bool EventSystemValid => EventSystem.current;
             public event Action<GameObject> OnWindowOpened, OnWindowClosing, OnWindowFullScreenDisplayChanged;
             public event Action<HomeCamera.CameraSceneData> OnPreLoadScene;
             private static IEnumerable<GameObject> ShownFullScreenWindows() => FindObjectsOfType<WorldPopupWindow>()
-                .Where(window => window.FullScreenDisplay && window.State == WorldPopupWindow.EState.Show && window.gameObject.activeInHierarchy)
-                .Select(window => window.gameObject);
+                .Where(window => !window.HasNativeDriver && window.FullScreenDisplay && window.State == WorldPopupWindow.EState.Show && window.gameObject.activeInHierarchy)
+                .Select(window => window.gameObject).Concat(ShownNativeFullScreenWindows());
+            private static IEnumerable<GameObject> ShownNativeFullScreenWindows()
+                => Zjcs.Official.WindowContainers.WindowManager.Instance?.Windows
+                    .Where(window => window && window.FullScreenDisplay
+                        && window.State == Zjcs.Official.World.Map13MiniMapWindows.PopupWindow.EState.Show && window.gameObject.activeInHierarchy)
+                    .Select(window => window.gameObject) ?? Enumerable.Empty<GameObject>();
             public bool HasShownFullScreenWindow() => ShownFullScreenWindows().Any();
             private void WindowChanged(WorldPopupWindow window)
             {
@@ -227,7 +246,13 @@ namespace Zjcs.Presentation.World
                     OnWindowClosing?.Invoke(window.gameObject);
                 else OnWindowFullScreenDisplayChanged?.Invoke(window.gameObject);
             }
-            public void Dispose() => WorldPopupWindow.DisplayStateChanged -= WindowChanged;
+            public void Dispose()
+            {
+                WorldPopupWindow.DisplayStateChanged -= WindowChanged;
+                Zjcs.Offline.Story.NativeStoryWindowRuntime.Created -= BindNativeWindows;
+                foreach (var subscription in nativeWindowEvents) subscription.Dispose();
+                nativeWindowEvents.Clear();
+            }
             public void Refresh()
             {
                 var next = new HashSet<GameObject>(ShownFullScreenWindows());

@@ -321,7 +321,7 @@ public static class OpeningIslandEntryValidation
                         "The actual character contributes visible pixels to the island camera output");
                 }
                 finally { for (int i = 0; i < renderers.Length; i++) renderers[i].forceRenderingOff = flags[i]; }
-                var overlayCanvases = canvas.GetComponentsInChildren<Canvas>(true)
+                var overlayCanvases = UnityEngine.Object.FindObjectsOfType<Canvas>()
                     .Where(value => value.renderMode == RenderMode.ScreenSpaceOverlay)
                     .Select(value => (Canvas: value, Mode: value.renderMode, Camera: value.worldCamera, Distance: value.planeDistance)).ToArray();
                 int originalMask = scope.Rig.Camera.cullingMask;
@@ -348,10 +348,10 @@ public static class OpeningIslandEntryValidation
                         overlay.Canvas.renderMode = RenderMode.ScreenSpaceCamera; overlay.Canvas.worldCamera = uiCamera;
                         overlay.Canvas.planeDistance = 1f;
                     }
-                    foreach (var graphic in canvas.GetComponentsInChildren<Graphic>(false))
+                    foreach (var graphic in UnityEngine.Object.FindObjectsOfType<Graphic>())
                         uiCamera.cullingMask |= 1 << graphic.gameObject.layer;
                     Canvas.ForceUpdateCanvases(); uiCamera.Render();
-                    var dialogueText = canvas.GetComponentsInChildren<TMPro.TMP_Text>(false).Single(text => text.name == "TalkText");
+                    var dialogueText = UnityEngine.Object.FindObjectsOfType<TMPro.TMP_Text>().Single(text => text.name == "TalkText");
                     dialogueText.ForceMeshUpdate();
                     Require(dialogueText.isActiveAndEnabled && dialogueText.textInfo?.characterCount > 0
                         && dialogueText.textInfo.meshInfo.Sum(mesh => mesh.vertexCount) > 0,
@@ -401,13 +401,13 @@ public static class OpeningIslandEntryValidation
                     Button NextButton()
                     {
                         var node = (GameObject)ui.GetType().GetMethod("Find").Invoke(ui, new object[] { "TalkDialog", "/TalkDialog/NextBtn" });
-                        return node.GetComponent<Button>();
+                        return node ? node.GetComponent<Button>() : null;
                     }
                     deadline = Time.realtimeSinceStartup + 10;
                     while ((bool)Read(runtime, "dialogueWaiting"))
                     {
                         Require(Time.realtimeSinceStartup < deadline && failure == null, "First dialogue advances through its actual UI button");
-                        NextButton().onClick.Invoke(); yield return null;
+                        NextButton()?.onClick.Invoke(); yield return null;
                     }
                     deadline = Time.realtimeSinceStartup + 10;
                     while (!(bool)Read(runtime, "storyWaitingForMapClick"))
@@ -469,7 +469,7 @@ public static class OpeningIslandEntryValidation
                     while ((bool)Read(runtime, "dialogueWaiting"))
                     {
                         Require(Time.realtimeSinceStartup < deadline && failure == null, "Second dialogue advances through its actual UI button");
-                        NextButton().onClick.Invoke(); yield return null;
+                        NextButton()?.onClick.Invoke(); yield return null;
                     }
                     deadline = Time.realtimeSinceStartup + 10;
                     while (!(bool)Read(runtime, "storyWaitingForMapClick"))
@@ -611,7 +611,7 @@ public static class OpeningIslandEntryValidation
                         Require(Time.realtimeSinceStartup < deadline && failure == null,
                             "The authored post-battle text finishes its portrait transition and typewriter");
                         yield return null;
-                        postBattleText = canvas.GetComponentsInChildren<TMPro.TMP_Text>(false)
+                        postBattleText = UnityEngine.Object.FindObjectsOfType<TMPro.TMP_Text>()
                             .SingleOrDefault(text => text.name == "TalkText");
                         postBattleText?.ForceMeshUpdate();
                     } while ((bool)Read(runtime, "dialogueContentSwitchWaiting") || postBattleText == null
@@ -627,7 +627,7 @@ public static class OpeningIslandEntryValidation
                     {
                         Require(Time.realtimeSinceStartup < deadline && failure == null,
                             "Post-battle dialogue advances through its actual UI button");
-                        NextButton().onClick.Invoke(); yield return null;
+                        NextButton()?.onClick.Invoke(); yield return null;
                     }
                     deadline = Time.realtimeSinceStartup + 10;
                     while (!(bool)Read(runtime, "storyWaitingForMapClick"))

@@ -147,11 +147,11 @@ public static class StoryCameraDragRuntimeValidation
 
     static void NextDialogue()
     {
-        var root = GameObject.Find("OfficialMap10UI");
-        Require(root, "Original map dialogue root exists");
-        var button = root.GetComponentsInChildren<Button>(true).FirstOrDefault(value => value.name == "BtnNext" && value.isActiveAndEnabled);
-        if (!button) button = root.GetComponentsInChildren<Button>(true).FirstOrDefault(value => value.name == "NextBtn" && value.isActiveAndEnabled);
-        Require(button, "Original map dialogue next button exists");
-        button.onClick.Invoke();
+        var buttons = UnityEngine.Object.FindObjectsOfType<Button>();
+        var button = buttons.FirstOrDefault(value => value.name == "BtnNext" && value.isActiveAndEnabled);
+        if (!button) button = buttons.FirstOrDefault(value => value.name == "NextBtn" && value.isActiveAndEnabled);
+        // The original queue may still be creating the next dialogue instance;
+        // the enclosing source-graph deadline rejects a window that never opens.
+        if (button) button.onClick.Invoke();
     }
 }

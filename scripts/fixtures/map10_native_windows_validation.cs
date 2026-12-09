@@ -12,12 +12,89 @@ using Zjcs.Official.WindowContainers;
 using Zjcs.Official.WindowOperations;
 using Zjcs.Official.World.Map13MiniMapWindows;
 using Zjcs.Presentation.World;
+using System.Reflection;
+using Zjcs.Offline.World.NativeCamera;
 using WindowLifeType = Zjcs.Official.WindowOperations.WindowLifeType;
 
 public static class Map10NativeWindowsValidation
 {
+    static WindowManager applicationManager;
+    static object Read(object owner, string name) => owner.GetType().GetField(name,
+        BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).GetValue(owner);
+    static object Call(object owner, string name) => owner.GetType().GetMethod(name,
+        BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).Invoke(owner, null);
     static void Require(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
     public static IEnumerator Check() => Verify().ToCoroutine();
+    public static IEnumerator CheckEntry(OfficialMainlineMapRuntime runtime)
+    {
+        var ui = (OfficialWorldUiRenderer)Read(Read(runtime, "hud"), "ui");
+        Require(ui.NativeWindows != null, "The real island owns an original native scene window container");
+        var manager = ui.NativeWindows.Manager;
+        Require(applicationManager == null || ReferenceEquals(applicationManager, manager), "Map reopen preserves the one application window manager");
+        applicationManager = manager;
+        float deadline = Time.realtimeSinceStartup + 15;
+        while (!ui.NativeWindows.Find("Story/TalkDialog")
+            || manager.GetWindow("TalkDialog").State != PopupWindow.EState.Show
+            || (bool)Read(runtime, "dialogueContentSwitchWaiting"))
+        {
+            Require(Time.realtimeSinceStartup < deadline, "Wait for the actual queued dialogue and its authored show/content animations");
+            yield return null;
+        }
+        var talk = manager.GetWindow("TalkDialog");
+        Require(talk.WindowPath == "Story/TalkDialog" && talk.WindowType == WindowType.Dialog
+            && talk.GetComponent<Zjcs.Official.WorldUI.WorldPopupWindow>().enabled == false,
+            "The real current dialogue uses the original PopupWindow lifecycle");
+        Require(!(bool)Call(runtime, "AreStoryWindowsClosed"), "The live story predicate is false while the actual dialogue is in its container");
+        var wait = (IEnumerator)Call(runtime, "WaitForNativeStoryWindows");
+        Require(wait.MoveNext(), "The live story wait blocks on the actual open window");
+        ((IDisposable)wait).Dispose();
+        yield return null;
+        Debug.Log("MAP10_NATIVE_SCENE_WINDOW_ENTRY_PASSED");
+    }
+    public static IEnumerator CheckAfterStory(OfficialMainlineMapRuntime runtime)
+    {
+        var ui = (OfficialWorldUiRenderer)Read(Read(runtime, "hud"), "ui");
+        Require((bool)Call(runtime, "AreStoryWindowsClosed"), "Finished island dialogue releases its original container membership");
+        var camera = ((OfflineWorldCameraSession)Read(runtime, "nativeWorldCamera")).Rig.Camera;
+        int originalMask = camera.cullingMask;
+        bool cancelled = false, closed = false;
+        var nativeUi = runtime.GetType().GetProperty("NativeUi", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).GetValue(runtime);
+        string Text(string key) => (string)nativeUi.GetType().GetMethod("Text").Invoke(nativeUi, new object[] { key });
+        var operation = ui.NativeWindows.OpenPrefab("CostItemConfirmDialog", window =>
+        {
+            var view = window.GetComponent<Zjcs.Official.WorldUI.WorldCostItemConfirmDialog>();
+            view.Init(Text("confirmation"), string.Format(Text("common_format_args1"), 0), Text("confirm"), Text("cancel"), "0",
+                Resources.Load<OfficialMap11UiAssets>("Map10/UI/DynamicItems").Item(2), true,
+                null, () => cancelled = true, () => closed = true);
+        });
+        float deadline = Time.realtimeSinceStartup + 10;
+        while (!operation.IsDone || operation.PopupWindow.State != PopupWindow.EState.Show)
+        {
+            Require(Time.realtimeSinceStartup < deadline, "Open the actual native scene blur dialog");
+            yield return null;
+        }
+        Require(camera.cullingMask != originalMask, "Original native fullscreen window events suppress the actual world camera");
+        Require(operation.PopupWindow.Canvas.sortingOrder > ui.Find("WorldCanvas", "/WorldCanvas").GetComponent<Canvas>().sortingOrder,
+            "The original modal and its mask draw above the actual world HUD");
+        yield return new WaitForEndOfFrame();
+        ScreenCapture.CaptureScreenshot(Path.Combine(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"), "map10-native-scene-confirm.png"));
+        yield return new WaitForEndOfFrame();
+        var wait = (IEnumerator)Call(runtime, "WaitForNativeStoryWindows");
+        Require(wait.MoveNext(), "The real story wait blocks on the native blur dialog");
+        var legacy = operation.GameObject.GetComponent<Zjcs.Official.WorldUI.WorldPopupWindow>();
+        Require(legacy.HasNativeDriver && legacy.State == Zjcs.Official.WorldUI.WorldPopupWindow.EState.Show
+            && legacy.Pause() && operation.PopupWindow.IsPause && legacy.Resume() && !operation.PopupWindow.IsPause,
+            "Existing typed UI delegates state and pause/resume to the one original popup owner");
+        operation.GameObject.GetComponent<Zjcs.Official.WorldUI.WorldCostItemConfirmDialog>().CancelBtn.onClick.Invoke();
+        Require(cancelled, "The actual source dialog cancel button invokes its bound callback");
+        Require(camera.cullingMask == originalMask, "Original native closing immediately restores the actual world camera");
+        deadline = Time.realtimeSinceStartup + 5;
+        while (wait.MoveNext()) { Require(Time.realtimeSinceStartup < deadline, "The real wait resumes after original closure"); yield return wait.Current; }
+        ((IDisposable)wait).Dispose();
+        deadline = Time.realtimeSinceStartup + 5;
+        while (!closed) { Require(Time.realtimeSinceStartup < deadline, "The native hide animation invokes the original typed close callback"); yield return null; }
+        Debug.Log("MAP10_NATIVE_SCENE_WINDOW_WAIT_AND_CAMERA_PASSED");
+    }
     static async UniTask Verify()
     {
         var bindings = new NativeStoryWindowBindings(10);
@@ -60,6 +137,10 @@ public static class Map10NativeWindowsValidation
         var talk = new PopupWindowOperation("Story/TalkDialog", null, false, WindowLifeType.Local, null, false, manager.WindowQueuePriorityProvider);
         manager.Popup(null, talk);
         Require(state.IsPopingUp && !StoryWindowWait.IsAllNoTipWinClosed(state), "An actual queued talk operation blocks before opening");
+        var openingTask = talk.ToUniTask();
+        Require(openingTask.Status == UniTaskStatus.Pending, "The original operation task waits for native completion");
+        await openingTask;
+        Require(manager.OpeningWindow, "The original task resumes synchronously inside OnAfterDoneComplete before opening=false");
         float deadline = Time.realtimeSinceStartup + 10;
         while (!talk.IsDone || manager.OpeningWindow) { Require(Time.realtimeSinceStartup < deadline, "Open the original TalkDialog"); await UniTask.NextFrame(); }
         Require(talk.PopupWindow.State == PopupWindow.EState.Showing && !StoryWindowWait.IsAllNoTipWinClosed(state),
@@ -88,6 +169,24 @@ public static class Map10NativeWindowsValidation
         Require(!manager.Windows.Contains(confirm.PopupWindow), "The actual source mask button closes through the native manager");
         await UniTask.Delay(TimeSpan.FromSeconds(.5));
         Require(StoryWindowWait.IsAllNoTipWinClosed(state), "Original show/mask close releases story waits");
+        using (var cancellation = new CancellationTokenSource())
+        {
+            var pending = new PopupWindowOperation();
+            var task = pending.ToUniTask(cancellation.Token);
+            cancellation.Cancel();
+            bool cancelled = false;
+            try { await task; } catch (OperationCanceledException) { cancelled = true; }
+            Require(cancelled, "The original pooled task handles token cancellation");
+        }
+        foreach (var result in new[] { PopupWindowOperationResult.Fail, PopupWindowOperationResult.Cacnel })
+        {
+            var pending = new PopupWindowOperation(); var task = pending.ToUniTask();
+            pending.Done(result);
+            Exception failure = null;
+            try { await task; } catch (Exception error) { failure = error; }
+            Require(result == PopupWindowOperationResult.Fail ? failure is PopupWindowException : failure is PopupWindowCancelException,
+                "Original failure/cancel completion keeps its distinct exception and reuses the pooled source safely");
+        }
         masks.BindNativeWindows(null);
         UnityEngine.Object.Destroy(world); UnityEngine.Object.Destroy(inactive); UnityEngine.Object.Destroy(blurObject);
         await UniTask.NextFrame();

@@ -51,6 +51,22 @@
             "mAutoCloseWhenContainerDisable": 0,
             "mIsDuplicate": 1
           }
+        },
+        {
+          "path": "/CostItemConfirmDialog",
+          "type": "StoryNodeRegister",
+          "enabled": 1,
+          "fields": {
+            "StoryNodeKeys": [
+              "ConfirmDialog.ConfirmBtn"
+            ],
+            "StoryNodes": [
+              {
+                "path": "/CostItemConfirmDialog/BgDialog1/Content/DialogButtonGroup/ButtonsGo/ConfirmBtn",
+                "type": "GameObject"
+              }
+            ]
+          }
         }
       ]
     },
@@ -568,6 +584,49 @@
       ]
     },
     {
+      "name": "TaskListItem",
+      "originalPath": "Assets/Prefabs/UI/Task/Common/TaskListItem.prefab",
+      "bindings": [
+        {
+          "path": "/TaskListItem",
+          "type": "StoryNodeRegister",
+          "enabled": 1,
+          "fields": {
+            "StoryNodeKeys": [
+              "TaskListItem.ClaimBtn",
+              "TaskListItem.Itself"
+            ],
+            "StoryNodes": [
+              {
+                "path": "/TaskListItem/Content/ClaimBtn",
+                "type": "GameObject"
+              },
+              {
+                "path": "/TaskListItem",
+                "type": "GameObject"
+              }
+            ]
+          }
+        },
+        {
+          "path": "/TaskListItem/Content/TraceBtn",
+          "type": "StoryNodeRegister",
+          "enabled": 1,
+          "fields": {
+            "StoryNodeKeys": [
+              "TaskListItem.TraceBtn"
+            ],
+            "StoryNodes": [
+              {
+                "path": "/TaskListItem/Content/TraceBtn",
+                "type": "GameObject"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "FunctionEntryDialog",
       "originalPath": "Assets/Prefabs/UI/FunctionEntry/FunctionEntryDialog/FunctionEntryDialog.prefab",
       "bindings": [
@@ -663,6 +722,22 @@
             "mCloseByClickMask": 1,
             "mAutoCloseWhenContainerDisable": 0,
             "mIsDuplicate": 1
+          }
+        },
+        {
+          "path": "/ExploreConfirmDialog",
+          "type": "StoryNodeRegister",
+          "enabled": 1,
+          "fields": {
+            "StoryNodeKeys": [
+              "ConfirmDialog.ConfirmBtn"
+            ],
+            "StoryNodes": [
+              {
+                "path": "/ExploreConfirmDialog/BgDialog1/Content/DialogButtonGroup/ButtonsGo/ConfirmBtn",
+                "type": "GameObject"
+              }
+            ]
           }
         }
       ]
@@ -1284,6 +1359,53 @@
       "name": "WorldCanvas",
       "originalPath": "Assets/Prefabs/UI/Map/World/WorldCanvas.prefab",
       "bindings": [
+        {
+          "path": "/WorldCanvas",
+          "type": "StoryNodeRegister",
+          "enabled": 1,
+          "fields": {
+            "StoryNodeKeys": [
+              "WorldCanvas.ExploreBtn",
+              "WorldCanvas.PlayerIconBtn",
+              "WorldCanvas.ReturnHomeBtn",
+              "WorldCanvas"
+            ],
+            "StoryNodes": [
+              {
+                "path": "/WorldCanvas/Content/Content/WorldPanel/Anim/Right/BottomRight/MapExploreBtn/CircleCostMoneyContent/CommonBtn_CostItem",
+                "type": "GameObject"
+              },
+              {
+                "path": "/WorldCanvas/Content/Content/WorldPanel/Anim/Left/PublicPlayerInfo",
+                "type": "GameObject"
+              },
+              {
+                "path": "/WorldCanvas/Content/Content/WorldPanel/Anim/Left/ReturnBtn/ReturnHomeBtn",
+                "type": "GameObject"
+              },
+              {
+                "path": "/WorldCanvas",
+                "type": "GameObject"
+              }
+            ]
+          }
+        },
+        {
+          "path": "/WorldCanvas/Content/Content/WorldPanel",
+          "type": "StoryNodeRegister",
+          "enabled": 1,
+          "fields": {
+            "StoryNodeKeys": [
+              "WorldPanel.ReturnBtn"
+            ],
+            "StoryNodes": [
+              {
+                "path": "/WorldCanvas/Content/Content/WorldPanel/Anim/Left/ReturnBtn/ReturnHomeBtn",
+                "type": "GameObject"
+              }
+            ]
+          }
+        },
         {
           "path": "/WorldCanvas/Content/Popup",
           "type": "WindowContainer",

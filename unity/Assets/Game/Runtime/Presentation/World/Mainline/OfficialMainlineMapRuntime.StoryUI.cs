@@ -80,7 +80,9 @@ namespace Zjcs.Presentation.World
                     storyUiBindings = new NativeStoryUiBindings(hud.ui.OverlayRoot, storyUiNodes);
                     storyMasks = NativeStoryMaskHost.Create(hud.ui.OverlayRoot,
                         key => NativeStoryMaskHost.LocalizeInitialHint(key) ?? key);
-                    storyUi = new StoryUiModule(storyUiBindings.FindWindow, storyUiBindings.Nodes, storyMasks.Manager);
+                    if (hud.ui.NativeWindows != null) storyMasks.BindNativeWindows(hud.ui.NativeWindows.State);
+                    storyUi = new StoryUiModule(path => hud.ui.NativeWindows != null
+                        ? hud.ui.NativeWindows.Find(path) : storyUiBindings.FindWindow(path), storyUiBindings.Nodes, storyMasks.Manager);
                 }
                 return storyUi;
             }
@@ -89,7 +91,8 @@ namespace Zjcs.Presentation.World
         private void BindStoryUiWindow(GameObject window, string prefabName)
         {
             _ = StoryUi;
-            storyUiBindings.BindNativeWindow(window, prefabName);
+            if (hud.ui.NativeWindows != null) hud.ui.NativeWindows.BindRegistrations(window, prefabName, storyUiNodes);
+            else storyUiBindings.BindNativeWindow(window, prefabName);
         }
 
         private void StartStoryWindowWait(Map10RuntimeStoryNode node, bool opened)

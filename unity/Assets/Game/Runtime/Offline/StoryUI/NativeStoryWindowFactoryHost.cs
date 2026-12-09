@@ -63,6 +63,7 @@ namespace Zjcs.Offline.Story
         {
             if (instance.activeInHierarchy) throw new InvalidOperationException("Inject original popup services before activation.");
             foreach (var popup in instance.GetComponentsInChildren<PopupWindow>(true)) popup.WindowManager = manager;
+            NativeStoryWindowBindings.BindViewDrivers(instance, manager);
             inject?.Invoke(instance, instance.name);
         }
         public void Dispose()
