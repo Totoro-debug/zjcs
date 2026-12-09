@@ -1,0 +1,35 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/NationShopItemSourceData.cs": "c36a7edf95ede99ff6547086fa7e9f597f89e63664fcad37966af16bf339d8aa",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourceData.cs": "8009a078a70337387b3ab5e1698ec21b71846aa546fba8879accc6d80f0edf29",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerShopExt.cs": "374e9dd4e8f3b4661f1037784bf1d45654b82c09c3c691aa9f36158be9cd9832",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_nation_shop_source_rules.py": "13c4f90eec12d8f2807b4880f61ff4c487d26af61e1d4804c709385363f83111",
+    "unity/Assets/Game/Runtime/Official/ItemSources/NationShopSourcePorts.cs": "61fe9331c4feb0cd24e21cb458d80faf12763ebe97a775de4a7b9ed39dccb76a",
+    "unity/Assets/Game/Runtime/Official/ItemSources/NationShopSourcePorts.cs.meta": "cf3638a7971f20e5ad94e2fdfd0f134b198066854908d2d5db2fa68982afdd74",
+    "scripts/fixtures/cooking_merchant_sources_validation.cs": "8ec9a873fbbe1537b2025a5a2805c5d296a4efdc3062a105ea4d71fca5af39c8",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingMerchantSources.cs": "9bc95541e117e337ff5d9207f6fb41e867b6bde52ae25524f0b80ce7b3a23583",
+    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceSession.cs": "d8230c155280cc9e230b8b6d7d0dbafcd6ddcb92fd9895f53eb48010c3d9606d",
+    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineNationShopService.cs": "f9efcbe4ddd87a6a5647e11426a02ef6830312a10275a8bee7fdd77560a8c2e1"
+  },
+  "methods": {
+    "public override bool IsHide(": "12c336d8de6f3f66fd3c8cdfe58a596569dbaed180938dc1b47c0d97dbbf66e6",
+    "private static void EnsureVisibleBuffer(": "e089bc23a669b35d9f285795e55a00cdc2aed1054dfef2f08b486e682c2a7f20",
+    "private bool IsMapAccessible(": "ca73f1bfcc2c5417258ac1d02d2bb5cdc9986f384509c778dd486a1bae4a0694",
+    "private bool IsSoldOut(": "9eadab0a1dfec40078fbff14bfc358b7fc06971fd4bf265baa2d0aed004b3d59",
+    "private static bool IsShopGoodsInfoSoldOut(": "29e9d375e64cc997d5ea1984ab341db52ee4a59d78e2c97bcd1690ea597541bb",
+    "public static bool IsShopGoodsSoldOut(": "2c59b46696f3ccc3cc993c04da54d5759306b04835b23166c7b92487e784aeab"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/ItemSources/NationShopSourceData.cs": "14dab63122bec1926aa86f7e1077b33e53c5f35bf4dfe3d6d0a472630eb00e68",
+    "unity/Assets/Game/Runtime/Official/ItemSources/NationShopSourceData.cs.meta": "c868a55aa62123dea7c6c0aa54a1376fd6332c560a0efda6aeb120b5716f8c9c"
+  },
+  "adaptations": [
+    "Explicit parser/player/frame owners replace original globals; original stock precedence, query ordering, short circuits and per-frame/per-item visibility cache remain.",
+    "The source owner scopes the shared visible buffer to one role lifecycle; row identity is preserved across repeated native detail queries."
+  ],
+  "scope": "Original merchant source visibility and stock rules; actual saved-player adapter and native source navigation are separate owners."
+}

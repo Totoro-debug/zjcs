@@ -8,7 +8,7 @@ using UnityEngine;
 using Zjcs.Offline.CookingUI;
 using O = CookingSourceOriginal;
 
-public static class CookingItemSourceValidation
+public static partial class CookingItemSourceValidation
 {
     public static void Run()
     {
@@ -62,6 +62,7 @@ public static class CookingItemSourceValidation
                     }
                 }
             }
+            CheckMerchantSources(input, native, output, ref checks);
             File.WriteAllText(Path.Combine(output, "result.json"), new JObject { ["success"] = true, ["checks"] = checks, ["items"] = expected.Count, ["merchants"] = merchants }.ToString());
             Debug.Log("COOKING_ITEM_SOURCES_PASSED: " + checks + " checks; complete original source rows and shared native catalog; availability and navigation remain separate.");
             EditorApplication.Exit(0);

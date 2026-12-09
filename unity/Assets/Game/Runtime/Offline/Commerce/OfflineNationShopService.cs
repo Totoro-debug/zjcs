@@ -45,7 +45,10 @@ namespace Zjcs.Offline.Commerce
 
         public int CurrentShopId(int groupId) => catalog.LevelForExperience(groupId, Experience(groupId))?.shopId ?? 0;
 
-        public int PurchasedCount(int goodId) => checked((int)Counter(session.State.Bought, GoodsKey(goodId)));
+        public int PurchasedCount(int goodId) => checked((int)ReadPurchasedCount(session.State, goodId));
+
+        public static long ReadPurchasedCount(OfflineCommerceState state, int goodId)
+            => Counter((state ?? throw new ArgumentNullException(nameof(state))).Bought, GoodsKey(goodId));
 
         public int RemainingStock(OfficialNationShopGood good)
         {

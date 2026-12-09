@@ -309,7 +309,7 @@
     ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/WorldStageTagEntityInfoFormatter.cs": "80fd638da87020b2168e9ae39c9af7cd0203de018490ea39274cf767b0761b75",
     ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/WorldStageTagMapInfoFormatter.cs": "eb696a412a8f941db0023cb9670c8746aa591c8162501d2db9581abb6488e61a",
     ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
-    "scripts/prepare_cooking_item_sources.py": "886cbb0422e8b8de984daa479ea824aa9ad54f8368997278b7051cf819afe373",
+    "scripts/prepare_cooking_item_sources.py": "3b58dd04f4bb498c25d686ea90c1403db9cec96b4fc071b15ffa783d6e9726ff",
     "unity/Assets/StreamingAssets/Cooking/cooking.json": "f1e5a98c79131844e9073fe6ef4f2370ea799b417c5a7b4e8f1ec221a4028069",
     "assets/reference/current-cooking-data-source-manifest.json": "7c44982d24c40df17157fb5377b807d732e99319ca3b9714f6fc671c29946eeb",
     "scripts/prepare_home_delegate_task_sources.py": "d45142a32da0e9394e14536b183c6dd9281e9af211396468b8c1c4d5e4253c2c",
@@ -317,14 +317,19 @@
     "scripts/item_source_analysis.py": "01cb700eb0c7ae0eda73f3a039903839f6ec17c709b26fb20f2ca8ff89af332f",
     "scripts/official_ec_codec.py": "f430b6cc67b49a2b18bf8ee239e43ca3545e162a68841c91712db2f28b155e88",
     "scripts/official_map_codec.py": "8d9cf134c73783bd78643361bc4133b747ec77bfabe8278ff78b244f37a684d2",
-    "scripts/prepare_cooking_source_reference.py": "5a3ba7b2778bfc0ce7d550d6f665b4d6f9f0bd1dde8df0dc6fd581e83838d848",
-    "scripts/test_cooking_item_sources.ps1": "ab1f1c3a94a0e118a678e41257673a3cc585cfea934c74fdfd9f7292afb9c561",
-    "scripts/fixtures/cooking_source_reference_ports.cs": "512cbfbc11e1d5f60d06a76628d67737f4426851e7bfdd2ed6614eaf3068104b",
-    "scripts/fixtures/cooking_item_sources_validation.cs": "eafc3e571c215a42d814c211d14f805d5faa1fffa377aa2670dc18f6625e725b",
-    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingItemSources.cs": "50d88bf662ca803665fbb9163f94178f53fe7374e1a653ae4fbb87d1675158dc",
+    "scripts/prepare_cooking_source_reference.py": "d0cef8ac7ecffabd17295929dbe0a3e8773f0c36f908d6af4c8cefb6e2b55dd5",
+    "scripts/test_cooking_item_sources.ps1": "13e2edb5eb5733faed839d50c464d55f7867294ae19adfe75aa7e4c8e623a684",
+    "scripts/fixtures/cooking_source_reference_ports.cs": "8d7aca2cbc2f08dd80320ebc2cbf162b1c95e43f6e432738fd5f5d661ec35a52",
+    "scripts/fixtures/cooking_item_sources_validation.cs": "e84f4a22b97b1374a08284646dfc73842df7d8c883db73febda4fadb094959e9",
+    "scripts/fixtures/cooking_merchant_sources_validation.cs": "8ec9a873fbbe1537b2025a5a2805c5d296a4efdc3062a105ea4d71fca5af39c8",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingMerchantSources.cs": "9bc95541e117e337ff5d9207f6fb41e867b6bde52ae25524f0b80ce7b3a23583",
+    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceSession.cs": "d8230c155280cc9e230b8b6d7d0dbafcd6ddcb92fd9895f53eb48010c3d9606d",
+    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineNationShopService.cs": "f9efcbe4ddd87a6a5647e11426a02ef6830312a10275a8bee7fdd77560a8c2e1",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingItemSources.cs": "6f391e8d5ae87565439d05deba3b1df3910203b486e315a7babab46681d7e1e3",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingItemSources.cs.meta": "ac3e26879863cbc1b26c654d02365c5f3140c481e1589c8e41802fb3a4aae844",
-    "unity/Assets/Game/Runtime/Offline/CookingUI/Zjcs.Offline.CookingUI.asmdef": "ca744c0152630325d6396807f219a3a6f066f9a4239e178c3069020a3103f3c8",
-    "unity/Assets/Game/Runtime/Offline/Progression/OfflineItemSourceCatalog.cs": "d44f534d07a4d273a9f6c502d5ac4b807d45082709631626cf7ba16356665a60"
+    "unity/Assets/Game/Runtime/Offline/CookingUI/Zjcs.Offline.CookingUI.asmdef": "13202b8c81c5dab575d8a43befaec70a16c3b16bd1d5bc26b47b656ab1c4de10",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineItemSourceCatalog.cs": "d44f534d07a4d273a9f6c502d5ac4b807d45082709631626cf7ba16356665a60",
+    "unity/Assets/Game/Resources/Commerce/nation-shops.json": "a24809c2ea7f302e305be69273562801ec61e3350fc83a747c0bd4d8e034c20d"
   },
   "tables": {
     "arena_season_limited_treasure": {
@@ -875,7 +880,7 @@
     "ItemSourceArenaSeasonLimitedTreasureAgent": 0
   },
   "outputs": {
-    "unity/Assets/Game/Resources/Cooking/cooking-item-sources-current.json": "b431b1de04146e048345da60058949830744882a0f67381ff69a02ad00dc3660",
+    "unity/Assets/Game/Resources/Cooking/cooking-item-sources-current.json": "645e5b4857396a2ef76e5cdec2be2fff603e15a09a8388c0713f845c0c76040b",
     "unity/Assets/Game/Resources/Cooking/cooking-item-sources-current.json.meta": "d0affce12c618875cedc3585040af4a5a0ec33ddc1351495a2e4251f45c21bcf"
   },
   "scope": "Complete original cooking/formula/material source rows in registration order, including merchant map/region/entity/group identities. Actual source eligibility, merchant visibility/stock, navigation and confirmed offline exclusions remain with the runtime scene owner."

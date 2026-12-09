@@ -46,10 +46,26 @@ namespace Zjcs.Offline.Commerce
         {
             if (slots == null) throw new ArgumentNullException(nameof(slots));
             if (profile == null) throw new ArgumentNullException(nameof(profile));
+            var state = ReadSavedState(slots, slotId, profile.Save.Player);
+            var session = new OfflineCommerceSession(slots, slotId, state, profile);
+            // The main profile inventory is authoritative. Mirror it before the first commit
+            // so a legacy commerce snapshot can never add to or deduct from the profile.
+            session.State.Inventory = session.MainInventory();
+            if (!session.Reconcile(localNow))
+                throw new IOException("The commerce save could not be reconciled with the profile.");
+            return session;
+        }
+
+        // Source/eligibility queries share the same durable reader as opening a
+        // commerce session, including legacy ledgers, without reconciliation or writes.
+        public static OfflineCommerceState ReadSavedState(ProfileSlotCatalog slots, string slotId, OfflinePlayerProgress player)
+        {
+            if (slots == null) throw new ArgumentNullException(nameof(slots));
+            if (player == null) throw new ArgumentNullException(nameof(player));
             if (!slots.Contains(slotId)) throw new DirectoryNotFoundException("The selected profile slot does not exist.");
 
             OfflineCommerceSave save = null;
-            string embedded = profile.Save.Player.CommerceStateJson;
+            string embedded = player.CommerceStateJson;
             if (!string.IsNullOrEmpty(embedded)) save = JsonUtility.FromJson<OfflineCommerceSave>(embedded);
             if (save == null)
             {
@@ -61,13 +77,7 @@ namespace Zjcs.Offline.Commerce
             if (save == null || save.Version != 1 || !OfflineCommerceState.IsValid(save.State))
                 throw new InvalidDataException("The commerce save is invalid or unsupported.");
 
-            var session = new OfflineCommerceSession(slots, slotId, save.State, profile);
-            // The main profile inventory is authoritative. Mirror it before the first commit
-            // so a legacy commerce snapshot can never add to or deduct from the profile.
-            session.State.Inventory = session.MainInventory();
-            if (!session.Reconcile(localNow))
-                throw new IOException("The commerce save could not be reconciled with the profile.");
-            return session;
+            return save.State;
         }
 
         public static IReadOnlyDictionary<int, long> ActivePeriodicProperties(

@@ -19,7 +19,8 @@
     "assets/reference/current-cooking-effect-data-source-manifest.json": "c9c03a0ee1621fd10787275ba1ca1f033c7fe4d84efe02b8a5c267c6c92e2e54",
     "assets/reference/cooking-detail-data-source-manifest.json": "8026ad6a363a0e9dc26ca5612f3ed99419f6733f48dfb16d84c08522f30c2799",
     "assets/reference/cooking-formula-sources-source-manifest.json": "2be951b70da96858148a9fe21ca54f018e32fd93faf330e2bacedb207bef449c",
-    "assets/reference/cooking-item-sources-source-manifest.json": "560c05be5e70c1a3a07cf3909e44866c128d73d74f00d61a0ae5be16727d4334"
+    "assets/reference/cooking-item-sources-source-manifest.json": "db7158128c0a9e6cd3b278c7388f29aae67dff073bb729be52832ab7a00100d7",
+    "assets/reference/nation-shop-source-rules-source-manifest.json": "4fd7e4febfc5fcd026c58f55239da2cf743bc022c60efb4e7bdce8966c3e1e55"
   },
   "methods": {
     "client-source/CookingPanel.cs": {
@@ -52,7 +53,7 @@
     }
   },
   "runtime_bindings": {
-    "scripts/prepare_cooking_view_services.py": "dc231b255353cc9f73c1ad4f3c5542a088d2bf7c7fcd9605c450efc2e3f1f6b0",
+    "scripts/prepare_cooking_view_services.py": "d14e3726ab8eddfe4e45771a6b2ac909c25a56e302b26ed193b77742cb5585d8",
     "scripts/test_cooking_ui_controls.ps1": "2e88761842280bab8ea4339a1ba1e825dee7d5470993e8385274c0a06b980001",
     "scripts/fixtures/cooking_ui_controls_validation.cs": "b5c758e42fa956e9074529172d97b0b75a9513b3e3f8e8c758d7f424bf6becf9",
     "scripts/fixtures/cooking_view_services_validation.cs": "3c5fa78b6b3ec13bd25a73ce69f9af54c66e46d23067214a7511b1e511f71e87",
@@ -80,15 +81,17 @@
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingFormulaWindows.cs.meta": "46ff1269606862dad5c9a237721e98811f3a33963d00729691a48552d5d50abe",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingItemDetailBindings.cs": "eebb22c2a8502700ef2cca5f8db63a90e94e993f5c980d2f078fe5822b3b2a87",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingItemDetailBindings.cs.meta": "c81e98ab81e70ff6f1c6c97ab689de5f71afc8a437b1d247b2b1f2b74ea0b4b5",
-    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingItemSources.cs": "50d88bf662ca803665fbb9163f94178f53fe7374e1a653ae4fbb87d1675158dc",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingItemSources.cs": "6f391e8d5ae87565439d05deba3b1df3910203b486e315a7babab46681d7e1e3",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingItemSources.cs.meta": "ac3e26879863cbc1b26c654d02365c5f3140c481e1589c8e41802fb3a4aae844",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingMerchantSources.cs": "9bc95541e117e337ff5d9207f6fb41e867b6bde52ae25524f0b80ce7b3a23583",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingMerchantSources.cs.meta": "5d968842e2bd3b3411a5e0b83c3c6985500b16d759d005e555dc6ed55342ffc5",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingPageView.cs": "0249fe775afcb9291b6ee7e61a3ee5d31d45c8f53bf17c2d199bd3aceca0470f",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingPageView.cs.meta": "a7cd2c824b87128ee1564950bdce4b102008e02b7a7db96b750c62fb17cca54c",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingPlayerView.cs": "05a572564eec0f286e2bc2c502b71dd144055469fd0f913f6bb82f41c52adbef",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingPlayerView.cs.meta": "5e9134fb348f2ba7084eb82fc52b1c35342a37fcfbbca66cc21a5273e91a521d",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingViewServices.cs": "3933cadf17348203b37ba5f2de20d8c35610972bc7d209acc1adc6904fea2c90",
     "unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingViewServices.cs.meta": "4d83691cb0e62287a09b8308c7c09a633f6c05a28a7227721de9b19be3863cf9",
-    "unity/Assets/Game/Runtime/Offline/CookingUI/Zjcs.Offline.CookingUI.asmdef": "ca744c0152630325d6396807f219a3a6f066f9a4239e178c3069020a3103f3c8",
+    "unity/Assets/Game/Runtime/Offline/CookingUI/Zjcs.Offline.CookingUI.asmdef": "13202b8c81c5dab575d8a43befaec70a16c3b16bd1d5bc26b47b656ab1c4de10",
     "unity/Assets/Game/Runtime/Offline/CookingUI/Zjcs.Offline.CookingUI.asmdef.meta": "6b3c9ce9355c8740ddde0df4260a7f20913f02d713750dd4b3724edc7afb0e00",
     "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineNativeInventoryView.cs": "5c3ab4fd07840df3ef58470acd24512cfad6baa577fe58fbed09aa369d48a6f8",
     "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineNativeInventoryView.cs.meta": "bc854d7824ca6d7b1930ddcc142943bf944c87104217a6afc898b5b3381b04db",

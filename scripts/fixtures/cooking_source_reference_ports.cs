@@ -1,8 +1,28 @@
 // Parser leaves for unchanged original source generators, backed by decoded inputs.
-public interface IItemSourceNationShopAgent { }
+public interface IItemSourceNationShopAgent { bool TryGetOrderedSources(int itemId, out IReadOnlyList<NationShopItemSourceData> sources); }
 public enum ConditionType { Always, Other }
 public class Condition { public ConditionType Type; }
-public class Player { }
+public class Player {
+    public HashSet<int> Accessible = new HashSet<int>();
+    public PlayerShops PlayerShop = new PlayerShops();
+    public bool IsMapAccessible(int id) => Accessible.Contains(id);
+}
+public static class Time { public static int frameCount; }
+public class PlayerShopGoodsDataWrap { public ShopGoodsInfo Info; public long Inventory; public int ShopId, GoodId; }
+public class PlayerShopRecord { public Dictionary<int,long> BuyCounts = new Dictionary<int,long>(); }
+public class PlayerShops {
+    public Dictionary<int,PlayerShopRecord> ShopRecordManager = new Dictionary<int,PlayerShopRecord>();
+    public Dictionary<(int shop,int item),PlayerShopGoodsDataWrap> Runtime = new Dictionary<(int,int),PlayerShopGoodsDataWrap>();
+    public bool TryGetItemShopGoodsDataByShopId(int shop,int item,bool inventoryLimit,out PlayerShopGoodsDataWrap result) {
+        if(Runtime.TryGetValue((shop,item),out result)&&(!inventoryLimit||result.Inventory>0))return true;
+        result=null;return false;
+    }
+}
+public class ItemSourceDataManager {
+    public static ItemSourceDataManager Instance = new ItemSourceDataManager();
+    public IItemSourceNationShopAgent Agent;
+    public bool TryGetAgent(ItemSourceType type,out IItemSourceNationShopAgent agent) { agent=Agent;return agent!=null; }
+}
 public class ItemSourceBlockData : ItemSourceData { public int BlockCondition; public ItemSourceBlockData(int id, ItemSourceType type, int condition) : base(id, type) { BlockCondition = condition; } }
 public class QuickBuyInfo { public int ItemId; }
 public class ItemSourceInfo { public int Id, BlockCondition; public ItemSourceType ItemSourceType; public string Param; }
@@ -12,7 +32,7 @@ public class TradingPostItemInfo { public int ClassId; public bool ShowItemSourc
 public class ItemMapLocationInfo { }
 public class ShopLevelGroupInfo { public int Id, Level, ShopId; }
 public class ShopInfo { public int Id; public List<int> FixedGoodsList; }
-public class ShopGoodsInfo { public int Id, ItemId; }
+public class ShopGoodsInfo { public int Id, ItemId; public long Inventory, TotalBuyCountLimit; }
 public class MapWorldInfo { public int ClassId, Order; public bool GmOnly; }
 public class WorldStageTagEntityInfo { public int MapClassId, Region, LoEntityId, EntityClassId; }
 public class EntityExtraDataComponentInfoIntData { public EntityExtraDataType Key; public int Value; }
@@ -36,7 +56,7 @@ public class ItemMapLocationInfoParser { public Dictionary<int, ItemMapLocationI
 public class ConditionInfoParser { public int GetCondition(int id) => id; }
 public class EcDataCenterParser { public Dictionary<int, Entity> Rows; public Entity GetCommonPrefab(int id) => Rows[id]; }
 public class WorldStageTagMapInfoParser { public List<WorldStageTagEntityInfo> Rows; public List<WorldStageTagEntityInfo> GetWorldStageTagEntityInfos(string key) => key == "国度商人" ? Rows : null; }
-public class Settings { public List<ItemType> NationShopItemSourceAttentionItemType; }
+public class Settings { public List<ItemType> NationShopItemSourceAttentionItemType; public int NationShopItemSourceMaxShowCount; }
 public class MapInfoManager { public static MapInfoManager Instance = new MapInfoManager(); public MapWorldInfo GetMapPartInfo(int id) => Parsers.Instance.MapWorldInfoParser.Get(id); }
 public class Parsers {
     public static Parsers Instance;
@@ -71,7 +91,7 @@ public class Parsers {
         var groups = data["Membership"].GroupBy(row => (int)row["EntityClassId"]).ToDictionary(group => group.Key, group => group.Select(row => (int)row["ShopLevelGroupId"]).Distinct().Single());
         EcDataCenterParser = new EcDataCenterParser { Rows = WorldStageTagMapInfoParser.Rows.Select(row => row.EntityClassId).Distinct().ToDictionary(id => id,
             id => new Entity { Extra = new EntityExtraDataComponent { Info = new EntityExtraDataComponentInfo { IntDataList = new List<EntityExtraDataComponentInfoIntData> { new EntityExtraDataComponentInfoIntData { Key = EntityExtraDataType.ShopLevelGroupId, Value = groups.TryGetValue(id, out var value) ? value : -1 } } } } }) };
-        GameSettings = new Settings { NationShopItemSourceAttentionItemType = t["game_settings"]["NationShopItemSourceAttentionItemType"].ToObject<List<ItemType>>() };
+        GameSettings = new Settings { NationShopItemSourceMaxShowCount=(int)t["game_settings"]["NationShopItemSourceMaxShowCount"], NationShopItemSourceAttentionItemType = t["game_settings"]["NationShopItemSourceAttentionItemType"].ToObject<List<ItemType>>() };
         Instance = this;
     }
 }

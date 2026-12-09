@@ -25,11 +25,12 @@ namespace Zjcs.Offline.CookingUI
         }
         private readonly Dictionary<OfflineItemSourceCatalog.Entry, Merchant> merchants = new Dictionary<OfflineItemSourceCatalog.Entry, Merchant>();
         public OfflineItemSourceCatalog Catalog { get; }
+        internal JObject Configuration { get; }
         public int MerchantMaxShowCount { get; }
         public OfflineCookingItemSources(string json)
         {
             Catalog = OfflineItemSourceCatalog.Parse(json);
-            var data = JObject.Parse(json);
+            var data = Configuration = JObject.Parse(json);
             MerchantMaxShowCount = (int)data["NationShopItemSourceMaxShowCount"];
             foreach (var item in data["Items"]) {
                 var entries = Catalog.GetSources((int)item["ItemId"]);

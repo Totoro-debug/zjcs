@@ -28,8 +28,11 @@ def prepare(work):
         pieces.append(text)
     pieces.append('public class CookingInfo { public int Id; public Condition Condition; '
                   + original_method(read('CookingInfo'), 'public bool CanMake()') + ' }')
-    pieces.append('public class NationShopItemSourceData : ItemSourceData { public int MapClass, LoEntityId, ShopLevelGroupId; '
-                  + original_method(read('NationShopItemSourceData'), 'public NationShopItemSourceData(') + ' }')
+    merchant = re.sub(r'(?m)^using [^\n]+\n', '', read('NationShopItemSourceData')).replace('namespace Common;', '')
+    pieces.append(merchant)
+    extensions = read('PlayerShopExt')
+    pieces.append('public static class PlayerShopExtensions {\n' + '\n'.join(original_method(extensions, signature) for signature in (
+        'public static long GetShopGoodsTotalBuyCount(', 'public static bool IsShopGoodsSoldOut(')) + '\n}')
     pieces.append((ROOT / 'scripts/fixtures/cooking_source_reference_ports.cs').read_text('utf-8-sig'))
     raw = ('\n'.join(pieces) + '\n}\n').encode()
     (work / 'OriginalCookingItemSources.cs').write_bytes(raw)

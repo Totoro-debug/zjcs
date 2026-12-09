@@ -147,12 +147,47 @@ def build(reference_work=None):
             ROOT / 'scripts/official_ec_codec.py', ROOT / 'scripts/official_map_codec.py',
             ROOT / 'scripts/prepare_cooking_source_reference.py', ROOT / 'scripts/test_cooking_item_sources.ps1',
             ROOT / 'scripts/fixtures/cooking_source_reference_ports.cs', ROOT / 'scripts/fixtures/cooking_item_sources_validation.cs',
+            ROOT / 'scripts/fixtures/cooking_merchant_sources_validation.cs',
+            ROOT / 'unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingMerchantSources.cs',
+            ROOT / 'unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceSession.cs',
+            ROOT / 'unity/Assets/Game/Runtime/Offline/Commerce/OfflineNationShopService.cs',
             ROOT / 'unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingItemSources.cs',
             ROOT / 'unity/Assets/Game/Runtime/Offline/CookingUI/OfflineCookingItemSources.cs.meta',
             ROOT / 'unity/Assets/Game/Runtime/Offline/CookingUI/Zjcs.Offline.CookingUI.asmdef',
             ROOT / 'unity/Assets/Game/Runtime/Offline/Progression/OfflineItemSourceCatalog.cs'):
             inputs[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
-        data = dict(Manifest=apk.version, Items=rows, Texts=texts, Regions=[],
+        group_ids = {source['ShopLevelGroupId'] for row in rows for source in row['Sources'] if 'ShopLevelGroupId' in source}
+        levels = [row for row in tables['shop_level_group'] if row['Id'] in group_ids]
+        shop_ids = {row['ShopId'] for row in levels}
+        shops = [row for row in tables['shop'] if row['Id'] in shop_ids]
+        goods_ids = {identity for row in shops for identity in row['FixedGoodsList'] or []}
+        goods = [row for row in tables['shop_goods'] if row['Id'] in goods_ids]
+        installed_path = ROOT / 'unity/Assets/Game/Resources/Commerce/nation-shops.json'
+        installed = json.loads(installed_path.read_bytes())
+        if installed['manifest'] != apk.version:
+            raise ValueError('Verify the installed nation-shop ledger source before binding current stock')
+        selected_goods = {row['Id']: row for row in goods}
+        for row in installed['goods']:
+            if row['id'] in selected_goods:
+                current = selected_goods[row['id']]
+                if (row['itemId'], row['inventory'], row['totalBuyLimit']) != (current['ItemId'], current['Inventory'], current['TotalBuyCountLimit']):
+                    raise ValueError('The installed nation-shop ledger goods identity differs from the current source')
+        inputs[installed_path.relative_to(ROOT).as_posix()] = sha(installed_path.read_bytes())
+        assigned = {}
+        for shop in shops:
+            for good in shop['FixedGoodsList'] or []:
+                if good in assigned and assigned[good] != shop['Id']:
+                    raise ValueError('The saved nation-shop goods key requires a shop-specific ledger binding')
+                assigned[good] = shop['Id']
+        merchant_maps = {source['MapClassId'] for row in rows for source in row['Sources'] if 'MapClassId' in source}
+        map_sources = dict(Manifest=apk.version, Maps=[row for row in task['worldMaps'] if row['ClassId'] in merchant_maps],
+            MapOrders=[dict(ClassId=row['ClassId'], Order=row['Order']) for row in task['worldMaps']],
+            Regions=[row for row in task['worldRegions'] if row['ClassId'] in merchant_maps],
+            VerifiedItemIds=[], Locations=[], Rewards=[], Items=[], Packages=[])
+        data = dict(Manifest=apk.version, Items=rows, Texts=texts, Regions=[], MerchantMapSources=map_sources,
+            MerchantLevels=[dict(Id=row['Id'], Level=row['Level'], ShopId=row['ShopId']) for row in levels],
+            MerchantShops=[dict(Id=row['Id'], FixedGoodsList=row['FixedGoodsList']) for row in shops],
+            MerchantGoods=[{key: row[key] for key in ('Id', 'ItemId', 'Inventory', 'TotalBuyCountLimit')} for row in goods],
             NationShopItemSourceMaxShowCount=tables['game_settings']['NationShopItemSourceMaxShowCount'])
         if reference_work is not None:
             work = reference_work.resolve()
