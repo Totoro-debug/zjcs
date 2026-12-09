@@ -18,6 +18,8 @@
 
 卡片、详情属性条目组、通话回放条目及星神卡片组按[当前完整原生内容](../../../assets/reference/current-partner-secondary-prefabs-source-manifest.json)维护；字段与实际引用目标一致时沿用已有载荷和加载身份，配套素材与规则分别核对。
 
+完整详情窗口中已安装的赠礼图标沿[当前完整字段对应](../../../assets/reference/current-reindexed-recovered-prefabs-source-manifest.json)维护，保留原载荷、字段和资源身份。
+
 星神的[既有加载目录](../../../assets/reference/current-partner-star-god-catalog-source-manifest.json)按当前伙伴与地区配置、官方文案及图片来源维护，保留原角色选择、引用字段和加载身份。
 
 伙伴主窗口使用[当前原生层级](../../../assets/reference/current-partner-panel-prefab-source-manifest.json)，移除官方已取消的泛光组并保留其余绑定；名册、空通话页和星神页切换、关闭重开、受限页签回退及红点显示已经实际验证。角色预览与通话播放分别核对。
