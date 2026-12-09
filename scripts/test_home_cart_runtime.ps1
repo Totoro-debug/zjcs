@@ -14,7 +14,8 @@ if ($IncomeDetails -and -not $DetailsFromSave) { throw 'Income details require a
 if ($IncomeSources -and (-not $DetailsFromSave -or $IncomeDetails)) { throw 'Income sources require an isolated validation save and their own verification scope.' }
 $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 . (Join-Path $PSScriptRoot 'validation_workspace.ps1')
-. (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
+. (Join-Path $PSScriptRoot 'unity_isolated_desktop.ps1')
+. (Join-Path $PSScriptRoot 'assert_unity_shader_log.ps1')
 . (Join-Path $PSScriptRoot 'windows_player_snapshot.ps1')
 $work = New-ZjcsValidationWorkspace -Name 'cart-runtime'
 if ($DetailsFromSave) {
@@ -67,28 +68,6 @@ if ($memory.FreePhysicalMemory -lt 4MB -or $memory.FreeVirtualMemory -lt 8MB) {
 $names = @('ZJCS_CART_PROJECT','ZJCS_VALIDATION_DIR','ZJCS_REPOSITORY_ROOT','ZJCS_BATTLE_INPUT_AUTOMATION','ZJCS_CART_PROBE_SAVE_ROOT','ZJCS_HOME_CART_TIMEOUT_SECONDS','ZJCS_HOME_INCOME_DETAIL_ONLY','ZJCS_HOME_INCOME_SOURCES_ONLY')
 $previous = @{}
 foreach ($name in $names) { $previous[$name] = [Environment]::GetEnvironmentVariable($name) }
-function Wait-CartValidationProcess($Process, [string]$Log, [string]$CompletionPath) {
-    $timer = [Diagnostics.Stopwatch]::StartNew()
-    $completionTimer = $null
-    while (-not $Process.WaitForExit(10000)) {
-        if ((Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory -lt 2MB) {
-            Stop-Process -Id $Process.Id
-            throw "Cart validation stopped to preserve host memory: $Log"
-        }
-        if (-not $completionTimer -and $CompletionPath -and (Test-Path -LiteralPath $CompletionPath)) {
-            $completionTimer = [Diagnostics.Stopwatch]::StartNew()
-        }
-        # A completed run still must exit successfully; allow bounded editor cleanup.
-        $timedOut = $timer.Elapsed.TotalMinutes -gt $TimeoutMinutes -and
-            (-not $completionTimer -or $completionTimer.Elapsed.TotalSeconds -gt 120)
-        if ($timedOut -or ((Test-Path -LiteralPath $Log) -and
-            (Select-String -LiteralPath $Log -Pattern 'error CS\d+|Scripts have compiler errors' -Quiet))) {
-            Stop-Process -Id $Process.Id
-            throw "Cart validation stopped after timeout or compiler failure: $Log"
-        }
-    }
-    $Process.Refresh()
-}
 try {
     $env:ZJCS_CART_PROJECT = $project
     $env:ZJCS_VALIDATION_DIR = $work
@@ -100,14 +79,14 @@ try {
     $env:ZJCS_HOME_CART_TIMEOUT_SECONDS = [string]($TimeoutMinutes * 60)
     if ($PSCmdlet.ParameterSetName -eq 'Editor') {
         $importLog = Join-Path $work 'import.log'
-        $process = Start-UnityOnInternalDisplay -Editor $executable -ArgumentList @(
+        $launch = Start-UnityOnIsolatedDesktop -Workspace $work -Editor $executable -ArgumentList @(
             '-batchmode','-nographics','-quit','-muteAudio','-job-worker-count','2','-gc-helper-count','2',
             '-projectPath',('"'+$project+'"'),'-executeMethod','HomeCartRuntimeValidation.Import',
             '-logFile',('"'+$importLog+'"'))
-        $process.PriorityClass = 'BelowNormal'
-        Write-Output "Cart import PID=$($process.Id): $work"
-        Wait-CartValidationProcess $process $importLog
-        if ($process.ExitCode -ne 0 -or -not (Select-String -LiteralPath $importLog -SimpleMatch 'HOME_CART_IMPORT_PASSED' -Quiet)) {
+        Write-Output "Cart import worker PID=$($launch.WorkerId): $work"
+        $state = Wait-UnityOnIsolatedDesktop $launch $importLog $TimeoutMinutes
+        Assert-UnityShaderLog -Path $importLog
+        if ($state.ExitCode -ne 0 -or -not (Select-String -LiteralPath $importLog -SimpleMatch 'HOME_CART_IMPORT_PASSED' -Quiet)) {
             throw "Cart import failed: $importLog"
         }
     }
@@ -119,14 +98,14 @@ try {
         $arguments += @('-screen-fullscreen','0','-screen-width','675','-screen-height','1463',
             '--zjcs-validate-home-cart',('"'+$work+'"'))
     }
-    $process = Start-UnityOnInternalDisplay -Editor $executable -ArgumentList $arguments
-    $process.PriorityClass = 'BelowNormal'
-    Write-Output "Cart $($PSCmdlet.ParameterSetName) PID=$($process.Id): $work"
+    $launch = Start-UnityOnIsolatedDesktop -Workspace $work -Editor $executable -ArgumentList $arguments
+    Write-Output "Cart $($PSCmdlet.ParameterSetName) worker PID=$($launch.WorkerId): $work"
     $resultPath = Join-Path $work 'cart-result.json'
-    Wait-CartValidationProcess $process $log $resultPath
+    $state = Wait-UnityOnIsolatedDesktop $launch $log $TimeoutMinutes
+    Assert-UnityShaderLog -Path $log
     if (-not (Test-Path -LiteralPath $resultPath)) { throw "Cart verification produced no result: $log" }
     $result = Get-Content -LiteralPath $resultPath -Raw | ConvertFrom-Json
-    if ($process.ExitCode -ne 0 -or -not $result.passed) { throw "Cart verification failed: $($result.error) ($work)" }
+    if ($state.ExitCode -ne 0 -or -not $result.passed) { throw "Cart verification failed: $($result.error) ($work)" }
     $frames = @(
         '00-cart-ready.png',
         '01-cart-4206-normal.png',

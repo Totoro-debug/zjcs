@@ -7,7 +7,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'validation_workspace.ps1')
-. (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
+. (Join-Path $PSScriptRoot 'unity_isolated_desktop.ps1')
+. (Join-Path $PSScriptRoot 'assert_unity_shader_log.ps1')
 . (Join-Path $PSScriptRoot 'windows_player_snapshot.ps1')
 $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $workspacePath = (Get-Item -LiteralPath $Workspace).FullName.TrimEnd('\','/')
@@ -36,25 +37,11 @@ $memory = Get-CimInstance Win32_OperatingSystem
 if ($memory.FreePhysicalMemory -lt 4MB -or $memory.FreeVirtualMemory -lt 8MB) {
     throw 'Not enough available memory to start Unity verification.'
 }
-$run = Join-Path $workspacePath ('bed-' + $PSCmdlet.ParameterSetName + '-' + [guid]::NewGuid().ToString('N'))
-New-Item -ItemType Directory -Path $run | Out-Null
-@{format=1;repository=$repository;ownerPid=$PID} | ConvertTo-Json |
-    Set-Content -LiteralPath (Join-Path $run '.zjcs-validation.json') -Encoding utf8
+$run = New-ZjcsValidationWorkspace -Name 'bed-output-flow'
 $log = Join-Path $run 'runtime.log'
 $names = @('ZJCS_VALIDATION_DIR','ZJCS_REPOSITORY_ROOT','ZJCS_BATTLE_INPUT_AUTOMATION')
 $previous = @{}
 foreach ($name in $names) { $previous[$name] = [Environment]::GetEnvironmentVariable($name) }
-function Wait-HomeVerificationProcess($OwnedProcess, [string]$OwnedLog, [string]$Stage) {
-    $timer = [Diagnostics.Stopwatch]::StartNew()
-    while (-not $OwnedProcess.WaitForExit(30000)) {
-        if ($timer.Elapsed.TotalMinutes -gt $TimeoutMinutes -or ((Test-Path -LiteralPath $OwnedLog) -and
-            (Select-String -LiteralPath $OwnedLog -Pattern 'error CS\d+|Assembly with name .+ already exists|Scripts have compiler errors'))) {
-            Stop-Process -Id $OwnedProcess.Id
-            throw "$Stage stopped after timeout or compile failure: $OwnedLog"
-        }
-    }
-    $OwnedProcess.Refresh()
-}
 try {
     $env:ZJCS_VALIDATION_DIR = $run
     $env:ZJCS_REPOSITORY_ROOT = $repository
@@ -65,11 +52,11 @@ try {
         $importArguments = @('-batchmode','-nographics','-quit','-muteAudio','-job-worker-count','2','-gc-helper-count','2',
             '-projectPath',('"'+$projectPath+'"'),'-logFile',('"'+$importLog+'"'),
             '-executeMethod','Zjcs.Editor.HomeOutputDetailValidation.Validate')
-        $importProcess = Start-UnityOnInternalDisplay -Editor $executable -ArgumentList $importArguments
-        $importProcess.PriorityClass = 'BelowNormal'
-        Write-Output "Bed import PID=$($importProcess.Id): $run"
-        Wait-HomeVerificationProcess $importProcess $importLog 'Bed import'
-        if ($importProcess.ExitCode -ne 0 -or -not (Select-String -LiteralPath $importLog -SimpleMatch 'HOME_OUTPUT_DETAIL_IMPORT_PASSED')) {
+        $importLaunch = Start-UnityOnIsolatedDesktop -Workspace $run -Editor $executable -ArgumentList $importArguments
+        Write-Output "Bed import worker PID=$($importLaunch.WorkerId): $run"
+        $importState = Wait-UnityOnIsolatedDesktop $importLaunch $importLog $TimeoutMinutes
+        Assert-UnityShaderLog -Path $importLog
+        if ($importState.ExitCode -ne 0 -or -not (Select-String -LiteralPath $importLog -SimpleMatch 'HOME_OUTPUT_DETAIL_IMPORT_PASSED')) {
             throw "Bed import or native reference validation failed: $importLog"
         }
     }
@@ -80,14 +67,14 @@ try {
     } else {
         $arguments += @('-screen-fullscreen','0','-screen-width','675','-screen-height','1463')
     }
-    $process = Start-UnityOnInternalDisplay -Editor $executable -ArgumentList $arguments
-    $process.PriorityClass = 'BelowNormal'
-    Write-Output "Bed flow PID=$($process.Id): $run"
-    Wait-HomeVerificationProcess $process $log 'Bed verification'
+    $launch = Start-UnityOnIsolatedDesktop -Workspace $run -Editor $executable -ArgumentList $arguments
+    Write-Output "Bed flow worker PID=$($launch.WorkerId): $run"
+    $runtimeState = Wait-UnityOnIsolatedDesktop $launch $log $TimeoutMinutes
+    Assert-UnityShaderLog -Path $log
     $resultPath = Join-Path $run 'output-detail-result.json'
     if (-not (Test-Path -LiteralPath $resultPath)) { throw "Bed verification produced no result: $log" }
     $result = Get-Content -LiteralPath $resultPath -Raw | ConvertFrom-Json
-    if ($process.ExitCode -ne 0 -or -not $result.passed) { throw "Bed verification failed: $($result.error) ($run)" }
+    if ($runtimeState.ExitCode -ne 0 -or -not $result.passed) { throw "Bed verification failed: $($result.error) ($run)" }
     foreach ($frame in @('bed-collected','bed-free-progress','bed-free-complete','bed-item-selection','bed-item-progress',
         'bed-activity-income','bed-activity-collected','bed-capacity-active','bed-capacity-expired')) {
         if (-not (Test-Path -LiteralPath (Join-Path $run ($frame+'.png')))) { throw "Missing rendered bed frame: $frame" }
