@@ -134,6 +134,9 @@ class InstalledOutputs:
             assert b'TextureImporter:' in meta, name
             if ref['fileID'] == 21300000:
                 assert re.search(rb'(?m)^  spriteMode: 1\r?$', meta), name
+        elif name.endswith('.wav'):
+            assert ref['fileID'] == 8300000 and b'AudioImporter:' in meta, name
+            assert raw[:4] == b'RIFF' and raw[8:12] == b'WAVE', name
         else:
             expected = 4800000 if name.endswith('.shader') else 4900000 if name.endswith(('.txt', '.bytes', '.json', '.xml')) else None
             assert ref['fileID'] == expected, name

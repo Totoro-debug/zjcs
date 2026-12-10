@@ -598,3 +598,5 @@
 [既有地图路障原生预制体](npc-assistance/current-roadblock-native-prefabs-source-manifest.json)逐对象核对当前完整层级载荷、严格字段和实际 CAB／对象编号；仅外部引用表重排时比较解析后的真实目标。现有投影按历史生成摘要核验，外部素材使用各自完整当前输出凭据，运行与精灵加载适配代码独立维护。保持八个既有预制体的载荷、GUID 和局部编号，不转换额外资源，同格式直接沿用。
 
 [既有路障弹窗图标](npc-assistance/current-roadblock-dialog-icons-source-manifest.json)沿实际历史包与当前来源比较完整严格层级字段及真实引用；对引用表重排保留原投影。精灵使用当前完整输出凭据，并核对 PNG 单精灵导入身份；保留五个已有图标、局部编号和 GUID，不扩展界面资源，同格式直接沿用。
+
+[既有路障显示目录](npc-assistance/current-roadblock-display-catalog-source-manifest.json)沿完整当前输出凭据核对五组显示与图标、背景及激活音效，区域标签和背景映射以当前原生配置表为准；背景同时对应实际当前 Sprite。目录中的历史版本字符串为现有运行入口兼容标签，实际资源输入另记当前来源；保留载荷、引用顺序与 GUID，不扩大范围，同格式直接沿用。
