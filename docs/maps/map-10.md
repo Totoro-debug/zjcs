@@ -227,7 +227,7 @@ NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/of
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="FirstBattle",Status=2))；条件链：#14 PlayerOnMapCondition(MapClassId=10,RegionId=0,mAllowMetSplashHiding=0) → #26 AllNoTipWinClosedCondition() → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。完整原图已通过首次进入、对话、地图引导点击、实际战斗结算、返回对话与冷启动恢复。
 - 实现要点：原顺序 Order=6；不可跳过；允许战斗中运行；禁止队友运行。 重点节点：`SetStoryStateNode`、`WaitAllNoTipWindowClosedNode`、`WaitEnterGameNode`、`WaitGameResultNode`。
 
 #### DragCameraGuide
