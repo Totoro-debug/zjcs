@@ -1,0 +1,327 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/battle-animation/wwise-windows-integration-source-manifest.json": "0f19ae27272db27a3e589756156a2c23f1d43f3133f032d7a1dfa37399832f7c",
+    "assets/reference/battle-animation/current-wwise-windows-sdk-source-manifest.json": "ac2cb67c7d2fb795df3fae41f08f342b498429027dfa68d0e8d6354814343ffe",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/official-code/aot-metadata/source-manifest.json": "0f960d37b49c37022d3220c6d156e513bf428d899cb74336206902f77c375056",
+    ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
+    ".tools/source-packages/current/official-code/aot-metadata/DummyDll/AK.Wwise.Unity.API.dll": "344029c4da41e1f7194ca68d5df698aaa17f870bf856be860e7de5a3059b8d0b",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/AK.Wwise.Unity.API.dll": "344029c4da41e1f7194ca68d5df698aaa17f870bf856be860e7de5a3059b8d0b",
+    "assets/reference/battle-animation/windows-sound-runtime-source-manifest.json": "3e20347386edfc84173aa9ebb34acacb374fb004493b7d32935b255e51877cb1",
+    "unity/Assets/Official/Combat/NativeSound/Resources/Combat/Wwise/AkWwiseInitializationSettings.asset": "d071c07db809d571f93465137c5740261afa71b31ed347b1036e7e38b25193a6",
+    "unity/Assets/Official/Combat/NativeSound/Resources/Combat/Wwise/AkWwiseInitializationSettings.asset.meta": "6bef0386dfe9da9e8d2aaaa06f97a36a218737a376a25595cd2512aaed84d495",
+    "unity/Assets/Official/Combat/NativeSound/Resources/Combat/Wwise/Windows.asset": "50132d208ae56da15217ec757eda711ec709f0f6a0efaaf8960925a2cbd350c7",
+    "unity/Assets/Official/Combat/NativeSound/Resources/Combat/Wwise/Windows.asset.meta": "9a6905362bd2709bcae1085f5467b4a2f79ae83b3b21080970deb9868a4bafec",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/wwise/UnityIntegration-2022.1.18.8567.3199/Wwise/API/Runtime/Handwritten/Common/AkWwiseInitializationSettings.cs": "9e95f494bbd67c941214ecff1625e86d9520a716b2ccf404575ec2ada6f1eb21",
+    "unity/Assets/Game/Runtime/Official/Wwise/API/Runtime/Handwritten/Common/AkWwiseInitializationSettings.cs": "9e95f494bbd67c941214ecff1625e86d9520a716b2ccf404575ec2ada6f1eb21",
+    "unity/Assets/Game/Runtime/Official/Wwise/API/Runtime/Handwritten/Common/AkWwiseInitializationSettings.cs.meta": "9801042edc42dbfbf5553c37e34187223143ca56387dad64fca9ce7fac3b2ea0",
+    ".tools/wwise/UnityIntegration-2022.1.18.8567.3199/Wwise/API/Runtime/Handwritten/Windows/AkWindowsSettings.cs": "d3480b44d5c9d4e14042c7ccbee0acfa3c082565fc6d31a43c3291403c724334",
+    "unity/Assets/Game/Runtime/Official/Wwise/API/Runtime/Handwritten/Windows/AkWindowsSettings.cs": "d3480b44d5c9d4e14042c7ccbee0acfa3c082565fc6d31a43c3291403c724334",
+    "unity/Assets/Game/Runtime/Official/Wwise/API/Runtime/Handwritten/Windows/AkWindowsSettings.cs.meta": "885eba29ce0efd5038cad1abaa42d962fee254a36ba642d2e48649c9c34f3a0c",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/bind_current_wwise_windows_settings.py": "4092539659b764036a1dde970dd697a9403a35f3715aec368735d7f81281847d",
+    "scripts/current_installed_output_proofs.py": "5f08e7d0454604775eb193f8818723aacc5373b08559754b611b9e711695de42",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/NativeSound/Resources/Combat/Wwise/AkWwiseInitializationSettings.asset",
+      "sha256": "d071c07db809d571f93465137c5740261afa71b31ed347b1036e7e38b25193a6",
+      "previous_sha256": "d071c07db809d571f93465137c5740261afa71b31ed347b1036e7e38b25193a6",
+      "meta_sha256": "6bef0386dfe9da9e8d2aaaa06f97a36a218737a376a25595cd2512aaed84d495",
+      "historical_receipt": "assets/reference/battle-animation/windows-sound-runtime-source-manifest.json",
+      "source": {
+        "bundle": "launch_assets_launch_prefabs_wwiseglobal.bundle",
+        "bundle_hash": "444a177697cf22799be7e2bf3703f6e3",
+        "path_id": "-6296834929523972407",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/Launch/444a177697cf22799be7e2bf3703f6e3.bundle",
+        "raw_size": 3165,
+        "raw_sha256": "2524caae1ad9251415842404168ace9400ade18d5e0dcbd48fb01ec781125804",
+        "package": "Launch"
+      },
+      "object_sha256": "804726cb0046ba6ef926adb3afcc9445728b394010533b66a3e62f09949e518a",
+      "complete_native_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -5298527284980272401
+        },
+        "m_Name": "AkWwiseInitializationSettings",
+        "PlatformSettingsNameList": [
+          "Android",
+          "iOS",
+          "Mac",
+          "OpenHarmony",
+          "Windows"
+        ],
+        "PlatformSettingsList": [
+          {
+            "m_FileID": 0,
+            "m_PathID": -4718619299545475948
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": -564172379267443694
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": -6872684802003981279
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 4361330856781022894
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": -604313366327233990
+          }
+        ],
+        "InvalidReferencePlatforms": [],
+        "UserSettings": {
+          "m_BasePath": "Audio\\GeneratedSoundBanks",
+          "m_StartupLanguage": "English(US)",
+          "m_EngineLogging": 1,
+          "m_DefaultScalingFactor": 1.0,
+          "m_MaximumNumberOfPositioningPaths": 255,
+          "m_CommandQueueSize": 262144,
+          "m_SamplesPerFrame": 1024,
+          "m_MainOutputSettings": {
+            "m_AudioDeviceShareset": "",
+            "m_DeviceID": 0,
+            "m_PanningRule": 0,
+            "m_ChannelConfig": {
+              "m_ChannelConfigType": 0,
+              "m_ChannelMask": 0,
+              "m_NumberOfChannels": 0
+            }
+          },
+          "m_StreamingLookAheadRatio": 1.0,
+          "m_SampleRate": 48000,
+          "m_NumberOfRefillsInVoice": 4,
+          "m_SpatialAudioSettings": {
+            "m_MaxSoundPropagationDepth": 8,
+            "m_MovementThreshold": 0.10000000149011612,
+            "m_NumberOfPrimaryRays": 100,
+            "m_MaxReflectionOrder": 1,
+            "m_MaxDiffractionOrder": 4,
+            "m_DiffractionOnReflectionsOrder": 2,
+            "m_MaxPathLength": 10000.0,
+            "m_CPULimitPercentage": 0.0,
+            "m_EnableDiffractionOnReflections": 1,
+            "m_EnableGeometricDiffractionAndTransmission": 1,
+            "m_CalcEmitterVirtualPosition": 1,
+            "m_LoadBalancingSpread": 1
+          }
+        },
+        "AdvancedSettings": {
+          "m_IOMemorySize": 2097152,
+          "m_TargetAutoStreamBufferLengthMs": 380.0,
+          "m_UseStreamCache": 0,
+          "m_MaximumPinnedBytesInCache": 4294967295,
+          "m_EnableGameSyncPreparation": 0,
+          "m_ContinuousPlaybackLookAhead": 1,
+          "m_MonitorQueuePoolSize": 1048576,
+          "m_MaximumHardwareTimeoutMs": 1000,
+          "m_DebugOutOfRangeCheckEnabled": 0,
+          "m_DebugOutOfRangeLimit": 16.0,
+          "m_SuspendAudioDuringFocusLoss": 1,
+          "m_RenderDuringFocusLoss": 0,
+          "m_SoundBankPersistentDataPath": "",
+          "m_UseAsyncOpen": 0,
+          "m_MemoryAllocationSizeLimit": 0,
+          "m_MemoryDebugLevel": 0,
+          "m_MemorySpanCount": 2
+        },
+        "CommsSettings": {
+          "m_PoolSize": 262144,
+          "m_DiscoveryBroadcastPort": 24024,
+          "m_CommandPort": 0,
+          "m_NotificationPort": 0,
+          "m_InitializeSystemComms": 1,
+          "m_NetworkName": "",
+          "m_commSystem": 0
+        }
+      },
+      "native_type": "AkWwiseInitializationSettings",
+      "preserved_windows_only_projection": true,
+      "runtime_script": {
+        "path": "unity/Assets/Game/Runtime/Official/Wwise/API/Runtime/Handwritten/Common/AkWwiseInitializationSettings.cs",
+        "sha256": "9e95f494bbd67c941214ecff1625e86d9520a716b2ccf404575ec2ada6f1eb21",
+        "sdk_input": ".tools/wwise/UnityIntegration-2022.1.18.8567.3199/Wwise/API/Runtime/Handwritten/Common/AkWwiseInitializationSettings.cs"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/NativeSound/Resources/Combat/Wwise/Windows.asset",
+      "sha256": "50132d208ae56da15217ec757eda711ec709f0f6a0efaaf8960925a2cbd350c7",
+      "previous_sha256": "50132d208ae56da15217ec757eda711ec709f0f6a0efaaf8960925a2cbd350c7",
+      "meta_sha256": "9a6905362bd2709bcae1085f5467b4a2f79ae83b3b21080970deb9868a4bafec",
+      "historical_receipt": "assets/reference/battle-animation/windows-sound-runtime-source-manifest.json",
+      "source": {
+        "bundle": "launch_assets_launch_prefabs_wwiseglobal.bundle",
+        "bundle_hash": "444a177697cf22799be7e2bf3703f6e3",
+        "path_id": "-604313366327233990",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/Launch/444a177697cf22799be7e2bf3703f6e3.bundle",
+        "raw_size": 3165,
+        "raw_sha256": "2524caae1ad9251415842404168ace9400ade18d5e0dcbd48fb01ec781125804",
+        "package": "Launch"
+      },
+      "object_sha256": "758fe90e0d9f1e2426d3602e1b11fe32e199ac0f172d2419d4928b61152b0f50",
+      "complete_native_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 2276986309282656048
+        },
+        "m_Name": "Windows",
+        "IgnorePropertyNameList": [],
+        "GlobalPropertyNameList": [
+          "UserSettings.m_BasePath",
+          "UserSettings.m_StartupLanguage",
+          "UserSettings.m_EngineLogging",
+          "UserSettings.m_MaximumNumberOfPositioningPaths",
+          "UserSettings.m_MemoryCutoffThreshold",
+          "UserSettings.m_CommandQueueSize",
+          "UserSettings.m_SamplesPerFrame",
+          "UserSettings.m_MainOutputSettings.m_AudioDeviceShareset",
+          "UserSettings.m_MainOutputSettings.m_DeviceID",
+          "UserSettings.m_MainOutputSettings.m_PanningRule",
+          "UserSettings.m_MainOutputSettings.m_ChannelConfig.m_ChannelConfigType",
+          "UserSettings.m_MainOutputSettings.m_ChannelConfig.m_ChannelMask",
+          "UserSettings.m_MainOutputSettings.m_ChannelConfig.m_NumberOfChannels",
+          "UserSettings.m_StreamingLookAheadRatio",
+          "UserSettings.m_SampleRate",
+          "UserSettings.m_NumberOfRefillsInVoice",
+          "UserSettings.m_SpatialAudioSettings.m_MaxSoundPropagationDepth",
+          "UserSettings.m_SpatialAudioSettings.m_MovementThreshold",
+          "UserSettings.m_SpatialAudioSettings.m_NumberOfPrimaryRays",
+          "UserSettings.m_SpatialAudioSettings.m_MaxReflectionOrder",
+          "UserSettings.m_SpatialAudioSettings.m_MaxPathLength",
+          "UserSettings.m_SpatialAudioSettings.m_CPULimitPercentage",
+          "UserSettings.m_SpatialAudioSettings.m_EnableDiffractionOnReflections",
+          "UserSettings.m_SpatialAudioSettings.m_EnableGeometricDiffractionAndTransmission",
+          "UserSettings.m_SpatialAudioSettings.m_CalcEmitterVirtualPosition",
+          "UserSettings.m_SpatialAudioSettings.m_UseObstruction",
+          "UserSettings.m_SpatialAudioSettings.m_UseOcclusion",
+          "CommsSettings.m_PoolSize",
+          "CommsSettings.m_DiscoveryBroadcastPort",
+          "CommsSettings.m_CommandPort",
+          "CommsSettings.m_NotificationPort",
+          "CommsSettings.m_InitializeSystemComms",
+          "CommsSettings.m_NetworkName",
+          "AdvancedSettings.m_IOMemorySize",
+          "AdvancedSettings.m_TargetAutoStreamBufferLengthMs",
+          "AdvancedSettings.m_UseStreamCache",
+          "AdvancedSettings.m_MaximumPinnedBytesInCache",
+          "AdvancedSettings.m_EnableGameSyncPreparation",
+          "AdvancedSettings.m_ContinuousPlaybackLookAhead",
+          "AdvancedSettings.m_MonitorQueuePoolSize",
+          "AdvancedSettings.m_MaximumHardwareTimeoutMs",
+          "AdvancedSettings.m_SpatialAudioSettings.m_DiffractionShadowAttenuationFactor",
+          "AdvancedSettings.m_SpatialAudioSettings.m_DiffractionShadowDegrees",
+          "AdvancedSettings.m_RenderDuringFocusLoss",
+          "AdvancedSettings.m_UseAsyncOpen",
+          "AdvancedSettings.m_SoundBankPersistentDataPath",
+          "AdvancedSettings.m_DebugOutOfRangeCheckEnabled",
+          "AdvancedSettings.m_DebugOutOfRangeLimit",
+          "AdvancedSettings.m_MemoryAllocationSizeLimit",
+          "AdvancedSettings.m_MemoryDebugLevel"
+        ],
+        "UserSettings": {
+          "m_BasePath": "Audio\\GeneratedSoundBanks",
+          "m_StartupLanguage": "English(US)",
+          "m_EngineLogging": 1,
+          "m_DefaultScalingFactor": 1.0,
+          "m_MaximumNumberOfPositioningPaths": 255,
+          "m_CommandQueueSize": 262144,
+          "m_SamplesPerFrame": 1024,
+          "m_MainOutputSettings": {
+            "m_AudioDeviceShareset": "",
+            "m_DeviceID": 0,
+            "m_PanningRule": 0,
+            "m_ChannelConfig": {
+              "m_ChannelConfigType": 0,
+              "m_ChannelMask": 0,
+              "m_NumberOfChannels": 0
+            }
+          },
+          "m_StreamingLookAheadRatio": 1.0,
+          "m_SampleRate": 48000,
+          "m_NumberOfRefillsInVoice": 4,
+          "m_SpatialAudioSettings": {
+            "m_MaxSoundPropagationDepth": 8,
+            "m_MovementThreshold": 0.10000000149011612,
+            "m_NumberOfPrimaryRays": 100,
+            "m_MaxReflectionOrder": 1,
+            "m_MaxDiffractionOrder": 4,
+            "m_DiffractionOnReflectionsOrder": 2,
+            "m_MaxPathLength": 10000.0,
+            "m_CPULimitPercentage": 0.0,
+            "m_EnableDiffractionOnReflections": 1,
+            "m_EnableGeometricDiffractionAndTransmission": 1,
+            "m_CalcEmitterVirtualPosition": 1,
+            "m_LoadBalancingSpread": 1
+          }
+        },
+        "AdvancedSettings": {
+          "m_IOMemorySize": 2097152,
+          "m_TargetAutoStreamBufferLengthMs": 380.0,
+          "m_UseStreamCache": 0,
+          "m_MaximumPinnedBytesInCache": 4294967295,
+          "m_EnableGameSyncPreparation": 0,
+          "m_ContinuousPlaybackLookAhead": 1,
+          "m_MonitorQueuePoolSize": 1048576,
+          "m_MaximumHardwareTimeoutMs": 1000,
+          "m_DebugOutOfRangeCheckEnabled": 0,
+          "m_DebugOutOfRangeLimit": 16.0,
+          "m_SuspendAudioDuringFocusLoss": 1,
+          "m_RenderDuringFocusLoss": 0,
+          "m_SoundBankPersistentDataPath": "",
+          "m_UseAsyncOpen": 0,
+          "m_MemoryAllocationSizeLimit": 0,
+          "m_MemoryDebugLevel": 0,
+          "m_MemorySpanCount": 2,
+          "MaxSystemAudioObjects": 128
+        },
+        "CommsSettings": {
+          "m_PoolSize": 262144,
+          "m_DiscoveryBroadcastPort": 24024,
+          "m_CommandPort": 0,
+          "m_NotificationPort": 0,
+          "m_InitializeSystemComms": 1,
+          "m_NetworkName": "",
+          "m_commSystem": 0
+        }
+      },
+      "native_type": "AkWindowsSettings",
+      "preserved_windows_only_projection": false,
+      "runtime_script": {
+        "path": "unity/Assets/Game/Runtime/Official/Wwise/API/Runtime/Handwritten/Windows/AkWindowsSettings.cs",
+        "sha256": "d3480b44d5c9d4e14042c7ccbee0acfa3c082565fc6d31a43c3291403c724334",
+        "sdk_input": ".tools/wwise/UnityIntegration-2022.1.18.8567.3199/Wwise/API/Runtime/Handwritten/Windows/AkWindowsSettings.cs"
+      }
+    }
+  ],
+  "sdk_version": "2022.1.18.8567",
+  "format_changed": false,
+  "operation": "Bind only the installed global and Windows Wwise settings. Read the fixed current Launch WwiseGlobal bundle and decode every field with APK-metadata-authenticated AOT type descriptors; those descriptors are serialization inputs only. Resolve its actual Windows platform pointer. Compare all settings, nested arrays, names and float32 values with the existing projection, preserving the Windows-only platform list and existing SDK script GUIDs. Empty YAML scalars represent native empty strings. Retain identical bytes, importer metadata, user/advanced/comms defaults and publisher SDK scripts. No extra platform assets, conversion or same-format runtime validation; runtime routing and saved user volume settings remain separate."
+}

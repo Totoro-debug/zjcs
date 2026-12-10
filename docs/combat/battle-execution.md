@@ -194,3 +194,5 @@
 既有技能内嵌 3205 Mecanim 资料按[当前资源目录来源](../../assets/reference/battle-animation/current-embedded-mecanim-catalogs-source-manifest.json)核对原生启用层级、所选节点、渲染器、骨骼、动画器与完整控制器图，材质参数及实际贴图／着色器引用沿当前来源对应。低清加载器和材质使用同一占位对象，动态贴图路径沿当前完整输出凭据核对；资料中的读取兼容标签与历史预制体凭据保留，实际当前来源单独维护，不扩展未使用内容。
 
 Windows 原生音频引擎与 DSP 沿[当前平台 SDK 来源](../../assets/reference/battle-animation/current-wwise-windows-sdk-source-manifest.json)维护：固定来源 APK 的实际 SDK 版本与厂商 Windows 包对应，各现有二进制及导入配置保持一致。平台 DLL 保留独立厂商来源、Profile／Release／DSP 的加载分工与既有 ABI 适配；游戏设置、音频包、媒体及路由各自维护当前来源。
+
+原生音频的全局与 Windows 初始化设置按[当前启动包设置来源](../../assets/reference/battle-animation/current-wwise-windows-settings-source-manifest.json)对应 Launch 包的实际 WwiseGlobal 资源。保留 Windows 平台投影、原生用户／高级／通信参数、属性列表和 SDK 脚本绑定；内容与格式一致时沿用载荷，不接入未使用的平台资源。
