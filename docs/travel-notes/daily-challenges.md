@@ -43,3 +43,5 @@
 既有 3706 RT 怪物预览清单及目录按[当前来源](../../assets/reference/battle-animation/current-rt-monster-catalogs-source-manifest.json)关联完整当前骨骼包、动画、材质、贴图和实际低清加载路径；保留已用字段、素材实例、GUID 及历史读取兼容标签，格式一致时直接沿用。
 
 活动与排行榜既有 TipInfo1 副本按[当前共享提示来源](../../assets/reference/npc-assistance/current-shared-tip-info-prefabs-source-manifest.json)关联原生层级、字段和实际引用，保留各自字体实例及 GUID，格式一致时直接沿用。
+
+活动和排行榜的武器骨骼包装按[当前包装来源](../../assets/reference/daily-challenges/current-activity-actor-wrappers-source-manifest.json)补齐当前页面引用，复用已迁移的占位素材并保留原有私有实例。NPC 包装保留现有页面范围和选定动画，按当前骨骼、图集及实际占位引用维护，不转换其他 NPC 的新增页面；格式一致时直接替换。
