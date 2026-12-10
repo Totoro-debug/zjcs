@@ -48,6 +48,8 @@
 
 实体条件状态与剧情交互复用[当前原始实现](../../assets/reference/official-map/current-entity-story-operations-source-manifest.json)。配置选择保留原有标签、条件与首个匹配顺序；行为表、条件、额外参数及剧情数据枢纽使用所属原始世界与玩家。剧情启动保留重复点击保护、输入钩子、角色聚焦、取消与结束操作顺序，所属地图须提供实际剧情播放服务；公共组件迁移不代表完整剧情调度已接入。
 
+剧情比较节点按[当前原始比较实现](../../assets/reference/official-map/current-story-comparison-source-manifest.json)使用官方枚举身份、原始 `SerializableObj` 转换及比较运算，读取两侧连接或完整的序列化常量；首次与重复分支保留源图的次数边界。
+
 地图实体的本地完成编号通过[当前完整标签表](../../assets/reference/official-map/current-map-logic-completion-source-manifest.json)解析为原始标签，仅在官方配置要求记录时写入同一个原始玩家的黑板；显式标签记录保留原身份。剧情与交互共用原始结束条件，运行中完成和冷启动恢复使用同一映射，不改写已有存档格式。
 
 本地完成快照同步到原始共享世界时，已完成且不再活动的实体按原模板 `DestroyOnEnd` 决定是否移除。运行中通过原始移除消息释放实体与占地，冷启动恢复和区域切换保持同一选择；配置要求保留的实体及重新活动的刷新实体继续保留。

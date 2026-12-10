@@ -15,6 +15,7 @@ namespace Zjcs.Presentation.World
         private Dictionary<int, string> dialogueOverrides;
         private MainlineRegionGridData map14StoryRegionLabels;
         private bool dialogueVoiceSuppressed;
+        private Zjcs.Offline.World.NativeMap14SharedEntities.NativeStoryComparison nativeStoryComparison;
 
         [Serializable] private sealed class StoryValueFields
         {
@@ -281,19 +282,16 @@ namespace Zjcs.Presentation.World
                         throw new InvalidDataException("Official Map13 follower condition has no class ID list.");
                     return followerIds.All(progressionSave.Save.Player.NpcFollowerClassIds.Contains);
                 case "CompareNode":
-                    Map10RuntimeStoryNode origin = FindStoryNode(story, StoryNext(input, "Origin"));
-                    long current = Convert.ToInt64(EvaluateStoryValue(story, origin, depth + 1), CultureInfo.InvariantCulture);
-                    long target = input.compareTargetInt;
-                    switch (input.compareOption)
-                    {
-                        case 0: return current == target;
-                        case 1: return current != target;
-                        case 2: return current > target;
-                        case 3: return current < target;
-                        case 4: return current >= target;
-                        case 5: return current <= target;
-                        default: throw new InvalidDataException("Unsupported official story comparison option: " + input.compareOption);
+                    if (mainlineSharedWorld?.IsLoaded != true)
+                        throw new InvalidOperationException("Original story comparison requires its loaded shared world.");
+                    nativeStoryComparison ??= new Zjcs.Offline.World.NativeMap14SharedEntities.NativeStoryComparison(mainlineSharedWorld.Assemblies);
+                    var comparison = JObject.Parse(input.sourceJson);
+                    object Operand(string port) {
+                        int id = StoryNext(input, port);
+                        object connected = id > 0 ? EvaluateStoryValue(story, FindStoryNode(story, id), depth + 1) : null;
+                        return connected ?? comparison[port]?.ToObject(nativeStoryComparison.ValueType);
                     }
+                    return nativeStoryComparison.Evaluate(Operand("Origin"), Operand("Target"), (int)comparison["Option"]);
                 default: throw new InvalidDataException("Unsupported official story condition: " + input.type);
             }
         }

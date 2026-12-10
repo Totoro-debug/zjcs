@@ -1,0 +1,30 @@
+{
+  "manifest": "911_156995",
+  "verified_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/CompareNode.cs": "71cbf20dac2171ca2abad7b363fc75f1d6560219131a96c8c82435482eabe4b6",
+    ".tools/source-packages/current/official-code/client-source/QueryStoryCountNode.cs": "b1a59ee84cf4fb60b888b40fd41e791ded76107f8bc95c3bcf72f0b7d654e2dc",
+    ".tools/source-packages/current/official-code/client-source/IfNode.cs": "b8ccbd2e3064a463f74be2022a4d9f678f5db7b636e30c4e0280e4e4ca3e99b8",
+    ".tools/source-packages/current/official-code/common-source/Common/ECompareOption.cs": "6422042eca74ffd9f55ed75231a826a9bb316bf8edb49d06f872bbbbe4d2c6af",
+    ".tools/source-packages/current/official-code/common-source/SerializableObj.cs": "dd04e1fd10df7a2daed659a659f9904d60376362667804927572dd04f584b9d5",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "tools": {
+    "scripts/prepare_current_story_comparisons.py": "3afd96685f10ca92175a1930e1d8c2db380577b0f4c33f42105fa0a86e7b0088"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Offline/World/NativeMap14SharedEntities/NativeStoryComparison.cs": "25621e63e1cb09df9d0c64ce71171d0a25679a02a1441a26f251338e82599a4c",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMap14SharedEntities/NativeStoryComparison.cs.meta": "1f8d3c4e7f27fadea3d7ef0836250eac4e109617ca1ba42b523020ece80a65b5"
+  },
+  "adapter_fragments": [
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryValues.cs",
+      "begin": "                case \"CompareNode\":",
+      "end": "\n                default:",
+      "normalized_sha256": "c3f9b3e14d959234e4918357f9ffad6c5b06b594d7cc09b88d10ceba184f1259"
+    }
+  ],
+  "operation": "Resolve ECompareOption values by original enum names; invoke original SerializableObj.TryTransfer and original comparison operators. The story adapter preserves both connected inputs and full original serialized literal types."
+}
