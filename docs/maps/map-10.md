@@ -236,7 +236,7 @@ NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/of
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="DragCameraGuide",Status=2))；条件链：#14 PlayerOnMapCondition(MapClassId=10,RegionId=0,mAllowMetSplashHiding=0) → #42 StoryCount{"StoryKey":"FirstBattle","Count":1,"Op":">="} → #26 AllNoTipWinClosedCondition() → #47 StoryCount{"StoryKey":"WorldDieConfirm","Count":0,"Op":"<="} → #48 WaitNotInBattleCondition() → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（共用弹窗等待与剧情环境仍未完整接入）。
+- 是否完成：是。首战结束后按原条件自动触发，原生拖动引导接受实际镜头拖动，完整对话、结束、取消释放及冷启动恢复均已接通。
 - 实现要点：原顺序 Order=7；不可跳过；允许战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`、`WaitNotInBattleConditionNode`。
 
 #### FirstGetTaskReward
