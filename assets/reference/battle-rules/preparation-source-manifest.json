@@ -308,25 +308,78 @@
   ],
   "outputs": [
     {
-      "path": "unity/Assets/Official/Combat/Preparation/preparation.json",
-      "sha256": "325a3e42e74d32190d2daddea0d646dc9644d5a19a0e2a6769eed124b08ff232"
+      "path": "unity/Assets/Game/Resources/Combat/Preparation/ChangeBattlePosArea.prefab",
+      "sha256": "caaf4bd4f72b89b3f425c0197536ea7034be46edec55e1b1e4a177ed6ea111b8"
     },
     {
-      "path": "unity/Assets/Official/Combat/Preparation/ImgChangeBattlePosArea.png",
-      "sha256": "717ffd42c464f6be1b41ed431f44cfe8bd4dfd87ed31cb136b8dad356ecd131c"
+      "path": "unity/Assets/Game/Resources/Combat/Preparation/ChangeBattlePosArea_Loop.anim",
+      "sha256": "5936920731bac5312362bbbaa5a75415d9e6adb4c7e754c57cde4460a6333ca6"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Combat/Preparation/Sprites-Default.mat",
+      "sha256": "0961579ef44b1493e60bd39fa77d16e450b89165b52a290a22cfbbaea653607d"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Combat/Preparation/PrepareBattlePlayerPointer.prefab",
+      "sha256": "a6dc75f76d48ed1f9db9d1398816fb857b9568bbb1152ac2e3d0caba8ae62621"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Combat/Preparation/OfficialBattlePreparationCatalog.asset",
+      "sha256": "25cb8481fb163432375cd0b42c28d12b0308cdabec3ff8e18ae0b42f7fd1a152"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Combat/Preparation/ChangeBattlePosArea.prefab.meta",
+      "sha256": "4c8188d846475509629a7372fb921677175640e24b86ae36c84043cf64cc343b"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Combat/Preparation/ChangeBattlePosArea_Loop.anim.meta",
+      "sha256": "71847d8cca2f0b749852c7beff9aa615bac3123df2b8d2eb1e51f5900552c79e"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Combat/Preparation/Sprites-Default.mat.meta",
+      "sha256": "a1d77377008bcc19bba51832e57b60e5e1f9a9f6a53f33e5292230ea9282784d"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Combat/Preparation/PrepareBattlePlayerPointer.prefab.meta",
+      "sha256": "91bd55e84dd1514f874064cb782fecacdcec3f573480b2a92fd43ae93557ac59"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Combat/Preparation/OfficialBattlePreparationCatalog.asset.meta",
+      "sha256": "e59c08b829723b4956ddd647126dbdec58fa069d2fbf9685e0e18e8325081b2f"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Preparation/preparation.json",
+      "sha256": "325a3e42e74d32190d2daddea0d646dc9644d5a19a0e2a6769eed124b08ff232"
     },
     {
       "path": "unity/Assets/Official/Combat/Preparation/preparation.json.meta",
       "sha256": "3cff881bfcd171ddce2c940ea1aa404ffa2555d26525a3965c7ec405036f3864"
     },
     {
+      "path": "unity/Assets/Official/Combat/Preparation/ImgChangeBattlePosArea.png",
+      "sha256": "717ffd42c464f6be1b41ed431f44cfe8bd4dfd87ed31cb136b8dad356ecd131c"
+    },
+    {
       "path": "unity/Assets/Official/Combat/Preparation/ImgChangeBattlePosArea.png.meta",
       "sha256": "1883fffbc70910c496085e24358d1648e2eea6a18b779757ee46a33b92668010"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Preparation/ImgChangeBattlePosArea.asset",
+      "sha256": "2963966a16091bcb384346da682c7a1b267aa04f410c3036d9bfa9aa25f5e428"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Preparation/ImgChangeBattlePosArea.asset.meta",
+      "sha256": "28db5c6acf401cc4a969081df4b10b9262cb9f8ce218a5b14fa835d6cbdfb956"
     }
   ],
   "generator": {
     "path": "scripts/prepare_battle_preparation.py",
     "sha256": "97fd2bc324d6cc5a95aa4e53c0bbe7c102903f1f496ad7b65b3f90d72f6e3d40"
   },
-  "operation": "Verify decoded current assemblies; reuse recorded decompilation. Resolve prefab references APK-first, then verified selected CDN cache; decode original sprite and preserve native renderer, material, legacy animation and drag fields. No replacement artwork or gameplay rules."
+  "operation": "Verify decoded current assemblies; reuse recorded decompilation. Resolve prefab references APK-first, then verified selected CDN cache; decode original sprite and preserve native renderer, material, legacy animation and drag fields. No replacement artwork or gameplay rules.",
+  "native_converter": {
+    "path": "unity/Assets/Game/Editor/Combat/OfficialBattlePreparationAssetTools.cs",
+    "sha256": "f0eafbc71dfd39de77df3479b6134f8122e78db57afefbb5c4094a01fd2a41ab"
+  },
+  "binding": "OfficialBattlePreparationCatalog.Resources -> Source + AreaPrefab + PlayerPointerPrefab; area -> native sprite/material/legacy AnimationClip. OfficialBattleRuntimeController -> OfficialBattlePreparationView -> native collider raycast and explicit local position acceptance."
 }
