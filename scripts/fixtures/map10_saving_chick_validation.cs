@@ -23,6 +23,7 @@ public static class Map10SavingChickValidation
             && method.GetParameters().Select((parameter, index) => args[index] == null || parameter.ParameterType.IsInstanceOfType(args[index])).All(value => value))
         .Invoke(owner, args);
     static void Require(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
+    static object retiredNpcAssets, retiredNpcAppearance, owningNpcScope;
     static string work => Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
 
     public static IEnumerator Check(OfficialMainlineMapRuntime runtime)
@@ -96,6 +97,10 @@ public static class Map10SavingChickValidation
         bool sawFirstDialogue = false, sawSecondDialogue = false, sawPreview = false, sawMovingChick = false;
         Vector3 firstChickPosition = default;
         float travel = 0;
+        bool sourceMovementStopped = false, sourceRunSeen = false, sourceRunRestored = false, sourceDirectionRestored = false;
+        Pos2d sourceDestination = default;
+        bool capturedRun = false;
+        Zjcs.Official.EntityLifecycle.MyEntity sourceActor = null;
         int dialogueTransitions = 0;
         string previousLine = null;
         deadline = Time.realtimeSinceStartup + 120;
@@ -107,8 +112,42 @@ public static class Map10SavingChickValidation
             var actors = (Dictionary<int, GameObject>)Read(runtime, "storyEntities");
             if (actors.TryGetValue(67, out var moving) && moving)
             {
-                if (!sawMovingChick) { firstChickPosition = moving.transform.position; sawMovingChick = true; }
+                if (!sawMovingChick)
+                {
+                    firstChickPosition = moving.transform.position; sawMovingChick = true;
+                    owningNpcScope = Read(runtime, "nativeStoryNpcs");
+                    retiredNpcAssets = Member(owningNpcScope, "Assets");
+                    retiredNpcAppearance = Read(runtime, "nativeStoryNpcAppearance");
+                    sourceActor = moving.GetComponent<Zjcs.Official.EntityLifecycle.MyEntity>();
+                    Require(sourceActor && sourceActor.myStarted && sourceActor.Id.ContainerId == -1 && sourceActor.Id.EntityId < 0,
+                        "The rescued NPC is created and started by the original exclusive entity handler");
+                    Require(sourceActor.GetComponent<Zjcs.Official.EntityWorldInput.WorldWillBeFollowerEntityInput>()
+                        && sourceActor.GetComponent<Zjcs.Official.EntityMapViews.MyWorldNpc>() && sourceActor.Components.Count >= 10,
+                        "The actual current chick root keeps its original NPC components");
+                    var movement = moving.GetComponent<Zjcs.Official.EntityClientComponents.MoveAgent>();
+                    Require(movement, "The rescue keeps the source MoveAgent on its complete native root");
+                }
+                var activeMovement = moving.GetComponent<Zjcs.Official.EntityClientComponents.MoveAgent>();
+                if (!sourceRunSeen && activeMovement.IsMoving)
+                {
+                    var animator = moving.GetComponentInChildren<Animator>(true);
+                    Require(animator && animator.GetBool("run"), "The authored movement starts the exact original run playable");
+                    sourceRunSeen = true;
+                    activeMovement.OnStopMove += _ => {
+                        sourceMovementStopped = true;
+                        sourceDestination = sourceActor.myGridTransform.GetClientGrid();
+                        sourceRunRestored = !animator.GetBool("run");
+                        sourceDirectionRestored = !sourceActor.myGridTransform.GetVisualFlipX();
+                    };
+                }
                 travel = Mathf.Max(travel, Vector3.Distance(firstChickPosition, moving.transform.position));
+                if (!capturedRun && travel > 1)
+                {
+                    capturedRun = true;
+                    yield return new WaitForEndOfFrame();
+                    ScreenCapture.CaptureScreenshot(Path.Combine(work, "saving-chick-native-run.png"));
+                    yield return new WaitForEndOfFrame();
+                }
             }
             if ((bool)Read(runtime, "dialogueWaiting") && !(bool)Read(runtime, "dialogueContentSwitchWaiting"))
             {
@@ -138,6 +177,10 @@ public static class Map10SavingChickValidation
         Require(sawFirstDialogue && sawSecondDialogue && sawPreview && dialogueTransitions >= 2,
             "The actual rescue presents both dialogue groups and reveals its authored destination");
         Require(sawMovingChick && travel > .5f, "The real rescued chick visibly travels along its authored route");
+        Require(sourceRunSeen && sourceMovementStopped && sourceDestination == new Pos2d(44, 28)
+            && sourceRunRestored && sourceDirectionRestored && capturedRun,
+            "Original movement reaches the authored endpoint, restores run and facing before exclusive NPC removal");
+        Debug.Log("MAP10_SAVING_CHICK_NATIVE_MOVE_PASSED");
         Require(!(bool)Read(runtime, "storyRunning") && (int)Call(runtime, "GetStoryPlayCount", "SavingChick") == 1,
             "Only the source finish records exactly one rescue completion");
         Require(ui.NativeWindows.SceneUi.MainCanvasGroup.alpha == 1 && (bool)Call(runtime, "AreStoryWindowsClosed"),
@@ -145,6 +188,8 @@ public static class Map10SavingChickValidation
         Require(!(bool)Call(regions, "IsRegionAccessible", 4), "Preview visibility does not bypass the later region's access rules");
         Require(((Dictionary<int, GameObject>)Read(runtime, "storyEntities")).Count == 0,
             "Rescue completion releases its temporary original NPC displays");
+        Require(ReferenceEquals(owningNpcScope, Read(runtime, "nativeStoryNpcs")),
+            "The source exclusive entity handler and its identity counter retain map lifetime");
         Debug.Log("MAP10_SAVING_CHICK_FULL_GRAPH_PASSED");
     }
 
@@ -211,6 +256,9 @@ public static class Map10SavingChickValidation
             "Cold map reopen restores exactly one completed rescue");
         Require(((OfflineMapGridVisibility)Read(runtime, "mapGridVisibility")).IsVisible(new Pos2d(34, 37)),
             "Cold reopen restores the rescue's actual fog visibility");
+        Require(retiredNpcAssets != null && (int)Member(retiredNpcAssets, "OpenHandles") == 0
+            && (int)Member(retiredNpcAppearance, "OpenAssetHandles") == 0 && (int)Member(retiredNpcAppearance, "OpenTextureHandles") == 0,
+            "Map exit releases the original NPC root, texture and appearance resource leases");
         Debug.Log("MAP10_SAVING_CHICK_RESTORE_PASSED");
     }
 }

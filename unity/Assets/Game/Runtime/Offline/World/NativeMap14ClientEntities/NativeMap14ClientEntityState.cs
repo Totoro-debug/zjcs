@@ -33,6 +33,7 @@ namespace Zjcs.Offline.World.NativeMap14ClientEntities
         private readonly NativeMap14SharedViewCache views;
         private readonly List<IDisposable> subscriptions = new List<IDisposable>();
         private bool disposed;
+        private readonly Func<ECViewEntityData, bool> presentationOwns;
         public long MainPlayerId { get; }
         public long Id => (long)Get(root.Container, "Id");
         public int ClassId => (int)Get(root.Container, "ClassId");
@@ -57,7 +58,8 @@ namespace Zjcs.Offline.World.NativeMap14ClientEntities
         public NativeMap14ClientEntityState(NativeMap14SharedAssemblies shared, NativeMap14SharedRoot root,
             NativeMap14SharedData data, NativeMap14SharedConfiguration configuration, long mainPlayerId,
             Func<bool> lowMemoryForbidden, INativeMap14ClientMovement movement = null,
-            Action<NativeMap14SharedViewEntity> bindComponents = null)
+            Action<NativeMap14SharedViewEntity> bindComponents = null,
+            Func<ECViewEntityData, bool> presentationOwns = null)
         {
             this.shared = shared ?? throw new ArgumentNullException(nameof(shared));
             this.root = root ?? throw new ArgumentNullException(nameof(root));
@@ -65,6 +67,7 @@ namespace Zjcs.Offline.World.NativeMap14ClientEntities
             this.configuration = configuration ?? throw new ArgumentNullException(nameof(configuration));
             this.lowMemoryForbidden = lowMemoryForbidden ?? throw new ArgumentNullException(nameof(lowMemoryForbidden));
             this.movement = movement;
+            this.presentationOwns = presentationOwns;
             views = new NativeMap14SharedViewCache(shared, bindComponents);
             MainPlayerId = mainPlayerId;
         }
@@ -115,7 +118,8 @@ namespace Zjcs.Offline.World.NativeMap14ClientEntities
         {
             RequireActive();
             var original = new NativeMap14SharedEventSubscription(Get(root.Container, name + "Event"),
-                shared.CommonType("IEcContainer" + name + "EventReceiver"), callback);
+                shared.CommonType("IEcContainer" + name + "EventReceiver"), args =>
+                { if (presentationOwns == null || presentationOwns(Wrap(args[0]))) callback(args); });
             IDisposable lease = null;
             lease = new Lease(() => { original.Dispose(); subscriptions.Remove(lease); });
             subscriptions.Add(lease); return lease;

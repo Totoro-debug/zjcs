@@ -14,7 +14,7 @@ def prepare(work, resume_profile=None):
     assembly = folder / 'OpeningIslandEntryValidation.asmdef'
     config = json.loads(assembly.read_bytes())
     config['references'] = sorted(set(config['references']) | {'Zjcs.Offline.HomeExperienceUI', 'Zjcs.Official.HomeExperienceRules',
-        'Zjcs.Official.World.NativeEnvironment', 'spine-unity', 'spine-csharp'})
+        'Zjcs.Official.World.NativeEnvironment', 'spine-unity', 'spine-csharp', 'Zjcs.Official.EntityLifecycle', 'Zjcs.Official.EntityClientComponents', 'Zjcs.Official.EntityMapViews', 'Zjcs.Official.EntityWorldInput', 'Zjcs.Official.EntityTransformViews', 'Zjcs.Official.EntityViews', 'Zjcs.Official.World.Map13EntityEvents', 'Zjcs.Official.ProfessionUI'})
     assembly.write_text(json.dumps(config), 'utf8')
     shutil.copy2(ROOT / 'scripts/fixtures/map10_saving_chick_validation.cs', folder / 'Map10SavingChickValidation.cs')
     shutil.copy2(ROOT / 'scripts/fixtures/map10_native_ground_validation.cs', folder / 'Map10NativeGroundValidation.cs')

@@ -108,6 +108,7 @@ namespace Zjcs.Presentation.World
 
         private void DisposeMainlineSharedWorld()
         {
+            DisposeNativeStoryNpcs();
             DisposeGatheringDisplays();
             tracking?.Dispose(); tracking = null;
             if (mainlineStoryPlayableScope) { mainlineStoryPlayableScope.Dispose(); Destroy(mainlineStoryPlayableScope); mainlineStoryPlayableScope = null; }

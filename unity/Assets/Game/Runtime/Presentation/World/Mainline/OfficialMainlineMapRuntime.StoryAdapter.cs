@@ -386,6 +386,11 @@ namespace Zjcs.Presentation.World
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "AddMapExclusiveNpcAtPosNode":
+                    if (mapClassId == 10 && node.entityClassId == 8417)
+                    {
+                        StartStoryWait(AddNativeStoryNpc(node, ResolveStorySpawnPosition(activeStory, node)));
+                        return StoryTransition<Map10RuntimeStory>.Wait;
+                    }
                     AddStoryEntity(node, ResolveStorySpawnPosition(activeStory, node));
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
@@ -396,6 +401,12 @@ namespace Zjcs.Presentation.World
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "RemoveMapExclusiveNpcNode":
                     var removals = JsonUtility.FromJson<StoryNpcRemovalFields>(node.sourceJson);
+                    if (nativeStoryNpcs != null && removals?.RemoveEntities?.All(removal => removal.EntityClassId == 8417
+                            && removal.StoryPlayableSelect.Type == 0) == true)
+                    {
+                        StartStoryWait(RemoveNativeStoryNpc(removals.RemoveEntities.Select(removal => removal.EntityClassId).ToArray(), StoryNext(node, "Exit")));
+                        return StoryTransition<Map10RuntimeStory>.Wait;
+                    }
                     float maxRemovalWait = 0f;
                     bool hasPredefinedPlayable = false;
                     foreach (StoryNpcRemoval removal in removals?.RemoveEntities ?? Array.Empty<StoryNpcRemoval>())
@@ -506,6 +517,11 @@ namespace Zjcs.Presentation.World
                     int entityNodeId = StoryNext(node, "OperateEntity");
                     if (!storyEntities.TryGetValue(entityNodeId, out GameObject movingEntity))
                         throw new InvalidDataException("Official Map10 story move has no spawned entity: " + entityNodeId);
+                    if (nativeStoryNpcs != null && nativeStoryNpcs.Owns(movingEntity))
+                    {
+                        StartStoryWait(MoveNativeStoryEntity(movingEntity, node));
+                        return StoryTransition<Map10RuntimeStory>.Wait;
+                    }
                     StartStoryWait(MoveStoryEntity(movingEntity, node.destinationX, node.destinationY,
                         Mathf.Max(0.1f, node.moveSpeed), StoryNext(node, "Exit")));
                     return StoryTransition<Map10RuntimeStory>.Wait;

@@ -1,0 +1,91 @@
+{
+  "manifest": "911_156995",
+  "assemblies": [
+    {
+      "path": ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll",
+      "sha256": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/managed/decoded/Console.dll",
+      "sha256": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+    }
+  ],
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/MapEntityMoveBehaviour.cs",
+      "sha256": "b8ffe9b6316d72b85e504a4cd6b94ca92dbc5e667d0291f5b97d6c89f78cc2b6"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/MyClientStoryNPCEntityHandler.cs",
+      "sha256": "0cdacd327ab9a2916ad4b9f3d3b064829e162e62f397b88bd459492527579353"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/MapEntityMoveNode.cs",
+      "sha256": "d7fae125831eb98ca69e28c62d87757de266a86c88a0639bcd0199854fd61b2d"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/common-source/Common/MapEntityFunctionDisableInfoParser.cs",
+      "sha256": "fdf5192e51de2b6143bdf8daa5fa526b9feea9b47e09ac84ae311516efd502e0"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/AddMapEntityAroundPlayerNode.cs",
+      "sha256": "b6eba7fc0f75de7f5a5e2dd912bbb93dd73c273def1ee3155000931e9b43ae5e"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/AddMapEntityAtPosNode.cs",
+      "sha256": "1fc1e6d7d9576bbc46575f341805225ba3a64b456143659e78d02a4c4150ee35"
+    },
+    {
+      "path": "assets/reference/official-map/current-island-chick-views-source-manifest.json",
+      "sha256": "5250c0c8ea0b97f53c33992e9fbeba7332c6da90b26b762e5ab2ce793aee3a8b"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/Npcs/registry.json",
+      "sha256": "bec9065b996d078e828ae0afc10fe3f21f9741f6e8ae465b8f45f2affde92697"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/10/Source/island-stories.json",
+      "sha256": "a1aa0f657e6016bb7b788a5bf91b4315d3cae66431e98db2c8830cb0f2a01930"
+    }
+  ],
+  "tools": [
+    {
+      "path": "scripts/prepare_current_island_story_movement.py",
+      "sha256": "83d36db51ab85460743168b07e00e17c8838b6b6024dcb46307d2b70d0bc5853"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/StoryEntityMovement/MapEntityMoveBehaviour.cs",
+      "sha256": "c7aeac4949402b0ec692b3af76c70d73aa81d3cd8917d7fb00314e2f1c00351e"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map10/NativeStoryPlayables/story-registry.json",
+      "sha256": "21664dda60813c313443f2e52e64221642fb48aec478100fb785c04a2fe889cf"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/StoryEntityMovement/Zjcs.Official.StoryEntityMovement.asmdef",
+      "sha256": "6d4cc40f35bf948549fe92e2df74dfc7fd4885bac79c9b2fdb91fd8288e3bf29"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/NativeStoryNpcScope.cs",
+      "sha256": "3a95ce1fd4d461edd7632f26b620dc32b2d6f70bd4ce5aa41bb14ad80e10f65d"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeStoryNpcs.cs",
+      "sha256": "d7ea025464e44e28349ca1305cfd26cc8fe825c869ffd3709e653ea0d3c1f9de"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/NativeMap14ClientEntities/NativeMap14ClientEntityState.cs",
+      "sha256": "3a2592f98dea1ca54bbea2d0399ece3c73543ca0dac7a147be89f6c273a83a50"
+    }
+  ],
+  "original_movement_body_tokens_sha256": "ff2b1ff40535097b368a4f59d79cfe7a021e8f10e23bd8cee3ba2eb358199640",
+  "current_exclusive_handler_body_tokens_sha256": "873851cd5771ab432ff233e582ac25ab6d3c9d1f05a2e837be86d1ffe49c62ef",
+  "boundaries": [
+    "Original MoveAgent, original shared clock, original GridMover/GridGround path queries and rotated body offsets",
+    "Source exclusive NPC identity, component initialization, Awake, MyStart, removal and native root resource lifetime",
+    "The presentation event partition owns its root and exclusive actors; placed entities remain with the map renderer"
+  ],
+  "scope": "Current 8417 exclusive NPC and its movement in the production island story adapter. Complete placed roots, player root and other story actors remain separate integration work."
+}

@@ -34,6 +34,8 @@
 
 地图实体模板、放置组件及剧情生成 NPC 的依赖按[当前实体规则来源](../../assets/reference/official-map/current-map10-entity-rules-source-manifest.json)独立恢复，运行时模板查询共用这份当前配置。剧情图的替换不再决定实体规则是否存在；完整人物演出与逐条剧情游玩仍须继续验证。
 
+救助莓莓中的剧情专属实体按[当前移动与实体来源](../../assets/reference/official-map/current-island-story-movement-source-manifest.json)复用官方创建、启动、移动和移除处理器，挂载完整当前根预制体。寻路使用该实体的原始占地及共享地面，移动使用同一共享时钟；原生跑动演出在到达后停止并恢复参数、朝向，中断时回滚到起点并释放监听。地图放置实体及其他剧情人物的完整原生根接入仍须继续完成。
+
 初始岛没有解谜终端、推箱或重叠检测实体，剧情目录省略的解谜规则按空集合加载；区域解锁、藤蔓阻挡和剧情实体状态仍由各自的原始配置处理，不以空解谜集合跳过这些条件。
 
 `PromotedZB` 与 `UnlockMonument` 的自动触发链复用[当前进入区域条件](../../assets/reference/official-map/story-region-entry-source-manifest.json)，按原顺序核对地图、上次位置、任意区域、移动、目标区域及公开／私人状态。入图注册重置移动标记；同区移动不算再次进入，位置保存失败时同步回滚条件状态。该条件接入不代表两条剧情的完整演出和后续玩法已经完成。

@@ -126,7 +126,7 @@
   "outputs": [
     {
       "path": "unity/Assets/Game/Runtime/Offline/World/NativeMap14ClientEntities/NativeMap14ClientEntityState.cs",
-      "sha256": "9a12aed9c5a310b1926e8309259be00e733dfb7e89e60fe3c4ce412a191e948f"
+      "sha256": "3a2592f98dea1ca54bbea2d0399ece3c73543ca0dac7a147be89f6c273a83a50"
     },
     {
       "path": "unity/Assets/Game/Runtime/Offline/World/NativeMap14ClientEntities/NativeMap14ClientEntityState.cs.meta",
@@ -165,7 +165,7 @@
       "sha256": "46c6599ce50bd75d77059dee41ba7e52a3003903ef81070f70c901fac9a40938"
     }
   ],
-  "operation": "Bind the unchanged original Console container, entity instantiation and mutable state to original migrated client container interfaces. Keep one reference-identity wrapper per original entity across identifier replacement. Subscribe through the original four dispatchers, preserving original event ordering and boxed original identifier values. Require an explicit low-memory policy and movement implementation; supply no server world state. Reference identity, ownership checks, recursive component binding and view disposal now use NativeMap14SharedViewCache.",
+  "operation": "Bind the unchanged original Console container, entity instantiation and mutable state to original migrated client container interfaces. Keep one reference-identity wrapper per original entity across identifier replacement. Subscribe through the original four dispatchers, preserving original event ordering and boxed original identifier values. Require an explicit low-memory policy and movement implementation; supply no server world state. Reference identity, ownership checks, recursive component binding and view disposal now use NativeMap14SharedViewCache. An optional presentation-ownership filter routes the original subscriptions to the owning renderer without changing shared events; its default forwards all original events.",
   "validation": {
     "entry": "Zjcs.Editor.Map14.OfficialMap14ClientEntityStateAcceptance.Run",
     "graphicalPlayMode": true,

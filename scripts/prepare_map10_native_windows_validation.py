@@ -12,6 +12,9 @@ from validation_assemblies import stage_runtime_modules
 
 SOURCES = [
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapProfile.cs',
+    'Assets/Game/Runtime/Presentation/World/NativeStoryNpcScope.cs',
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeStoryNpcs.cs',
+    'Assets/Game/Resources/Map10/NativeStoryPlayables/story-registry.json',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.Lifecycle.cs',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeGround.cs',
     'Assets/Game/Runtime/Presentation/World/NativeMap12/OfficialMap12NativeWorldAssets.cs',
@@ -66,6 +69,9 @@ SOURCES = [
 
 def prepare(work):
     prepare_audio(work)
+    stage_runtime_modules(work / 'world-unity', ROOT / 'unity/Assets/Game/Runtime', ['Zjcs.Offline.World.NativeMapNpcPresentation', 'Zjcs.Offline.World.NativeMap14ClientEntities', 'Zjcs.Offline.World.NativeMap14VisibilityHandlers', 'Zjcs.Official.StoryEntityMovement'])
+    for relative in ('Assets/Official/World/Map/10/NativeNpcViewsCurrent', 'Assets/Game/Resources/Map10/NativeStoryPlayables', 'Assets/Official/World/Shared/NativeEntityStoryConfigurationCurrent'):
+        shutil.copytree(ROOT / 'unity' / relative, work / 'world-unity' / relative, dirs_exist_ok=True)
     build(work)
     project = work / 'world-unity'
     ground_proof = ROOT / 'assets/reference/official-map/current-island-ground-source-manifest.json'
