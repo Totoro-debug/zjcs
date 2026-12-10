@@ -245,7 +245,7 @@ NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/of
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="FirstGetTaskReward",Status=2))；条件链：#7 PlayerOnMapCondition(MapClassId=10,RegionId=-1,mAllowMetSplashHiding=0) → #9 TaskStateCondition(ClassId=1000,State=1) → #10 NodeRegisterCondition(Key="TaskListItem.Itself",Register=1) → #12 AllNoTipWinClosedCondition() → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：无配置对白人物；实体演出对象按剧情图绑定。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。任务 1000 达到原完成条件后自动触发，原生任务栏实际领奖，完成次数及奖励随存档恢复。
 - 实现要点：原顺序 Order=8；不可跳过；禁止战斗中运行；禁止队友运行。
 
 #### EmptySlotWearSkill
@@ -272,7 +272,7 @@ NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/of
 - 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="MapTrack",Status=2))；条件链：#14 PlayerOnMapCondition(MapClassId=10,RegionId=0,mAllowMetSplashHiding=0) → #26 AllNoTipWinClosedCondition() → #43 StoryCount{"StoryKey":"FirstBattle","Count":1,"Op":">="} → #42 WorldMapProgress{MapClassId: 10,Region:0,Progress:7500} → #47 NodeRegisterCondition(Key="TaskListItem.TraceBtn",Register=1) → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
 - 剧情相关人物：绯乐（840200）。
 - 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
+- 是否完成：是。初始岛一达到原 75% 阈值后按条件触发，完整对白及原生追踪按钮建立地图目标；原注册生命周期、完成次数及存档恢复已接通。
 - 实现要点：原顺序 Order=11；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`。
 
 #### GoHomeUnlockHeap

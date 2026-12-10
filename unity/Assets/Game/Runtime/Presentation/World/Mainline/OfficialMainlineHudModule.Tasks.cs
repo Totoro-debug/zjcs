@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using TMPro;
@@ -25,6 +26,7 @@ namespace Zjcs.Presentation.World
                 var panel = data.components.Single(value => value.type == "PinnedTaskPanel").fields;
                 pinnedWorldTask = Instantiate(Resources.Load<GameObject>(host.MapProfile.HasNativeUi ? host.NativeUiResource("TaskListItem") : "Map11/UI/TaskListItem"),
                     ui.Find("WorldCanvas", panel.myTaskItemSlot).transform, false);
+                pinnedWorldTask.SetActive(false);
                 pinnedTaskFields = data.components.Single(value => value.panel == "TaskListItem" && value.type == "TaskListItem").fields;
                 TaskObject(pinnedTaskFields.mGMBtn).SetActive(false);
                 TaskObject(pinnedTaskFields.mCountdown).SetActive(false);
@@ -46,6 +48,8 @@ namespace Zjcs.Presentation.World
                 TaskObject(pinnedTaskFields.mCanclTraceBtn).GetComponent<Button>().onClick.AddListener(() => {
                     host.tracking?.CancelTaskTrace(); RefreshPinnedWorldTask();
                 });
+                new Zjcs.Offline.Story.NativeStoryWindowBindings(10)
+                    .BindRegistrations(pinnedWorldTask, "TaskListItem", host.storyUiNodes);
                 RefreshPinnedWorldTask();
             }
 
@@ -55,7 +59,30 @@ namespace Zjcs.Presentation.World
             private GameObject TaskObject(string path) => path == "/TaskListItem" ? pinnedWorldTask
                 : pinnedWorldTask.transform.Find(path.Substring("/TaskListItem/".Length)).gameObject;
 
-            private string TaskText(string key) => taskUiData.texts.Single(value => value.key == key).value;
+            private Dictionary<string, string> fallbackTaskTexts;
+
+            private string TaskText(string key)
+            {
+                string found = taskUiData.texts.FirstOrDefault(value => value.key == key)?.value;
+                if (found != null) return found;
+                if (fallbackTaskTexts == null)
+                {
+                    fallbackTaskTexts = new Dictionary<string, string>(StringComparer.Ordinal);
+                    TextAsset asset = Resources.Load<TextAsset>("Home/home-mainline-task-data");
+                    if (asset != null)
+                    {
+                        var doc = Newtonsoft.Json.Linq.JObject.Parse(asset.text);
+                        if (doc["texts"] is Newtonsoft.Json.Linq.JArray arr)
+                            foreach (var item in arr)
+                            {
+                                string k = (string)item["key"];
+                                if (!string.IsNullOrEmpty(k) && !fallbackTaskTexts.ContainsKey(k))
+                                    fallbackTaskTexts[k] = (string)item["text"] ?? string.Empty;
+                            }
+                    }
+                }
+                return fallbackTaskTexts.TryGetValue(key, out string fb) ? fb : key;
+            }
 
             // TaskListItem.RefreshTask / TaskGoal.PopulateConditions. The local
             // progression session evaluates the original conditions and counters.
