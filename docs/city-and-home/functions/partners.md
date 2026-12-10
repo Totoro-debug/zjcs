@@ -278,3 +278,5 @@
 详情预制体按[当前组件层级来源](../../../assets/reference/current-partner-detail-prefab-components-source-manifest.json)移除官方已删除的旧 Bloom 组件，保留其余原生节点、字段、引用与渲染初始化绑定；格式变化沿实际模型渲染、动画、立绘交互和纹理释放验证后迁移，处理约定见[官方来源](../../../assets/reference/SOURCES.md)。
 
 伙伴的既有输入对话框沿[当前原生布局来源](../../../assets/reference/current-partner-input-dialog-prefab-source-manifest.json)迁移，保留输入、重置、提交、取消和关闭回调以及加载身份；层级与布局变化须完成原生交互和实际文字渲染验证后安装，其他界面和业务规则分别维护来源。
+
+伙伴详情页已有原生角色资源目录按[当前目录来源](../../../assets/reference/current-partner-detail-actor-catalog-source-manifest.json)核对全部已接入的配置、加载器、预制体与贴图地址，Resources 动态加载同样对应实际当前原生对象和完整输出凭据。图集提取别名逐个关联现有当前副本，保留别名顺序、独立资源引用及既有角色范围；目录内容和格式相同时保留载荷。
