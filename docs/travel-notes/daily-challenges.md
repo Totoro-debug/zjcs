@@ -35,3 +35,5 @@
 - 不生成服务器榜单或匹配结果。
 
 既有活动怪物图标骨骼包按[当前完整内容来源](../../assets/reference/daily-challenges/current-activity-monster-skeleton-packets-source-manifest.json)核对完整骨骼、图集区域及原生缩放，同时保留原有数据资产到载荷的 GUID 绑定。内容和格式相同时保留原载荷及消费者兼容标签，实际当前来源单独记录；其他渲染依赖沿各自来源维护。
+
+活动页与排行榜的既有武器图集和高清加载器按[当前加载器来源](../../assets/reference/daily-challenges/current-weapon-loaders-source-manifest.json)同步完整原生顺序与映射。保留各自原有材质、占位纹理、提取别名及资源标识；新增映射仅复用已安装的当前素材，材质和加载器须指向同一占位对象，不扩展实际高清贴图范围。
