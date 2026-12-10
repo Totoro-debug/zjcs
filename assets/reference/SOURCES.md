@@ -583,3 +583,5 @@
 [既有角色场景动作目录](battle-animation/current-scene-motion-catalog-source-manifest.json)按每行性别、动作名及原始模型动画包解析当前实际 AnimationClip 子对象，并与对应的完整当前输出凭据绑定。保留已有目录顺序、载荷、GUID 及加载入口；不将控制器子对象名称误作独立官方地址，不扩展尚未使用的动作。内容和格式一致时直接沿用。
 
 [既有怪物外观选择目录](battle-animation/current-monster-appearance-catalog-source-manifest.json)核对完整当前渲染器和材质属性组件字段、实际节点路径、骨骼／图集关系及原生加载器配置；直接复制网格的分支另核对复制节点与替换材质。所有既有素材引用均关联完整当前凭据，材质按实际原生对象身份匹配，保留目录载荷、顺序、低清默认值及资源身份，不转换未使用怪物或进行同格式运行验证。
+
+[既有伙伴外观选择目录](battle-animation/current-partner-appearance-catalog-source-manifest.json)按实际当前实体预制体核对完整材质属性及各部件外观组件字段、层级路径、目标渲染器、启用状态与原生骨骼／图集／加载器关系。各材质匹配实际当前原生对象，所有既有资源引用须具备完整当前输出凭据；保留历史适配编号、各部件、目录格式及 GUID，不转换未使用伙伴，内容与格式一致时直接沿用。

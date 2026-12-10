@@ -40,3 +40,5 @@
 - 龙之国道路属性门达标后直接开放道路并记本次邀请，不启动战斗或额外发奖；助战使用与道路完成通过可去重回执保持一致。
 - 伙伴通话固定 UTC+8，助战次数采用电脑本地时区 06:00 重置，见[刷新约定](../common/refresh-time.md)。
 - 羁绊及旅行分别见[羁绊冒险](../travel-notes/bond-adventure.md)、[伙伴旅行](../travel-notes/partner-travel.md)，未确认的探索首领等入口不擅自扩展。
+
+既有伙伴外观选择按[当前目录来源](../../assets/reference/battle-animation/current-partner-appearance-catalog-source-manifest.json)逐个对应实际原生实体预制体，核对根材质属性、目标渲染器、全部既有身体与附属部件路径、启用状态、骨骼、图集和低清加载器。材质与相关资源须具有完整当前输出凭据；保留历史 NPC／实体适配编号、目录顺序与资源身份，不扩展未接入伙伴。
