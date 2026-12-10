@@ -237,9 +237,9 @@ def build_stories_json(
             "dialogueGroups": dlg_groups,
         }
 
-    stories_out = [
-        convert_graph(k, story_graphs_raw[k]) for k in sorted(story_graphs_raw)
-    ]
+    source_order = {row['StoryName']: index for index, row in enumerate(tables['TbStoryInfo'])}
+    stories_out = [convert_graph(key, story_graphs_raw[key])
+        for key in sorted(story_graphs_raw, key=lambda key: source_order[key])]
 
     existing_roles = {}
     for rid in sorted(roles_used | role_ids):

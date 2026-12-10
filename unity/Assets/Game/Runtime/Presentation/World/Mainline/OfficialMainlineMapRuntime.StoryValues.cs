@@ -5,7 +5,12 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 using Newtonsoft.Json.Linq;
+using Zjcs.Offline.Equipment;
+using Zjcs.Offline.HomePlayerHealthUI;
+using Zjcs.Offline.Progression;
+using Zjcs.Offline.Skills;
 using Zjcs.Offline.World;
+using Zjcs.Official.HomePlayerHealthRules;
 using Zjcs.Official.World.NativeLabelUI;
 
 namespace Zjcs.Presentation.World
@@ -15,6 +20,7 @@ namespace Zjcs.Presentation.World
         private Dictionary<int, string> dialogueOverrides;
         private MainlineRegionGridData map14StoryRegionLabels;
         private bool dialogueVoiceSuppressed;
+        private HomeCureItemQuery cureItemQuery;
         private Zjcs.Offline.World.NativeMap14SharedEntities.NativeStoryComparison nativeStoryComparison;
 
         [Serializable] private sealed class StoryValueFields
@@ -38,7 +44,9 @@ namespace Zjcs.Presentation.World
         [Serializable] private sealed class StoryBooleanFields
         {
             public int Input, MapClassId, RegionId, State, LoEntityId, SceneType, Target, SubRank, Furniture, Type, IsOn;
-            public string Tag, StoryUIKey, StoryNodeKey;
+            public int ClassId, Register, IsOpened, IsActive, SkillPlanIndex, SkillType, OnlyEmptyPos, OnlySlotEmpty;
+            public int[] EquipPos, SkillTypes;
+            public string Tag, StoryUIKey, StoryNodeKey, Key, StoryGOKey;
             public StoryWindowPrefabFields WindowPrefab, ExcludeWindowPrefab;
         }
         [Serializable] private sealed class StoryTransferFields
@@ -250,7 +258,7 @@ namespace Zjcs.Presentation.World
                     return battleController == null && IsPlayerInStoryMap(playerMap.MapClassId, playerMap.RegionId);
                 case "PlayerOnSceneConditionNode":
                     StoryBooleanFields playerScene = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
-                    return (mapClassId == 11 || mapClassId == 13 || mapClassId == 14) && session != null && battleController == null
+                    return (mapClassId == 10 || mapClassId == 11 || mapClassId == 13 || mapClassId == 14) && session != null && battleController == null
                         && playerScene.SceneType == 3;
                 case "ActiveGoddessConditionNode":
                     StoryBooleanFields activeGoddess = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
@@ -261,7 +269,40 @@ namespace Zjcs.Presentation.World
                 case "CanBreakThroughRankConditionNode":
                     StoryBooleanFields rankBreak = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
                     return progression != null && progression.CanUpgradeSubRank(rankBreak?.SubRank ?? 0);
+                case "WaitNotInBattleConditionNode":
+                    return session != null && battleController == null;
+                case "TaskStateConditionNode":
+                    StoryBooleanFields taskFields = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
+                    return progressionSave != null && taskFields != null
+                        && progressionSave.GetMainlineTaskState(taskFields.ClassId, out OfflineMainlineTaskState taskState).Status == ProgressionResultStatus.Ready
+                        && (int)taskState == taskFields.State;
+                case "NodeRegisterConditionNode":
+                    StoryBooleanFields registerFields = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
+                    bool registered = !string.IsNullOrEmpty(registerFields?.Key) && storyUiNodes?.GetNode(registerFields.Key) != null;
+                    return registered == ((registerFields?.Register ?? 1) != 0);
+                case "IsStoryGoActiveNode":
+                    StoryBooleanFields goFields = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
+                    GameObject goNode = string.IsNullOrEmpty(goFields?.StoryGOKey) ? null : storyUiNodes?.GetNode(goFields.StoryGOKey);
+                    return goNode != null && goNode.activeSelf == ((goFields?.IsActive ?? 0) != 0);
+                case "QueryWindowStateNode":
+                    StoryBooleanFields queryWinFields = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
+                    string queryWinPath = queryWinFields?.WindowPrefab?.mWindowPath;
+                    bool winOpen = !string.IsNullOrEmpty(queryWinPath) && IsStoryWindowOpen(queryWinPath);
+                    return winOpen == ((queryWinFields?.IsOpened ?? 1) != 0);
+                case "HasCureItemNode":
+                    if (cureItemQuery == null)
+                        cureItemQuery = new HomeCureItemQuery(OfflineHomePlayerHealthConfiguration.LoadDefault().cooking, StoryItemCount);
+                    return cureItemQuery.HasCureItem();
+                case "EquipPosCanWearConditionNode":
+                    return CanStoryEquipPosWear(JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson));
+                case "HasEmptySkillSlotNode":
+                case "HasNoWearSkillNode":
+                case "HasNoWearSkillConditionNode":
+                    return EvaluateStorySkillSlotCondition(input.type, input.sourceJson);
+                case "EquipSkillCanUpgradeConditionNode":
+                    return CanStoryUpgradeEquippedSkill(input.sourceJson);
                 case "CanRepaireFurnitureConditionNode":
+                case "WaitHangUpUnlockMetConditionNode":
                     return false;
                 case "PublicBottomBarActiveConditionNode":
                     return Zjcs.Official.HomeHudUI.PublicBottomBar.Instance
@@ -317,6 +358,87 @@ namespace Zjcs.Presentation.World
 
         public static bool OfficialStoryProfessionMatches(int currentProfession, int targetProfession) =>
             currentProfession > 0 && targetProfession > 0 && currentProfession == targetProfession;
+
+        private bool CanStoryEquipPosWear(StoryBooleanFields fields)
+        {
+            if (fields?.EquipPos == null || fields.EquipPos.Length == 0
+                || progression?.EquipmentCatalog == null || progressionSave?.Save?.Player?.Equipment == null)
+                return false;
+            OfflineEquipmentProfile equipment = progressionSave.Save.Player.Equipment;
+            foreach (int position in fields.EquipPos)
+            {
+                if (fields.OnlyEmptyPos != 0
+                    && OfflineEquipmentOperations.EquippedItemIdAtPosition(equipment, position) != 0)
+                    continue;
+                if (equipment.Instances.Any(inst => inst != null
+                    && OfflineEquipmentOperations.PositionForItem(progression.EquipmentCatalog, inst.ItemId) == position))
+                    return true;
+            }
+            return false;
+        }
+
+        private static int[] ReadStorySkillTypes(JObject fields)
+        {
+            if (fields == null) return Array.Empty<int>();
+            if (fields["SkillTypes"] is JArray typesArr) return typesArr.Select(token => (int)token).ToArray();
+            if (fields["SkillType"] is JArray typeArr) return typeArr.Select(token => (int)token).ToArray();
+            return fields["SkillType"] != null ? new[] { (int)fields["SkillType"] } : Array.Empty<int>();
+        }
+
+        private static int[] StoryWornSkillPlanSlots(OfflineSkillProfile skills, int planIndex, int skillType)
+        {
+            if (skills?.Plans == null || planIndex < 0 || planIndex >= skills.Plans.Length || skills.Plans[planIndex] == null) return null;
+            return skillType == 100 ? skills.Plans[planIndex].ActiveSkills
+                : skillType == 101 ? skills.Plans[planIndex].PassiveSkills : null;
+        }
+
+        private bool EvaluateStorySkillSlotCondition(string nodeType, string sourceJson)
+        {
+            OfflineSkillProfile skills = progressionSave?.Save?.Player?.Skills;
+            if (skills == null || progression?.Catalog == null) return false;
+            JObject fields = string.IsNullOrWhiteSpace(sourceJson) ? new JObject() : JObject.Parse(sourceJson);
+            int planIndex = (int?)fields["SkillPlanIndex"] ?? 0;
+            bool onlyEmpty = ((int?)fields["OnlySlotEmpty"] ?? 0) != 0;
+            int[] types = ReadStorySkillTypes(fields);
+            if (nodeType == "HasNoWearSkillConditionNode" && types.Any(type => type != 100 && type != 101)) return false;
+            bool result = false;
+            foreach (int skillType in types)
+            {
+                int[] worn = StoryWornSkillPlanSlots(skills, planIndex, skillType);
+                if (worn == null) continue;
+                bool hasEmpty = worn.Any(id => id == 0);
+                if (nodeType == "HasEmptySkillSlotNode")
+                {
+                    if (hasEmpty) return true;
+                    continue;
+                }
+                if (onlyEmpty && !hasEmpty) continue;
+                bool hasAvailable = skills.Skills.Any(skill => skill != null && !worn.Contains(skill.ClassId)
+                    && progression.Catalog.ItemType(skill.ClassId) == skillType
+                    && OfflineSkillProgression.IsAvailableFor(progression.SkillDefinition(skill.ClassId), progression.SkillContext()));
+                result |= hasAvailable;
+            }
+            return result;
+        }
+
+        private bool CanStoryUpgradeEquippedSkill(string sourceJson)
+        {
+            OfflineSkillProfile skills = progressionSave?.Save?.Player?.Skills;
+            if (skills == null || progression?.SkillProgression == null) return false;
+            OfflineSkillPlayerContext context = progression.SkillContext();
+            // Original CheckIsMet uses HasSkillSlotCanLevelUp, which checks
+            // every configured slot, including empty slots, without plan filters.
+            foreach (int skillType in new[] { 100, 101 })
+            {
+                int slots = (skillType == 100 ? skills.ActiveSlotLevels : skills.PassiveSlotLevels)?.Length ?? 0;
+                for (int slot = 0; slot < slots; slot++)
+                {
+                    if (progression.SkillProgression.UpgradeSlot(skills.Clone(), context, skillType, slot).Code == OfflineSkillResultCode.Applied)
+                        return true;
+                }
+            }
+            return false;
+        }
 
         private object EvaluateStoryValue(Map10RuntimeStory story, Map10RuntimeStoryNode node, int depth = 0)
         {

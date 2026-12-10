@@ -26,9 +26,14 @@ namespace Zjcs.Presentation.World
     {
         private void StartFirstBattleIntroduction()
         {
-            if (!IsPlayerInStoryMap(10, 0) || HasStory("FirstBattle") || storyRunning || dialogueWaiting
+            if (AutoStartPaused || !IsPlayerInStoryMap(10, 0) || storyRunning || dialogueWaiting
                 || navigation.movementPath != null || battleController != null)
                 return;
+            if (HasStory("FirstBattle"))
+            {
+                EvaluateAutoStartStories();
+                return;
+            }
             Map10RuntimeStory graph = stories["FirstBattle"];
             Map10RuntimeStoryNode condition = graph.nodes.Single(node => node.type == "WaitStartStoryNode");
             int canStart = StoryNext(condition, "CanStart");

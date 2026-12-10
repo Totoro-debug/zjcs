@@ -48,6 +48,8 @@
 
 相关引导的血量、装备数量和技能数量条件按[当前人物条件来源](../../assets/reference/official-map/island-player-conditions-source-manifest.json)读取同一人物状态。装备数量只计已穿戴的非零物品身份；技能数量取各方案中指定类型已装备数量的最大值，不读取背包持有总数。血量比较保留官方浮点比较，原始零数量阈值不被抬高。
 
+首战后的自动剧情沿[当前共享调度接入](../../assets/reference/official-map/island-story-dispatch-source-manifest.json)检查原图入口、次数和等待条件；优先级相同时保留配置顺序。界面条件查询实际注册对象及其自身激活状态，装备与技能条件复用各自公共服务；家园专属操作仍由家园场景承接，不因条件接通而视为完整引导已经完成。
+
 `ClickFangBei` 与 `UnlockMonument` 的物件状态条件按[当前标签解析来源](../../assets/reference/official-map/story-entity-state-condition-source-manifest.json)核对标签所属地图与当前实体，再读取共用关卡状态存档。无效标签或旧实体 ID 保留官方地图零的行为，不回退匹配当前地图中的同号实体。完整剧情演出与事件调度仍须联合验证。
 
 治愈引导中的地图前台等待按[当前节点来源](../../assets/reference/official-map/story-map-front-wait-source-manifest.json)保留遮罩重置、输入阻断、地图前台与加载结束的联合条件及十秒游戏时间超时，不额外等待一帧。本地入口没有独立加载动画，加载结束读取共享世界与原生镜头的实际就绪状态；治愈窗口及完整引导仍须联合验证。

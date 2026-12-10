@@ -34,6 +34,7 @@ public static class Map10RegionPlayValidation
         var common = runtime.CommonModules;
         Require(common.IsReady, "The native map, original shared world and camera are ready");
         Map10RegionCatalogValidation.Check(runtime);
+        Map10StoryConditionValidation.Check(runtime);
         var session = (OfflineMainlineProgressSession)Read(runtime, "progressionSave");
         var all = ((IDictionary)Read(runtime, "mapEntities")).Values.Cast<object>().ToArray();
         var sourceLevel = common.RegionLevels.ReadLevel(region);
@@ -64,6 +65,12 @@ public static class Map10RegionPlayValidation
         var plants = common.Gatherables.ReadEntities().Where(p => p.Region == region).ToArray();
         Require(plants.Select(p => p.PlacementId).OrderBy(id => id).SequenceEqual(checkedPlants)
             && plants.All(p => p.EntityClassId == 8015 && p.Active), "All authored uncollected 青禾 sites are present in this region");
+        // Clear this scenario's other authored interactions as controlled
+        // prerequisites too; a gathering check must not silently bypass their
+        // real blocking bodies or replace production pathfinding.
+        foreach (object entity in all.Where(e => (int)Read(e, "Region") == region
+            && !checkedPlants.Contains((int)Read(e, "PlacementId")))) Call(runtime, "CompleteEntity", entity);
+        Call(runtime, "RefreshEntityActivity"); yield return null;
         stamina = session.InventoryCount(57);
         foreach (int id in checkedPlants)
         {

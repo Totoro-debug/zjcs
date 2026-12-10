@@ -816,20 +816,6 @@ namespace Zjcs.Presentation.World
             return (saved?.State ?? entity.State) == node.entityState;
         }
 
-        private static bool CompareStoryValues(int value, int target, int option)
-        {
-            switch (option)
-            {
-                case 0: return value == target;
-                case 1: return value != target;
-                case 2: return value > target;
-                case 3: return value < target;
-                case 4: return value >= target;
-                case 5: return value <= target;
-                default: throw new InvalidDataException("Unsupported official story comparison option: " + option);
-            }
-        }
-
         private void ShowStoryOptions(string storyName, Map10RuntimeStoryNode node, Action<int> selected)
         {
             if (node.options == null || node.options.Length == 0 || node.options.Length > 5)
@@ -1007,7 +993,7 @@ namespace Zjcs.Presentation.World
         private void EvaluateAutoStartStories()
         {
             if (AutoStartPaused || session == null || closed || storyRunning || dialogueWaiting
-                || battleController != null || mapClassId != 11)
+                || battleController != null || (mapClassId != 10 && mapClassId != 11))
                 return;
             int currentRegion = QueryStoryMapRegion(navigation.currentGrid);
             try
@@ -1015,7 +1001,7 @@ namespace Zjcs.Presentation.World
                 foreach (Map10RuntimeStory candidate in stories.Values
                     .Where(story => story != null && story.autoRunOnMeetCondition)
                     .OrderBy(story => story.order)
-                    .ThenBy(story => story.key, StringComparer.Ordinal))
+                    .ThenBy(story => mapClassId == 10 ? string.Empty : story.key, StringComparer.Ordinal))
                 {
                     if (candidate.maxCount >= 0 && GetStoryPlayCount(candidate.key) >= candidate.maxCount) continue;
                     if (!CanAutoStartStory(candidate)) continue;

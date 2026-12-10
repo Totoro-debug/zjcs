@@ -44,6 +44,8 @@ class Map10RuntimeSourceTests(unittest.TestCase):
                          'FirstWearEquip', 'FirstEquipSkill', 'FirstEnterMap'}
         self.assertEqual({s['key'] for s in self.runtime['stories']},
                          set(rows) - before_island | {'FangjianbeiActive'})
+        self.assertEqual([s['key'] for s in self.runtime['stories'] if s['key'] != 'FangjianbeiActive'],
+            [row['StoryName'] for row in self.source['storyRows'] if row['StoryName'] not in before_island])
         for story in self.runtime['stories']:
             if story['key'] == 'FangjianbeiActive':
                 continue

@@ -1,0 +1,52 @@
+{
+  "manifest": "911_156995",
+  "verified_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/StoryPlayManager.cs": "30a6d7a92bc4466b80858163b355a6edb3f05ad79563b493c007975875dfe295",
+    ".tools/source-packages/current/official-code/client-source/StoryGraph.cs": "d7ba7325b2ffeee2bd5a429cd030fbd49042999e4eae3b78b1f34043481ffddb",
+    ".tools/source-packages/current/official-code/client-source/WaitNotInBattleConditionNode.cs": "0e655862763bb91dee55b9bc2c390ce262c6739fe4712a9f7c3caf31b656b47d",
+    ".tools/source-packages/current/official-code/client-source/TaskStateConditionNode.cs": "8eae24fd42f1781ef06985e56fc9691ae06ee5a0ee59824c703519ef2fe4f382",
+    ".tools/source-packages/current/official-code/client-source/NodeRegisterConditionNode.cs": "8265eefe651bca5a190546444005f9084d89baaba7a9728fd84289b58543eb69",
+    ".tools/source-packages/current/official-code/client-source/IsStoryGoActiveNode.cs": "bf04fcf3607463e81d10d4bec83055f5c8f494405894058a6cdc75777ec88836",
+    ".tools/source-packages/current/official-code/client-source/QueryWindowStateNode.cs": "b60f0906eb1938cfa2952e24510cdf572dcf26c6c27aa92f25c5ff98492acfc3",
+    ".tools/source-packages/current/official-code/client-source/HasCureItemNode.cs": "51442dd6d89618760b17122bbc01435da092bf7e1d1642f0a45d383bc308c743",
+    ".tools/source-packages/current/official-code/client-source/EquipPosCanWearConditionNode.cs": "214090879a436dd0b93f6f2c0a0bcbf48c65cde96d3d8ab52e2a3c412d0958bb",
+    ".tools/source-packages/current/official-code/client-source/HasEmptySkillSlotNode.cs": "824345c13376a68421620082384fae3550d6ad8e6debb97ea65b33363b7cd02c",
+    ".tools/source-packages/current/official-code/client-source/HasNoWearSkillNode.cs": "72c28022aee8cdf8775a36a01a6d3a5b85dbb0352489f9c5f5482551a08b0e60",
+    ".tools/source-packages/current/official-code/client-source/HasNoWearSkillConditionNode.cs": "8ebbc50e90b0570cae6921f29ac461af6c65ec15aedffd37b3f3c6a3a94a9579",
+    ".tools/source-packages/current/official-code/client-source/EquipSkillCanUpgradeConditionNode.cs": "f9dd9196041c5242b5ae66e28ddc457b20106a4b3d7de368780348419ca7ad89",
+    ".tools/source-packages/current/official-code/client-source/PlayerOnSceneConditionNode.cs": "e35e7f6f14e572dcf6fc5ff40be9bb1a83bb954c00aa3fc731811c7e865ac941",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerItemManagerExt.cs": "9e5ef2768208f2c04427a4cb17691c0abedfc8476be16457b04e31b12ebf9bc9",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerSkillDataExt.cs": "652729ab09ccf86c680d1688e3d18d9d04df15cce1dc59607fa988cbaa19ac5c",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerSkllSlotDataExt.cs": "0bca3219d0e49f493591023d2d9d2918f242a961188f5ad5e5d1d2961a2ae7ee",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerEquipDataExt.cs": "9f7c046755848dff6c1260f54041cd7cad777b792283ecece29924c82b0d7935",
+    ".tools/source-packages/current/official-code/common-source/Common/TaskState.cs": "49ffb456f873fa2b7e43dda86ce5a7a5070a0380f3c3ce4b78477d1f4ab3d9c4",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "adapter_fragments": [
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryValues.cs",
+      "begin": "                case \"WaitNotInBattleConditionNode\":",
+      "end": "\n                case \"CanRepaireFurnitureConditionNode\":",
+      "normalized_sha256": "99278c89f193f7a5239969587f0d730da0bb752f8d3d6cf3ff394d35fde8330f"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryValues.cs",
+      "begin": "        private bool CanStoryEquipPosWear(",
+      "end": "\n        private object EvaluateStoryValue(",
+      "normalized_sha256": "cdadbcfe7bbddaecdbe1d5c6aa117772c0d357c6a3952c6506f853f0967ae772"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.Story.cs",
+      "begin": "        private void EvaluateAutoStartStories()",
+      "end": "\n        private bool CanAutoStartStory(",
+      "normalized_sha256": "f5d58558ed5835e6c1b3894bb80be4e1fb6d342cb98340895c18b3c06720b348"
+    }
+  ],
+  "tools": {
+    "scripts/record_island_story_dispatch.py": "f12e0cd139ff267cfdd13432edcbc69235020af8d778027fb3a649f441b76d4b"
+  },
+  "operation": "Route island automatic stories through the shared map dispatcher and original graph gates. Preserve lower-order priority and source insertion order on ties. Query real original UI registrations and activeSelf, worn equipment positions, available unworn skills and all upgradable skill slots through existing shared services. Home-scene-only actions remain owned by their scene; predicate binding does not certify their full tutorials."
+}

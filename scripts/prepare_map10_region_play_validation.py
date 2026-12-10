@@ -21,6 +21,7 @@ def prepare(work, region):
     folder = project / 'Assets/Editor/OpeningIslandEntryValidation'
     for source, target in (
         ('map10_region_play_validation', 'Map10RegionPlayValidation'),
+        ('map10_story_condition_validation', 'Map10StoryConditionValidation'),
         ('map10_region_catalog_validation', 'Map10RegionCatalogValidation'),
         ('map10_saving_chick_validation', 'Map10SavingChickValidation'),
         ('map10_chick_flight_validation', 'map10_chick_flight_validation'),
