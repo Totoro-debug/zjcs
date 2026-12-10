@@ -579,3 +579,5 @@
 [活动页与排行榜的既有武器加载器](daily-challenges/current-weapon-loaders-source-manifest.json)及独立图集按严格当前原生字段同步材质顺序与高清映射；原有映射按官方目标／染色 GUID 对关联，材质和占位纹理须逐项匹配实际当前原生对象与完整输出凭据。保留各页独立素材、提取别名、空元数据及载体格式，仅复用已有当前依赖，不转换未使用贴图；同格式直接替换。
 
 [既有武器资源目录与职业外观管理器](current-weapon-resource-catalogs-source-manifest.json)核对严格当前管理器字段、实际着色器与材质依赖、原生加载器及图集，以及每项已接入高／低清贴图的官方 GUID、直接引用或动态 Resources 地址。目录内容、顺序、载荷、资源身份及尚未绑定的范围保持原样，不转换额外贴图；内容和格式一致时直接沿用。
+
+[既有角色场景动作目录](battle-animation/current-scene-motion-catalog-source-manifest.json)按每行性别、动作名及原始模型动画包解析当前实际 AnimationClip 子对象，并与对应的完整当前输出凭据绑定。保留已有目录顺序、载荷、GUID 及加载入口；不将控制器子对象名称误作独立官方地址，不扩展尚未使用的动作。内容和格式一致时直接沿用。

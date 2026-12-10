@@ -49,3 +49,5 @@
 职业动画沿[免费原生迁移方案](character-creation.md#spine-迁移决策)。
 
 既有职业与战斗武器高、低清资源目录按[当前目录来源](../../assets/reference/current-weapon-resource-catalogs-source-manifest.json)维护：加载器地址及 GUID 对应当前官方配置，每个已接入贴图的直接引用或动态 Resources 地址均对应实际当前原生对象和完整输出凭据。外观管理器的 UI 染色着色器与默认骨骼材质沿相同来源核对；保留目录顺序与尚未绑定的贴图范围。
+
+已有场景动作目录按[当前动作目录来源](../../assets/reference/battle-animation/current-scene-motion-catalog-source-manifest.json)逐项对应男女模型的实际原生动画片段与完整当前输出凭据。保留既有性别、动作名称、顺序和片段引用；动画载荷沿各自来源维护，不主动扩展新动作。
