@@ -323,9 +323,11 @@ namespace Zjcs.Presentation.World
             completed?.Invoke();
         }
 
+        private bool graphDialogueMaskResetPending;
         private void PlayStory(string key, int groupId, Action complete, Map10RuntimeStoryNode graphNode = null)
         {
             graphDialogueSourceNode = graphNode;
+            graphDialogueMaskResetPending = graphNode != null;
             if (!stories.TryGetValue(key, out Map10RuntimeStory story) && !storySubgraphs.TryGetValue(key, out story))
                 throw new InvalidDataException("Official Map10 story is missing: " + key);
             Map10RuntimeDialogueGroup group = story.dialogueGroups.FirstOrDefault(value => value.Id == groupId);
@@ -380,6 +382,21 @@ namespace Zjcs.Presentation.World
             string panel = dialoguePanelKey;
             string prefix = "/" + panel;
             if (QueueNativeDialogue(panel, ShowDialogueLine, graphDialogueSourceNode == null)) return;
+            if (graphDialogueMaskResetPending)
+            {
+                // Original DialogNode/OptionDialogNode reset after OpenDialog
+                // completes and before waiting for the actual dialogue input.
+                storyMasks?.Manager.Reset();
+                if (panel == "OptionTalkDialog")
+                {
+                    // OptionTalkDialogPanel.DoInit calls OptionSlot.Reset on
+                    // the live instance, including a newly created popup.
+                    for (int index = 0; index < 5; index++)
+                        hud.ui.SetNodeActive(panel, StoryOptionSlotPath(index), false);
+                    hud.ui.SetNodeActive(panel, "/OptionTalkDialog/NextBtn", true);
+                }
+                graphDialogueMaskResetPending = false;
+            }
             if (panel == "OptionTalkDialog") hud.ui.SetOptionChoicesVisible(false);
             hud.ui.SetPanelActive(panel, true);
             OfficialMap10DialoguePortraitView portraits = DialoguePortraitsFor(panel);

@@ -1,0 +1,24 @@
+{
+  "manifest": "911_156995",
+  "verified_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/DialogNode.cs": "5a6062f4e7e8fb127e4b3aa7c304edf5d70afd873f0c7a8269fcdbba0832e48f",
+    ".tools/source-packages/current/official-code/client-source/OptionDialogNode.cs": "ffd6f7e92d3a3a7aefcb5f0bd19aff64e6aec1452b81610e969004fbc64633c0",
+    ".tools/source-packages/current/official-code/client-source/OptionTalkDialogPanel.cs": "87a71c8e9a934b6213ba7a1944d7c591b02ebb547ed086804c7eca5f3c427b58",
+    ".tools/source-packages/current/official-code/client-source/OptionSlot.cs": "145315cf46ac49607b8008b82e51d14eb52a48e5dc70d44fbc0227886b6ac0e9",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe"
+  },
+  "tools": {
+    "scripts/record_story_dialogue_initialization.py": "6086ccce32c21e066daf091d203963c61856f4eb5740479b226965419498f237"
+  },
+  "adapter_fragments": [
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.Dialogue.cs",
+      "begin": "        private bool graphDialogueMaskResetPending;",
+      "end": "\n        private void RequestDialogueAdvance()",
+      "normalized_sha256": "e48042c409cca0b280cbe8508b9b405d44eadd7204e62ecdd920b7d31b45f0d1"
+    }
+  ],
+  "operation": "DialogNode and OptionDialogNode reset the story mask after the real dialog opens and before awaiting dialogue input. Each live OptionTalkDialog instance clears all authored option items before its choice phase, including after destruction/recreation."
+}
