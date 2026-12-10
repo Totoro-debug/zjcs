@@ -16,6 +16,7 @@ SOURCES = [
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeStoryNpcs.cs',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeStoryNpcSpawning.cs',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryPlayables.cs',
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.Story.cs',
     'Assets/Game/Resources/Map10/NativeStoryPlayables/story-registry.json',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.Lifecycle.cs',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeGround.cs',
