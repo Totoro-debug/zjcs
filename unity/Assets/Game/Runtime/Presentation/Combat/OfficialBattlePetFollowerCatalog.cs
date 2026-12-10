@@ -14,9 +14,9 @@ namespace Zjcs.Presentation.Combat
             public string modelPath, movePlayable;
             [NonSerialized] public GameObject MovePlayable;
         }
-        [Serializable] private sealed class Configuration { public string manifest; public Binding[] models; }
+        [Serializable] private sealed class Configuration { public Binding[] models; }
         [Serializable] private sealed class Graph { public string id, resource; }
-        [Serializable] private sealed class Graphs { public string manifest; public Graph[] graphs; }
+        [Serializable] private sealed class Graphs { public Graph[] graphs; }
         private readonly Dictionary<int, Binding> bindings = new Dictionary<int, Binding>();
 
         public static OfficialBattlePetFollowerCatalog Load()
@@ -26,8 +26,8 @@ namespace Zjcs.Presentation.Combat
             if (!input || !graphInput) throw new InvalidOperationException("Original battle pet followers are unavailable.");
             var data = JsonUtility.FromJson<Configuration>(input.text);
             var graphs = JsonUtility.FromJson<Graphs>(graphInput.text);
-            if (data?.manifest != "911_156995" || data.models?.Length != 21 || graphs?.manifest != "911_156995")
-                throw new InvalidOperationException("Original battle pet follower versions differ.");
+            if (data?.models == null || data.models.Length == 0 || graphs?.graphs == null || graphs.graphs.Length == 0)
+                throw new InvalidOperationException("Original battle pet follower bindings are incomplete.");
             var prefabs = new Dictionary<string, GameObject>();
             foreach (var row in graphs.graphs)
                 prefabs.Add(row.id, Resources.Load<GameObject>(row.resource)

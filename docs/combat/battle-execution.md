@@ -28,6 +28,8 @@
 
 既有战斗宠物控件的引用、动画和显示配置按[当前宠物控件来源](../../assets/reference/battle-hud/current-pet-widget-source-manifest.json)核对；头像和技能图标按各自来源维护。
 
+战斗宠物跟随及传送目录按模型条目、动作图地址和实际本地资源引用加载；运行时不读取来源版本或限定某版的条目数量，来源身份由提取配置与资源凭据维护。
+
 既有战斗技能槽引用、状态切换和宠物解锁条件按[当前技能槽来源](../../assets/reference/battle-hud/current-skill-slots-source-manifest.json)维护，保留已有节点和配置格式。
 
 已用怪物血条层数按[当前配置来源](../../assets/reference/battle-rules/current-monster-hp-plies-source-manifest.json)维护，保留原有表结构和加载绑定。

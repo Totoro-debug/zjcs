@@ -40,7 +40,7 @@ def build(item, spec_path=None):
         baseline_sources.extend((identity(path), identity(receipt)))
     wanted = {str(value) for value in spec.get('rule_pack_entities', spec['entities'])}
     with Apk.current() as apk:
-        code = ROOT / '.tools/source-packages/current' / apk.version / 'official-code'
+        code = apk.source.prepared_path / 'official-code'
         formats, constructors = Formats(code), Constructors(code)
         inputs, entities, locations = [], {}, {}
         for name in spec['rule_pack_fragments']:

@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 from official_apk import ROOT
+from official_source import OfficialSource
 from UnityPy.helpers.TypeTreeGenerator import TypeTreeGenerator
 from UnityPy.helpers.TypeTreeNode import TypeTreeNode
 from UnityPy.helpers import TypeTreeHelper
@@ -48,7 +49,7 @@ Remove-Item -LiteralPath '{(folder/'temporary.dll').as_posix()}'
             subprocess.run(['pwsh','-NoProfile','-File',str(script)],check=True,stdout=subprocess.DEVNULL)
             (folder / 'source.sha256').write_text(fingerprint)
         self.generator = TypeTreeGenerator('2022.3.60f1', generator='AssetsTools')
-        selected_code = Path(code_root) if code_root is not None else ROOT / '.tools/source-packages/current/884_156692/official-code'
+        selected_code = Path(code_root) if code_root is not None else OfficialSource().prepared_path / 'official-code'
         self.generator.load_local_dll_folder(str(selected_code / 'managed/decoded'))
         self.generator.load_dll(target.read_bytes())
         self.generator.load_dll((folder/'UnityEngine.TilemapModule.dll').read_bytes())
@@ -60,7 +61,7 @@ Remove-Item -LiteralPath '{(folder/'temporary.dll').as_posix()}'
         for path in overrides.values():self.generator.load_dll(path.read_bytes())
         self.generator.load_dll(Path(os.environ.get('WINDIR','C:/Windows'),'Microsoft.NET/Framework64/v4.0.30319/mscorlib.dll').read_bytes())
         self.generator.load_dll(Path(os.environ.get('WINDIR','C:/Windows'),'Microsoft.NET/Framework64/v4.0.30319/System.Core.dll').read_bytes())
-        dotnet = Path(subprocess.check_output(['where.exe','dotnet'],text=True).splitlines()[0]).parent
+        dotnet = ROOT / '.tools/dotnet'
         runtime = sorted((dotnet/'shared/Microsoft.NETCore.App').iterdir(),key=lambda p:tuple(map(int,p.name.split('.'))))[-1]
         for name in ['System.Runtime','System.Private.CoreLib','System.Collections']:
             self.generator.load_dll((runtime/(name+'.dll')).read_bytes())

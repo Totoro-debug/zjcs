@@ -14,9 +14,9 @@ namespace Zjcs.Presentation.Combat
             public string hidePlayable, showPlayable;
             [NonSerialized] public GameObject HidePlayable, ShowPlayable;
         }
-        [Serializable] private sealed class Configuration { public string manifest; public Binding[] models; }
+        [Serializable] private sealed class Configuration { public Binding[] models; }
         [Serializable] private sealed class Graph { public string id, resource; }
-        [Serializable] private sealed class Graphs { public string manifest; public Graph[] graphs; }
+        [Serializable] private sealed class Graphs { public Graph[] graphs; }
         private readonly Dictionary<int, Binding> bindings = new Dictionary<int, Binding>();
 
         public static OfficialBattlePetTransferCatalog Load()
@@ -26,8 +26,8 @@ namespace Zjcs.Presentation.Combat
             if (!data || !graphData) throw new InvalidOperationException("Original pet transfer bindings are unavailable.");
             var configuration = JsonUtility.FromJson<Configuration>(data.text);
             var graphs = JsonUtility.FromJson<Graphs>(graphData.text);
-            if (configuration?.manifest != "911_156995" || configuration.models?.Length != 21 || graphs?.manifest != "911_156995")
-                throw new InvalidOperationException("Original pet transfer source versions differ.");
+            if (configuration?.models == null || configuration.models.Length == 0 || graphs?.graphs == null || graphs.graphs.Length == 0)
+                throw new InvalidOperationException("Original pet transfer bindings are incomplete.");
             var prefabs = new Dictionary<string, GameObject>();
             foreach (var row in graphs.graphs)
                 prefabs.Add(row.id, Resources.Load<GameObject>(row.resource)
