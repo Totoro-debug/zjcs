@@ -591,3 +591,5 @@
 [既有伙伴详情角色资源目录](current-partner-detail-actor-catalog-source-manifest.json)将直接引用和 Resources 动态地址关联当前官方配置、加载器、预制体及贴图 GUID；每个图集提取别名对应唯一既有当前图集副本。实际原生身份按完整输出凭据、受哈希约束的父级记录、原生对象摘要或完整包摘要及对象编号核对；保留目录顺序、别名、素材实例和加载范围，不转换未使用伙伴，内容和格式一致时直接沿用。
 
 [既有技能内嵌 3205 Mecanim 资料与目录](battle-animation/current-embedded-mecanim-catalogs-source-manifest.json)按严格当前字段、实际层级及控制器图关联现有清单、图集、低清加载器和资源目录；材质逐字段及浮点位值核对，实际引用和动态贴图使用完整当前输出凭据。现有技能图资源沿其完整当前迁移记录复用，着色器仅允许保留既有命名空间差异且完整程序相同；读取兼容标签和历史来源记录保留，当前真实输入另行记录。内容和格式一致时保留载荷，不转换额外资源。
+
+[既有 Windows 音频 SDK 与 DSP](battle-animation/current-wwise-windows-sdk-source-manifest.json)保留独立厂商平台来源，沿最新固定 APK 的完整音频引擎摘要及实际 ARM64 版本 getter 对应相同 SDK 构建。厂商清单、原始包及所需 DLL 逐项核对摘要，现有 PE32+ AMD64 载荷、GUID 和 Profile／Release／DSP 导入分工保持原样；Windows ABI 适配、游戏设置、音频包和路由分别维护，不扩展 SDK 资源或进行同格式运行验证。
