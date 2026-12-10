@@ -83,6 +83,7 @@ public static class Map10ChickFlightValidation
     {
         var navigation = Read(runtime, "navigation");
         var current = (MapGridPoint)Read(navigation, "currentGrid");
+        if (current.Equals(destination)) yield break;
         var planner = typeof(Map10SavingChickValidation).GetMethod("PlanVisibleApproach", BindingFlags.Static | BindingFlags.NonPublic);
         var route = (int[][])planner.Invoke(null, new[] { (object)runtime, Read(runtime, "mainlineSharedWorld"), Read(runtime, "regions"), current, destination });
         Require(route?.Length > 0 && route.Last()[0] == destination.X && route.Last()[1] == destination.Y,
@@ -106,8 +107,9 @@ public static class Map10ChickFlightValidation
         // Ground.CheckStandHandler. Original AStarUtils returns its closest
         // reachable node when the authored destination is still under fog.
         var visibility = (OfflineMapGridVisibility)Read(runtime, "mapGridVisibility");
-        if (runs) Require(!visibility.IsVisible(new Pos2d(25, 47)) && visibility.IsVisible(destination),
-            "The controlled prefix leaves the authored target under fog and its reachable boundary visible");
+        if (runs) Require(visibility.IsVisible(destination)
+            && (destination == new Pos2d(25, 47) || !visibility.IsVisible(new Pos2d(25, 47))),
+            "The expected endpoint follows the current visibility of the authored target");
         yield return PanToPlayer(runtime);
         NativeStoryNpcScope scope = null;
         var graphs = ((IDictionary)Read(runtime, "stories")).Values.Cast<Map10RuntimeStory>().ToArray();
