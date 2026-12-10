@@ -585,3 +585,5 @@
 [既有怪物外观选择目录](battle-animation/current-monster-appearance-catalog-source-manifest.json)核对完整当前渲染器和材质属性组件字段、实际节点路径、骨骼／图集关系及原生加载器配置；直接复制网格的分支另核对复制节点与替换材质。所有既有素材引用均关联完整当前凭据，材质按实际原生对象身份匹配，保留目录载荷、顺序、低清默认值及资源身份，不转换未使用怪物或进行同格式运行验证。
 
 [既有伙伴外观选择目录](battle-animation/current-partner-appearance-catalog-source-manifest.json)按实际当前实体预制体核对完整材质属性及各部件外观组件字段、层级路径、目标渲染器、启用状态与原生骨骼／图集／加载器关系。各材质匹配实际当前原生对象，所有既有资源引用须具备完整当前输出凭据；保留历史适配编号、各部件、目录格式及 GUID，不转换未使用伙伴，内容与格式一致时直接沿用。
+
+[既有活动怪物图标资源目录](daily-challenges/current-activity-monster-catalog-source-manifest.json)按当前官方地址及贴图 GUID 核对实际原生对象、直接引用和动态 Resources 路径。预制体沿有哈希约束的父级输出凭据关联，整包相同的资源核对当前完整包身份；保留已有六个怪物、图集别名、素材实例及目录载荷，不转换额外资源，内容和格式一致时直接沿用。
