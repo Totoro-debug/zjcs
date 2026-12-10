@@ -2437,3 +2437,5 @@
 既有五个路障弹窗图标按[当前图标来源](../../assets/reference/npc-assistance/current-roadblock-dialog-icons-source-manifest.json)关联原生完整层级及精灵依赖；字段和实际引用一致，保留现有投影、图标范围和 GUID，同格式直接沿用。
 
 路障显示目录按[当前目录来源](../../assets/reference/npc-assistance/current-roadblock-display-catalog-source-manifest.json)关联当前预制体、图标、背景、激活音效及原生区域标签。目录保留现有运行入口检查的兼容版本标签，实际资源版本由当前来源凭据约束；内容与格式一致时直接沿用，不扩展地图资源。
+
+道路提示 TipInfo1 按[当前共享提示来源](../../assets/reference/npc-assistance/current-shared-tip-info-prefabs-source-manifest.json)关联当前原生完整层级，保留现有字体与材质子资源引用；共享字形缓存内容按字体独立来源维护，格式一致时直接沿用预制体。

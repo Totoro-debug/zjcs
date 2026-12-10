@@ -1,0 +1,593 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/daily-challenges/activity-page-native-source-manifest.json": "fdde8fc177eba692cb5bebf011e2b5677aacf9de4a1b49bd105f2a8f59b6fe40",
+    "output/validation/resource-refresh-c54fe41685a04c8dbc9866f54104bdc5/e33db10c3f6235b78aee38836383fdcb.bundle": "f0ad9fb271cc774ce91a9c9fc4736c9fe8f8eecc44275ad146dd7daddc984955",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
+    "unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Image.cs.meta": "5d5268c445723f854020175a8fdfe91d4ca7fbc62f360438d4224a3ecca32066",
+    "unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Image.cs": "351dd72516d240f5722c55f72f8e95a0a92cf71e83358bbc922eee47bdb78502",
+    "unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Layout/LayoutElement.cs.meta": "10054a60194f0eb3ad44e4448e6a985b477e5d3421055976067aaefaafdf7653",
+    "unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Layout/LayoutElement.cs": "c6e88f6d086a6dfc4111a03024ea1279d6d2c6b755e0a5df50f64dfa06edd732",
+    "unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Layout/HorizontalLayoutGroup.cs.meta": "6056786a4f956f0ecf2c9a50b877b43200f97b28e1f2d97aceef2e38c453a3a9",
+    "unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Layout/HorizontalLayoutGroup.cs": "60c993b71761a9b431b8321f58ef397a100cd0f7febcf4d82c3e82e30b58459b",
+    "unity/Library/PackageCache/com.unity.textmeshpro@3.0.6/Scripts/Runtime/TextMeshProUGUI.cs.meta": "dabd328cbb3096519a4356686931a62663f4c934771d9525260ca4d6972620fd",
+    "unity/Library/PackageCache/com.unity.textmeshpro@3.0.6/Scripts/Runtime/TextMeshProUGUI.cs": "f25b03386b3b6eaef0f6f164ae0230b74f09ea53145fdf8bcb6d4a01786af425",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "assets/reference/npc-assistance/roadblock-source-manifest.json": "32e47a796a188efdf1b9a5074f69daa151541fdea78030465e5b517f1ce7fb44",
+    "unity/Assets/Game/Resources/Map14/UI/TipInfo1.prefab": "fa3f1ceefc9b6dfa9412d393205ae7ce60c8ab3134174b3eff787dd5a968f08b",
+    "unity/Assets/Game/Resources/Map14/UI/TipInfo1.prefab.meta": "c1ec52481875efa0f68e8e05dfc84424e919ee174e092762bc279197312249f4",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/TipInfo.cs": "4cbfadda4b4f228b273070a5658bd572574446866a6b69e6f8909bd2fbe0cc22",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/TipInfo.cs.meta": "46994ae72fcc67ff655620625ef1b0fed6e3f32811913a72c864d78696ea3fac",
+    "unity/Assets/Game/Resources/Combat/FZY4K-Dynamic.asset.meta": "77e6406421a3e990a1588a232e6b8e35036868945520c6eebe8329a5ac98803c",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldMultiLanguageText.cs": "64bb36a9f1d97f693309d6dc8733e556b97ec5e6e0ba3b40cc6b8e5091a757d7",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldMultiLanguageText.cs.meta": "b3800ddfd9284bb2c13282b37175e83c6b21673564bc1683db546fc6cd6e2d38",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/ImgTop_Zs2-84ab8f64d4.png": "661cdeb8c2e4960c36407a506bfbf10e21b9c587372fbb98eb0fee419350a49a",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/ImgTop_Zs2-84ab8f64d4.png.meta": "3718a4f347f25d9a7be476dc3c6475088ec881e573ffb5df5d9a8ac4c343bf41",
+    "assets/reference/official-map/current-roadblock-ui-images-source-manifest.json": "a5c9e711c1f4d760da391dafa0a4679a3a4b5ff38705c21175bc0758520d8875",
+    "unity/Assets/Official/DailyChallenges/UI/Activity/NativePrefabs/d1f5532a8b958e15.prefab": "1d7fcc7c1fb8cdaff75de16bac5344a28ae6c49cfee15b09615149b87e35763c",
+    "unity/Assets/Official/DailyChallenges/UI/Activity/NativePrefabs/d1f5532a8b958e15.prefab.meta": "6fe243c2066b58636bb2d0f6b8db09abfd3900a32ebaa16a7caaa6424be48000",
+    "unity/Assets/Official/DailyChallenges/UI/Activity/Image/UI/Common/Common_Atlas/ImgTop_Zs2.asset": "c2ea3113ffb08770ab3128cf520284d71dd8da64679e492ba66948badaf0a4e7",
+    "unity/Assets/Official/DailyChallenges/UI/Activity/Image/UI/Common/Common_Atlas/ImgTop_Zs2.asset.meta": "ba8efbf8131faf9135eef39cc3c6017dcd444e966ad0ed67acd34a7e4e4c9b14",
+    "assets/reference/daily-challenges/current-activity-images-source-manifest.json": "83608a448ca206d0254620a1890a05572bfa3f550c90d7b95f30794ef3f7f5ea",
+    "unity/Assets/Official/DailyChallenges/UI/Activity/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset": "4abc16d5e9238ffb3e11471d3596e4d47973581b680ffef9a9959d1a4a4d576a",
+    "unity/Assets/Official/DailyChallenges/UI/Activity/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset.meta": "95139bca23a45b1e4901ba79615a9189fbf704068be55ab7ccddab606364c172",
+    "assets/reference/current-existing-sdf-fonts-source-manifest.json": "6b6e1db1e1ecd6b08f6048856d7e93ab61615334aed2b9378f577f8775ca84cc",
+    "unity/Assets/Official/DailyChallenges/UI/Activity/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_0.mat": "c22d659dc79eabeaf76dc39208e053e6e5a472fbc0b3f1790740886aaf114f4a",
+    "unity/Assets/Official/DailyChallenges/UI/Activity/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_0.mat.meta": "0567ba1fa39ee33499090de3d8a7f918eb766ff44c971d06d2f5ceba9be91c1c",
+    "assets/reference/current-material-assets-source-manifest.json": "005ca6f2305d605084cc59cf360420690097c79580749f707c96a410b0e928b5",
+    "assets/reference/daily-challenges/activity-rank-native-source-manifest.json": "92cde0fee39f619cd8a96ac85ab33bd6045dc9d07f757d70e0e2a6a9102adefb",
+    "unity/Assets/Official/DailyChallenges/UI/Rank/NativePrefabs/d1f5532a8b958e15.prefab": "5df4f4800679cdfdf45ee7706737a26b218ef1f0ecf04bb0d5e9e011ac41ba5c",
+    "unity/Assets/Official/DailyChallenges/UI/Rank/NativePrefabs/d1f5532a8b958e15.prefab.meta": "5474a8e6a32f7b368270214146197566808a1177b0ebf18def9e606eace7bd29",
+    "unity/Assets/Official/DailyChallenges/UI/Rank/Image/UI/Common/Common_Atlas/ImgTop_Zs2.asset": "c2ea3113ffb08770ab3128cf520284d71dd8da64679e492ba66948badaf0a4e7",
+    "unity/Assets/Official/DailyChallenges/UI/Rank/Image/UI/Common/Common_Atlas/ImgTop_Zs2.asset.meta": "5e75b5b863be016e668867157cddbc93b84d493336856d130450d24a098d3351",
+    "assets/reference/daily-challenges/current-rank-images-source-manifest.json": "35fe77b440bb91f3919bd9b05b479b673705985373dcf8bef0e1a9cb0799c5fb",
+    "unity/Assets/Official/DailyChallenges/UI/Rank/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset": "8f9a88b9a19682eccc86b57f3f71586133563471ef77f9815f3edde123a3870b",
+    "unity/Assets/Official/DailyChallenges/UI/Rank/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset.meta": "f98b38765a8977a21703ea24dc6b01ea0468d5ee8092d0a875ed3ee8b214d0de",
+    "unity/Assets/Official/DailyChallenges/UI/Rank/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_0.mat": "9fe6d74fd452ea20485250f8118a616dab6382bbf94b9ff504c1c91562339e5d",
+    "unity/Assets/Official/DailyChallenges/UI/Rank/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_0.mat.meta": "0f59fd760f020ef925fa910bbe28151774762bbbf6f418e055e22e21704c58a9",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/bind_current_shared_tip_info_prefabs.py": "e7e8a537e2cf170aa2390f49fe536e1a4c5a7150ef8316b944681738bab300b8",
+    "scripts/current_installed_output_proofs.py": "f74c8105e963d7129daee6c4cb444640fa7109d582252ed1a174437ae99a10bb",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/official_unity_schema.py": "5cafca361f53d5fd56ef6259967c7aae7ff3118675bebb9ec941d41389d93d64",
+    "scripts/bind_current_map_radar_prefabs.py": "d6ad00c06e35a86af4aecec3bdc27f1b48cb8111d015a388bb3eefb07969da9e",
+    "scripts/bind_current_884_shifted_ui_prefabs.py": "c525b56cfb0029cf87b74468e0e01d2182ce98c3012cd6f6f7b72d5fea7c27a0",
+    "scripts/bind_current_reindexed_control_subtrees.py": "ac7dab9c64297c2ff1a446212c57c628416604fbb3170b941184a8e9c604e737",
+    "scripts/bind_current_unchanged_map14_prefab_graphs.py": "01156171c0333ccda13c8564fc5fe9ab8d31bda74941e737b483909bec375f60",
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Map14/UI/TipInfo1.prefab",
+      "sha256": "fa3f1ceefc9b6dfa9412d393205ae7ce60c8ab3134174b3eff787dd5a968f08b",
+      "previous_sha256": "fa3f1ceefc9b6dfa9412d393205ae7ce60c8ab3134174b3eff787dd5a968f08b",
+      "meta_sha256": "c1ec52481875efa0f68e8e05dfc84424e919ee174e092762bc279197312249f4",
+      "historical_receipt": "assets/reference/npc-assistance/roadblock-source-manifest.json",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_common.bundle",
+        "bundle_hash": "99c6775bc94ac33d146effdd8af899da",
+        "path_id": "5788710551458217627",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/99c6775bc94ac33d146effdd8af899da.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 252925,
+        "bundle_sha256": "f87a18a26df0929e6780b5b61452f6711d10368c94ac74a9603921925923f9cd"
+      },
+      "object_sha256": "b7c087fb1a835f0875be93425513b28c8140ca4261d20d1d2cc1da92ff286772"
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Activity/NativePrefabs/d1f5532a8b958e15.prefab",
+      "sha256": "1d7fcc7c1fb8cdaff75de16bac5344a28ae6c49cfee15b09615149b87e35763c",
+      "previous_sha256": "1d7fcc7c1fb8cdaff75de16bac5344a28ae6c49cfee15b09615149b87e35763c",
+      "meta_sha256": "6fe243c2066b58636bb2d0f6b8db09abfd3900a32ebaa16a7caaa6424be48000",
+      "historical_receipt": "assets/reference/daily-challenges/activity-page-native-source-manifest.json",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_common.bundle",
+        "bundle_hash": "99c6775bc94ac33d146effdd8af899da",
+        "path_id": "5788710551458217627",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/99c6775bc94ac33d146effdd8af899da.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 252925,
+        "bundle_sha256": "f87a18a26df0929e6780b5b61452f6711d10368c94ac74a9603921925923f9cd"
+      },
+      "object_sha256": "b7c087fb1a835f0875be93425513b28c8140ca4261d20d1d2cc1da92ff286772"
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Rank/NativePrefabs/d1f5532a8b958e15.prefab",
+      "sha256": "5df4f4800679cdfdf45ee7706737a26b218ef1f0ecf04bb0d5e9e011ac41ba5c",
+      "previous_sha256": "5df4f4800679cdfdf45ee7706737a26b218ef1f0ecf04bb0d5e9e011ac41ba5c",
+      "meta_sha256": "5474a8e6a32f7b368270214146197566808a1177b0ebf18def9e606eace7bd29",
+      "historical_receipt": "assets/reference/daily-challenges/activity-rank-native-source-manifest.json",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_common.bundle",
+        "bundle_hash": "99c6775bc94ac33d146effdd8af899da",
+        "path_id": "5788710551458217627",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/99c6775bc94ac33d146effdd8af899da.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 252925,
+        "bundle_sha256": "f87a18a26df0929e6780b5b61452f6711d10368c94ac74a9603921925923f9cd"
+      },
+      "object_sha256": "b7c087fb1a835f0875be93425513b28c8140ca4261d20d1d2cc1da92ff286772"
+    }
+  ],
+  "native_objects": [
+    {
+      "path_id": "-159230663965933925",
+      "type": "MonoBehaviour",
+      "previous_sha256": "fbb9b2bf4d1c4657c60f09f8a43b80264e7ec242afdd465cfe112ed6edf59c9f",
+      "sha256": "fbb9b2bf4d1c4657c60f09f8a43b80264e7ec242afdd465cfe112ed6edf59c9f",
+      "references": [
+        [
+          ".m_GameObject",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "5788710551458217627"
+        ],
+        [
+          ".m_Script",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "-3229211799126679632"
+        ]
+      ]
+    },
+    {
+      "path_id": "-2804477516979372389",
+      "type": "MonoBehaviour",
+      "previous_sha256": "facfa1abbc7f667368b8f82f103a2793261fcc3f6e58407e7836a60c17924e37",
+      "sha256": "facfa1abbc7f667368b8f82f103a2793261fcc3f6e58407e7836a60c17924e37",
+      "references": [
+        [
+          ".m_GameObject",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "-759704337822974309"
+        ],
+        [
+          ".m_Script",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "7477354737935883349"
+        ],
+        [
+          ".m_fontAsset",
+          "cab-43221b4d126447a2b398f3477e814a2c",
+          "-1054575886599457342"
+        ],
+        [
+          ".m_sharedMaterial",
+          "cab-43221b4d126447a2b398f3477e814a2c",
+          "8668477128756491714"
+        ]
+      ]
+    },
+    {
+      "path_id": "-450247757411058021",
+      "type": "CanvasRenderer",
+      "previous_sha256": "890b5cade899d2f478724ca6f2abaf1163946033bd24911e642a17132d5e7dc2",
+      "sha256": "890b5cade899d2f478724ca6f2abaf1163946033bd24911e642a17132d5e7dc2",
+      "references": [
+        [
+          ".m_GameObject",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "4789539099895529115"
+        ]
+      ]
+    },
+    {
+      "path_id": "-4556816367828140389",
+      "type": "MonoBehaviour",
+      "previous_sha256": "144305cb6600a48971ddd4cdc3feead12919a27c190e7d33cd33e5db55e0262b",
+      "sha256": "144305cb6600a48971ddd4cdc3feead12919a27c190e7d33cd33e5db55e0262b",
+      "references": [
+        [
+          ".m_GameObject",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "4789539099895529115"
+        ],
+        [
+          ".m_Script",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "350208831926335389"
+        ],
+        [
+          ".m_Sprite",
+          "cab-b162472e6e43e3e3d8cef5582d2f004d",
+          "3950872602804306287"
+        ]
+      ]
+    },
+    {
+      "path_id": "-759704337822974309",
+      "type": "GameObject",
+      "previous_sha256": "ff24a5af66ad64b866e6aae9af3877c64b13087af48d1ede70cdde59d57e08d6",
+      "sha256": "ff24a5af66ad64b866e6aae9af3877c64b13087af48d1ede70cdde59d57e08d6",
+      "references": [
+        [
+          ".m_Component[0].component",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "4183155838784175771"
+        ],
+        [
+          ".m_Component[1].component",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "-9086325726183424357"
+        ],
+        [
+          ".m_Component[2].component",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "7629917987586571931"
+        ],
+        [
+          ".m_Component[3].component",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "-2804477516979372389"
+        ]
+      ]
+    },
+    {
+      "path_id": "-9086325726183424357",
+      "type": "CanvasRenderer",
+      "previous_sha256": "01b06aa4b679b3b25b4b377d3173ffe5e5b420e2bca694ab6a1de6c58f28ecfe",
+      "sha256": "01b06aa4b679b3b25b4b377d3173ffe5e5b420e2bca694ab6a1de6c58f28ecfe",
+      "references": [
+        [
+          ".m_GameObject",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "-759704337822974309"
+        ]
+      ]
+    },
+    {
+      "path_id": "2166030926388723355",
+      "type": "MonoBehaviour",
+      "previous_sha256": "cc33649b6a90f43612d2cba5e8e218357ca27dc98adc5886ed0e944aa4683a9a",
+      "sha256": "cc33649b6a90f43612d2cba5e8e218357ca27dc98adc5886ed0e944aa4683a9a",
+      "references": [
+        [
+          ".m_GameObject",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "4789539099895529115"
+        ],
+        [
+          ".m_Script",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "-8545018526213454877"
+        ]
+      ]
+    },
+    {
+      "path_id": "3371157195878891163",
+      "type": "MonoBehaviour",
+      "previous_sha256": "0ec58eb99670b4d4bf3ec7882c364b708b2b83045ec88810114db65d7ce05034",
+      "sha256": "0ec58eb99670b4d4bf3ec7882c364b708b2b83045ec88810114db65d7ce05034",
+      "references": [
+        [
+          ".mImage",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "-4556816367828140389"
+        ],
+        [
+          ".mInfoText",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "7629917987586571931"
+        ],
+        [
+          ".m_GameObject",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "5788710551458217627"
+        ],
+        [
+          ".m_Script",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "7450878102988576182"
+        ]
+      ]
+    },
+    {
+      "path_id": "4148298611940720283",
+      "type": "RectTransform",
+      "previous_sha256": "23592d81ae7064f56615ba8a6bdb5614cf7b049697f3442caf1c8a5bc5de486b",
+      "sha256": "23592d81ae7064f56615ba8a6bdb5614cf7b049697f3442caf1c8a5bc5de486b",
+      "references": [
+        [
+          ".m_Father",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "7208196843031035547"
+        ],
+        [
+          ".m_GameObject",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "4789539099895529115"
+        ]
+      ]
+    },
+    {
+      "path_id": "4183155838784175771",
+      "type": "RectTransform",
+      "previous_sha256": "d4f2b847b3df12d719874fc49ae7956d20299549a0925ff6ab95be5371bd11ee",
+      "sha256": "d4f2b847b3df12d719874fc49ae7956d20299549a0925ff6ab95be5371bd11ee",
+      "references": [
+        [
+          ".m_Father",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "7208196843031035547"
+        ],
+        [
+          ".m_GameObject",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "-759704337822974309"
+        ]
+      ]
+    },
+    {
+      "path_id": "4789539099895529115",
+      "type": "GameObject",
+      "previous_sha256": "41b2ff380f0ac2411ee641e15f2b99902285e35c4f699cff3227ae9b1d660288",
+      "sha256": "41b2ff380f0ac2411ee641e15f2b99902285e35c4f699cff3227ae9b1d660288",
+      "references": [
+        [
+          ".m_Component[0].component",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "4148298611940720283"
+        ],
+        [
+          ".m_Component[1].component",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "-450247757411058021"
+        ],
+        [
+          ".m_Component[2].component",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "-4556816367828140389"
+        ],
+        [
+          ".m_Component[3].component",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "2166030926388723355"
+        ]
+      ]
+    },
+    {
+      "path_id": "5788710551458217627",
+      "type": "GameObject",
+      "previous_sha256": "b7c087fb1a835f0875be93425513b28c8140ca4261d20d1d2cc1da92ff286772",
+      "sha256": "b7c087fb1a835f0875be93425513b28c8140ca4261d20d1d2cc1da92ff286772",
+      "references": [
+        [
+          ".m_Component[0].component",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "7208196843031035547"
+        ],
+        [
+          ".m_Component[1].component",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "-159230663965933925"
+        ],
+        [
+          ".m_Component[2].component",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "3371157195878891163"
+        ]
+      ]
+    },
+    {
+      "path_id": "7208196843031035547",
+      "type": "RectTransform",
+      "previous_sha256": "234e34ab15e5fe51864c6ff4bb188bced3c8c5e41d6c571168b9928a0209e45f",
+      "sha256": "234e34ab15e5fe51864c6ff4bb188bced3c8c5e41d6c571168b9928a0209e45f",
+      "references": [
+        [
+          ".m_Children[0]",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "4148298611940720283"
+        ],
+        [
+          ".m_Children[1]",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "4183155838784175771"
+        ],
+        [
+          ".m_GameObject",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "5788710551458217627"
+        ]
+      ]
+    },
+    {
+      "path_id": "7629917987586571931",
+      "type": "MonoBehaviour",
+      "previous_sha256": "81816e91964a38ed05c67b7f230b59bb3e703800a62bbc7d0961a0e51c9f285e",
+      "sha256": "81816e91964a38ed05c67b7f230b59bb3e703800a62bbc7d0961a0e51c9f285e",
+      "references": [
+        [
+          ".m_GameObject",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "-759704337822974309"
+        ],
+        [
+          ".m_Script",
+          "cab-4cb9d55b2d006a19411d57395069ba11",
+          "-7641611840239564721"
+        ]
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/ImgTop_Zs2-84ab8f64d4.png",
+      "sha256": "661cdeb8c2e4960c36407a506bfbf10e21b9c587372fbb98eb0fee419350a49a",
+      "meta_sha256": "3718a4f347f25d9a7be476dc3c6475088ec881e573ffb5df5d9a8ac4c343bf41",
+      "proof": {
+        "receipt": "assets/reference/official-map/current-roadblock-ui-images-source-manifest.json",
+        "pointer": "/outputs/21",
+        "manifest": "911_156995",
+        "sha256": "661cdeb8c2e4960c36407a506bfbf10e21b9c587372fbb98eb0fee419350a49a",
+        "meta_sha256": "3718a4f347f25d9a7be476dc3c6475088ec881e573ffb5df5d9a8ac4c343bf41"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Activity/Image/UI/Common/Common_Atlas/ImgTop_Zs2.asset",
+      "sha256": "c2ea3113ffb08770ab3128cf520284d71dd8da64679e492ba66948badaf0a4e7",
+      "meta_sha256": "ba8efbf8131faf9135eef39cc3c6017dcd444e966ad0ed67acd34a7e4e4c9b14",
+      "proof": {
+        "receipt": "assets/reference/daily-challenges/current-activity-images-source-manifest.json",
+        "pointer": "/sprites/74",
+        "manifest": "911_156995",
+        "sha256": "c2ea3113ffb08770ab3128cf520284d71dd8da64679e492ba66948badaf0a4e7",
+        "meta_sha256": "ba8efbf8131faf9135eef39cc3c6017dcd444e966ad0ed67acd34a7e4e4c9b14"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Activity/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
+      "sha256": "4abc16d5e9238ffb3e11471d3596e4d47973581b680ffef9a9959d1a4a4d576a",
+      "meta_sha256": "95139bca23a45b1e4901ba79615a9189fbf704068be55ab7ccddab606364c172",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sdf-fonts-source-manifest.json",
+        "pointer": "/outputs/14",
+        "manifest": "911_156995",
+        "sha256": "4abc16d5e9238ffb3e11471d3596e4d47973581b680ffef9a9959d1a4a4d576a",
+        "meta_sha256": "95139bca23a45b1e4901ba79615a9189fbf704068be55ab7ccddab606364c172"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Activity/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_0.mat",
+      "sha256": "c22d659dc79eabeaf76dc39208e053e6e5a472fbc0b3f1790740886aaf114f4a",
+      "meta_sha256": "0567ba1fa39ee33499090de3d8a7f918eb766ff44c971d06d2f5ceba9be91c1c",
+      "proof": {
+        "receipt": "assets/reference/current-material-assets-source-manifest.json",
+        "pointer": "/outputs/33",
+        "manifest": "911_156995",
+        "sha256": "c22d659dc79eabeaf76dc39208e053e6e5a472fbc0b3f1790740886aaf114f4a",
+        "meta_sha256": "0567ba1fa39ee33499090de3d8a7f918eb766ff44c971d06d2f5ceba9be91c1c"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Rank/Image/UI/Common/Common_Atlas/ImgTop_Zs2.asset",
+      "sha256": "c2ea3113ffb08770ab3128cf520284d71dd8da64679e492ba66948badaf0a4e7",
+      "meta_sha256": "5e75b5b863be016e668867157cddbc93b84d493336856d130450d24a098d3351",
+      "proof": {
+        "receipt": "assets/reference/daily-challenges/current-rank-images-source-manifest.json",
+        "pointer": "/sprites/37",
+        "manifest": "911_156995",
+        "sha256": "c2ea3113ffb08770ab3128cf520284d71dd8da64679e492ba66948badaf0a4e7",
+        "meta_sha256": "5e75b5b863be016e668867157cddbc93b84d493336856d130450d24a098d3351"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Rank/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
+      "sha256": "8f9a88b9a19682eccc86b57f3f71586133563471ef77f9815f3edde123a3870b",
+      "meta_sha256": "f98b38765a8977a21703ea24dc6b01ea0468d5ee8092d0a875ed3ee8b214d0de",
+      "proof": {
+        "receipt": "assets/reference/current-existing-sdf-fonts-source-manifest.json",
+        "pointer": "/outputs/16",
+        "manifest": "911_156995",
+        "sha256": "8f9a88b9a19682eccc86b57f3f71586133563471ef77f9815f3edde123a3870b",
+        "meta_sha256": "f98b38765a8977a21703ea24dc6b01ea0468d5ee8092d0a875ed3ee8b214d0de"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Rank/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_0.mat",
+      "sha256": "9fe6d74fd452ea20485250f8118a616dab6382bbf94b9ff504c1c91562339e5d",
+      "meta_sha256": "0f59fd760f020ef925fa910bbe28151774762bbbf6f418e055e22e21704c58a9",
+      "proof": {
+        "receipt": "assets/reference/current-material-assets-source-manifest.json",
+        "pointer": "/outputs/612",
+        "manifest": "911_156995",
+        "sha256": "9fe6d74fd452ea20485250f8118a616dab6382bbf94b9ff504c1c91562339e5d",
+        "meta_sha256": "0f59fd760f020ef925fa910bbe28151774762bbbf6f418e055e22e21704c58a9"
+      }
+    }
+  ],
+  "runtime_adapters": [
+    {
+      "path": "unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Layout/HorizontalLayoutGroup.cs",
+      "sha256": "60c993b71761a9b431b8321f58ef397a100cd0f7febcf4d82c3e82e30b58459b",
+      "meta_sha256": "6056786a4f956f0ecf2c9a50b877b43200f97b28e1f2d97aceef2e38c453a3a9",
+      "role": "Existing package-owned UI script; source code migration remains independent."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/TipInfo.cs",
+      "sha256": "4cbfadda4b4f228b273070a5658bd572574446866a6b69e6f8909bd2fbe0cc22",
+      "meta_sha256": "46994ae72fcc67ff655620625ef1b0fed6e3f32811913a72c864d78696ea3fac",
+      "role": "Existing runtime adapter; code migration remains independent."
+    },
+    {
+      "path": "unity/Library/PackageCache/com.unity.textmeshpro@3.0.6/Scripts/Runtime/TextMeshProUGUI.cs",
+      "sha256": "f25b03386b3b6eaef0f6f164ae0230b74f09ea53145fdf8bcb6d4a01786af425",
+      "meta_sha256": "dabd328cbb3096519a4356686931a62663f4c934771d9525260ca4d6972620fd",
+      "role": "Existing package-owned UI script; source code migration remains independent."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldMultiLanguageText.cs",
+      "sha256": "64bb36a9f1d97f693309d6dc8733e556b97ec5e6e0ba3b40cc6b8e5091a757d7",
+      "meta_sha256": "b3800ddfd9284bb2c13282b37175e83c6b21673564bc1683db546fc6cd6e2d38",
+      "role": "Existing runtime adapter; code migration remains independent."
+    },
+    {
+      "path": "unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Image.cs",
+      "sha256": "351dd72516d240f5722c55f72f8e95a0a92cf71e83358bbc922eee47bdb78502",
+      "meta_sha256": "5d5268c445723f854020175a8fdfe91d4ca7fbc62f360438d4224a3ecca32066",
+      "role": "Existing package-owned UI script; source code migration remains independent."
+    },
+    {
+      "path": "unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Layout/LayoutElement.cs",
+      "sha256": "c6e88f6d086a6dfc4111a03024ea1279d6d2c6b755e0a5df50f64dfa06edd732",
+      "meta_sha256": "10054a60194f0eb3ad44e4448e6a985b477e5d3421055976067aaefaafdf7653",
+      "role": "Existing package-owned UI script; source code migration remains independent."
+    }
+  ],
+  "independent_font_instances": [
+    {
+      "path": "unity/Assets/Game/Resources/Combat/FZY4K-Dynamic.asset",
+      "references": [
+        {
+          "fileID": 11400000,
+          "guid": "e9b69727f25b00e4c82f8bc68bd859c5",
+          "type": 2
+        },
+        {
+          "fileID": 8666714696072708842,
+          "guid": "e9b69727f25b00e4c82f8bc68bd859c5",
+          "type": 2
+        }
+      ],
+      "meta_sha256": "77e6406421a3e990a1588a232e6b8e35036868945520c6eebe8329a5ac98803c",
+      "committed_snapshot": {
+        "revision": "de071f1bfc8340c63b7fda18230d5956a5967b51",
+        "sha256": "43a6d467f33e734e44e08c1ef1b3b03c539478c61ff71195a9dd127febd38177"
+      },
+      "file_ids": [
+        11400000,
+        6670640831013375213,
+        8666714696072708842
+      ],
+      "role": "Existing shared private dynamic font and material subassets. Reference IDs use the committed snapshot. Concurrent glyph cache is not read, rewritten or certified; font payload retains independent provenance."
+    }
+  ],
+  "historical_source": {
+    "bundle": "defaultpackage_assets_prefabs_ui_common.bundle",
+    "bundle_hash": "e33db10c3f6235b78aee38836383fdcb",
+    "path_id": "5788710551458217627",
+    "origin": "apk_zip",
+    "manifest": "884_156692",
+    "apk_manifest": "881_156673",
+    "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
+    "apk_entry": "assets/yoo/DefaultPackage/e33db10c3f6235b78aee38836383fdcb.bundle",
+    "raw_size": 253613,
+    "raw_sha256": "f0ad9fb271cc774ce91a9c9fc4736c9fe8f8eecc44275ad146dd7daddc984955"
+  },
+  "format_changed": false,
+  "operation": "Bind only three existing TipInfo1 prefab projections after authenticating the recovered complete historical bundle and comparing every native hierarchy object, strict field and actual reference against current source. Historical installed output hashes, full object types and GameObject names authenticate each projection. Current external material/image/font outputs retain their separate receipts; the shared mutable Combat dynamic font instance is explicitly independent and not read or certified here. Preserve prefab payloads, IDs, GUIDs and runtime adapters. No unused conversion or same-format runtime validation."
+}
