@@ -24,6 +24,8 @@
 
 团队目标界面的既有 PNG 由当前 APK 的原生 Sprite 解码替换，保留逻辑像素、RGBA PNG 格式、路径与导入身份；依据[当前目标 Sprite 与图像来源](../../assets/reference/official-map/current-map12-target-sprite-pngs-source-manifest.json)维护。
 
+当前 2D Renderer 使用的 FalloffLookupTexture PNG 按 911_156995 来源更新，保留 RGBA PNG、2048×128 尺寸与导入设置；来源见[当前雾效纹理清单](../../assets/reference/official-map/current-map12-falloff-texture-source-manifest.json)。
+
 既有界面图片的补充来源见[界面 PNG 绑定](../../assets/reference/current-ui-png-images-source-manifest.json)，源目录和运行目录中的图片哈希、边框按[配套配置绑定](../../assets/reference/current-png-bindings-source-manifest.json)同步。
 
 既有怪物头像按[当前头像来源](../../assets/reference/official-map/current-map12-monster-portraits-source-manifest.json)沿官方 IconId 与原生对象编号绑定，保留相同像素的 PNG、元数据及已有目录引用；不扩展头像选择范围。

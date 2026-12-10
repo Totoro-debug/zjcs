@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "operation": "Replace the existing Map12 FalloffLookupTexture PNG with the current global Unity renderer texture; PNG RGBA format and dimensions match, so no runtime validation is required.",
+  "inputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/12/Resources/Map12/Fog/FalloffLookupTexture.png",
+      "sha256": "cffd3acedbf2284a77bfdc845f11a9c308b585adec173bebda98637372bc6e75"
+    },
+    {
+      "path": "unity\\Assets\\Official\\World\\Map\\12\\Resources\\Map12\\Fog\\FalloffLookupTexture.png.meta",
+      "sha256": "1e26cd4499a772cd4ada2a1bb7405296670aa2970471cb04508a3c1801c4edfd"
+    },
+    {
+      "path": "assets/reference/official-map/map12-region-lights-source-manifest.json",
+      "sha256": "66b41d135f13896dd0f88420f20dec53e0d5a56752001425fd02ea577dc13cd8"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/all-assets/windows-textures/source-manifest.json",
+      "sha256": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52"
+    }
+  ],
+  "source": {
+    "bundle": "assets/bin/Data/data.unity3d",
+    "bundle_hash": "890e459ef3e82d1f8656352cf17fe07f",
+    "path_id": "16",
+    "origin": "apk_zip",
+    "manifest": "895_156822",
+    "apk_entry": "assets/bin/Data/data.unity3d",
+    "raw_size": 3998712,
+    "raw_sha256": "c357b972e62a034735137f1c1690b41a8c143da539840414dd625a3eb90b23f3",
+    "object_sha256": "2432be060048029a447145b7e68ab0c4d49f0ef8b641211ed6158a0cfb6c0368",
+    "name": "FalloffLookupTexture",
+    "width": 2048,
+    "height": 128,
+    "format": "RGBA32",
+    "pixels_sha256": "8ecc2ecf08a4dd00e305213c545110bed74ad2d5363024017bf5fd54ae49f84f"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/12/Resources/Map12/Fog/FalloffLookupTexture.png",
+      "sha256": "cb4c917100082df489eb69a889f5d8a688c3f82aee2a6d8c444293441930ea76",
+      "meta_sha256": "1e26cd4499a772cd4ada2a1bb7405296670aa2970471cb04508a3c1801c4edfd",
+      "width": 2048,
+      "height": 128,
+      "mode": "RGBA",
+      "pixels_sha256": "8ecc2ecf08a4dd00e305213c545110bed74ad2d5363024017bf5fd54ae49f84f"
+    }
+  ]
+}

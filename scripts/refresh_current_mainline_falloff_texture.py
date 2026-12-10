@@ -1,4 +1,5 @@
-"""Replace the existing Map11 falloff PNG from the current Unity renderer texture."""
+"""Replace an existing mainline falloff PNG from the current Unity renderer texture."""
+import argparse
 import hashlib
 import io
 import json
@@ -12,25 +13,31 @@ from current_native_apk import CurrentNativeApk
 from official_apk import ROOT
 from official_source import OfficialSource
 
-PNG = Path("unity/Assets/Official/World/Map/11/Resources/Map11/Fog/FalloffLookupTexture.png")
-HISTORY = Path("assets/reference/official-map/map11-region-lights-source-manifest.json")
-RECEIPT = Path("assets/reference/official-map/current-map11-falloff-texture-source-manifest.json")
+def paths(map_id):
+    if map_id not in (11, 12):
+        raise ValueError("Unsupported mainline map")
+    return (
+        Path(f"unity/Assets/Official/World/Map/{map_id}/Resources/Map{map_id}/Fog/FalloffLookupTexture.png"),
+        Path(f"assets/reference/official-map/map{map_id}-region-lights-source-manifest.json"),
+        Path(f"assets/reference/official-map/current-map{map_id}-falloff-texture-source-manifest.json"),
+    )
 
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def main():
-    assert not (ROOT / RECEIPT).exists(), RECEIPT
+def main(map_id):
+    png, history_path_relative, receipt_relative = paths(map_id)
+    assert not (ROOT / receipt_relative).exists(), receipt_relative
     dirty = set(subprocess.check_output(["git", "diff", "HEAD", "--name-only", "-z"], cwd=ROOT).decode().split("\0"))
-    for path in (PNG, Path(str(PNG) + ".meta"), HISTORY, RECEIPT):
+    for path in (png, Path(str(png) + ".meta"), history_path_relative, receipt_relative):
         assert path.as_posix() not in dirty, ("Concurrent change", path)
 
-    png_path, meta_path, history_path = ROOT / PNG, ROOT / Path(str(PNG) + ".meta"), ROOT / HISTORY
+    png_path, meta_path, history_path = ROOT / png, ROOT / Path(str(png) + ".meta"), ROOT / history_path_relative
     previous_png, previous_meta, history_raw = png_path.read_bytes(), meta_path.read_bytes(), history_path.read_bytes()
     history = json.loads(history_raw)
-    assert history["falloffTexture"]["path"] == PNG.as_posix()
+    assert history["falloffTexture"]["path"] == png.as_posix()
     assert sha(previous_png) == history["falloffTexture"]["sha256"]
     assert re.search(rb"(?m)^guid: [a-f0-9]{32}\r?$", previous_meta)
 
@@ -65,24 +72,26 @@ def main():
         "format": 1,
         "manifest": source.version,
         "apk_sha256": source.apk_sha256,
-        "operation": "Replace the existing Map11 FalloffLookupTexture PNG with the current global Unity renderer texture; PNG RGBA format and dimensions match, so no runtime validation is required.",
+        "operation": f"Replace the existing Map{map_id} FalloffLookupTexture PNG with the current global Unity renderer texture; PNG RGBA format and dimensions match, so no runtime validation is required.",
         "inputs": [
-            {"path": PNG.as_posix(), "sha256": sha(previous_png)},
-            {"path": str(PNG) + ".meta", "sha256": sha(previous_meta)},
-            {"path": HISTORY.as_posix(), "sha256": sha(history_raw)},
+            {"path": png.as_posix(), "sha256": sha(previous_png)},
+            {"path": str(png) + ".meta", "sha256": sha(previous_meta)},
+            {"path": history_path_relative.as_posix(), "sha256": sha(history_raw)},
             {"path": conversion_path.relative_to(ROOT).as_posix(), "sha256": sha(conversion_raw)},
         ],
         "source": {**apk.provenance(obj), "object_sha256": sha(obj.get_raw_data()), "name": obj.read().m_Name,
                    "width": image.width, "height": image.height, "format": "RGBA32",
                    "pixels_sha256": pixels_sha256},
-        "outputs": [{"path": PNG.as_posix(), "sha256": sha(replacement), "meta_sha256": sha(previous_meta),
+        "outputs": [{"path": png.as_posix(), "sha256": sha(replacement), "meta_sha256": sha(previous_meta),
                      "width": image.width, "height": image.height, "mode": image.mode,
                      "pixels_sha256": pixels_sha256}],
     }
     png_path.write_bytes(replacement)
-    (ROOT / RECEIPT).write_text(json.dumps(proof, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("Replaced existing Map11 falloff PNG from current renderer texture")
+    (ROOT / receipt_relative).write_text(json.dumps(proof, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Replaced existing Map{map_id} falloff PNG from current renderer texture")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--map-id", type=int, choices=(11, 12), required=True)
+    main(parser.parse_args().map_id)
