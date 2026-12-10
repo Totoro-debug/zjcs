@@ -18,8 +18,10 @@ namespace Zjcs.Offline.World.NativeMapNpcPresentation
         private readonly IClientVisibilitySupporterFactory visibility;
         private readonly NativeSpineAppearanceBindings appearance;
         private readonly Action<MonoBehaviour> inject;
+        private readonly Func<GameObject, NativeSpineAppearanceBindings> appearanceForPrefab;
         public NativeMapNpcInstantiation(Transform staging, IServiceProvider services,
-            IClientVisibilitySupporterFactory visibility, NativeSpineAppearanceBindings appearance, Action<MonoBehaviour> inject)
+            IClientVisibilitySupporterFactory visibility, NativeSpineAppearanceBindings appearance, Action<MonoBehaviour> inject,
+            Func<GameObject, NativeSpineAppearanceBindings> appearanceForPrefab = null)
         {
             this.staging = staging ? staging : throw new ArgumentNullException(nameof(staging));
             if (staging.gameObject.activeInHierarchy || staging.position != Vector3.zero || staging.rotation != Quaternion.identity || staging.lossyScale != Vector3.one)
@@ -28,6 +30,7 @@ namespace Zjcs.Offline.World.NativeMapNpcPresentation
             this.visibility = visibility ?? throw new ArgumentNullException(nameof(visibility));
             this.appearance = appearance ?? throw new ArgumentNullException(nameof(appearance));
             this.inject = inject ?? throw new ArgumentNullException(nameof(inject));
+            this.appearanceForPrefab = appearanceForPrefab;
         }
         public GameObject Instantiate(GameObject prefab)
         {
@@ -35,7 +38,8 @@ namespace Zjcs.Offline.World.NativeMapNpcPresentation
             var instance = UnityEngine.Object.Instantiate(prefab, staging, false);
             try
             {
-                foreach (var renderer in instance.GetComponentsInChildren<AppearanceRendererLite>(true)) renderer.Configure(appearance);
+                var selected = appearanceForPrefab?.Invoke(prefab) ?? appearance;
+                foreach (var renderer in instance.GetComponentsInChildren<AppearanceRendererLite>(true)) renderer.Configure(selected);
                 foreach (var driver in instance.GetComponentsInChildren<ECViewDriver>(true))
                 { driver.ServiceProvider = services; driver.ClientVisibilitySupporterFactory = visibility; }
                 foreach (var component in instance.GetComponentsInChildren<MonoBehaviour>(true)) inject(component);

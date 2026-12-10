@@ -25,16 +25,15 @@ namespace Zjcs.Presentation.World
     public sealed partial class OfficialMainlineMapRuntime
     {
         private NativeStoryNpcScope nativeStoryNpcs;
-        private NativeSpineAppearanceBindings nativeStoryNpcAppearance;
+        private NativeSpineAppearanceBindings nativeStoryNpcAppearance, nativeFeileAppearance;
         private AppearanceAssetManager nativeStoryNpcMaterials;
         private NativeStoryMove activeNativeStoryMove;
         private CancellationTokenSource nativeStoryRemovalCancellation;
 
         private void UpdateNativeStoryNpcMaterials() => nativeStoryNpcMaterials?.Update();
 
-        private IEnumerator AddNativeStoryNpc(Map10RuntimeStoryNode node, Vector2 position)
+        private IEnumerator EnsureNativeStoryNpcs()
         {
-            var resume = storyResume;
             if (nativeStoryNpcs == null)
             {
                 var model = Resources.Load<NativeSpinePrefabAssets>("Map10/Native/Chick/8417-model");
@@ -42,11 +41,23 @@ namespace Zjcs.Presentation.World
                 if (!model || !model.Appearance || !config) throw new InvalidOperationException("Original story NPC appearance resources are missing.");
                 nativeStoryNpcMaterials = new AppearanceAssetManager(config, OfflineProfessionApplicationEvents.SubscribeLowMemory);
                 nativeStoryNpcAppearance = new NativeSpineAppearanceBindings(model.Appearance, nativeStoryNpcMaterials);
+                var feile = Resources.Load<NativeSpinePrefabAssets>("Map10/Native/Npcs/8402-model");
+                if (!feile || !feile.Appearance) throw new InvalidOperationException("Original FeiLe appearance catalog is missing.");
+                nativeFeileAppearance = new NativeSpineAppearanceBindings(feile.Appearance, nativeStoryNpcMaterials);
+                var feileRoot = Resources.Load<GameObject>("Map10/Native/Npcs/8402-root");
+                var feileView = Resources.Load<GameObject>("Map10/Native/Npcs/8402-view");
+                if (!feileRoot || !feileView) throw new InvalidOperationException("Original FeiLe root/view is missing.");
                 nativeStoryNpcs = new NativeStoryNpcScope(mainlineSharedWorld, mainlineSharedPlayer, mapRoot.gameObject,
-                    nativeStoryNpcAppearance, GetMainlinePlayableScope(), () => avatar.transform.position);
+                    nativeStoryNpcAppearance, GetMainlinePlayableScope(), () => avatar.transform.position,
+                    prefab => prefab == feileRoot || prefab == feileView ? nativeFeileAppearance : nativeStoryNpcAppearance);
                 nativeStoryNpcs.OnUpdate = UpdateNativeStoryNpcMaterials;
                 yield return nativeStoryNpcs.Initialize();
             }
+        }
+        private IEnumerator AddNativeStoryNpc(Map10RuntimeStoryNode node, Vector2 position, int? direction = null, bool resumeStory = true)
+        {
+            var resume = storyResume;
+            yield return EnsureNativeStoryNpcs();
             var fields = JsonUtility.FromJson<NativeStoryNpcFields>(node.sourceJson);
             yield return nativeStoryNpcs.Create(node.entityClassId, new Pos2d(Mathf.RoundToInt(position.x), Mathf.RoundToInt(position.y)),
                 fields.Movable != 0, actor => {
@@ -56,12 +67,12 @@ namespace Zjcs.Presentation.World
                     var original = ((NativeMap14SharedViewEntity)actor.Entity).Original;
                     var grid = original.GetType().GetMethod("GetComponent", new[] { typeof(Type) }).Invoke(original,
                         new[] { mainlineSharedWorld.Assemblies.CommonType("GridTransformComponent") });
-                    grid.GetType().GetProperty("FlipX").SetValue(grid, fields.Direction == 1);
+                    grid.GetType().GetProperty("FlipX").SetValue(grid, (direction ?? fields.Direction) == 1);
                     actor.myGridTransform.ResetScale();
                     storyEntities.Add(node.id, actor.gameObject);
                     storyEntityClasses.Add(node.id, node.entityClassId);
-                }, exclusive: node.type == "AddMapExclusiveNpcAtPosNode");
-            if (storyRunning) resume(StoryNext(node, "Exit"));
+                }, exclusive: node.type != "AddMapNpcAtPosNode");
+            if (resumeStory && storyRunning) resume(StoryNext(node, "Exit"));
         }
         [Serializable] private sealed class NativeStoryNpcFields { public int Movable, Direction; }
         [Serializable] private sealed class NativeMoveFields
@@ -73,7 +84,7 @@ namespace Zjcs.Presentation.World
             public NativeMovePlayable StoryPlayable;
             public float PlayableDura = -1;
         }
-        [Serializable] private sealed class NativeMovePlayable { public int Type; public NativeMoveProxy CustomAssetProxy; }
+        [Serializable] private sealed class NativeMovePlayable { public int Type; public string PreDefineKey; public NativeMoveProxy CustomAssetProxy; }
         [Serializable] private sealed class NativeMoveProxy { public NativeMoveResource mProxyRes; }
         [Serializable] private sealed class NativeMoveResource { public string mAssetGuid; }
 
@@ -245,14 +256,15 @@ namespace Zjcs.Presentation.World
         {
             ClearNativeStoryNpcs();
             nativeStoryNpcs?.Dispose(); nativeStoryNpcs = null;
-            if (nativeStoryNpcAppearance != null) ReleaseNativeStoryNpcAppearance(nativeStoryNpcAppearance, nativeStoryNpcMaterials).Forget();
-            nativeStoryNpcAppearance = null; nativeStoryNpcMaterials = null;
+            if (nativeStoryNpcAppearance != null) ReleaseNativeStoryNpcAppearance(nativeStoryNpcAppearance, nativeStoryNpcMaterials, nativeFeileAppearance).Forget();
+            nativeStoryNpcAppearance = null; nativeFeileAppearance = null; nativeStoryNpcMaterials = null;
         }
-        private static async Cysharp.Threading.Tasks.UniTask ReleaseNativeStoryNpcAppearance(NativeSpineAppearanceBindings appearance, AppearanceAssetManager materials)
+        private static async Cysharp.Threading.Tasks.UniTask ReleaseNativeStoryNpcAppearance(NativeSpineAppearanceBindings appearance, AppearanceAssetManager materials, NativeSpineAppearanceBindings secondary = null)
         {
             await Cysharp.Threading.Tasks.UniTask.NextFrame();
-            while (appearance.OpenAssetHandles != 0 || appearance.OpenTextureHandles != 0) await Cysharp.Threading.Tasks.UniTask.NextFrame();
-            appearance.Dispose(); materials.Dispose();
+            while (appearance.OpenAssetHandles != 0 || appearance.OpenTextureHandles != 0
+                || secondary != null && (secondary.OpenAssetHandles != 0 || secondary.OpenTextureHandles != 0)) await Cysharp.Threading.Tasks.UniTask.NextFrame();
+            secondary?.Dispose(); appearance.Dispose(); materials.Dispose();
         }
     }
 }

@@ -50,7 +50,12 @@ namespace Zjcs.Presentation.World
         private MainlineStoryPlayableScope GetMainlinePlayableScope()
         {
             if (mainlineStoryPlayableScope) return mainlineStoryPlayableScope;
-            return mainlineStoryPlayableScope = MainlineStoryPlayableScope.AttachTo(mapRoot.gameObject);
+            mainlineStoryPlayableScope = MainlineStoryPlayableScope.AttachTo(mapRoot.gameObject);
+            if (mapClassId == 10) mainlineStoryPlayableScope.Inject = instance => {
+                foreach (var sound in instance.GetComponentsInChildren<Zjcs.Official.StorySounds.MyPlayableSound>(true))
+                    BindNativeIslandPlayableSound(sound);
+            };
+            return mainlineStoryPlayableScope;
         }
 
         private IEnumerator RunMainlineStoryPlayable(Map10RuntimeStory graph, Map10RuntimeStoryNode source)

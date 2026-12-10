@@ -400,6 +400,11 @@ namespace Zjcs.Presentation.World
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "AddMapExclusiveNpcAroundPlayerNode":
+                    if (mapClassId == 10 && node.entityClassId == 8402)
+                    {
+                        StartStoryWait(AddNativeStoryNpcAroundPlayer(node));
+                        return StoryTransition<Map10RuntimeStory>.Wait;
+                    }
                     MapGridPoint nearPlayer = navigation.FindAdjacentStoryGrid();
                     AddStoryEntity(node, new Vector2(nearPlayer.X, nearPlayer.Y));
                     nodeId = StoryNext(node, "Exit");
@@ -407,9 +412,9 @@ namespace Zjcs.Presentation.World
                 case "RemoveMapExclusiveNpcNode":
                     var removals = JsonUtility.FromJson<StoryNpcRemovalFields>(node.sourceJson);
                     if (nativeStoryNpcs != null && removals?.RemoveEntities?.All(removal => removal.EntityClassId == 8417
-                            && removal.StoryPlayableSelect.Type == 0) == true)
+                            || removal.EntityClassId == 8402) == true)
                     {
-                        StartStoryWait(RemoveNativeStoryNpc(removals.RemoveEntities.Select(removal => removal.EntityClassId).ToArray(), StoryNext(node, "Exit")));
+                        StartStoryWait(RemoveNativeExclusiveStoryNpcs(node));
                         return StoryTransition<Map10RuntimeStory>.Wait;
                     }
                     float maxRemovalWait = 0f;

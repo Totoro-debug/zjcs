@@ -54,7 +54,8 @@ namespace Zjcs.Presentation.World
         public ClientContainer MyContainer { get; }
         public IMapMovementGround GridGround { get; }
         public bool Destroying { get; private set; }
-        public NativeStoryNpcScope(MainlineSharedWorld world, object player, GameObject parent, NativeSpineAppearanceBindings appearance, MainlineStoryPlayableScope playableScope, Func<Vector3> playerPosition)
+        public NativeStoryNpcScope(MainlineSharedWorld world, object player, GameObject parent, NativeSpineAppearanceBindings appearance, MainlineStoryPlayableScope playableScope, Func<Vector3> playerPosition,
+            Func<GameObject, NativeSpineAppearanceBindings> appearanceForPrefab = null)
         {
             this.world = world; this.player = player;
             var policyType = world.Assemblies.CommonType("MapEntityFunctionDisableInfoParser");
@@ -70,7 +71,7 @@ namespace Zjcs.Presentation.World
             index = new NativeIndex { Context = Assets }; index.Initialize();
             GridGround = new SharedMapMovementGround(world.Assemblies, world.Root.Ground);
             playables = playableScope; visibility = new NativeMap14VisibilityHandlerScope(MyContainer);
-            instances = new NativeMapNpcInstantiation(staging.transform, this, new MapClientVisibilitySupporterFactory { MapRootManagerProxy = this }, appearance, InjectMono);
+            instances = new NativeMapNpcInstantiation(staging.transform, this, new MapClientVisibilitySupporterFactory { MapRootManagerProxy = this }, appearance, InjectMono, appearanceForPrefab);
             instanceScope = new NativeMapNpcInstantiationScope(root.transform, instances);
             displays = new MapDisplayManager { MapRootManagerProxy = map, ResourceLoader = Assets, ServiceProvider = this, Queries = map, LowMemory = new Zjcs.Official.StoryPlayables.GAction() };
             displays.Initialize(); displayLowMemorySubscription = SubscribeLowMemory(() => displays.LowMemory.Invoke()); previousTip = EntityTipDotServices.Queries; EntityTipDotServices.Queries = this; root.AddComponent<NativeStoryNpcFrames>().Scope = this; root.SetActive(true);
@@ -127,6 +128,7 @@ namespace Zjcs.Presentation.World
             : type.IsInstanceOfType(this) ? this : throw new NotSupportedException("Unbound native story NPC service: " + type.FullName);
         void InjectMono(MonoBehaviour component)
         {
+            if (component is Zjcs.Official.StorySounds.MyPlayableSound sound) OfficialMainlineMapRuntime.BindNativeIslandPlayableSound(sound);
             if (component is Zjcs.Official.EntityClientComponents.MoveAgent movement) movement.Runtime = States.MovementRuntime;
             if (component is MyMapDisplay display) { display.MapRootManagerProxy = map; display.MapDisplayManager = displays; display.MyMapPositionHandler = map; display.Queries = map; }
             if (component is MyWorldStage stage) { stage.MapRootManagerProxy = this; stage.MyPlayableManager = playables.Manager; stage.EcEntityBufferEventHandleModule = this; }

@@ -23,7 +23,7 @@ public static class Map10SavingChickValidation
             && method.GetParameters().Select((parameter, index) => args[index] == null || parameter.ParameterType.IsInstanceOfType(args[index])).All(value => value))
         .Invoke(owner, args);
     static void Require(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
-    static object retiredNpcAssets, retiredNpcAppearance, owningNpcScope;
+    static object retiredNpcAssets, retiredNpcAppearance, retiredFeileAppearance, owningNpcScope;
     static string work => Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
 
     public static IEnumerator Check(OfficialMainlineMapRuntime runtime)
@@ -99,7 +99,7 @@ public static class Map10SavingChickValidation
         float travel = 0;
         bool sourceMovementStopped = false, sourceRunSeen = false, sourceRunRestored = false, sourceDirectionRestored = false;
         Pos2d sourceDestination = default;
-        bool capturedRun = false;
+        bool capturedRun = false, sawFeileRoot = false, sawFeileModel = false;
         Zjcs.Official.EntityLifecycle.MyEntity sourceActor = null;
         int dialogueTransitions = 0;
         string previousLine = null;
@@ -110,6 +110,22 @@ public static class Map10SavingChickValidation
                 "The full authored rescue graph reaches its finish; active=" + Read(runtime, "activeStoryRootKey"));
             if (visibility.IsVisible(new Pos2d(34, 37))) sawPreview = true;
             var actors = (Dictionary<int, GameObject>)Read(runtime, "storyEntities");
+            if (actors.TryGetValue(63, out var feile) && feile)
+            {
+                var scope = (NativeStoryNpcScope)Read(runtime, "nativeStoryNpcs");
+                var actor = feile.GetComponent<Zjcs.Official.EntityLifecycle.MyEntity>();
+                Require(actor && actor.myStarted && actor.ClassId == 8402 && actor.Id.ContainerId == -1
+                    && ReferenceEquals(scope.MyContainer.MyClientStoryNPCEntityHandler.GetClientEntity(8402), actor),
+                    "The original exclusive handler owns the complete current FeiLe root");
+                sawFeileRoot = true; retiredFeileAppearance = Read(runtime, "nativeFeileAppearance");
+                var model = feile.GetComponentInChildren<Spine.Unity.SkeletonMecanim>(true);
+                if (!sawFeileModel && model && model.valid)
+                {
+                    Require(model.Skeleton.Data.Animations.Count >= 945 && feile.GetComponentInChildren<Animator>(true),
+                        "FeiLe's actual native display, complete skeleton and original animator are live");
+                    sawFeileModel = true;
+                }
+            }
             if (actors.TryGetValue(67, out var moving) && moving)
             {
                 if (!sawMovingChick)
@@ -164,6 +180,19 @@ public static class Map10SavingChickValidation
                 {
                     sawFirstDialogue = true;
                     yield return CaptureTalk(popup, "saving-chick-first-dialogue.png");
+                    Require(actors.TryGetValue(63, out var renderedFeile) && renderedFeile, "FeiLe remains present during her original dialogue");
+                    var camera = ((Zjcs.Offline.World.NativeCamera.OfflineWorldCameraSession)Read(runtime, "nativeWorldCamera")).Rig.Camera;
+                    var mesh = renderedFeile.GetComponentInChildren<Spine.Unity.SkeletonMecanim>(true).GetComponent<MeshRenderer>();
+                    Vector3 viewport = camera.WorldToViewportPoint(mesh.bounds.center);
+                    Require(viewport.z > 0 && viewport.x > 0 && viewport.x < 1 && viewport.y > 0 && viewport.y < 1,
+                        "The original FeiLe display lies inside the actual rendered story camera: " + viewport);
+                    Require(UnityEngine.Object.FindObjectsOfType<Zjcs.Official.StorySounds.MyPlayableSound>(true)
+                        .Any(sound => sound.SoundEvent != null && sound.SoundEvent.Id == 2315213593u && sound.SoundEvent.PlayingId != 0
+                            && ReferenceEquals(sound.SoundEvent.InstanceHost, Zjcs.Offline.BattleNativePlayables.OfflineBattleWwiseRuntime.WindowSoundHost())),
+                        "The exact source PinkFlash event uses the original native map sound engine and returns a playing identity");
+                    yield return new WaitForEndOfFrame();
+                    ScreenCapture.CaptureScreenshot(Path.Combine(work, "saving-chick-native-feile.png"));
+                    yield return new WaitForEndOfFrame();
                 }
                 if (popup && sawPreview && !sawSecondDialogue)
                 {
@@ -180,6 +209,8 @@ public static class Map10SavingChickValidation
         Require(sourceRunSeen && sourceMovementStopped && sourceDestination == new Pos2d(44, 28)
             && sourceRunRestored && sourceDirectionRestored && capturedRun,
             "Original movement reaches the authored endpoint, restores run and facing before exclusive NPC removal");
+        Require(sawFeileRoot && sawFeileModel, "The rescue uses the full current original FeiLe entity and display");
+        Debug.Log("MAP10_SAVING_CHICK_NATIVE_FEILE_PASSED");
         Debug.Log("MAP10_SAVING_CHICK_NATIVE_MOVE_PASSED");
         Require(!(bool)Read(runtime, "storyRunning") && (int)Call(runtime, "GetStoryPlayCount", "SavingChick") == 1,
             "Only the source finish records exactly one rescue completion");
@@ -259,6 +290,9 @@ public static class Map10SavingChickValidation
         Require(retiredNpcAssets != null && (int)Member(retiredNpcAssets, "OpenHandles") == 0
             && (int)Member(retiredNpcAppearance, "OpenAssetHandles") == 0 && (int)Member(retiredNpcAppearance, "OpenTextureHandles") == 0,
             "Map exit releases the original NPC root, texture and appearance resource leases");
+        Require(retiredFeileAppearance != null && (int)Member(retiredFeileAppearance, "OpenAssetHandles") == 0
+            && (int)Member(retiredFeileAppearance, "OpenTextureHandles") == 0,
+            "Map exit releases FeiLe's independent original appearance catalog before their shared material manager");
         Debug.Log("MAP10_SAVING_CHICK_RESTORE_PASSED");
     }
 }

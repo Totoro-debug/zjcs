@@ -14,6 +14,8 @@ SOURCES = [
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapProfile.cs',
     'Assets/Game/Runtime/Presentation/World/NativeStoryNpcScope.cs',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeStoryNpcs.cs',
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeStoryNpcSpawning.cs',
+    'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryPlayables.cs',
     'Assets/Game/Resources/Map10/NativeStoryPlayables/story-registry.json',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.Lifecycle.cs',
     'Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeGround.cs',
@@ -70,7 +72,7 @@ SOURCES = [
 def prepare(work):
     prepare_audio(work)
     stage_runtime_modules(work / 'world-unity', ROOT / 'unity/Assets/Game/Runtime', ['Zjcs.Offline.World.NativeMapNpcPresentation', 'Zjcs.Offline.World.NativeMap14ClientEntities', 'Zjcs.Offline.World.NativeMap14VisibilityHandlers', 'Zjcs.Official.StoryEntityMovement', 'Zjcs.Official.StoryNpcRequests', 'Zjcs.Offline.World.MainlinePlayerState'])
-    for relative in ('Assets/Official/World/Map/10/NativeNpcViewsCurrent', 'Assets/Game/Resources/Map10/NativeStoryPlayables', 'Assets/Official/World/Shared/NativeEntityStoryConfigurationCurrent', 'Assets/Official/World/Shared/NativeMapLogicCompletionCurrent'):
+    for relative in ('Assets/Official/World/Map/10/NativeNpcViewsCurrent', 'Assets/Official/World/Map/10/NativeNpcPlayablesCurrent', 'Assets/Game/Resources/Map10/NativeStoryPlayables', 'Assets/Official/World/Shared/NativeEntityStoryConfigurationCurrent', 'Assets/Official/World/Shared/NativeMapLogicCompletionCurrent'):
         shutil.copytree(ROOT / 'unity' / relative, work / 'world-unity' / relative, dirs_exist_ok=True)
     build(work)
     project = work / 'world-unity'

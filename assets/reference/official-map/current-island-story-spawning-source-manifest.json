@@ -1,0 +1,37 @@
+{
+  "manifest": "911_156995",
+  "verified_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/AddMapEntityAroundPlayerNode.cs": "b6eba7fc0f75de7f5a5e2dd912bbb93dd73c273def1ee3155000931e9b43ae5e",
+    ".tools/source-packages/current/official-code/client-source/StoryUtils.cs": "5e1c8678cb3b6cc4103dd0809e66e66a5c489e1e5e8903f2e14d3300a7ea62eb",
+    ".tools/source-packages/current/official-code/client-source/AddMapExclusiveNpcAroundPlayerNode.cs": "c95676b681cbb4220a663ab0be309bd5a478fcb9998d79341161d6c91ced782a",
+    ".tools/source-packages/current/official-code/client-source/RemoveMapEntitiesByCfgNode.cs": "8b0d0a5c98b1c9edb772389cc3fbe1e377ce724642467fe91b8d2507bc57046a",
+    ".tools/source-packages/current/official-code/client-source/StoryEntityPlayablePair.cs": "9d056f27ea8f3765998c611518c0ae60aeeecc779702aa073ab28ec9539c85e8",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe"
+  },
+  "dependencies": {
+    "assets/reference/official-map/current-island-npc-views-source-manifest.json": "f8ae30373e33fa0e16d38ec48c34924cd7d0a9de61e2e0fd0622189f4577b71c",
+    "assets/reference/official-map/current-island-npc-model-source-manifest.json": "705308063d58f35c70a4c08e198587f5fa32dc5d9eaeb6cfd689af093f6d1e68",
+    "assets/reference/official-map/current-island-npc-playables-source-manifest.json": "81aa8ed8fbc19fa6b54c033393ec01a57df585108cbcb498e85a506141f20a49",
+    "assets/reference/official-map/map10-native-audio-source-manifest.json": "405ef5092af6dc800ed8d03b6ca1574dc39b4a5f527cb31c80faad57681f7676"
+  },
+  "tools": {
+    "scripts/prepare_current_island_story_spawning.py": "124df6394ab54761cd219ade2c35a351f5d18db018fb8a62887d0e0948bcb2b5"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/StoryEntityMovement/MapEntityAroundPlayerPosition.cs": "d95a59c4e52c4a2b0b458f058eff906317fbaf21dd771701b477bd3631599775",
+    "unity/Assets/Game/Runtime/Official/StoryEntityMovement/MapEntityAroundPlayerPosition.cs.meta": "0c5ee05fff8ba4471c8c6a26d197012808d11818674f28084b4bc1fd6f5c6795",
+    "unity/Assets/Game/Runtime/Official/StoryNpcRequests/ExclusiveNpcRemoval.cs": "6015baf0b56303ce8c4bb6c246441dd1963ab96f94f4b32ab6579e6f5e365141",
+    "unity/Assets/Game/Runtime/Official/StoryNpcRequests/ExclusiveNpcRemoval.cs.meta": "00640d5c9ef3ca7c939a7def44f11799e957d213b724bc63a949251c72acfd6f"
+  },
+  "adapters": {
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapNpcPresentation/NativeMapNpcInstantiation.cs": "91a282c5867ebfd7e8809cd10fd22ea3cf3f22674c570676de24e00280a8664d",
+    "unity/Assets/Game/Runtime/Presentation/World/NativeStoryNpcScope.cs": "f6b415059c3d8cdb7f537446ba0ae518c0367969300614eaaabbc8f0d68a8357",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeStoryNpcSpawning.cs": "6fb11bda569744815bbd9e011cf4b75ce1a73a45c5f15d290c9f55c880f9a282",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeStoryNpcs.cs": "2cfdb236d558b9cfdea0cfd3b54d47f3300b946e3979dda43e695b0534662d4e",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryPlayables.cs": "93117cdb9711b7391c9190498617eab767a5fb7d75cd611f2925c8d6315822a9",
+    "unity/Assets/Game/Runtime/Presentation/World/Zjcs.Presentation.World.asmdef": "e7978f30b8435ba60dda3446f6dea91efef7db825edafcb5b1f2d1cac126b6b8"
+  },
+  "operation": "Preserve original candidate order, player and third-body exclusion, directional search, fallback and facing. The scene supplies the same original ground candidates and character/grid identity. Keep cfg-removal callbacks, playable unload, fade-completion wait and cleanup in their original order."
+}
