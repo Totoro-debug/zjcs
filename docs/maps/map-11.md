@@ -1740,4 +1740,3 @@
 
 既有小地图地面与区域预制体按[当前完整输入来源](../../assets/reference/official-map/current-identical-minimap-region-prefabs-source-manifest.json)保留相同内容及原有资源身份，处理约定见[官方来源](../../assets/reference/SOURCES.md)。已有地图界面中与当前原生层级一致的预制体按[当前界面层级来源](../../assets/reference/official-map/current-map11-ui-native-graphs-source-manifest.json)及[恢复输入后的界面来源](../../assets/reference/official-map/current-map11-recovered-ui-graphs-source-manifest.json)绑定，完整保留节点、组件字段与加载标识；字体、图像、材质和动画继续按各自来源维护。
 当前 2D Renderer 使用的 FalloffLookupTexture PNG 按 911_156995 来源更新，保留 RGBA PNG、2048×128 尺寸与导入设置；来源见[当前雾效纹理清单](../../assets/reference/official-map/current-map11-falloff-texture-source-manifest.json)。
-
