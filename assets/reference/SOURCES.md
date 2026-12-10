@@ -595,3 +595,4 @@
 [既有 Windows 音频 SDK 与 DSP](battle-animation/current-wwise-windows-sdk-source-manifest.json)保留独立厂商平台来源，沿最新固定 APK 的完整音频引擎摘要及实际 ARM64 版本 getter 对应相同 SDK 构建。厂商清单、原始包及所需 DLL 逐项核对摘要，现有 PE32+ AMD64 载荷、GUID 和 Profile／Release／DSP 导入分工保持原样；Windows ABI 适配、游戏设置、音频包和路由分别维护，不扩展 SDK 资源或进行同格式运行验证。
 
 [既有全局与 Windows Wwise 初始化设置](battle-animation/current-wwise-windows-settings-source-manifest.json)从固定当前 Launch 包的 WwiseGlobal 读取完整严格字段并沿实际引用选择 Windows。AOT 类型描述通过固定 APK 元数据摘要及描述文件输出摘要核验，仅用于反序列化；运行脚本仍沿厂商 SDK 来源。所有嵌套参数、属性列表及浮点位值与已有配置一致，保留 Windows 平台投影、空字符串写法、GUID 和载荷，不接入额外平台，同格式直接沿用。
+[既有地图路障原生预制体](npc-assistance/current-roadblock-native-prefabs-source-manifest.json)逐对象核对当前完整层级载荷、严格字段和实际 CAB／对象编号；仅外部引用表重排时比较解析后的真实目标。现有投影按历史生成摘要核验，外部素材使用各自完整当前输出凭据，运行与精灵加载适配代码独立维护。保持八个既有预制体的载荷、GUID 和局部编号，不转换额外资源，同格式直接沿用。
