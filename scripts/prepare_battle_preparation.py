@@ -41,8 +41,8 @@ def metadata(path, folder=False):
 
 def build():
     apk = Apk.current()
-    code = ROOT / '.tools/source-packages/current' / apk.version / 'official-code'
-    code_manifest = code.parent / 'code-manifest.json'
+    code = apk.source.prepared_path / 'official-code'
+    code_manifest = apk.source.prepared_path / 'code-manifest.json'
     proof = json.loads(code_manifest.read_bytes())
     if proof['manifest'] != apk.version:
         raise ValueError('Code manifest is not the selected official version')
@@ -144,7 +144,7 @@ def build():
     if image.size != (int(sprite.m_Rect.width), int(sprite.m_Rect.height)):
         raise ValueError('Original preparation sprite needs trim restoration')
     image.save(image_path)
-    data = dict(manifest=apk.version, drag=drag, ranges=ranges, offsets=offsets,
+    data = dict(drag=drag, ranges=ranges, offsets=offsets,
         pointer=dict(collider=collider_obj.read_typetree(), transforms=collider_transforms),
         area=dict(name=root_obj.read().m_Name, transform=transform,
                   renderer=renderer_obj.read_typetree(), material=material_obj.read_typetree(),

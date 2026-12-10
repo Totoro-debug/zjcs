@@ -13,7 +13,7 @@ namespace Zjcs.Editor.Combat
         private const string SourcePath = "Assets/Official/Combat/Preparation/preparation.json";
         private const string DirectoryPath = "Assets/Game/Resources/Combat/Preparation";
 
-        [Serializable] private sealed class Data { public string manifest; public Drag drag; public Area area; public Pointer pointer; }
+        [Serializable] private sealed class Data { public Drag drag; public Area area; public Pointer pointer; }
         [Serializable] private sealed class Pointer { public ColliderData collider; public PointerTransform[] transforms; }
         [Serializable] private sealed class ColliderData { public Vector3 m_Size, m_Center; public bool m_IsTrigger, m_Enabled; }
         [Serializable] private sealed class PointerTransform { public string name; public TransformData transform; }
@@ -67,7 +67,9 @@ namespace Zjcs.Editor.Combat
             var source = AssetDatabase.LoadAssetAtPath<TextAsset>(SourcePath);
             if (source == null) throw new InvalidDataException("Extract official preparation assets first.");
             Data data = JsonUtility.FromJson<Data>(source.text);
-            if (data.manifest != "871_156598") throw new InvalidDataException("Preparation version differs.");
+            if (data.drag == null || data.area == null || data.area.sprite == null || data.area.clip == null
+                || data.pointer == null || data.pointer.collider == null || data.pointer.transforms == null)
+                throw new InvalidDataException("Preparation payload is incomplete.");
             Directory.CreateDirectory(DirectoryPath);
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             var importer = (TextureImporter)AssetImporter.GetAtPath(data.area.sprite.path);
