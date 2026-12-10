@@ -23,6 +23,7 @@ RULES = ROOT / "unity/Assets/Official/Combat/rules.json"
 SKILL_RULES = ROOT / "unity/Assets/Official/Combat/skill-rules.json"
 BATTLE_RULES = ROOT / "unity/Assets/Official/Combat/battle-rules.json"
 ANIMATION_MANIFEST = ROOT / "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json"
+RUNTIME_GRAPH = ROOT / "unity/Assets/Game/Resources/Combat/skill-native-graphs.json"
 DOCS = ROOT / "docs/skills"
 MANIFEST = ROOT / "assets/reference/battle-rules/fourth-profession-skill-migration-source-manifest.json"
 
@@ -67,10 +68,10 @@ def verify(write: bool = False) -> dict[str, Any]:
     skill_rules = read_json(SKILL_RULES)
     battle_rules = read_json(BATTLE_RULES)
     animation_manifest = read_json(ANIMATION_MANIFEST)
-    animation_bindings = {
-        int(row["skill_id"]): row
-        for row in animation_manifest["official_entity_binding_source"]["skills"]
-    }
+    runtime_graph = read_json(RUNTIME_GRAPH)
+    animation_bindings = {int(row["entity_id"]): row["converted"]
+                          for row in animation_manifest["current_native_bindings"]}
+    graph_skills = {int(row["skill_entity_id"]): row for row in runtime_graph["skills"]}
     entities = dict(skill_rules["entities"])
     entities.update(battle_rules["entities"])
     by_item = {int(row["ClassId"]): row for row in rules["skill"]}
@@ -107,12 +108,21 @@ def verify(write: bool = False) -> dict[str, Any]:
             item["rank"] = 4
             if item["entity_id"] > 0 and item_id < 10500:
                 binding = animation_bindings.get(item["entity_id"])
-                if not binding or not binding.get("entity_prefab") or not binding.get("playables"):
+                graph = graph_skills.get(item["entity_id"])
+                prefab = ROOT / binding["path"] if binding else None
+                if not binding or not prefab.is_file() or sha256(prefab) != binding["sha256"]:
                     raise AssertionError(f"skill {item_id} has no official animation binding: {item['entity_id']}")
+                if not graph or not graph.get("entity_resource"):
+                    raise AssertionError(f"skill {item_id} has no runtime graph address: {item['entity_id']}")
+                resource_root = ROOT / "unity/Assets/Official/Combat/SkillGraphRuntime/Resources"
+                for playable in graph.get("playables", ()):
+                    address = playable.get("resource", "")
+                    resource = resource_root / (address + ".prefab")
+                    if not address or not resource.is_file():
+                        raise AssertionError(f"skill {item_id} has no current Playable asset: {address}")
             skills.append(item)
 
     result = {
-        "manifest": "854_156383",
         "scope": "fourth-promotion-skills",
         "profession_ids": sorted(PROFESSION_FILES),
         "built_in_skill_ids": sorted(BUILT_IN),
@@ -122,6 +132,7 @@ def verify(write: bool = False) -> dict[str, Any]:
             {"path": SKILL_RULES.relative_to(ROOT).as_posix(), "sha256": sha256(SKILL_RULES)},
             {"path": BATTLE_RULES.relative_to(ROOT).as_posix(), "sha256": sha256(BATTLE_RULES)},
             {"path": ANIMATION_MANIFEST.relative_to(ROOT).as_posix(), "sha256": sha256(ANIMATION_MANIFEST)},
+            {"path": RUNTIME_GRAPH.relative_to(ROOT).as_posix(), "sha256": sha256(RUNTIME_GRAPH)},
         ],
         "skills": skills,
     }
