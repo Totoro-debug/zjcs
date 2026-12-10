@@ -1,0 +1,781 @@
+{
+  "manifest": "911_156995",
+  "prefabs": [
+    {
+      "asset": "Assets/Prefabs/Map/Common/EntityDisplaysWorldMonster/5002_view.prefab",
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldmonster.bundle",
+        "bundle_hash": "18ba8d984466b91f4462fe2f1edb42b9",
+        "path_id": "-4747223543189640592",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/18ba8d984466b91f4462fe2f1edb42b9.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 146635,
+        "bundle_sha256": "a0d6c3bc295278ed641123731c54ab993e9b0e0b8cabb347909647525e0c075a"
+      },
+      "driver": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldmonster.bundle",
+        "bundle_hash": "18ba8d984466b91f4462fe2f1edb42b9",
+        "path_id": "-1385241403488048528",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/18ba8d984466b91f4462fe2f1edb42b9.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 146635,
+        "bundle_sha256": "a0d6c3bc295278ed641123731c54ab993e9b0e0b8cabb347909647525e0c075a"
+      },
+      "object_sha256": "ab118e94c3d14f73cf77c0fb84fd06ca41b1efc5c4ccd1993e3e2aa0ff411b1c",
+      "original_views": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": -4747223543189640592
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 2491674463829926342
+        },
+        "m_Name": "",
+        "mECViews": [
+          {
+            "rid": 6993618093336167251
+          },
+          {
+            "rid": 6993618093336167252
+          },
+          {
+            "rid": 6993618093336167357
+          },
+          {
+            "rid": 8887979446731014159
+          },
+          {
+            "rid": 7749467146328473631
+          },
+          {
+            "rid": 7749467147186995200
+          },
+          {
+            "rid": 5019778025360719877
+          }
+        ],
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 3503714261404221460,
+              "type": {
+                "class": "EcMapEntityFadeOutDelayDestoryHandler",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "FadeOutPlayable": {
+                  "m_FileID": 13,
+                  "m_PathID": 7337615817748821534
+                },
+                "WhenMapFront": 1,
+                "FadeOutTime": 2.0
+              }
+            },
+            {
+              "rid": 5019778025360719877,
+              "type": {
+                "class": "ECSpineShallowEffectStaticView",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mTargetTransform": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "mMonsterLoader": {
+                  "m_FileID": 0,
+                  "m_PathID": 7676177804862122608
+                },
+                "mAppearanceRendererLite": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "mAutoTransform": 0
+              }
+            },
+            {
+              "rid": 6993618093336167251,
+              "type": {
+                "class": "ECAttachAgentView",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Configs": {
+                  "Values": [
+                    {
+                      "BoneName": "0template_monster_view",
+                      "Bone": {
+                        "m_FileID": 0,
+                        "m_PathID": 7842911469981166192
+                      }
+                    },
+                    {
+                      "BoneName": "Model",
+                      "Bone": {
+                        "m_FileID": 0,
+                        "m_PathID": -5015703600222279056
+                      }
+                    },
+                    {
+                      "BoneName": "UI",
+                      "Bone": {
+                        "m_FileID": 0,
+                        "m_PathID": 8976577573339884144
+                      }
+                    },
+                    {
+                      "BoneName": "Content",
+                      "Bone": {
+                        "m_FileID": 0,
+                        "m_PathID": 8402739103341439600
+                      }
+                    },
+                    {
+                      "BoneName": "CommonEffectSlot",
+                      "Bone": {
+                        "m_FileID": 0,
+                        "m_PathID": -5440211623090558352
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "rid": 6993618093336167252,
+              "type": {
+                "class": "ECWorldStageView",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "EntityIcon": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "mCanInteractAfterMove": 1,
+                "StageSwitcher": {
+                  "mStateConfigs": [],
+                  "mOwner": {
+                    "m_FileID": 0,
+                    "m_PathID": -4747223543189640592
+                  }
+                },
+                "mWorldStageCfgProviderData": {
+                  "ECWorldStageCfgProvider": {
+                    "rid": 7749467079195754756
+                  }
+                }
+              }
+            },
+            {
+              "rid": 6993618093336167357,
+              "type": {
+                "class": "ECAnimatorView",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mAnimator": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                }
+              }
+            },
+            {
+              "rid": 7572568988053667843,
+              "type": {
+                "class": "ECWorldStageInteractionOperationCondition",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mConditionIds": [
+                  4050,
+                  4049
+                ],
+                "mNeedAllMeet": 0,
+                "mMeetConditionOper": {
+                  "InteractionOperation": {
+                    "rid": 7572568988053667844
+                  }
+                },
+                "mNoMeetConditionOper": {
+                  "InteractionOperation": {
+                    "rid": 7572568988053667845
+                  }
+                }
+              }
+            },
+            {
+              "rid": 7572568988053667844,
+              "type": {
+                "class": "ECWorldStageInteractionOperationClick",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {}
+            },
+            {
+              "rid": 7572568988053667845,
+              "type": {
+                "class": "ECWorldStageInteractionOperationOnlyStory",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mNpcTalkScenario": 6,
+                "StoryEndOperation": {
+                  "InteractionOperation": {
+                    "rid": -2
+                  }
+                }
+              }
+            },
+            {
+              "rid": 7749467079195754756,
+              "type": {
+                "class": "ECWorldStageCfgNormalProvider",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mStateCfgs": [
+                  {
+                    "myUIName": "",
+                    "myStartPlayable": {
+                      "m_FileID": 0,
+                      "m_PathID": 0
+                    },
+                    "myLoopPlayable": {
+                      "m_FileID": 0,
+                      "m_PathID": 0
+                    },
+                    "InteractionOperation": {
+                      "InteractionOperation": {
+                        "rid": 7572568988053667843
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "rid": 7749467146328473631,
+              "type": {
+                "class": "ECPlayableSupporterView",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mIsIgnoreFadeOut": 1,
+                "mAppearPlayable": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "mLoopPlayable": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "mECPlayableHandlers": [
+                  {
+                    "Handler": {
+                      "rid": 7749467146328473632
+                    }
+                  },
+                  {
+                    "Handler": {
+                      "rid": 3503714261404221460
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "rid": 7749467146328473632,
+              "type": {
+                "class": "ECPlayableWorldStageHandler",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mIsNotCutOffInStartPlayable": 0
+              }
+            },
+            {
+              "rid": 7749467147186995200,
+              "type": {
+                "class": "ECStageBehStageView",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mAllowTeamNode": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "mMonsterLoader": {
+                  "m_FileID": 0,
+                  "m_PathID": 7676177804862122608
+                },
+                "mAwardDialogType": 2,
+                "mShowDelayTime": 0.0
+              }
+            },
+            {
+              "rid": 8887979446731014159,
+              "type": {
+                "class": "ECGridTransformView",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mUpdatePosImmediately": 1,
+                "mSetZ": 1,
+                "mOffsetZ": 0.0,
+                "mOffsetZPerX": 0.0010000000474974513,
+                "mFlipTransform": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "mClientOverrideEntityDimensionBounds": []
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "asset": "Assets/Prefabs/Map/Map_10/EntityDisplays/WorldMonster/5006_10_view.prefab",
+      "root": {
+        "bundle": "defaultpackage_assets_prefabs_map_map_10_entitydisplays_worldmonster.bundle",
+        "bundle_hash": "cd915349c8f0d47b53330f48cee84cb1",
+        "path_id": "5960616483975680380",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/cd915349c8f0d47b53330f48cee84cb1.bundle",
+        "raw_size": 2012,
+        "raw_sha256": "2559c3ae10614f600e492ef4e7b71edee7d7e52707f582c67dc015c5421d681a"
+      },
+      "driver": {
+        "bundle": "defaultpackage_assets_prefabs_map_map_10_entitydisplays_worldmonster.bundle",
+        "bundle_hash": "cd915349c8f0d47b53330f48cee84cb1",
+        "path_id": "-2963438029185396356",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/cd915349c8f0d47b53330f48cee84cb1.bundle",
+        "raw_size": 2012,
+        "raw_sha256": "2559c3ae10614f600e492ef4e7b71edee7d7e52707f582c67dc015c5421d681a"
+      },
+      "object_sha256": "8c67072a6d4551ea8979f9116df5d59fe05751801689a2dfb19032ae88301a29",
+      "original_views": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 5960616483975680380
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 2491674463829926342
+        },
+        "m_Name": "",
+        "mECViews": [
+          {
+            "rid": 6993618093336167251
+          },
+          {
+            "rid": 6993618093336167252
+          },
+          {
+            "rid": 6993618093336167265
+          },
+          {
+            "rid": 6993618093336167357
+          },
+          {
+            "rid": 6993618093336167360
+          },
+          {
+            "rid": 6993618093336167386
+          },
+          {
+            "rid": 7749467100143419737
+          }
+        ],
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": 2706054841379848194,
+              "type": {
+                "class": "EcMapEntityFadeOutDelayDestoryHandler",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "FadeOutPlayable": {
+                  "m_FileID": 1,
+                  "m_PathID": 7337615817748821534
+                },
+                "WhenMapFront": 1,
+                "FadeOutTime": 2.0
+              }
+            },
+            {
+              "rid": 6776149909525233670,
+              "type": {
+                "class": "ECWorldStageInteractionOperationClick",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {}
+            },
+            {
+              "rid": 6993618093336167251,
+              "type": {
+                "class": "ECAttachAgentView",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Configs": {
+                  "Values": [
+                    {
+                      "BoneName": "5006_view",
+                      "Bone": {
+                        "m_FileID": 0,
+                        "m_PathID": 1776607696747647356
+                      }
+                    },
+                    {
+                      "BoneName": "Model",
+                      "Bone": {
+                        "m_FileID": 0,
+                        "m_PathID": 2753565483118252412
+                      }
+                    },
+                    {
+                      "BoneName": "UI",
+                      "Bone": {
+                        "m_FileID": 0,
+                        "m_PathID": -8853237928048176772
+                      }
+                    },
+                    {
+                      "BoneName": "Content",
+                      "Bone": {
+                        "m_FileID": 0,
+                        "m_PathID": -1030640048024366724
+                      }
+                    },
+                    {
+                      "BoneName": "CommonEffectSlot",
+                      "Bone": {
+                        "m_FileID": 0,
+                        "m_PathID": -3344844731256385156
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "rid": 6993618093336167252,
+              "type": {
+                "class": "ECWorldStageView",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "EntityIcon": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "mCanInteractAfterMove": 1,
+                "StageSwitcher": {
+                  "mStateConfigs": [],
+                  "mOwner": {
+                    "m_FileID": 0,
+                    "m_PathID": 5960616483975680380
+                  }
+                },
+                "mWorldStageCfgProviderData": {
+                  "ECWorldStageCfgProvider": {
+                    "rid": 7749467079195754823
+                  }
+                }
+              }
+            },
+            {
+              "rid": 6993618093336167265,
+              "type": {
+                "class": "ECMapControllerEntityRadarSupportView",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mRadarTipPrefab": {
+                  "m_FileID": 2,
+                  "m_PathID": -8295975784239242397
+                },
+                "mRadarEffectSlot": {
+                  "m_FileID": 0,
+                  "m_PathID": -3344844731256385156
+                }
+              }
+            },
+            {
+              "rid": 6993618093336167357,
+              "type": {
+                "class": "ECAnimatorView",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mAnimator": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                }
+              }
+            },
+            {
+              "rid": 6993618093336167360,
+              "type": {
+                "class": "ECStageBehStageView",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mAllowTeamNode": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "mMonsterLoader": {
+                  "m_FileID": 0,
+                  "m_PathID": -2425430156926430852
+                },
+                "mAwardDialogType": 2,
+                "mShowDelayTime": 0.0
+              }
+            },
+            {
+              "rid": 6993618093336167386,
+              "type": {
+                "class": "ECGridTransformView",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mUpdatePosImmediately": 1,
+                "mSetZ": 1,
+                "mOffsetZ": 0.0,
+                "mOffsetZPerX": 0.0,
+                "mFlipTransform": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "mClientOverrideEntityDimensionBounds": []
+              }
+            },
+            {
+              "rid": 6993618095468969987,
+              "type": {
+                "class": "ECWorldStageInteractionOperationCondition",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mConditionIds": [
+                  4045
+                ],
+                "mNeedAllMeet": 0,
+                "mMeetConditionOper": {
+                  "InteractionOperation": {
+                    "rid": 6993618095468969989
+                  }
+                },
+                "mNoMeetConditionOper": {
+                  "InteractionOperation": {
+                    "rid": 6993618095468969990
+                  }
+                }
+              }
+            },
+            {
+              "rid": 6993618095468969989,
+              "type": {
+                "class": "ECWorldStageInteractionOperationClick",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {}
+            },
+            {
+              "rid": 6993618095468969990,
+              "type": {
+                "class": "ECWorldStageInteractionOperationOnlyStory",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mNpcTalkScenario": 6,
+                "StoryEndOperation": {
+                  "InteractionOperation": {
+                    "rid": 6776149909525233670
+                  }
+                }
+              }
+            },
+            {
+              "rid": 7749467079195754823,
+              "type": {
+                "class": "ECWorldStageCfgNormalProvider",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mStateCfgs": [
+                  {
+                    "myUIName": "",
+                    "myStartPlayable": {
+                      "m_FileID": 0,
+                      "m_PathID": 0
+                    },
+                    "myLoopPlayable": {
+                      "m_FileID": 0,
+                      "m_PathID": 0
+                    },
+                    "InteractionOperation": {
+                      "InteractionOperation": {
+                        "rid": 6993618095468969987
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "rid": 7749467100143419737,
+              "type": {
+                "class": "ECPlayableSupporterView",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mIsIgnoreFadeOut": 0,
+                "mAppearPlayable": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "mLoopPlayable": {
+                  "m_FileID": 0,
+                  "m_PathID": 0
+                },
+                "mECPlayableHandlers": [
+                  {
+                    "Handler": {
+                      "rid": 7749467110574129317
+                    }
+                  },
+                  {
+                    "Handler": {
+                      "rid": 2706054841379848194
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "rid": 7749467110574129317,
+              "type": {
+                "class": "ECPlayableWorldStageHandler",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "mIsNotCutOffInStartPlayable": 0
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "condition_table": {
+    "source": {
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+      "path_id": "2135504609496173008",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 2634707,
+      "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+    },
+    "payload_sha256": "33153380ba779b1a207c3e140df5e51fb8ebc4f5959076997d2a060ebe5598c9"
+  },
+  "verified_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/ECViewDriver.cs": "fe9941288d7f16455987008c1db0e4ab2099cf9e391903363ebf30a548b9bc01",
+    ".tools/source-packages/current/official-code/client-source/ECWorldStageView.cs": "75319e71500cea0398441df7be0521d400fe9ebd7660485563c897dc560c65ec",
+    ".tools/source-packages/current/official-code/client-source/ECWorldStageCfgNormalProvider.cs": "080fe1af826f6fa94777aa115af0b44b86677e5ba14ade9dbb720baba4bd2447",
+    ".tools/source-packages/current/official-code/client-source/ECWorldStageInteractionOperationCondition.cs": "c0938031c26f7a989f4963ac41230e4f64ec6f6d0e7673c4aafffcb7f9dfab91",
+    ".tools/source-packages/current/official-code/client-source/ECWorldStageInteractionOperationOnlyStory.cs": "966589d13d730989f4d0ecb0c6c57a9f2d5f927cb43ae4984a59d4c5d7a6a1f2",
+    ".tools/source-packages/current/official-code/client-source/ECWorldStageInteractionOperationStoryBase.cs": "21741c93dcd6199d732c7d21596b1b96f32a228fefd4a08d2ae7d892ac88e72f",
+    ".tools/source-packages/current/official-code/client-source/ECWorldStageInteractionOperationClick.cs": "2003087ade158dbed4b9c642c00e5ba46115f0345f36d3927eba7a6ba7d95bac",
+    ".tools/source-packages/current/official-code/client-source/ECWorldStageInteractionOperationBase.cs": "33afc082b4933eb62b91baf736c32ed93fc5e2b8ad17748c9678ccb9018d1700",
+    ".tools/source-packages/current/official-code/client-source/ClickMapEntityInLogicNode.cs": "ed5755e36a040d0d5ba354ad51eafbddab0067666c0bc42cdaca792de9b8d288",
+    ".tools/source-packages/current/official-code/client-source/MapWorldStageInteractionHandler.cs": "6f64d5149fc4519f1b9a2c2555ca871c947a6b5ecb4e86954d367b9b90b65640",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/common-source/Common/TbConditionInfo.cs": "c63e330312d43ad3e89e8e654863b8652d395246b33ba9796425c7ff996dae63",
+    ".tools/source-packages/current/official-code/common-source/Common/ConditionInfo.cs": "7621ca17ebe2cfa68b441ae7e6c8e370447ae89fab9a0222aaecc2e32161ceb3",
+    ".tools/source-packages/current/official-code/common-source/Common/StoryCountCondition.cs": "ade2e7a6d3bb8460303c5559fd26912d0a4f02b0fa7ba88151d609d13ca65659",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "tools": {
+    "scripts/prepare_island_monster_story_interactions.py": "7a0f1785d3c6f2d172f2aa35729ecf2ed7ab2be04cb54e842989d6b4712521a0"
+  },
+  "adapter_fragments": [
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryAdapter.cs",
+      "begin": "                case \"ClickMapEntityInLogicNode\":",
+      "end": "\n                case \"MapEntityMoveInteractionNode\":",
+      "normalized_sha256": "6d1a60c8bc64ee7e32eae98da2abed21cc6fe87a44cf708aa3c2c5cc8406ddec"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.Interactions.cs",
+      "begin": "        private sealed class OpeningIslandInteraction",
+      "end": "\n        private sealed class MountainInteraction",
+      "normalized_sha256": "6d574e25584b84e9a706057f232185963ebf61e021faf18374012e46a302ce55"
+    }
+  ],
+  "adapter": {
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.IslandMonsterStories.cs": "ff9ffbc10d63b1a08fb5c3449db055c42c95d25a6bac3150fd3e46776aac0f7a"
+  },
+  "output": {
+    "path": "unity/Assets/Official/World/Map/10/Resources/Map10/monster-story-interactions.json",
+    "sha256": "e9e1ac53f353e2184ef9d6196235580fbac215a8ebec5154c71077a0b1cf0228"
+  },
+  "operation": "Resolve the actual current ECViewDriver managed-reference operation graph by state. Keep condition IDs, all/any selection, story scenario and the nullable post-story operation. No automatic battle is appended when StoryEndOperation is empty."
+}

@@ -112,11 +112,56 @@ def shared_battle_graph_resources(playback_source=None):
     return sorted(result)
 
 
+def island_battle_skill_resources():
+    # Native entity catalogs use string addresses. A GUID-only walk from the
+    # entry UI cannot discover skills first used by later island monsters.
+    base = ROOT / 'unity/Assets/Game/Resources'
+    battle = json.loads((ROOT / 'unity/Assets/Official/World/Map/10/Resources/Map10/battle-runtime.json').read_bytes())
+    required = {skill['EntityId'] for roster in battle['monsterRosters'] for wave in roster['Waves']
+        for unit in wave['Units'] for kind in ('ActiveSkills', 'PassiveSkills')
+        for skill in unit.get(kind, []) if isinstance(skill, dict) and skill.get('EntityId', 0) > 0}
+    index = json.loads((base / 'Combat/skill-native-graph-sources.json').read_bytes())
+    bindings = {}
+    for resource in index['resources']:
+        path = base / (resource + '.json')
+        metadata = json.loads(Path(str(path.with_suffix('')) + '-source-manifest.json').read_bytes())
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != metadata['output_sha256']:
+            raise ValueError('Changed native island skill catalog: ' + str(path))
+        bindings.update({row['skill_entity_id']: row['entity_resource'] for row in json.loads(raw)['skills']})
+    prefix = ROOT / 'unity/Assets/Official/Combat/SkillGraphRuntime/Resources'
+    result = set()
+    for identity in sorted(required):
+        # A baseline folder includes that skill's original skill, hit, damage,
+        # move-action and playable prefabs; their remaining GUID dependencies
+        # continue through the shared asset-closure resolver below.
+        resource = bindings[identity]
+        candidates = [prefix / (resource + '.prefab')]
+        if not candidates[0].is_file():
+            files = subprocess.run(['rg', '--files', 'unity/Assets', '-g', Path(resource).name + '.prefab'],
+                cwd=ROOT, check=True, capture_output=True, text=True, encoding='utf8').stdout.splitlines()
+            suffix = '/Resources/' + resource + '.prefab'
+            candidates = [ROOT / path for path in files if Path(path).as_posix().endswith(suffix)]
+        if len(candidates) != 1 or not candidates[0].is_file():
+            raise ValueError('Resolve actual island monster native skill: ' + resource)
+        result.update(path for path in candidates[0].parent.rglob('*') if path.is_file() and path.suffix != '.meta')
+    warlock = ROOT / 'unity/Assets/Official/Combat/WarlockExplosionSkillGraphs/Resources'
+    if warlock.is_dir():
+        result.update(path for path in warlock.rglob('*') if path.is_file() and path.suffix != '.meta')
+    shared_global = ROOT / ('unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/'
+        'Prefabs/EcEntity/Fight/FightSkill/Global')
+    if shared_global.is_dir():
+        result.update(path for path in shared_global.rglob('*') if path.is_file() and path.suffix != '.meta')
+    return sorted(result)
+
+
 def prepare(work, prune_unused_combat=False, resources_only=None):
     work = work.resolve()
     if work.parent != ROOT / 'output/validation' or not (work / '.zjcs-validation.json').is_file():
         raise ValueError('Use an owned validation workspace')
     project = work / 'world-unity'
+    assembly_path = project / 'Assets/Editor/OpeningIslandEntryValidation/OpeningIslandEntryValidation.asmdef'
+    retained_references = set(json.loads(assembly_path.read_bytes()).get('references', [])) if assembly_path.is_file() else set()
     if not resources_only: prepare_camera(work)
     elif not project.is_dir(): raise ValueError('Stage the owned entry project before adding resources')
     result = subprocess.run(['rg', '-n', '--no-heading', '--color', 'never',
@@ -202,6 +247,7 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
                  for path in (ROOT / 'unity/Assets/Official/World/Shared' / folder / 'Resources').rglob('*')
                  if path.is_file() and path.suffix != '.meta')
     if not resources_only: seeds.extend(island_battle_scene_resources())
+    if not resources_only: seeds.extend(island_battle_skill_resources())
     if not resources_only: seeds.extend(shared_battle_graph_resources())
     if resources_only:
         seeds = [(ROOT / 'unity' / path).resolve() for path in resources_only]
@@ -309,6 +355,7 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
         installed = {json.loads(path.read_bytes())['name'] for path in (project / 'Assets/Game/Runtime').rglob('*.asmdef')}
         if modules - existing - installed:
             raise ValueError('Stage added entry assemblies first: ' + repr(sorted(modules - existing - installed)))
+        return
     else:
         stage_runtime_modules(project, script_root, sorted(modules))
     stage_story_graph(project)
@@ -317,12 +364,12 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
     shutil.copy2(ROOT / 'scripts/fixtures/map10_dialogue_gap_validation.cs', folder / 'Map10DialogueGapValidation.cs')
     shutil.copy2(ROOT / 'scripts/fixtures/story_world_camera_motion_validation.cs', project / 'Assets/Editor/StoryWorldCameraMotionValidation.cs')
     (folder / 'OpeningIslandEntryValidation.asmdef').write_text(json.dumps(dict(
-        name='Zjcs.Validation.OpeningIslandEntry', includePlatforms=['Editor'], references=[
+        name='Zjcs.Validation.OpeningIslandEntry', includePlatforms=['Editor'], references=sorted(retained_references | {
             'Zjcs.Presentation.World', 'Zjcs.Presentation.Character', 'Zjcs.Offline.CharacterCreation', 'Zjcs.Offline.Equipment',
             'Zjcs.Offline.Progression', 'Zjcs.Offline.State', 'Zjcs.Offline.World', 'Zjcs.Official.World', 'Zjcs.Offline.World.NativeCamera',
             'Zjcs.Offline.World.MapGridVisibility', 'Zjcs.Official.World.NativeTerrain', 'Unity.Newtonsoft.Json',
             'Zjcs.Official.HomeCameraInput',
-            'Zjcs.Official.World.NativeCamera', 'Zjcs.Official.WorldUI', 'Unity.ugui', 'Unity.TextMeshPro', 'Cinemachine'])), 'utf8')
+            'Zjcs.Official.World.NativeCamera', 'Zjcs.Official.WorldUI', 'Unity.ugui', 'Unity.TextMeshPro', 'Cinemachine'}))), 'utf8')
 
 
 if __name__ == '__main__':

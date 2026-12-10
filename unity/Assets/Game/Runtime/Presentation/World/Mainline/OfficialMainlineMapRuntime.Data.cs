@@ -244,8 +244,9 @@ namespace Zjcs.Presentation.World
             }
             if (mapClassId == 10 || mapClassId == 11 || mapClassId == 13 || mapClassId == 16)
             {
-                Map13RuntimePlayerCondition[] conditions = mapClassId == 11 || mapClassId == 13
-                    ? storyDataValue.playerConditions : Array.Empty<Map13RuntimePlayerCondition>();
+                Map13RuntimePlayerCondition[] conditions = mapClassId == 10
+                    ? LoadIslandMonsterStoryInteractions().playerConditions
+                    : mapClassId == 11 || mapClassId == 13 ? storyDataValue.playerConditions : Array.Empty<Map13RuntimePlayerCondition>();
                 playerConditionEvaluator = new Map13OfflinePlayerConditionEvaluator(conditions,
                     StoryItemCount, GetStoryPlayCount, key => progressionSave.StoryStatus(key),
                     id => progressionSave.StageWinCount(id), Map13RegionProgress, IsStoryTagCompleted,

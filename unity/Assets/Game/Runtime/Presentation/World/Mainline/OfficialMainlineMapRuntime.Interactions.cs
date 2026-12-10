@@ -126,20 +126,7 @@ namespace Zjcs.Presentation.World
 
             protected override bool TryAfterStageSwitch(Map10RuntimeEntity entity)
             {
-                if (entity.PlacementId != 216 || Host.HasStory("FirstMeetChaos")) return false;
-                if (Host.chaosNpc != null) Host.entityView.RemoveStoryEntity(Host.chaosNpc);
-                MapGridPoint npcGrid = Host.navigation.FindAdjacentStoryGrid();
-                Host.chaosNpc = Host.entityView.SpawnStoryEntity(8402,
-                    "Map/Common/EntityDisplaysWorldNPC/WorldNPC_Common/8402_view",
-                    new Vector2(npcGrid.X, npcGrid.Y));
-                Host.PlayStory("FirstMeetChaos", 0, () => Host.ShowStageDialog(entity, () =>
-                {
-                    Host.entityView.RemoveStoryEntity(Host.chaosNpc);
-                    Host.chaosNpc = null;
-                    Host.CompleteStory("FirstMeetChaos");
-                    Host.SaveLocalProgress();
-                }));
-                return true;
+                return Host.TryRunIslandMonsterStoryOperation(entity);
             }
         }
 

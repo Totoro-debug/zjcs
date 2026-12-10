@@ -1,0 +1,49 @@
+{
+  "manifest": "911_156995",
+  "entries": [
+    {
+      "modelPath": "Map/Common/EntityDisplaysWorldMonster/5002_view",
+      "operations": [
+        "{\"type\":\"ECWorldStageInteractionOperationCondition\",\"data\":{\"mConditionIds\":[4050,4049],\"mNeedAllMeet\":0,\"mMeetConditionOper\":{\"InteractionOperation\":{\"type\":\"ECWorldStageInteractionOperationClick\",\"data\":{}}},\"mNoMeetConditionOper\":{\"InteractionOperation\":{\"type\":\"ECWorldStageInteractionOperationOnlyStory\",\"data\":{\"mNpcTalkScenario\":6,\"StoryEndOperation\":{\"InteractionOperation\":null}}}}}}"
+      ]
+    },
+    {
+      "modelPath": "Map/Map_10/EntityDisplays/WorldMonster/5006_10_view",
+      "operations": [
+        "{\"type\":\"ECWorldStageInteractionOperationCondition\",\"data\":{\"mConditionIds\":[4045],\"mNeedAllMeet\":0,\"mMeetConditionOper\":{\"InteractionOperation\":{\"type\":\"ECWorldStageInteractionOperationClick\",\"data\":{}}},\"mNoMeetConditionOper\":{\"InteractionOperation\":{\"type\":\"ECWorldStageInteractionOperationOnlyStory\",\"data\":{\"mNpcTalkScenario\":6,\"StoryEndOperation\":{\"InteractionOperation\":{\"type\":\"ECWorldStageInteractionOperationClick\",\"data\":{}}}}}}}}"
+      ]
+    }
+  ],
+  "playerConditions": [
+    {
+      "ClassId": 4045,
+      "Condition": {
+        "Jumpable": null,
+        "StoryKey": "ChickChat",
+        "Count": 1,
+        "Op": ">=",
+        "_type": "StoryCountCondition"
+      }
+    },
+    {
+      "ClassId": 4049,
+      "Condition": {
+        "Jumpable": null,
+        "StoryKey": "SavingChick",
+        "Count": 1,
+        "Op": ">=",
+        "_type": "StoryCountCondition"
+      }
+    },
+    {
+      "ClassId": 4050,
+      "Condition": {
+        "Jumpable": null,
+        "StoryKey": "FirstMeetChaos",
+        "Count": 1,
+        "Op": ">=",
+        "_type": "StoryCountCondition"
+      }
+    }
+  ]
+}

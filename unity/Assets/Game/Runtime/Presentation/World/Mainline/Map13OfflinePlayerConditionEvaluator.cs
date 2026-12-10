@@ -48,6 +48,8 @@ namespace Zjcs.Presentation.World
             this.holdSkillCountQuery = holdSkillCountQuery ?? (_ => 0);
         }
 
+        public bool EvaluateConditionId(int conditionId) => EvaluateCondition(Find(conditionId), 0);
+
         public bool Evaluate(string type, Map13RuntimePlayerConditionData parameters, int[] compositeIds, int not)
         {
             if (string.IsNullOrWhiteSpace(type))

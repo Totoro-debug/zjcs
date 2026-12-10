@@ -20,6 +20,8 @@
 
 首战入口启动当前 `FirstBattle` 剧情图，按原始 `CanStart` 输入判断是否运行；首组对话后的状态提前写入也由原始节点执行。旧自动移动和阶段 1001 的手写后置对话分支已移除。运行中的剧情负责自己的入战与准备引导，入战前不插入额外助战选择弹窗；开战按钮接入[共用战斗界面](../combat/battle-execution.md)的原始剧情注册。战斗结果等待复用[当前官方节点来源](../../assets/reference/official-map/story-battle-result-wait-source-manifest.json)核实的公共适配器，在实际战斗销毁后衔接战后对白，再引导点击区域 0 的探寻点；只有原始结束节点记录完成次数。弹窗等待、完整 NPC 演出和战斗场景表现仍须继续还原。
 
+混沌使魔的地图交互按当前官方 5002／5006 实体视图条件和节点图执行：初遇对话结束后不追加来源中不存在的第二场战斗，实体的普通点击按原条件进入关卡；剧情图中的跳过阶段操作直接启动真实关卡，胜利后再满足“混沌怪物_初始二”后续剧情条件。隔离运行已验证原始对白、NPC、实际战斗及战败出口；当前验证角色缺少官方升阶材料，胜利后续篇与冷启动胜利状态仍未验证。
+
 `FirstBattle` 的运行图与对白随[当前运行目录](../../assets/reference/official-map/current-map10-story-catalog-source-manifest.json)加载；原先单独接入首战的[来源凭据](../../assets/reference/official-map/current-island-story-runtime-source-manifest.json)保留供历史核对。完整节点参数、端口连接、剧情表记录、对白顺序及角色身份沿同一调度器执行，数据接入不代表整岛弹窗等待、NPC 演出和逐条剧情已经完成还原。
 
 非提示弹窗等待按[当前等待来源](../../assets/reference/official-map/story-window-waits-source-manifest.json)保留原始异步帧阶段、遮罩切换及取消清理；共用条件实现保留同步通知与显式退订。[当前窗口队列](../../assets/reference/official-map/current-window-queue-source-manifest.json)保留普通队列、通知优先队列、当前排队窗口身份、回调顺序与原始配置。初始岛的窗口类型、遮罩、关闭策略、动画引用、剧情注册及容器顺序按[原生窗口绑定来源](../../assets/reference/official-map/map10-native-window-bindings-source-manifest.json)恢复。
