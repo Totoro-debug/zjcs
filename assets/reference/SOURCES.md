@@ -596,3 +596,5 @@
 
 [既有全局与 Windows Wwise 初始化设置](battle-animation/current-wwise-windows-settings-source-manifest.json)从固定当前 Launch 包的 WwiseGlobal 读取完整严格字段并沿实际引用选择 Windows。AOT 类型描述通过固定 APK 元数据摘要及描述文件输出摘要核验，仅用于反序列化；运行脚本仍沿厂商 SDK 来源。所有嵌套参数、属性列表及浮点位值与已有配置一致，保留 Windows 平台投影、空字符串写法、GUID 和载荷，不接入额外平台，同格式直接沿用。
 [既有地图路障原生预制体](npc-assistance/current-roadblock-native-prefabs-source-manifest.json)逐对象核对当前完整层级载荷、严格字段和实际 CAB／对象编号；仅外部引用表重排时比较解析后的真实目标。现有投影按历史生成摘要核验，外部素材使用各自完整当前输出凭据，运行与精灵加载适配代码独立维护。保持八个既有预制体的载荷、GUID 和局部编号，不转换额外资源，同格式直接沿用。
+
+[既有路障弹窗图标](npc-assistance/current-roadblock-dialog-icons-source-manifest.json)沿实际历史包与当前来源比较完整严格层级字段及真实引用；对引用表重排保留原投影。精灵使用当前完整输出凭据，并核对 PNG 单精灵导入身份；保留五个已有图标、局部编号和 GUID，不扩展界面资源，同格式直接沿用。

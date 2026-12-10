@@ -129,6 +129,11 @@ class InstalledOutputs:
         assert re.search(rb'(?m)^guid: ([a-f0-9]{32})', meta)[1].decode() == ref['guid']
         if raw.startswith(b'%YAML'):
             assert re.search(rb'(?m)^--- !u!\d+ &' + str(ref['fileID']).encode() + rb'\r?$', raw), name
+        elif name.endswith('.png'):
+            assert ref['fileID'] in (21300000, 2800000), name
+            assert b'TextureImporter:' in meta, name
+            if ref['fileID'] == 21300000:
+                assert re.search(rb'(?m)^  spriteMode: 1\r?$', meta), name
         else:
             expected = 4800000 if name.endswith('.shader') else 4900000 if name.endswith(('.txt', '.bytes', '.json', '.xml')) else None
             assert ref['fileID'] == expected, name

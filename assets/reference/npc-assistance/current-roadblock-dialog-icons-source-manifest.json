@@ -1,0 +1,1480 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/npc-assistance/roadblock-source-manifest.json": "32e47a796a188efdf1b9a5074f69daa151541fdea78030465e5b517f1ce7fb44",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/roadblock-ui.json": "c850af543842eb0a5c05e276b0ca0f36a996ff3b2adacbdc6af14f616234c724",
+    ".tools/source-packages/cloud/DefaultPackage/36205af990593a376fda64324e582c87.bundle": "a6247ad0edd960fc3f32be57de478f3ae4a8a4717d4d5f4206f964eda8b19dcc",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "unity/Assets/Game/Resources/Map14/UI/8625_14_DialogIcon.prefab": "0936450340c82e6669ae75daf6d79223a2df80d5fd5a4566c8f3368a43426308",
+    "unity/Assets/Game/Resources/Map14/UI/8625_14_DialogIcon.prefab.meta": "a2f0b1ef132be52da12b02a85c9a8e575def2ffd1f115a6a85ba77d5d8a367b0",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgatedragon_wind-cefa0d6627.png": "cefa0d662736628b92192a8a8e71136b97d03b4927558b63ceb842efd25089ab",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgatedragon_wind-cefa0d6627.png.meta": "c64d264420a9c48aa890f579f629ebb752d564dc79b195b79eb514954ee9fdcd",
+    "assets/reference/official-map/current-roadblock-ui-images-source-manifest.json": "a5c9e711c1f4d760da391dafa0a4679a3a4b5ff38705c21175bc0758520d8875",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgate_wind-bc5c61f0cb.png": "bc5c61f0cb65be8157e7a5dfac86ec312657500980ae00bfa27c71ae50f117ac",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgate_wind-bc5c61f0cb.png.meta": "ca698a481da0f1d1f0f17469901f334e9b609a15f79194ae45bf459c30adab39",
+    "unity/Assets/Game/Resources/Map14/UI/8626_14_DialogIcon.prefab": "3cb495f12cffc946bfc2ced349e4eea2f70316ed786f86461f78528970c99f94",
+    "unity/Assets/Game/Resources/Map14/UI/8626_14_DialogIcon.prefab.meta": "74115f2dfe7750870689f1d564a82d4140e9821d627bfce14d5a1f3039aa75a5",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgatedragon_water-eff04c0fbf.png": "eff04c0fbfce611519296431f30e8e4a7f4eb9623ed75cd138b28035d344e00d",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgatedragon_water-eff04c0fbf.png.meta": "ada42dc51feaf77fc6bc2d269cea2ba7ea36507504bd4dad7c3c3c5e98a13d6e",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgate_water-9ee110f352.png": "9ee110f352ad132729b17bb54fea6d0a6120e5490fb1bdd59de7e6c15feb8c9a",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgate_water-9ee110f352.png.meta": "4a7962b2b5b18c6584dd79888ee47fb7c5005eee36ff91b9fae8f71e4b4abe6a",
+    "unity/Assets/Game/Resources/Map14/UI/8634_14_DialogIcon.prefab": "514f05780087de5691c90bca9269f005493191bc4fa3d4189dd1bffed4d37878",
+    "unity/Assets/Game/Resources/Map14/UI/8634_14_DialogIcon.prefab.meta": "92b52eab85cb81eb525ac0f671012aa9525bc0e880258f3872f03d41a22afe1e",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgate_dark-26f9d867e4.png": "26f9d867e4785485d571bff36743dc036879a1b912004fd6fd0b989d64c1c4d1",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgate_dark-26f9d867e4.png.meta": "a6c03d0bbf40cb2d6a59d06d36e97fc28f78fc056a9b55dee99d6bf3c2a99eb1",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgatedragon_dark-f5376f7eef.png": "f5376f7eeff67ecab96f32802fe4f1644b10921fadf3d7957a011e195f06efe5",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgatedragon_dark-f5376f7eef.png.meta": "8c3169096e5eaa002d6d428d8054b2340732a92a7db76336cf5d813690178c6d",
+    "unity/Assets/Game/Resources/Map14/UI/8637_14_DialogIcon.prefab": "642beafb4f3af34bee11f81d2134df62c0b0b895b111764984add905683128a1",
+    "unity/Assets/Game/Resources/Map14/UI/8637_14_DialogIcon.prefab.meta": "b7a1c0e8fc010434b45868a78e66eeee059202108fb7fd23ef42b23fc52ec35c",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgatedragon_fire-6f016d6f1f.png": "6f016d6f1fe2443d2271358b77a7580a66e916c167920827846754bdaefdffa1",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgatedragon_fire-6f016d6f1f.png.meta": "637a8788e80de9dbc6b48eb10de1c5fdc93b8897e774b05acbc5ac54ec91d918",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgate_fire-41aafa9a01.png": "41aafa9a0111615d7c8c4d86ea48de8083dc5ece2d55453ca64693854b25ef0a",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgate_fire-41aafa9a01.png.meta": "835aacfb4923f8b6ebb58a27044096fef27e8e5894bdfaa6b436024b2083ce03",
+    "unity/Assets/Game/Resources/Map14/UI/8633_14_DialogIcon.prefab": "2603f643e94daa25785d3d3fac358f4341be8b187cb75aa2711bfd7332c55891",
+    "unity/Assets/Game/Resources/Map14/UI/8633_14_DialogIcon.prefab.meta": "1bcd47b2c24aae818c291562dfc06208dc4610098e3ba3d09c3b46692aed3874",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgatedragon_light-c5e848d123.png": "c5e848d1235404b843e655eac4e9d0363e7edba8cec34d6f2684ca28fe665adc",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgatedragon_light-c5e848d123.png.meta": "32eef3fba54e6e7db7d428df0fd48e70fec34a7306b115b6ebdf0f3132a6b103",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgate_light-641fabf1eb.png": "641fabf1eb27d22e9fe9131ba882157c6ea4cb47aad8336d38c604234fac28f3",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgate_light-641fabf1eb.png.meta": "7d5a3c20ad51684ffba55aa6bb8a77517544d21121d3f20204ca526352873669",
+    "scripts/current_installed_output_proofs.py": "ddfee60c3a42e4914e5c0bdb7934f121d61819ee935f4c0a388e1ce263ddf22d",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/bind_current_map14_roadblock_icons.py": "d48b3df9094f33e8ba001db4446a6e52db80825bac330a5cc8e5b87b0650d76e",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/official_unity_schema.py": "5cafca361f53d5fd56ef6259967c7aae7ff3118675bebb9ec941d41389d93d64",
+    "scripts/bind_current_884_shifted_ui_prefabs.py": "c525b56cfb0029cf87b74468e0e01d2182ce98c3012cd6f6f7b72d5fea7c27a0",
+    "scripts/bind_current_reindexed_control_subtrees.py": "ac7dab9c64297c2ff1a446212c57c628416604fbb3170b941184a8e9c604e737",
+    "scripts/bind_current_map_radar_prefabs.py": "d6ad00c06e35a86af4aecec3bdc27f1b48cb8111d015a388bb3eefb07969da9e",
+    "scripts/bind_current_unchanged_map14_prefab_graphs.py": "01156171c0333ccda13c8564fc5fe9ab8d31bda74941e737b483909bec375f60",
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Map14/UI/8625_14_DialogIcon.prefab",
+      "sha256": "0936450340c82e6669ae75daf6d79223a2df80d5fd5a4566c8f3368a43426308",
+      "previous_sha256": "0936450340c82e6669ae75daf6d79223a2df80d5fd5a4566c8f3368a43426308",
+      "meta_sha256": "a2f0b1ef132be52da12b02a85c9a8e575def2ffd1f115a6a85ba77d5d8a367b0",
+      "historical_receipt": "assets/reference/npc-assistance/roadblock-source-manifest.json",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_worldmap.bundle",
+        "bundle_hash": "2776e7c00a7313fe2f2e234119545ffd",
+        "path_id": "-2550195115596109060",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2776e7c00a7313fe2f2e234119545ffd.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1247226,
+        "bundle_sha256": "124fbc0f58c06396dc7c038c28c19d1877e80ca85f37abe978d9158634f63cfb"
+      },
+      "object_sha256": "ffbbdd48382de97bc3cf7336d44633ca3fb362b3fb03b2256131bfe69aade053",
+      "previous_source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_worldmap.bundle",
+        "bundle_hash": "36205af990593a376fda64324e582c87",
+        "path_id": "-2550195115596109060",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/36205af990593a376fda64324e582c87.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 1187525,
+        "bundle_sha256": "a6247ad0edd960fc3f32be57de478f3ae4a8a4717d4d5f4206f964eda8b19dcc"
+      },
+      "native_objects": [
+        {
+          "path_id": "-2550195115596109060",
+          "type": "GameObject",
+          "previous_sha256": "ffbbdd48382de97bc3cf7336d44633ca3fb362b3fb03b2256131bfe69aade053",
+          "sha256": "ffbbdd48382de97bc3cf7336d44633ca3fb362b3fb03b2256131bfe69aade053",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-5912674069653542148"
+            ]
+          ]
+        },
+        {
+          "path_id": "-5912674069653542148",
+          "type": "RectTransform",
+          "previous_sha256": "88e83c09901b6a241e9f689d5fe4c6a39c564ae8a8be9500257d97ccac606257",
+          "sha256": "88e83c09901b6a241e9f689d5fe4c6a39c564ae8a8be9500257d97ccac606257",
+          "references": [
+            [
+              ".m_Children[0]",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "144370894666017532"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-2550195115596109060"
+            ]
+          ]
+        },
+        {
+          "path_id": "6927090199155780348",
+          "type": "GameObject",
+          "previous_sha256": "f45835b15c03e3fdf88cc2f47c47c9a12318de53e11568dfab83d65ad897adb3",
+          "sha256": "f45835b15c03e3fdf88cc2f47c47c9a12318de53e11568dfab83d65ad897adb3",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "144370894666017532"
+            ]
+          ]
+        },
+        {
+          "path_id": "144370894666017532",
+          "type": "RectTransform",
+          "previous_sha256": "2eabf7f1ab01e642651b51ea60b249812c08774e24be611fe26aca00e1fe8afa",
+          "sha256": "2eabf7f1ab01e642651b51ea60b249812c08774e24be611fe26aca00e1fe8afa",
+          "references": [
+            [
+              ".m_Children[0]",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-6689280403879613700"
+            ],
+            [
+              ".m_Father",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-5912674069653542148"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "6927090199155780348"
+            ]
+          ]
+        },
+        {
+          "path_id": "4142283352125614844",
+          "type": "GameObject",
+          "previous_sha256": "29deb78d6887a6cbf887b0aae1394c2b42e75a1d83f6f79cf874e7a47a473529",
+          "sha256": "29deb78d6887a6cbf887b0aae1394c2b42e75a1d83f6f79cf874e7a47a473529",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-6689280403879613700"
+            ],
+            [
+              ".m_Component[1].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "7472417118507641596"
+            ],
+            [
+              ".m_Component[2].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "7667695423854357244"
+            ]
+          ]
+        },
+        {
+          "path_id": "-6689280403879613700",
+          "type": "RectTransform",
+          "previous_sha256": "6aa9a6b45776cacd05f4a40e981e18352bc148f123cd13dd66f2a975d615944b",
+          "sha256": "6aa9a6b45776cacd05f4a40e981e18352bc148f123cd13dd66f2a975d615944b",
+          "references": [
+            [
+              ".m_Children[0]",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "1150863094142741244"
+            ],
+            [
+              ".m_Father",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "144370894666017532"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "4142283352125614844"
+            ]
+          ]
+        },
+        {
+          "path_id": "7472417118507641596",
+          "type": "CanvasRenderer",
+          "previous_sha256": "7dae93f65d9915e413748a21e6e510b7b3be22715789e286fa3f52046070667e",
+          "sha256": "7dae93f65d9915e413748a21e6e510b7b3be22715789e286fa3f52046070667e",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "4142283352125614844"
+            ]
+          ]
+        },
+        {
+          "path_id": "7667695423854357244",
+          "type": "MonoBehaviour",
+          "previous_sha256": "b05031bcec26aa5591df039aa76d22749370bf99d5dc75474e149737109ede9a",
+          "sha256": "71ab220352853d8d6501f6cc11bf7abd040dc913ac9ada689e81235cf8b2b889",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "4142283352125614844"
+            ],
+            [
+              ".m_Script",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "350208831926335389"
+            ],
+            [
+              ".m_Sprite",
+              "cab-428ea866f1be970706e9540c7d2245e1",
+              "8946174381210738427"
+            ]
+          ]
+        },
+        {
+          "path_id": "5270861779830254332",
+          "type": "GameObject",
+          "previous_sha256": "df44d49abfb4769051650a4e2ca9a3071f76efda2a58859c27fcf2cbd22772f4",
+          "sha256": "df44d49abfb4769051650a4e2ca9a3071f76efda2a58859c27fcf2cbd22772f4",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "1150863094142741244"
+            ],
+            [
+              ".m_Component[1].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-1152623814705272068"
+            ],
+            [
+              ".m_Component[2].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "7466698333324847868"
+            ]
+          ]
+        },
+        {
+          "path_id": "1150863094142741244",
+          "type": "RectTransform",
+          "previous_sha256": "85ab02866b910b7afc342e68e9687dde703b3d6fdef65b75313bca01100b4776",
+          "sha256": "85ab02866b910b7afc342e68e9687dde703b3d6fdef65b75313bca01100b4776",
+          "references": [
+            [
+              ".m_Father",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-6689280403879613700"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "5270861779830254332"
+            ]
+          ]
+        },
+        {
+          "path_id": "-1152623814705272068",
+          "type": "CanvasRenderer",
+          "previous_sha256": "1b6405fd4cd038995a989000c697e7532a2b0c9b2a14a89a72e97b0ac1c06437",
+          "sha256": "1b6405fd4cd038995a989000c697e7532a2b0c9b2a14a89a72e97b0ac1c06437",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "5270861779830254332"
+            ]
+          ]
+        },
+        {
+          "path_id": "7466698333324847868",
+          "type": "MonoBehaviour",
+          "previous_sha256": "db62975b24eca464bed1c6e08001a97bec63d4da3365b6c641c0a19329d92ac1",
+          "sha256": "d2a089bd67dce5c2fd6587e75dbfbf9dd8abab5709887d5b8b6d707cd631b6c9",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "5270861779830254332"
+            ],
+            [
+              ".m_Script",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "350208831926335389"
+            ],
+            [
+              ".m_Sprite",
+              "cab-0ffe56e5294b90640b9f1a1595ca239d",
+              "-8602519377708043866"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map14/UI/8626_14_DialogIcon.prefab",
+      "sha256": "3cb495f12cffc946bfc2ced349e4eea2f70316ed786f86461f78528970c99f94",
+      "previous_sha256": "3cb495f12cffc946bfc2ced349e4eea2f70316ed786f86461f78528970c99f94",
+      "meta_sha256": "74115f2dfe7750870689f1d564a82d4140e9821d627bfce14d5a1f3039aa75a5",
+      "historical_receipt": "assets/reference/npc-assistance/roadblock-source-manifest.json",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_worldmap.bundle",
+        "bundle_hash": "2776e7c00a7313fe2f2e234119545ffd",
+        "path_id": "4704115928577177319",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2776e7c00a7313fe2f2e234119545ffd.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1247226,
+        "bundle_sha256": "124fbc0f58c06396dc7c038c28c19d1877e80ca85f37abe978d9158634f63cfb"
+      },
+      "object_sha256": "73795a06aa79a2a81a98e124f6efa9fe628b345e3e797517d695c18ea08c80c7",
+      "previous_source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_worldmap.bundle",
+        "bundle_hash": "36205af990593a376fda64324e582c87",
+        "path_id": "4704115928577177319",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/36205af990593a376fda64324e582c87.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 1187525,
+        "bundle_sha256": "a6247ad0edd960fc3f32be57de478f3ae4a8a4717d4d5f4206f964eda8b19dcc"
+      },
+      "native_objects": [
+        {
+          "path_id": "4704115928577177319",
+          "type": "GameObject",
+          "previous_sha256": "73795a06aa79a2a81a98e124f6efa9fe628b345e3e797517d695c18ea08c80c7",
+          "sha256": "73795a06aa79a2a81a98e124f6efa9fe628b345e3e797517d695c18ea08c80c7",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "5345204981615589095"
+            ]
+          ]
+        },
+        {
+          "path_id": "5345204981615589095",
+          "type": "RectTransform",
+          "previous_sha256": "bdfcdfb159e7a296fe85a5b00f12062586dde175b06f89207eac8e6593050f8a",
+          "sha256": "bdfcdfb159e7a296fe85a5b00f12062586dde175b06f89207eac8e6593050f8a",
+          "references": [
+            [
+              ".m_Children[0]",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "1577569243663136487"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "4704115928577177319"
+            ]
+          ]
+        },
+        {
+          "path_id": "-2463855482068306201",
+          "type": "GameObject",
+          "previous_sha256": "beb975ab566504754f0783ac4c33610e3697f2f77c08cd1b16224a514137150f",
+          "sha256": "beb975ab566504754f0783ac4c33610e3697f2f77c08cd1b16224a514137150f",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "1577569243663136487"
+            ]
+          ]
+        },
+        {
+          "path_id": "1577569243663136487",
+          "type": "RectTransform",
+          "previous_sha256": "a990df3df82433eb29e58c7d556800b56337b1c3c3dca65ca80177a3a5d99105",
+          "sha256": "a990df3df82433eb29e58c7d556800b56337b1c3c3dca65ca80177a3a5d99105",
+          "references": [
+            [
+              ".m_Children[0]",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-4684929117133900057"
+            ],
+            [
+              ".m_Father",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "5345204981615589095"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-2463855482068306201"
+            ]
+          ]
+        },
+        {
+          "path_id": "7669102113000814311",
+          "type": "GameObject",
+          "previous_sha256": "a3298f7a43867bf4f9a14716699de4b0aa2c5cd87a0c8fccb5b7e622cf91a87c",
+          "sha256": "a3298f7a43867bf4f9a14716699de4b0aa2c5cd87a0c8fccb5b7e622cf91a87c",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-4684929117133900057"
+            ],
+            [
+              ".m_Component[1].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "4352302883351918311"
+            ],
+            [
+              ".m_Component[2].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-2372098453737408793"
+            ]
+          ]
+        },
+        {
+          "path_id": "-4684929117133900057",
+          "type": "RectTransform",
+          "previous_sha256": "8657ee30f31022cb5ff61cb0d7247fe4249d365330e9b1ac5b0cc9871c667529",
+          "sha256": "8657ee30f31022cb5ff61cb0d7247fe4249d365330e9b1ac5b0cc9871c667529",
+          "references": [
+            [
+              ".m_Children[0]",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-507484363089938713"
+            ],
+            [
+              ".m_Father",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "1577569243663136487"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "7669102113000814311"
+            ]
+          ]
+        },
+        {
+          "path_id": "4352302883351918311",
+          "type": "CanvasRenderer",
+          "previous_sha256": "7d79d826bfcd2841ed0cae1990c512548b17f43f915d376ac1c0bd158a110a13",
+          "sha256": "7d79d826bfcd2841ed0cae1990c512548b17f43f915d376ac1c0bd158a110a13",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "7669102113000814311"
+            ]
+          ]
+        },
+        {
+          "path_id": "-2372098453737408793",
+          "type": "MonoBehaviour",
+          "previous_sha256": "4bccec06e30d29e8b80ff3de9516b1d9aaf2155f980bd4b0b2fbeb530bf55455",
+          "sha256": "31a8572f9de47e1bdbbbb5c95d1da7ada5491811fb5217ee536e4363826e0425",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "7669102113000814311"
+            ],
+            [
+              ".m_Script",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "350208831926335389"
+            ],
+            [
+              ".m_Sprite",
+              "cab-428ea866f1be970706e9540c7d2245e1",
+              "-5634469591125460672"
+            ]
+          ]
+        },
+        {
+          "path_id": "5159611938036020967",
+          "type": "GameObject",
+          "previous_sha256": "06f73bd96783f1530a952f92d95f6f01fe96d3b42a0ff8389dc7e49a2b56711a",
+          "sha256": "06f73bd96783f1530a952f92d95f6f01fe96d3b42a0ff8389dc7e49a2b56711a",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-507484363089938713"
+            ],
+            [
+              ".m_Component[1].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-963374158029949209"
+            ],
+            [
+              ".m_Component[2].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-3157670076819867929"
+            ]
+          ]
+        },
+        {
+          "path_id": "-507484363089938713",
+          "type": "RectTransform",
+          "previous_sha256": "bb9710633b4431e6a57ca9100689c526fc5b1f8781202684ca3d4f9e3b1ac149",
+          "sha256": "bb9710633b4431e6a57ca9100689c526fc5b1f8781202684ca3d4f9e3b1ac149",
+          "references": [
+            [
+              ".m_Father",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-4684929117133900057"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "5159611938036020967"
+            ]
+          ]
+        },
+        {
+          "path_id": "-963374158029949209",
+          "type": "CanvasRenderer",
+          "previous_sha256": "c88a624462458f14a2c4d0efd29056f354a1d101c289d05e5d86c8fc0329d56e",
+          "sha256": "c88a624462458f14a2c4d0efd29056f354a1d101c289d05e5d86c8fc0329d56e",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "5159611938036020967"
+            ]
+          ]
+        },
+        {
+          "path_id": "-3157670076819867929",
+          "type": "MonoBehaviour",
+          "previous_sha256": "0eb08de7c87d57676ab54b5e49c400de64f53d13b6ba56adf222d40083bd27b7",
+          "sha256": "2423ab39c13c4fe17d566c7c3590c4474d0c2f0cde9aefea655248d43a20882c",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "5159611938036020967"
+            ],
+            [
+              ".m_Script",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "350208831926335389"
+            ],
+            [
+              ".m_Sprite",
+              "cab-0ffe56e5294b90640b9f1a1595ca239d",
+              "1093010662475098291"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map14/UI/8634_14_DialogIcon.prefab",
+      "sha256": "514f05780087de5691c90bca9269f005493191bc4fa3d4189dd1bffed4d37878",
+      "previous_sha256": "514f05780087de5691c90bca9269f005493191bc4fa3d4189dd1bffed4d37878",
+      "meta_sha256": "92b52eab85cb81eb525ac0f671012aa9525bc0e880258f3872f03d41a22afe1e",
+      "historical_receipt": "assets/reference/npc-assistance/roadblock-source-manifest.json",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_worldmap.bundle",
+        "bundle_hash": "2776e7c00a7313fe2f2e234119545ffd",
+        "path_id": "-2559361514202420946",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2776e7c00a7313fe2f2e234119545ffd.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1247226,
+        "bundle_sha256": "124fbc0f58c06396dc7c038c28c19d1877e80ca85f37abe978d9158634f63cfb"
+      },
+      "object_sha256": "3d064b6d3c67940df378b15285c0b9fd2ebbadf53afbc2eadb4bd995df29c071",
+      "previous_source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_worldmap.bundle",
+        "bundle_hash": "36205af990593a376fda64324e582c87",
+        "path_id": "-2559361514202420946",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/36205af990593a376fda64324e582c87.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 1187525,
+        "bundle_sha256": "a6247ad0edd960fc3f32be57de478f3ae4a8a4717d4d5f4206f964eda8b19dcc"
+      },
+      "native_objects": [
+        {
+          "path_id": "-2559361514202420946",
+          "type": "GameObject",
+          "previous_sha256": "3d064b6d3c67940df378b15285c0b9fd2ebbadf53afbc2eadb4bd995df29c071",
+          "sha256": "3d064b6d3c67940df378b15285c0b9fd2ebbadf53afbc2eadb4bd995df29c071",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "4832044114438695214"
+            ]
+          ]
+        },
+        {
+          "path_id": "4832044114438695214",
+          "type": "RectTransform",
+          "previous_sha256": "596706d1d67501505967f108b5442682bdc98974ecde86f7cc3117d16a773d87",
+          "sha256": "596706d1d67501505967f108b5442682bdc98974ecde86f7cc3117d16a773d87",
+          "references": [
+            [
+              ".m_Children[0]",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-6110257188611053266"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-2559361514202420946"
+            ]
+          ]
+        },
+        {
+          "path_id": "-1226559542596228818",
+          "type": "GameObject",
+          "previous_sha256": "d0286e3bb0fc2a2b4ddacecc15ce4826ae13ef713990dc019b5ae918e36759b3",
+          "sha256": "d0286e3bb0fc2a2b4ddacecc15ce4826ae13ef713990dc019b5ae918e36759b3",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-6110257188611053266"
+            ]
+          ]
+        },
+        {
+          "path_id": "-6110257188611053266",
+          "type": "RectTransform",
+          "previous_sha256": "7390c86f7133a9ada367030304a77ec561e93fbff75fdfe63948c6aea4b7d5b2",
+          "sha256": "7390c86f7133a9ada367030304a77ec561e93fbff75fdfe63948c6aea4b7d5b2",
+          "references": [
+            [
+              ".m_Children[0]",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-7986889664169858770"
+            ],
+            [
+              ".m_Father",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "4832044114438695214"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-1226559542596228818"
+            ]
+          ]
+        },
+        {
+          "path_id": "721662968063306030",
+          "type": "GameObject",
+          "previous_sha256": "4af0a26f510a691f22a21461c1215973e6d1ae48fb7a9e9fc4b0fe80b18a210f",
+          "sha256": "4af0a26f510a691f22a21461c1215973e6d1ae48fb7a9e9fc4b0fe80b18a210f",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-7986889664169858770"
+            ],
+            [
+              ".m_Component[1].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-8219388106741929682"
+            ],
+            [
+              ".m_Component[2].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-3138806832241923794"
+            ]
+          ]
+        },
+        {
+          "path_id": "-7986889664169858770",
+          "type": "RectTransform",
+          "previous_sha256": "b09b40f476c1e8a6b2806535656e6698c8ec87bbfbc2841d990940eebb9e316a",
+          "sha256": "b09b40f476c1e8a6b2806535656e6698c8ec87bbfbc2841d990940eebb9e316a",
+          "references": [
+            [
+              ".m_Children[0]",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-3426408243763631826"
+            ],
+            [
+              ".m_Father",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-6110257188611053266"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "721662968063306030"
+            ]
+          ]
+        },
+        {
+          "path_id": "-8219388106741929682",
+          "type": "CanvasRenderer",
+          "previous_sha256": "f43d42b9cf65ffa12319e0c5d17ad1d1158557a79b4d034c549f7429b7c203f9",
+          "sha256": "f43d42b9cf65ffa12319e0c5d17ad1d1158557a79b4d034c549f7429b7c203f9",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "721662968063306030"
+            ]
+          ]
+        },
+        {
+          "path_id": "-3138806832241923794",
+          "type": "MonoBehaviour",
+          "previous_sha256": "d300f815fb4f4745ac47cc5ac9508ce063dbbc71d824d6d485107120284cbb5a",
+          "sha256": "0972680c9490ce80227bb14fd709cda3b2991737c336a72d3e5f05736a25063d",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "721662968063306030"
+            ],
+            [
+              ".m_Script",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "350208831926335389"
+            ],
+            [
+              ".m_Sprite",
+              "cab-428ea866f1be970706e9540c7d2245e1",
+              "-8186746886762133959"
+            ]
+          ]
+        },
+        {
+          "path_id": "3275235611190208814",
+          "type": "GameObject",
+          "previous_sha256": "ba70830d91d1267ef28ea0bd36f9a220941025fe9fc1c9e21fdb09a235eeb45e",
+          "sha256": "ba70830d91d1267ef28ea0bd36f9a220941025fe9fc1c9e21fdb09a235eeb45e",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-3426408243763631826"
+            ],
+            [
+              ".m_Component[1].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "8053568742351022382"
+            ],
+            [
+              ".m_Component[2].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "8449193187707824430"
+            ]
+          ]
+        },
+        {
+          "path_id": "-3426408243763631826",
+          "type": "RectTransform",
+          "previous_sha256": "3d1acbb3fc876848d7384b6c501f976ab85e7af52062d6c7c216922d60e88993",
+          "sha256": "3d1acbb3fc876848d7384b6c501f976ab85e7af52062d6c7c216922d60e88993",
+          "references": [
+            [
+              ".m_Father",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-7986889664169858770"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "3275235611190208814"
+            ]
+          ]
+        },
+        {
+          "path_id": "8053568742351022382",
+          "type": "CanvasRenderer",
+          "previous_sha256": "10104836f90ae372e303f70faa4c93634e17434dc00d6f704892d035a869778a",
+          "sha256": "10104836f90ae372e303f70faa4c93634e17434dc00d6f704892d035a869778a",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "3275235611190208814"
+            ]
+          ]
+        },
+        {
+          "path_id": "8449193187707824430",
+          "type": "MonoBehaviour",
+          "previous_sha256": "222715cd681cb01b5128ecd99c18a108314ff33524b1b8c4a2ce802440b50b74",
+          "sha256": "e1dfe438b10efce3221248a1b2c3e15b26c624e3c034571b5e314a266e0ca48c",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "3275235611190208814"
+            ],
+            [
+              ".m_Script",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "350208831926335389"
+            ],
+            [
+              ".m_Sprite",
+              "cab-0ffe56e5294b90640b9f1a1595ca239d",
+              "-3897412284867769438"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map14/UI/8637_14_DialogIcon.prefab",
+      "sha256": "642beafb4f3af34bee11f81d2134df62c0b0b895b111764984add905683128a1",
+      "previous_sha256": "642beafb4f3af34bee11f81d2134df62c0b0b895b111764984add905683128a1",
+      "meta_sha256": "b7a1c0e8fc010434b45868a78e66eeee059202108fb7fd23ef42b23fc52ec35c",
+      "historical_receipt": "assets/reference/npc-assistance/roadblock-source-manifest.json",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_worldmap.bundle",
+        "bundle_hash": "2776e7c00a7313fe2f2e234119545ffd",
+        "path_id": "-8808408357722941904",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2776e7c00a7313fe2f2e234119545ffd.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1247226,
+        "bundle_sha256": "124fbc0f58c06396dc7c038c28c19d1877e80ca85f37abe978d9158634f63cfb"
+      },
+      "object_sha256": "b28edf5702a4d46a4c4644a10161df29616c3639aa8b0f821ccda0697b910d1a",
+      "previous_source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_worldmap.bundle",
+        "bundle_hash": "36205af990593a376fda64324e582c87",
+        "path_id": "-8808408357722941904",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/36205af990593a376fda64324e582c87.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 1187525,
+        "bundle_sha256": "a6247ad0edd960fc3f32be57de478f3ae4a8a4717d4d5f4206f964eda8b19dcc"
+      },
+      "native_objects": [
+        {
+          "path_id": "-8808408357722941904",
+          "type": "GameObject",
+          "previous_sha256": "b28edf5702a4d46a4c4644a10161df29616c3639aa8b0f821ccda0697b910d1a",
+          "sha256": "b28edf5702a4d46a4c4644a10161df29616c3639aa8b0f821ccda0697b910d1a",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "7267372437080741424"
+            ]
+          ]
+        },
+        {
+          "path_id": "7267372437080741424",
+          "type": "RectTransform",
+          "previous_sha256": "28789b7893af7100570937580ffb767ab2535c2fc77cd33e693b9c5d0738b6fb",
+          "sha256": "28789b7893af7100570937580ffb767ab2535c2fc77cd33e693b9c5d0738b6fb",
+          "references": [
+            [
+              ".m_Children[0]",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-9102525687865960912"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-8808408357722941904"
+            ]
+          ]
+        },
+        {
+          "path_id": "-6767302687459338704",
+          "type": "GameObject",
+          "previous_sha256": "a5ead410545fe28e77179374e9e3e13a4325a734a8c0231d83e6da346f9c6e09",
+          "sha256": "a5ead410545fe28e77179374e9e3e13a4325a734a8c0231d83e6da346f9c6e09",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-9102525687865960912"
+            ]
+          ]
+        },
+        {
+          "path_id": "-9102525687865960912",
+          "type": "RectTransform",
+          "previous_sha256": "4d6d75b66dbeb7df60859f2524cc70fdd00369e40a12cfeae97a0e37e5b3f984",
+          "sha256": "4d6d75b66dbeb7df60859f2524cc70fdd00369e40a12cfeae97a0e37e5b3f984",
+          "references": [
+            [
+              ".m_Children[0]",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "1149674306112755248"
+            ],
+            [
+              ".m_Father",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "7267372437080741424"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-6767302687459338704"
+            ]
+          ]
+        },
+        {
+          "path_id": "-7769959385339816400",
+          "type": "GameObject",
+          "previous_sha256": "011b923210c842baf8a940f234de462d87850c4c743e3993e7c07436e5254e36",
+          "sha256": "011b923210c842baf8a940f234de462d87850c4c743e3993e7c07436e5254e36",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "1149674306112755248"
+            ],
+            [
+              ".m_Component[1].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-1607486585281931728"
+            ],
+            [
+              ".m_Component[2].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "1102473646116476464"
+            ]
+          ]
+        },
+        {
+          "path_id": "1149674306112755248",
+          "type": "RectTransform",
+          "previous_sha256": "0b7d686b2ca4a54a0c1193877d20266d0eceab798df9e875e44a4bee5ec8efed",
+          "sha256": "0b7d686b2ca4a54a0c1193877d20266d0eceab798df9e875e44a4bee5ec8efed",
+          "references": [
+            [
+              ".m_Children[0]",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "1560623296286135856"
+            ],
+            [
+              ".m_Father",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-9102525687865960912"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-7769959385339816400"
+            ]
+          ]
+        },
+        {
+          "path_id": "-1607486585281931728",
+          "type": "CanvasRenderer",
+          "previous_sha256": "c47beb581b4ba7659ffb1a7600c86fd7b79e434ef5521a4e3adedcd263dab7a8",
+          "sha256": "c47beb581b4ba7659ffb1a7600c86fd7b79e434ef5521a4e3adedcd263dab7a8",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-7769959385339816400"
+            ]
+          ]
+        },
+        {
+          "path_id": "1102473646116476464",
+          "type": "MonoBehaviour",
+          "previous_sha256": "2f91dfebb2abaa62a3272bf013da069613ead132a8823dcdae2e10d8ef95e734",
+          "sha256": "2ffae8ab405a40f110f80e8ade639b75ebe85275997127c983a3f1d1313126a0",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-7769959385339816400"
+            ],
+            [
+              ".m_Script",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "350208831926335389"
+            ],
+            [
+              ".m_Sprite",
+              "cab-428ea866f1be970706e9540c7d2245e1",
+              "-5288029216274827536"
+            ]
+          ]
+        },
+        {
+          "path_id": "-3127401797400029648",
+          "type": "GameObject",
+          "previous_sha256": "b5f9cee05514da16a677f6736ec31553fbe897c888d590ec296b65a451aa4a32",
+          "sha256": "b5f9cee05514da16a677f6736ec31553fbe897c888d590ec296b65a451aa4a32",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "1560623296286135856"
+            ],
+            [
+              ".m_Component[1].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-6114284610752702928"
+            ],
+            [
+              ".m_Component[2].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-2347354464924428752"
+            ]
+          ]
+        },
+        {
+          "path_id": "1560623296286135856",
+          "type": "RectTransform",
+          "previous_sha256": "0f5e5327052a665debb588ed78bbeb5e6b2b1346e2056d9ec8d058d99053c33c",
+          "sha256": "0f5e5327052a665debb588ed78bbeb5e6b2b1346e2056d9ec8d058d99053c33c",
+          "references": [
+            [
+              ".m_Father",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "1149674306112755248"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-3127401797400029648"
+            ]
+          ]
+        },
+        {
+          "path_id": "-6114284610752702928",
+          "type": "CanvasRenderer",
+          "previous_sha256": "22a8ea57c417465e3262e998c91a32db405b58f9d893c49af6e7808c8477bf04",
+          "sha256": "22a8ea57c417465e3262e998c91a32db405b58f9d893c49af6e7808c8477bf04",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-3127401797400029648"
+            ]
+          ]
+        },
+        {
+          "path_id": "-2347354464924428752",
+          "type": "MonoBehaviour",
+          "previous_sha256": "bf11f1aacb49d0e2560b5dbfdf7d0aaf9f78810bc3d1aedeb714f22a8f014052",
+          "sha256": "da3582c1aedd8049f5023352172955b8963ba2392a8aa67099cd541a93ee46e3",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-3127401797400029648"
+            ],
+            [
+              ".m_Script",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "350208831926335389"
+            ],
+            [
+              ".m_Sprite",
+              "cab-0ffe56e5294b90640b9f1a1595ca239d",
+              "682168648347037631"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map14/UI/8633_14_DialogIcon.prefab",
+      "sha256": "2603f643e94daa25785d3d3fac358f4341be8b187cb75aa2711bfd7332c55891",
+      "previous_sha256": "2603f643e94daa25785d3d3fac358f4341be8b187cb75aa2711bfd7332c55891",
+      "meta_sha256": "1bcd47b2c24aae818c291562dfc06208dc4610098e3ba3d09c3b46692aed3874",
+      "historical_receipt": "assets/reference/npc-assistance/roadblock-source-manifest.json",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_worldmap.bundle",
+        "bundle_hash": "2776e7c00a7313fe2f2e234119545ffd",
+        "path_id": "3527295054273372122",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2776e7c00a7313fe2f2e234119545ffd.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1247226,
+        "bundle_sha256": "124fbc0f58c06396dc7c038c28c19d1877e80ca85f37abe978d9158634f63cfb"
+      },
+      "object_sha256": "d91f6be524fba98cd057714bc6f6f5dd935cbda3b4c15dbc4c394b1afea15491",
+      "previous_source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_worldmap.bundle",
+        "bundle_hash": "36205af990593a376fda64324e582c87",
+        "path_id": "3527295054273372122",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/36205af990593a376fda64324e582c87.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 1187525,
+        "bundle_sha256": "a6247ad0edd960fc3f32be57de478f3ae4a8a4717d4d5f4206f964eda8b19dcc"
+      },
+      "native_objects": [
+        {
+          "path_id": "3527295054273372122",
+          "type": "GameObject",
+          "previous_sha256": "d91f6be524fba98cd057714bc6f6f5dd935cbda3b4c15dbc4c394b1afea15491",
+          "sha256": "d91f6be524fba98cd057714bc6f6f5dd935cbda3b4c15dbc4c394b1afea15491",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-7243089339204575270"
+            ]
+          ]
+        },
+        {
+          "path_id": "-7243089339204575270",
+          "type": "RectTransform",
+          "previous_sha256": "77e489979fec5ced0d911bc23b03265d31a2f92b78b39f2ad801a6730b24f037",
+          "sha256": "77e489979fec5ced0d911bc23b03265d31a2f92b78b39f2ad801a6730b24f037",
+          "references": [
+            [
+              ".m_Children[0]",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "2205232381519585242"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "3527295054273372122"
+            ]
+          ]
+        },
+        {
+          "path_id": "352812441208020954",
+          "type": "GameObject",
+          "previous_sha256": "576343727b8a129b05955cd346d1901d689f9a16ac750ac77a62fb028197eebf",
+          "sha256": "576343727b8a129b05955cd346d1901d689f9a16ac750ac77a62fb028197eebf",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "2205232381519585242"
+            ]
+          ]
+        },
+        {
+          "path_id": "2205232381519585242",
+          "type": "RectTransform",
+          "previous_sha256": "915ebaaa346994c63f897ea6a2506eaee77b18bce7494a8a03d7370cac7d32ca",
+          "sha256": "915ebaaa346994c63f897ea6a2506eaee77b18bce7494a8a03d7370cac7d32ca",
+          "references": [
+            [
+              ".m_Children[0]",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "561080462449827802"
+            ],
+            [
+              ".m_Father",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-7243089339204575270"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "352812441208020954"
+            ]
+          ]
+        },
+        {
+          "path_id": "1765985457324679130",
+          "type": "GameObject",
+          "previous_sha256": "3d97588ce152a30b35e28ef3abb207bc33cd6a75de5acae3e960b51286e2cad2",
+          "sha256": "3d97588ce152a30b35e28ef3abb207bc33cd6a75de5acae3e960b51286e2cad2",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "561080462449827802"
+            ],
+            [
+              ".m_Component[1].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-3409474820550238246"
+            ],
+            [
+              ".m_Component[2].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-917940638328168486"
+            ]
+          ]
+        },
+        {
+          "path_id": "561080462449827802",
+          "type": "RectTransform",
+          "previous_sha256": "b39172118695acd94ade899bc6449a54a837f40c5f295e3fc19a1ac39677b3d6",
+          "sha256": "b39172118695acd94ade899bc6449a54a837f40c5f295e3fc19a1ac39677b3d6",
+          "references": [
+            [
+              ".m_Children[0]",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-6131569605382250534"
+            ],
+            [
+              ".m_Father",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "2205232381519585242"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "1765985457324679130"
+            ]
+          ]
+        },
+        {
+          "path_id": "-3409474820550238246",
+          "type": "CanvasRenderer",
+          "previous_sha256": "b4a6106683b15ede78cca373c9f46eff7295b45a273794359d992cf355faa4c6",
+          "sha256": "b4a6106683b15ede78cca373c9f46eff7295b45a273794359d992cf355faa4c6",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "1765985457324679130"
+            ]
+          ]
+        },
+        {
+          "path_id": "-917940638328168486",
+          "type": "MonoBehaviour",
+          "previous_sha256": "4fa73204a32c5ac204bc330c336664e3160a410d657f0f0a5c1bb8c8dac44e8f",
+          "sha256": "9939e7ec4ada95af0db497c757676f31f9bc0635e5c7fe19e421cd6d56b12088",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "1765985457324679130"
+            ],
+            [
+              ".m_Script",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "350208831926335389"
+            ],
+            [
+              ".m_Sprite",
+              "cab-428ea866f1be970706e9540c7d2245e1",
+              "-5754730631931082686"
+            ]
+          ]
+        },
+        {
+          "path_id": "1283202597761834970",
+          "type": "GameObject",
+          "previous_sha256": "ba129197e2b403de821e4a8037d3f3c26262b257ef27d1dc0e91eef851685339",
+          "sha256": "ba129197e2b403de821e4a8037d3f3c26262b257ef27d1dc0e91eef851685339",
+          "references": [
+            [
+              ".m_Component[0].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-6131569605382250534"
+            ],
+            [
+              ".m_Component[1].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "-5311521925601501222"
+            ],
+            [
+              ".m_Component[2].component",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "5517062778419077082"
+            ]
+          ]
+        },
+        {
+          "path_id": "-6131569605382250534",
+          "type": "RectTransform",
+          "previous_sha256": "88e9d8edeb68ec7a508ac4a3ec26e4cbc764dfd104c269182aa5c08b49294f9a",
+          "sha256": "88e9d8edeb68ec7a508ac4a3ec26e4cbc764dfd104c269182aa5c08b49294f9a",
+          "references": [
+            [
+              ".m_Father",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "561080462449827802"
+            ],
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "1283202597761834970"
+            ]
+          ]
+        },
+        {
+          "path_id": "-5311521925601501222",
+          "type": "CanvasRenderer",
+          "previous_sha256": "78f3dfbe4f20f96dacfc6f285a45ef10071597723f8934b8abd10bf266e5289e",
+          "sha256": "78f3dfbe4f20f96dacfc6f285a45ef10071597723f8934b8abd10bf266e5289e",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "1283202597761834970"
+            ]
+          ]
+        },
+        {
+          "path_id": "5517062778419077082",
+          "type": "MonoBehaviour",
+          "previous_sha256": "bce0a59ea3657db4fdf46d51a6c87a3f2e52cb9cc1d648eff80941a8c1b257f9",
+          "sha256": "df3879195270440eb2ddc871f8645b05766f2ec08472892536559e4afbea47ed",
+          "references": [
+            [
+              ".m_GameObject",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "1283202597761834970"
+            ],
+            [
+              ".m_Script",
+              "cab-e0d710ee94957917caebaba72e5f732e",
+              "350208831926335389"
+            ],
+            [
+              ".m_Sprite",
+              "cab-0ffe56e5294b90640b9f1a1595ca239d",
+              "7492751797471047158"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "historical_bundle": {
+    "path": ".tools/source-packages/cloud/DefaultPackage/36205af990593a376fda64324e582c87.bundle",
+    "sha256": "a6247ad0edd960fc3f32be57de478f3ae4a8a4717d4d5f4206f964eda8b19dcc"
+  },
+  "dependencies": [
+    {
+      "path": "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgatedragon_wind-cefa0d6627.png",
+      "sha256": "cefa0d662736628b92192a8a8e71136b97d03b4927558b63ceb842efd25089ab",
+      "meta_sha256": "c64d264420a9c48aa890f579f629ebb752d564dc79b195b79eb514954ee9fdcd",
+      "proof": {
+        "receipt": "assets/reference/official-map/current-roadblock-ui-images-source-manifest.json",
+        "pointer": "/outputs/35",
+        "manifest": "911_156995",
+        "sha256": "cefa0d662736628b92192a8a8e71136b97d03b4927558b63ceb842efd25089ab",
+        "meta_sha256": "c64d264420a9c48aa890f579f629ebb752d564dc79b195b79eb514954ee9fdcd"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgate_wind-bc5c61f0cb.png",
+      "sha256": "bc5c61f0cb65be8157e7a5dfac86ec312657500980ae00bfa27c71ae50f117ac",
+      "meta_sha256": "ca698a481da0f1d1f0f17469901f334e9b609a15f79194ae45bf459c30adab39",
+      "proof": {
+        "receipt": "assets/reference/official-map/current-roadblock-ui-images-source-manifest.json",
+        "pointer": "/outputs/30",
+        "manifest": "911_156995",
+        "sha256": "bc5c61f0cb65be8157e7a5dfac86ec312657500980ae00bfa27c71ae50f117ac",
+        "meta_sha256": "ca698a481da0f1d1f0f17469901f334e9b609a15f79194ae45bf459c30adab39"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgatedragon_water-eff04c0fbf.png",
+      "sha256": "eff04c0fbfce611519296431f30e8e4a7f4eb9623ed75cd138b28035d344e00d",
+      "meta_sha256": "ada42dc51feaf77fc6bc2d269cea2ba7ea36507504bd4dad7c3c3c5e98a13d6e",
+      "proof": {
+        "receipt": "assets/reference/official-map/current-roadblock-ui-images-source-manifest.json",
+        "pointer": "/outputs/34",
+        "manifest": "911_156995",
+        "sha256": "eff04c0fbfce611519296431f30e8e4a7f4eb9623ed75cd138b28035d344e00d",
+        "meta_sha256": "ada42dc51feaf77fc6bc2d269cea2ba7ea36507504bd4dad7c3c3c5e98a13d6e"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgate_water-9ee110f352.png",
+      "sha256": "9ee110f352ad132729b17bb54fea6d0a6120e5490fb1bdd59de7e6c15feb8c9a",
+      "meta_sha256": "4a7962b2b5b18c6584dd79888ee47fb7c5005eee36ff91b9fae8f71e4b4abe6a",
+      "proof": {
+        "receipt": "assets/reference/official-map/current-roadblock-ui-images-source-manifest.json",
+        "pointer": "/outputs/29",
+        "manifest": "911_156995",
+        "sha256": "9ee110f352ad132729b17bb54fea6d0a6120e5490fb1bdd59de7e6c15feb8c9a",
+        "meta_sha256": "4a7962b2b5b18c6584dd79888ee47fb7c5005eee36ff91b9fae8f71e4b4abe6a"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgate_dark-26f9d867e4.png",
+      "sha256": "26f9d867e4785485d571bff36743dc036879a1b912004fd6fd0b989d64c1c4d1",
+      "meta_sha256": "a6c03d0bbf40cb2d6a59d06d36e97fc28f78fc056a9b55dee99d6bf3c2a99eb1",
+      "proof": {
+        "receipt": "assets/reference/official-map/current-roadblock-ui-images-source-manifest.json",
+        "pointer": "/outputs/26",
+        "manifest": "911_156995",
+        "sha256": "26f9d867e4785485d571bff36743dc036879a1b912004fd6fd0b989d64c1c4d1",
+        "meta_sha256": "a6c03d0bbf40cb2d6a59d06d36e97fc28f78fc056a9b55dee99d6bf3c2a99eb1"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgatedragon_dark-f5376f7eef.png",
+      "sha256": "f5376f7eeff67ecab96f32802fe4f1644b10921fadf3d7957a011e195f06efe5",
+      "meta_sha256": "8c3169096e5eaa002d6d428d8054b2340732a92a7db76336cf5d813690178c6d",
+      "proof": {
+        "receipt": "assets/reference/official-map/current-roadblock-ui-images-source-manifest.json",
+        "pointer": "/outputs/31",
+        "manifest": "911_156995",
+        "sha256": "f5376f7eeff67ecab96f32802fe4f1644b10921fadf3d7957a011e195f06efe5",
+        "meta_sha256": "8c3169096e5eaa002d6d428d8054b2340732a92a7db76336cf5d813690178c6d"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgatedragon_fire-6f016d6f1f.png",
+      "sha256": "6f016d6f1fe2443d2271358b77a7580a66e916c167920827846754bdaefdffa1",
+      "meta_sha256": "637a8788e80de9dbc6b48eb10de1c5fdc93b8897e774b05acbc5ac54ec91d918",
+      "proof": {
+        "receipt": "assets/reference/official-map/current-roadblock-ui-images-source-manifest.json",
+        "pointer": "/outputs/32",
+        "manifest": "911_156995",
+        "sha256": "6f016d6f1fe2443d2271358b77a7580a66e916c167920827846754bdaefdffa1",
+        "meta_sha256": "637a8788e80de9dbc6b48eb10de1c5fdc93b8897e774b05acbc5ac54ec91d918"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgate_fire-41aafa9a01.png",
+      "sha256": "41aafa9a0111615d7c8c4d86ea48de8083dc5ece2d55453ca64693854b25ef0a",
+      "meta_sha256": "835aacfb4923f8b6ebb58a27044096fef27e8e5894bdfaa6b436024b2083ce03",
+      "proof": {
+        "receipt": "assets/reference/official-map/current-roadblock-ui-images-source-manifest.json",
+        "pointer": "/outputs/27",
+        "manifest": "911_156995",
+        "sha256": "41aafa9a0111615d7c8c4d86ea48de8083dc5ece2d55453ca64693854b25ef0a",
+        "meta_sha256": "835aacfb4923f8b6ebb58a27044096fef27e8e5894bdfaa6b436024b2083ce03"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgatedragon_light-c5e848d123.png",
+      "sha256": "c5e848d1235404b843e655eac4e9d0363e7edba8cec34d6f2684ca28fe665adc",
+      "meta_sha256": "32eef3fba54e6e7db7d428df0fd48e70fec34a7306b115b6ebdf0f3132a6b103",
+      "proof": {
+        "receipt": "assets/reference/official-map/current-roadblock-ui-images-source-manifest.json",
+        "pointer": "/outputs/33",
+        "manifest": "911_156995",
+        "sha256": "c5e848d1235404b843e655eac4e9d0363e7edba8cec34d6f2684ca28fe665adc",
+        "meta_sha256": "32eef3fba54e6e7db7d428df0fd48e70fec34a7306b115b6ebdf0f3132a6b103"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/UI/Roadblock/Sprites/building_elementgate_light-641fabf1eb.png",
+      "sha256": "641fabf1eb27d22e9fe9131ba882157c6ea4cb47aad8336d38c604234fac28f3",
+      "meta_sha256": "7d5a3c20ad51684ffba55aa6bb8a77517544d21121d3f20204ca526352873669",
+      "proof": {
+        "receipt": "assets/reference/official-map/current-roadblock-ui-images-source-manifest.json",
+        "pointer": "/outputs/28",
+        "manifest": "911_156995",
+        "sha256": "641fabf1eb27d22e9fe9131ba882157c6ea4cb47aad8336d38c604234fac28f3",
+        "meta_sha256": "7d5a3c20ad51684ffba55aa6bb8a77517544d21121d3f20204ca526352873669"
+      }
+    }
+  ],
+  "runtime_adapters": [
+    {
+      "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+      "role": "Stock package-owned UnityEngine.UI.Image"
+    }
+  ],
+  "format_changed": false,
+  "operation": "Bind only the five existing roadblock dialog icon prefabs. All hierarchy IDs/types and complete strict fields are equal after resolving external-table indices to actual references. Authenticate installed prefab bytes against the historical generator and external resources against complete current output receipts. Preserve package scripts and local runtime adapters as a separate code scope. No payload, GUID, local ID, importer format, unused conversion or same-format runtime validation changes."
+}

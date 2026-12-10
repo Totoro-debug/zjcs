@@ -2433,3 +2433,5 @@
 
 既有界面预制体中，完整官方输入未变化的部分按[当前界面输入](../../assets/reference/official-map/current-identical-map-ui-prefabs-source-manifest.json)保留原内容和本地身份，处理约定见[官方来源](../../assets/reference/SOURCES.md)。
 既有路障显示和元素门演出预制体按[当前原生来源](../../assets/reference/npc-assistance/current-roadblock-native-prefabs-source-manifest.json)维护：层级、字段及实际引用与当前官方对象一致，外部素材沿各自当前来源复用；保留既有精灵加载适配、素材实例和 GUID，格式一致时直接沿用。路障界面、显示目录及运行规则分别按各自来源维护。
+
+既有五个路障弹窗图标按[当前图标来源](../../assets/reference/npc-assistance/current-roadblock-dialog-icons-source-manifest.json)关联原生完整层级及精灵依赖；字段和实际引用一致，保留现有投影、图标范围和 GUID，同格式直接沿用。
