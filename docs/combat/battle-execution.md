@@ -188,3 +188,5 @@
 已有特效的裁切纹理与配套材质按[当前实际依赖](../../assets/reference/battle-animation/current-first-promotion-remaining-playables-source-manifest.json)一起接入；只保留这些特效引用到的依赖，复用既有 Windows 着色器。无独立包标签的空中连击图从浮空状态的原生引用绑定，不按同名对象推测来源。
 
 已有特效的动画和控制器按[当前实际引用](../../assets/reference/battle-animation/current-first-promotion-typed-assets-source-manifest.json)绑定，沿状态机找到实际动画；导出时重名文件编号变化不改变项目原有资源路径。
+
+既有怪物外观目录按[当前外观选择来源](../../assets/reference/battle-animation/current-monster-appearance-catalog-source-manifest.json)对应当前原生预制体的渲染节点、材质属性节点、启用状态、骨骼及图集；保留低清默认值与直接网格复制分支。贴图目录、加载器、外观管理器及材质须具备完整当前输出凭据，材质对应实际原生对象；不扩展怪物范围，内容和格式一致时保留既有目录。

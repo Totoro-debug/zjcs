@@ -581,3 +581,5 @@
 [既有武器资源目录与职业外观管理器](current-weapon-resource-catalogs-source-manifest.json)核对严格当前管理器字段、实际着色器与材质依赖、原生加载器及图集，以及每项已接入高／低清贴图的官方 GUID、直接引用或动态 Resources 地址。目录内容、顺序、载荷、资源身份及尚未绑定的范围保持原样，不转换额外贴图；内容和格式一致时直接沿用。
 
 [既有角色场景动作目录](battle-animation/current-scene-motion-catalog-source-manifest.json)按每行性别、动作名及原始模型动画包解析当前实际 AnimationClip 子对象，并与对应的完整当前输出凭据绑定。保留已有目录顺序、载荷、GUID 及加载入口；不将控制器子对象名称误作独立官方地址，不扩展尚未使用的动作。内容和格式一致时直接沿用。
+
+[既有怪物外观选择目录](battle-animation/current-monster-appearance-catalog-source-manifest.json)核对完整当前渲染器和材质属性组件字段、实际节点路径、骨骼／图集关系及原生加载器配置；直接复制网格的分支另核对复制节点与替换材质。所有既有素材引用均关联完整当前凭据，材质按实际原生对象身份匹配，保留目录载荷、顺序、低清默认值及资源身份，不转换未使用怪物或进行同格式运行验证。
