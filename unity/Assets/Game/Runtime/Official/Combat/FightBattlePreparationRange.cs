@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Zjcs.Combat.Official
 {
     /// <summary>
-    /// Port of 871_156598 ChangeRangeTool.FillRange/GetInArea/GetClosestGridInArea.
+    /// Port of the official ChangeRangeTool FillRange/GetInArea/GetClosestGridInArea rules.
     /// TeamChangePosCenter is supplied by StageInfo (its getter uses width/2 and height/2).
     /// Control, occupancy and server acceptance remain the caller's responsibility.
     /// </summary>

@@ -8,7 +8,7 @@
 
 维护原 NPC 邀请资格、队伍、站位及战前准备。
 
-战前换位范围、拖拽参数、Sprite、材质、动画与预制体按当前官方输入同步；运行载荷不绑定来源版本，迁移依据见[战斗准备当前来源清单](../../assets/reference/battle-rules/preparation-source-manifest.json)。原生资源导入通过 Unity Editor 结构检查；批处理隔离相机未产生可用帧，画面检查仍待在受控渲染环境完成。
+战前换位范围、拖拽参数、Sprite、材质、动画与预制体按当前官方输入同步；运行载荷不绑定来源版本，迁移依据见[战斗准备当前来源清单](../../assets/reference/battle-rules/preparation-source-manifest.json)。Unity Editor 已检查原生绑定与动画，并在隔离场景将现有准备区 Sprite 渲染到 RenderTexture 核验。
 
 ## 原始官方实现
 
