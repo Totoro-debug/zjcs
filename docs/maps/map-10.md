@@ -46,6 +46,8 @@
 
 `PromotedZB` 与 `UnlockMonument` 的自动触发链复用[当前进入区域条件](../../assets/reference/official-map/story-region-entry-source-manifest.json)，按原顺序核对地图、上次位置、任意区域、移动、目标区域及公开／私人状态。入图注册重置移动标记；同区移动不算再次进入，位置保存失败时同步回滚条件状态。该条件接入不代表两条剧情的完整演出和后续玩法已经完成。
 
+相关引导的血量、装备数量和技能数量条件按[当前人物条件来源](../../assets/reference/official-map/island-player-conditions-source-manifest.json)读取同一人物状态。装备数量只计已穿戴的非零物品身份；技能数量取各方案中指定类型已装备数量的最大值，不读取背包持有总数。血量比较保留官方浮点比较，原始零数量阈值不被抬高。
+
 `ClickFangBei` 与 `UnlockMonument` 的物件状态条件按[当前标签解析来源](../../assets/reference/official-map/story-entity-state-condition-source-manifest.json)核对标签所属地图与当前实体，再读取共用关卡状态存档。无效标签或旧实体 ID 保留官方地图零的行为，不回退匹配当前地图中的同号实体。完整剧情演出与事件调度仍须联合验证。
 
 治愈引导中的地图前台等待按[当前节点来源](../../assets/reference/official-map/story-map-front-wait-source-manifest.json)保留遮罩重置、输入阻断、地图前台与加载结束的联合条件及十秒游戏时间超时，不额外等待一帧。本地入口没有独立加载动画，加载结束读取共享世界与原生镜头的实际就绪状态；治愈窗口及完整引导仍须联合验证。

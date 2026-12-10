@@ -464,6 +464,8 @@ namespace Zjcs.Presentation.World
         public string _type;
         public int[] Ids;
         public int ItemId, ClassId, Count, StageId, MapClassId, Region, Progress, EntryIndex, TargetLayer, Level;
+        public float Percent;
+        public string[] SkillTypes;
         public string Op, StoryKey, Status, Tag, SubRank, ItemType;
     }
 

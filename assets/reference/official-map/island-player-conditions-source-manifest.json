@@ -1,0 +1,39 @@
+{
+  "manifest": "911_156995",
+  "verified_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/HpPercentCondition.cs": "66eabe438a81feacad1573a2a6afea13f522a7a8c2c09100faacdd2dbd31e99c",
+    ".tools/source-packages/current/official-code/common-source/Common/HoldEquipCondition.cs": "8dc487fe1c9adabe2d4a5748f1516b5990293eea74ef5a4bc2b31c78f69561a8",
+    ".tools/source-packages/current/official-code/common-source/Common/HoldSkillCondition.cs": "1b4b6a3bd448fbe2eaba50bd2c47fc4ca16bfb1ef5ee19e20d1e94e20978ea56",
+    ".tools/source-packages/current/official-code/common-source/Common/Formula.cs": "3c91df3a23dd30e2646fe608317d595f648282156a28aeafbac9095c221fa5a1",
+    ".tools/source-packages/current/official-code/common-source/Common/LevelCondition.cs": "99f8200bc30dcb941fadd301f0d192ef8417955f9db82db309be9542372ca5cf",
+    ".tools/source-packages/current/official-code/common-source/Common/SubRankCondition.cs": "26102d5eb5f05f137079b8b888fd3b236b42992124147d927e4197a553f3856c",
+    ".tools/source-packages/current/official-code/common-source/Common/StoryCountCondition.cs": "ade2e7a6d3bb8460303c5559fd26912d0a4f02b0fa7ba88151d609d13ca65659",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "adapter_fragments": [
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.Data.cs",
+      "begin": "        private float QueryPlayerHpPercent()",
+      "end": "\n        private bool IsStoryTagCompleted(",
+      "normalized_sha256": "9c2e0bae334fedeaa73af30124661337e9cd13df87bd86f19c4cbdde223d7da3"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/Map13OfflinePlayerConditionEvaluator.cs",
+      "begin": "                case \"HpPercentCondition\":",
+      "end": "\n                default:",
+      "normalized_sha256": "469cf3ec87f44dcb82a9796eb8aca0c837148359465d8e0645a0604b7a378a61"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/Map13OfflinePlayerConditionEvaluator.cs",
+      "begin": "        private static bool CompareFloat(",
+      "end": "\n    }",
+      "normalized_sha256": "d0bd4f01584143fa24ab9a7a926a1abb76d52ea46e34eafb66fd7a3db4b746e4"
+    }
+  ],
+  "tools": {
+    "scripts/record_island_player_conditions.py": "83773ef1699ac203ecef743c90c6fe1bb3c939a262f9954a35c71b08608b72e9"
+  },
+  "operation": "Use actual player HP, nonzero equipped-equipment identities and the maximum matching equipped-skill count in one plan. Keep original count thresholds and float Equals/CompareTo semantics; inventory counts and approximate float equality are not substituted."
+}

@@ -152,7 +152,7 @@ namespace Zjcs.Presentation.World
             {
                 case "QueryPlayerConditionNode":
                 case "PlayerConditionNode":
-                    if ((mapClassId != 11 && mapClassId != 13 && mapClassId != 16) || playerConditionEvaluator == null)
+                    if ((mapClassId != 10 && mapClassId != 11 && mapClassId != 13 && mapClassId != 16) || playerConditionEvaluator == null)
                         throw new InvalidDataException("Official player conditions are not loaded for Map" + mapClassId + ".");
                     if (!string.IsNullOrEmpty(input.playerConditionType))
                     {
@@ -169,6 +169,9 @@ namespace Zjcs.Presentation.World
                     int[] compositeIds = paramObj["ids"] is JArray idArray
                         ? idArray.Select(token => (int)token).ToArray()
                         : null;
+                    string[] skillTypeNames = paramObj["SkillTypes"] is JArray skillTypesArray
+                        ? skillTypesArray.Select(token => (string)token).ToArray()
+                        : null;
                     var parsedParams = new Map13RuntimePlayerConditionData
                     {
                         ItemId = (int?)paramObj["ItemId"] ?? 0,
@@ -181,12 +184,14 @@ namespace Zjcs.Presentation.World
                         EntryIndex = (int?)paramObj["EntryIndex"] ?? 0,
                         TargetLayer = (int?)paramObj["TargetLayer"] ?? 0,
                         Level = (int?)paramObj["Level"] ?? 0,
+                        Percent = (float?)paramObj["Percent"] ?? 0f,
                         Op = (string)paramObj["Op"],
                         StoryKey = (string)paramObj["StoryKey"],
                         Status = (string)paramObj["Status"],
                         Tag = (string)paramObj["Tag"],
                         SubRank = (string)paramObj["SubRank"],
-                        ItemType = (string)paramObj["ItemType"]
+                        ItemType = (string)paramObj["ItemType"],
+                        SkillTypes = skillTypeNames
                     };
                     return playerConditionEvaluator.Evaluate(condType, parsedParams, compositeIds, notFlag);
                 case "AndNode":

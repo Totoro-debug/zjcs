@@ -19,12 +19,17 @@ namespace Zjcs.Presentation.World
         private readonly Func<int> playerLevelQuery;
         private readonly Func<int> playerSubRankQuery;
         private readonly Func<string, long> itemTypeCountQuery;
+        private readonly Func<float> playerHpPercentQuery;
+        private readonly Func<int> holdEquipCountQuery;
+        private readonly Func<string[], int> holdSkillCountQuery;
 
         public Map13OfflinePlayerConditionEvaluator(Map13RuntimePlayerCondition[] source,
             Func<int, long> itemCount, Func<string, int> storyCount, Func<string, int> storyStatus,
             Func<int, int> stageWinCount, Func<int, int, int> regionProgress, Func<string, bool> completedTag,
             Func<int, int> demonLayerQuery = null, Func<int> playerLevelQuery = null,
-            Func<int> playerSubRankQuery = null, Func<string, long> itemTypeCountQuery = null)
+            Func<int> playerSubRankQuery = null, Func<string, long> itemTypeCountQuery = null,
+            Func<float> playerHpPercentQuery = null, Func<int> holdEquipCountQuery = null,
+            Func<string[], int> holdSkillCountQuery = null)
         {
             if (source == null) throw new ArgumentNullException(nameof(source));
             conditions = source.ToDictionary(value => value.ClassId, value => value.Condition);
@@ -38,12 +43,16 @@ namespace Zjcs.Presentation.World
             this.playerLevelQuery = playerLevelQuery ?? (() => 0);
             this.playerSubRankQuery = playerSubRankQuery ?? (() => 0);
             this.itemTypeCountQuery = itemTypeCountQuery ?? (_ => 0);
+            this.playerHpPercentQuery = playerHpPercentQuery ?? (() => 1f);
+            this.holdEquipCountQuery = holdEquipCountQuery ?? (() => 0);
+            this.holdSkillCountQuery = holdSkillCountQuery ?? (_ => 0);
         }
 
         public bool Evaluate(string type, Map13RuntimePlayerConditionData parameters, int[] compositeIds, int not)
         {
             if (string.IsNullOrWhiteSpace(type))
                 throw new InvalidDataException("Official Map13 player condition node is malformed.");
+            type = type.Trim();
             bool matched;
             if (type == "CompositeOr")
             {
@@ -73,18 +82,24 @@ namespace Zjcs.Presentation.World
                     return Compare(itemCount(itemId), string.IsNullOrEmpty(value.Op) ? ">=" : value.Op, Math.Max(1, value.Count));
                 case "HasItemTypeCondition":
                     return Compare(itemTypeCountQuery(value.ItemType), string.IsNullOrEmpty(value.Op) ? ">=" : value.Op, Math.Max(1, value.Count));
-                case "LevelCondition": return Compare(playerLevelQuery(), value.Op, value.Level);
-                case "SubRankCondition": return Compare(playerSubRankQuery(), value.Op, ParseSubRank(value.SubRank));
-                case "StoryCountCondition": return Compare(storyCount(value.StoryKey), value.Op, value.Count);
+                case "LevelCondition": return Compare(playerLevelQuery(), string.IsNullOrEmpty(value.Op) ? ">=" : value.Op, value.Level);
+                case "SubRankCondition": return Compare(playerSubRankQuery(), string.IsNullOrEmpty(value.Op) ? ">=" : value.Op, ParseSubRank(value.SubRank));
+                case "StoryCountCondition": return Compare(storyCount(value.StoryKey), string.IsNullOrEmpty(value.Op) ? ">=" : value.Op, value.Count);
                 case "StoryStatusCondition": return storyStatus(value.StoryKey) == ParseStoryStatus(value.Status);
                 case "StagePassCondition": return Compare(stageWinCount(value.StageId), string.IsNullOrEmpty(value.Op) ? ">=" : value.Op, 1);
                 case "DemonBattleLayerPassCondition":
                     return demonLayerQuery(value.EntryIndex) >= value.TargetLayer;
                 case "WorldMapProgressCondition":
-                    if ((value.MapClassId != 11 && value.MapClassId != 13) || value.Region < 0)
+                    if ((value.MapClassId != 10 && value.MapClassId != 11 && value.MapClassId != 13) || value.Region < 0)
                         throw new InvalidDataException("Unsupported official Map" + value.MapClassId + " world-progress condition target.");
                     return Compare(regionProgress(value.MapClassId, value.Region), ">=", value.Progress);
                 case "MapLogicEntityEndByTagCondition": return completedTag(value.Tag);
+                case "HpPercentCondition":
+                    return CompareFloat(playerHpPercentQuery(), string.IsNullOrEmpty(value.Op) ? ">=" : value.Op, value.Percent);
+                case "HoldEquipCondition":
+                    return holdEquipCountQuery() >= value.Count;
+                case "HoldSkillCondition":
+                    return holdSkillCountQuery(value.SkillTypes) >= value.Count;
                 default: throw new InvalidDataException("Unsupported official Map13 player condition: " + type);
             }
         }
@@ -150,6 +165,20 @@ namespace Zjcs.Presentation.World
                 case ">=": return left >= right;
                 case "<=": return left <= right;
                 default: throw new InvalidDataException("Unsupported official condition comparison: " + operation);
+            }
+        }
+
+        private static bool CompareFloat(float left, string operation, float right)
+        {
+            switch (operation)
+            {
+                case "=":
+                    return left.Equals(right);
+                case "!=": return !left.Equals(right);
+                case ">": return left.CompareTo(right) > 0;
+                case "<": return left.CompareTo(right) < 0;
+                case "<=": return left.CompareTo(right) <= 0;
+                default: return left.CompareTo(right) >= 0;
             }
         }
     }

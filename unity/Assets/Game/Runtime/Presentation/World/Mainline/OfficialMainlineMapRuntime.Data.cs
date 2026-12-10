@@ -242,7 +242,7 @@ namespace Zjcs.Presentation.World
                     throw new InvalidDataException("Official Map" + mapClassId + " logic entity tag is malformed.");
                 mapLogicTags.Add(value.LogicId, value);
             }
-            if (mapClassId == 11 || mapClassId == 13 || mapClassId == 16)
+            if (mapClassId == 10 || mapClassId == 11 || mapClassId == 13 || mapClassId == 16)
             {
                 Map13RuntimePlayerCondition[] conditions = mapClassId == 11 || mapClassId == 13
                     ? storyDataValue.playerConditions : Array.Empty<Map13RuntimePlayerCondition>();
@@ -252,7 +252,10 @@ namespace Zjcs.Presentation.World
                     entryIndex => QueryDemonBattleLayer(entryIndex),
                     () => progressionSave.Save.Player.Level,
                     () => progressionSave.Save.Player.SubRank,
-                    QueryStoryItemTypeCount);
+                    QueryStoryItemTypeCount,
+                    QueryPlayerHpPercent,
+                    QueryHoldEquipCount,
+                    QueryHoldSkillCount);
             }
             foreach (Map10RuntimeTalkConditionInfo value in storyDataValue.mapTalkConditions)
             {
@@ -324,10 +327,39 @@ namespace Zjcs.Presentation.World
             return 0;
         }
 
-        private int Map13RegionProgress(int map, int region) => map == 11 || map == 13
+        private int Map13RegionProgress(int map, int region) => map == 10 || map == 11 || map == 13
             ? progressionSave.Save.World.Maps.FirstOrDefault(value => value.MapClassId == map)?.Regions
                 .FirstOrDefault(value => value.Region == region)?.Progress ?? 0
             : 0;
+
+        private float QueryPlayerHpPercent() => progressionSave?.Save?.Player?.Health?.HpPercentVal ?? 1f;
+
+        private int QueryHoldEquipCount() => progressionSave?.Save?.Player?.Equipment?.Equipped?
+            .Count(slot => slot != null && slot.InstanceId != 0) ?? 0;
+
+        private int QueryHoldSkillCount(string[] skillTypes)
+        {
+            var plans = progressionSave?.Save?.Player?.Skills?.Plans;
+            if (plans == null || skillTypes == null) return 0;
+            var targets = new HashSet<int>();
+            foreach (string raw in skillTypes)
+            {
+                if (string.IsNullOrWhiteSpace(raw)) continue;
+                string name = raw.Trim();
+                if (string.Equals(name, "ActiveSkill", StringComparison.OrdinalIgnoreCase)) targets.Add(100);
+                else if (string.Equals(name, "PassiveSkill", StringComparison.OrdinalIgnoreCase)) targets.Add(101);
+                else if (int.TryParse(name, NumberStyles.Integer, CultureInfo.InvariantCulture, out int numeric)) targets.Add(numeric);
+            }
+            int maximum = 0;
+            foreach (var plan in plans.Take(OfflineSkillProfile.PlanCount))
+            {
+                if (plan == null) continue;
+                int count = targets.Contains(100) ? plan.ActiveSkills?.Count(id => id != 0) ?? 0 : 0;
+                if (targets.Contains(101)) count += plan.PassiveSkills?.Count(id => id != 0) ?? 0;
+                maximum = Math.Max(maximum, count);
+            }
+            return maximum;
+        }
 
         private bool IsStoryTagCompleted(string tag) =>
             mainlineSharedState != null && mainlineSharedState.IsEntityTagCompleted(tag, progressionSave.Save);
