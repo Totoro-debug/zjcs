@@ -14,17 +14,14 @@ namespace Zjcs.Combat.Official
         public bool IsSkillRulePackEntity(int entityId) => skillRulePackEntities.Contains(entityId);
 
         /// <summary>Installs one verified migration without relabelling the older shared catalog.</summary>
-        public void ApplySkillRulePack(string json, string sha256, string manifest)
+        public void ApplySkillRulePack(string json, string sha256)
         {
-            VerifyPayload("skill rule pack", json, sha256, manifest);
+            VerifyPayload("skill rule pack", json, sha256);
             var pack = Object(OfficialJson.Parse(json), "skill rule pack");
             int itemId = Int(pack, "item_id");
             if (itemId <= 0) throw new FormatException("Skill rule pack has no item identity.");
             if (skillRulePackItems.Contains(itemId))
                 throw new InvalidOperationException("Skill rule pack is already installed: " + itemId);
-            if (string.IsNullOrEmpty(manifest) || !string.Equals(
-                Convert.ToString(Required(pack, "manifest")), manifest, StringComparison.Ordinal))
-                throw new InvalidOperationException("Skill rule pack source metadata differs from its manifest.");
             var incoming = Object(Required(pack, "entities"), "pack entities");
             var previous = Object(Required(pack, "previous_entities"), "previous entities");
             if (incoming.Count == 0 || incoming.Count != previous.Count)
@@ -73,6 +70,11 @@ namespace Zjcs.Combat.Official
             }
             foreach (var pair in reportParents) reportSkillParents[pair.Key] = pair.Value;
             skillRulePackItems.Add(itemId);
+        }
+
+        public void ApplySkillRulePack(string json, string sha256, string ignoredSourceLabel)
+        {
+            ApplySkillRulePack(json, sha256);
         }
 
         private static void ValidateScopedNumericProperty(FightOfficialCombatCatalog numeric,

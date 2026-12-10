@@ -3761,7 +3761,7 @@ namespace Zjcs.Combat.Official
             }
         }
 
-        private static void VerifyPayload(string name, string json, string expectedSha256, string manifest)
+        private static void VerifyPayload(string name, string json, string expectedSha256)
         {
             if (string.IsNullOrEmpty(json)) throw new ArgumentException(name + " payload is empty.", nameof(json));
             string actual;
@@ -3772,6 +3772,11 @@ namespace Zjcs.Combat.Official
             }
             if (!string.Equals(actual, expectedSha256, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException(name + " SHA-256 differs from its source manifest.");
+        }
+
+        private static void VerifyPayload(string name, string json, string expectedSha256, string manifest)
+        {
+            VerifyPayload(name, json, expectedSha256);
         }
 
         private static Dictionary<string, object> Component(Dictionary<string, object> value, string key)

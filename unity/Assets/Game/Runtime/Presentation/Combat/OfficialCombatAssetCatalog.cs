@@ -105,7 +105,7 @@ namespace Zjcs.Presentation.Combat
                 TextAsset pack = Resources.Load<TextAsset>(path);
                 var source = ReadManifest(Resources.Load<TextAsset>(path + "-source-manifest"), path);
                 if (pack == null) throw new InvalidOperationException("Official skill rule pack is missing: " + path);
-                combat.ApplySkillRulePack(pack.text, source.OutputSha256, source.Manifest);
+                combat.ApplySkillRulePack(pack.text, source.OutputSha256);
                 packs.Add(pack);
             }
             skillRulePacks = packs.AsReadOnly();

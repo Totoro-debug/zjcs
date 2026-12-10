@@ -10,6 +10,8 @@
 
 共用的施法、命中、位移与伤害资源，以及演出显示配置，使用 `911_156995` 对应的 APK 与在线资源。[资源来源](../../assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json) · [显示配置来源](../../assets/reference/battle-animation/current-native-view-fields-source-manifest.json)
 
+已安装的技能规则包按 SHA-256、实体基线和配置结构校验；来源版本仅保留在迁移凭据，不参与运行时加载选择。
+
 ## 职业详情
 
 - [战士（一阶）](../skills/skills-warrior.md)
