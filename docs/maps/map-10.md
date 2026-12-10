@@ -14,13 +14,13 @@
 
 地图主界面与对白窗口使用[当前原生界面来源](../../assets/reference/official-map/current-map10-native-ui-source-manifest.json)恢复的层级、精灵及组件绑定，复用正式地图的共用导入器与 HUD 模块。剧情空间查询读取[当前原生实体标签、注册键与空间设置](../../assets/reference/official-map/current-map10-story-spatial-source-manifest.json)，遮罩提示文本复用[初始剧情约定](../character/character-creation.md)。完整控件服务、剧情窗口等待与逐条剧情游玩仍须继续联合验证。
 
-岛内剧情及配套引导的原始图、对白、选项、固定奖励和客户端导出的服务端节点记录按[当前剧情来源](../../assets/reference/official-map/current-map10-story-source-manifest.json)核对。来源数据与运行适配分开保存；取得完整输入不代表旧有手写流程已完成迁移。`ChickChat2` 的原始对白节点 27（对白 0）在当前对白表中没有对应记录。已确认的单机处理：该空对白节点直接继续原始后续节点，保留原图，不补写对白或单独记录剧情完成；其他缺失对白仍报错。
+岛内剧情及配套引导的原始图、对白、选项、固定奖励和客户端导出的服务端节点记录按[当前剧情来源](../../assets/reference/official-map/current-map10-story-source-manifest.json)核对。岛内运行目录、人物身份、名称及完整表情布局按[当前运行目录来源](../../assets/reference/official-map/current-map10-story-catalog-source-manifest.json)绑定，共用正式地图调度器与原生 Wwise 对白事件。来源数据与运行适配分开保存；取得完整输入不代表各条剧情的触发、引导与演出已经完成。`ChickChat2` 的原始对白节点 27（对白 0）在当前对白表中没有对应记录。已确认的单机处理：该空对白节点直接继续原始后续节点，保留原图，不补写对白或单独记录剧情完成；其他缺失对白仍报错。
 
 `FirstEnterMap` 在家园场景触发并引导进入地图，所属引导负责自己的完成记录；初始岛入口不重播或代为完成它。岛内首战按 `FirstBattle` 的地图 10、区域 0 条件衔接，完整运行图与入口边界见[当前运行数据来源](../../assets/reference/official-map/current-island-story-runtime-source-manifest.json)。
 
 首战入口启动当前 `FirstBattle` 剧情图，按原始 `CanStart` 输入判断是否运行；首组对话后的状态提前写入也由原始节点执行。旧自动移动和阶段 1001 的手写后置对话分支已移除。运行中的剧情负责自己的入战与准备引导，入战前不插入额外助战选择弹窗；开战按钮接入[共用战斗界面](../combat/battle-execution.md)的原始剧情注册。战斗结果等待复用[当前官方节点来源](../../assets/reference/official-map/story-battle-result-wait-source-manifest.json)核实的公共适配器，在实际战斗销毁后衔接战后对白，再引导点击区域 0 的探寻点；只有原始结束节点记录完成次数。弹窗等待、完整 NPC 演出和战斗场景表现仍须继续还原。
 
-`FirstBattle` 的运行图与对白按[当前运行数据来源](../../assets/reference/official-map/current-island-story-runtime-source-manifest.json)替换所属历史记录，共用正式地图调度器；保留完整节点参数、端口连接、剧情表记录、对白顺序及角色身份。数据接入不代表弹窗等待、NPC 演出和完整首战流程已完成还原。
+`FirstBattle` 的运行图与对白随[当前运行目录](../../assets/reference/official-map/current-map10-story-catalog-source-manifest.json)加载；原先单独接入首战的[来源凭据](../../assets/reference/official-map/current-island-story-runtime-source-manifest.json)保留供历史核对。完整节点参数、端口连接、剧情表记录、对白顺序及角色身份沿同一调度器执行，数据接入不代表整岛弹窗等待、NPC 演出和逐条剧情已经完成还原。
 
 非提示弹窗等待按[当前等待来源](../../assets/reference/official-map/story-window-waits-source-manifest.json)保留原始异步帧阶段、遮罩切换及取消清理；共用条件实现保留同步通知与显式退订。[当前窗口队列](../../assets/reference/official-map/current-window-queue-source-manifest.json)保留普通队列、通知优先队列、当前排队窗口身份、回调顺序与原始配置。初始岛的窗口类型、遮罩、关闭策略、动画引用、剧情注册及容器顺序按[原生窗口绑定来源](../../assets/reference/official-map/map10-native-window-bindings-source-manifest.json)恢复。
 

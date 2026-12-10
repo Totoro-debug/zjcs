@@ -12,12 +12,12 @@ namespace Zjcs.Presentation.World
         private static readonly IReadOnlyDictionary<int, OfficialMainlineMapProfile> Profiles =
             new ReadOnlyDictionary<int, OfficialMainlineMapProfile>(new Dictionary<int, OfficialMainlineMapProfile>
             {
-                [10] = new OfficialMainlineMapProfile(10, 21, 9, "Map10/UI/",
-                    new[] { 1201, 1202, 1203, 1204 }, true,
+                [10] = new OfficialMainlineMapProfile(10, 21, 34, "Map10/UI/",
+                    new[] { 1201, 1202, 1203, 1204 }, true, regionCount: 5, defaultEntryPlacementId: 101,
                     visibilityResource: "World/Mainline/Visibility/Map10/visibility",
                     bodiesResource: "World/Mainline/Visibility/Map10/bodies", fogResource: "World/Mainline/Fog/Map10", localChannelCount: 1,
                     nativeGroundLabelResource: "Map10/Native/region-label-data", nativeGroundPrefabResource: "Map10/Native/current-ground",
-                    playerViewResource: "Map13/BaseGround/player-view"),
+                    playerViewResource: "Map13/BaseGround/player-view", storyDataManifest: "911_156995"),
                 [11] = new OfficialMainlineMapProfile(11, 130, 67, "Map11/UI/",
                     new[] { 1205, 1206, 1207, 1208, 4003, 4065, 4066, 4445 }, true, 73, 77, defaultEntryPlacementId: 101,
                     visibilityResource: "World/Mainline/Visibility/Map11/visibility",

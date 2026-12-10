@@ -1,0 +1,609 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "unity/Assets/Official/World/Map/10/Source/island-stories.json": "a1aa0f657e6016bb7b788a5bf91b4315d3cae66431e98db2c8830cb0f2a01930",
+    "assets/reference/official-map/current-map10-story-source-manifest.json": "23c047546b89813775a6fff980734f47da641d6212d8b51ddeb337552c11dbef",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Audio/native-sound.json": "238588c9b548465b09e00a97dff12e062f9802c39be75a7b67b89bc2bf85f5cc",
+    "scripts/prepare_map10_stories_911.py": "a5e52e388dc9d0c25b3373d831591fd58b44f60f7ebbe5db0401d5da9ab1b377",
+    "scripts/prepare_unity_map10_dialog_assets.py": "31384b7b5e191743348f53fd1648558466598f48fe9ae2cbfec3210dcfc6985c",
+    "scripts/prepare_map11_stories_911.py": "e33f428ccc077a33420a3c62410eed22bcb7c0c141335e0511558c5fe6788360",
+    "scripts/prepare_unity_map11_runtime_data.py": "21de6d6dd9038b1e2d7393f5a0eaecf859d9e4f57ec3c15c73e0006e3823ba42"
+  },
+  "outputs": {
+    "unity/Assets/Official/World/Map/10/Resources/Map10/dialogue-portraits.json": "c3371f372060eef882c40f20750d54ef1646a99c0c55e351539e7c2b461fa23b",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/stories.json": "62a64d21f939dcf9f0b4ab2417cc6849bd75f8b527110c5d591695978eadc185",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/Iconarrow.png": "734edcbff4645055f6c575c8295fc67d58103c7109502e98b78ca84c22ba2534",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/Iconarrow.png.meta": "95725510368a07322c54bfa0eb0658b7394f81a283aad6ce8d62e4374f290768",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/Iconarrow_1.png": "def9a04b0438ab08039424f988cd94c66c5c38f5ff532d922370254da52baae0",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/Iconarrow_1.png.meta": "d18542ed30306697e9a40979bf796338cdbf7842a0cefe4a6627521fc16f4cdc",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/IconExit.png": "18104506fd69dd18e84523ae3748a4695409bf166853c8df7bf442cf13650b12",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/IconExit.png.meta": "275b94ab388499a0b387ce5b829ecc1c188d686532a9da3de3c2945e4bf50172",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402.png": "0f2b1c96a7540a02b16aa71591b7f6ffe3ff747786e4a53677b3766823683bf9",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402.png.meta": "158bfd08e9c66b13803cd06c5ef9b38d4177df2c6b6cf85f3424cfa84ba8b24b",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_adorkable.png": "d509ced1f3cd9b09533eeef8fa09144f5b78ac0ce4498a2421dd7d8e2af1e083",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_adorkable.png.meta": "91d4d777341860ed38544223b4219dacf30dc67ea6af8692a9d31a396763291e",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_angry.png": "b68383823713073f23c324a3427c3e6149e51d7f0779a6d9c9868cdf002ed57c",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_angry.png.meta": "21798ec7fb61278f9014a4a707226f933fad13c494f79893f824a47331a264f3",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_doubt.png": "d728137a5f1499115daccfba16abf6e31823e6b39f6959f34261679fcf78ddde",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_doubt.png.meta": "689e52c5cf0c3fbeb9f5467f6580ff5b14aa7c0db99852db78143fb9a387c710",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_doubt_right.png": "ff00010ded3547a24391c8c24664b115c7ba0f416832cc0f7adcdfc1a22422a4",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_doubt_right.png.meta": "8421c08c7804b53161a0d83f52a3e5724ee381f59213761dfd38f869c64b0661",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_expectation.png": "beb509cde81ac652674b81b067af9fe69b66b484254165681346659e674afe6c",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_expectation.png.meta": "2625c2753ba17113bc3eb135d215bb34c46de8f226066a685ebc8d053a563962",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_happy.png": "34575761683e09c0fa90606c2d5048d4cf4ed3e504c10e8371bb99ac4e605433",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_happy.png.meta": "f9dbbe3a45fc4670b6f2c8ed55d40ce667cb7638838c3748845564d2e6e9e73c",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_pout.png": "8936dcecd86e3146f9024f06709505001f571e0a0c9706db5240cad588235e99",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_pout.png.meta": "ec20c625b4cfbfc80956c2ecdb54dd4b27152641995eca0ccba3fb3ddbebe885",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_shock.png": "7ac47b013e3e5f7334f53320be51a057140eecf1ff13859b01ba5dfdb179e693",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_shock.png.meta": "7db5e500333a552d222297df6cd9432c146d6d07bc0bf089485d03832132106b",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_worry.png": "ddc3d1bff1638799c51b7090b65e5980ef9dc6920af9914a033bb7fc0ccdc3b1",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_worry.png.meta": "5ba7307b5988b153559545af1c5a6a71b9ea33f5eb7f816ab064b88b22a7986f",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8404.png": "822ac4fd300a1d706b15504a43333e205c5916b88ab67c4ed761f910929020b3",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8404.png.meta": "8c07ce550fbf99bc26704cd7876be2d536680b858e0912964014c153b6f76362",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8417.png": "ae02323b3807a31a3debafd4fe2b6576052af384808f383f593ff5bbc9ff1fe8",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8417.png.meta": "be45fade3fb11f8405fcc57521f13cdaf97f9d1291c63093fc77ee042d358e2c",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8417_cry.png": "0bf4ebba8b0e7d2e068ab37c8ebea10b226ecd75aa91f52d8bedf55053e86963",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8417_cry.png.meta": "1eb8b7447f74ca9d98e254026df3fcc461c78627357cd2ac166a08c07fc44719"
+  },
+  "previous": {
+    "unity/Assets/Official/World/Map/10/Resources/Map10/stories.json": "62a64d21f939dcf9f0b4ab2417cc6849bd75f8b527110c5d591695978eadc185",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/dialogue-portraits.json": "3ffce16dd3632dd4f5bf63b58fe9b29ffe60076632eb9ab9c3796baed53d38fb",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/Iconarrow.png": "734edcbff4645055f6c575c8295fc67d58103c7109502e98b78ca84c22ba2534",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/Iconarrow.png.meta": "95725510368a07322c54bfa0eb0658b7394f81a283aad6ce8d62e4374f290768",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/Iconarrow_1.png": "def9a04b0438ab08039424f988cd94c66c5c38f5ff532d922370254da52baae0",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/Iconarrow_1.png.meta": "d18542ed30306697e9a40979bf796338cdbf7842a0cefe4a6627521fc16f4cdc",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/IconExit.png": "18104506fd69dd18e84523ae3748a4695409bf166853c8df7bf442cf13650b12",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/IconExit.png.meta": "275b94ab388499a0b387ce5b829ecc1c188d686532a9da3de3c2945e4bf50172",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402.png": "0f2b1c96a7540a02b16aa71591b7f6ffe3ff747786e4a53677b3766823683bf9",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402.png.meta": "bf6c73cad481832125741c0306cfad111f85f1b301ec8a081d3a9fe959637651",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_adorkable.png": "d509ced1f3cd9b09533eeef8fa09144f5b78ac0ce4498a2421dd7d8e2af1e083",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_adorkable.png.meta": "91d4d777341860ed38544223b4219dacf30dc67ea6af8692a9d31a396763291e",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_angry.png": "b68383823713073f23c324a3427c3e6149e51d7f0779a6d9c9868cdf002ed57c",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_angry.png.meta": "ed6592ad6ab012f5d1338f55c934812efe68f39abc3afecf98cf45f8c61d4896",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_doubt.png": "d728137a5f1499115daccfba16abf6e31823e6b39f6959f34261679fcf78ddde",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_doubt.png.meta": "689e52c5cf0c3fbeb9f5467f6580ff5b14aa7c0db99852db78143fb9a387c710",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_doubt_right.png": "ff00010ded3547a24391c8c24664b115c7ba0f416832cc0f7adcdfc1a22422a4",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_doubt_right.png.meta": "8421c08c7804b53161a0d83f52a3e5724ee381f59213761dfd38f869c64b0661",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_expectation.png": "beb509cde81ac652674b81b067af9fe69b66b484254165681346659e674afe6c",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_expectation.png.meta": "2625c2753ba17113bc3eb135d215bb34c46de8f226066a685ebc8d053a563962",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_happy.png": "34575761683e09c0fa90606c2d5048d4cf4ed3e504c10e8371bb99ac4e605433",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_happy.png.meta": "20c77b3906f6982999d13bc39729ac84aaa295f6e90290ae5c8dca857afd1769",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_pout.png": "8936dcecd86e3146f9024f06709505001f571e0a0c9706db5240cad588235e99",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_pout.png.meta": "ec20c625b4cfbfc80956c2ecdb54dd4b27152641995eca0ccba3fb3ddbebe885",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_shock.png": "7ac47b013e3e5f7334f53320be51a057140eecf1ff13859b01ba5dfdb179e693",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_shock.png.meta": "b2103efae53d46b9fc92a0471a773d99955eb49e68aa7e5c06a0f40af3fab411",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_worry.png": "ddc3d1bff1638799c51b7090b65e5980ef9dc6920af9914a033bb7fc0ccdc3b1",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8402_worry.png.meta": "5ba7307b5988b153559545af1c5a6a71b9ea33f5eb7f816ab064b88b22a7986f",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8404.png": "822ac4fd300a1d706b15504a43333e205c5916b88ab67c4ed761f910929020b3",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8404.png.meta": "4728243c2c7f80218982314f3fc85974d01e41855d00f9a1260665889b3e014d",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8417.png": "ae02323b3807a31a3debafd4fe2b6576052af384808f383f593ff5bbc9ff1fe8",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8417.png.meta": "d4fe70aff9da48f5a8da6124d2615895c66aea395d8b2d4c1630b796faef865c",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8417_cry.png": "0bf4ebba8b0e7d2e068ab37c8ebea10b226ecd75aa91f52d8bedf55053e86963",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue/npc_portrait_8417_cry.png.meta": "84a68e18bd1ce1fd861a726fdee8771a7f8152a1a7d5a5f9774051c5d83bc8a8"
+  },
+  "portrait_sources": {
+    "portraits": {
+      "8402": {
+        "bundle": "defaultpackage_assets_prefabs_ui_portrait.bundle",
+        "bundle_hash": "10bdaac87c61175a7e21fdbe682a8bd9",
+        "path_id": "-535029621041193221",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/10bdaac87c61175a7e21fdbe682a8bd9.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 88041,
+        "bundle_sha256": "a57a37611b6d17e2909ffd0a518818642985a148750492a41d180a6ec301ce71",
+        "object": "Assets/Prefabs/UI/Portrait/Npc_Portrait_8402.prefab",
+        "raw_sha256": "b492c360b507f2cdc17cf6b31f22b88c536f22cc430d83c6ef761442e487a160",
+        "portraitFaceComponent": {
+          "bundle": "defaultpackage_assets_prefabs_ui_portrait.bundle",
+          "bundle_hash": "10bdaac87c61175a7e21fdbe682a8bd9",
+          "path_id": "-5201593850142318853",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/10bdaac87c61175a7e21fdbe682a8bd9.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 88041,
+          "bundle_sha256": "a57a37611b6d17e2909ffd0a518818642985a148750492a41d180a6ec301ce71",
+          "raw_sha256": "9e43f33aec73396f31889f17f30281ae574ac0bc47cd3776ce71c0f9bc5cae53"
+        },
+        "sprites": {
+          "npc_portrait_8402_adorkable": {
+            "assetGuid": "3221ea4e9e4bc2b4981d41ec08d3b322",
+            "source": {
+              "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+              "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+              "path_id": "-42972155266432433",
+              "origin": "apk_zip",
+              "manifest": "911_156995",
+              "apk_manifest": "895_156822",
+              "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+              "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+              "raw_size": 459491,
+              "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+            },
+            "raw_sha256": "429c6cce8440c496a1bfca89b5d2bf8d8bbc2005f0f24fa61fcf19fb0783fd8b",
+            "pixels_sha256": "4ecea9dbd462a6add49be6ec4ef2d674a35026bb6a2afc7bc64354afa67348df"
+          },
+          "npc_portrait_8402_angry": {
+            "assetGuid": "40079c749a29e514e8e415ac7979b8f3",
+            "source": {
+              "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+              "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+              "path_id": "4406614133042063988",
+              "origin": "apk_zip",
+              "manifest": "911_156995",
+              "apk_manifest": "895_156822",
+              "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+              "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+              "raw_size": 459491,
+              "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+            },
+            "raw_sha256": "9c2c512464889c3964cbed3b6ac4dda2fd35df72cde6dc0b26f701a98a644cce",
+            "pixels_sha256": "38c516b0f0429f68a10c57cb5ae10bee4c8afa0f1f94b19147a7b80cadb47032"
+          },
+          "npc_portrait_8402_doubt": {
+            "assetGuid": "fcaa33f62991a7d44bab2e6283e3f8eb",
+            "source": {
+              "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+              "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+              "path_id": "-8225494583159030708",
+              "origin": "apk_zip",
+              "manifest": "911_156995",
+              "apk_manifest": "895_156822",
+              "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+              "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+              "raw_size": 459491,
+              "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+            },
+            "raw_sha256": "6bbc0312e4462d312857d3b88f49e907187cbe1bbdce193e3cee4c9370d7ddc7",
+            "pixels_sha256": "bab84ee6b81493a403780bcf2a7386060a7cd9b1fbba83e82807431027298cca"
+          },
+          "npc_portrait_8402_doubt_right": {
+            "assetGuid": "8094867e702dee941876e933214d4dd1",
+            "source": {
+              "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+              "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+              "path_id": "-733436685137655466",
+              "origin": "apk_zip",
+              "manifest": "911_156995",
+              "apk_manifest": "895_156822",
+              "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+              "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+              "raw_size": 459491,
+              "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+            },
+            "raw_sha256": "1a660988047b833b6b5fc7cdc95b322c2585851fa5001ce24881ab69ae22fed2",
+            "pixels_sha256": "cd599c34c4bc3ac76cf1e9fffd79b28e994c3a3c60190fecb1db64d0873443af"
+          },
+          "npc_portrait_8402_expectation": {
+            "assetGuid": "59e5ba22be779c64aaf64e58b58cf12b",
+            "source": {
+              "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+              "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+              "path_id": "3380033980498088057",
+              "origin": "apk_zip",
+              "manifest": "911_156995",
+              "apk_manifest": "895_156822",
+              "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+              "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+              "raw_size": 459491,
+              "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+            },
+            "raw_sha256": "818b92ab6ead54f8a1c3d347135f69ac30799105bd9e1fbfc4642093e3d229a6",
+            "pixels_sha256": "a3f630f3619be8969ab0b78f49d78095628ecd1203b8685a160adf8e401fdc7a"
+          },
+          "npc_portrait_8402_happy": {
+            "assetGuid": "3c2762da9a674cf40bc2aa2fffa4731f",
+            "source": {
+              "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+              "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+              "path_id": "6400393731692857063",
+              "origin": "apk_zip",
+              "manifest": "911_156995",
+              "apk_manifest": "895_156822",
+              "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+              "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+              "raw_size": 459491,
+              "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+            },
+            "raw_sha256": "1fcf9b98e45040b652198781dc9cfe3a1f6ae18065fdcce831280b63bedae215",
+            "pixels_sha256": "ee220de4c14a102ca405ee61b83e71fb53853cbe955d5f9463479141959e554a"
+          },
+          "npc_portrait_8402_pout": {
+            "assetGuid": "841c04e5867ccd746ba8ac7fab7edfe5",
+            "source": {
+              "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+              "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+              "path_id": "-3929171993102993625",
+              "origin": "apk_zip",
+              "manifest": "911_156995",
+              "apk_manifest": "895_156822",
+              "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+              "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+              "raw_size": 459491,
+              "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+            },
+            "raw_sha256": "a3ea81dcef126d27d0c85e04af6c07114f10bd2afc1a90b178c4395160166702",
+            "pixels_sha256": "ffd311ab85dfb33dc4c36a7dfc1b3a8d39825fd219cabce860f6a95ffd46e9ad"
+          },
+          "npc_portrait_8402_shock": {
+            "assetGuid": "8d431c0a91974c74eaccfbe73387d670",
+            "source": {
+              "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+              "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+              "path_id": "-4583980081589806808",
+              "origin": "apk_zip",
+              "manifest": "911_156995",
+              "apk_manifest": "895_156822",
+              "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+              "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+              "raw_size": 459491,
+              "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+            },
+            "raw_sha256": "9abc59985f6cfc762b652f4d4cd32eeb5675eaf9c47943b052ee86ad075b8a7a",
+            "pixels_sha256": "5f1bbf4fc296b971687a6e2dbc33820ecb577df7414d1da488ddc5223902ec3f"
+          },
+          "npc_portrait_8402_worry": {
+            "assetGuid": "03e554caf952d1b4b928b4c20b6aa357",
+            "source": {
+              "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+              "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+              "path_id": "-6673489638584171107",
+              "origin": "apk_zip",
+              "manifest": "911_156995",
+              "apk_manifest": "895_156822",
+              "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+              "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+              "raw_size": 459491,
+              "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+            },
+            "raw_sha256": "6187293b54b6b8053bf9a1a1563dc46ed1ab71ce544a25482d61e96f5a4564f3",
+            "pixels_sha256": "4ba014b61454848f048c65c045189eaf9ad90259ee4c0bd7e077a7d3a71a6b63"
+          },
+          "npc_portrait_8402": {
+            "assetGuid": "89baf3990fdb9bf44bac21ecb8f28350",
+            "source": {
+              "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+              "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+              "path_id": "451743026840601863",
+              "origin": "apk_zip",
+              "manifest": "911_156995",
+              "apk_manifest": "895_156822",
+              "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+              "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+              "raw_size": 459491,
+              "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+            },
+            "raw_sha256": "21add7314f365249084c333776de1fdbbdf5f3dcd35673cc72ceabca741bded4",
+            "pixels_sha256": "d99a2036d79889859cd55cd431c35b509cd6674448b773fdbd1e972913fbd159"
+          }
+        }
+      },
+      "8404": {
+        "bundle": "defaultpackage_assets_prefabs_ui_portrait.bundle",
+        "bundle_hash": "10bdaac87c61175a7e21fdbe682a8bd9",
+        "path_id": "-3693178658763699790",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/10bdaac87c61175a7e21fdbe682a8bd9.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 88041,
+        "bundle_sha256": "a57a37611b6d17e2909ffd0a518818642985a148750492a41d180a6ec301ce71",
+        "object": "Assets/Prefabs/UI/Portrait/Npc_Portrait_8404.prefab",
+        "raw_sha256": "16d565ed0e23c6c3d66fb20fad38e7d32fd2bbf801443ae07a30f2c439ae7463",
+        "portraitFaceComponent": {
+          "bundle": "defaultpackage_assets_prefabs_ui_portrait.bundle",
+          "bundle_hash": "10bdaac87c61175a7e21fdbe682a8bd9",
+          "path_id": "6682649456826583474",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/10bdaac87c61175a7e21fdbe682a8bd9.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 88041,
+          "bundle_sha256": "a57a37611b6d17e2909ffd0a518818642985a148750492a41d180a6ec301ce71",
+          "raw_sha256": "55eebe95806d534e0019000cd210b6f940b1104f96a1f0b3916bc29f0dc30944"
+        },
+        "sprites": {
+          "npc_portrait_8404": {
+            "assetGuid": "4deff0ebd0638c64287ee74eb2a86481",
+            "source": {
+              "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8404.bundle",
+              "bundle_hash": "08552bd7e4cb68c13175711c1b06628d",
+              "path_id": "-1330202522514682993",
+              "origin": "apk_zip",
+              "manifest": "911_156995",
+              "apk_manifest": "895_156822",
+              "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+              "apk_entry": "assets/yoo/DefaultPackage/08552bd7e4cb68c13175711c1b06628d.bundle",
+              "raw_size": 522284,
+              "raw_sha256": "088a69de0a74fffa8ae2df27a5d88ede9ffb735426403cc821731ff40f9902e1"
+            },
+            "raw_sha256": "4101711429cd63f1dbde8597f9477146ede3675ab1a4d1142d7370266042613c",
+            "pixels_sha256": "09a5bb101d3d6d2708a45e11409e19c5b9c0f837f46688c024c980f1b1e1378a"
+          }
+        }
+      },
+      "8417": {
+        "bundle": "defaultpackage_assets_prefabs_ui_portrait.bundle",
+        "bundle_hash": "10bdaac87c61175a7e21fdbe682a8bd9",
+        "path_id": "312737691254346106",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/10bdaac87c61175a7e21fdbe682a8bd9.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 88041,
+        "bundle_sha256": "a57a37611b6d17e2909ffd0a518818642985a148750492a41d180a6ec301ce71",
+        "object": "Assets/Prefabs/UI/Portrait/Npc_Portrait_8417.prefab",
+        "raw_sha256": "b3d428852bcfc2e41f93c4e585ae1c0e134cca796253d59c17de1974a2556fea",
+        "portraitFaceComponent": {
+          "bundle": "defaultpackage_assets_prefabs_ui_portrait.bundle",
+          "bundle_hash": "10bdaac87c61175a7e21fdbe682a8bd9",
+          "path_id": "5683911993999970682",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/10bdaac87c61175a7e21fdbe682a8bd9.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 88041,
+          "bundle_sha256": "a57a37611b6d17e2909ffd0a518818642985a148750492a41d180a6ec301ce71",
+          "raw_sha256": "099a9dd80f5ba9806d7f9c2a72f60baa0a6c2302fe12696cd5d42f9129684cff"
+        },
+        "sprites": {
+          "npc_portrait_8417_cry": {
+            "assetGuid": "31be08bfbaf023046a40e5caa41938a4",
+            "source": {
+              "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8417.bundle",
+              "bundle_hash": "1c3318b72d155695e39fc38bb920a34e",
+              "path_id": "4300801470182420267",
+              "origin": "apk_zip",
+              "manifest": "911_156995",
+              "apk_manifest": "895_156822",
+              "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+              "apk_entry": "assets/yoo/DefaultPackage/1c3318b72d155695e39fc38bb920a34e.bundle",
+              "raw_size": 88782,
+              "raw_sha256": "da89cee2f96a8ef0dc62817ceb7391f1a63bc7a4257f2168aa5637e28865f01a"
+            },
+            "raw_sha256": "3cd1a6365dd0258ed6d2b597c6a0db4efd7b75e9069e4b54e3f5d8a5cd3bdec6",
+            "pixels_sha256": "e5a72c2510a1f35833f1627008d24b88cd515c39cc2ca2b345350b817df3a2b7"
+          },
+          "npc_portrait_8417": {
+            "assetGuid": "e6c72f3fc51e76742b378e67acb2a797",
+            "source": {
+              "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8417.bundle",
+              "bundle_hash": "1c3318b72d155695e39fc38bb920a34e",
+              "path_id": "-2443697559055282748",
+              "origin": "apk_zip",
+              "manifest": "911_156995",
+              "apk_manifest": "895_156822",
+              "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+              "apk_entry": "assets/yoo/DefaultPackage/1c3318b72d155695e39fc38bb920a34e.bundle",
+              "raw_size": 88782,
+              "raw_sha256": "da89cee2f96a8ef0dc62817ceb7391f1a63bc7a4257f2168aa5637e28865f01a"
+            },
+            "raw_sha256": "55debe57a0abbb060ca57461c2f698dab5a06c1138b7fd543dac2cd995cd4374",
+            "pixels_sha256": "f9d9a83e6d09068a507a64fad7da27a599421fb836a49e05b8caa28022cd7c30"
+          }
+        }
+      }
+    },
+    "sprites": {
+      "npc_portrait_8402": {
+        "assetGuid": "89baf3990fdb9bf44bac21ecb8f28350",
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+          "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+          "path_id": "451743026840601863",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+          "raw_size": 459491,
+          "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+        },
+        "raw_sha256": "21add7314f365249084c333776de1fdbbdf5f3dcd35673cc72ceabca741bded4",
+        "pixels_sha256": "d99a2036d79889859cd55cd431c35b509cd6674448b773fdbd1e972913fbd159"
+      },
+      "npc_portrait_8402_adorkable": {
+        "assetGuid": "3221ea4e9e4bc2b4981d41ec08d3b322",
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+          "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+          "path_id": "-42972155266432433",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+          "raw_size": 459491,
+          "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+        },
+        "raw_sha256": "429c6cce8440c496a1bfca89b5d2bf8d8bbc2005f0f24fa61fcf19fb0783fd8b",
+        "pixels_sha256": "4ecea9dbd462a6add49be6ec4ef2d674a35026bb6a2afc7bc64354afa67348df"
+      },
+      "npc_portrait_8402_angry": {
+        "assetGuid": "40079c749a29e514e8e415ac7979b8f3",
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+          "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+          "path_id": "4406614133042063988",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+          "raw_size": 459491,
+          "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+        },
+        "raw_sha256": "9c2c512464889c3964cbed3b6ac4dda2fd35df72cde6dc0b26f701a98a644cce",
+        "pixels_sha256": "38c516b0f0429f68a10c57cb5ae10bee4c8afa0f1f94b19147a7b80cadb47032"
+      },
+      "npc_portrait_8402_doubt": {
+        "assetGuid": "fcaa33f62991a7d44bab2e6283e3f8eb",
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+          "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+          "path_id": "-8225494583159030708",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+          "raw_size": 459491,
+          "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+        },
+        "raw_sha256": "6bbc0312e4462d312857d3b88f49e907187cbe1bbdce193e3cee4c9370d7ddc7",
+        "pixels_sha256": "bab84ee6b81493a403780bcf2a7386060a7cd9b1fbba83e82807431027298cca"
+      },
+      "npc_portrait_8402_doubt_right": {
+        "assetGuid": "8094867e702dee941876e933214d4dd1",
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+          "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+          "path_id": "-733436685137655466",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+          "raw_size": 459491,
+          "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+        },
+        "raw_sha256": "1a660988047b833b6b5fc7cdc95b322c2585851fa5001ce24881ab69ae22fed2",
+        "pixels_sha256": "cd599c34c4bc3ac76cf1e9fffd79b28e994c3a3c60190fecb1db64d0873443af"
+      },
+      "npc_portrait_8402_expectation": {
+        "assetGuid": "59e5ba22be779c64aaf64e58b58cf12b",
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+          "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+          "path_id": "3380033980498088057",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+          "raw_size": 459491,
+          "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+        },
+        "raw_sha256": "818b92ab6ead54f8a1c3d347135f69ac30799105bd9e1fbfc4642093e3d229a6",
+        "pixels_sha256": "a3f630f3619be8969ab0b78f49d78095628ecd1203b8685a160adf8e401fdc7a"
+      },
+      "npc_portrait_8402_happy": {
+        "assetGuid": "3c2762da9a674cf40bc2aa2fffa4731f",
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+          "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+          "path_id": "6400393731692857063",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+          "raw_size": 459491,
+          "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+        },
+        "raw_sha256": "1fcf9b98e45040b652198781dc9cfe3a1f6ae18065fdcce831280b63bedae215",
+        "pixels_sha256": "ee220de4c14a102ca405ee61b83e71fb53853cbe955d5f9463479141959e554a"
+      },
+      "npc_portrait_8402_pout": {
+        "assetGuid": "841c04e5867ccd746ba8ac7fab7edfe5",
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+          "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+          "path_id": "-3929171993102993625",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+          "raw_size": 459491,
+          "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+        },
+        "raw_sha256": "a3ea81dcef126d27d0c85e04af6c07114f10bd2afc1a90b178c4395160166702",
+        "pixels_sha256": "ffd311ab85dfb33dc4c36a7dfc1b3a8d39825fd219cabce860f6a95ffd46e9ad"
+      },
+      "npc_portrait_8402_shock": {
+        "assetGuid": "8d431c0a91974c74eaccfbe73387d670",
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+          "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+          "path_id": "-4583980081589806808",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+          "raw_size": 459491,
+          "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+        },
+        "raw_sha256": "9abc59985f6cfc762b652f4d4cd32eeb5675eaf9c47943b052ee86ad075b8a7a",
+        "pixels_sha256": "5f1bbf4fc296b971687a6e2dbc33820ecb577df7414d1da488ddc5223902ec3f"
+      },
+      "npc_portrait_8402_worry": {
+        "assetGuid": "03e554caf952d1b4b928b4c20b6aa357",
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8402.bundle",
+          "bundle_hash": "419c27710250c16dbb9f34e03b0e24f6",
+          "path_id": "-6673489638584171107",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/419c27710250c16dbb9f34e03b0e24f6.bundle",
+          "raw_size": 459491,
+          "raw_sha256": "205ce787f6dbc4672768cfd3ee6a3023c03c99d067604ab06e0cc1d65f8e8205"
+        },
+        "raw_sha256": "6187293b54b6b8053bf9a1a1563dc46ed1ab71ce544a25482d61e96f5a4564f3",
+        "pixels_sha256": "4ba014b61454848f048c65c045189eaf9ad90259ee4c0bd7e077a7d3a71a6b63"
+      },
+      "npc_portrait_8404": {
+        "assetGuid": "4deff0ebd0638c64287ee74eb2a86481",
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8404.bundle",
+          "bundle_hash": "08552bd7e4cb68c13175711c1b06628d",
+          "path_id": "-1330202522514682993",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/08552bd7e4cb68c13175711c1b06628d.bundle",
+          "raw_size": 522284,
+          "raw_sha256": "088a69de0a74fffa8ae2df27a5d88ede9ffb735426403cc821731ff40f9902e1"
+        },
+        "raw_sha256": "4101711429cd63f1dbde8597f9477146ede3675ab1a4d1142d7370266042613c",
+        "pixels_sha256": "09a5bb101d3d6d2708a45e11409e19c5b9c0f837f46688c024c980f1b1e1378a"
+      },
+      "npc_portrait_8417": {
+        "assetGuid": "e6c72f3fc51e76742b378e67acb2a797",
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8417.bundle",
+          "bundle_hash": "1c3318b72d155695e39fc38bb920a34e",
+          "path_id": "-2443697559055282748",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/1c3318b72d155695e39fc38bb920a34e.bundle",
+          "raw_size": 88782,
+          "raw_sha256": "da89cee2f96a8ef0dc62817ceb7391f1a63bc7a4257f2168aa5637e28865f01a"
+        },
+        "raw_sha256": "55debe57a0abbb060ca57461c2f698dab5a06c1138b7fd543dac2cd995cd4374",
+        "pixels_sha256": "f9d9a83e6d09068a507a64fad7da27a599421fb836a49e05b8caa28022cd7c30"
+      },
+      "npc_portrait_8417_cry": {
+        "assetGuid": "31be08bfbaf023046a40e5caa41938a4",
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_npc_npc_individual_8417.bundle",
+          "bundle_hash": "1c3318b72d155695e39fc38bb920a34e",
+          "path_id": "4300801470182420267",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/1c3318b72d155695e39fc38bb920a34e.bundle",
+          "raw_size": 88782,
+          "raw_sha256": "da89cee2f96a8ef0dc62817ceb7391f1a63bc7a4257f2168aa5637e28865f01a"
+        },
+        "raw_sha256": "3cd1a6365dd0258ed6d2b597c6a0db4efd7b75e9069e4b54e3f5d8a5cd3bdec6",
+        "pixels_sha256": "e5a72c2510a1f35833f1627008d24b88cd515c39cc2ca2b345350b817df3a2b7"
+      }
+    }
+  },
+  "operation": "Current Map10 graph, dialogue, role, option and reward projection; complete selected current portrait layouts and sprites. Original native Wwise catalog supplies all referenced voices. Other auxiliary fields retain their independent historical provenance."
+}

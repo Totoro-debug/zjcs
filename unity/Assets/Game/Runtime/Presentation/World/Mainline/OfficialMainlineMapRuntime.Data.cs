@@ -90,7 +90,7 @@ namespace Zjcs.Presentation.World
                     || storyDataValue.witchInfos == null || storyDataValue.witchInfos.Length != 14)))
                 throw new InvalidDataException("Official Map" + mapClassId + " runtime data does not match the pinned source.");
 
-            if (mapClassId == 10) OfficialIslandStoryCatalog.ApplyCurrentStories(storyDataValue);
+            // Map10 graph records are loaded directly from the selected current catalog.
 
             foreach (Map10RuntimeStage value in battles.stages) stages.Add(value.Id, value);
             if (mapClassId == 10)
@@ -273,10 +273,12 @@ namespace Zjcs.Presentation.World
             {
                 string[] requiredStories =
                 {
-                    "FirstEnterMap", "FirstBattle", "FirstMeetChaos", "SavingChick",
-                    "ChickYell", "ChickYell2", "ChickChat", "FangjianbeiActive", "UnlockFangBei"
+                    "FirstBattle", "FirstMeetChaos", "SavingChick", "ChickYell",
+                    "ChickYell2", "ChickChat", "ChickChat2", "FangjianbeiActive",
+                    "UnlockFangBei", "UnlockMonument", "EntityVineLock"
                 };
-                if (stories.Count != requiredStories.Length || requiredStories.Any(name => !stories.ContainsKey(name)))
+                if (stories.Count != expectedStories || requiredStories.Any(name => !stories.ContainsKey(name))
+                    || fixedRewards.Count != 6)
                     throw new InvalidDataException("Official Map10 story payload is incomplete.");
             }
             else if (mapClassId == 11 && (stories.Count != expectedStories || !stories.ContainsKey("FirstMeetSenSen")

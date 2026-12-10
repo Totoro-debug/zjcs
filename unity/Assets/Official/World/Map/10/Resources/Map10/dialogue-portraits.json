@@ -13,178 +13,239 @@
       "uri": "UI/Dialogue/Iconarrow_1"
     }
   ],
-  "manifest": "854_156383",
+  "manifest": "911_156995",
   "mapClassId": 10,
   "portraits": [
     {
+      "portraitPath": "UI/Portrait/Npc_Portrait_8402",
+      "needFlipOnRight": true,
+      "main": {
+        "resource": "Map10/Dialogue/npc_portrait_8402",
+        "nodeName": "Main",
+        "position": [
+          0.0,
+          -3.5999999046325684
+        ],
+        "nativeSize": [
+          608,
+          724
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
       "face": {
+        "nodeName": "Face",
+        "position": [
+          -30.5,
+          175.8000030517578
+        ],
+        "nativeSize": [
+          372.0,
+          416.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
         "commonOffset": [
           -15.899999618530273,
           164.5
         ],
         "expressions": [
           {
-            "nativeSize": [
-              160,
-              144
+            "type": "adorkable",
+            "resource": "Map10/Dialogue/npc_portrait_8402_adorkable",
+            "position": [
+              -15.899999618530273,
+              164.5
             ],
+            "nativeSize": [
+              148,
+              124
+            ]
+          },
+          {
+            "type": "angry",
+            "resource": "Map10/Dialogue/npc_portrait_8402_angry",
             "position": [
               -21.100000381469727,
               174.39999389648438
             ],
-            "resource": "Map10/Dialogue/npc_portrait_8402_angry",
-            "type": "angry"
+            "nativeSize": [
+              160,
+              144
+            ]
           },
           {
-            "nativeSize": [
-              148,
-              124
+            "type": "doubt",
+            "resource": "Map10/Dialogue/npc_portrait_8402_doubt",
+            "rightResource": "Map10/Dialogue/npc_portrait_8402_doubt_right",
+            "position": [
+              -42.900001525878906,
+              178.5
             ],
+            "nativeSize": [
+              204,
+              152
+            ]
+          },
+          {
+            "type": "expectation",
+            "resource": "Map10/Dialogue/npc_portrait_8402_expectation",
             "position": [
               -15.899999618530273,
               164.5
             ],
+            "nativeSize": [
+              148,
+              124
+            ]
+          },
+          {
+            "type": "happy",
             "resource": "Map10/Dialogue/npc_portrait_8402_happy",
-            "type": "happy"
-          },
-          {
-            "nativeSize": [
-              148,
-              124
-            ],
             "position": [
               -15.899999618530273,
               164.5
             ],
+            "nativeSize": [
+              148,
+              124
+            ]
+          },
+          {
+            "type": "pout",
+            "resource": "Map10/Dialogue/npc_portrait_8402_pout",
+            "position": [
+              -15.899999618530273,
+              164.5
+            ],
+            "nativeSize": [
+              148,
+              124
+            ]
+          },
+          {
+            "type": "shock",
             "resource": "Map10/Dialogue/npc_portrait_8402_shock",
-            "type": "shock"
+            "position": [
+              -15.899999618530273,
+              164.5
+            ],
+            "nativeSize": [
+              148,
+              124
+            ]
+          },
+          {
+            "type": "worry",
+            "resource": "Map10/Dialogue/npc_portrait_8402_worry",
+            "position": [
+              -15.899999618530273,
+              164.5
+            ],
+            "nativeSize": [
+              148,
+              124
+            ]
           }
-        ],
-        "nativeSize": [
-          372.0,
-          416.0
-        ],
-        "nodeName": "Face",
-        "pivot": [
-          0.5,
-          0.5
-        ],
-        "position": [
-          -30.5,
-          175.8000030517578
         ]
-      },
-      "main": {
-        "nativeSize": [
-          608,
-          724
-        ],
-        "nodeName": "Main",
-        "pivot": [
-          0.5,
-          0.5
-        ],
-        "position": [
-          0.0,
-          -3.5999999046325684
-        ],
-        "resource": "Map10/Dialogue/npc_portrait_8402"
-      },
-      "needFlipOnRight": true,
-      "portraitPath": "UI/Portrait/Npc_Portrait_8402"
+      }
     },
     {
-      "face": {
-        "commonOffset": [
-          -50.599998474121094,
-          220.8000030517578
-        ],
-        "expressions": [],
-        "nativeSize": [
-          308.0,
-          268.0
-        ],
-        "nodeName": "Face",
-        "pivot": [
-          0.5,
-          0.5
-        ],
-        "position": [
-          -84.80000305175781,
-          220.8000030517578
-        ]
-      },
+      "portraitPath": "UI/Portrait/Npc_Portrait_8404",
+      "needFlipOnRight": true,
       "main": {
-        "nativeSize": [
-          620,
-          752
-        ],
+        "resource": "Map10/Dialogue/npc_portrait_8404",
         "nodeName": "Main",
-        "pivot": [
-          0.5,
-          0.5
-        ],
         "position": [
           71.30000305175781,
           9.699999809265137
         ],
-        "resource": "Map10/Dialogue/npc_portrait_8404"
+        "nativeSize": [
+          620,
+          752
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ]
       },
-      "needFlipOnRight": true,
-      "portraitPath": "UI/Portrait/Npc_Portrait_8404"
+      "face": {
+        "nodeName": "Face",
+        "position": [
+          -84.80000305175781,
+          220.8000030517578
+        ],
+        "nativeSize": [
+          308.0,
+          268.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "commonOffset": [
+          -50.599998474121094,
+          220.8000030517578
+        ],
+        "expressions": []
+      }
     },
     {
+      "portraitPath": "UI/Portrait/Npc_Portrait_8417",
+      "needFlipOnRight": true,
+      "main": {
+        "resource": "Map10/Dialogue/npc_portrait_8417",
+        "nodeName": "Main",
+        "position": [
+          -9.899999618530273,
+          -31.700000762939453
+        ],
+        "nativeSize": [
+          684,
+          524
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
       "face": {
+        "nodeName": "Brow",
+        "position": [
+          -41.79999923706055,
+          114.0999984741211
+        ],
+        "nativeSize": [
+          368.0,
+          228.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
         "commonOffset": [
           -41.79999923706055,
           114.0999984741211
         ],
         "expressions": [
           {
-            "nativeSize": [
-              368,
-              228
-            ],
+            "type": "cry",
+            "resource": "Map10/Dialogue/npc_portrait_8417_cry",
             "position": [
               -41.79999923706055,
               114.0999984741211
             ],
-            "resource": "Map10/Dialogue/npc_portrait_8417_cry",
-            "type": "cry"
+            "nativeSize": [
+              368,
+              228
+            ]
           }
-        ],
-        "nativeSize": [
-          368.0,
-          228.0
-        ],
-        "nodeName": "Brow",
-        "pivot": [
-          0.5,
-          0.5
-        ],
-        "position": [
-          -41.79999923706055,
-          114.0999984741211
         ]
-      },
-      "main": {
-        "nativeSize": [
-          684,
-          524
-        ],
-        "nodeName": "Main",
-        "pivot": [
-          0.5,
-          0.5
-        ],
-        "position": [
-          -9.899999618530273,
-          -31.700000762939453
-        ],
-        "resource": "Map10/Dialogue/npc_portrait_8417"
-      },
-      "needFlipOnRight": true,
-      "portraitPath": "UI/Portrait/Npc_Portrait_8417"
+      }
     }
   ],
   "sourceSha256": "84b92c87a8cde16a1f1cb377ca8c03629ed2e4f522af04637d5db2e260f90aec",

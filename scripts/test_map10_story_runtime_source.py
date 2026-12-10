@@ -1,4 +1,5 @@
 """Compare island runtime graphs and dialogue with the independently recovered source."""
+import hashlib
 import json
 from pathlib import Path
 import unittest
@@ -51,6 +52,15 @@ class Map10RuntimeSourceTests(unittest.TestCase):
                 self.assertEqual(story['order'], row['Order'])
                 self.assertEqual(story['maxCount'], row['MaxCount'])
                 self.assertEqual(story['autoRunOnMeetCondition'], bool(row['AutoRunOnMeetCondition']))
+
+    def test_current_catalog_receipt(self):
+        receipt = json.loads((ROOT / 'assets/reference/official-map/current-map10-story-catalog-source-manifest.json').read_bytes())
+        self.assertEqual(receipt['manifest'], '911_156995')
+        for path, digest in {**receipt['inputs'], **receipt['outputs']}.items():
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+        self.assertEqual(self.runtime['sourceSha256'], hashlib.sha256(
+            (ROOT / 'unity/Assets/Official/World/Map/10/Source/island-stories.json').read_bytes()).hexdigest())
 
     def test_dialogue_speakers_order_text_and_voice(self):
         source_rows = {(r['StoryName'], r['Id'], r['Order']): r for r in self.source['dialogues']}
