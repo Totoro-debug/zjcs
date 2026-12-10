@@ -190,3 +190,5 @@
 已有特效的动画和控制器按[当前实际引用](../../assets/reference/battle-animation/current-first-promotion-typed-assets-source-manifest.json)绑定，沿状态机找到实际动画；导出时重名文件编号变化不改变项目原有资源路径。
 
 既有怪物外观目录按[当前外观选择来源](../../assets/reference/battle-animation/current-monster-appearance-catalog-source-manifest.json)对应当前原生预制体的渲染节点、材质属性节点、启用状态、骨骼及图集；保留低清默认值与直接网格复制分支。贴图目录、加载器、外观管理器及材质须具备完整当前输出凭据，材质对应实际原生对象；不扩展怪物范围，内容和格式一致时保留既有目录。
+
+既有技能内嵌 3205 Mecanim 资料按[当前资源目录来源](../../assets/reference/battle-animation/current-embedded-mecanim-catalogs-source-manifest.json)核对原生启用层级、所选节点、渲染器、骨骼、动画器与完整控制器图，材质参数及实际贴图／着色器引用沿当前来源对应。低清加载器和材质使用同一占位对象，动态贴图路径沿当前完整输出凭据核对；资料中的读取兼容标签与历史预制体凭据保留，实际当前来源单独维护，不扩展未使用内容。

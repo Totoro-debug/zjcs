@@ -1,0 +1,1636 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/current-weapon-resource-catalogs-source-manifest.json": "59948e263e81b38320cdece31a79855f7c3904e0300b268b87ce3193c1fb9a23",
+    "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json": "b9a9c4adbc341159fbdd1ffc0decbab25b257fe2e100c21dcfdad5b81e1409d1",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "assets/reference/battle-animation/embedded-mecanim-source-manifest.json": "f25c91857bc4d8b0f92e4313287795adc58bbb107776183132772be7a5db4969",
+    "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/inventory.json": "17e27af1a10f48d25ad950a93eea62192a47b816158b1f8e38f085939d75ea22",
+    "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/inventory.json.meta": "4c206210b9ec2883db5f4ff7a267b269f9a32011cdf48d0f452ffc49c6986b57",
+    "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/atlas.asset": "51aadd3252388e69d2b7ee30d90176cdd006433946f2a280f0c3bf3928aaadcf",
+    "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/atlas.asset.meta": "5dc684204f6dbe223fe43090aeedef6a381bf1913b1a6ca2fc24efa437bd4d54",
+    "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/monster_3205_TextureLoader_Low.asset": "0d7974fbb0a21c750bfc92321adc33e9c2fb1ae1349c6caef615e02949a88172",
+    "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/monster_3205_TextureLoader_Low.asset.meta": "faca2968a70d63994fa04b9c00fffb29cba290c60fd0b07362f84fcfa15861d5",
+    "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/native-assets.asset": "e5cf90dab16bb04cbbb16e05d9dff5ec9e951e97dbf890c8b1a99981a2ba9439",
+    "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/native-assets.asset.meta": "112b642fd712337a10ec6b7c4f10f4100b6df63c26ba582d1545aff1457501c1",
+    "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/texture-resources.asset": "2d7953781e3178a76c6b1e0d840486a64db393bd3b52897860e14821aa80f0d2",
+    "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/texture-resources.asset.meta": "b147eddd4a505f3474ad9c69061035bdf49ee837be27b6414599d59f491d3332",
+    "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/Resources/Combat/EmbeddedMonsterMecanim/catalog.asset": "e7b7a92a198dd818c0d792c1b505e8a2cbcd6f9658963a43f68d0a2f3ae016be",
+    "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/Resources/Combat/EmbeddedMonsterMecanim/catalog.asset.meta": "214eacb7da888f58cd1972a4198cda9de365bda8ebebf5e4537a114283dabc96",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/BattleNativeMonsterAssets.cs": "0f41a68ec7c1e7e32cad1c4bb45fd7d5008a567572d1b9b95a47fc510ff3971b",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/BattleNativeMonsterAssets.cs.meta": "428b4e8f027fbb979884fbb84e42416dfdb1f7d2e3425f378c34c41c1434192b",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeTextureAtlas.cs": "b92563747f495c6728243cb9df1f4fb2dac86e59df0105a2e415b553a214e1fc",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeTextureAtlas.cs.meta": "440b7f8a904d8416b059b360b266a077f8cc4b4c5296b5b00bee6fdab9dffee8",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/YooAssetTextureLoader.cs": "0cc74727a5f0b792f2e97c0258c7cc07b74321b9f3ce9b0e0db92407b7cdcb39",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/YooAssetTextureLoader.cs.meta": "6b83b093151ea0f5e27f67781e6707724de5cd3bc81ea7419789f801e309131f",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeWeaponTextureResources.cs": "cda22b769c340f8d55ff5f418fc37ee0a3c41fae6116e50281aa1348b51a2a91",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeWeaponTextureResources.cs.meta": "909c8707b4bc82ed1409e0036ac81432da20ec6e2ebb7e879ab377d6721672c6",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/EmbeddedMonsterMecanimCatalog.cs": "ec14ea85f62ea2b48ed151cbcb1fa33fd6bce20a091c9efa4d991b466bbcd9c6",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/EmbeddedMonsterMecanimCatalog.cs.meta": "8895f51868132e9cf0fc5ae3669ad4e1781aea69bce3c633f565a030c9e1a581",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/57780/playable_16040_SourceToHit.prefab": "da58985919bd17ceb02bf09cdd6cbc56099970d7f96d13a1a39a08d5a3bc8415",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/57780/playable_16040_SourceToHit.prefab.meta": "3622041fca491678083e9f9508220c33feb2d2480b5cd626ba21a95f1e932f17",
+    "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/monster_3205.native.bytes": "25c63019787bf488d699996856aed2df3c7d9a66237a39d030c5b9213c05f6d4",
+    "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/monster_3205.native.bytes.meta": "1c6dc6bcff0a3b44558a5fc69736103af5b8856cdd2226327329b24bfe918687",
+    "assets/reference/battle-animation/current-remaining-monster-packets-source-manifest.json": "935b354fde3e14a380d2237c249676783df00fb0b8db4975374051e419edbd8e",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/monster_3205_Controller.controller": "aae6b345347b887ebc625ce885fb0553f6bd366989fcaa9b22fc45e066397a96",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/monster_3205_Controller.controller.meta": "750bf8164086a4c6ed64107a722104674f2191fdfd50995f14e9a39ddf8d8533",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/stun_01.anim": "0f741347a6fe98b09f0635f3e7d4148dee712db2b516fc5f794df7a7264f46f0",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/stun_01.anim.meta": "b822b7a50054d0eb65fe0e3009d9ffff3c2b917826f574499611dfa039b1c52d",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/run_01.anim": "e96584abff42cad7907e3cccc187f69755f9ce6a1e8b7d7a73cdd4bed1e65e5d",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/run_01.anim.meta": "93238385d096c6ecd3f471da678a0027a043bcb2ba3b4c8255d73404b05568af",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/idle_01.anim": "51d91678aee6edef7eb2d7ac855651ed8106a856ee7812f38a254cd3f166b35f",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/idle_01.anim.meta": "085c694d638a6b55dd7a4f7bd891ad41652320c73b6602d83c53eb9e89a123b3",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/block_01.anim": "29ed1c5d6e39b29c0a728ff35071c5d1e4281f6911a7fb1ba3abbe605610cbca",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/block_01.anim.meta": "bad4ffe8256bd77019ffec4aef8ad51ed4609d40282fd4d312f72f3abd86d18a",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/floating_01.anim": "f811b30b44e2a77f3ecfe5ab9454ddd8d25796f791db15b541ea164b74edccea",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/floating_01.anim.meta": "8a6ddd32537b9ce13b62291bf89d7eb8c329fdbfaf02d14d4d47c52f5e407d6b",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/skill_01.anim": "eabe277f393ce5cdba48b641a0f66d7fdbbccd6fad6de4220b63bab329652dbb",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/skill_01.anim.meta": "b7c810ad5e025996f5492605eea8db21c61afeb15e4586c845be2589d3e0e64a",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/hit_02.anim": "4a555834163b74f414dde7c688f3e093d98394546fb6b0c152911e71c773fb9e",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/hit_02.anim.meta": "25ee578d02daa98e13c9e258c882b436839ada516cb5da14a5c13ccc7816aaf3",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/die_01.anim": "eed28dda08af3e4fa85c991331f83c48d5167124b2ad9124979757060d2bb911",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/die_01.anim.meta": "af48724619a6b7124c890ac868e1c3d62c124d5bb242ad050bf0bb7cb19d026b",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/hit_01.anim": "1f485f3591698ae06e98abe925c16e9da176c37dc9f8844a7a3fcb8bdaf980c9",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/hit_01.anim.meta": "f248f77916ef47b60a34de1d8afa04eef93790cb601a4137da8b9143df6e809a",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/monster_3205.atlas.txt": "55fe0bfca804edc5220db676252f79619cebf3342d4437b09ad97a95adeba168",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/monster_3205.atlas.txt.meta": "276424547e59d400b71a53cab2629571ed69fbaf34e6790d884861310458ee3f",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/monster_3205_Material.mat": "9f2bf50747a88957409b7c795f0ce4502df02bcde3842af49defad4dc1d62308",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/monster_3205_Material.mat.meta": "261b28b341e4b2c4917c0e7d1a13cdcbeca3066a3cf8d20fb5b42bfa437b8582",
+    "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/SkillGraph_Spine-SkeletonEffect-URP-2D.shader": "174f74e47b0cf93909921a9e53c648357df25694dfcc07540489aac11300ceb2",
+    "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/SkillGraph_Spine-SkeletonEffect-URP-2D.shader.meta": "4ba67140eacfb46700e38f2c8525a5f5225b3d22965e12b1308b90b0e49364bd",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Assets/Shaders/b29a473e62738eead13653b36769455d26786718ce89594fb7c40dba0d56a85f.shader": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/monster_3205_placeholder.texture.asset": "f85d0983d8e876a92ef20238a14f3686fb57f458a2e5f77808f77999be08ba0e",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/monster_3205_placeholder.texture.asset.meta": "3a7ef2f8209f26388da7b077511617f8e69794dc55abeabbb26089f664a111b0",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/dc/dcaa6226c19e48016a6d95750cdc96e858a02e9bfbf7f73c4587b46d2f8b17b4.asset": "f85d0983d8e876a92ef20238a14f3686fb57f458a2e5f77808f77999be08ba0e",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Textures/DissolveNoise.texture.asset": "6f1c50f0c6d180660fc146c89c83ad2e973ca24ac5407eaa3fa19ae674ad0a89",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Textures/DissolveNoise.texture.asset.meta": "275c55fee312e3ba3748d4dd6865822d62d2dfb4e54d0694dc79d7688b95aa47",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/39/39a03914fe6cc377abbd527fce2e2a355d1739d1c517342975d6221c8dc4215a.asset": "6f1c50f0c6d180660fc146c89c83ad2e973ca24ac5407eaa3fa19ae674ad0a89",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Textures/IceNoise.texture.asset": "06aa5b0ddb4c4f395773e6638ae52290e48d6b2dd186d5d225949a2771891e2d",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Textures/IceNoise.texture.asset.meta": "c861e699cd6a6728864fca1b04d1586fc0d1cd61ff1c4520773b386b4be8884b",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/b6/b6ac8dfa2df480c893ce8c5a4ec1d189d8c1999f0b6755f880f560a2c80a5aaf.asset": "06aa5b0ddb4c4f395773e6638ae52290e48d6b2dd186d5d225949a2771891e2d",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Textures/IceTexture.texture.asset": "e06a29c253a85538afeef36da5e3f56ce95d49fb2fb53ed69d5d88d9f5ec2027",
+    "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Textures/IceTexture.texture.asset.meta": "ba81fb997cf051be79b1fe1d57266f5e483e3a89c361c6d9bb4d0f5afbbaa504",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/2c/2c4d4a28bfed0a8638edc55b8927157a0e009bd92d8479d4871dcd72ef917674.asset": "e06a29c253a85538afeef36da5e3f56ce95d49fb2fb53ed69d5d88d9f5ec2027",
+    "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/appearance-asset-manager-config.asset": "22730dd754226949a2f5fb28728a74c0a12325aabef4e7e58baada5af2424ea8",
+    "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/appearance-asset-manager-config.asset.meta": "c0fd9ff66a81356d999f8c6564b1e57d49bebe08d8d3334ef90fa6fefa72f912",
+    "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/Resources/Combat/EmbeddedMonsterMecanim/monster_3205-Low.asset": "5decd060379d43fdf957875c05c89f2f891e0301fa7c074a64db790091fe5819",
+    "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/Resources/Combat/EmbeddedMonsterMecanim/monster_3205-Low.asset.meta": "5bc60d35ed7181dc60609dee4effb02012f611fa01e24ba6ca3633d906429358",
+    "assets/reference/current-unanimous-texture-contents-source-manifest.json": "031c6a7eaed2c39c21fc910e9cb5e5e468143fe8f7a0053ce37d6a8bb27b2fe4",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/bind_current_embedded_mecanim_catalogs.py": "cda66ec4ff486d959185411bec3e13bde2fae54be65ff6dc9f37f60d4e80ce73",
+    "scripts/current_installed_output_proofs.py": "5f08e7d0454604775eb193f8818723aacc5373b08559754b611b9e711695de42",
+    "scripts/bind_current_material_fields.py": "38c9f292c20ded14a66a6c6b2212b4fe42957abe98e609b6ba4b693078d99ca0",
+    "scripts/prepare_battle_game_animators.py": "68ffa1f9bfcec17d4293588b66cec1d085edb903f103ad5a3d884e0f3cc16d53",
+    "scripts/prepare_battle_live_monsters.py": "b0c6f2abf099576c5445e0d78dee678826dfe91ef1038d3e9d3add9f4b120b16",
+    "scripts/prepare_partner_native_battle_animators.py": "d10790e5998c8f278b24632ce1b3e7686a4fa4310cab1aaa58e78760172813d0",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/bind_current_existing_font_copies.py": "538c92e791a574b28efa4846f2a8d0c2073943416547ba6d80b096cbb899fd29",
+    "scripts/inventory_resource_source_versions.py": "64ce7cf8ff9700c4421bae653b42ef35a176d311b925ec32f2cc878b3d229918"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/inventory.json",
+      "sha256": "17e27af1a10f48d25ad950a93eea62192a47b816158b1f8e38f085939d75ea22",
+      "previous_sha256": "17e27af1a10f48d25ad950a93eea62192a47b816158b1f8e38f085939d75ea22",
+      "meta_sha256": "4c206210b9ec2883db5f4ff7a267b269f9a32011cdf48d0f452ffc49c6986b57",
+      "historical_receipt": "assets/reference/battle-animation/embedded-mecanim-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/atlas.asset",
+      "sha256": "51aadd3252388e69d2b7ee30d90176cdd006433946f2a280f0c3bf3928aaadcf",
+      "previous_sha256": "51aadd3252388e69d2b7ee30d90176cdd006433946f2a280f0c3bf3928aaadcf",
+      "meta_sha256": "5dc684204f6dbe223fe43090aeedef6a381bf1913b1a6ca2fc24efa437bd4d54",
+      "historical_receipt": "assets/reference/battle-animation/embedded-mecanim-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/monster_3205_TextureLoader_Low.asset",
+      "sha256": "0d7974fbb0a21c750bfc92321adc33e9c2fb1ae1349c6caef615e02949a88172",
+      "previous_sha256": "0d7974fbb0a21c750bfc92321adc33e9c2fb1ae1349c6caef615e02949a88172",
+      "meta_sha256": "faca2968a70d63994fa04b9c00fffb29cba290c60fd0b07362f84fcfa15861d5",
+      "historical_receipt": "assets/reference/battle-animation/embedded-mecanim-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/native-assets.asset",
+      "sha256": "e5cf90dab16bb04cbbb16e05d9dff5ec9e951e97dbf890c8b1a99981a2ba9439",
+      "previous_sha256": "e5cf90dab16bb04cbbb16e05d9dff5ec9e951e97dbf890c8b1a99981a2ba9439",
+      "meta_sha256": "112b642fd712337a10ec6b7c4f10f4100b6df63c26ba582d1545aff1457501c1",
+      "historical_receipt": "assets/reference/battle-animation/embedded-mecanim-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/texture-resources.asset",
+      "sha256": "2d7953781e3178a76c6b1e0d840486a64db393bd3b52897860e14821aa80f0d2",
+      "previous_sha256": "2d7953781e3178a76c6b1e0d840486a64db393bd3b52897860e14821aa80f0d2",
+      "meta_sha256": "b147eddd4a505f3474ad9c69061035bdf49ee837be27b6414599d59f491d3332",
+      "historical_receipt": "assets/reference/battle-animation/embedded-mecanim-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/Resources/Combat/EmbeddedMonsterMecanim/catalog.asset",
+      "sha256": "e7b7a92a198dd818c0d792c1b505e8a2cbcd6f9658963a43f68d0a2f3ae016be",
+      "previous_sha256": "e7b7a92a198dd818c0d792c1b505e8a2cbcd6f9658963a43f68d0a2f3ae016be",
+      "meta_sha256": "214eacb7da888f58cd1972a4198cda9de365bda8ebebf5e4537a114283dabc96",
+      "historical_receipt": "assets/reference/battle-animation/embedded-mecanim-source-manifest.json"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/57780/playable_16040_SourceToHit.prefab",
+      "sha256": "da58985919bd17ceb02bf09cdd6cbc56099970d7f96d13a1a39a08d5a3bc8415",
+      "meta_sha256": "3622041fca491678083e9f9508220c33feb2d2480b5cd626ba21a95f1e932f17",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/56998",
+        "manifest": "911_156995",
+        "sha256": "da58985919bd17ceb02bf09cdd6cbc56099970d7f96d13a1a39a08d5a3bc8415",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "5734327683143305157",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "26768edd244c2247567be4dad8a103e0fe555480f0450648c928248da361f88e"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/monster_3205.native.bytes",
+      "sha256": "25c63019787bf488d699996856aed2df3c7d9a66237a39d030c5b9213c05f6d4",
+      "meta_sha256": "1c6dc6bcff0a3b44558a5fc69736103af5b8856cdd2226327329b24bfe918687",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/current-remaining-monster-packets-source-manifest.json",
+        "pointer": "/outputs/1",
+        "manifest": "911_156995",
+        "sha256": "25c63019787bf488d699996856aed2df3c7d9a66237a39d030c5b9213c05f6d4",
+        "meta_sha256": "1c6dc6bcff0a3b44558a5fc69736103af5b8856cdd2226327329b24bfe918687"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/monster_3205_Controller.controller",
+      "sha256": "aae6b345347b887ebc625ce885fb0553f6bd366989fcaa9b22fc45e066397a96",
+      "meta_sha256": "750bf8164086a4c6ed64107a722104674f2191fdfd50995f14e9a39ddf8d8533",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/698",
+        "manifest": "911_156995",
+        "sha256": "aae6b345347b887ebc625ce885fb0553f6bd366989fcaa9b22fc45e066397a96",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "1267657357278079866",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "3bfabde03bb64a5475b5c45f3c4973ad40a7c47be06af0d26659ee2e0f937b54",
+      "graph": {
+        "parameters": [
+          {
+            "name": "stun",
+            "type": 4
+          },
+          {
+            "name": "die",
+            "type": 4
+          },
+          {
+            "name": "die_trigger",
+            "type": 9
+          },
+          {
+            "name": "damage",
+            "type": 9
+          },
+          {
+            "name": "knock_back",
+            "type": 9
+          },
+          {
+            "name": "skill_01",
+            "type": 9
+          },
+          {
+            "name": "block_01",
+            "type": 9
+          },
+          {
+            "name": "run",
+            "type": 4
+          },
+          {
+            "name": "floating",
+            "type": 9
+          }
+        ],
+        "layers": [
+          {
+            "layer": "Base Layer",
+            "states": [
+              "Idle",
+              "Run",
+              "Knock_Back",
+              "Damage",
+              "Die",
+              "Stun",
+              "Skill_01",
+              "block_01",
+              "Floating"
+            ],
+            "transitions": 15
+          }
+        ]
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/stun_01.anim",
+      "sha256": "0f741347a6fe98b09f0635f3e7d4148dee712db2b516fc5f794df7a7264f46f0",
+      "meta_sha256": "b822b7a50054d0eb65fe0e3009d9ffff3c2b917826f574499611dfa039b1c52d",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/710",
+        "manifest": "911_156995",
+        "sha256": "0f741347a6fe98b09f0635f3e7d4148dee712db2b516fc5f794df7a7264f46f0",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "3437079179851885434",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "f125250380739d0480a6ba7977bbaf9696369771c5a8fa0aa7b5e61a5ddffaed"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/run_01.anim",
+      "sha256": "e96584abff42cad7907e3cccc187f69755f9ce6a1e8b7d7a73cdd4bed1e65e5d",
+      "meta_sha256": "93238385d096c6ecd3f471da678a0027a043bcb2ba3b4c8255d73404b05568af",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/706",
+        "manifest": "911_156995",
+        "sha256": "e96584abff42cad7907e3cccc187f69755f9ce6a1e8b7d7a73cdd4bed1e65e5d",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "-5415048032112710790",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "b766a52ddd769b4d835fee24cbea704be8d9185bc93f9a99a2f5dc05bdbe1c02"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/idle_01.anim",
+      "sha256": "51d91678aee6edef7eb2d7ac855651ed8106a856ee7812f38a254cd3f166b35f",
+      "meta_sha256": "085c694d638a6b55dd7a4f7bd891ad41652320c73b6602d83c53eb9e89a123b3",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/690",
+        "manifest": "911_156995",
+        "sha256": "51d91678aee6edef7eb2d7ac855651ed8106a856ee7812f38a254cd3f166b35f",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "1548848402380909434",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "daa62b525ec08203997962d9326d129d15f58e8421bc0f5ff8bf748dcb4951ae"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/block_01.anim",
+      "sha256": "29ed1c5d6e39b29c0a728ff35071c5d1e4281f6911a7fb1ba3abbe605610cbca",
+      "meta_sha256": "bad4ffe8256bd77019ffec4aef8ad51ed4609d40282fd4d312f72f3abd86d18a",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/680",
+        "manifest": "911_156995",
+        "sha256": "29ed1c5d6e39b29c0a728ff35071c5d1e4281f6911a7fb1ba3abbe605610cbca",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "8036587654954642298",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "0bfd28ffaa82d34a40a9912fbaafde1043c52586ab316d1e1137aa76d5510452"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/floating_01.anim",
+      "sha256": "f811b30b44e2a77f3ecfe5ab9454ddd8d25796f791db15b541ea164b74edccea",
+      "meta_sha256": "8a6ddd32537b9ce13b62291bf89d7eb8c329fdbfaf02d14d4d47c52f5e407d6b",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/684",
+        "manifest": "911_156995",
+        "sha256": "f811b30b44e2a77f3ecfe5ab9454ddd8d25796f791db15b541ea164b74edccea",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "4688468817328565114",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "d5683d22656980bcf2e42c29f7bb36cc5ab4c5c9a0b8131428ff29df34506c9e"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/skill_01.anim",
+      "sha256": "eabe277f393ce5cdba48b641a0f66d7fdbbccd6fad6de4220b63bab329652dbb",
+      "meta_sha256": "b7c810ad5e025996f5492605eea8db21c61afeb15e4586c845be2589d3e0e64a",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/708",
+        "manifest": "911_156995",
+        "sha256": "eabe277f393ce5cdba48b641a0f66d7fdbbccd6fad6de4220b63bab329652dbb",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "-708567015731926150",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "34d6fbc9f66b74a006840043ec831a0afb8fef26b1f7e4d4d4e1eaf18d6119ba"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/hit_02.anim",
+      "sha256": "4a555834163b74f414dde7c688f3e093d98394546fb6b0c152911e71c773fb9e",
+      "meta_sha256": "25ee578d02daa98e13c9e258c882b436839ada516cb5da14a5c13ccc7816aaf3",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/688",
+        "manifest": "911_156995",
+        "sha256": "4a555834163b74f414dde7c688f3e093d98394546fb6b0c152911e71c773fb9e",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "-8952472307593221254",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "5fc559bb88e10d5ab20b9d74713e9032f83b929d132128a638ba460d0e42f9e3"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/die_01.anim",
+      "sha256": "eed28dda08af3e4fa85c991331f83c48d5167124b2ad9124979757060d2bb911",
+      "meta_sha256": "af48724619a6b7124c890ac868e1c3d62c124d5bb242ad050bf0bb7cb19d026b",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/682",
+        "manifest": "911_156995",
+        "sha256": "eed28dda08af3e4fa85c991331f83c48d5167124b2ad9124979757060d2bb911",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "2639198080493710202",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "e60c2eb0ff9e9fcc13c7c76fdd235cb2f20cddf41e31b4e05dd3ae00ea809dbf"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/hit_01.anim",
+      "sha256": "1f485f3591698ae06e98abe925c16e9da176c37dc9f8844a7a3fcb8bdaf980c9",
+      "meta_sha256": "f248f77916ef47b60a34de1d8afa04eef93790cb601a4137da8b9143df6e809a",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/686",
+        "manifest": "911_156995",
+        "sha256": "1f485f3591698ae06e98abe925c16e9da176c37dc9f8844a7a3fcb8bdaf980c9",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "8881946908278156154",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "0724113e2b82d9eea9dc82c3755fb53266e296a97310988362e5cc96fef8b972"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/monster_3205.atlas.txt",
+      "sha256": "55fe0bfca804edc5220db676252f79619cebf3342d4437b09ad97a95adeba168",
+      "meta_sha256": "276424547e59d400b71a53cab2629571ed69fbaf34e6790d884861310458ee3f",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/692",
+        "manifest": "911_156995",
+        "sha256": "55fe0bfca804edc5220db676252f79619cebf3342d4437b09ad97a95adeba168",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "3029459900560795005",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "28618ef76bdec876a238de5dbd645be53cb08f77ecdf3ca3e26e3618d4416070"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/monster_3205_Material.mat",
+      "sha256": "9f2bf50747a88957409b7c795f0ce4502df02bcde3842af49defad4dc1d62308",
+      "meta_sha256": "261b28b341e4b2c4917c0e7d1a13cdcbeca3066a3cf8d20fb5b42bfa437b8582",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/700",
+        "manifest": "911_156995",
+        "sha256": "9f2bf50747a88957409b7c795f0ce4502df02bcde3842af49defad4dc1d62308",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "-7833302864124617417",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "842483dd7901c4d5538219fff17aaf17b73151dd4a6db8c6b92ae609c3819ae4",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "bea973857c0e5a73b312b11a46f2b33a",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "9169776915593584302",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_DissolveTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "a838097945e7587e9561f3185835f481",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_share_ca03f214d6fb46b2ab0dbf8777126f0a.bundle",
+            "bundle_hash": "5a9dd66977097c3824b3cd73807a6ec1",
+            "path_id": "5522781624651807727",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/5a9dd66977097c3824b3cd73807a6ec1.bundle",
+            "raw_size": 490417,
+            "raw_sha256": "8dd7631b964e59c567f59715fd4c8635be28a7eaf762bca865d7d16c320a376c"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_IceNoiseTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "19f8bfc2d7d5523f828c8f1ce08ec592",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_share_c48ad607fb1eb58badeaa0f6c96d10a5.bundle",
+            "bundle_hash": "a677b3ed3aa4e74a9e8f3093f7f9276b",
+            "path_id": "5291583285710997780",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/a677b3ed3aa4e74a9e8f3093f7f9276b.bundle",
+            "raw_size": 242697,
+            "raw_sha256": "11231daf80b989d65ffafeaa583b3cecf91ecc6f5a755e08b2d71154e9edc3e0"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_IceTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "6f417b8edd75549394af46c55a7a6c42",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_share_c160d58599cb602b75317673be68878a.bundle",
+            "bundle_hash": "53f5600892afecfff2c0b2c903032a2b",
+            "path_id": "-9134332189341036574",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/53f5600892afecfff2c0b2c903032a2b.bundle",
+            "raw_size": 30049,
+            "raw_sha256": "59854c4b99ebd9083adcc480d241e0c30ceeee0a1d4784fdf8b0ee932aab2129"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "d61a8edf0a8854cd9f46b0fdc42c929f",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+            "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+            "path_id": "-7153466028357651489",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 132690,
+            "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+          }
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/SkillGraph_Spine-SkeletonEffect-URP-2D.shader",
+      "sha256": "174f74e47b0cf93909921a9e53c648357df25694dfcc07540489aac11300ceb2",
+      "meta_sha256": "4ba67140eacfb46700e38f2c8525a5f5225b3d22965e12b1308b90b0e49364bd",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/10",
+        "manifest": "911_156995",
+        "sha256": "174f74e47b0cf93909921a9e53c648357df25694dfcc07540489aac11300ceb2",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_unityshaders.bundle",
+        "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+        "path_id": "9169776915593584302",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2934299,
+        "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+      },
+      "object_sha256": "5b58820bf7feefdd9797bd48c51926d5adf1d5ff3ea9438c5c2084be9708970e"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/monster_3205_placeholder.texture.asset",
+      "sha256": "f85d0983d8e876a92ef20238a14f3686fb57f458a2e5f77808f77999be08ba0e",
+      "meta_sha256": "3a7ef2f8209f26388da7b077511617f8e69794dc55abeabbb26089f664a111b0",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/702",
+        "manifest": "911_156995",
+        "sha256": "f85d0983d8e876a92ef20238a14f3686fb57f458a2e5f77808f77999be08ba0e",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "-7153466028357651489",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "02dd913c9bd7fbb3bed81f6a4f89f287210629fd42735d667a972f67c4dd1fdc"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Textures/DissolveNoise.texture.asset",
+      "sha256": "6f1c50f0c6d180660fc146c89c83ad2e973ca24ac5407eaa3fa19ae674ad0a89",
+      "meta_sha256": "275c55fee312e3ba3748d4dd6865822d62d2dfb4e54d0694dc79d7688b95aa47",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/70485",
+        "manifest": "911_156995",
+        "sha256": "6f1c50f0c6d180660fc146c89c83ad2e973ca24ac5407eaa3fa19ae674ad0a89",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_share_ca03f214d6fb46b2ab0dbf8777126f0a.bundle",
+        "bundle_hash": "5a9dd66977097c3824b3cd73807a6ec1",
+        "path_id": "5522781624651807727",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/5a9dd66977097c3824b3cd73807a6ec1.bundle",
+        "raw_size": 490417,
+        "raw_sha256": "8dd7631b964e59c567f59715fd4c8635be28a7eaf762bca865d7d16c320a376c"
+      },
+      "object_sha256": "307a40a9a546b00f2d63b2c9753e69229d453bc1fa28c83f95570cf40ced9043"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Textures/IceNoise.texture.asset",
+      "sha256": "06aa5b0ddb4c4f395773e6638ae52290e48d6b2dd186d5d225949a2771891e2d",
+      "meta_sha256": "c861e699cd6a6728864fca1b04d1586fc0d1cd61ff1c4520773b386b4be8884b",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/70487",
+        "manifest": "911_156995",
+        "sha256": "06aa5b0ddb4c4f395773e6638ae52290e48d6b2dd186d5d225949a2771891e2d",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_share_c48ad607fb1eb58badeaa0f6c96d10a5.bundle",
+        "bundle_hash": "a677b3ed3aa4e74a9e8f3093f7f9276b",
+        "path_id": "5291583285710997780",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a677b3ed3aa4e74a9e8f3093f7f9276b.bundle",
+        "raw_size": 242697,
+        "raw_sha256": "11231daf80b989d65ffafeaa583b3cecf91ecc6f5a755e08b2d71154e9edc3e0"
+      },
+      "object_sha256": "6d1ada22c64e611ee045988d78a0fe78b9d954042a07716ee1dc7417b20fbe15"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Textures/IceTexture.texture.asset",
+      "sha256": "e06a29c253a85538afeef36da5e3f56ce95d49fb2fb53ed69d5d88d9f5ec2027",
+      "meta_sha256": "ba81fb997cf051be79b1fe1d57266f5e483e3a89c361c6d9bb4d0f5afbbaa504",
+      "proof": {
+        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
+        "pointer": "/outputs/70489",
+        "manifest": "911_156995",
+        "sha256": "e06a29c253a85538afeef36da5e3f56ce95d49fb2fb53ed69d5d88d9f5ec2027",
+        "meta_sha256": null
+      },
+      "source": {
+        "bundle": "defaultpackage_share_c160d58599cb602b75317673be68878a.bundle",
+        "bundle_hash": "53f5600892afecfff2c0b2c903032a2b",
+        "path_id": "-9134332189341036574",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/53f5600892afecfff2c0b2c903032a2b.bundle",
+        "raw_size": 30049,
+        "raw_sha256": "59854c4b99ebd9083adcc480d241e0c30ceeee0a1d4784fdf8b0ee932aab2129"
+      },
+      "object_sha256": "87eec55ac622d4084ca884b0b3470d8748f0ff36cacec305425fa44975de58a4"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/appearance-asset-manager-config.asset",
+      "sha256": "22730dd754226949a2f5fb28728a74c0a12325aabef4e7e58baada5af2424ea8",
+      "meta_sha256": "c0fd9ff66a81356d999f8c6564b1e57d49bebe08d8d3334ef90fa6fefa72f912",
+      "proof": {
+        "receipt": "assets/reference/current-weapon-resource-catalogs-source-manifest.json",
+        "pointer": "/outputs/0",
+        "manifest": "911_156995",
+        "sha256": "22730dd754226949a2f5fb28728a74c0a12325aabef4e7e58baada5af2424ea8",
+        "meta_sha256": "c0fd9ff66a81356d999f8c6564b1e57d49bebe08d8d3334ef90fa6fefa72f912"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/Resources/Combat/EmbeddedMonsterMecanim/monster_3205-Low.asset",
+      "sha256": "5decd060379d43fdf957875c05c89f2f891e0301fa7c074a64db790091fe5819",
+      "meta_sha256": "5bc60d35ed7181dc60609dee4effb02012f611fa01e24ba6ca3633d906429358",
+      "proof": {
+        "receipt": "assets/reference/current-unanimous-texture-contents-source-manifest.json",
+        "pointer": "/outputs/4",
+        "manifest": "911_156995",
+        "sha256": "5decd060379d43fdf957875c05c89f2f891e0301fa7c074a64db790091fe5819",
+        "meta_sha256": "5bc60d35ed7181dc60609dee4effb02012f611fa01e24ba6ca3633d906429358"
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "2031220079289688539",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "4195e7fbf59e61baa9313ef84810f79e7f6123eb443d5cb0daadc8cf7cc0cec4"
+    }
+  ],
+  "native_sources": {
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:5734327683143305157": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "5734327683143305157",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "26768edd244c2247567be4dad8a103e0fe555480f0450648c928248da361f88e",
+      "type": "GameObject"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:6091056736229656517": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "6091056736229656517",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "afc292ef67b23b3b26a21aceffcc61a7aece581bddfd86efa498e8c65396c978",
+      "type": "Transform"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:6413753331976046533": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "6413753331976046533",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "f8f54d9faa5c716048c3ae64dfa4cf7f16cba7b6034e2ae287f7aea66a8b86d7",
+      "type": "GameObject"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:-2248449593964603": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "-2248449593964603",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "9186fceacf5a9dcf794d5cb0debf81810d3eeaecd349c777f7a302123743192c",
+      "type": "Transform"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:-8364006957707950139": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "-8364006957707950139",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "8e0b329832fd93c394da8bc51b7acc995f3c206b358d6658a096bccc950cbe5b",
+      "type": "GameObject"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:8604959913918924741": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "8604959913918924741",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "0515677528d8c80a95b87f192cd4371dfc124a1d587dbbf39d76c87cb4969640",
+      "type": "Transform"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:-5054661976705202235": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "-5054661976705202235",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "bcdb6787a11101a2dac65ec5087226cbb934099af678ba13cd4ac4b995658786",
+      "type": "GameObject"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:-4262333153934899259": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "-4262333153934899259",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "80784493ab1aa4dab0bc00c98f82d6764b111747164332174a0b0d49154e8b84",
+      "type": "Transform"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:-13177832399829051": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "-13177832399829051",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "f21474eb7b9325d0d3d2557de7692c73b5bb265fea878abc00eb57b76285882f",
+      "type": "GameObject"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:-1662459948612909115": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "-1662459948612909115",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "a2776e31639678a20bdadbc3e39bf80dd3815d7e4b7102f6b0db585c960070cf",
+      "type": "Transform"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:-5763576031914489915": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "-5763576031914489915",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "9562bd406a75ece9b8c4cc91479be1c97355f74b5e4a58942176cc168b81a487",
+      "type": "GameObject"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:4970928063947605957": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "4970928063947605957",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "c4be9985e4b12df376dd8a0ced43dde013291ecaa7415bf87497614e96cb1ef2",
+      "type": "Transform"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:2729086529093306309": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "2729086529093306309",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "ea8be98d8391ac11526fe29896f39d054db858cbf2f89090b6473f0e73a28651",
+      "type": "GameObject"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:-2387159603417315387": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "-2387159603417315387",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "c03a8282c9cdcb482d7c55b264d3cde3adf34409c4cd29ed370feacbaca3e2d9",
+      "type": "Transform"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:-6387518329744652347": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "-6387518329744652347",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "083398409a8da6825bba1ae2fc145e4aeaf64be03e706cee83067ebb4d3dbcbd",
+      "type": "GameObject"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:6830757203365857221": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "6830757203365857221",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "baddedd0cbd04b60543444c91cd7b766f3c9e1df22584b97870649a60fe6ec9d",
+      "type": "Transform"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:1629285784820516805": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "1629285784820516805",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "2b1bbda66367af4f4e7ee5930be216554f06582dd873b955c15007620d2a1b92",
+      "type": "GameObject"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:-6584979024373610555": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "-6584979024373610555",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "b621253492d157815e47322b2ff4493ef4f7408729b344d6fe7b0a4b6b687433",
+      "type": "Transform"
+    },
+    "CAB-87834af4ab78d6292a1fdc8b7a54a85d:6573977942531155620": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "6573977942531155620",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "bc91c710ac10259e707eeb088c93087b77f5306e240d57787642cfc767176d7f",
+      "type": "MonoBehaviour"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:-1186255121120950331": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "-1186255121120950331",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "87880ac2e7ea77b3529f00da84b1e8971161d23984cc6ce58c5909640f790081",
+      "type": "MonoBehaviour"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:-4380231808890828859": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "-4380231808890828859",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "e678b45da22eb114b13bd4ae30fe4ab51d32ed025410037e71267715f9b5a4e0",
+      "type": "MeshRenderer"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:6784575802430326725": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "6784575802430326725",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "bdb8bef4fbb8c61dcd9b2228be36a8338b6ffcc9a22016b65f6fc8eb103842d1",
+      "type": "Animator"
+    },
+    "CAB-63a0ce75a2b274046b95b2e598eff1a1:5848440565037008837": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "ae969ff897858d4733debf8a3ed3d3a2",
+        "path_id": "5848440565037008837",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ae969ff897858d4733debf8a3ed3d3a2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 39773,
+        "bundle_sha256": "27b53f5b3260d4a109b49bac2d70d4572003c8a795e85f962b68fdacaff731ed"
+      },
+      "object_sha256": "4d4ad3e00b7eb7f9a5574c62743173459d0ecbef62f4108a47dc881c5297a831",
+      "type": "MonoBehaviour"
+    },
+    "CAB-87834af4ab78d6292a1fdc8b7a54a85d:1267657357278079866": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "1267657357278079866",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "3bfabde03bb64a5475b5c45f3c4973ad40a7c47be06af0d26659ee2e0f937b54",
+      "type": "AnimatorController"
+    },
+    "CAB-87834af4ab78d6292a1fdc8b7a54a85d:3437079179851885434": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "3437079179851885434",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "f125250380739d0480a6ba7977bbaf9696369771c5a8fa0aa7b5e61a5ddffaed",
+      "type": "AnimationClip"
+    },
+    "CAB-87834af4ab78d6292a1fdc8b7a54a85d:-5415048032112710790": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "-5415048032112710790",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "b766a52ddd769b4d835fee24cbea704be8d9185bc93f9a99a2f5dc05bdbe1c02",
+      "type": "AnimationClip"
+    },
+    "CAB-87834af4ab78d6292a1fdc8b7a54a85d:1548848402380909434": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "1548848402380909434",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "daa62b525ec08203997962d9326d129d15f58e8421bc0f5ff8bf748dcb4951ae",
+      "type": "AnimationClip"
+    },
+    "CAB-87834af4ab78d6292a1fdc8b7a54a85d:8036587654954642298": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "8036587654954642298",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "0bfd28ffaa82d34a40a9912fbaafde1043c52586ab316d1e1137aa76d5510452",
+      "type": "AnimationClip"
+    },
+    "CAB-87834af4ab78d6292a1fdc8b7a54a85d:4688468817328565114": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "4688468817328565114",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "d5683d22656980bcf2e42c29f7bb36cc5ab4c5c9a0b8131428ff29df34506c9e",
+      "type": "AnimationClip"
+    },
+    "CAB-87834af4ab78d6292a1fdc8b7a54a85d:-708567015731926150": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "-708567015731926150",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "34d6fbc9f66b74a006840043ec831a0afb8fef26b1f7e4d4d4e1eaf18d6119ba",
+      "type": "AnimationClip"
+    },
+    "CAB-87834af4ab78d6292a1fdc8b7a54a85d:-8952472307593221254": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "-8952472307593221254",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "5fc559bb88e10d5ab20b9d74713e9032f83b929d132128a638ba460d0e42f9e3",
+      "type": "AnimationClip"
+    },
+    "CAB-87834af4ab78d6292a1fdc8b7a54a85d:2639198080493710202": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "2639198080493710202",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "e60c2eb0ff9e9fcc13c7c76fdd235cb2f20cddf41e31b4e05dd3ae00ea809dbf",
+      "type": "AnimationClip"
+    },
+    "CAB-87834af4ab78d6292a1fdc8b7a54a85d:8881946908278156154": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "8881946908278156154",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "0724113e2b82d9eea9dc82c3755fb53266e296a97310988362e5cc96fef8b972",
+      "type": "AnimationClip"
+    },
+    "CAB-87834af4ab78d6292a1fdc8b7a54a85d:-7167862597081163931": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "-7167862597081163931",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "f27472a491c3891c6d9ce2daf5d8417df3cbd5a459f691b6952660fe491717bd",
+      "type": "MonoBehaviour"
+    },
+    "CAB-87834af4ab78d6292a1fdc8b7a54a85d:3029459900560795005": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "3029459900560795005",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "28618ef76bdec876a238de5dbd645be53cb08f77ecdf3ca3e26e3618d4416070",
+      "type": "TextAsset"
+    },
+    "CAB-87834af4ab78d6292a1fdc8b7a54a85d:-7833302864124617417": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "-7833302864124617417",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "842483dd7901c4d5538219fff17aaf17b73151dd4a6db8c6b92ae609c3819ae4",
+      "type": "Material"
+    },
+    "CAB-014000ed2538cb87d1aa4612be612002:9169776915593584302": {
+      "source": {
+        "bundle": "defaultpackage_unityshaders.bundle",
+        "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+        "path_id": "9169776915593584302",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2934299,
+        "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+      },
+      "object_sha256": "5b58820bf7feefdd9797bd48c51926d5adf1d5ff3ea9438c5c2084be9708970e",
+      "type": "Shader"
+    },
+    "CAB-87834af4ab78d6292a1fdc8b7a54a85d:-3458566582701963621": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "-3458566582701963621",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "0879dc45a246946c7286b022cc5ac03a1d9ce12a77c39178a71ddf1f966d3857",
+      "type": "MonoBehaviour"
+    },
+    "CAB-87834af4ab78d6292a1fdc8b7a54a85d:-7153466028357651489": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "-7153466028357651489",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "02dd913c9bd7fbb3bed81f6a4f89f287210629fd42735d667a972f67c4dd1fdc",
+      "type": "Texture2D"
+    },
+    "CAB-04b3c155c5bc00abb0e55679cd58d519:5522781624651807727": {
+      "source": {
+        "bundle": "defaultpackage_share_ca03f214d6fb46b2ab0dbf8777126f0a.bundle",
+        "bundle_hash": "5a9dd66977097c3824b3cd73807a6ec1",
+        "path_id": "5522781624651807727",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/5a9dd66977097c3824b3cd73807a6ec1.bundle",
+        "raw_size": 490417,
+        "raw_sha256": "8dd7631b964e59c567f59715fd4c8635be28a7eaf762bca865d7d16c320a376c"
+      },
+      "object_sha256": "307a40a9a546b00f2d63b2c9753e69229d453bc1fa28c83f95570cf40ced9043",
+      "type": "Texture2D"
+    },
+    "CAB-06eef970e1d1f1cc3bb703c0e8c332de:5291583285710997780": {
+      "source": {
+        "bundle": "defaultpackage_share_c48ad607fb1eb58badeaa0f6c96d10a5.bundle",
+        "bundle_hash": "a677b3ed3aa4e74a9e8f3093f7f9276b",
+        "path_id": "5291583285710997780",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a677b3ed3aa4e74a9e8f3093f7f9276b.bundle",
+        "raw_size": 242697,
+        "raw_sha256": "11231daf80b989d65ffafeaa583b3cecf91ecc6f5a755e08b2d71154e9edc3e0"
+      },
+      "object_sha256": "6d1ada22c64e611ee045988d78a0fe78b9d954042a07716ee1dc7417b20fbe15",
+      "type": "Texture2D"
+    },
+    "CAB-2c799ccd5c22cb98b1946b2e3dba093b:-9134332189341036574": {
+      "source": {
+        "bundle": "defaultpackage_share_c160d58599cb602b75317673be68878a.bundle",
+        "bundle_hash": "53f5600892afecfff2c0b2c903032a2b",
+        "path_id": "-9134332189341036574",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/53f5600892afecfff2c0b2c903032a2b.bundle",
+        "raw_size": 30049,
+        "raw_sha256": "59854c4b99ebd9083adcc480d241e0c30ceeee0a1d4784fdf8b0ee932aab2129"
+      },
+      "object_sha256": "87eec55ac622d4084ca884b0b3470d8748f0ff36cacec305425fa44975de58a4",
+      "type": "Texture2D"
+    }
+  },
+  "selections": {
+    "renderer_path": "track (2)/Eff_Npc_WolfStone_Atk/MonsterModel_3205",
+    "renderer": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 1629285784820516805
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 0,
+        "m_PathID": -623833692247436080
+      },
+      "m_Name": "",
+      "skeletonDataAsset": {
+        "m_FileID": 27,
+        "m_PathID": 6573977942531155620
+      },
+      "initialSkinName": "",
+      "initialFlipX": 0,
+      "initialFlipY": 0,
+      "updateWhenInvisible": 3,
+      "separatorSlotNames": [],
+      "zSpacing": 0.0,
+      "useClipping": 1,
+      "immutableTriangles": 0,
+      "pmaVertexColors": 1,
+      "clearStateOnDisable": 0,
+      "tintBlack": 0,
+      "singleSubmesh": 1,
+      "fixDrawOrder": 0,
+      "addNormals": 0,
+      "calculateTangents": 0,
+      "maskInteraction": 0,
+      "maskMaterials": {
+        "materialsMaskDisabled": [],
+        "materialsInsideMask": [],
+        "materialsOutsideMask": []
+      },
+      "disableRenderingOnOverride": 1,
+      "physicsPositionInheritanceFactor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "physicsRotationInheritanceFactor": 0.0,
+      "physicsMovementRelativeTo": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "translator": {
+        "autoReset": 1,
+        "useCustomMixMode": 1,
+        "layerMixModes": [
+          1
+        ],
+        "layerBlendModes": [
+          1
+        ]
+      },
+      "updateTiming": 1
+    },
+    "skeleton_data": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 0,
+        "m_PathID": -6887505452609033796
+      },
+      "m_Name": "monster_3205_SkeletonData",
+      "atlasAssets": [
+        {
+          "m_FileID": 0,
+          "m_PathID": -7167862597081163931
+        }
+      ],
+      "scale": 0.009999999776482582,
+      "skeletonJSON": {
+        "m_FileID": 0,
+        "m_PathID": -2640405165178551988
+      },
+      "isUpgradingBlendModeMaterials": 0,
+      "blendModeMaterials": {
+        "requiresBlendModeMaterials": 0,
+        "applyAdditiveMaterial": 1,
+        "additiveMaterials": [],
+        "multiplyMaterials": [],
+        "screenMaterials": []
+      },
+      "skeletonDataModifiers": [],
+      "fromAnimation": [],
+      "toAnimation": [],
+      "duration": [],
+      "defaultMix": 0.20000000298023224,
+      "controller": {
+        "m_FileID": 0,
+        "m_PathID": 1267657357278079866
+      },
+      "zSlots": []
+    },
+    "appearance": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 1629285784820516805
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 0,
+        "m_PathID": 936369779105115298
+      },
+      "m_Name": "",
+      "SkeletonRenderer": {
+        "m_FileID": 0,
+        "m_PathID": -1186255121120950331
+      },
+      "LevelOfResolution": 1,
+      "RenderExistingMeshes": []
+    },
+    "atlas": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 0,
+        "m_PathID": -5525067123657202301
+      },
+      "m_Name": "monster_3205_Atlas",
+      "textureLoadingMode": 0,
+      "onDemandTextureLoader": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "atlasFile": {
+        "m_FileID": 0,
+        "m_PathID": 3029459900560795005
+      },
+      "materials": [
+        {
+          "m_FileID": 0,
+          "m_PathID": -7833302864124617417
+        }
+      ]
+    },
+    "loader": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -5619297173033417461
+      },
+      "m_Name": "monster_3205_TextureLoader_Low",
+      "atlasAsset": {
+        "m_FileID": 0,
+        "m_PathID": -7167862597081163931
+      },
+      "skeletonDataAsset": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "maxPlaceholderSize": 128,
+      "unloadAfterSecondsUnused": 60.0,
+      "placeholderMap": [
+        {
+          "placeholderTexture": {
+            "m_FileID": 0,
+            "m_PathID": -7153466028357651489
+          },
+          "targetTextureReference": {
+            "AssetReference": {
+              "mAssetGuid": "cd0b56e1db174e94598b1351c9423414"
+            }
+          },
+          "dyeTextureReference": {
+            "AssetReference": {
+              "mAssetGuid": ""
+            }
+          }
+        }
+      ],
+      "LevelOfResolution": 1,
+      "PlaceholderPath": "",
+      "TargetTexturePath": "",
+      "DyeTexturePath": ""
+    },
+    "controller": "CAB-87834af4ab78d6292a1fdc8b7a54a85d:1267657357278079866",
+    "package": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/monster_3205.native.bytes",
+    "controller_path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/monster_3205_Controller.controller",
+    "low_texture": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/Resources/Combat/EmbeddedMonsterMecanim/monster_3205-Low.asset",
+    "controller_graph": {
+      "parameters": [
+        {
+          "name": "stun",
+          "type": 4
+        },
+        {
+          "name": "die",
+          "type": 4
+        },
+        {
+          "name": "die_trigger",
+          "type": 9
+        },
+        {
+          "name": "damage",
+          "type": 9
+        },
+        {
+          "name": "knock_back",
+          "type": 9
+        },
+        {
+          "name": "skill_01",
+          "type": 9
+        },
+        {
+          "name": "block_01",
+          "type": 9
+        },
+        {
+          "name": "run",
+          "type": 4
+        },
+        {
+          "name": "floating",
+          "type": 9
+        }
+      ],
+      "layers": [
+        {
+          "layer": "Base Layer",
+          "states": [
+            "Idle",
+            "Run",
+            "Knock_Back",
+            "Damage",
+            "Die",
+            "Stun",
+            "Skill_01",
+            "block_01",
+            "Floating"
+          ],
+          "transitions": 15
+        }
+      ]
+    },
+    "consumer_manifest": "884_156692",
+    "preserved_historical_prefab_provenance": {
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
+        "bundle_hash": "387603bd80dfca42645d87011637acf5",
+        "path_id": "5734327683143305157",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/387603bd80dfca42645d87011637acf5.bundle",
+        "manifest": "884_156692",
+        "bundle_size": 38779,
+        "bundle_sha256": "065cb8ff4312aed5b12fad32573a3d453d20037a66a50fd698c67f02f1075752"
+      },
+      "root_sha256": "26768edd244c2247567be4dad8a103e0fe555480f0450648c928248da361f88e",
+      "path": "track (2)/Eff_Npc_WolfStone_Atk/MonsterModel_3205"
+    }
+  },
+  "format_changed": false,
+  "operation": "Bind only the six installed embedded 3205 Mecanim inventory/atlas/Low loader/native-assets/texture-resource/catalog carriers. Compare complete current renderer, skeleton, animator, mesh, material and appearance fields, original active hierarchy and selected path. Verify all actual current native dependencies and complete current installed outputs, including dynamic Low texture lookup and identical material/loader placeholder identity. The inventory consumer tag and embedded historical provenance remain compatibility metadata; actual current source is recorded here. Preserve all resource bytes, GUIDs and scope; no unused conversion or same-format runtime validation."
+}
