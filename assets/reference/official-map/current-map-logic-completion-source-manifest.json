@@ -1,0 +1,44 @@
+{
+  "adapters": {
+    "unity/Assets/Game/Runtime/Offline/World/MainlinePlayerState/MainlineMapLogicCompletion.cs": "b49cbde9087fef1f4cf33f348856881ca94eabbf3136d1c48a7246ccb69c87bb",
+    "unity/Assets/Game/Runtime/Offline/World/MainlinePlayerState/MainlineSharedPlayerProjection.cs": "170d1e5f7c590e93419ce5486bdfc2231b6a8642176e4ef1631698f9d1743fab",
+    "unity/Assets/Game/Runtime/Offline/World/MainlinePlayerState/MainlineSharedWorldStateModule.cs": "c2e086f444c89c2dae8a4274ad127e21ba2023c8d10370f121a0e0f8a18e49b0"
+  },
+  "manifest": "911_156995",
+  "source": {
+    "bundle": "defaultpackage_assets_config_luban_map.bundle",
+    "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+    "path_id": "308904620314379306",
+    "origin": "official_cdn",
+    "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+    "manifest": "911_156995",
+    "bundle_size": 222861,
+    "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+  },
+  "original_path": "Config/Luban/Map/map_logic_entity_tag.g.bytes",
+  "payload_sha256": "84b4ddef6cc8ce8bd410ce16efba3505bf38f472a1e3c14593e3a9331569268a",
+  "source_rows": 580,
+  "verified_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/MapLogicEntityTagInfo.cs": "f00142ad8f5ac39828a9155f0460f6a62c35fd20875697b791bd4c8633f19ce6",
+    ".tools/source-packages/current/official-code/common-source/Common/MapLogicEntityTagInfoParser.cs": "affc9871fcce3c40294638694297947577e30bdca7fafa4ca6cea9197d6ec6d3",
+    ".tools/source-packages/current/official-code/common-source/Common/MapLogicEntityEndByTagCondition.cs": "f79fe7eb136e9fc338db4326aa0fe6429b2dbc0e7dc2183d4195d3fef1d18f96",
+    ".tools/source-packages/current/official-code/common-source/Common/MapLogicEntityEndCondition.cs": "9e682eb310ba8adf0f6728a05cfd2885d0ca3f04d7b855556698550c0e60e990",
+    ".tools/source-packages/current/official-code/common-source/Common/BlackboardDataKeyMapLogicEntityEnd.cs": "a52244eac711f94e3728395a594070d3cd704a187e0a47a04fd781ef6097a1fd",
+    ".tools/source-packages/current/official-code/common-source/Common/Player.cs": "e96ddc2bb91a1d310f847ff51c93966d119ac3045db9cd191455fbeda3f983f6",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_current_map_logic_completion.py": "3a4bbd48f70963628bfd0ca141f4801a0815116e39959f768706083416cf3a78"
+  },
+  "outputs": {
+    "unity/Assets/Official/World/Shared/NativeMapLogicCompletionCurrent/Resources.meta": "9bb145590139907387f18bd1365e245022b6679054f5688cf95fbe701bfb0c95",
+    "unity/Assets/Official/World/Shared/NativeMapLogicCompletionCurrent/Resources/MainlineSharedWorld.meta": "d7d402eff3db99428313290e48f2434532c054637839da6a8c894f373e6f304c",
+    "unity/Assets/Official/World/Shared/NativeMapLogicCompletionCurrent/Resources/MainlineSharedWorld/MapLogicCompletion.meta": "98388facd212a120e14ee83c1367924bfcc01f23b5373c7ceb3742a7f9f78d3e",
+    "unity/Assets/Official/World/Shared/NativeMapLogicCompletionCurrent/Resources/MainlineSharedWorld/MapLogicCompletion/catalog.json": "639a372670d4b1f551305f725735441434ee0f0961f17f013c80c6f7f5c9599f",
+    "unity/Assets/Official/World/Shared/NativeMapLogicCompletionCurrent/Resources/MainlineSharedWorld/MapLogicCompletion/catalog.json.meta": "d4d90006d534c12f9a52f89de6392f1befe270ffe8f3281f78b07354b170af56",
+    "unity/Assets/Official/World/Shared/NativeMapLogicCompletionCurrent/Resources/MainlineSharedWorld/MapLogicCompletion/map-logic-tags.bytes": "84b4ddef6cc8ce8bd410ce16efba3505bf38f472a1e3c14593e3a9331569268a",
+    "unity/Assets/Official/World/Shared/NativeMapLogicCompletionCurrent/Resources/MainlineSharedWorld/MapLogicCompletion/map-logic-tags.bytes.meta": "7eb3b414ece0e231a2176d83b563576bef7ad1d968fad143448ca273692b3ad2",
+    "unity/Assets/Official/World/Shared/NativeMapLogicCompletionCurrent.meta": "5cd184334f89f34f585d6fd3cbbdcf6f45a5dc6ea39b8298d142a22aec84912c"
+  },
+  "operation": "Keep the entire original tag table and original parser. Translate saved placement receipts to their recorded original tags; preserve explicit tag records. Publish through the original player blackboard methods and evaluate the original MapLogicEntityEndByTagCondition against that same player."
+}

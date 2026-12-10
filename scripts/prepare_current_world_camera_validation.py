@@ -28,6 +28,18 @@ def stage_current_shared_resources(project):
         if metadata.exists(): shutil.copy2(metadata, str(destination) + '.meta')
 
 
+    # Shared player state evaluates the original tag condition with the full
+    # current table in every shared-world validation, including cold restore.
+    completion = json.loads((ROOT / 'assets/reference/official-map/current-map-logic-completion-source-manifest.json').read_bytes())
+    for relative, digest in completion['outputs'].items():
+        source = ROOT / relative
+        if hashlib.sha256(source.read_bytes()).hexdigest() != digest:
+            raise ValueError('Current logic-tag validation resource changed: ' + relative)
+        target = project / Path(relative).relative_to('unity')
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+
+
 def prepare(work):
     work = work.resolve()
     if work.parent != ROOT / 'output/validation' or not (work / '.zjcs-validation.json').is_file():

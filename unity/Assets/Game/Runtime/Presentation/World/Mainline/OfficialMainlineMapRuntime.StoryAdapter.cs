@@ -381,6 +381,11 @@ namespace Zjcs.Presentation.World
                     StartStoryWait(ContinueStoryAfterDelay(node.seconds, StoryNext(node, "Exit")));
                     return StoryTransition<Map10RuntimeStory>.Wait;
                 case "AddMapNpcAtPosNode":
+                    if (mapClassId == 10 && node.entityClassId == 8417)
+                    {
+                        StartStoryWait(AddNativeStoryNpc(node, ResolveStorySpawnPosition(activeStory, node)));
+                        return StoryTransition<Map10RuntimeStory>.Wait;
+                    }
                     Vector2 npcPos = ResolveStorySpawnPosition(activeStory, node);
                     AddStoryEntity(node, npcPos);
                     nodeId = StoryNext(node, "Exit");
@@ -430,6 +435,13 @@ namespace Zjcs.Presentation.World
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "RemoveMapEntityNode":
+                    if (nativeStoryNpcs != null && node.ports?.Where(port => port.name.StartsWith("Entitys", StringComparison.Ordinal))
+                            .SelectMany(port => port.connections).Any(connection => storyEntities.TryGetValue(connection.nodeId, out var actor)
+                                && nativeStoryNpcs.Owns(actor)) == true)
+                    {
+                        StartStoryWait(RemoveNativeStoryEntities(node));
+                        return StoryTransition<Map10RuntimeStory>.Wait;
+                    }
                     foreach (Map10RuntimeStoryPort port in (node.ports ?? Array.Empty<Map10RuntimeStoryPort>())
                         .Where(p => p != null && p.name != null && p.name.StartsWith("Entitys", StringComparison.Ordinal)))
                     {

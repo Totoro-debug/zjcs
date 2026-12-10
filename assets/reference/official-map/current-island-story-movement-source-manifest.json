@@ -1,4 +1,21 @@
 {
+  "verified_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/MapEntityMoveBehaviour.cs": "b8ffe9b6316d72b85e504a4cd6b94ca92dbc5e667d0291f5b97d6c89f78cc2b6",
+    ".tools/source-packages/current/official-code/client-source/MyClientStoryNPCEntityHandler.cs": "0cdacd327ab9a2916ad4b9f3d3b064829e162e62f397b88bd459492527579353",
+    ".tools/source-packages/current/official-code/client-source/MyClientEntityHandler.cs": "bccf5b027a81c03fa5a66a272fb38bd27ef9ea75394701b0d79f7714774ab7ad",
+    ".tools/source-packages/current/official-code/common-source/Common/GridGroundComponent.cs": "a8e44045530a11a6ede8b42e8eb70657faa5fb608ddef66cb685506601580af8",
+    ".tools/source-packages/current/official-code/common-source/Common/GridVisibilityAgentComponent.cs": "f914508a3bc6cc675a4fe115a16e48779251056f1fcc843a64f6f700b3b628ee",
+    ".tools/source-packages/current/official-code/common-source/AStar/AStarUtils.cs": "bcedf2ee03183e28becaa3a5a37d7df861ec5e0ca5822da9fb836986053ff9a8",
+    ".tools/source-packages/current/official-code/common-source/AStar/DefaultAStarMovableHandler.cs": "27f9e8014ce4366c032c3683c42836f79698c795a41ee03bc5147b29430ba8d9",
+    ".tools/source-packages/current/official-code/client-source/MapEntityMoveNode.cs": "d7fae125831eb98ca69e28c62d87757de266a86c88a0639bcd0199854fd61b2d",
+    ".tools/source-packages/current/official-code/common-source/Common/MapEntityFunctionDisableInfoParser.cs": "fdf5192e51de2b6143bdf8daa5fa526b9feea9b47e09ac84ae311516efd502e0",
+    ".tools/source-packages/current/official-code/client-source/AddMapEntityAroundPlayerNode.cs": "b6eba7fc0f75de7f5a5e2dd912bbb93dd73c273def1ee3155000931e9b43ae5e",
+    ".tools/source-packages/current/official-code/client-source/AddMapEntityAtPosNode.cs": "1fc1e6d7d9576bbc46575f341805225ba3a64b456143659e78d02a4c4150ee35",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
   "manifest": "911_156995",
   "assemblies": [
     {
@@ -18,6 +35,30 @@
     {
       "path": ".tools/source-packages/current/official-code/client-source/MyClientStoryNPCEntityHandler.cs",
       "sha256": "0cdacd327ab9a2916ad4b9f3d3b064829e162e62f397b88bd459492527579353"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/MyClientEntityHandler.cs",
+      "sha256": "bccf5b027a81c03fa5a66a272fb38bd27ef9ea75394701b0d79f7714774ab7ad"
+    },
+    {
+      "path": "assets/reference/official-map/current-story-npc-removal-source-manifest.json",
+      "sha256": "13f56fee8e9aac6f5d35ca1a2fff065f7fffd7cc1e6c1457cf395a82f27ae6c3"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/common-source/Common/GridGroundComponent.cs",
+      "sha256": "a8e44045530a11a6ede8b42e8eb70657faa5fb608ddef66cb685506601580af8"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/common-source/Common/GridVisibilityAgentComponent.cs",
+      "sha256": "f914508a3bc6cc675a4fe115a16e48779251056f1fcc843a64f6f700b3b628ee"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/common-source/AStar/AStarUtils.cs",
+      "sha256": "bcedf2ee03183e28becaa3a5a37d7df861ec5e0ca5822da9fb836986053ff9a8"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/common-source/AStar/DefaultAStarMovableHandler.cs",
+      "sha256": "27f9e8014ce4366c032c3683c42836f79698c795a41ee03bc5147b29430ba8d9"
     },
     {
       "path": ".tools/source-packages/current/official-code/client-source/MapEntityMoveNode.cs",
@@ -51,7 +92,7 @@
   "tools": [
     {
       "path": "scripts/prepare_current_island_story_movement.py",
-      "sha256": "83d36db51ab85460743168b07e00e17c8838b6b6024dcb46307d2b70d0bc5853"
+      "sha256": "44d5c8048dc9366fd376ac4c3ce748a3c7dffa4d39d280bbdcc564e4f4d1fb2e"
     }
   ],
   "outputs": [
@@ -69,11 +110,11 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/World/NativeStoryNpcScope.cs",
-      "sha256": "3a95ce1fd4d461edd7632f26b620dc32b2d6f70bd4ce5aa41bb14ad80e10f65d"
+      "sha256": "5db32cdbc3876fc04d2acfd29c66b272e468fa462ea3b72b4f53dd772df3fcc2"
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeStoryNpcs.cs",
-      "sha256": "d7ea025464e44e28349ca1305cfd26cc8fe825c869ffd3709e653ea0d3c1f9de"
+      "sha256": "f8eb6923b0b0fd02c146f2ab90bf9900fde0d0594f73944b2b36dce1b6f76a19"
     },
     {
       "path": "unity/Assets/Game/Runtime/Offline/World/NativeMap14ClientEntities/NativeMap14ClientEntityState.cs",
@@ -82,10 +123,11 @@
   ],
   "original_movement_body_tokens_sha256": "ff2b1ff40535097b368a4f59d79cfe7a021e8f10e23bd8cee3ba2eb358199640",
   "current_exclusive_handler_body_tokens_sha256": "873851cd5771ab432ff233e582ac25ab6d3c9d1f05a2e837be86d1ffe49c62ef",
+  "current_ordinary_handler_body_tokens_sha256": "56e5c6541db1f8738aa9f0f1d2eb1d5bbc7e1ed1b5ac8186f1c1ff1cd9a925ca",
   "boundaries": [
     "Original MoveAgent, original shared clock, original GridMover/GridGround path queries and rotated body offsets",
-    "Source exclusive NPC identity, component initialization, Awake, MyStart, removal and native root resource lifetime",
-    "The presentation event partition owns its root and exclusive actors; placed entities remain with the map renderer"
+    "Source ordinary/exclusive NPC identities, component initialization, Awake, MyStart, removal and native root resource lifetime",
+    "The presentation event partition owns its root and ordinary/exclusive story actors; placed entities remain with the map renderer"
   ],
-  "scope": "Current 8417 exclusive NPC and its movement in the production island story adapter. Complete placed roots, player root and other story actors remain separate integration work."
+  "scope": "Current 8417 ordinary and exclusive NPC creation, original movement and source entity removal in the production island story adapter. Complete placed roots, player root and other story actors remain separate integration work."
 }

@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 from official_apk import ROOT
+from official_source import OfficialSource
 from prepare_unity_map14_entity_loading import diagnostics
 
 CODE = ROOT / '.tools/source-packages/current/official-code'
@@ -44,7 +45,7 @@ def tokens(text):
     return re.sub(r'\s+', '', re.sub(r'//[^\n]*', '', text))
 
 
-def verify_exclusive_handler(source, target):
+def verify_exclusive_handler(source, target, class_name='MyClientStoryNPCEntityHandler'):
     """Recheck the reused full client handler against this source version."""
     source, _ = diagnostics(source)
     substitutions = {
@@ -65,7 +66,7 @@ def verify_exclusive_handler(source, target):
         source = source.replace(before, after)
     source = re.sub(r'\bEcEntity\b', 'ECViewEntityData', source)
     def body(text):
-        start = text.index('public class MyClientStoryNPCEntityHandler')
+        start = text.index('public class ' + class_name)
         brace = text.index('{', start)
         depth, end = 1, brace + 1
         while depth:
@@ -96,6 +97,16 @@ def build():
     handler_source = CODE / 'client-source/MyClientStoryNPCEntityHandler.cs'
     handler = ROOT / 'unity/Assets/Game/Runtime/Official/EntityContainers/MyClientStoryNPCEntityHandler.cs'
     handler_hash = verify_exclusive_handler(handler_source.read_text('utf-8-sig'), handler.read_text('utf8'))
+    ordinary_source = CODE / 'client-source/MyClientEntityHandler.cs'
+    ordinary = handler.with_name('MyClientEntityHandler.cs')
+    ordinary_hash = verify_exclusive_handler(ordinary_source.read_text('utf-8-sig'), ordinary.read_text('utf8'), 'MyClientEntityHandler')
+    removal_receipt = ROOT / 'assets/reference/official-map/current-story-npc-removal-source-manifest.json'
+    removal = json.loads(removal_receipt.read_bytes())
+    if removal['manifest'] != manifest['manifest']:
+        raise ValueError('Use the selected original story entity removal handler')
+    for relative, digest in removal['outputs'].items():
+        if sha((ROOT / relative).read_bytes()) != digest:
+            raise ValueError('Original story removal dependency differs: ' + relative)
     chick_proof = ROOT / 'assets/reference/official-map/current-island-chick-views-source-manifest.json'
     registry_source = ROOT / 'unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/Npcs/registry.json'
     chick = json.loads(chick_proof.read_bytes())
@@ -115,20 +126,25 @@ def build():
         'Presentation/World/NativeStoryNpcScope.cs',
         'Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeStoryNpcs.cs',
         'Offline/World/NativeMap14ClientEntities/NativeMap14ClientEntityState.cs')]
-    inputs = [source, handler_source, CODE / 'client-source/MapEntityMoveNode.cs',
+    inputs = [source, handler_source, ordinary_source, removal_receipt,
+        CODE / 'common-source/Common/GridGroundComponent.cs', CODE / 'common-source/Common/GridVisibilityAgentComponent.cs',
+        CODE / 'common-source/AStar/AStarUtils.cs', CODE / 'common-source/AStar/DefaultAStarMovableHandler.cs',
+        CODE / 'client-source/MapEntityMoveNode.cs',
         CODE / 'common-source/Common/MapEntityFunctionDisableInfoParser.cs', CODE / 'client-source/AddMapEntityAroundPlayerNode.cs', CODE / 'client-source/AddMapEntityAtPosNode.cs', chick_proof, registry_source,
         ROOT / 'unity/Assets/Official/World/Map/10/Source/island-stories.json']
+    verified_code = OfficialSource().verify_code_files([path for path in inputs if path.suffix == '.cs'])
     outputs = [MOVEMENT, REGISTRY, MOVEMENT.parent / 'Zjcs.Official.StoryEntityMovement.asmdef', *adapter_paths]
-    proof = dict(manifest=manifest['manifest'], assemblies=[record(path) for path in assemblies], inputs=[record(path) for path in inputs],
+    proof = dict(verified_code=verified_code, manifest=manifest['manifest'], assemblies=[record(path) for path in assemblies], inputs=[record(path) for path in inputs],
         tools=[record(Path(__file__))], outputs=[record(path) for path in outputs],
         original_movement_body_tokens_sha256=sha(tokens(expected).encode()),
         current_exclusive_handler_body_tokens_sha256=handler_hash,
+        current_ordinary_handler_body_tokens_sha256=ordinary_hash,
         boundaries=['Original MoveAgent, original shared clock, original GridMover/GridGround path queries and rotated body offsets',
-            'Source exclusive NPC identity, component initialization, Awake, MyStart, removal and native root resource lifetime',
-            'The presentation event partition owns its root and exclusive actors; placed entities remain with the map renderer'],
-        scope='Current 8417 exclusive NPC and its movement in the production island story adapter. Complete placed roots, player root and other story actors remain separate integration work.')
+            'Source ordinary/exclusive NPC identities, component initialization, Awake, MyStart, removal and native root resource lifetime',
+            'The presentation event partition owns its root and ordinary/exclusive story actors; placed entities remain with the map renderer'],
+        scope='Current 8417 ordinary and exclusive NPC creation, original movement and source entity removal in the production island story adapter. Complete placed roots, player root and other story actors remain separate integration work.')
     RECEIPT.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n', 'utf8')
-    print('Verified current original story movement and complete exclusive NPC handler')
+    print('Verified current original story movement, both client handlers and original entity removal')
 
 
 if __name__ == '__main__':

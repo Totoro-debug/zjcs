@@ -103,12 +103,7 @@ namespace Zjcs.Offline.World.MainlinePlayerState
                     setRegionStatus.Invoke(player, new object[] { map.MapClassId, activated.Region, Enum.ToObject(statusType, 2) });
                 }
             }
-            var update = playerType.GetMethod("UpdateBlackboardData").MakeGenericMethod(typeof(long));
-            foreach (string tag in save.World.CompletedEntityTags)
-            {
-                var key = Activator.CreateInstance(shared.CommonType("BlackboardDataKeyMapLogicEntityEnd"), tag);
-                update.Invoke(player, new[] { key, (object)1L });
-            }
+            new MainlineMapLogicCompletion(world, player).Synchronize(save);
             return player;
         }
 

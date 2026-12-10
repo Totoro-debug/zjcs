@@ -328,7 +328,6 @@ namespace Zjcs.Presentation.World
             : 0;
 
         private bool IsStoryTagCompleted(string tag) =>
-            (progressionSave.Save.World.CompletedEntityTags.Contains(tag)
-                || localSave.mapLogicStates.Any(value => value != null && value.Tag == tag && value.State < 0));
+            mainlineSharedState != null && mainlineSharedState.IsEntityTagCompleted(tag, progressionSave.Save);
     }
 }

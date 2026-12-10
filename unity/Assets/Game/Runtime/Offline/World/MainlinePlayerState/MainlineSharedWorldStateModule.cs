@@ -16,6 +16,7 @@ namespace Zjcs.Offline.World.MainlinePlayerState
         private readonly MainlineSharedWorld world;
         private readonly int mapClassId;
         private object player;
+        private readonly MainlineMapLogicCompletion logicCompletion;
 
         public MainlineSharedWorldStateModule(MainlineSharedWorld world, OfflineMainlineSave save,
             int mapClassId, long playerId,
@@ -28,6 +29,7 @@ namespace Zjcs.Offline.World.MainlinePlayerState
             if (readRegionPoints == null) throw new ArgumentNullException(nameof(readRegionPoints));
             this.mapClassId = mapClassId;
             player = MainlineSharedPlayerProjection.Create(world, save, playerId, readRegionPoints);
+            logicCompletion = new MainlineMapLogicCompletion(world, player);
         }
 
         public object Player => player ?? throw new ObjectDisposedException(nameof(MainlineSharedWorldStateModule));
@@ -55,12 +57,20 @@ namespace Zjcs.Offline.World.MainlinePlayerState
 
             MainlineSharedPlayerProjection.SynchronizeActivations(world, player, save);
             MainlineSharedPlayerProjection.SynchronizeRegionProgress(player, mapClassId, rawRegionPoints);
+            logicCompletion.Synchronize(save);
             if (world.IsReady)
                 world.SynchronizeClientState(states, regionStatus);
             else
                 world.SynchronizeEntityStates(states);
             if (world.IsReady)
                 world.SynchronizeClientCharacter(characterX, characterY);
+        }
+
+        public bool IsEntityTagCompleted(string tag, OfflineMainlineSave save)
+        {
+            EnsurePlayer();
+            logicCompletion.Synchronize(save);
+            return logicCompletion.IsMet(tag);
         }
 
         public void Dispose()

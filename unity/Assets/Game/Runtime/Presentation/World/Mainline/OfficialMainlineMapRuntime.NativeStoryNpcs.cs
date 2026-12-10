@@ -3,6 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Threading;
+using Newtonsoft.Json.Linq;
+using Zjcs.Official.StoryNpcRequests;
+using Zjcs.Official.StoryPlayableRequests;
 using UnityEngine;
 using Cysharp.Threading.Tasks;
 using Zjcs.Offline.NativeSpine;
@@ -24,6 +28,7 @@ namespace Zjcs.Presentation.World
         private NativeSpineAppearanceBindings nativeStoryNpcAppearance;
         private AppearanceAssetManager nativeStoryNpcMaterials;
         private NativeStoryMove activeNativeStoryMove;
+        private CancellationTokenSource nativeStoryRemovalCancellation;
 
         private void UpdateNativeStoryNpcMaterials() => nativeStoryNpcMaterials?.Update();
 
@@ -55,7 +60,7 @@ namespace Zjcs.Presentation.World
                     actor.myGridTransform.ResetScale();
                     storyEntities.Add(node.id, actor.gameObject);
                     storyEntityClasses.Add(node.id, node.entityClassId);
-                });
+                }, exclusive: node.type == "AddMapExclusiveNpcAtPosNode");
             if (storyRunning) resume(StoryNext(node, "Exit"));
         }
         [Serializable] private sealed class NativeStoryNpcFields { public int Movable, Direction; }
@@ -201,14 +206,44 @@ namespace Zjcs.Presentation.World
             { storyEntityClasses.Remove(id); storyEntities.Remove(id); }
             if (storyRunning) resume(next);
         }
+        private IEnumerator RemoveNativeStoryEntities(Map10RuntimeStoryNode node)
+        {
+            var resume = storyResume;
+            var fields = JObject.Parse(node.sourceJson);
+            var entityPorts = fields["Entitys"] as JArray;
+            var targets = new List<MyEntity>();
+            var graphIds = new List<int>();
+            for (int index = 0; index < (entityPorts?.Count ?? 0); index++)
+            {
+                int id = StoryNext(node, "Entitys " + index);
+                if (!storyEntities.TryGetValue(id, out var target) || !target) continue;
+                if (!nativeStoryNpcs.Owns(target) || !target.TryGetComponent<MyEntity>(out var actor))
+                    throw new InvalidOperationException("Original story removal requires the restored native entity root: " + id);
+                targets.Add(actor); graphIds.Add(id);
+            }
+            var sourcePlayables = fields["EntityPlayables"] as JArray;
+            if (sourcePlayables?.Count > 0)
+                throw new InvalidOperationException("Bind the source story entity removal playables before running this graph.");
+            var proxy = new StoryHandleProxy();
+            proxy.BindMyPlayableManager(new Zjcs.Official.StoryPlayableManager.ActivePlayableManagerInfo
+                { MyPlayableManager = GetMainlinePlayableScope().Manager });
+            var handler = new StoryEntityPlayRemovePlayableHandler { MapRootManagerProxy = nativeStoryNpcs, StoryHandleProxy = proxy };
+            nativeStoryRemovalCancellation ??= new CancellationTokenSource();
+            var task = handler.Play(false, targets, new List<StoryPlayableSelect>(), nativeStoryRemovalCancellation.Token);
+            while (task.Status == UniTaskStatus.Pending) yield return null;
+            task.GetAwaiter().GetResult();
+            foreach (int id in graphIds) { storyEntities.Remove(id); storyEntityClasses.Remove(id); }
+            if (storyRunning) resume(StoryNext(node, "Exit"));
+        }
         private void ClearNativeStoryNpcs()
         {
             activeNativeStoryMove?.Dispose(); activeNativeStoryMove = null;
+            nativeStoryRemovalCancellation?.Cancel(); nativeStoryRemovalCancellation?.Dispose(); nativeStoryRemovalCancellation = null;
             nativeStoryNpcs?.ClearActors();
         }
         private void DisposeNativeStoryNpcs()
         {
-            activeNativeStoryMove?.Dispose(); activeNativeStoryMove = null;
+            ClearNativeStoryNpcs();
             nativeStoryNpcs?.Dispose(); nativeStoryNpcs = null;
             if (nativeStoryNpcAppearance != null) ReleaseNativeStoryNpcAppearance(nativeStoryNpcAppearance, nativeStoryNpcMaterials).Forget();
             nativeStoryNpcAppearance = null; nativeStoryNpcMaterials = null;

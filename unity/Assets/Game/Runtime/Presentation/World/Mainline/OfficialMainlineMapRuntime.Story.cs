@@ -176,9 +176,7 @@ namespace Zjcs.Presentation.World
                 return progressionSave.StageWinCount(condition.StageId) > 0
                     || localSave.completedStages.Contains(condition.StageId);
             if (condition._type == "MapLogicEntityEndByTagCondition")
-                return progressionSave.Save.World.CompletedEntityTags.Contains(condition.Tag)
-                    || localSave.mapLogicStates.Any(value => value != null && value.Tag == condition.Tag
-                        && value.State < 0);
+                return IsStoryTagCompleted(condition.Tag);
             if (condition._type == "PlayerProfessionCondition")
                 return condition.Profession == 0;
             if (condition._type == "InitialWeaponCondition")

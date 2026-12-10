@@ -36,7 +36,7 @@ namespace Zjcs.Presentation.World
     public sealed class NativeStoryNpcScope : IServiceProvider, IECViewInjection, IECViewFrameSource, IECViewMapRootLifetime,
         IEntityLoadContainer, IMyContainerHandler, IMapMovementContainer, IEcEntityBufferEventHandleModule,
         ILegacyWorldStageEntityLookup, IApplicationService, IEntityPoolScheduler, IMapDisplayInstantiation,
-        IProfessionTipDotSystem, IProfessionTipDotSystemController, IEntityTipDotQueries, INativeMap14ClientMovement, IDisposable
+        IProfessionTipDotSystem, IProfessionTipDotSystemController, IEntityTipDotQueries, INativeMap14ClientMovement, Zjcs.Official.StoryNpcRequests.IStoryNpcMapRoot, IDisposable
     {
         readonly MainlineSharedWorld world;
         readonly object player, functionDisablePolicy;
@@ -84,15 +84,16 @@ namespace Zjcs.Presentation.World
             var initialize = MyContainer.Init(state, new Bootstrap(this));
             while (initialize.MoveNext()) yield return initialize.Current;
         }
-        public IEnumerator Create(int classId, Pos2d position, bool movable, Action<NativeEntity> callback)
+        public IEnumerator Create(int classId, Pos2d position, bool movable, Action<NativeEntity> callback, bool exclusive = true)
         {
             NativeEntity actor = null;
             bool completed = false;
-            MyContainer.MyClientStoryNPCEntityHandler.CreateClientEntity(classId, position,
-                entity => { actor = entity; completed = true; }, movable);
+            Action<NativeEntity> created = entity => { actor = entity; completed = true; };
+            if (exclusive) MyContainer.MyClientStoryNPCEntityHandler.CreateClientEntity(classId, position, created, movable);
+            else MyContainer.MyClientEntityHandler.CreateClientEntity(classId, position, created, movable);
             while (!completed && !Destroying) yield return null;
             if (Destroying) yield break;
-            if (!actor) throw new InvalidOperationException("Original exclusive NPC creation failed: " + classId);
+            if (!actor) throw new InvalidOperationException("Original story NPC creation failed: " + classId);
             callback(actor);
         }
         public IEnumerator Remove(int classId)
@@ -101,7 +102,11 @@ namespace Zjcs.Presentation.World
             MyContainer.MyClientStoryNPCEntityHandler.RemoveClientEntity(classId, () => done = true);
             while (!done && !Destroying) yield return null;
         }
-        public void ClearActors() => MyContainer.MyClientStoryNPCEntityHandler.RemoveAllClientEntities();
+        public void ClearActors()
+        {
+            MyContainer.MyClientEntityHandler.RemoveAllClientEntities();
+            MyContainer.MyClientStoryNPCEntityHandler.RemoveAllClientEntities();
+        }
         public bool Owns(GameObject actor) => actor && actor.transform.IsChildOf(root.transform);
         public bool HasMoveAgent(NativeEntity actor) => actor.GetComponent<Zjcs.Official.EntityClientComponents.MoveAgent>();
         public void AddMoveAgent(NativeEntity actor)
@@ -195,7 +200,7 @@ namespace Zjcs.Presentation.World
             if (Destroying) return;
             Destroying = true;
             root.SetActive(false);
-            MyContainer.MyClientStoryNPCEntityHandler.RemoveAllClientEntities();
+            ClearActors();
             MyContainer.RemoveAllEntities();
             Loader?.Dispose(); displayLowMemorySubscription.Dispose(); displays.Dispose(); index.Dispose(); instanceScope.Dispose();
             if (ReferenceEquals(EntityTipDotServices.Queries, this)) EntityTipDotServices.Queries = previousTip;

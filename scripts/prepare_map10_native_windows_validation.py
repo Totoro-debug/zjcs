@@ -69,8 +69,8 @@ SOURCES = [
 
 def prepare(work):
     prepare_audio(work)
-    stage_runtime_modules(work / 'world-unity', ROOT / 'unity/Assets/Game/Runtime', ['Zjcs.Offline.World.NativeMapNpcPresentation', 'Zjcs.Offline.World.NativeMap14ClientEntities', 'Zjcs.Offline.World.NativeMap14VisibilityHandlers', 'Zjcs.Official.StoryEntityMovement'])
-    for relative in ('Assets/Official/World/Map/10/NativeNpcViewsCurrent', 'Assets/Game/Resources/Map10/NativeStoryPlayables', 'Assets/Official/World/Shared/NativeEntityStoryConfigurationCurrent'):
+    stage_runtime_modules(work / 'world-unity', ROOT / 'unity/Assets/Game/Runtime', ['Zjcs.Offline.World.NativeMapNpcPresentation', 'Zjcs.Offline.World.NativeMap14ClientEntities', 'Zjcs.Offline.World.NativeMap14VisibilityHandlers', 'Zjcs.Official.StoryEntityMovement', 'Zjcs.Official.StoryNpcRequests', 'Zjcs.Offline.World.MainlinePlayerState'])
+    for relative in ('Assets/Official/World/Map/10/NativeNpcViewsCurrent', 'Assets/Game/Resources/Map10/NativeStoryPlayables', 'Assets/Official/World/Shared/NativeEntityStoryConfigurationCurrent', 'Assets/Official/World/Shared/NativeMapLogicCompletionCurrent'):
         shutil.copytree(ROOT / 'unity' / relative, work / 'world-unity' / relative, dirs_exist_ok=True)
     build(work)
     project = work / 'world-unity'
