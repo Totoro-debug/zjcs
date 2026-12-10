@@ -196,3 +196,5 @@
 Windows 原生音频引擎与 DSP 沿[当前平台 SDK 来源](../../assets/reference/battle-animation/current-wwise-windows-sdk-source-manifest.json)维护：固定来源 APK 的实际 SDK 版本与厂商 Windows 包对应，各现有二进制及导入配置保持一致。平台 DLL 保留独立厂商来源、Profile／Release／DSP 的加载分工与既有 ABI 适配；游戏设置、音频包、媒体及路由各自维护当前来源。
 
 原生音频的全局与 Windows 初始化设置按[当前启动包设置来源](../../assets/reference/battle-animation/current-wwise-windows-settings-source-manifest.json)对应 Launch 包的实际 WwiseGlobal 资源。保留 Windows 平台投影、原生用户／高级／通信参数、属性列表和 SDK 脚本绑定；内容与格式一致时沿用载荷，不接入未使用的平台资源。
+
+既有魔神结算 3803 RT 怪物清单与目录按[当前来源](../../assets/reference/battle-animation/current-rt-monster-catalogs-source-manifest.json)核对完整骨骼包、渲染参数、变换、动画、材质、贴图及网格副本引用；运行读取所用历史标签独立于真实当前输入保留，素材内容与格式一致时直接沿用，不扩大怪物资源范围。

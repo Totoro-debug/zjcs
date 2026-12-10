@@ -600,3 +600,5 @@
 [既有路障弹窗图标](npc-assistance/current-roadblock-dialog-icons-source-manifest.json)沿实际历史包与当前来源比较完整严格层级字段及真实引用；对引用表重排保留原投影。精灵使用当前完整输出凭据，并核对 PNG 单精灵导入身份；保留五个已有图标、局部编号和 GUID，不扩展界面资源，同格式直接沿用。
 
 [既有路障显示目录](npc-assistance/current-roadblock-display-catalog-source-manifest.json)沿完整当前输出凭据核对五组显示与图标、背景及激活音效，区域标签和背景映射以当前原生配置表为准；背景同时对应实际当前 Sprite。目录中的历史版本字符串为现有运行入口兼容标签，实际资源输入另记当前来源；保留载荷、引用顺序与 GUID，不扩大范围，同格式直接沿用。
+
+[既有魔神结算与活动 RT 怪物清单和目录](battle-animation/current-rt-monster-catalogs-source-manifest.json)沿完整当前素材输出凭据核对渲染器、骨骼、变换链、动画、材质、贴图和网格副本的全部已用字段与实际引用。骨骼统计、附件类别及图集页由现有完整当前数据包核对；公共外观配置只选择已有低清加载器，着色器复用当前程序。历史读取标签和提取来源保留为兼容资料，真实当前输入另记，不扩展怪物范围，同格式直接沿用。
