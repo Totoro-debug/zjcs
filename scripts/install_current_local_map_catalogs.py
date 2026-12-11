@@ -29,10 +29,10 @@ def guid(raw):
     return re.search(rb'(?m)^guid: ([a-f0-9]{32})', raw)[1].decode()
 
 
-def stage(work, removal_path, selection_path):
+def stage(work, removal_path, selection_path, receipt=RECEIPT, supplements=()):
     assert work.parent == (ROOT / 'output/validation').resolve()
     work.mkdir(exist_ok=True)
-    assert not (ROOT / RECEIPT).exists()
+    assert not (ROOT / receipt).exists()
     source = OfficialSource()
     removal, selection = json.loads(removal_path.read_bytes()), json.loads(selection_path.read_bytes())
     assert removal['manifest'] == selection['manifest'] == source.version
@@ -56,7 +56,7 @@ def stage(work, removal_path, selection_path):
         if not (ROOT / path).is_file() or not (ROOT / (path + '.meta')).is_file():
             continue
         candidates.setdefault(guid((ROOT / (path + '.meta')).read_bytes()), []).append(row)
-    for receipt_path in SUPPLEMENTS:
+    for receipt_path in dict.fromkeys((*SUPPLEMENTS, *supplements)):
         doc = json.loads(read(receipt_path))
         assert doc['manifest'] == source.version and doc['apk_sha256'] == source.apk_sha256
         for index, row in enumerate(doc['outputs']):
@@ -141,7 +141,7 @@ def stage(work, removal_path, selection_path):
     assert outputs, 'No complete current catalog selected'
     used = {b['guid'] for row in outputs for b in row['bindings']}
     dependencies = {g: row for g, row in dependencies.items() if g in used}
-    staged[RECEIPT] = encode(dict(manifest=source.version, apk_sha256=source.apk_sha256,
+    staged[receipt] = encode(dict(manifest=source.version, apk_sha256=source.apk_sha256,
         inputs=[dict(path=p, sha256=h) for p, h in sorted(inputs.items())], dependencies=dependencies, outputs=outputs,
         operation='Rebuild only existing local identity maps whose complete referenced assets have authenticated current source coverage; preserve all original local address aliases, asset GUIDs, object IDs and catalog fields. These local loading aliases do not select a resource version. No content asset or unused catalog entry is added'))
     for path, raw in staged.items():
@@ -159,8 +159,10 @@ if __name__ == '__main__':
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--removal-plan', type=Path)
     parser.add_argument('--selection', type=Path)
+    parser.add_argument('--receipt', default=RECEIPT)
+    parser.add_argument('--supplement', action='append', default=[])
     args = parser.parse_args()
     if args.action == 'stage':
-        stage(args.work.resolve(), args.removal_plan.resolve(), args.selection.resolve())
+        stage(args.work.resolve(), args.removal_plan.resolve(), args.selection.resolve(), args.receipt, args.supplement)
     else:
         install(args.work.resolve())

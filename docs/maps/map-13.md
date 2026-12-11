@@ -24,7 +24,7 @@
 
 既有原生地块按[共用地块接入约定](common-modules.md#区域地图)使用当前 APK 与资源；地形分块、场景及纹理分别维护来源。
 
-原场景、环境、区域标签、实体材质、实体纹理、地形及 NPC 外观演出加载目录按上述共用约定使用完整当前依赖，保留原地址别名、目录格式和资源身份；相机、字体与渲染管线目录分别处理。
+原场景、环境、区域标签、实体材质、实体纹理、地形及 NPC 外观演出加载目录按上述共用约定使用完整当前依赖，保留原地址别名、目录格式和资源身份；字体与渲染管线目录分别处理。相机加载目录按[当前目录来源](../../assets/reference/official-map/current-map13-camera-catalog-source-manifest.json)关联当前 Volume 及 Bloom 子对象，保留原地址别名、GUID 和本地对象编号。
 
 原有战力等级配色和全局 Volume／Bloom 配置按[当前原生配置来源](../../assets/reference/official-map/current-map13-native-configs-source-manifest.json)重新生成完整字段，保留原脚本绑定、对象编号、资源身份与配置格式；同格式直接替换，相机加载目录分别维护。
 
