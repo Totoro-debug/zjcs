@@ -208,7 +208,7 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
                 if path.suffix == '.json' and path.is_file(): seeds.append(path)
     for relative in ('Assets/Game/Resources/Character', 'Assets/Game/Resources/CharacterCreation',
                      'Assets/Game/Resources/Equipment', 'Assets/Game/Resources/Partners',
-                     'Assets/Game/Resources/Skills',
+                     'Assets/Game/Resources/Skills', 'Assets/Game/Resources/Startup',
                      'Assets/Game/Resources/World', 'Assets/Game/Resources/Commerce',
                      'Assets/Game/Resources/ProfessionUI', 'Assets/Game/Resources/Combat',
                      'Assets/Official/World/Map/10/Resources', 'Assets/StreamingAssets',
