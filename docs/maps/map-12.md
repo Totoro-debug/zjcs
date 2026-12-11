@@ -10,6 +10,8 @@
 
 既有石碑循环与消失演出预制体按[当前石碑演出来源](../../assets/reference/official-map/current-stele-native-prefabs-source-manifest.json)重新接入完整官方层级和组件字段，复用已有当前依赖，保留 GUID、对象编号及同格式直接替换约定；实体预制体与规则配置分别迁移。
 
+石碑演出的原加载目录按[当前目录来源](../../assets/reference/official-map/current-stele-playable-catalog-source-manifest.json)读取当前实体周期交互字段中的实际演出引用，关联已接入的完整预制体根对象，保留原目录格式、实体选择和 GUID。
+
 匹配界面既有显示动画按[当前动画来源配置](../../assets/reference/official-map/current-map12-matching-animation-source-manifest.json)维护。完整原始片段一致时沿用原生曲线、事件、缺省目标适配及本地 GUID；窗口层级、音频和匹配规则分别维护来源。
 
 既有对话立绘与表情沿当前官方组件中的精灵代理更新，图片与立绘布局配套维护，见[当前立绘来源](../../assets/reference/official-map/current-map11-map12-dialogue-portraits-source-manifest.json)。
