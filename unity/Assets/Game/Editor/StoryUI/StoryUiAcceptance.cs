@@ -77,6 +77,8 @@ namespace Zjcs.Editor.StoryUI
                     Require(Array.TrueForAll(story.nodes, node => !string.IsNullOrEmpty(node.sourceJson)),
                         "legacy source graph supplies every original node's parameters");
                 }
+                CheckWaitClickWindowReplacement();
+                Debug.Log("Story UI transient popup click rebind passed.");
                 root = new GameObject("Story UI contract scope", typeof(RectTransform));
                 root.GetComponent<RectTransform>().sizeDelta = new Vector2(1080, 1920);
                 root.SetActive(false);
@@ -189,6 +191,44 @@ namespace Zjcs.Editor.StoryUI
                 Application.logMessageReceived -= Observe;
                 EditorApplication.isPlaying = false;
             }
+        }
+
+        private static void CheckWaitClickWindowReplacement()
+        {
+            const string key = "contract.transient.button";
+            var nodes = new Zjcs.Official.StoryNodes.StoryNodeRegisterMgr();
+            var ui = new StoryUiModule(_ => null, nodes);
+            GameObject oldOwner = CreateButton("Old story popup button");
+            GameObject newOwner = null;
+            IEnumerator wait = null;
+            try
+            {
+                nodes.RegisterNode(key, oldOwner);
+                wait = ui.WaitClick(key, true, false, 1);
+                Require(wait.MoveNext(), "original registered button starts the click wait");
+
+                nodes.UnregisterNode(key);
+                UnityEngine.Object.DestroyImmediate(oldOwner);
+                oldOwner = null;
+                newOwner = CreateButton("Replacement story popup button");
+                nodes.RegisterNode(key, newOwner);
+                Require(wait.MoveNext(), "a replacement popup rebinds the still waiting click node");
+                newOwner.GetComponent<Button>().onClick.Invoke();
+                Require(!wait.MoveNext(), "the replacement popup's click completes the authored wait");
+            }
+            finally
+            {
+                (wait as IDisposable)?.Dispose();
+                if (oldOwner) UnityEngine.Object.DestroyImmediate(oldOwner);
+                if (newOwner) UnityEngine.Object.DestroyImmediate(newOwner);
+            }
+        }
+
+        private static GameObject CreateButton(string name)
+        {
+            var owner = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            owner.GetComponent<Button>().interactable = true;
+            return owner;
         }
 
         private static void Observe(string message, string stack, LogType type)

@@ -113,16 +113,36 @@ namespace Zjcs.Offline.Story
                 if (!button) throw new InvalidOperationException("Original registered story Button is missing: " + key);
                 button.onClick.AddListener(clicked);
                 if (needMask) masks?.SetInvisibleMask(true);
-                while (!button.isActiveAndEnabled)
+                while (button && !button.isActiveAndEnabled)
                 {
                     if (endOnUnregister && unregistered) yield break;
                     yield return null;
                 }
-                if (needMask) masks?.OpenRectMask(button, maskSetting ?? new MaskSetting());
+                if (!button)
+                {
+                    // A popup can be replaced while the authored click node is
+                    // waiting. Preserve the wait across that UI lifetime and
+                    // bind the next registration unless the source explicitly
+                    // ends on unregister.
+                    if (endOnUnregister) yield break;
+                    button = null;
+                    registered = null;
+                }
+                if (needMask && button) masks?.OpenRectMask(button, maskSetting ?? new MaskSetting());
                 while (clicks < clickTimes)
                 {
                     if (!waitRegister && (!registered || !registered.activeSelf)) yield break;
                     if (endOnUnregister && unregistered) yield break;
+                    if (!button)
+                    {
+                        registered = nodes.GetNode(key);
+                        if (!registered) { yield return null; continue; }
+                        button = selectButton == null ? registered.GetComponent<Button>() : selectButton(registered);
+                        if (!button) throw new InvalidOperationException("Original registered story Button is missing: " + key);
+                        button.onClick.AddListener(clicked);
+                        if (!button.isActiveAndEnabled) { yield return null; continue; }
+                        if (needMask) masks?.OpenRectMask(button, maskSetting ?? new MaskSetting());
+                    }
                     yield return null;
                 }
             }
