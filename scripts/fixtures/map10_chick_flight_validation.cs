@@ -123,6 +123,7 @@ public static class Map10ChickFlightValidation
         var actors = (Dictionary<int, GameObject>)Read(runtime, "storyEntities");
         bool observed = false, started = false, stopped = false, restored = false, facing = false, captured = false;
         Pos2d endpoint = default;
+        Pos2d nativePathEndpoint = default;
         MyEntity actor = null;
         Animator animator = null;
         MoveAgent movement = null;
@@ -146,6 +147,16 @@ public static class Map10ChickFlightValidation
                     movement = actor.GetComponent<MoveAgent>(); animator = actor.GetComponentInChildren<Animator>(true);
                     Require(movement && animator && target.GetComponentInChildren<Spine.Unity.SkeletonMecanim>(true).valid,
                         "The complete current native actor and its real movement and animation components are live");
+                    var active = (Map10RuntimeStory)Read(runtime, "activeStory");
+                    var moveNode = active.nodes.Single(value => value.type == "MapEntityMoveNode");
+                    Type fieldsType = typeof(OfficialMainlineMapRuntime).GetNestedType("NativeMoveFields", BindingFlags.NonPublic);
+                    object fields = JsonUtility.FromJson(moveNode.sourceJson, fieldsType);
+                    var authoredDestination = (Pos2d)fieldsType.GetField("Destination", Flags).GetValue(fields);
+                    if ((int)fieldsType.GetField("UseCoordinateType", Flags).GetValue(fields) == 1)
+                        authoredDestination += start;
+                    var nativePath = (IList)Call(runtime, "BuildNativeStoryPath", actor, fields, start, authoredDestination);
+                    Require(nativePath != null && nativePath.Count > 0, "The original grid mover returns a reachable story path");
+                    nativePathEndpoint = (Pos2d)nativePath[nativePath.Count - 1];
                     observed = true;
                 }
                 if (!started && movement.IsMoving)
@@ -173,9 +184,10 @@ public static class Map10ChickFlightValidation
             }
             yield return null;
         }
-        Require(observed && started && stopped && endpoint == destination && restored && facing && captured,
-            "The original flight reaches its fog-limited or authored path endpoint and restores animation/facing before removal: " + key
+        Require(observed && started && stopped && endpoint == nativePathEndpoint && restored && facing && captured,
+            "The original flight reaches the native grid-mover path endpoint and restores animation/facing before removal: " + key
                 + " observed=" + observed + " started=" + started + " stopped=" + stopped + " endpoint=" + endpoint.X + "," + endpoint.Y
+                + " nativePathEndpoint=" + nativePathEndpoint.X + "," + nativePathEndpoint.Y
                 + " runRestored=" + restored + " facing=" + facing + " captured=" + captured);
         if (!runs) Require(visited.Contains(new Pos2d(20, 35)) && visited.Contains(new Pos2d(23, 33)),
             "The second flight follows the authored corner tiles and ends at the path's last tile, not its unused Destination field");
