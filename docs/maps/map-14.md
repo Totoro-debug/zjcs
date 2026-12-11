@@ -10,6 +10,8 @@
 
 既有剧情实体标签、注册点及位置参数按[当前定位来源](../../assets/reference/official-map/current-map14-story-spatial-source-manifest.json)维护，保留已有实体范围和数据结构。
 
+显示查询使用的完整逻辑实体标签表按[当前原始表来源](../../assets/reference/official-map/current-map14-entity-tags-source-manifest.json)替换，并同步已有加载目录中的内容摘要及条目来源。原生 Luban 字段布局、GUID 与加载路径保持一致；地图表、区域表及其目录整体来源另行维护。
+
 既有对白、背景音乐与实体 Timeline 音频的版本及来源绑定见[当前音频清单](../../assets/reference/official-map/current-existing-map-audio-source-manifest.json)，共用处理约定见[官方来源](../../assets/reference/SOURCES.md)。
 
 已由当前 PCM 承接且无引用的旧 Vorbis 副本按[退役绑定](../../assets/reference/official-map/current-obsolete-map14-audio-source-manifest.json)清理，历史转换凭据保留原身份。

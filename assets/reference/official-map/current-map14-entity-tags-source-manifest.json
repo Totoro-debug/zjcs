@@ -1,0 +1,47 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator_sha256": "23f82c324ad83b6914babbebb8c1d9b84bd9ad4458164f8ae545d5f308f7d164",
+  "inputs": {
+    "assets/reference/official-map/map14-native-display-data-source-manifest.json": "3c898745a99e1b2a6bed8855b9a29bf629b477c9788d0f62e27ae3fe6a1b289e",
+    "unity/Assets/Official/World/Map/14/NativeDisplayData/Resources/Map14/DisplayData/map_logic_entity_tag.g.bytes": "7572ea6f3a17ae15382a3f62a0964f7289c5a32c855c2963f26163a2d8a320d3",
+    "unity/Assets/Official/World/Map/14/NativeDisplayData/Resources/Map14/DisplayData/map_logic_entity_tag.g.bytes.meta": "97460da1a777f2830cc567d4f6525ab09e789420514dcfdc0bd3d4d49e180a5a",
+    "unity/Assets/Official/World/Map/14/NativeDisplayData/Resources/Map14/DisplayData/catalog.json": "e45e968487a7d048461023ed39c962f917c65744f9319f9ffbae75c20e4e55f0",
+    "unity/Assets/Official/World/Map/14/NativeDisplayData/Resources/Map14/DisplayData/catalog.json.meta": "428f835a2337ea58520d6c3b8b351fc0d9adeb64f49ed50f679b72a4a36afedc",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/TbMapLogicEntityTagInfo.cs": "f9d24a98b64bbb9996e9689c209cec160fd9131d31d373b4c9b68fe8b3490703",
+    ".tools/source-packages/current/official-code/common-source/Common/MapLogicEntityTagInfo.cs": "f00142ad8f5ac39828a9155f0460f6a62c35fd20875697b791bd4c8633f19ce6",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "unity/Assets/Official/World/Map/14/SharedRuntime/Console.bytes": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeDisplayData/Resources/Map14/DisplayData/map_logic_entity_tag.g.bytes",
+      "previous_sha256": "7572ea6f3a17ae15382a3f62a0964f7289c5a32c855c2963f26163a2d8a320d3",
+      "sha256": "84b4ddef6cc8ce8bd410ce16efba3505bf38f472a1e3c14593e3a9331569268a",
+      "meta_sha256": "97460da1a777f2830cc567d4f6525ab09e789420514dcfdc0bd3d4d49e180a5a",
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_map.bundle",
+        "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+        "path_id": "308904620314379306",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 222861,
+        "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+      },
+      "object_sha256": "691e80a153f229d48850605787148596ceefd47df757ff55f3fe874defb34ebc"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeDisplayData/Resources/Map14/DisplayData/catalog.json",
+      "previous_sha256": "e45e968487a7d048461023ed39c962f917c65744f9319f9ffbae75c20e4e55f0",
+      "sha256": "a599b6f63916fccb92ee35ece0bd4e333db6f81edcd1827e4beadd4284e1e4fb",
+      "meta_sha256": "428f835a2337ea58520d6c3b8b351fc0d9adeb64f49ed50f679b72a4a36afedc"
+    }
+  ],
+  "format": "Existing complete Luban table read by the authenticated current constructor; all old/new rows have identical ordered primitive fields and consume the complete input. Existing extension, GUID and load path retained.",
+  "scope": "Only the logical entity tag entry is current-tagged; map and area tables and the catalog root historical label are maintained separately.",
+  "operation": "Direct same-format replacement of the installed logical entity tag table and its exact loading digest. Current table constructors and installed Console bytes share the authenticated selected source. No unused tables converted and no runtime version selection added."
+}
