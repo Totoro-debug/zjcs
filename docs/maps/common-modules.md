@@ -18,6 +18,8 @@
 
 资源点管理器的已有独立预制体按[当前子层级来源](../../assets/reference/official-map/current-minimap-resource-manager-source-manifest.json)从官方小地图主预制体中的原生管理器节点提取，保留原本的独立根节点、字段结构和本地脚本绑定；动态资源 GUID 字典保持当前官方配置，资源目录分别维护来源。
 
+地图 13 原有资源点加载目录及两份 JSON 按[当前目录来源](../../assets/reference/official-map/current-minimap-resource-catalog-source-manifest.json)使用已有当前配置投影，关联当前管理器、资源点预制体及图标；保留原加载入口、GUID 和字段格式，同格式直接替换，不新增未使用的资源。
+
 ## 区域等级
 
 区域内容等级读取 `Level`，位阶读取 `SubRank`；它们与人物等级、区域进入门槛分别维护，不互相替代。
