@@ -24,15 +24,16 @@ GROUPS=('NativeMiniMapMarks','NativeMiniMapResourcePoints','NativeMiniMapDescrip
         'NativeMiniMapFilter','NativeMiniMapMarkDialogs','NativeMiniMapWindows')
 
 
-def stage(work,removal_path,selection_path):
+def stage(work,removal_path,selection_path,receipt=RECEIPT,only_names=None):
     assert work.parent==(ROOT/'output/validation').resolve()
     work.mkdir(exist_ok=True)
-    assert not (ROOT/RECEIPT).exists()
+    assert not (ROOT/receipt).exists()
     source=OfficialSource();cache=source.prepared_path/'native-conversion'
     removal=json.loads(removal_path.read_bytes());selection=json.loads(selection_path.read_bytes())
     assert removal['manifest']==selection['manifest']==source.version
     targets=[r for r in removal['removal'] if r['kind']=='obsolete_payload' and r['path'].endswith('.prefab')
              and any('/'+name+'/' in r['path'] for name in GROUPS) and not (ROOT/r['path']).exists()]
+    if only_names:targets=[r for r in targets if Path(r['path']).stem in only_names]
     inputs,outputs,pending,staged={ },[],[],{}
     def read(path):
         raw=(ROOT/path).read_bytes()
@@ -54,6 +55,18 @@ def stage(work,removal_path,selection_path):
         if path.endswith('.cs.meta') and (ROOT/path).is_file():
             guid=re.search(rb'(?m)^guid: ([a-f0-9]{32})',(ROOT/path).read_bytes())
             if guid:scripts[guid[1].decode()]=path[:-5]
+    for base in (ROOT/'unity/Library/PackageCache').glob('*'):
+        if not base.name.startswith(('com.unity.ugui@','com.unity.textmeshpro@')):continue
+        for meta in base.rglob('*.cs.meta'):
+            guid=re.search(rb'(?m)^guid: ([a-f0-9]{32})',meta.read_bytes())
+            if guid:scripts[guid[1].decode()]=meta.relative_to(ROOT).as_posix()[:-5]
+    if (ROOT/RECEIPT).is_file():
+        current_raw=read(RECEIPT);current=json.loads(current_raw)
+        assert current['manifest']==source.version
+        for index,row in enumerate(current['outputs']):
+            path=row['path'];meta=read(path+'.meta');guid=re.search(rb'(?m)^guid: ([a-f0-9]{32})',meta)[1].decode()
+            candidates.setdefault(guid,[]).append(dict(path=path,proofs=[dict(receipt=RECEIPT,pointer='/outputs/'+str(index),
+                sha256=row['sha256'],meta_sha256=row['meta_sha256'],current=True)]))
 
     def dependency(ref,native_class=None):
         guid=ref['guid']
@@ -63,7 +76,9 @@ def stage(work,removal_path,selection_path):
             path=scripts[guid];raw=read(path);meta=read(path+'.meta')
             assert ref['fileID']==11500000
             if native_class:
-                assert re.search(r'\bclass\s+'+re.escape(native_class)+r'\b',raw.decode('utf-8-sig')), (path,native_class)
+                text=raw.decode('utf-8-sig')
+                assert re.search(r'\bclass\s+'+re.escape(native_class)+r'\b',text) or re.search(
+                    r'Port of UnityEngine\.UI\.Ext\.'+re.escape(native_class)+r'\b',text), (path,native_class)
             dependencies[guid]=dict(path=path,sha256=sha(raw),meta_sha256=sha(meta),kind='Existing local MonoScript')
             return
         rows=candidates.get(guid,[])
@@ -73,15 +88,16 @@ def stage(work,removal_path,selection_path):
         assert choices, ('Dependency changed',path)
         p=choices[0];name=p['receipt']
         if name not in receipts:
-            receipt_raw=historical(selection['head'],name);doc=json.loads(receipt_raw)
+            receipt_raw=read(name) if p.get('current') else historical(selection['head'],name);doc=json.loads(receipt_raw)
             assert doc['manifest']==source.version
             receipts[name]=(doc,sha(receipt_raw),set((p,h,v) for p,h,v,_,_ in records(doc)))
         doc,digest,record_set=receipts[name]
         assert (path,p['sha256'],source.version) in record_set,path
         if p.get('meta_sha256'):
             assert p['meta_sha256'] in (sha(meta),sha(meta.replace(b'\r\n',b'\n'))),path
-        dependencies[guid]=dict(path=path,sha256=sha(raw),meta_sha256=sha(meta),
-            current_receipt=dict(path=name,revision=selection['head'],sha256=digest,record_pointer=p['pointer']))
+        proof=dict(path=name,sha256=digest,record_pointer=p['pointer'])
+        if not p.get('current'):proof['revision']=selection['head']
+        dependencies[guid]=dict(path=path,sha256=sha(raw),meta_sha256=sha(meta),current_receipt=proof)
 
     with CurrentNativeApk(cache,source.version) as apk:
         assert apk.native_union_identity['sha256']==checkpoint['input_manifest_sha256']
@@ -110,7 +126,7 @@ def stage(work,removal_path,selection_path):
                 a=documents(old.decode('utf-8-sig').replace('\r\n','\n'));b=deepcopy(data['documents'])
                 assert a.keys()==b.keys(), 'Hierarchy object IDs changed'
                 script_classes={row['nativeFileID']:row['type'] for row in data['scripts']}
-                aliases={};pointer_bindings={}
+                aliases={};pointer_bindings={};content_changes=[]
 
                 def compare(before,after,field=(),pid=None):
                     if isinstance(before,dict) and isinstance(after,dict):
@@ -148,9 +164,21 @@ def stage(work,removal_path,selection_path):
                         assert before.keys()==after.keys(), ('Fields changed',field,list(before.keys()-after.keys()),list(after.keys()-before.keys()))
                         for key in before:compare(before[key],after[key],field+(str(key),),pid)
                     elif isinstance(before,list) and isinstance(after,list):
+                        if field[-1:]==('GoConfig',) and len(before)!=len(after):
+                            def local_references(value):
+                                if isinstance(value,dict):
+                                    assert 'guid' not in value and 'originalPathID' not in value,field
+                                    if value.keys()=={'fileID'}:assert not value['fileID'] or value['fileID'] in b,field
+                                    else:
+                                        for child in value.values():local_references(child)
+                                elif isinstance(value,list):
+                                    for child in value:local_references(child)
+                            local_references(after)
+                            content_changes.append(dict(field='/'.join(field),operation='Use complete current state-to-local-GameObject configuration'))
+                            return
                         assert len(before)==len(after),('Array content changed',field)
                         for i,(x,y) in enumerate(zip(before,after)):compare(x,y,field+(str(i),),pid)
-                    elif before is None and after=='':return
+                    elif before is None and (after=='' or after==[] and field[-1:] == ('valueGuidInternal',)):return
                     elif isinstance(before,(float,int)) and isinstance(after,(float,int)):
                         assert struct.pack('<f',before)==struct.pack('<f',after),(field,before,after)
                     else:assert before==after,(field,before,after)
@@ -161,13 +189,15 @@ def stage(work,removal_path,selection_path):
                         key=json.dumps(value,sort_keys=True)
                         if key in aliases:return deepcopy(aliases[key])
                         if key in pointer_bindings:return deepcopy(pointer_bindings[key])
-                        return {k:remap(v) for k,v in value.items()}
+                        return {k:(None if k=='valueGuidInternal' and v==[] else remap(v)) for k,v in value.items()}
                     if isinstance(value,list):return [remap(v) for v in value]
                     return value
                 b=remap(b)
                 payload=b'%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n'
                 headers={int(pid):int(kind) for kind,pid in re.findall(rb'(?m)^--- !u!(\d+) &(-?\d+)',old)}
                 for pid,doc in b.items():payload+=f'--- !u!{headers[pid]} &{pid}\n'.encode()+yaml.dump(doc,Dumper=Dumper,sort_keys=False,allow_unicode=True,width=1000000).encode()
+                from install_current_weapon_prefabs import schemas as serialized_schemas
+                assert serialized_schemas(old)==serialized_schemas(payload), 'Serialized component layout changed'
                 if b'\r\n' in old:payload=payload.replace(b'\n',b'\r\n')
                 staged[path],staged[path+'.meta']=payload,meta
                 graph=[]
@@ -178,12 +208,13 @@ def stage(work,removal_path,selection_path):
                     obj=owner.objects[int(pid)]
                     graph.append(dict(source=apk.provenance(obj),object_sha256=sha(obj.get_raw_data()),local_file_id=local_id,type=obj.type.name))
                 outputs.append(dict(path=path,sha256=sha(payload),meta_sha256=sha(meta),source=record['originalSource'],objects=graph,
+                    content_changes=content_changes,
                     format='Same complete native hierarchy, serialized fields and bindings; direct replacement'))
             except (AssertionError,KeyError,ValueError,StopIteration,FileNotFoundError) as error:
                 pending.append(dict(path=path,reason=str(error)))
                 print('Pending original prefab:',path,str(error)[:250],flush=True)
     assert outputs,'No complete current prefabs selected'
-    staged[RECEIPT]=encode(dict(manifest=source.version,apk_sha256=source.apk_sha256,native_inputs=union,
+    staged[receipt]=encode(dict(manifest=source.version,apk_sha256=source.apk_sha256,native_inputs=union,
         inputs=[dict(path=p,sha256=h) for p,h in sorted(inputs.items())],dependencies=dependencies,
         managed_type_bindings=list(managed_types.values()),outputs=outputs,
         operation='Reinstall only previously used minimap prefabs with complete current fields and existing reference identities'))
@@ -197,6 +228,8 @@ def stage(work,removal_path,selection_path):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('action',choices=('stage','install'))
     parser.add_argument('--work',required=True,type=Path);parser.add_argument('--removal-plan',type=Path);parser.add_argument('--selection',type=Path)
+    parser.add_argument('--receipt',default=RECEIPT)
+    parser.add_argument('--only-name',action='append')
     args=parser.parse_args()
-    if args.action=='stage':stage(args.work.resolve(),args.removal_plan.resolve(),args.selection.resolve())
+    if args.action=='stage':stage(args.work.resolve(),args.removal_plan.resolve(),args.selection.resolve(),args.receipt,args.only_name)
     else:install(args.work.resolve())
