@@ -1,48 +1,31 @@
 {
-  "code_manifest": "884_156692",
-  "configuration_manifest": "854_156383",
   "original": [
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/FightHitSummonComponentInfo.cs",
       "bytes": 1002,
       "sha256": "23e8602ce8140c5cacc537b135224cc4882477aa25cf660bb7780edc16b0e862"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/FightRoleCharacterComponent.cs",
       "bytes": 3708,
       "sha256": "6e4e17d6993ea3b18a9350ab79ec4d1252c5cb26dbf8e50222ebde6b7e39b473"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/HitScopCfg.cs",
       "bytes": 1164,
       "sha256": "86a386d620ab98e0ef53f5fc85a8419fee71edb69f843524cead081a65bc0191"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/client-source/MyFightHitBase.cs",
       "bytes": 11432,
       "sha256": "815ca26f5525f3023a5deb90a0753a8ee00daad936e596d2fb1bce1ad02c98fc"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/client-source/ECFightRoleCharacterView.cs",
       "bytes": 9358,
       "sha256": "6845b6511d5aae48ab3818735b8452f1c152009e2fc8ee22a9521ff415bccac0"
     }
   ],
   "configuration": [
     {
-      "path": "unity/Assets/Official/Combat/skill-rules.json",
-      "bytes": 22729433,
-      "sha256": "560f556ee615125f17c7ced02f0197442d2b5c5f3dfbcf6c2d398f84e0dbfac8"
-    },
-    {
       "path": "unity/Assets/Official/Combat/skill-rules-source-manifest.json",
       "bytes": 566429,
       "sha256": "e88d754e06c0b334ba1c2d94ae42dfbf3d2007b8f44ff7b7526dabbc983f4017"
-    },
-    {
-      "path": "unity/Assets/Official/Combat/battle-rules.json",
-      "bytes": 32798681,
-      "sha256": "9e1f1cf7332760f55ad27b39966f5a97bb8b227d0d8bff8c98a5c856dafd6803"
     },
     {
       "path": "unity/Assets/Official/Combat/battle-rules-source-manifest.json",
@@ -162,43 +145,7 @@
       "sha256": "c74a9523fcfc7d48fb3609a1980a296d912253ee0d6078e0ccc4175934fb0c08"
     }
   ],
-  "assets": [
-    {
-      "path": "assets/reference/battle-animation/live-monsters-source-manifest.json",
-      "bytes": 2439709,
-      "sha256": "29d2353119960a2e8e0f6dbeee222274a6347e960197fe337d368489aadccc20"
-    },
-    {
-      "path": "assets/reference/battle-animation/summon-role-views-source-manifest.json",
-      "bytes": 153694,
-      "sha256": "b1ce6fa8ba5a5241d4751d3fa67c9917d80e4f65f684af1732440bf75cd06a35"
-    },
-    {
-      "path": "assets/reference/battle-animation/native-monster-appearance-source-manifest.json",
-      "bytes": 1770915,
-      "sha256": "369b2e22763d8c40339a470d1ba24ed555a64a3d0a936805d9d886dc0efcbdf5"
-    },
-    {
-      "path": "assets/reference/battle-animation/monster-animator-bindings-source-manifest.json",
-      "bytes": 239490,
-      "sha256": "5bf61d6c569b95aa1724686b22501b3a290b458c74619285c866f0751e72b767"
-    },
-    {
-      "path": "assets/reference/battle-animation/monster-animation-controllers-source-manifest.json",
-      "bytes": 138854,
-      "sha256": "ebc4088ebf898beb676ee075503cf21e9013fc7dfbc7184097596e73d03d3c2c"
-    },
-    {
-      "path": "assets/reference/battle-animation/monster-attachments-source-manifest.json",
-      "bytes": 2446032,
-      "sha256": "0e2ce79b8e39a888ff0bf71e2d705d09103da20bab4bf7abdb7a2b5f0221bcea"
-    },
-    {
-      "path": "assets/reference/battle-animation/monster-additional-shadows-source-manifest.json",
-      "bytes": 61252,
-      "sha256": "732253e37a208f72c401255ac4e37df60148cec7fdfb2707d32e15621602f608"
-    }
-  ],
+  "assets": [],
   "validation": [
     {
       "path": "scripts/test_battle_unit_spawns.ps1",

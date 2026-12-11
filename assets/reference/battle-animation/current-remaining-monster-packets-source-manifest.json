@@ -10,16 +10,12 @@
     ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
     ".tools/source-packages/current/native-conversion/inputs/Managed/spine-unity.dll": "400bb2920cdbc01a28118a0903aac6d948e2ec753e8f371ca3f203944a8d7570",
     ".tools/source-packages/current/native-conversion/inputs/Managed/UnityEngine.CoreModule.dll": "d9e6ca208895c1e7807809461e5e7a597b9fcf47eddea7d9419b217b367e2fd4",
-    "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json": "38ecfad8867beb4a8418aae70af1161ee66a1465eb9952150bdc3c655cedcfa8",
     "unity/Assets/Official/Combat/DemonResultRtModels/3803/model.bytes.meta": "b9f7e63070c0b75b78e0d3ab9d643daf11e11c96f05d9a3ab17502a327d61db4",
-    "assets/reference/battle-animation/embedded-mecanim-source-manifest.json": "f25c91857bc4d8b0f92e4313287795adc58bbb107776183132772be7a5db4969",
     "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/monster_3205.native.bytes.meta": "1c6dc6bcff0a3b44558a5fc69736103af5b8856cdd2226327329b24bfe918687",
-    "assets/reference/battle-animation/embedded-monster-skeletons-source-manifest.json": "aa9284d85b56ae4b0efcd52ab9b183f1c5e07763beb41a49d7ba198e5a7a4c8e",
     "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3331.bytes.meta": "ae1b00f4d93e7799440ab859e048c9db6d3c1e4235a99a49568968fb90eb2a81",
     "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3481.bytes.meta": "0d6abe655768f51f2d9591097fa5b7f43cda49ad7409734143382491c8fa980e",
     "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3620.bytes.meta": "a6985f9057c9cd3b7db0c5bffc48a7d1a875cc55509f8faa292515c5faf55c61",
     "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3636.bytes.meta": "d9fdd8a7ed1ee0a7f3ce01a28c2c446fea7ef3878b8e154defb0c15900f66877",
-    "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json": "c38af6e634f40e976f1ed277f887ba576539ad7a515c6267817d9b7d4079e508",
     "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/3706/model.bytes.meta": "34ce8902ce4e4f044036cbaf3c093ad718f653ade1f1f023e3d4bc0a95690dcd",
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
@@ -40,12 +36,10 @@
   "outputs": [
     {
       "path": "unity/Assets/Official/Combat/DemonResultRtModels/3803/model.bytes",
-      "previous_sha256": "65888671f6f6b22bb08a4695080a76317c48780a813a9599263ac908e494c39e",
       "sha256": "65888671f6f6b22bb08a4695080a76317c48780a813a9599263ac908e494c39e",
       "meta_sha256": "b9f7e63070c0b75b78e0d3ab9d643daf11e11c96f05d9a3ab17502a327d61db4",
       "model_id": 3803,
       "consumer_id": 3803,
-      "consumer_manifest": "884_156692",
       "original_asset": {
         "address": "",
         "path": "Assets/AppearanceAssets/Monster/monster_3803/monster_3803_SkeletonData.asset",
@@ -143,40 +137,14 @@
           "payload_sha256": "52853977ac3522acaffe9c7fbf0502661982577c5fa78bc251bdd3d7e4956b98"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json",
-        "installed_output_pointers": [
-          "/outputs/unity~1Assets~1Official~1Combat~1DemonResultRtModels~13803~1model.bytes"
-        ],
-        "native_objects": [
-          {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
-              "bundle_hash": "61883947f067684d33354150d3e478ff",
-              "path_id": "-6001352461539195590",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
-              "raw_size": 1004535,
-              "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
-            },
-            "object_sha256": "bf7f6b41f589369d24dc15c4e55b0a20c50354c88a3ac8ee34d0630eaac3e160",
-            "pointer": "/source_extraction/sources/CAB-041162f15216edb5e737573e1e625890:-6001352461539195590"
-          }
-        ]
-      },
       "format_change": false
     },
     {
       "path": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/monster_3205.native.bytes",
-      "previous_sha256": "25c63019787bf488d699996856aed2df3c7d9a66237a39d030c5b9213c05f6d4",
       "sha256": "25c63019787bf488d699996856aed2df3c7d9a66237a39d030c5b9213c05f6d4",
       "meta_sha256": "1c6dc6bcff0a3b44558a5fc69736103af5b8856cdd2226327329b24bfe918687",
       "model_id": 3205,
       "consumer_id": 3205,
-      "consumer_manifest": "884_156692",
       "original_asset": {
         "address": "",
         "path": "Assets/AppearanceAssets/Monster/monster_3205/monster_3205_SkeletonData.asset",
@@ -266,38 +234,14 @@
           "payload_sha256": "55fe0bfca804edc5220db676252f79619cebf3342d4437b09ad97a95adeba168"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/battle-animation/embedded-mecanim-source-manifest.json",
-        "installed_output_pointers": [
-          "/outputs/unity~1Assets~1Official~1Combat~1EmbeddedMonsterMecanim~1monster_3205.native.bytes"
-        ],
-        "native_objects": [
-          {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
-              "bundle_hash": "12ff0f7dfc86a36cb0cf09b62826cc74",
-              "path_id": "6573977942531155620",
-              "origin": "official_cdn",
-              "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/12ff0f7dfc86a36cb0cf09b62826cc74.bundle",
-              "manifest": "884_156692",
-              "bundle_size": 132733,
-              "bundle_sha256": "7c26cc6babcc5ea958f8e46652545865b53f34722b561a63518c1fafa1569095"
-            },
-            "object_sha256": "bc91c710ac10259e707eeb088c93087b77f5306e240d57787642cfc767176d7f",
-            "pointer": "/source/sources/CAB-87834af4ab78d6292a1fdc8b7a54a85d:6573977942531155620"
-          }
-        ]
-      },
       "format_change": false
     },
     {
       "path": "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3331.bytes",
-      "previous_sha256": "9e72bca0181eabd4dbb8e1da2f8e401d3d7e446468b633baa352948368bfd3c9",
       "sha256": "9e72bca0181eabd4dbb8e1da2f8e401d3d7e446468b633baa352948368bfd3c9",
       "meta_sha256": "ae1b00f4d93e7799440ab859e048c9db6d3c1e4235a99a49568968fb90eb2a81",
       "model_id": 3331,
       "consumer_id": 59470,
-      "consumer_manifest": "884_156692",
       "original_asset": {
         "address": "",
         "path": "Assets/AppearanceAssets/Monster/monster_3331/monster_3331_SkeletonData.asset",
@@ -387,38 +331,14 @@
           "payload_sha256": "535105f3add602b531562967be10f865fdcba63fa6fbbd4d176b88c10785fec6"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/battle-animation/embedded-monster-skeletons-source-manifest.json",
-        "installed_output_pointers": [
-          "/outputs/unity~1Assets~1Official~1Combat~1EmbeddedMonsterSkeletons~1Resources~1Combat~1EmbeddedMonsterSkeletons~1monster_3331.bytes"
-        ],
-        "native_objects": [
-          {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3331.bundle",
-              "bundle_hash": "0a6ee4d5871e12e90f611f2032f4dfb5",
-              "path_id": "-6295085477214453484",
-              "origin": "official_cdn",
-              "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/0a6ee4d5871e12e90f611f2032f4dfb5.bundle",
-              "manifest": "884_156692",
-              "bundle_size": 200748,
-              "bundle_sha256": "2d71d1614ede3f5f7895d3052d023617ef68e8eb7a0fe8a5a0fc6d7cedcc1503"
-            },
-            "object_sha256": "e388f72b38d672a0489822eedc8e24ab0c5e3bbd3cf2ec69af2ca6acc018e0cd",
-            "pointer": "/sources/CAB-05df8015d1f8ded8ee8112fdd5f0302a:-6295085477214453484"
-          }
-        ]
-      },
       "format_change": false
     },
     {
       "path": "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3481.bytes",
-      "previous_sha256": "4d04c3726f4bc4b19c22c45384f1789d2610457621ae1451af86c5169fd79655",
       "sha256": "4d04c3726f4bc4b19c22c45384f1789d2610457621ae1451af86c5169fd79655",
       "meta_sha256": "0d6abe655768f51f2d9591097fa5b7f43cda49ad7409734143382491c8fa980e",
       "model_id": 3481,
       "consumer_id": 18160,
-      "consumer_manifest": "884_156692",
       "original_asset": {
         "address": "",
         "path": "Assets/AppearanceAssets/Monster/monster_3481/monster_3481_SkeletonData.asset",
@@ -508,40 +428,14 @@
           "payload_sha256": "1e81de8959d18a57ebede9c7c29b0c1047d6bee125500420eecb10e328925442"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/battle-animation/embedded-monster-skeletons-source-manifest.json",
-        "installed_output_pointers": [
-          "/outputs/unity~1Assets~1Official~1Combat~1EmbeddedMonsterSkeletons~1Resources~1Combat~1EmbeddedMonsterSkeletons~1monster_3481.bytes"
-        ],
-        "native_objects": [
-          {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3481.bundle",
-              "bundle_hash": "da6026ce1552f2696a27625349b185c2",
-              "path_id": "-1610510695635165167",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/da6026ce1552f2696a27625349b185c2.bundle",
-              "raw_size": 218656,
-              "raw_sha256": "73b11f58663562cb587f1254bd4bc86c34c5dc2ba8d078e1d26dc7132c9425be"
-            },
-            "object_sha256": "8e5829b0fdbc721ff77fcbb745034ac9877d96d8e605781cf5ebc8195d9f14f3",
-            "pointer": "/sources/CAB-5cfd718332c41c49b7c1234c25244c35:-1610510695635165167"
-          }
-        ]
-      },
       "format_change": false
     },
     {
       "path": "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3620.bytes",
-      "previous_sha256": "e67d414fbee42430cdf963e7d09013736330aff05391f6236b05e134d7005bd7",
       "sha256": "e67d414fbee42430cdf963e7d09013736330aff05391f6236b05e134d7005bd7",
       "meta_sha256": "a6985f9057c9cd3b7db0c5bffc48a7d1a875cc55509f8faa292515c5faf55c61",
       "model_id": 3620,
       "consumer_id": 18620,
-      "consumer_manifest": "884_156692",
       "original_asset": {
         "address": "",
         "path": "Assets/AppearanceAssets/Monster/monster_3620/monster_3620_SkeletonData.asset",
@@ -631,38 +525,14 @@
           "payload_sha256": "bdd309ac0c1a523cb58d2a67fcd1c18b315a03770bbd5cfb2cab71016822143f"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/battle-animation/embedded-monster-skeletons-source-manifest.json",
-        "installed_output_pointers": [
-          "/outputs/unity~1Assets~1Official~1Combat~1EmbeddedMonsterSkeletons~1Resources~1Combat~1EmbeddedMonsterSkeletons~1monster_3620.bytes"
-        ],
-        "native_objects": [
-          {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3620.bundle",
-              "bundle_hash": "12d52d74c5ccaec37c05d199bb1267da",
-              "path_id": "4010959690643179568",
-              "origin": "official_cdn",
-              "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/12d52d74c5ccaec37c05d199bb1267da.bundle",
-              "manifest": "884_156692",
-              "bundle_size": 643791,
-              "bundle_sha256": "b47457fd88c1d8a24094cfddde6758af08c0e15d81b5c18c6daea68b1d855ba9"
-            },
-            "object_sha256": "e937b1247b8b856c3dc4512a926e11f2dcb43cd3fb197ff39b16d5344e940470",
-            "pointer": "/sources/CAB-293c3b8f99a970fcf252d66450023126:4010959690643179568"
-          }
-        ]
-      },
       "format_change": false
     },
     {
       "path": "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3636.bytes",
-      "previous_sha256": "841d0161d7bfc9dbed3f8f3abc977b3384d86460a6ccc9e7f1c735c5d51c7912",
       "sha256": "841d0161d7bfc9dbed3f8f3abc977b3384d86460a6ccc9e7f1c735c5d51c7912",
       "meta_sha256": "d9fdd8a7ed1ee0a7f3ce01a28c2c446fea7ef3878b8e154defb0c15900f66877",
       "model_id": 3636,
       "consumer_id": 59940,
-      "consumer_manifest": "884_156692",
       "original_asset": {
         "address": "",
         "path": "Assets/AppearanceAssets/Monster/monster_3636/monster_3636_SkeletonData.asset",
@@ -752,38 +622,14 @@
           "payload_sha256": "6622e119e4fa8bc39046777eb772c5103b74d27a95488e26e1429c25f64f63f4"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/battle-animation/embedded-monster-skeletons-source-manifest.json",
-        "installed_output_pointers": [
-          "/outputs/unity~1Assets~1Official~1Combat~1EmbeddedMonsterSkeletons~1Resources~1Combat~1EmbeddedMonsterSkeletons~1monster_3636.bytes"
-        ],
-        "native_objects": [
-          {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3636.bundle",
-              "bundle_hash": "4677d181d36e24df512827fd94ebaab0",
-              "path_id": "704963552777718618",
-              "origin": "official_cdn",
-              "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/4677d181d36e24df512827fd94ebaab0.bundle",
-              "manifest": "884_156692",
-              "bundle_size": 381737,
-              "bundle_sha256": "dbb4cd526c1aa9d491b204f9b876e2d36d2db84bd135b4a1e9ff5852223f6684"
-            },
-            "object_sha256": "c685c25ad2afb8daf4082c99123cca10861383015ff6d26b7344d89e658ff897",
-            "pointer": "/sources/CAB-16007b5d6c66095af415f7f4c669f2f4:704963552777718618"
-          }
-        ]
-      },
       "format_change": false
     },
     {
       "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/3706/model.bytes",
-      "previous_sha256": "26bdc3e6cb16218748d158914f131547867c5f4ea7d9173c4449011ede919ff0",
       "sha256": "26bdc3e6cb16218748d158914f131547867c5f4ea7d9173c4449011ede919ff0",
       "meta_sha256": "34ce8902ce4e4f044036cbaf3c093ad718f653ade1f1f023e3d4bc0a95690dcd",
       "model_id": 3706,
       "consumer_id": 3706,
-      "consumer_manifest": "884_156692",
       "original_asset": {
         "address": "",
         "path": "Assets/AppearanceAssets/Monster/monster_3706/monster_3706_SkeletonData.asset",
@@ -884,28 +730,6 @@
           "text_identity": "cab-eb574c460f3b68e0c5ed61aa3c9dcc36:5909330047432463141",
           "payload_sha256": "d6e74be1ebac7b39937fb0e93cd7c7e9d6764f8c5cc3a3d4250ae4a4df1536df"
         }
-      },
-      "historical": {
-        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
-        "installed_output_pointers": [
-          "/outputs/unity~1Assets~1Official~1DailyChallenges~1ActivityRtMonsters~13706~1model.bytes"
-        ],
-        "native_objects": [
-          {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
-              "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
-              "path_id": "2899610540552372505",
-              "origin": "official_cdn",
-              "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
-              "manifest": "884_156692",
-              "bundle_size": 2765571,
-              "bundle_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
-            },
-            "object_sha256": "15da1f7969e7c62ed40bd0d974a386a73054d7ab33c0c099523783b611e2b0d9",
-            "pointer": "/source_extraction/sources/CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:2899610540552372505"
-          }
-        ]
       },
       "format_change": false
     }

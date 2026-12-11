@@ -76,7 +76,6 @@
     "outputs": [
       {
         "path": "unity/Assets/Game/Resources/Dungeons/UI/ProbabilityGo.prefab",
-        "previous": null,
         "staged": {
           "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-probability/staged/unity/Assets/Game/Resources/Dungeons/UI/ProbabilityGo.prefab",
           "sha256": "3dd73f2eec86873e482fa62e2dc81e8ef2eb503598fd6ecdc360da0312a2e58b"
@@ -84,7 +83,6 @@
       },
       {
         "path": "unity/Assets/Game/Resources/Dungeons/UI/ProbabilityGo.prefab.meta",
-        "previous": null,
         "staged": {
           "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-probability/staged/unity/Assets/Game/Resources/Dungeons/UI/ProbabilityGo.prefab.meta",
           "sha256": "e24be6b66399a5e4003f24171cf5c2dc0b8f3689e7cea36286df6330a8603488"
@@ -2805,10 +2803,6 @@
       "sha256": "e24be6b66399a5e4003f24171cf5c2dc0b8f3689e7cea36286df6330a8603488"
     },
     {
-      "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
-      "sha256": "05270425ad8e74fd391f585ed4fb4b77868720fd8fd248722bea73d9f080642f"
-    },
-    {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonUiBindingModule.cs",
       "sha256": "2eee8c1b74fb12cc19d8b26f24e874a7a265cb1ca794cfd117e325871d5ef465"
     },
@@ -2829,7 +2823,5 @@
   ],
   "scope": "Complete current native probability attachment installed at a generic resource address. Original layer, language transform, localized text and Sprite bindings retained. Actual Home detail reward preview, activation, pool callbacks, close and reopen passed with isolated character saves. Superseded prefab and metadata deleted without backups.",
   "required_assembly_reference": "Zjcs.Official.HomeTaskUI",
-  "shared_runtime_consumers": {
-    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonUiBindingModule.cs": "assets/reference/dungeon-ui/current-node-reward-source-manifest.json"
-  }
+  "shared_runtime_consumers": {}
 }

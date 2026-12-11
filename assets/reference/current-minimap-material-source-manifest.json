@@ -5,8 +5,6 @@
   "inputs": {
     "unity/Assets/Official/World/Map/13/NativeMiniMapNonMaskable/Materials/Minimap/MiniMapRenderTexture.mat": "53dd12680f579b8de84c7f989b12ce04b93adc04fe125144ff4c26fa640c0110",
     "unity/Assets/Official/World/Map/13/NativeMiniMapNonMaskable/Materials/Minimap/MiniMapRenderTexture.mat.meta": "d638bf5df08c133d4f160caec5615a6758c15afbf53b55b327115941f60bba6f",
-    "assets/reference/official-map/map13-minimap-nonmaskable-source-manifest.json": "f95e3da667a6e8a2ca535d8a034b2f2e5f2cbb240865f30ece9bd7eb6c73400c",
-    "assets/reference/official-map/mainline-current-minimap-renderer-source-manifest.json": "8956b135cee6ae54e1f35797687ddbaa1f5e92ed165443bef96db14842211293",
     "D:/Tool/Unity/Editor/Data/Resources/unity_builtin_extra": "b1fa9839850d218853c1c78b38a7b5241e691cfa0bb2c18136bbcdc0fe1db3c7",
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     "scripts/bind_current_minimap_material.py": "bbaaa3be2d5dd6aa0e0d1b22d544a2da66142ac5dc6a31fc1d425300d625c743",
@@ -33,13 +31,6 @@
       },
       "object_sha256": "e1d87bb5fe135602d30571e676ff116ffa46f6a278cbcde99043f41e1119ea62",
       "cab": "CAB-f32aedebf32330c766a32c3386f3d4c1",
-      "historical": [
-        {
-          "receipt": "assets/reference/official-map/map13-minimap-nonmaskable-source-manifest.json",
-          "pointer": "/outputs/2/sha256",
-          "sha256": "53dd12680f579b8de84c7f989b12ce04b93adc04fe125144ff4c26fa640c0110"
-        }
-      ],
       "shader": {
         "source": {
           "bundle": "defaultpackage_unityshaders.bundle",
@@ -58,30 +49,6 @@
           "type": 0
         },
         "name": "Unlit/Transparent",
-        "historical_receipt": "assets/reference/official-map/mainline-current-minimap-renderer-source-manifest.json",
-        "historical_binding": {
-          "source": {
-            "bundle": "defaultpackage_unityshaders.bundle",
-            "bundle_hash": "465300f28c23d7564868393936041212",
-            "path_id": "-5315452929390866612",
-            "origin": "apk_zip",
-            "manifest": "884_156692",
-            "apk_manifest": "881_156673",
-            "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-            "apk_entry": "assets/yoo/DefaultPackage/465300f28c23d7564868393936041212.bundle",
-            "raw_size": 2909118,
-            "raw_sha256": "991da192cbcd00a1b3a2714b7ca649b7f416881f87b656dac17f5f1123da2e46"
-          },
-          "original": "cab-014000ed2538cb87d1aa4612be612002:-5315452929390866612",
-          "type": "Shader",
-          "name": "",
-          "original_sha256": "e02656c1cc938e70d12d054b86dd764ad2a0db90fb2434ebd6813eddfe7bbc62",
-          "native": {
-            "fileID": 10750,
-            "guid": "0000000000000000f000000000000000",
-            "type": 0
-          }
-        },
         "unity_builtin_path": "D:/Tool/Unity/Editor/Data/Resources/unity_builtin_extra",
         "unity_builtin_object_sha256": "40e17e071cbdff0183fdab2d2444d7f838f275a34ba72b47dea694a3107decc2"
       },

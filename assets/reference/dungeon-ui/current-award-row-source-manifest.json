@@ -73,7 +73,6 @@
   "outputs": [
     {
       "path": "unity/Assets/Game/Resources/Dungeons/UI/AwardPanelItem.prefab",
-      "previous": null,
       "staged": {
         "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-award-row/staged/unity/Assets/Game/Resources/Dungeons/UI/AwardPanelItem.prefab",
         "sha256": "849ed4abb5645d507c02f9a742819f0ca441f035880b3b1889cc255c0ad49055"
@@ -81,7 +80,6 @@
     },
     {
       "path": "unity/Assets/Game/Resources/Dungeons/UI/AwardPanelItem.prefab.meta",
-      "previous": null,
       "staged": {
         "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-award-row/staged/unity/Assets/Game/Resources/Dungeons/UI/AwardPanelItem.prefab.meta",
         "sha256": "858e3e526338073f2e7a98b1831d8b01f7d75eb8f68a94312adbb5bdbbbb376e"
@@ -89,7 +87,6 @@
     },
     {
       "path": "unity/Assets/Official/Dungeons/AwardRow/Prefabs/UI/Award/AwardPanelItem_Show.anim",
-      "previous": null,
       "staged": {
         "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-award-row/staged/unity/Assets/Official/Dungeons/AwardRow/Prefabs/UI/Award/AwardPanelItem_Show.anim",
         "sha256": "31e876eed3aaf85d400f09c190d64c74df1608fa403c512ce0639bc3e3b9f3aa"
@@ -97,7 +94,6 @@
     },
     {
       "path": "unity/Assets/Official/Dungeons/AwardRow/Prefabs/UI/Award/AwardPanelItem_Show.anim.meta",
-      "previous": null,
       "staged": {
         "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-award-row/staged/unity/Assets/Official/Dungeons/AwardRow/Prefabs/UI/Award/AwardPanelItem_Show.anim.meta",
         "sha256": "19ce198b0c462ba9aa6a361eb181e38e3b02fb2d7d67c806ed41a54363873c8b"
@@ -2745,10 +2741,6 @@
       "sha256": "19ce198b0c462ba9aa6a361eb181e38e3b02fb2d7d67c806ed41a54363873c8b"
     },
     {
-      "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
-      "sha256": "05270425ad8e74fd391f585ed4fb4b77868720fd8fd248722bea73d9f080642f"
-    },
-    {
       "path": "unity/Assets/Official/Dungeons/AwardRow.meta",
       "sha256": "6a3bc2e391992e47c0700a2dc8df97c30a01fbea4aa60e8d384e3874b9ca18fb"
     },
@@ -2834,18 +2826,7 @@
           "sha256": "69259fc7556b454323edefe2fe5f29b71899ab581caffb11828fcdea51a6602a"
         }
       }
-    ],
-    "output": {
-      "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
-      "previous": {
-        "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
-        "sha256": "c2a19c2226452e140ea04b761bb765ef0bd05796cfc7f1ab45df386ddf5549d3"
-      },
-      "staged": {
-        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-award-row/bindings.json",
-        "sha256": "0104f5e57079862ea8112c044d0eb314bf9df583c1bccad351d89131dc275b85"
-      }
-    }
+    ]
   },
   "recovered_result_roots": {
     "source": {
@@ -2984,9 +2965,6 @@
     ]
   },
   "shared_runtime_consumers": {
-    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPanelAdapter.cs": "assets/reference/dungeon-ui/current-result-window-source-manifest.json",
-    "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.NpcAdventureBattle.cs": "assets/reference/dungeon-ui/current-node-reward-source-manifest.json",
-    "unity/Assets/Game/Runtime/Official/BattleResultUI/AwardPanelItem.cs": "assets/reference/dungeon-ui/current-award-item-controller-source-manifest.json",
-    "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json": "assets/reference/dungeon-ui/current-probability-source-manifest.json"
+    "unity/Assets/Game/Runtime/Official/BattleResultUI/AwardPanelItem.cs": "assets/reference/dungeon-ui/current-award-item-controller-source-manifest.json"
   }
 }

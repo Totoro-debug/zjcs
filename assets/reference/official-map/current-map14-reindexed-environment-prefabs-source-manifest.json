@@ -3,9 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/official-map/map14-native-environment-scene-binding-source-manifest.json": "07b9bf13362b151b08f0fdc3b9bd79d1c061e31aab141af93dbc1776d8926c3a",
-    "assets/reference/official-map/map14-native-input-source-manifest.json": "fb809350b93d4f01a7a78e2288f8ecaccd2ee4307f03189791154b02eb656844",
-    "assets/reference/official-map/map14-native-environment-scene-source-manifest.json": "520c75f342fa9e4382573ad503d3a8c541275b3c682517b472b8146fa4a37d04",
     ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
     ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
     ".tools/source-packages/current/native-conversion/inputs/Managed/Accessibility.dll": "8231c605626f8f435d03de4a9954be3ee78c6b913f9883098ed5666cca35aa5d",
@@ -486,8 +483,6 @@
     "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/0_-1_25_1.prefab.meta": "6600d1e6fa1e30e69f4ef91c688f3147ef5f23ef186e6d93ef6b37e28bf6f3c9",
     "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/1_0_20_1.prefab.meta": "5d885ccebaa92a83f5491bdfbdc27be8682c243b95d1b0702197ec4150a6d7d1",
     ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0",
-    "assets/reference/current-material-dependency-aliases-source-manifest.json": "d28a35c3890e001faff40ac97114930db7b4ac6e201ec14f2a163f5c851f1cfa",
-    "assets/reference/current-material-property-maps-source-manifest.json": "6a04d5b793a685f609a730bc0d9ad16a4729a1ac1ec8d98a472ae48e8d9d3d42",
     "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/Materials/Map/Eff_Map_GeneralMausoleum_0004.mat": "23b82eb7e687f1f4fd33b07d92b4f9cce101cf34095235cbb452e902790bc461",
     "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/Materials/Map/Eff_Map_GeneralMausoleum_0004.mat.meta": "5001528d4f87ea978876b311e1174a7b0032594e537dc6ca7521700a0e15983d",
     "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/Materials/Eff_Glow1_0001.mat": "403fa10138cdf901f2cf64ac8aaaa406415b73b71d1a22b59c9f87c54f693b3f",
@@ -509,27 +504,9 @@
     "scripts/refresh_current_weapon_meshes.py": "9a5ba7eaf235aac80ac0bd35623fe18bcc287ee803880e5d209837372ec300be",
     "scripts/compare_native_pointer_indices.py": "1f3b29d1d38882f0116306a736ebe0f87b86674490af6f3b3e4ac422aff15853"
   },
-  "historical_snapshots": [
-    {
-      "revision": "386a93ad48d6b626126e4619f717e891e78ce986",
-      "path": "assets/reference/official-map/map14-native-input-source-manifest.json",
-      "sha256": "7df9d3f547e461b78027433e7c882fdd723fa71c68b358c1d726282591cea237"
-    },
-    {
-      "revision": "9699c9e7154d6035640a1ee64a4562edfd141f46",
-      "path": "assets/reference/official-map/map14-native-environment-scene-source-manifest.json",
-      "sha256": "cb44d8d67204e1939620ee3d8ce1aa8fbd36f08b64fc888ef579aff412f3cdc8"
-    },
-    {
-      "revision": "1b7b2f28bfc098a65fab4850f03086540ed0b629",
-      "path": "unity/Assets/Official/World/Map/14/Source/native-components.json",
-      "sha256": "738aa9b3d079fa2bd745234c10916d80f923561806810ec7fa137c174e9227db"
-    }
-  ],
   "outputs": [
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/-2_-1_52_1.prefab",
-      "previous_sha256": "10c9ad2e82798e4bc1cc5757c083a7bc5c7320e1dc94fb16fdd7f6c793cf1dc4",
       "sha256": "10c9ad2e82798e4bc1cc5757c083a7bc5c7320e1dc94fb16fdd7f6c793cf1dc4",
       "meta_sha256": "97fee8ac15096b5f41868a1ba8f59e4d84ff38bdf35c9e9f1e5ea9342aa6efde",
       "source": {
@@ -544,19 +521,6 @@
       },
       "object_sha256": "0ccc4d447f48d5be4605c4b361699ce181678cdfcf1832ef769b69b4fc21f4e0",
       "original_path": "Assets/Partition/MapGround_14/Prefabs/-2_-1_52_1.prefab",
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-native-environment-scene-binding-source-manifest.json",
-        "pointer": "/imported/268",
-        "binding": {
-          "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/-2_-1_52_1.prefab",
-          "sha256": "99a218fff5541c557ea8bc4453b0486c7e6761a70451b160657baf4cb87fbfcf",
-          "meta_sha256": "8dc8ce4234f09f997381236a9ffc7200fcb784044be0bb1d8249d095bfe447e6"
-        }
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/43d7e6eda6ae3cc10bf010b7dff9d858.bundle",
-        "sha256": "1bb2adc7d5d31a06b75578e8f054b2fe8a93d22f7539851f87eb26524229d318"
-      },
       "objects": {
         "-8668648258546876595": {
           "type": "GameObject",
@@ -814,66 +778,6 @@
       "mono_types": [
         "MapEffect"
       ],
-      "historical_external_table": [
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-9e95844602294be3ccd7165269169096/CAB-9e95844602294be3ccd7165269169096",
-        "archive:/CAB-cabca62157ea93da51b9edf7b707fbfc/CAB-cabca62157ea93da51b9edf7b707fbfc",
-        "archive:/CAB-73670f314b142374e35187ef9e53aed1/CAB-73670f314b142374e35187ef9e53aed1",
-        "archive:/CAB-c8e779c8b29ae36803394922f71713d5/CAB-c8e779c8b29ae36803394922f71713d5",
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-57328513d9687d8fd2f0712fbcd2022c/CAB-57328513d9687d8fd2f0712fbcd2022c",
-        "archive:/CAB-144c93a1de092faf0eb28c25ed17b97f/CAB-144c93a1de092faf0eb28c25ed17b97f",
-        "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
-        "archive:/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40",
-        "archive:/CAB-9dfa8d7e06d93423c736f5496ce0d338/CAB-9dfa8d7e06d93423c736f5496ce0d338",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-f92cbce1a0f255fd0350df3855acf4cd/CAB-f92cbce1a0f255fd0350df3855acf4cd",
-        "archive:/CAB-9a38c91d6fdd78e5ce3c85157355b342/CAB-9a38c91d6fdd78e5ce3c85157355b342",
-        "archive:/CAB-6391961c6681f00782c531e7f831c1a6/CAB-6391961c6681f00782c531e7f831c1a6",
-        "archive:/CAB-a41adc53b2be252a8c84095cad375073/CAB-a41adc53b2be252a8c84095cad375073",
-        "archive:/CAB-04a6500af3380aae09d0ea9dc9be109c/CAB-04a6500af3380aae09d0ea9dc9be109c",
-        "archive:/CAB-c457a89fa27d9a95bfc4ed0661d759cf/CAB-c457a89fa27d9a95bfc4ed0661d759cf",
-        "archive:/CAB-b11815bc69b8ebe430974a605e6b4a8f/CAB-b11815bc69b8ebe430974a605e6b4a8f",
-        "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
-        "archive:/CAB-f6011856ffdc4e973e098ad406f8c024/CAB-f6011856ffdc4e973e098ad406f8c024",
-        "archive:/CAB-caf1116f2d3c810c726abc68fd4b0f97/CAB-caf1116f2d3c810c726abc68fd4b0f97",
-        "archive:/CAB-bb220c9ec3c94c12d1dded36ed9a2d64/CAB-bb220c9ec3c94c12d1dded36ed9a2d64",
-        "archive:/CAB-5e0ed97fda049e829d3ca942a55e9448/CAB-5e0ed97fda049e829d3ca942a55e9448",
-        "archive:/CAB-a5b25d7b080182eaafd59c758c3ceb40/CAB-a5b25d7b080182eaafd59c758c3ceb40",
-        "archive:/CAB-e038c4591af05aeb9bffc0c9d5c60674/CAB-e038c4591af05aeb9bffc0c9d5c60674",
-        "archive:/CAB-53e18e9bd4a835a1d8895b210cfe4c81/CAB-53e18e9bd4a835a1d8895b210cfe4c81",
-        "archive:/CAB-90b6432ad679a3c312707485af2cf2e4/CAB-90b6432ad679a3c312707485af2cf2e4",
-        "archive:/CAB-36ed961dba9412f53506e1c9200539af/CAB-36ed961dba9412f53506e1c9200539af",
-        "archive:/CAB-f4e7fb25a80b6d082bb83c0b819a26b3/CAB-f4e7fb25a80b6d082bb83c0b819a26b3",
-        "archive:/CAB-fc079adf4ce38498edc8f5cf6a1b39af/CAB-fc079adf4ce38498edc8f5cf6a1b39af",
-        "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
-        "archive:/CAB-7a64c1d498f006e1ea011e4694b1d8a9/CAB-7a64c1d498f006e1ea011e4694b1d8a9",
-        "archive:/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676",
-        "archive:/CAB-3214d543459e45175af6ff2715848699/CAB-3214d543459e45175af6ff2715848699",
-        "archive:/CAB-b9915af9a90ff5c29df8349eec9986a5/CAB-b9915af9a90ff5c29df8349eec9986a5",
-        "archive:/CAB-97e6119c85479034733d9a719eab67c8/CAB-97e6119c85479034733d9a719eab67c8",
-        "archive:/CAB-91663735d10b68185a42f3cdd2f9efe6/CAB-91663735d10b68185a42f3cdd2f9efe6",
-        "archive:/CAB-0bffac3567c406113954b5877f14f036/CAB-0bffac3567c406113954b5877f14f036",
-        "archive:/CAB-35c43a150d7f50afcb7152df9e313f4e/CAB-35c43a150d7f50afcb7152df9e313f4e",
-        "archive:/CAB-44b653c450508e99272fd6ddc7f905f7/CAB-44b653c450508e99272fd6ddc7f905f7",
-        "archive:/CAB-08ab8ec3a8347f96ed881e916e5d6a9f/CAB-08ab8ec3a8347f96ed881e916e5d6a9f",
-        "archive:/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9",
-        "archive:/CAB-66ef383576217793234d694d1e5157e5/CAB-66ef383576217793234d694d1e5157e5",
-        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
-        "archive:/CAB-00bfae345bb4de7b766f42f80319445d/CAB-00bfae345bb4de7b766f42f80319445d",
-        "archive:/CAB-2c248de71f228ce5fb778524e328546f/CAB-2c248de71f228ce5fb778524e328546f",
-        "archive:/CAB-cbfce59c4bcdbfd662f3fc754871fe60/CAB-cbfce59c4bcdbfd662f3fc754871fe60",
-        "archive:/CAB-07d01eeb4f8710489c8adbf95fffb890/CAB-07d01eeb4f8710489c8adbf95fffb890",
-        "Library/unity default resources",
-        "archive:/CAB-37f3c4001c7b2b7ab88c3211e39c59f9/CAB-37f3c4001c7b2b7ab88c3211e39c59f9",
-        "archive:/CAB-1aded89094f8d744911b7b719638551f/CAB-1aded89094f8d744911b7b719638551f",
-        "archive:/CAB-ce698490f2d151face7328b07176f413/CAB-ce698490f2d151face7328b07176f413",
-        "archive:/CAB-d4bf3e0edfc447274e40b7881ea0499b/CAB-d4bf3e0edfc447274e40b7881ea0499b",
-        "archive:/CAB-97ca0ec06cda2b7ca70454387557b8be/CAB-97ca0ec06cda2b7ca70454387557b8be",
-        "archive:/CAB-64eb652c289f0a9f089421119b0ea622/CAB-64eb652c289f0a9f089421119b0ea622"
-      ],
       "current_external_table": [
         "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
         "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
@@ -949,7 +853,6 @@
           "field": "/m_Materials/0",
           "file_id": 34,
           "path_id": "-620655060131612870",
-          "historical_file_id": 34,
           "cab": "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
           "relocation": null
         },
@@ -958,7 +861,6 @@
           "field": "/m_Materials/0",
           "file_id": 34,
           "path_id": "-7880967368774730923",
-          "historical_file_id": 34,
           "cab": "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
           "relocation": null
         },
@@ -967,7 +869,6 @@
           "field": "/m_Materials/0",
           "file_id": 50,
           "path_id": "7025899170328263940",
-          "historical_file_id": 49,
           "cab": "archive:/CAB-2c248de71f228ce5fb778524e328546f/CAB-2c248de71f228ce5fb778524e328546f",
           "relocation": null
         },
@@ -976,7 +877,6 @@
           "field": "/m_Materials/0",
           "file_id": 52,
           "path_id": "-4726076217799116346",
-          "historical_file_id": 51,
           "cab": "archive:/CAB-07d01eeb4f8710489c8adbf95fffb890/CAB-07d01eeb4f8710489c8adbf95fffb890",
           "relocation": null
         },
@@ -985,7 +885,6 @@
           "field": "/m_Mesh",
           "file_id": 53,
           "path_id": "10202",
-          "historical_file_id": 52,
           "cab": "Library/unity default resources",
           "relocation": null
         },
@@ -994,7 +893,6 @@
           "field": "/m_Materials/0",
           "file_id": 22,
           "path_id": "-6997405254927841633",
-          "historical_file_id": 22,
           "cab": "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
           "relocation": null
         },
@@ -1003,7 +901,6 @@
           "field": "/m_Materials/0",
           "file_id": 22,
           "path_id": "-6997405254927841633",
-          "historical_file_id": 22,
           "cab": "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
           "relocation": null
         },
@@ -1012,7 +909,6 @@
           "field": "/m_Materials/0",
           "file_id": 22,
           "path_id": "-6997405254927841633",
-          "historical_file_id": 22,
           "cab": "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
           "relocation": null
         },
@@ -1021,7 +917,6 @@
           "field": "/m_Materials/0",
           "file_id": 51,
           "path_id": "9204441955191031294",
-          "historical_file_id": 50,
           "cab": "archive:/CAB-cbfce59c4bcdbfd662f3fc754871fe60/CAB-cbfce59c4bcdbfd662f3fc754871fe60",
           "relocation": null
         },
@@ -1030,7 +925,6 @@
           "field": "/m_Materials/0",
           "file_id": 38,
           "path_id": "-752872522320864998",
-          "historical_file_id": 37,
           "cab": "archive:/CAB-3214d543459e45175af6ff2715848699/CAB-3214d543459e45175af6ff2715848699",
           "relocation": null
         },
@@ -1039,7 +933,6 @@
           "field": "/m_Materials/0",
           "file_id": 42,
           "path_id": "4701707685563528964",
-          "historical_file_id": 41,
           "cab": "archive:/CAB-0bffac3567c406113954b5877f14f036/CAB-0bffac3567c406113954b5877f14f036",
           "relocation": null
         },
@@ -1048,7 +941,6 @@
           "field": "/m_Materials/0",
           "file_id": 31,
           "path_id": "-6819803869750171034",
-          "historical_file_id": 31,
           "cab": "archive:/CAB-36ed961dba9412f53506e1c9200539af/CAB-36ed961dba9412f53506e1c9200539af",
           "relocation": null
         },
@@ -1057,7 +949,6 @@
           "field": "/m_Materials/0",
           "file_id": 31,
           "path_id": "-6819803869750171034",
-          "historical_file_id": 31,
           "cab": "archive:/CAB-36ed961dba9412f53506e1c9200539af/CAB-36ed961dba9412f53506e1c9200539af",
           "relocation": null
         },
@@ -1066,7 +957,6 @@
           "field": "/m_Materials/0",
           "file_id": 34,
           "path_id": "-3762442299693410805",
-          "historical_file_id": 34,
           "cab": "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
           "relocation": null
         },
@@ -1075,20 +965,17 @@
           "field": "/m_Materials/0",
           "file_id": 46,
           "path_id": "3282590125112269276",
-          "historical_file_id": 45,
           "cab": "archive:/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9",
           "relocation": null
         }
       ],
       "reindexed_objects": {
         "2255856751791718221": {
-          "historical_sha256": "77fc3e393b82c3a6b1c73ddba09e3e275d9fc50f7b4f3fac458aaf5d6a90edf4",
           "current_sha256": "87b96a438d70d77107a13415806929b1152e1439a4c68d7a24e8895bebc541d5",
           "restored_historical_sha256": "77fc3e393b82c3a6b1c73ddba09e3e275d9fc50f7b4f3fac458aaf5d6a90edf4",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 49,
               "current_file_id": 50,
               "path_id": "7025899170328263940",
               "cab": "archive:/CAB-2c248de71f228ce5fb778524e328546f/CAB-2c248de71f228ce5fb778524e328546f"
@@ -1097,20 +984,17 @@
           "relocated_references": []
         },
         "8886318936967233357": {
-          "historical_sha256": "7b7efa1c0bc6a6335db92a03e9a17dba2df8664e315b0608d6f0f7f944a77226",
           "current_sha256": "b7cbd382ab231f50ba27beaa54be8a6fcf8deea9f695473507a809f89352b0b4",
           "restored_historical_sha256": "7b7efa1c0bc6a6335db92a03e9a17dba2df8664e315b0608d6f0f7f944a77226",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 51,
               "current_file_id": 52,
               "path_id": "-4726076217799116346",
               "cab": "archive:/CAB-07d01eeb4f8710489c8adbf95fffb890/CAB-07d01eeb4f8710489c8adbf95fffb890"
             },
             {
               "field": "/m_Mesh",
-              "historical_file_id": 52,
               "current_file_id": 53,
               "path_id": "10202",
               "cab": "Library/unity default resources"
@@ -1119,13 +1003,11 @@
           "relocated_references": []
         },
         "-2058050650421248179": {
-          "historical_sha256": "7574d39ae09642c7324b535a7635d10bafba8d8fcffbbbf209df16d579082f8b",
           "current_sha256": "e82e8d382ae18952c6939785450cabb9e103e22490fa80c249ce9cde4d39db54",
           "restored_historical_sha256": "7574d39ae09642c7324b535a7635d10bafba8d8fcffbbbf209df16d579082f8b",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 50,
               "current_file_id": 51,
               "path_id": "9204441955191031294",
               "cab": "archive:/CAB-cbfce59c4bcdbfd662f3fc754871fe60/CAB-cbfce59c4bcdbfd662f3fc754871fe60"
@@ -1134,13 +1016,11 @@
           "relocated_references": []
         },
         "178783626004545357": {
-          "historical_sha256": "c114104026e72ea2c3e64010d6c7491d32e9c521d30b63a01cb83514e1ddbb5a",
           "current_sha256": "50e8ae6cd9af148bf60f85a1722f5eead1d30aa3c19c854769572326882f4a48",
           "restored_historical_sha256": "c114104026e72ea2c3e64010d6c7491d32e9c521d30b63a01cb83514e1ddbb5a",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 37,
               "current_file_id": 38,
               "path_id": "-752872522320864998",
               "cab": "archive:/CAB-3214d543459e45175af6ff2715848699/CAB-3214d543459e45175af6ff2715848699"
@@ -1149,13 +1029,11 @@
           "relocated_references": []
         },
         "-2250512697412862131": {
-          "historical_sha256": "5cbf2ca3f8d1dd41e456dca11016869a2e39d622a86d1ea312e1ea53d23493c3",
           "current_sha256": "8611bb38d5bac933fa478e208eff3de12046e75adf18e8cbb9b18a863ba051f9",
           "restored_historical_sha256": "5cbf2ca3f8d1dd41e456dca11016869a2e39d622a86d1ea312e1ea53d23493c3",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 41,
               "current_file_id": 42,
               "path_id": "4701707685563528964",
               "cab": "archive:/CAB-0bffac3567c406113954b5877f14f036/CAB-0bffac3567c406113954b5877f14f036"
@@ -1164,13 +1042,11 @@
           "relocated_references": []
         },
         "-3309879973635408051": {
-          "historical_sha256": "d9f49db8f351323c668b19e5758612a889741563f9d57d002a629182afddd917",
           "current_sha256": "43c6cf887b8625a819f6c71ba53aab2bfa5e80b18da8f05c5e91f57ee777c241",
           "restored_historical_sha256": "d9f49db8f351323c668b19e5758612a889741563f9d57d002a629182afddd917",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 45,
               "current_file_id": 46,
               "path_id": "3282590125112269276",
               "cab": "archive:/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9"
@@ -1183,7 +1059,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/-4_-8.prefab",
-      "previous_sha256": "c935a6f5ff397986ed267caf03826282b0f8759efdd69acfc829f87f9d37727e",
       "sha256": "c935a6f5ff397986ed267caf03826282b0f8759efdd69acfc829f87f9d37727e",
       "meta_sha256": "91d094a5690b2a816d689e85e0e96ad62c7d792d09d20d063d54c29796c20dda",
       "source": {
@@ -1198,19 +1073,6 @@
       },
       "object_sha256": "5730afcf44f5a4be041e9dd87faf7a4dc13881f8962a9d21b823be7023aca85c",
       "original_path": "Assets/Partition/MapGround_14/Prefabs/-4_-8.prefab",
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-native-environment-scene-binding-source-manifest.json",
-        "pointer": "/imported/296",
-        "binding": {
-          "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/-4_-8.prefab",
-          "sha256": "b6502ef2d7d584a42a184f5ec64c27966a24fb407da48d38508b3cb6488d56e3",
-          "meta_sha256": "916b02b70cde867274580395e2d7380249af6b2dcff4eadc8098a928c6eef143"
-        }
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/43d7e6eda6ae3cc10bf010b7dff9d858.bundle",
-        "sha256": "1bb2adc7d5d31a06b75578e8f054b2fe8a93d22f7539851f87eb26524229d318"
-      },
       "objects": {
         "-1874865019162837688": {
           "type": "GameObject",
@@ -1242,66 +1104,6 @@
         }
       },
       "mono_types": [],
-      "historical_external_table": [
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-9e95844602294be3ccd7165269169096/CAB-9e95844602294be3ccd7165269169096",
-        "archive:/CAB-cabca62157ea93da51b9edf7b707fbfc/CAB-cabca62157ea93da51b9edf7b707fbfc",
-        "archive:/CAB-73670f314b142374e35187ef9e53aed1/CAB-73670f314b142374e35187ef9e53aed1",
-        "archive:/CAB-c8e779c8b29ae36803394922f71713d5/CAB-c8e779c8b29ae36803394922f71713d5",
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-57328513d9687d8fd2f0712fbcd2022c/CAB-57328513d9687d8fd2f0712fbcd2022c",
-        "archive:/CAB-144c93a1de092faf0eb28c25ed17b97f/CAB-144c93a1de092faf0eb28c25ed17b97f",
-        "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
-        "archive:/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40",
-        "archive:/CAB-9dfa8d7e06d93423c736f5496ce0d338/CAB-9dfa8d7e06d93423c736f5496ce0d338",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-f92cbce1a0f255fd0350df3855acf4cd/CAB-f92cbce1a0f255fd0350df3855acf4cd",
-        "archive:/CAB-9a38c91d6fdd78e5ce3c85157355b342/CAB-9a38c91d6fdd78e5ce3c85157355b342",
-        "archive:/CAB-6391961c6681f00782c531e7f831c1a6/CAB-6391961c6681f00782c531e7f831c1a6",
-        "archive:/CAB-a41adc53b2be252a8c84095cad375073/CAB-a41adc53b2be252a8c84095cad375073",
-        "archive:/CAB-04a6500af3380aae09d0ea9dc9be109c/CAB-04a6500af3380aae09d0ea9dc9be109c",
-        "archive:/CAB-c457a89fa27d9a95bfc4ed0661d759cf/CAB-c457a89fa27d9a95bfc4ed0661d759cf",
-        "archive:/CAB-b11815bc69b8ebe430974a605e6b4a8f/CAB-b11815bc69b8ebe430974a605e6b4a8f",
-        "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
-        "archive:/CAB-f6011856ffdc4e973e098ad406f8c024/CAB-f6011856ffdc4e973e098ad406f8c024",
-        "archive:/CAB-caf1116f2d3c810c726abc68fd4b0f97/CAB-caf1116f2d3c810c726abc68fd4b0f97",
-        "archive:/CAB-bb220c9ec3c94c12d1dded36ed9a2d64/CAB-bb220c9ec3c94c12d1dded36ed9a2d64",
-        "archive:/CAB-5e0ed97fda049e829d3ca942a55e9448/CAB-5e0ed97fda049e829d3ca942a55e9448",
-        "archive:/CAB-a5b25d7b080182eaafd59c758c3ceb40/CAB-a5b25d7b080182eaafd59c758c3ceb40",
-        "archive:/CAB-e038c4591af05aeb9bffc0c9d5c60674/CAB-e038c4591af05aeb9bffc0c9d5c60674",
-        "archive:/CAB-53e18e9bd4a835a1d8895b210cfe4c81/CAB-53e18e9bd4a835a1d8895b210cfe4c81",
-        "archive:/CAB-90b6432ad679a3c312707485af2cf2e4/CAB-90b6432ad679a3c312707485af2cf2e4",
-        "archive:/CAB-36ed961dba9412f53506e1c9200539af/CAB-36ed961dba9412f53506e1c9200539af",
-        "archive:/CAB-f4e7fb25a80b6d082bb83c0b819a26b3/CAB-f4e7fb25a80b6d082bb83c0b819a26b3",
-        "archive:/CAB-fc079adf4ce38498edc8f5cf6a1b39af/CAB-fc079adf4ce38498edc8f5cf6a1b39af",
-        "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
-        "archive:/CAB-7a64c1d498f006e1ea011e4694b1d8a9/CAB-7a64c1d498f006e1ea011e4694b1d8a9",
-        "archive:/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676",
-        "archive:/CAB-3214d543459e45175af6ff2715848699/CAB-3214d543459e45175af6ff2715848699",
-        "archive:/CAB-b9915af9a90ff5c29df8349eec9986a5/CAB-b9915af9a90ff5c29df8349eec9986a5",
-        "archive:/CAB-97e6119c85479034733d9a719eab67c8/CAB-97e6119c85479034733d9a719eab67c8",
-        "archive:/CAB-91663735d10b68185a42f3cdd2f9efe6/CAB-91663735d10b68185a42f3cdd2f9efe6",
-        "archive:/CAB-0bffac3567c406113954b5877f14f036/CAB-0bffac3567c406113954b5877f14f036",
-        "archive:/CAB-35c43a150d7f50afcb7152df9e313f4e/CAB-35c43a150d7f50afcb7152df9e313f4e",
-        "archive:/CAB-44b653c450508e99272fd6ddc7f905f7/CAB-44b653c450508e99272fd6ddc7f905f7",
-        "archive:/CAB-08ab8ec3a8347f96ed881e916e5d6a9f/CAB-08ab8ec3a8347f96ed881e916e5d6a9f",
-        "archive:/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9",
-        "archive:/CAB-66ef383576217793234d694d1e5157e5/CAB-66ef383576217793234d694d1e5157e5",
-        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
-        "archive:/CAB-00bfae345bb4de7b766f42f80319445d/CAB-00bfae345bb4de7b766f42f80319445d",
-        "archive:/CAB-2c248de71f228ce5fb778524e328546f/CAB-2c248de71f228ce5fb778524e328546f",
-        "archive:/CAB-cbfce59c4bcdbfd662f3fc754871fe60/CAB-cbfce59c4bcdbfd662f3fc754871fe60",
-        "archive:/CAB-07d01eeb4f8710489c8adbf95fffb890/CAB-07d01eeb4f8710489c8adbf95fffb890",
-        "Library/unity default resources",
-        "archive:/CAB-37f3c4001c7b2b7ab88c3211e39c59f9/CAB-37f3c4001c7b2b7ab88c3211e39c59f9",
-        "archive:/CAB-1aded89094f8d744911b7b719638551f/CAB-1aded89094f8d744911b7b719638551f",
-        "archive:/CAB-ce698490f2d151face7328b07176f413/CAB-ce698490f2d151face7328b07176f413",
-        "archive:/CAB-d4bf3e0edfc447274e40b7881ea0499b/CAB-d4bf3e0edfc447274e40b7881ea0499b",
-        "archive:/CAB-97ca0ec06cda2b7ca70454387557b8be/CAB-97ca0ec06cda2b7ca70454387557b8be",
-        "archive:/CAB-64eb652c289f0a9f089421119b0ea622/CAB-64eb652c289f0a9f089421119b0ea622"
-      ],
       "current_external_table": [
         "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
         "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
@@ -1369,7 +1171,6 @@
           "field": "/m_Materials/0",
           "file_id": 4,
           "path_id": "-8678917134206315374",
-          "historical_file_id": 4,
           "cab": "archive:/CAB-cabca62157ea93da51b9edf7b707fbfc/CAB-cabca62157ea93da51b9edf7b707fbfc",
           "relocation": null
         },
@@ -1378,20 +1179,17 @@
           "field": "/m_Sprite",
           "file_id": 40,
           "path_id": "3515340278736176731",
-          "historical_file_id": 39,
           "cab": "archive:/CAB-97e6119c85479034733d9a719eab67c8/CAB-97e6119c85479034733d9a719eab67c8",
           "relocation": null
         }
       ],
       "reindexed_objects": {
         "-5441167922411782840": {
-          "historical_sha256": "44705167523a8c28e4225b2d9b548553c2c5522dc6cac29d7f4a03d27bf281a3",
           "current_sha256": "9b387fa3dbba89d5acf12e92409236c0932b9e2bd3c9aef13d3a39bce2bc226f",
           "restored_historical_sha256": "44705167523a8c28e4225b2d9b548553c2c5522dc6cac29d7f4a03d27bf281a3",
           "changes": [
             {
               "field": "/m_Sprite",
-              "historical_file_id": 39,
               "current_file_id": 40,
               "path_id": "3515340278736176731",
               "cab": "archive:/CAB-97e6119c85479034733d9a719eab67c8/CAB-97e6119c85479034733d9a719eab67c8"
@@ -1404,7 +1202,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/-7_-8.prefab",
-      "previous_sha256": "094c77a586f476a4c9cb298caa0973e996b8ee7e3abce6c6c38e4e06c9347ece",
       "sha256": "094c77a586f476a4c9cb298caa0973e996b8ee7e3abce6c6c38e4e06c9347ece",
       "meta_sha256": "e01276ca98f26d8feab41d68a8b0c41a68c76c933d3fc19f15d845158dda3a3c",
       "source": {
@@ -1419,19 +1216,6 @@
       },
       "object_sha256": "2433cb516435e51d00099cedb733ec720f3cd46093997c48397c195c839f138d",
       "original_path": "Assets/Partition/MapGround_14/Prefabs/-7_-8.prefab",
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-native-environment-scene-binding-source-manifest.json",
-        "pointer": "/imported/324",
-        "binding": {
-          "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/-7_-8.prefab",
-          "sha256": "4092ebb471f8ee28691dd47a9fea963459f8ae3a9db46f1d240b8841c1c6210b",
-          "meta_sha256": "2c732533fee27836d32a3860baf43a4b0a8a02d55b64e279b5cfd3ce984e9bd6"
-        }
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/43d7e6eda6ae3cc10bf010b7dff9d858.bundle",
-        "sha256": "1bb2adc7d5d31a06b75578e8f054b2fe8a93d22f7539851f87eb26524229d318"
-      },
       "objects": {
         "7433433752412001313": {
           "type": "GameObject",
@@ -1463,66 +1247,6 @@
         }
       },
       "mono_types": [],
-      "historical_external_table": [
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-9e95844602294be3ccd7165269169096/CAB-9e95844602294be3ccd7165269169096",
-        "archive:/CAB-cabca62157ea93da51b9edf7b707fbfc/CAB-cabca62157ea93da51b9edf7b707fbfc",
-        "archive:/CAB-73670f314b142374e35187ef9e53aed1/CAB-73670f314b142374e35187ef9e53aed1",
-        "archive:/CAB-c8e779c8b29ae36803394922f71713d5/CAB-c8e779c8b29ae36803394922f71713d5",
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-57328513d9687d8fd2f0712fbcd2022c/CAB-57328513d9687d8fd2f0712fbcd2022c",
-        "archive:/CAB-144c93a1de092faf0eb28c25ed17b97f/CAB-144c93a1de092faf0eb28c25ed17b97f",
-        "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
-        "archive:/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40",
-        "archive:/CAB-9dfa8d7e06d93423c736f5496ce0d338/CAB-9dfa8d7e06d93423c736f5496ce0d338",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-f92cbce1a0f255fd0350df3855acf4cd/CAB-f92cbce1a0f255fd0350df3855acf4cd",
-        "archive:/CAB-9a38c91d6fdd78e5ce3c85157355b342/CAB-9a38c91d6fdd78e5ce3c85157355b342",
-        "archive:/CAB-6391961c6681f00782c531e7f831c1a6/CAB-6391961c6681f00782c531e7f831c1a6",
-        "archive:/CAB-a41adc53b2be252a8c84095cad375073/CAB-a41adc53b2be252a8c84095cad375073",
-        "archive:/CAB-04a6500af3380aae09d0ea9dc9be109c/CAB-04a6500af3380aae09d0ea9dc9be109c",
-        "archive:/CAB-c457a89fa27d9a95bfc4ed0661d759cf/CAB-c457a89fa27d9a95bfc4ed0661d759cf",
-        "archive:/CAB-b11815bc69b8ebe430974a605e6b4a8f/CAB-b11815bc69b8ebe430974a605e6b4a8f",
-        "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
-        "archive:/CAB-f6011856ffdc4e973e098ad406f8c024/CAB-f6011856ffdc4e973e098ad406f8c024",
-        "archive:/CAB-caf1116f2d3c810c726abc68fd4b0f97/CAB-caf1116f2d3c810c726abc68fd4b0f97",
-        "archive:/CAB-bb220c9ec3c94c12d1dded36ed9a2d64/CAB-bb220c9ec3c94c12d1dded36ed9a2d64",
-        "archive:/CAB-5e0ed97fda049e829d3ca942a55e9448/CAB-5e0ed97fda049e829d3ca942a55e9448",
-        "archive:/CAB-a5b25d7b080182eaafd59c758c3ceb40/CAB-a5b25d7b080182eaafd59c758c3ceb40",
-        "archive:/CAB-e038c4591af05aeb9bffc0c9d5c60674/CAB-e038c4591af05aeb9bffc0c9d5c60674",
-        "archive:/CAB-53e18e9bd4a835a1d8895b210cfe4c81/CAB-53e18e9bd4a835a1d8895b210cfe4c81",
-        "archive:/CAB-90b6432ad679a3c312707485af2cf2e4/CAB-90b6432ad679a3c312707485af2cf2e4",
-        "archive:/CAB-36ed961dba9412f53506e1c9200539af/CAB-36ed961dba9412f53506e1c9200539af",
-        "archive:/CAB-f4e7fb25a80b6d082bb83c0b819a26b3/CAB-f4e7fb25a80b6d082bb83c0b819a26b3",
-        "archive:/CAB-fc079adf4ce38498edc8f5cf6a1b39af/CAB-fc079adf4ce38498edc8f5cf6a1b39af",
-        "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
-        "archive:/CAB-7a64c1d498f006e1ea011e4694b1d8a9/CAB-7a64c1d498f006e1ea011e4694b1d8a9",
-        "archive:/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676",
-        "archive:/CAB-3214d543459e45175af6ff2715848699/CAB-3214d543459e45175af6ff2715848699",
-        "archive:/CAB-b9915af9a90ff5c29df8349eec9986a5/CAB-b9915af9a90ff5c29df8349eec9986a5",
-        "archive:/CAB-97e6119c85479034733d9a719eab67c8/CAB-97e6119c85479034733d9a719eab67c8",
-        "archive:/CAB-91663735d10b68185a42f3cdd2f9efe6/CAB-91663735d10b68185a42f3cdd2f9efe6",
-        "archive:/CAB-0bffac3567c406113954b5877f14f036/CAB-0bffac3567c406113954b5877f14f036",
-        "archive:/CAB-35c43a150d7f50afcb7152df9e313f4e/CAB-35c43a150d7f50afcb7152df9e313f4e",
-        "archive:/CAB-44b653c450508e99272fd6ddc7f905f7/CAB-44b653c450508e99272fd6ddc7f905f7",
-        "archive:/CAB-08ab8ec3a8347f96ed881e916e5d6a9f/CAB-08ab8ec3a8347f96ed881e916e5d6a9f",
-        "archive:/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9",
-        "archive:/CAB-66ef383576217793234d694d1e5157e5/CAB-66ef383576217793234d694d1e5157e5",
-        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
-        "archive:/CAB-00bfae345bb4de7b766f42f80319445d/CAB-00bfae345bb4de7b766f42f80319445d",
-        "archive:/CAB-2c248de71f228ce5fb778524e328546f/CAB-2c248de71f228ce5fb778524e328546f",
-        "archive:/CAB-cbfce59c4bcdbfd662f3fc754871fe60/CAB-cbfce59c4bcdbfd662f3fc754871fe60",
-        "archive:/CAB-07d01eeb4f8710489c8adbf95fffb890/CAB-07d01eeb4f8710489c8adbf95fffb890",
-        "Library/unity default resources",
-        "archive:/CAB-37f3c4001c7b2b7ab88c3211e39c59f9/CAB-37f3c4001c7b2b7ab88c3211e39c59f9",
-        "archive:/CAB-1aded89094f8d744911b7b719638551f/CAB-1aded89094f8d744911b7b719638551f",
-        "archive:/CAB-ce698490f2d151face7328b07176f413/CAB-ce698490f2d151face7328b07176f413",
-        "archive:/CAB-d4bf3e0edfc447274e40b7881ea0499b/CAB-d4bf3e0edfc447274e40b7881ea0499b",
-        "archive:/CAB-97ca0ec06cda2b7ca70454387557b8be/CAB-97ca0ec06cda2b7ca70454387557b8be",
-        "archive:/CAB-64eb652c289f0a9f089421119b0ea622/CAB-64eb652c289f0a9f089421119b0ea622"
-      ],
       "current_external_table": [
         "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
         "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
@@ -1590,7 +1314,6 @@
           "field": "/m_Materials/0",
           "file_id": 4,
           "path_id": "-8678917134206315374",
-          "historical_file_id": 4,
           "cab": "archive:/CAB-cabca62157ea93da51b9edf7b707fbfc/CAB-cabca62157ea93da51b9edf7b707fbfc",
           "relocation": null
         },
@@ -1599,20 +1322,17 @@
           "field": "/m_Sprite",
           "file_id": 45,
           "path_id": "-4528406757667612700",
-          "historical_file_id": 44,
           "cab": "archive:/CAB-08ab8ec3a8347f96ed881e916e5d6a9f/CAB-08ab8ec3a8347f96ed881e916e5d6a9f",
           "relocation": null
         }
       ],
       "reindexed_objects": {
         "-3504037188551994335": {
-          "historical_sha256": "39cb17dc5a88a53e08938e39837d1e202ab5899ed6590ff049c3f1edaf0ce21d",
           "current_sha256": "e286abb09eb183dbe264d41e2a78e44396b940b03cf7dd14bedde3ddf069ce37",
           "restored_historical_sha256": "39cb17dc5a88a53e08938e39837d1e202ab5899ed6590ff049c3f1edaf0ce21d",
           "changes": [
             {
               "field": "/m_Sprite",
-              "historical_file_id": 44,
               "current_file_id": 45,
               "path_id": "-4528406757667612700",
               "cab": "archive:/CAB-08ab8ec3a8347f96ed881e916e5d6a9f/CAB-08ab8ec3a8347f96ed881e916e5d6a9f"
@@ -1625,7 +1345,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/0_-1_25_1.prefab",
-      "previous_sha256": "e4c86690cc2646cb66b1029cc20045c17b8b2864a5bbca210a80b62cd1d63d06",
       "sha256": "e4c86690cc2646cb66b1029cc20045c17b8b2864a5bbca210a80b62cd1d63d06",
       "meta_sha256": "6600d1e6fa1e30e69f4ef91c688f3147ef5f23ef186e6d93ef6b37e28bf6f3c9",
       "source": {
@@ -1640,19 +1359,6 @@
       },
       "object_sha256": "33408e6f1de14322d71c275574100b3112416559c0a0ba1349f66e6b2a7d3e08",
       "original_path": "Assets/Partition/MapGround_14/Prefabs/0_-1_25_1.prefab",
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-native-environment-scene-binding-source-manifest.json",
-        "pointer": "/imported/338",
-        "binding": {
-          "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/0_-1_25_1.prefab",
-          "sha256": "b80dce7f1b3314a5b1584fc985ea835e413c4993f341b4876afc801e6fee32fc",
-          "meta_sha256": "9d07d0c8509a96d95da8a4973b3c8e75189a12c94a963ad7e66c983090e99010"
-        }
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/43d7e6eda6ae3cc10bf010b7dff9d858.bundle",
-        "sha256": "1bb2adc7d5d31a06b75578e8f054b2fe8a93d22f7539851f87eb26524229d318"
-      },
       "objects": {
         "-7152502729577733014": {
           "type": "GameObject",
@@ -1910,66 +1616,6 @@
       "mono_types": [
         "MapEffect"
       ],
-      "historical_external_table": [
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-9e95844602294be3ccd7165269169096/CAB-9e95844602294be3ccd7165269169096",
-        "archive:/CAB-cabca62157ea93da51b9edf7b707fbfc/CAB-cabca62157ea93da51b9edf7b707fbfc",
-        "archive:/CAB-73670f314b142374e35187ef9e53aed1/CAB-73670f314b142374e35187ef9e53aed1",
-        "archive:/CAB-c8e779c8b29ae36803394922f71713d5/CAB-c8e779c8b29ae36803394922f71713d5",
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-57328513d9687d8fd2f0712fbcd2022c/CAB-57328513d9687d8fd2f0712fbcd2022c",
-        "archive:/CAB-144c93a1de092faf0eb28c25ed17b97f/CAB-144c93a1de092faf0eb28c25ed17b97f",
-        "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
-        "archive:/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40",
-        "archive:/CAB-9dfa8d7e06d93423c736f5496ce0d338/CAB-9dfa8d7e06d93423c736f5496ce0d338",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-f92cbce1a0f255fd0350df3855acf4cd/CAB-f92cbce1a0f255fd0350df3855acf4cd",
-        "archive:/CAB-9a38c91d6fdd78e5ce3c85157355b342/CAB-9a38c91d6fdd78e5ce3c85157355b342",
-        "archive:/CAB-6391961c6681f00782c531e7f831c1a6/CAB-6391961c6681f00782c531e7f831c1a6",
-        "archive:/CAB-a41adc53b2be252a8c84095cad375073/CAB-a41adc53b2be252a8c84095cad375073",
-        "archive:/CAB-04a6500af3380aae09d0ea9dc9be109c/CAB-04a6500af3380aae09d0ea9dc9be109c",
-        "archive:/CAB-c457a89fa27d9a95bfc4ed0661d759cf/CAB-c457a89fa27d9a95bfc4ed0661d759cf",
-        "archive:/CAB-b11815bc69b8ebe430974a605e6b4a8f/CAB-b11815bc69b8ebe430974a605e6b4a8f",
-        "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
-        "archive:/CAB-f6011856ffdc4e973e098ad406f8c024/CAB-f6011856ffdc4e973e098ad406f8c024",
-        "archive:/CAB-caf1116f2d3c810c726abc68fd4b0f97/CAB-caf1116f2d3c810c726abc68fd4b0f97",
-        "archive:/CAB-bb220c9ec3c94c12d1dded36ed9a2d64/CAB-bb220c9ec3c94c12d1dded36ed9a2d64",
-        "archive:/CAB-5e0ed97fda049e829d3ca942a55e9448/CAB-5e0ed97fda049e829d3ca942a55e9448",
-        "archive:/CAB-a5b25d7b080182eaafd59c758c3ceb40/CAB-a5b25d7b080182eaafd59c758c3ceb40",
-        "archive:/CAB-e038c4591af05aeb9bffc0c9d5c60674/CAB-e038c4591af05aeb9bffc0c9d5c60674",
-        "archive:/CAB-53e18e9bd4a835a1d8895b210cfe4c81/CAB-53e18e9bd4a835a1d8895b210cfe4c81",
-        "archive:/CAB-90b6432ad679a3c312707485af2cf2e4/CAB-90b6432ad679a3c312707485af2cf2e4",
-        "archive:/CAB-36ed961dba9412f53506e1c9200539af/CAB-36ed961dba9412f53506e1c9200539af",
-        "archive:/CAB-f4e7fb25a80b6d082bb83c0b819a26b3/CAB-f4e7fb25a80b6d082bb83c0b819a26b3",
-        "archive:/CAB-fc079adf4ce38498edc8f5cf6a1b39af/CAB-fc079adf4ce38498edc8f5cf6a1b39af",
-        "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
-        "archive:/CAB-7a64c1d498f006e1ea011e4694b1d8a9/CAB-7a64c1d498f006e1ea011e4694b1d8a9",
-        "archive:/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676",
-        "archive:/CAB-3214d543459e45175af6ff2715848699/CAB-3214d543459e45175af6ff2715848699",
-        "archive:/CAB-b9915af9a90ff5c29df8349eec9986a5/CAB-b9915af9a90ff5c29df8349eec9986a5",
-        "archive:/CAB-97e6119c85479034733d9a719eab67c8/CAB-97e6119c85479034733d9a719eab67c8",
-        "archive:/CAB-91663735d10b68185a42f3cdd2f9efe6/CAB-91663735d10b68185a42f3cdd2f9efe6",
-        "archive:/CAB-0bffac3567c406113954b5877f14f036/CAB-0bffac3567c406113954b5877f14f036",
-        "archive:/CAB-35c43a150d7f50afcb7152df9e313f4e/CAB-35c43a150d7f50afcb7152df9e313f4e",
-        "archive:/CAB-44b653c450508e99272fd6ddc7f905f7/CAB-44b653c450508e99272fd6ddc7f905f7",
-        "archive:/CAB-08ab8ec3a8347f96ed881e916e5d6a9f/CAB-08ab8ec3a8347f96ed881e916e5d6a9f",
-        "archive:/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9",
-        "archive:/CAB-66ef383576217793234d694d1e5157e5/CAB-66ef383576217793234d694d1e5157e5",
-        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
-        "archive:/CAB-00bfae345bb4de7b766f42f80319445d/CAB-00bfae345bb4de7b766f42f80319445d",
-        "archive:/CAB-2c248de71f228ce5fb778524e328546f/CAB-2c248de71f228ce5fb778524e328546f",
-        "archive:/CAB-cbfce59c4bcdbfd662f3fc754871fe60/CAB-cbfce59c4bcdbfd662f3fc754871fe60",
-        "archive:/CAB-07d01eeb4f8710489c8adbf95fffb890/CAB-07d01eeb4f8710489c8adbf95fffb890",
-        "Library/unity default resources",
-        "archive:/CAB-37f3c4001c7b2b7ab88c3211e39c59f9/CAB-37f3c4001c7b2b7ab88c3211e39c59f9",
-        "archive:/CAB-1aded89094f8d744911b7b719638551f/CAB-1aded89094f8d744911b7b719638551f",
-        "archive:/CAB-ce698490f2d151face7328b07176f413/CAB-ce698490f2d151face7328b07176f413",
-        "archive:/CAB-d4bf3e0edfc447274e40b7881ea0499b/CAB-d4bf3e0edfc447274e40b7881ea0499b",
-        "archive:/CAB-97ca0ec06cda2b7ca70454387557b8be/CAB-97ca0ec06cda2b7ca70454387557b8be",
-        "archive:/CAB-64eb652c289f0a9f089421119b0ea622/CAB-64eb652c289f0a9f089421119b0ea622"
-      ],
       "current_external_table": [
         "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
         "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
@@ -2045,7 +1691,6 @@
           "field": "/m_Materials/0",
           "file_id": 34,
           "path_id": "-620655060131612870",
-          "historical_file_id": 34,
           "cab": "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
           "relocation": null
         },
@@ -2054,7 +1699,6 @@
           "field": "/m_Materials/0",
           "file_id": 34,
           "path_id": "-7880967368774730923",
-          "historical_file_id": 34,
           "cab": "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
           "relocation": null
         },
@@ -2063,7 +1707,6 @@
           "field": "/m_Materials/0",
           "file_id": 50,
           "path_id": "7025899170328263940",
-          "historical_file_id": 49,
           "cab": "archive:/CAB-2c248de71f228ce5fb778524e328546f/CAB-2c248de71f228ce5fb778524e328546f",
           "relocation": null
         },
@@ -2072,7 +1715,6 @@
           "field": "/m_Materials/0",
           "file_id": 52,
           "path_id": "-4726076217799116346",
-          "historical_file_id": 51,
           "cab": "archive:/CAB-07d01eeb4f8710489c8adbf95fffb890/CAB-07d01eeb4f8710489c8adbf95fffb890",
           "relocation": null
         },
@@ -2081,7 +1723,6 @@
           "field": "/m_Mesh",
           "file_id": 53,
           "path_id": "10202",
-          "historical_file_id": 52,
           "cab": "Library/unity default resources",
           "relocation": null
         },
@@ -2090,7 +1731,6 @@
           "field": "/m_Materials/0",
           "file_id": 22,
           "path_id": "-6997405254927841633",
-          "historical_file_id": 22,
           "cab": "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
           "relocation": null
         },
@@ -2099,7 +1739,6 @@
           "field": "/m_Materials/0",
           "file_id": 22,
           "path_id": "-6997405254927841633",
-          "historical_file_id": 22,
           "cab": "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
           "relocation": null
         },
@@ -2108,7 +1747,6 @@
           "field": "/m_Materials/0",
           "file_id": 22,
           "path_id": "-6997405254927841633",
-          "historical_file_id": 22,
           "cab": "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
           "relocation": null
         },
@@ -2117,7 +1755,6 @@
           "field": "/m_Materials/0",
           "file_id": 51,
           "path_id": "9204441955191031294",
-          "historical_file_id": 50,
           "cab": "archive:/CAB-cbfce59c4bcdbfd662f3fc754871fe60/CAB-cbfce59c4bcdbfd662f3fc754871fe60",
           "relocation": null
         },
@@ -2126,7 +1763,6 @@
           "field": "/m_Materials/0",
           "file_id": 38,
           "path_id": "-752872522320864998",
-          "historical_file_id": 37,
           "cab": "archive:/CAB-3214d543459e45175af6ff2715848699/CAB-3214d543459e45175af6ff2715848699",
           "relocation": null
         },
@@ -2135,7 +1771,6 @@
           "field": "/m_Materials/0",
           "file_id": 42,
           "path_id": "4701707685563528964",
-          "historical_file_id": 41,
           "cab": "archive:/CAB-0bffac3567c406113954b5877f14f036/CAB-0bffac3567c406113954b5877f14f036",
           "relocation": null
         },
@@ -2144,7 +1779,6 @@
           "field": "/m_Materials/0",
           "file_id": 31,
           "path_id": "-6819803869750171034",
-          "historical_file_id": 31,
           "cab": "archive:/CAB-36ed961dba9412f53506e1c9200539af/CAB-36ed961dba9412f53506e1c9200539af",
           "relocation": null
         },
@@ -2153,7 +1787,6 @@
           "field": "/m_Materials/0",
           "file_id": 31,
           "path_id": "-6819803869750171034",
-          "historical_file_id": 31,
           "cab": "archive:/CAB-36ed961dba9412f53506e1c9200539af/CAB-36ed961dba9412f53506e1c9200539af",
           "relocation": null
         },
@@ -2162,7 +1795,6 @@
           "field": "/m_Materials/0",
           "file_id": 34,
           "path_id": "-3762442299693410805",
-          "historical_file_id": 34,
           "cab": "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
           "relocation": null
         },
@@ -2171,20 +1803,17 @@
           "field": "/m_Materials/0",
           "file_id": 46,
           "path_id": "3282590125112269276",
-          "historical_file_id": 45,
           "cab": "archive:/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9",
           "relocation": null
         }
       ],
       "reindexed_objects": {
         "943368480212509802": {
-          "historical_sha256": "5af9402957bd24c0761d40a873fb369158dbca3d7c1fc3046d3d580aa110bab8",
           "current_sha256": "8b27a6059e087a6e6f00a318b161220539bb64e11d7ce1ae90ca6e2c568243c2",
           "restored_historical_sha256": "5af9402957bd24c0761d40a873fb369158dbca3d7c1fc3046d3d580aa110bab8",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 49,
               "current_file_id": 50,
               "path_id": "7025899170328263940",
               "cab": "archive:/CAB-2c248de71f228ce5fb778524e328546f/CAB-2c248de71f228ce5fb778524e328546f"
@@ -2193,20 +1822,17 @@
           "relocated_references": []
         },
         "-71921938730195862": {
-          "historical_sha256": "d3b496a89ae71132ce21655f82cc6e5d09ef01d314104f003681feb85fd50041",
           "current_sha256": "8e5ddede2c5a20a7f0cdd1d87954a9a3a80f659c3b89cae299bb8e2d227f1d86",
           "restored_historical_sha256": "d3b496a89ae71132ce21655f82cc6e5d09ef01d314104f003681feb85fd50041",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 51,
               "current_file_id": 52,
               "path_id": "-4726076217799116346",
               "cab": "archive:/CAB-07d01eeb4f8710489c8adbf95fffb890/CAB-07d01eeb4f8710489c8adbf95fffb890"
             },
             {
               "field": "/m_Mesh",
-              "historical_file_id": 52,
               "current_file_id": 53,
               "path_id": "10202",
               "cab": "Library/unity default resources"
@@ -2215,13 +1841,11 @@
           "relocated_references": []
         },
         "-1745705379646806934": {
-          "historical_sha256": "47cc287eb9be2834f78395334aebde2c4bb8186f977877964cd172777ef936e1",
           "current_sha256": "a91e789434ca0e496a0a24f3f483721b80c71336faf0c5406b2d0ad8aef56272",
           "restored_historical_sha256": "47cc287eb9be2834f78395334aebde2c4bb8186f977877964cd172777ef936e1",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 50,
               "current_file_id": 51,
               "path_id": "9204441955191031294",
               "cab": "archive:/CAB-cbfce59c4bcdbfd662f3fc754871fe60/CAB-cbfce59c4bcdbfd662f3fc754871fe60"
@@ -2230,13 +1854,11 @@
           "relocated_references": []
         },
         "38192263378232426": {
-          "historical_sha256": "6696639424d62817f489c429a0ef610acf4b3377cf5163c3f7f315fe964c0fab",
           "current_sha256": "61adf8416ddee240295e17521e7aec37e2ea7eb18dcbe76ce73cd40794d7f9ae",
           "restored_historical_sha256": "6696639424d62817f489c429a0ef610acf4b3377cf5163c3f7f315fe964c0fab",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 37,
               "current_file_id": 38,
               "path_id": "-752872522320864998",
               "cab": "archive:/CAB-3214d543459e45175af6ff2715848699/CAB-3214d543459e45175af6ff2715848699"
@@ -2245,13 +1867,11 @@
           "relocated_references": []
         },
         "-2513093069857364886": {
-          "historical_sha256": "35b359fa94dc2ab61cb7347403fd4ba9d8933e9b49e2399e1497158c69e77326",
           "current_sha256": "8a87ad306a6bfa9e47bf7734f6a454e9257462b216d4db6abdd74f9e2b89e496",
           "restored_historical_sha256": "35b359fa94dc2ab61cb7347403fd4ba9d8933e9b49e2399e1497158c69e77326",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 41,
               "current_file_id": 42,
               "path_id": "4701707685563528964",
               "cab": "archive:/CAB-0bffac3567c406113954b5877f14f036/CAB-0bffac3567c406113954b5877f14f036"
@@ -2260,13 +1880,11 @@
           "relocated_references": []
         },
         "6854482069816009834": {
-          "historical_sha256": "ae20793c7df025f49e098a4975be4ae5ff13a41cc4e80a997272efd21355d7e6",
           "current_sha256": "132671b85cc9e07b88b887045b1d369c796e6f4893067e7832adbb82f66e1735",
           "restored_historical_sha256": "ae20793c7df025f49e098a4975be4ae5ff13a41cc4e80a997272efd21355d7e6",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 45,
               "current_file_id": 46,
               "path_id": "3282590125112269276",
               "cab": "archive:/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9"
@@ -2279,7 +1897,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/1_0_20_1.prefab",
-      "previous_sha256": "6234e0576b6d8f4045034b045173831a014a2d62f9174eacfd029a4cc72982f2",
       "sha256": "6234e0576b6d8f4045034b045173831a014a2d62f9174eacfd029a4cc72982f2",
       "meta_sha256": "5d885ccebaa92a83f5491bdfbdc27be8682c243b95d1b0702197ec4150a6d7d1",
       "source": {
@@ -2294,19 +1911,6 @@
       },
       "object_sha256": "b93e3097b7299fd8aed7ebab6899373cd77ae56cd1a4e8dcd60184b4a0cbb17c",
       "original_path": "Assets/Partition/MapGround_14/Prefabs/1_0_20_1.prefab",
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-native-environment-scene-binding-source-manifest.json",
-        "pointer": "/imported/361",
-        "binding": {
-          "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/1_0_20_1.prefab",
-          "sha256": "9d1f0d48f37b8f2b2041ff211f0dbb3f0eaa4b93d40676b27dfd8f8c5f53406a",
-          "meta_sha256": "7ce1beff7d6eea9940e199a2337c4cb14ba3fe7b8857622046bd690b3234e6f2"
-        }
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/43d7e6eda6ae3cc10bf010b7dff9d858.bundle",
-        "sha256": "1bb2adc7d5d31a06b75578e8f054b2fe8a93d22f7539851f87eb26524229d318"
-      },
       "objects": {
         "7268770622934531008": {
           "type": "GameObject",
@@ -2650,66 +2254,6 @@
         "MapEffect",
         "Spine.Unity.SkeletonAnimation"
       ],
-      "historical_external_table": [
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-9e95844602294be3ccd7165269169096/CAB-9e95844602294be3ccd7165269169096",
-        "archive:/CAB-cabca62157ea93da51b9edf7b707fbfc/CAB-cabca62157ea93da51b9edf7b707fbfc",
-        "archive:/CAB-73670f314b142374e35187ef9e53aed1/CAB-73670f314b142374e35187ef9e53aed1",
-        "archive:/CAB-c8e779c8b29ae36803394922f71713d5/CAB-c8e779c8b29ae36803394922f71713d5",
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-57328513d9687d8fd2f0712fbcd2022c/CAB-57328513d9687d8fd2f0712fbcd2022c",
-        "archive:/CAB-144c93a1de092faf0eb28c25ed17b97f/CAB-144c93a1de092faf0eb28c25ed17b97f",
-        "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
-        "archive:/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40",
-        "archive:/CAB-9dfa8d7e06d93423c736f5496ce0d338/CAB-9dfa8d7e06d93423c736f5496ce0d338",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-f92cbce1a0f255fd0350df3855acf4cd/CAB-f92cbce1a0f255fd0350df3855acf4cd",
-        "archive:/CAB-9a38c91d6fdd78e5ce3c85157355b342/CAB-9a38c91d6fdd78e5ce3c85157355b342",
-        "archive:/CAB-6391961c6681f00782c531e7f831c1a6/CAB-6391961c6681f00782c531e7f831c1a6",
-        "archive:/CAB-a41adc53b2be252a8c84095cad375073/CAB-a41adc53b2be252a8c84095cad375073",
-        "archive:/CAB-04a6500af3380aae09d0ea9dc9be109c/CAB-04a6500af3380aae09d0ea9dc9be109c",
-        "archive:/CAB-c457a89fa27d9a95bfc4ed0661d759cf/CAB-c457a89fa27d9a95bfc4ed0661d759cf",
-        "archive:/CAB-b11815bc69b8ebe430974a605e6b4a8f/CAB-b11815bc69b8ebe430974a605e6b4a8f",
-        "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
-        "archive:/CAB-f6011856ffdc4e973e098ad406f8c024/CAB-f6011856ffdc4e973e098ad406f8c024",
-        "archive:/CAB-caf1116f2d3c810c726abc68fd4b0f97/CAB-caf1116f2d3c810c726abc68fd4b0f97",
-        "archive:/CAB-bb220c9ec3c94c12d1dded36ed9a2d64/CAB-bb220c9ec3c94c12d1dded36ed9a2d64",
-        "archive:/CAB-5e0ed97fda049e829d3ca942a55e9448/CAB-5e0ed97fda049e829d3ca942a55e9448",
-        "archive:/CAB-a5b25d7b080182eaafd59c758c3ceb40/CAB-a5b25d7b080182eaafd59c758c3ceb40",
-        "archive:/CAB-e038c4591af05aeb9bffc0c9d5c60674/CAB-e038c4591af05aeb9bffc0c9d5c60674",
-        "archive:/CAB-53e18e9bd4a835a1d8895b210cfe4c81/CAB-53e18e9bd4a835a1d8895b210cfe4c81",
-        "archive:/CAB-90b6432ad679a3c312707485af2cf2e4/CAB-90b6432ad679a3c312707485af2cf2e4",
-        "archive:/CAB-36ed961dba9412f53506e1c9200539af/CAB-36ed961dba9412f53506e1c9200539af",
-        "archive:/CAB-f4e7fb25a80b6d082bb83c0b819a26b3/CAB-f4e7fb25a80b6d082bb83c0b819a26b3",
-        "archive:/CAB-fc079adf4ce38498edc8f5cf6a1b39af/CAB-fc079adf4ce38498edc8f5cf6a1b39af",
-        "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
-        "archive:/CAB-7a64c1d498f006e1ea011e4694b1d8a9/CAB-7a64c1d498f006e1ea011e4694b1d8a9",
-        "archive:/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676",
-        "archive:/CAB-3214d543459e45175af6ff2715848699/CAB-3214d543459e45175af6ff2715848699",
-        "archive:/CAB-b9915af9a90ff5c29df8349eec9986a5/CAB-b9915af9a90ff5c29df8349eec9986a5",
-        "archive:/CAB-97e6119c85479034733d9a719eab67c8/CAB-97e6119c85479034733d9a719eab67c8",
-        "archive:/CAB-91663735d10b68185a42f3cdd2f9efe6/CAB-91663735d10b68185a42f3cdd2f9efe6",
-        "archive:/CAB-0bffac3567c406113954b5877f14f036/CAB-0bffac3567c406113954b5877f14f036",
-        "archive:/CAB-35c43a150d7f50afcb7152df9e313f4e/CAB-35c43a150d7f50afcb7152df9e313f4e",
-        "archive:/CAB-44b653c450508e99272fd6ddc7f905f7/CAB-44b653c450508e99272fd6ddc7f905f7",
-        "archive:/CAB-08ab8ec3a8347f96ed881e916e5d6a9f/CAB-08ab8ec3a8347f96ed881e916e5d6a9f",
-        "archive:/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9",
-        "archive:/CAB-66ef383576217793234d694d1e5157e5/CAB-66ef383576217793234d694d1e5157e5",
-        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
-        "archive:/CAB-00bfae345bb4de7b766f42f80319445d/CAB-00bfae345bb4de7b766f42f80319445d",
-        "archive:/CAB-2c248de71f228ce5fb778524e328546f/CAB-2c248de71f228ce5fb778524e328546f",
-        "archive:/CAB-cbfce59c4bcdbfd662f3fc754871fe60/CAB-cbfce59c4bcdbfd662f3fc754871fe60",
-        "archive:/CAB-07d01eeb4f8710489c8adbf95fffb890/CAB-07d01eeb4f8710489c8adbf95fffb890",
-        "Library/unity default resources",
-        "archive:/CAB-37f3c4001c7b2b7ab88c3211e39c59f9/CAB-37f3c4001c7b2b7ab88c3211e39c59f9",
-        "archive:/CAB-1aded89094f8d744911b7b719638551f/CAB-1aded89094f8d744911b7b719638551f",
-        "archive:/CAB-ce698490f2d151face7328b07176f413/CAB-ce698490f2d151face7328b07176f413",
-        "archive:/CAB-d4bf3e0edfc447274e40b7881ea0499b/CAB-d4bf3e0edfc447274e40b7881ea0499b",
-        "archive:/CAB-97ca0ec06cda2b7ca70454387557b8be/CAB-97ca0ec06cda2b7ca70454387557b8be",
-        "archive:/CAB-64eb652c289f0a9f089421119b0ea622/CAB-64eb652c289f0a9f089421119b0ea622"
-      ],
       "current_external_table": [
         "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
         "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
@@ -2785,7 +2329,6 @@
           "field": "/m_Materials/0",
           "file_id": 34,
           "path_id": "-620655060131612870",
-          "historical_file_id": 34,
           "cab": "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
           "relocation": null
         },
@@ -2794,7 +2337,6 @@
           "field": "/m_Materials/0",
           "file_id": 34,
           "path_id": "-7880967368774730923",
-          "historical_file_id": 34,
           "cab": "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
           "relocation": null
         },
@@ -2803,7 +2345,6 @@
           "field": "/m_Materials/0",
           "file_id": 50,
           "path_id": "7025899170328263940",
-          "historical_file_id": 49,
           "cab": "archive:/CAB-2c248de71f228ce5fb778524e328546f/CAB-2c248de71f228ce5fb778524e328546f",
           "relocation": null
         },
@@ -2812,7 +2353,6 @@
           "field": "/m_Materials/0",
           "file_id": 52,
           "path_id": "-4726076217799116346",
-          "historical_file_id": 51,
           "cab": "archive:/CAB-07d01eeb4f8710489c8adbf95fffb890/CAB-07d01eeb4f8710489c8adbf95fffb890",
           "relocation": null
         },
@@ -2821,7 +2361,6 @@
           "field": "/m_Mesh",
           "file_id": 53,
           "path_id": "10202",
-          "historical_file_id": 52,
           "cab": "Library/unity default resources",
           "relocation": null
         },
@@ -2830,7 +2369,6 @@
           "field": "/m_Materials/0",
           "file_id": 22,
           "path_id": "-6997405254927841633",
-          "historical_file_id": 22,
           "cab": "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
           "relocation": null
         },
@@ -2839,7 +2377,6 @@
           "field": "/m_Materials/0",
           "file_id": 22,
           "path_id": "-6997405254927841633",
-          "historical_file_id": 22,
           "cab": "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
           "relocation": null
         },
@@ -2848,7 +2385,6 @@
           "field": "/m_Materials/0",
           "file_id": 22,
           "path_id": "-6997405254927841633",
-          "historical_file_id": 22,
           "cab": "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
           "relocation": null
         },
@@ -2857,7 +2393,6 @@
           "field": "/m_Materials/0",
           "file_id": 51,
           "path_id": "9204441955191031294",
-          "historical_file_id": 50,
           "cab": "archive:/CAB-cbfce59c4bcdbfd662f3fc754871fe60/CAB-cbfce59c4bcdbfd662f3fc754871fe60",
           "relocation": null
         },
@@ -2866,7 +2401,6 @@
           "field": "/m_Materials/0",
           "file_id": 38,
           "path_id": "-752872522320864998",
-          "historical_file_id": 37,
           "cab": "archive:/CAB-3214d543459e45175af6ff2715848699/CAB-3214d543459e45175af6ff2715848699",
           "relocation": null
         },
@@ -2875,7 +2409,6 @@
           "field": "/m_Materials/0",
           "file_id": 42,
           "path_id": "4701707685563528964",
-          "historical_file_id": 41,
           "cab": "archive:/CAB-0bffac3567c406113954b5877f14f036/CAB-0bffac3567c406113954b5877f14f036",
           "relocation": null
         },
@@ -2884,7 +2417,6 @@
           "field": "/m_Materials/0",
           "file_id": 31,
           "path_id": "-6819803869750171034",
-          "historical_file_id": 31,
           "cab": "archive:/CAB-36ed961dba9412f53506e1c9200539af/CAB-36ed961dba9412f53506e1c9200539af",
           "relocation": null
         },
@@ -2893,7 +2425,6 @@
           "field": "/m_Materials/0",
           "file_id": 31,
           "path_id": "-6819803869750171034",
-          "historical_file_id": 31,
           "cab": "archive:/CAB-36ed961dba9412f53506e1c9200539af/CAB-36ed961dba9412f53506e1c9200539af",
           "relocation": null
         },
@@ -2902,7 +2433,6 @@
           "field": "/m_Materials/0",
           "file_id": 34,
           "path_id": "-3762442299693410805",
-          "historical_file_id": 34,
           "cab": "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
           "relocation": null
         },
@@ -2911,7 +2441,6 @@
           "field": "/m_Materials/0",
           "file_id": 46,
           "path_id": "3282590125112269276",
-          "historical_file_id": 45,
           "cab": "archive:/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9",
           "relocation": null
         },
@@ -2928,7 +2457,6 @@
           "field": "/m_Materials/0",
           "file_id": 12,
           "path_id": "-414458532301090104",
-          "historical_file_id": 12,
           "cab": "archive:/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40",
           "relocation": null
         },
@@ -2945,7 +2473,6 @@
           "field": "/skeletonDataAsset",
           "file_id": 12,
           "path_id": "2843486518786301705",
-          "historical_file_id": 12,
           "cab": "archive:/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40",
           "relocation": null
         },
@@ -2978,7 +2505,6 @@
           "field": "/m_Materials/0",
           "file_id": 12,
           "path_id": "-414458532301090104",
-          "historical_file_id": 12,
           "cab": "archive:/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40",
           "relocation": null
         },
@@ -2995,7 +2521,6 @@
           "field": "/skeletonDataAsset",
           "file_id": 12,
           "path_id": "2843486518786301705",
-          "historical_file_id": 12,
           "cab": "archive:/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40",
           "relocation": null
         },
@@ -3028,7 +2553,6 @@
           "field": "/m_Materials/0",
           "file_id": 12,
           "path_id": "-414458532301090104",
-          "historical_file_id": 12,
           "cab": "archive:/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40",
           "relocation": null
         },
@@ -3045,7 +2569,6 @@
           "field": "/skeletonDataAsset",
           "file_id": 12,
           "path_id": "2843486518786301705",
-          "historical_file_id": 12,
           "cab": "archive:/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40",
           "relocation": null
         },
@@ -3068,13 +2591,11 @@
       ],
       "reindexed_objects": {
         "-2143746093636207680": {
-          "historical_sha256": "0b65c356983fc923e223e6d24c96e2b15287e2ccbfa88882aa2cecf50da45ddf",
           "current_sha256": "18d7ca2dd338eda416500dfd34f52dda8e080d3bc13de6e22a56db4bc9de0177",
           "restored_historical_sha256": "0b65c356983fc923e223e6d24c96e2b15287e2ccbfa88882aa2cecf50da45ddf",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 49,
               "current_file_id": 50,
               "path_id": "7025899170328263940",
               "cab": "archive:/CAB-2c248de71f228ce5fb778524e328546f/CAB-2c248de71f228ce5fb778524e328546f"
@@ -3083,20 +2604,17 @@
           "relocated_references": []
         },
         "4717137436133735360": {
-          "historical_sha256": "4f7eb4186a6231f2b29941c37eb7725c6f4ff2aedd9ae4ff2a17fab17ec95ca4",
           "current_sha256": "a662f76e434707a509c0b9faef63c6e8815992b68d90c6118685580ff71dc11b",
           "restored_historical_sha256": "4f7eb4186a6231f2b29941c37eb7725c6f4ff2aedd9ae4ff2a17fab17ec95ca4",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 51,
               "current_file_id": 52,
               "path_id": "-4726076217799116346",
               "cab": "archive:/CAB-07d01eeb4f8710489c8adbf95fffb890/CAB-07d01eeb4f8710489c8adbf95fffb890"
             },
             {
               "field": "/m_Mesh",
-              "historical_file_id": 52,
               "current_file_id": 53,
               "path_id": "10202",
               "cab": "Library/unity default resources"
@@ -3105,13 +2623,11 @@
           "relocated_references": []
         },
         "-1359439676478014528": {
-          "historical_sha256": "d51f689fe93f72ab56c625e888acd9bd170b26dfe22cd7879560bd5a33739338",
           "current_sha256": "6ebf0f179247bd36f041a6c8d496e040e72a37b18089bfdc83b8d8e7eee582b0",
           "restored_historical_sha256": "d51f689fe93f72ab56c625e888acd9bd170b26dfe22cd7879560bd5a33739338",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 50,
               "current_file_id": 51,
               "path_id": "9204441955191031294",
               "cab": "archive:/CAB-cbfce59c4bcdbfd662f3fc754871fe60/CAB-cbfce59c4bcdbfd662f3fc754871fe60"
@@ -3120,13 +2636,11 @@
           "relocated_references": []
         },
         "-5822266217791439936": {
-          "historical_sha256": "a2f5ff7ee22c73e242abc083ea9a132a4fd5aac81e1e1ae1d308c90b6aa491a9",
           "current_sha256": "72311a505f8609df85c873469a6fbfb1b94e09db4a0b979dfca2c17acc12e171",
           "restored_historical_sha256": "a2f5ff7ee22c73e242abc083ea9a132a4fd5aac81e1e1ae1d308c90b6aa491a9",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 37,
               "current_file_id": 38,
               "path_id": "-752872522320864998",
               "cab": "archive:/CAB-3214d543459e45175af6ff2715848699/CAB-3214d543459e45175af6ff2715848699"
@@ -3135,13 +2649,11 @@
           "relocated_references": []
         },
         "-3736131120675439680": {
-          "historical_sha256": "a2781bed5075e84e560374f9c22f0c99b227b399d0e9c7f66bf1b8ec620fffdb",
           "current_sha256": "8d3e1dd56221fd01688daa83a8eeb340dc3b92ee1fa74262569a06db71884fcd",
           "restored_historical_sha256": "a2781bed5075e84e560374f9c22f0c99b227b399d0e9c7f66bf1b8ec620fffdb",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 41,
               "current_file_id": 42,
               "path_id": "4701707685563528964",
               "cab": "archive:/CAB-0bffac3567c406113954b5877f14f036/CAB-0bffac3567c406113954b5877f14f036"
@@ -3150,13 +2662,11 @@
           "relocated_references": []
         },
         "580325142821649344": {
-          "historical_sha256": "fa37159237d819b0cbcaced70f0714bb6f715193c06a29ca7d716ce9804d87a8",
           "current_sha256": "e4d7974c97e22a319eb0c59a0142570e9d6a8b721903365845503066fd352d2d",
           "restored_historical_sha256": "fa37159237d819b0cbcaced70f0714bb6f715193c06a29ca7d716ce9804d87a8",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 45,
               "current_file_id": 46,
               "path_id": "3282590125112269276",
               "cab": "archive:/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9"
@@ -3169,7 +2679,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/6_0.prefab",
-      "previous_sha256": "572d08729dae60ddb5af24937cfc717da375c8fceca12e8575fe817b877f946e",
       "sha256": "572d08729dae60ddb5af24937cfc717da375c8fceca12e8575fe817b877f946e",
       "meta_sha256": "89121b137199c957ac910913ba397c1ee755f7033ffa97560fe7f8577384840f",
       "source": {
@@ -3184,19 +2693,6 @@
       },
       "object_sha256": "bd17cf9bb8999fa236ce4eed3825bb198c3eceadb3cf6bb4eaf519cdef711134",
       "original_path": "Assets/Partition/MapGround_14/Prefabs/6_0.prefab",
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-native-environment-scene-binding-source-manifest.json",
-        "pointer": "/imported/422",
-        "binding": {
-          "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/6_0.prefab",
-          "sha256": "4844dd8b53ad8977219cfeef02f812eaa6f54470f2d8d038a979a076651d334a",
-          "meta_sha256": "2cd1c38209edad07e3d422c5df60ac39b71bcba16490316d5dfbd9311a138553"
-        }
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/43d7e6eda6ae3cc10bf010b7dff9d858.bundle",
-        "sha256": "1bb2adc7d5d31a06b75578e8f054b2fe8a93d22f7539851f87eb26524229d318"
-      },
       "objects": {
         "-7307709184417347929": {
           "type": "GameObject",
@@ -3280,66 +2776,6 @@
         }
       },
       "mono_types": [],
-      "historical_external_table": [
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-9e95844602294be3ccd7165269169096/CAB-9e95844602294be3ccd7165269169096",
-        "archive:/CAB-cabca62157ea93da51b9edf7b707fbfc/CAB-cabca62157ea93da51b9edf7b707fbfc",
-        "archive:/CAB-73670f314b142374e35187ef9e53aed1/CAB-73670f314b142374e35187ef9e53aed1",
-        "archive:/CAB-c8e779c8b29ae36803394922f71713d5/CAB-c8e779c8b29ae36803394922f71713d5",
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-57328513d9687d8fd2f0712fbcd2022c/CAB-57328513d9687d8fd2f0712fbcd2022c",
-        "archive:/CAB-144c93a1de092faf0eb28c25ed17b97f/CAB-144c93a1de092faf0eb28c25ed17b97f",
-        "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
-        "archive:/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40",
-        "archive:/CAB-9dfa8d7e06d93423c736f5496ce0d338/CAB-9dfa8d7e06d93423c736f5496ce0d338",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-f92cbce1a0f255fd0350df3855acf4cd/CAB-f92cbce1a0f255fd0350df3855acf4cd",
-        "archive:/CAB-9a38c91d6fdd78e5ce3c85157355b342/CAB-9a38c91d6fdd78e5ce3c85157355b342",
-        "archive:/CAB-6391961c6681f00782c531e7f831c1a6/CAB-6391961c6681f00782c531e7f831c1a6",
-        "archive:/CAB-a41adc53b2be252a8c84095cad375073/CAB-a41adc53b2be252a8c84095cad375073",
-        "archive:/CAB-04a6500af3380aae09d0ea9dc9be109c/CAB-04a6500af3380aae09d0ea9dc9be109c",
-        "archive:/CAB-c457a89fa27d9a95bfc4ed0661d759cf/CAB-c457a89fa27d9a95bfc4ed0661d759cf",
-        "archive:/CAB-b11815bc69b8ebe430974a605e6b4a8f/CAB-b11815bc69b8ebe430974a605e6b4a8f",
-        "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
-        "archive:/CAB-f6011856ffdc4e973e098ad406f8c024/CAB-f6011856ffdc4e973e098ad406f8c024",
-        "archive:/CAB-caf1116f2d3c810c726abc68fd4b0f97/CAB-caf1116f2d3c810c726abc68fd4b0f97",
-        "archive:/CAB-bb220c9ec3c94c12d1dded36ed9a2d64/CAB-bb220c9ec3c94c12d1dded36ed9a2d64",
-        "archive:/CAB-5e0ed97fda049e829d3ca942a55e9448/CAB-5e0ed97fda049e829d3ca942a55e9448",
-        "archive:/CAB-a5b25d7b080182eaafd59c758c3ceb40/CAB-a5b25d7b080182eaafd59c758c3ceb40",
-        "archive:/CAB-e038c4591af05aeb9bffc0c9d5c60674/CAB-e038c4591af05aeb9bffc0c9d5c60674",
-        "archive:/CAB-53e18e9bd4a835a1d8895b210cfe4c81/CAB-53e18e9bd4a835a1d8895b210cfe4c81",
-        "archive:/CAB-90b6432ad679a3c312707485af2cf2e4/CAB-90b6432ad679a3c312707485af2cf2e4",
-        "archive:/CAB-36ed961dba9412f53506e1c9200539af/CAB-36ed961dba9412f53506e1c9200539af",
-        "archive:/CAB-f4e7fb25a80b6d082bb83c0b819a26b3/CAB-f4e7fb25a80b6d082bb83c0b819a26b3",
-        "archive:/CAB-fc079adf4ce38498edc8f5cf6a1b39af/CAB-fc079adf4ce38498edc8f5cf6a1b39af",
-        "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
-        "archive:/CAB-7a64c1d498f006e1ea011e4694b1d8a9/CAB-7a64c1d498f006e1ea011e4694b1d8a9",
-        "archive:/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676",
-        "archive:/CAB-3214d543459e45175af6ff2715848699/CAB-3214d543459e45175af6ff2715848699",
-        "archive:/CAB-b9915af9a90ff5c29df8349eec9986a5/CAB-b9915af9a90ff5c29df8349eec9986a5",
-        "archive:/CAB-97e6119c85479034733d9a719eab67c8/CAB-97e6119c85479034733d9a719eab67c8",
-        "archive:/CAB-91663735d10b68185a42f3cdd2f9efe6/CAB-91663735d10b68185a42f3cdd2f9efe6",
-        "archive:/CAB-0bffac3567c406113954b5877f14f036/CAB-0bffac3567c406113954b5877f14f036",
-        "archive:/CAB-35c43a150d7f50afcb7152df9e313f4e/CAB-35c43a150d7f50afcb7152df9e313f4e",
-        "archive:/CAB-44b653c450508e99272fd6ddc7f905f7/CAB-44b653c450508e99272fd6ddc7f905f7",
-        "archive:/CAB-08ab8ec3a8347f96ed881e916e5d6a9f/CAB-08ab8ec3a8347f96ed881e916e5d6a9f",
-        "archive:/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9",
-        "archive:/CAB-66ef383576217793234d694d1e5157e5/CAB-66ef383576217793234d694d1e5157e5",
-        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
-        "archive:/CAB-00bfae345bb4de7b766f42f80319445d/CAB-00bfae345bb4de7b766f42f80319445d",
-        "archive:/CAB-2c248de71f228ce5fb778524e328546f/CAB-2c248de71f228ce5fb778524e328546f",
-        "archive:/CAB-cbfce59c4bcdbfd662f3fc754871fe60/CAB-cbfce59c4bcdbfd662f3fc754871fe60",
-        "archive:/CAB-07d01eeb4f8710489c8adbf95fffb890/CAB-07d01eeb4f8710489c8adbf95fffb890",
-        "Library/unity default resources",
-        "archive:/CAB-37f3c4001c7b2b7ab88c3211e39c59f9/CAB-37f3c4001c7b2b7ab88c3211e39c59f9",
-        "archive:/CAB-1aded89094f8d744911b7b719638551f/CAB-1aded89094f8d744911b7b719638551f",
-        "archive:/CAB-ce698490f2d151face7328b07176f413/CAB-ce698490f2d151face7328b07176f413",
-        "archive:/CAB-d4bf3e0edfc447274e40b7881ea0499b/CAB-d4bf3e0edfc447274e40b7881ea0499b",
-        "archive:/CAB-97ca0ec06cda2b7ca70454387557b8be/CAB-97ca0ec06cda2b7ca70454387557b8be",
-        "archive:/CAB-64eb652c289f0a9f089421119b0ea622/CAB-64eb652c289f0a9f089421119b0ea622"
-      ],
       "current_external_table": [
         "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
         "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
@@ -3407,15 +2843,8 @@
           "field": "/m_Materials/0",
           "file_id": 37,
           "path_id": "-826778526188968916",
-          "historical_file_id": 30,
           "cab": "archive:/CAB-e56db59258a2c90ffa0bfe7de8582007/CAB-e56db59258a2c90ffa0bfe7de8582007",
           "relocation": {
-            "historical_input": {
-              "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-              "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-            },
-            "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-            "historical_object_sha256": "cbfed0c57a357870bd384894b4c58602fc422161547e9c4775240c79af35513c",
             "current_cab": "CAB-e56db59258a2c90ffa0bfe7de8582007",
             "source": {
               "bundle": "defaultpackage_share_2afa0b4d508cd0d06a87c7a14628b6b8.bundle",
@@ -3439,7 +2868,6 @@
                 "guid": "ffadcd72273740dec46484c1039d6cb1",
                 "type": 2
               },
-              "receipt": "assets/reference/current-material-dependency-aliases-source-manifest.json",
               "record_pointer": "/outputs/15"
             },
             "content_changes": [
@@ -3464,15 +2892,8 @@
           "field": "/m_Materials/1",
           "file_id": 37,
           "path_id": "-826778526188968916",
-          "historical_file_id": 30,
           "cab": "archive:/CAB-e56db59258a2c90ffa0bfe7de8582007/CAB-e56db59258a2c90ffa0bfe7de8582007",
           "relocation": {
-            "historical_input": {
-              "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-              "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-            },
-            "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-            "historical_object_sha256": "cbfed0c57a357870bd384894b4c58602fc422161547e9c4775240c79af35513c",
             "current_cab": "CAB-e56db59258a2c90ffa0bfe7de8582007",
             "source": {
               "bundle": "defaultpackage_share_2afa0b4d508cd0d06a87c7a14628b6b8.bundle",
@@ -3496,7 +2917,6 @@
                 "guid": "ffadcd72273740dec46484c1039d6cb1",
                 "type": 2
               },
-              "receipt": "assets/reference/current-material-dependency-aliases-source-manifest.json",
               "record_pointer": "/outputs/15"
             },
             "content_changes": [
@@ -3521,15 +2941,8 @@
           "field": "/m_Materials/0",
           "file_id": 30,
           "path_id": "1203788870501696940",
-          "historical_file_id": 30,
           "cab": "archive:/CAB-2ca29224d4fba13bb6ddee1e6976e503/CAB-2ca29224d4fba13bb6ddee1e6976e503",
           "relocation": {
-            "historical_input": {
-              "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-              "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-            },
-            "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-            "historical_object_sha256": "ecb34a87f3a4608e9e6a4b6dbdf33de9c698dc508015b5a6a752c084c38a5f73",
             "current_cab": "CAB-2ca29224d4fba13bb6ddee1e6976e503",
             "source": {
               "bundle": "defaultpackage_share_7597b8b84ad0dd546d887fff276e9543.bundle",
@@ -3553,7 +2966,6 @@
                 "guid": "f6a3b365207cdb305373a4000301b4a4",
                 "type": 2
               },
-              "receipt": "assets/reference/current-material-property-maps-source-manifest.json",
               "record_pointer": "/outputs/33"
             },
             "content_changes": [
@@ -3578,15 +2990,8 @@
           "field": "/m_Materials/1",
           "file_id": 30,
           "path_id": "2264164728705451269",
-          "historical_file_id": 30,
           "cab": "archive:/CAB-2ca29224d4fba13bb6ddee1e6976e503/CAB-2ca29224d4fba13bb6ddee1e6976e503",
           "relocation": {
-            "historical_input": {
-              "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-              "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-            },
-            "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-            "historical_object_sha256": "0ff00fe9ae7ef3bcbf560c43e0bad067bf702d0117234fe19e6fa9b31583d037",
             "current_cab": "CAB-2ca29224d4fba13bb6ddee1e6976e503",
             "source": {
               "bundle": "defaultpackage_share_7597b8b84ad0dd546d887fff276e9543.bundle",
@@ -3610,7 +3015,6 @@
                 "guid": "7336370a5004b599426f0cb870896696",
                 "type": 2
               },
-              "receipt": "assets/reference/current-material-property-maps-source-manifest.json",
               "record_pointer": "/outputs/34"
             },
             "content_changes": [
@@ -3641,20 +3045,17 @@
       ],
       "reindexed_objects": {
         "6105528644512368295": {
-          "historical_sha256": "6d03d45bdc3757b526704ef593b1eda0d153bf07dc61736038cb0248ab4acc8f",
           "current_sha256": "4f573791115031188e321fcaf93f53b733203ac415bd2f072180a68fcd2859b3",
           "restored_historical_sha256": "6d03d45bdc3757b526704ef593b1eda0d153bf07dc61736038cb0248ab4acc8f",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 30,
               "current_file_id": 37,
               "path_id": "-826778526188968916",
               "cab": "archive:/CAB-e56db59258a2c90ffa0bfe7de8582007/CAB-e56db59258a2c90ffa0bfe7de8582007"
             },
             {
               "field": "/m_Materials/1",
-              "historical_file_id": 30,
               "current_file_id": 37,
               "path_id": "-826778526188968916",
               "cab": "archive:/CAB-e56db59258a2c90ffa0bfe7de8582007/CAB-e56db59258a2c90ffa0bfe7de8582007"
@@ -3664,12 +3065,6 @@
             {
               "field": "/m_Materials/0",
               "proof": {
-                "historical_input": {
-                  "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-                  "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-                },
-                "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-                "historical_object_sha256": "cbfed0c57a357870bd384894b4c58602fc422161547e9c4775240c79af35513c",
                 "current_cab": "CAB-e56db59258a2c90ffa0bfe7de8582007",
                 "source": {
                   "bundle": "defaultpackage_share_2afa0b4d508cd0d06a87c7a14628b6b8.bundle",
@@ -3693,7 +3088,6 @@
                     "guid": "ffadcd72273740dec46484c1039d6cb1",
                     "type": 2
                   },
-                  "receipt": "assets/reference/current-material-dependency-aliases-source-manifest.json",
                   "record_pointer": "/outputs/15"
                 },
                 "content_changes": [
@@ -3716,12 +3110,6 @@
             {
               "field": "/m_Materials/1",
               "proof": {
-                "historical_input": {
-                  "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-                  "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-                },
-                "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-                "historical_object_sha256": "cbfed0c57a357870bd384894b4c58602fc422161547e9c4775240c79af35513c",
                 "current_cab": "CAB-e56db59258a2c90ffa0bfe7de8582007",
                 "source": {
                   "bundle": "defaultpackage_share_2afa0b4d508cd0d06a87c7a14628b6b8.bundle",
@@ -3745,7 +3133,6 @@
                     "guid": "ffadcd72273740dec46484c1039d6cb1",
                     "type": 2
                   },
-                  "receipt": "assets/reference/current-material-dependency-aliases-source-manifest.json",
                   "record_pointer": "/outputs/15"
                 },
                 "content_changes": [
@@ -3772,7 +3159,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/8_-1.prefab",
-      "previous_sha256": "1cce85fa972659ae2357cb7079a130badd1c1008617321663f776602c6b1e99b",
       "sha256": "1cce85fa972659ae2357cb7079a130badd1c1008617321663f776602c6b1e99b",
       "meta_sha256": "05b448710fde74a93acc817b3f81a32314b01b3a928885f02d3778fa5bb51745",
       "source": {
@@ -3787,19 +3173,6 @@
       },
       "object_sha256": "fb5823105a543b62c777d96c2e17ae22d6471a5a7729a6404e56cd8267489aa4",
       "original_path": "Assets/Partition/MapGround_14/Prefabs/8_-1.prefab",
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-native-environment-scene-binding-source-manifest.json",
-        "pointer": "/imported/430",
-        "binding": {
-          "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/8_-1.prefab",
-          "sha256": "d8e6fe1013da627af6adb5fb1e4c3f454a9777fb32d6a5f093545fbb91e28846",
-          "meta_sha256": "5087e4276b65d12120a674b72dc4913aa9412dcec3b10dcf62470ab876411524"
-        }
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/43d7e6eda6ae3cc10bf010b7dff9d858.bundle",
-        "sha256": "1bb2adc7d5d31a06b75578e8f054b2fe8a93d22f7539851f87eb26524229d318"
-      },
       "objects": {
         "-2848812750227497190": {
           "type": "GameObject",
@@ -4209,66 +3582,6 @@
       "mono_types": [
         "CullingGroupWrapper"
       ],
-      "historical_external_table": [
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-9e95844602294be3ccd7165269169096/CAB-9e95844602294be3ccd7165269169096",
-        "archive:/CAB-cabca62157ea93da51b9edf7b707fbfc/CAB-cabca62157ea93da51b9edf7b707fbfc",
-        "archive:/CAB-73670f314b142374e35187ef9e53aed1/CAB-73670f314b142374e35187ef9e53aed1",
-        "archive:/CAB-c8e779c8b29ae36803394922f71713d5/CAB-c8e779c8b29ae36803394922f71713d5",
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-57328513d9687d8fd2f0712fbcd2022c/CAB-57328513d9687d8fd2f0712fbcd2022c",
-        "archive:/CAB-144c93a1de092faf0eb28c25ed17b97f/CAB-144c93a1de092faf0eb28c25ed17b97f",
-        "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
-        "archive:/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40",
-        "archive:/CAB-9dfa8d7e06d93423c736f5496ce0d338/CAB-9dfa8d7e06d93423c736f5496ce0d338",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-f92cbce1a0f255fd0350df3855acf4cd/CAB-f92cbce1a0f255fd0350df3855acf4cd",
-        "archive:/CAB-9a38c91d6fdd78e5ce3c85157355b342/CAB-9a38c91d6fdd78e5ce3c85157355b342",
-        "archive:/CAB-6391961c6681f00782c531e7f831c1a6/CAB-6391961c6681f00782c531e7f831c1a6",
-        "archive:/CAB-a41adc53b2be252a8c84095cad375073/CAB-a41adc53b2be252a8c84095cad375073",
-        "archive:/CAB-04a6500af3380aae09d0ea9dc9be109c/CAB-04a6500af3380aae09d0ea9dc9be109c",
-        "archive:/CAB-c457a89fa27d9a95bfc4ed0661d759cf/CAB-c457a89fa27d9a95bfc4ed0661d759cf",
-        "archive:/CAB-b11815bc69b8ebe430974a605e6b4a8f/CAB-b11815bc69b8ebe430974a605e6b4a8f",
-        "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
-        "archive:/CAB-f6011856ffdc4e973e098ad406f8c024/CAB-f6011856ffdc4e973e098ad406f8c024",
-        "archive:/CAB-caf1116f2d3c810c726abc68fd4b0f97/CAB-caf1116f2d3c810c726abc68fd4b0f97",
-        "archive:/CAB-bb220c9ec3c94c12d1dded36ed9a2d64/CAB-bb220c9ec3c94c12d1dded36ed9a2d64",
-        "archive:/CAB-5e0ed97fda049e829d3ca942a55e9448/CAB-5e0ed97fda049e829d3ca942a55e9448",
-        "archive:/CAB-a5b25d7b080182eaafd59c758c3ceb40/CAB-a5b25d7b080182eaafd59c758c3ceb40",
-        "archive:/CAB-e038c4591af05aeb9bffc0c9d5c60674/CAB-e038c4591af05aeb9bffc0c9d5c60674",
-        "archive:/CAB-53e18e9bd4a835a1d8895b210cfe4c81/CAB-53e18e9bd4a835a1d8895b210cfe4c81",
-        "archive:/CAB-90b6432ad679a3c312707485af2cf2e4/CAB-90b6432ad679a3c312707485af2cf2e4",
-        "archive:/CAB-36ed961dba9412f53506e1c9200539af/CAB-36ed961dba9412f53506e1c9200539af",
-        "archive:/CAB-f4e7fb25a80b6d082bb83c0b819a26b3/CAB-f4e7fb25a80b6d082bb83c0b819a26b3",
-        "archive:/CAB-fc079adf4ce38498edc8f5cf6a1b39af/CAB-fc079adf4ce38498edc8f5cf6a1b39af",
-        "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
-        "archive:/CAB-7a64c1d498f006e1ea011e4694b1d8a9/CAB-7a64c1d498f006e1ea011e4694b1d8a9",
-        "archive:/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676",
-        "archive:/CAB-3214d543459e45175af6ff2715848699/CAB-3214d543459e45175af6ff2715848699",
-        "archive:/CAB-b9915af9a90ff5c29df8349eec9986a5/CAB-b9915af9a90ff5c29df8349eec9986a5",
-        "archive:/CAB-97e6119c85479034733d9a719eab67c8/CAB-97e6119c85479034733d9a719eab67c8",
-        "archive:/CAB-91663735d10b68185a42f3cdd2f9efe6/CAB-91663735d10b68185a42f3cdd2f9efe6",
-        "archive:/CAB-0bffac3567c406113954b5877f14f036/CAB-0bffac3567c406113954b5877f14f036",
-        "archive:/CAB-35c43a150d7f50afcb7152df9e313f4e/CAB-35c43a150d7f50afcb7152df9e313f4e",
-        "archive:/CAB-44b653c450508e99272fd6ddc7f905f7/CAB-44b653c450508e99272fd6ddc7f905f7",
-        "archive:/CAB-08ab8ec3a8347f96ed881e916e5d6a9f/CAB-08ab8ec3a8347f96ed881e916e5d6a9f",
-        "archive:/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9",
-        "archive:/CAB-66ef383576217793234d694d1e5157e5/CAB-66ef383576217793234d694d1e5157e5",
-        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
-        "archive:/CAB-00bfae345bb4de7b766f42f80319445d/CAB-00bfae345bb4de7b766f42f80319445d",
-        "archive:/CAB-2c248de71f228ce5fb778524e328546f/CAB-2c248de71f228ce5fb778524e328546f",
-        "archive:/CAB-cbfce59c4bcdbfd662f3fc754871fe60/CAB-cbfce59c4bcdbfd662f3fc754871fe60",
-        "archive:/CAB-07d01eeb4f8710489c8adbf95fffb890/CAB-07d01eeb4f8710489c8adbf95fffb890",
-        "Library/unity default resources",
-        "archive:/CAB-37f3c4001c7b2b7ab88c3211e39c59f9/CAB-37f3c4001c7b2b7ab88c3211e39c59f9",
-        "archive:/CAB-1aded89094f8d744911b7b719638551f/CAB-1aded89094f8d744911b7b719638551f",
-        "archive:/CAB-ce698490f2d151face7328b07176f413/CAB-ce698490f2d151face7328b07176f413",
-        "archive:/CAB-d4bf3e0edfc447274e40b7881ea0499b/CAB-d4bf3e0edfc447274e40b7881ea0499b",
-        "archive:/CAB-97ca0ec06cda2b7ca70454387557b8be/CAB-97ca0ec06cda2b7ca70454387557b8be",
-        "archive:/CAB-64eb652c289f0a9f089421119b0ea622/CAB-64eb652c289f0a9f089421119b0ea622"
-      ],
       "current_external_table": [
         "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
         "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
@@ -4336,15 +3649,8 @@
           "field": "/m_Materials/0",
           "file_id": 37,
           "path_id": "-826778526188968916",
-          "historical_file_id": 30,
           "cab": "archive:/CAB-e56db59258a2c90ffa0bfe7de8582007/CAB-e56db59258a2c90ffa0bfe7de8582007",
           "relocation": {
-            "historical_input": {
-              "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-              "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-            },
-            "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-            "historical_object_sha256": "cbfed0c57a357870bd384894b4c58602fc422161547e9c4775240c79af35513c",
             "current_cab": "CAB-e56db59258a2c90ffa0bfe7de8582007",
             "source": {
               "bundle": "defaultpackage_share_2afa0b4d508cd0d06a87c7a14628b6b8.bundle",
@@ -4368,7 +3674,6 @@
                 "guid": "ffadcd72273740dec46484c1039d6cb1",
                 "type": 2
               },
-              "receipt": "assets/reference/current-material-dependency-aliases-source-manifest.json",
               "record_pointer": "/outputs/15"
             },
             "content_changes": [
@@ -4393,15 +3698,8 @@
           "field": "/m_Materials/1",
           "file_id": 37,
           "path_id": "-826778526188968916",
-          "historical_file_id": 30,
           "cab": "archive:/CAB-e56db59258a2c90ffa0bfe7de8582007/CAB-e56db59258a2c90ffa0bfe7de8582007",
           "relocation": {
-            "historical_input": {
-              "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-              "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-            },
-            "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-            "historical_object_sha256": "cbfed0c57a357870bd384894b4c58602fc422161547e9c4775240c79af35513c",
             "current_cab": "CAB-e56db59258a2c90ffa0bfe7de8582007",
             "source": {
               "bundle": "defaultpackage_share_2afa0b4d508cd0d06a87c7a14628b6b8.bundle",
@@ -4425,7 +3723,6 @@
                 "guid": "ffadcd72273740dec46484c1039d6cb1",
                 "type": 2
               },
-              "receipt": "assets/reference/current-material-dependency-aliases-source-manifest.json",
               "record_pointer": "/outputs/15"
             },
             "content_changes": [
@@ -4450,15 +3747,8 @@
           "field": "/m_Materials/0",
           "file_id": 30,
           "path_id": "1203788870501696940",
-          "historical_file_id": 30,
           "cab": "archive:/CAB-2ca29224d4fba13bb6ddee1e6976e503/CAB-2ca29224d4fba13bb6ddee1e6976e503",
           "relocation": {
-            "historical_input": {
-              "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-              "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-            },
-            "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-            "historical_object_sha256": "ecb34a87f3a4608e9e6a4b6dbdf33de9c698dc508015b5a6a752c084c38a5f73",
             "current_cab": "CAB-2ca29224d4fba13bb6ddee1e6976e503",
             "source": {
               "bundle": "defaultpackage_share_7597b8b84ad0dd546d887fff276e9543.bundle",
@@ -4482,7 +3772,6 @@
                 "guid": "f6a3b365207cdb305373a4000301b4a4",
                 "type": 2
               },
-              "receipt": "assets/reference/current-material-property-maps-source-manifest.json",
               "record_pointer": "/outputs/33"
             },
             "content_changes": [
@@ -4507,15 +3796,8 @@
           "field": "/m_Materials/1",
           "file_id": 30,
           "path_id": "2264164728705451269",
-          "historical_file_id": 30,
           "cab": "archive:/CAB-2ca29224d4fba13bb6ddee1e6976e503/CAB-2ca29224d4fba13bb6ddee1e6976e503",
           "relocation": {
-            "historical_input": {
-              "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-              "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-            },
-            "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-            "historical_object_sha256": "0ff00fe9ae7ef3bcbf560c43e0bad067bf702d0117234fe19e6fa9b31583d037",
             "current_cab": "CAB-2ca29224d4fba13bb6ddee1e6976e503",
             "source": {
               "bundle": "defaultpackage_share_7597b8b84ad0dd546d887fff276e9543.bundle",
@@ -4539,7 +3821,6 @@
                 "guid": "7336370a5004b599426f0cb870896696",
                 "type": 2
               },
-              "receipt": "assets/reference/current-material-property-maps-source-manifest.json",
               "record_pointer": "/outputs/34"
             },
             "content_changes": [
@@ -4580,7 +3861,6 @@
           "field": "/m_Materials/0",
           "file_id": 33,
           "path_id": "-1665385578608137027",
-          "historical_file_id": 33,
           "cab": "archive:/CAB-fc079adf4ce38498edc8f5cf6a1b39af/CAB-fc079adf4ce38498edc8f5cf6a1b39af",
           "relocation": null
         },
@@ -4589,7 +3869,6 @@
           "field": "/m_Materials/0",
           "file_id": 11,
           "path_id": "6043655544308958644",
-          "historical_file_id": 11,
           "cab": "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
           "relocation": null
         },
@@ -4598,7 +3877,6 @@
           "field": "/m_Materials/0",
           "file_id": 13,
           "path_id": "3306510103538664169",
-          "historical_file_id": 13,
           "cab": "archive:/CAB-9dfa8d7e06d93423c736f5496ce0d338/CAB-9dfa8d7e06d93423c736f5496ce0d338",
           "relocation": null
         },
@@ -4615,7 +3893,6 @@
           "field": "/m_Materials/0",
           "file_id": 33,
           "path_id": "-1665385578608137027",
-          "historical_file_id": 33,
           "cab": "archive:/CAB-fc079adf4ce38498edc8f5cf6a1b39af/CAB-fc079adf4ce38498edc8f5cf6a1b39af",
           "relocation": null
         },
@@ -4624,7 +3901,6 @@
           "field": "/m_Materials/0",
           "file_id": 11,
           "path_id": "6043655544308958644",
-          "historical_file_id": 11,
           "cab": "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
           "relocation": null
         },
@@ -4633,7 +3909,6 @@
           "field": "/m_Materials/0",
           "file_id": 13,
           "path_id": "3306510103538664169",
-          "historical_file_id": 13,
           "cab": "archive:/CAB-9dfa8d7e06d93423c736f5496ce0d338/CAB-9dfa8d7e06d93423c736f5496ce0d338",
           "relocation": null
         },
@@ -4650,7 +3925,6 @@
           "field": "/m_Materials/0",
           "file_id": 33,
           "path_id": "-1665385578608137027",
-          "historical_file_id": 33,
           "cab": "archive:/CAB-fc079adf4ce38498edc8f5cf6a1b39af/CAB-fc079adf4ce38498edc8f5cf6a1b39af",
           "relocation": null
         },
@@ -4659,7 +3933,6 @@
           "field": "/m_Materials/0",
           "file_id": 11,
           "path_id": "6043655544308958644",
-          "historical_file_id": 11,
           "cab": "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
           "relocation": null
         },
@@ -4668,7 +3941,6 @@
           "field": "/m_Materials/0",
           "file_id": 13,
           "path_id": "3306510103538664169",
-          "historical_file_id": 13,
           "cab": "archive:/CAB-9dfa8d7e06d93423c736f5496ce0d338/CAB-9dfa8d7e06d93423c736f5496ce0d338",
           "relocation": null
         },
@@ -4685,7 +3957,6 @@
           "field": "/m_Materials/0",
           "file_id": 11,
           "path_id": "6043655544308958644",
-          "historical_file_id": 11,
           "cab": "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
           "relocation": null
         },
@@ -4694,7 +3965,6 @@
           "field": "/m_Materials/0",
           "file_id": 28,
           "path_id": "1721798959248753907",
-          "historical_file_id": 28,
           "cab": "archive:/CAB-e038c4591af05aeb9bffc0c9d5c60674/CAB-e038c4591af05aeb9bffc0c9d5c60674",
           "relocation": null
         },
@@ -4703,7 +3973,6 @@
           "field": "/m_Materials/0",
           "file_id": 28,
           "path_id": "1721798959248753907",
-          "historical_file_id": 28,
           "cab": "archive:/CAB-e038c4591af05aeb9bffc0c9d5c60674/CAB-e038c4591af05aeb9bffc0c9d5c60674",
           "relocation": null
         },
@@ -4712,7 +3981,6 @@
           "field": "/m_Materials/0",
           "file_id": 49,
           "path_id": "-3298968973564227052",
-          "historical_file_id": 48,
           "cab": "archive:/CAB-00bfae345bb4de7b766f42f80319445d/CAB-00bfae345bb4de7b766f42f80319445d",
           "relocation": null
         },
@@ -4721,7 +3989,6 @@
           "field": "/m_Materials/0",
           "file_id": 2,
           "path_id": "1419505037369228759",
-          "historical_file_id": 2,
           "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
           "relocation": null
         },
@@ -4730,7 +3997,6 @@
           "field": "/m_Sprite",
           "file_id": 5,
           "path_id": "4542266229422337944",
-          "historical_file_id": 5,
           "cab": "archive:/CAB-73670f314b142374e35187ef9e53aed1/CAB-73670f314b142374e35187ef9e53aed1",
           "relocation": null
         },
@@ -4739,7 +4005,6 @@
           "field": "/m_Materials/0",
           "file_id": 2,
           "path_id": "1419505037369228759",
-          "historical_file_id": 2,
           "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
           "relocation": null
         },
@@ -4748,27 +4013,23 @@
           "field": "/m_Sprite",
           "file_id": 5,
           "path_id": "6664435320727987226",
-          "historical_file_id": 5,
           "cab": "archive:/CAB-73670f314b142374e35187ef9e53aed1/CAB-73670f314b142374e35187ef9e53aed1",
           "relocation": null
         }
       ],
       "reindexed_objects": {
         "-6186561865382420710": {
-          "historical_sha256": "ba167d77f94d39ddb7055bfe93e5425a5c7d611313899bd4956c636c635118eb",
           "current_sha256": "5fc3e93c8064275ac7cda380a58b9b582bdc994f6a86908c5152f748d979514b",
           "restored_historical_sha256": "ba167d77f94d39ddb7055bfe93e5425a5c7d611313899bd4956c636c635118eb",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 30,
               "current_file_id": 37,
               "path_id": "-826778526188968916",
               "cab": "archive:/CAB-e56db59258a2c90ffa0bfe7de8582007/CAB-e56db59258a2c90ffa0bfe7de8582007"
             },
             {
               "field": "/m_Materials/1",
-              "historical_file_id": 30,
               "current_file_id": 37,
               "path_id": "-826778526188968916",
               "cab": "archive:/CAB-e56db59258a2c90ffa0bfe7de8582007/CAB-e56db59258a2c90ffa0bfe7de8582007"
@@ -4778,12 +4039,6 @@
             {
               "field": "/m_Materials/0",
               "proof": {
-                "historical_input": {
-                  "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-                  "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-                },
-                "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-                "historical_object_sha256": "cbfed0c57a357870bd384894b4c58602fc422161547e9c4775240c79af35513c",
                 "current_cab": "CAB-e56db59258a2c90ffa0bfe7de8582007",
                 "source": {
                   "bundle": "defaultpackage_share_2afa0b4d508cd0d06a87c7a14628b6b8.bundle",
@@ -4807,7 +4062,6 @@
                     "guid": "ffadcd72273740dec46484c1039d6cb1",
                     "type": 2
                   },
-                  "receipt": "assets/reference/current-material-dependency-aliases-source-manifest.json",
                   "record_pointer": "/outputs/15"
                 },
                 "content_changes": [
@@ -4830,12 +4084,6 @@
             {
               "field": "/m_Materials/1",
               "proof": {
-                "historical_input": {
-                  "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-                  "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-                },
-                "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-                "historical_object_sha256": "cbfed0c57a357870bd384894b4c58602fc422161547e9c4775240c79af35513c",
                 "current_cab": "CAB-e56db59258a2c90ffa0bfe7de8582007",
                 "source": {
                   "bundle": "defaultpackage_share_2afa0b4d508cd0d06a87c7a14628b6b8.bundle",
@@ -4859,7 +4107,6 @@
                     "guid": "ffadcd72273740dec46484c1039d6cb1",
                     "type": 2
                   },
-                  "receipt": "assets/reference/current-material-dependency-aliases-source-manifest.json",
                   "record_pointer": "/outputs/15"
                 },
                 "content_changes": [
@@ -4882,13 +4129,11 @@
           ]
         },
         "-2360670779079975142": {
-          "historical_sha256": "7575667ed3218a9ffc593eb52b693b2d331516328c61241bfa2af7d44d678f77",
           "current_sha256": "40adc9fc93262cbedd558b2f1813a7f4a24de46fb4067ba28970c4a42d3d7b51",
           "restored_historical_sha256": "7575667ed3218a9ffc593eb52b693b2d331516328c61241bfa2af7d44d678f77",
           "changes": [
             {
               "field": "/m_Materials/0",
-              "historical_file_id": 48,
               "current_file_id": 49,
               "path_id": "-3298968973564227052",
               "cab": "archive:/CAB-00bfae345bb4de7b766f42f80319445d/CAB-00bfae345bb4de7b766f42f80319445d"
@@ -4901,7 +4146,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/4_-1.prefab",
-      "previous_sha256": "5f1298f7c109821fb039d6429bf1ebe6527c49bdf5f1b74a1764ad26186bcb30",
       "sha256": "5f1298f7c109821fb039d6429bf1ebe6527c49bdf5f1b74a1764ad26186bcb30",
       "meta_sha256": "520732f67e50c96634861183c21c717123436ebc5996b7159710fb9a50094909",
       "source": {
@@ -4916,19 +4160,6 @@
       },
       "object_sha256": "560a72cf9368915bc9324fe8a7422de15314275006fe8455722f2eddd7de8434",
       "original_path": "Assets/Partition/MapGround_14/Prefabs/4_-1.prefab",
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-native-environment-scene-binding-source-manifest.json",
-        "pointer": "/imported/402",
-        "binding": {
-          "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/4_-1.prefab",
-          "sha256": "2ba140ce3272eba9a7920bd3ef9b1f8dfb873295fbe61fdc46a946c0db51b336",
-          "meta_sha256": "0c204e59ba8cb7ec9d249bf923efb5313730a22e6dca53b1ad0ebc6c9624d4d7"
-        }
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/43d7e6eda6ae3cc10bf010b7dff9d858.bundle",
-        "sha256": "1bb2adc7d5d31a06b75578e8f054b2fe8a93d22f7539851f87eb26524229d318"
-      },
       "objects": {
         "-826742250867027306": {
           "type": "GameObject",
@@ -5210,66 +4441,6 @@
       "mono_types": [
         "CullingGroupWrapper"
       ],
-      "historical_external_table": [
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-9e95844602294be3ccd7165269169096/CAB-9e95844602294be3ccd7165269169096",
-        "archive:/CAB-cabca62157ea93da51b9edf7b707fbfc/CAB-cabca62157ea93da51b9edf7b707fbfc",
-        "archive:/CAB-73670f314b142374e35187ef9e53aed1/CAB-73670f314b142374e35187ef9e53aed1",
-        "archive:/CAB-c8e779c8b29ae36803394922f71713d5/CAB-c8e779c8b29ae36803394922f71713d5",
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-57328513d9687d8fd2f0712fbcd2022c/CAB-57328513d9687d8fd2f0712fbcd2022c",
-        "archive:/CAB-144c93a1de092faf0eb28c25ed17b97f/CAB-144c93a1de092faf0eb28c25ed17b97f",
-        "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
-        "archive:/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40",
-        "archive:/CAB-9dfa8d7e06d93423c736f5496ce0d338/CAB-9dfa8d7e06d93423c736f5496ce0d338",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-f92cbce1a0f255fd0350df3855acf4cd/CAB-f92cbce1a0f255fd0350df3855acf4cd",
-        "archive:/CAB-9a38c91d6fdd78e5ce3c85157355b342/CAB-9a38c91d6fdd78e5ce3c85157355b342",
-        "archive:/CAB-6391961c6681f00782c531e7f831c1a6/CAB-6391961c6681f00782c531e7f831c1a6",
-        "archive:/CAB-a41adc53b2be252a8c84095cad375073/CAB-a41adc53b2be252a8c84095cad375073",
-        "archive:/CAB-04a6500af3380aae09d0ea9dc9be109c/CAB-04a6500af3380aae09d0ea9dc9be109c",
-        "archive:/CAB-c457a89fa27d9a95bfc4ed0661d759cf/CAB-c457a89fa27d9a95bfc4ed0661d759cf",
-        "archive:/CAB-b11815bc69b8ebe430974a605e6b4a8f/CAB-b11815bc69b8ebe430974a605e6b4a8f",
-        "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
-        "archive:/CAB-f6011856ffdc4e973e098ad406f8c024/CAB-f6011856ffdc4e973e098ad406f8c024",
-        "archive:/CAB-caf1116f2d3c810c726abc68fd4b0f97/CAB-caf1116f2d3c810c726abc68fd4b0f97",
-        "archive:/CAB-bb220c9ec3c94c12d1dded36ed9a2d64/CAB-bb220c9ec3c94c12d1dded36ed9a2d64",
-        "archive:/CAB-5e0ed97fda049e829d3ca942a55e9448/CAB-5e0ed97fda049e829d3ca942a55e9448",
-        "archive:/CAB-a5b25d7b080182eaafd59c758c3ceb40/CAB-a5b25d7b080182eaafd59c758c3ceb40",
-        "archive:/CAB-e038c4591af05aeb9bffc0c9d5c60674/CAB-e038c4591af05aeb9bffc0c9d5c60674",
-        "archive:/CAB-53e18e9bd4a835a1d8895b210cfe4c81/CAB-53e18e9bd4a835a1d8895b210cfe4c81",
-        "archive:/CAB-90b6432ad679a3c312707485af2cf2e4/CAB-90b6432ad679a3c312707485af2cf2e4",
-        "archive:/CAB-36ed961dba9412f53506e1c9200539af/CAB-36ed961dba9412f53506e1c9200539af",
-        "archive:/CAB-f4e7fb25a80b6d082bb83c0b819a26b3/CAB-f4e7fb25a80b6d082bb83c0b819a26b3",
-        "archive:/CAB-fc079adf4ce38498edc8f5cf6a1b39af/CAB-fc079adf4ce38498edc8f5cf6a1b39af",
-        "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
-        "archive:/CAB-7a64c1d498f006e1ea011e4694b1d8a9/CAB-7a64c1d498f006e1ea011e4694b1d8a9",
-        "archive:/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676",
-        "archive:/CAB-3214d543459e45175af6ff2715848699/CAB-3214d543459e45175af6ff2715848699",
-        "archive:/CAB-b9915af9a90ff5c29df8349eec9986a5/CAB-b9915af9a90ff5c29df8349eec9986a5",
-        "archive:/CAB-97e6119c85479034733d9a719eab67c8/CAB-97e6119c85479034733d9a719eab67c8",
-        "archive:/CAB-91663735d10b68185a42f3cdd2f9efe6/CAB-91663735d10b68185a42f3cdd2f9efe6",
-        "archive:/CAB-0bffac3567c406113954b5877f14f036/CAB-0bffac3567c406113954b5877f14f036",
-        "archive:/CAB-35c43a150d7f50afcb7152df9e313f4e/CAB-35c43a150d7f50afcb7152df9e313f4e",
-        "archive:/CAB-44b653c450508e99272fd6ddc7f905f7/CAB-44b653c450508e99272fd6ddc7f905f7",
-        "archive:/CAB-08ab8ec3a8347f96ed881e916e5d6a9f/CAB-08ab8ec3a8347f96ed881e916e5d6a9f",
-        "archive:/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9",
-        "archive:/CAB-66ef383576217793234d694d1e5157e5/CAB-66ef383576217793234d694d1e5157e5",
-        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
-        "archive:/CAB-00bfae345bb4de7b766f42f80319445d/CAB-00bfae345bb4de7b766f42f80319445d",
-        "archive:/CAB-2c248de71f228ce5fb778524e328546f/CAB-2c248de71f228ce5fb778524e328546f",
-        "archive:/CAB-cbfce59c4bcdbfd662f3fc754871fe60/CAB-cbfce59c4bcdbfd662f3fc754871fe60",
-        "archive:/CAB-07d01eeb4f8710489c8adbf95fffb890/CAB-07d01eeb4f8710489c8adbf95fffb890",
-        "Library/unity default resources",
-        "archive:/CAB-37f3c4001c7b2b7ab88c3211e39c59f9/CAB-37f3c4001c7b2b7ab88c3211e39c59f9",
-        "archive:/CAB-1aded89094f8d744911b7b719638551f/CAB-1aded89094f8d744911b7b719638551f",
-        "archive:/CAB-ce698490f2d151face7328b07176f413/CAB-ce698490f2d151face7328b07176f413",
-        "archive:/CAB-d4bf3e0edfc447274e40b7881ea0499b/CAB-d4bf3e0edfc447274e40b7881ea0499b",
-        "archive:/CAB-97ca0ec06cda2b7ca70454387557b8be/CAB-97ca0ec06cda2b7ca70454387557b8be",
-        "archive:/CAB-64eb652c289f0a9f089421119b0ea622/CAB-64eb652c289f0a9f089421119b0ea622"
-      ],
       "current_external_table": [
         "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
         "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
@@ -5337,15 +4508,8 @@
           "field": "/m_Materials/0",
           "file_id": 30,
           "path_id": "7755106837823000357",
-          "historical_file_id": 30,
           "cab": "archive:/CAB-2ca29224d4fba13bb6ddee1e6976e503/CAB-2ca29224d4fba13bb6ddee1e6976e503",
           "relocation": {
-            "historical_input": {
-              "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-              "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-            },
-            "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-            "historical_object_sha256": "5034653e888de183108d37031bf24c4a492dfcdbf53256bc0e35259bd040eca8",
             "current_cab": "CAB-2ca29224d4fba13bb6ddee1e6976e503",
             "source": {
               "bundle": "defaultpackage_share_7597b8b84ad0dd546d887fff276e9543.bundle",
@@ -5369,7 +4533,6 @@
                 "guid": "e2932681e5d8665c86ecf146236bde0c",
                 "type": 2
               },
-              "receipt": "assets/reference/current-material-dependency-aliases-source-manifest.json",
               "record_pointer": "/outputs/16"
             },
             "content_changes": [
@@ -5394,15 +4557,8 @@
           "field": "/m_Materials/1",
           "file_id": 30,
           "path_id": "7755106837823000357",
-          "historical_file_id": 30,
           "cab": "archive:/CAB-2ca29224d4fba13bb6ddee1e6976e503/CAB-2ca29224d4fba13bb6ddee1e6976e503",
           "relocation": {
-            "historical_input": {
-              "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-              "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-            },
-            "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-            "historical_object_sha256": "5034653e888de183108d37031bf24c4a492dfcdbf53256bc0e35259bd040eca8",
             "current_cab": "CAB-2ca29224d4fba13bb6ddee1e6976e503",
             "source": {
               "bundle": "defaultpackage_share_7597b8b84ad0dd546d887fff276e9543.bundle",
@@ -5426,7 +4582,6 @@
                 "guid": "e2932681e5d8665c86ecf146236bde0c",
                 "type": 2
               },
-              "receipt": "assets/reference/current-material-dependency-aliases-source-manifest.json",
               "record_pointer": "/outputs/16"
             },
             "content_changes": [
@@ -5451,15 +4606,8 @@
           "field": "/m_Materials/0",
           "file_id": 30,
           "path_id": "1203788870501696940",
-          "historical_file_id": 30,
           "cab": "archive:/CAB-2ca29224d4fba13bb6ddee1e6976e503/CAB-2ca29224d4fba13bb6ddee1e6976e503",
           "relocation": {
-            "historical_input": {
-              "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-              "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-            },
-            "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-            "historical_object_sha256": "ecb34a87f3a4608e9e6a4b6dbdf33de9c698dc508015b5a6a752c084c38a5f73",
             "current_cab": "CAB-2ca29224d4fba13bb6ddee1e6976e503",
             "source": {
               "bundle": "defaultpackage_share_7597b8b84ad0dd546d887fff276e9543.bundle",
@@ -5483,7 +4631,6 @@
                 "guid": "f6a3b365207cdb305373a4000301b4a4",
                 "type": 2
               },
-              "receipt": "assets/reference/current-material-property-maps-source-manifest.json",
               "record_pointer": "/outputs/33"
             },
             "content_changes": [
@@ -5508,15 +4655,8 @@
           "field": "/m_Materials/1",
           "file_id": 30,
           "path_id": "2264164728705451269",
-          "historical_file_id": 30,
           "cab": "archive:/CAB-2ca29224d4fba13bb6ddee1e6976e503/CAB-2ca29224d4fba13bb6ddee1e6976e503",
           "relocation": {
-            "historical_input": {
-              "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-              "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-            },
-            "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-            "historical_object_sha256": "0ff00fe9ae7ef3bcbf560c43e0bad067bf702d0117234fe19e6fa9b31583d037",
             "current_cab": "CAB-2ca29224d4fba13bb6ddee1e6976e503",
             "source": {
               "bundle": "defaultpackage_share_7597b8b84ad0dd546d887fff276e9543.bundle",
@@ -5540,7 +4680,6 @@
                 "guid": "7336370a5004b599426f0cb870896696",
                 "type": 2
               },
-              "receipt": "assets/reference/current-material-property-maps-source-manifest.json",
               "record_pointer": "/outputs/34"
             },
             "content_changes": [
@@ -5581,7 +4720,6 @@
           "field": "/m_Materials/0",
           "file_id": 33,
           "path_id": "-1665385578608137027",
-          "historical_file_id": 33,
           "cab": "archive:/CAB-fc079adf4ce38498edc8f5cf6a1b39af/CAB-fc079adf4ce38498edc8f5cf6a1b39af",
           "relocation": null
         },
@@ -5590,7 +4728,6 @@
           "field": "/m_Materials/0",
           "file_id": 11,
           "path_id": "6043655544308958644",
-          "historical_file_id": 11,
           "cab": "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
           "relocation": null
         },
@@ -5599,7 +4736,6 @@
           "field": "/m_Materials/0",
           "file_id": 13,
           "path_id": "3306510103538664169",
-          "historical_file_id": 13,
           "cab": "archive:/CAB-9dfa8d7e06d93423c736f5496ce0d338/CAB-9dfa8d7e06d93423c736f5496ce0d338",
           "relocation": null
         },
@@ -5616,7 +4752,6 @@
           "field": "/m_Materials/0",
           "file_id": 33,
           "path_id": "-1665385578608137027",
-          "historical_file_id": 33,
           "cab": "archive:/CAB-fc079adf4ce38498edc8f5cf6a1b39af/CAB-fc079adf4ce38498edc8f5cf6a1b39af",
           "relocation": null
         },
@@ -5625,7 +4760,6 @@
           "field": "/m_Materials/0",
           "file_id": 11,
           "path_id": "6043655544308958644",
-          "historical_file_id": 11,
           "cab": "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
           "relocation": null
         },
@@ -5634,7 +4768,6 @@
           "field": "/m_Materials/0",
           "file_id": 13,
           "path_id": "3306510103538664169",
-          "historical_file_id": 13,
           "cab": "archive:/CAB-9dfa8d7e06d93423c736f5496ce0d338/CAB-9dfa8d7e06d93423c736f5496ce0d338",
           "relocation": null
         },
@@ -5651,7 +4784,6 @@
           "field": "/m_Materials/0",
           "file_id": 2,
           "path_id": "1419505037369228759",
-          "historical_file_id": 2,
           "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
           "relocation": null
         },
@@ -5660,7 +4792,6 @@
           "field": "/m_Sprite",
           "file_id": 3,
           "path_id": "2796243978414225918",
-          "historical_file_id": 3,
           "cab": "archive:/CAB-9e95844602294be3ccd7165269169096/CAB-9e95844602294be3ccd7165269169096",
           "relocation": null
         },
@@ -5669,7 +4800,6 @@
           "field": "/m_Materials/0",
           "file_id": 2,
           "path_id": "1419505037369228759",
-          "historical_file_id": 2,
           "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
           "relocation": null
         },
@@ -5678,7 +4808,6 @@
           "field": "/m_Sprite",
           "file_id": 3,
           "path_id": "-8766056399118796271",
-          "historical_file_id": 3,
           "cab": "archive:/CAB-9e95844602294be3ccd7165269169096/CAB-9e95844602294be3ccd7165269169096",
           "relocation": null
         },
@@ -5687,7 +4816,6 @@
           "field": "/m_Materials/0",
           "file_id": 2,
           "path_id": "1419505037369228759",
-          "historical_file_id": 2,
           "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
           "relocation": null
         },
@@ -5696,7 +4824,6 @@
           "field": "/m_Sprite",
           "file_id": 3,
           "path_id": "2796243978414225918",
-          "historical_file_id": 3,
           "cab": "archive:/CAB-9e95844602294be3ccd7165269169096/CAB-9e95844602294be3ccd7165269169096",
           "relocation": null
         }
@@ -5706,7 +4833,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/4_1.prefab",
-      "previous_sha256": "f6bba3c878abde29697ab4f2e1563ab424eb0b224a80b84c3857929ef49b0f62",
       "sha256": "f6bba3c878abde29697ab4f2e1563ab424eb0b224a80b84c3857929ef49b0f62",
       "meta_sha256": "5ed57dc0c3b4d702d398a8907a42ad3e77410ac5b579525a4cf0462c0bfa3333",
       "source": {
@@ -5721,19 +4847,6 @@
       },
       "object_sha256": "504c3af5610128a060e61a3f9331f49e4c13953cceb86485401749217923b2d0",
       "original_path": "Assets/Partition/MapGround_14/Prefabs/4_1.prefab",
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-native-environment-scene-binding-source-manifest.json",
-        "pointer": "/imported/413",
-        "binding": {
-          "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Partition/MapGround_14/Prefabs/4_1.prefab",
-          "sha256": "adccd42e3b495d17eea29b63c16846865a7d17b71764dcae063a4512b077f6db",
-          "meta_sha256": "2972210ac2f9fbf66c88225db7829fcea5f20e01025acf7906ee4b24d2dabca4"
-        }
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/43d7e6eda6ae3cc10bf010b7dff9d858.bundle",
-        "sha256": "1bb2adc7d5d31a06b75578e8f054b2fe8a93d22f7539851f87eb26524229d318"
-      },
       "objects": {
         "-5677513576743799103": {
           "type": "GameObject",
@@ -5931,66 +5044,6 @@
       "mono_types": [
         "CullingGroupWrapper"
       ],
-      "historical_external_table": [
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-9e95844602294be3ccd7165269169096/CAB-9e95844602294be3ccd7165269169096",
-        "archive:/CAB-cabca62157ea93da51b9edf7b707fbfc/CAB-cabca62157ea93da51b9edf7b707fbfc",
-        "archive:/CAB-73670f314b142374e35187ef9e53aed1/CAB-73670f314b142374e35187ef9e53aed1",
-        "archive:/CAB-c8e779c8b29ae36803394922f71713d5/CAB-c8e779c8b29ae36803394922f71713d5",
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-57328513d9687d8fd2f0712fbcd2022c/CAB-57328513d9687d8fd2f0712fbcd2022c",
-        "archive:/CAB-144c93a1de092faf0eb28c25ed17b97f/CAB-144c93a1de092faf0eb28c25ed17b97f",
-        "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
-        "archive:/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40/CAB-d7f8a3c8a5d022194a8d9e27cbc69e40",
-        "archive:/CAB-9dfa8d7e06d93423c736f5496ce0d338/CAB-9dfa8d7e06d93423c736f5496ce0d338",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-f92cbce1a0f255fd0350df3855acf4cd/CAB-f92cbce1a0f255fd0350df3855acf4cd",
-        "archive:/CAB-9a38c91d6fdd78e5ce3c85157355b342/CAB-9a38c91d6fdd78e5ce3c85157355b342",
-        "archive:/CAB-6391961c6681f00782c531e7f831c1a6/CAB-6391961c6681f00782c531e7f831c1a6",
-        "archive:/CAB-a41adc53b2be252a8c84095cad375073/CAB-a41adc53b2be252a8c84095cad375073",
-        "archive:/CAB-04a6500af3380aae09d0ea9dc9be109c/CAB-04a6500af3380aae09d0ea9dc9be109c",
-        "archive:/CAB-c457a89fa27d9a95bfc4ed0661d759cf/CAB-c457a89fa27d9a95bfc4ed0661d759cf",
-        "archive:/CAB-b11815bc69b8ebe430974a605e6b4a8f/CAB-b11815bc69b8ebe430974a605e6b4a8f",
-        "archive:/CAB-bf6a4e9ce601524cce8cbe1272e38d97/CAB-bf6a4e9ce601524cce8cbe1272e38d97",
-        "archive:/CAB-f6011856ffdc4e973e098ad406f8c024/CAB-f6011856ffdc4e973e098ad406f8c024",
-        "archive:/CAB-caf1116f2d3c810c726abc68fd4b0f97/CAB-caf1116f2d3c810c726abc68fd4b0f97",
-        "archive:/CAB-bb220c9ec3c94c12d1dded36ed9a2d64/CAB-bb220c9ec3c94c12d1dded36ed9a2d64",
-        "archive:/CAB-5e0ed97fda049e829d3ca942a55e9448/CAB-5e0ed97fda049e829d3ca942a55e9448",
-        "archive:/CAB-a5b25d7b080182eaafd59c758c3ceb40/CAB-a5b25d7b080182eaafd59c758c3ceb40",
-        "archive:/CAB-e038c4591af05aeb9bffc0c9d5c60674/CAB-e038c4591af05aeb9bffc0c9d5c60674",
-        "archive:/CAB-53e18e9bd4a835a1d8895b210cfe4c81/CAB-53e18e9bd4a835a1d8895b210cfe4c81",
-        "archive:/CAB-90b6432ad679a3c312707485af2cf2e4/CAB-90b6432ad679a3c312707485af2cf2e4",
-        "archive:/CAB-36ed961dba9412f53506e1c9200539af/CAB-36ed961dba9412f53506e1c9200539af",
-        "archive:/CAB-f4e7fb25a80b6d082bb83c0b819a26b3/CAB-f4e7fb25a80b6d082bb83c0b819a26b3",
-        "archive:/CAB-fc079adf4ce38498edc8f5cf6a1b39af/CAB-fc079adf4ce38498edc8f5cf6a1b39af",
-        "archive:/CAB-069fae4dc5665fbd5763cec20298c78d/CAB-069fae4dc5665fbd5763cec20298c78d",
-        "archive:/CAB-7a64c1d498f006e1ea011e4694b1d8a9/CAB-7a64c1d498f006e1ea011e4694b1d8a9",
-        "archive:/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676/CAB-84b0b31ab6c33d3b19d7b5f0a5a14676",
-        "archive:/CAB-3214d543459e45175af6ff2715848699/CAB-3214d543459e45175af6ff2715848699",
-        "archive:/CAB-b9915af9a90ff5c29df8349eec9986a5/CAB-b9915af9a90ff5c29df8349eec9986a5",
-        "archive:/CAB-97e6119c85479034733d9a719eab67c8/CAB-97e6119c85479034733d9a719eab67c8",
-        "archive:/CAB-91663735d10b68185a42f3cdd2f9efe6/CAB-91663735d10b68185a42f3cdd2f9efe6",
-        "archive:/CAB-0bffac3567c406113954b5877f14f036/CAB-0bffac3567c406113954b5877f14f036",
-        "archive:/CAB-35c43a150d7f50afcb7152df9e313f4e/CAB-35c43a150d7f50afcb7152df9e313f4e",
-        "archive:/CAB-44b653c450508e99272fd6ddc7f905f7/CAB-44b653c450508e99272fd6ddc7f905f7",
-        "archive:/CAB-08ab8ec3a8347f96ed881e916e5d6a9f/CAB-08ab8ec3a8347f96ed881e916e5d6a9f",
-        "archive:/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9/CAB-bfc3ffd2e71024dc15db9b6d2c1341d9",
-        "archive:/CAB-66ef383576217793234d694d1e5157e5/CAB-66ef383576217793234d694d1e5157e5",
-        "archive:/CAB-b3257655c85a98e5899481de353576d1/CAB-b3257655c85a98e5899481de353576d1",
-        "archive:/CAB-00bfae345bb4de7b766f42f80319445d/CAB-00bfae345bb4de7b766f42f80319445d",
-        "archive:/CAB-2c248de71f228ce5fb778524e328546f/CAB-2c248de71f228ce5fb778524e328546f",
-        "archive:/CAB-cbfce59c4bcdbfd662f3fc754871fe60/CAB-cbfce59c4bcdbfd662f3fc754871fe60",
-        "archive:/CAB-07d01eeb4f8710489c8adbf95fffb890/CAB-07d01eeb4f8710489c8adbf95fffb890",
-        "Library/unity default resources",
-        "archive:/CAB-37f3c4001c7b2b7ab88c3211e39c59f9/CAB-37f3c4001c7b2b7ab88c3211e39c59f9",
-        "archive:/CAB-1aded89094f8d744911b7b719638551f/CAB-1aded89094f8d744911b7b719638551f",
-        "archive:/CAB-ce698490f2d151face7328b07176f413/CAB-ce698490f2d151face7328b07176f413",
-        "archive:/CAB-d4bf3e0edfc447274e40b7881ea0499b/CAB-d4bf3e0edfc447274e40b7881ea0499b",
-        "archive:/CAB-97ca0ec06cda2b7ca70454387557b8be/CAB-97ca0ec06cda2b7ca70454387557b8be",
-        "archive:/CAB-64eb652c289f0a9f089421119b0ea622/CAB-64eb652c289f0a9f089421119b0ea622"
-      ],
       "current_external_table": [
         "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
         "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
@@ -6058,15 +5111,8 @@
           "field": "/m_Materials/0",
           "file_id": 30,
           "path_id": "7755106837823000357",
-          "historical_file_id": 30,
           "cab": "archive:/CAB-2ca29224d4fba13bb6ddee1e6976e503/CAB-2ca29224d4fba13bb6ddee1e6976e503",
           "relocation": {
-            "historical_input": {
-              "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-              "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-            },
-            "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-            "historical_object_sha256": "5034653e888de183108d37031bf24c4a492dfcdbf53256bc0e35259bd040eca8",
             "current_cab": "CAB-2ca29224d4fba13bb6ddee1e6976e503",
             "source": {
               "bundle": "defaultpackage_share_7597b8b84ad0dd546d887fff276e9543.bundle",
@@ -6090,7 +5136,6 @@
                 "guid": "e2932681e5d8665c86ecf146236bde0c",
                 "type": 2
               },
-              "receipt": "assets/reference/current-material-dependency-aliases-source-manifest.json",
               "record_pointer": "/outputs/16"
             },
             "content_changes": [
@@ -6115,15 +5160,8 @@
           "field": "/m_Materials/1",
           "file_id": 30,
           "path_id": "7755106837823000357",
-          "historical_file_id": 30,
           "cab": "archive:/CAB-2ca29224d4fba13bb6ddee1e6976e503/CAB-2ca29224d4fba13bb6ddee1e6976e503",
           "relocation": {
-            "historical_input": {
-              "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-              "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-            },
-            "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-            "historical_object_sha256": "5034653e888de183108d37031bf24c4a492dfcdbf53256bc0e35259bd040eca8",
             "current_cab": "CAB-2ca29224d4fba13bb6ddee1e6976e503",
             "source": {
               "bundle": "defaultpackage_share_7597b8b84ad0dd546d887fff276e9543.bundle",
@@ -6147,7 +5185,6 @@
                 "guid": "e2932681e5d8665c86ecf146236bde0c",
                 "type": 2
               },
-              "receipt": "assets/reference/current-material-dependency-aliases-source-manifest.json",
               "record_pointer": "/outputs/16"
             },
             "content_changes": [
@@ -6172,15 +5209,8 @@
           "field": "/m_Materials/0",
           "file_id": 30,
           "path_id": "1203788870501696940",
-          "historical_file_id": 30,
           "cab": "archive:/CAB-2ca29224d4fba13bb6ddee1e6976e503/CAB-2ca29224d4fba13bb6ddee1e6976e503",
           "relocation": {
-            "historical_input": {
-              "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-              "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-            },
-            "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-            "historical_object_sha256": "ecb34a87f3a4608e9e6a4b6dbdf33de9c698dc508015b5a6a752c084c38a5f73",
             "current_cab": "CAB-2ca29224d4fba13bb6ddee1e6976e503",
             "source": {
               "bundle": "defaultpackage_share_7597b8b84ad0dd546d887fff276e9543.bundle",
@@ -6204,7 +5234,6 @@
                 "guid": "f6a3b365207cdb305373a4000301b4a4",
                 "type": 2
               },
-              "receipt": "assets/reference/current-material-property-maps-source-manifest.json",
               "record_pointer": "/outputs/33"
             },
             "content_changes": [
@@ -6229,15 +5258,8 @@
           "field": "/m_Materials/1",
           "file_id": 30,
           "path_id": "2264164728705451269",
-          "historical_file_id": 30,
           "cab": "archive:/CAB-2ca29224d4fba13bb6ddee1e6976e503/CAB-2ca29224d4fba13bb6ddee1e6976e503",
           "relocation": {
-            "historical_input": {
-              "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-              "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-            },
-            "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-            "historical_object_sha256": "0ff00fe9ae7ef3bcbf560c43e0bad067bf702d0117234fe19e6fa9b31583d037",
             "current_cab": "CAB-2ca29224d4fba13bb6ddee1e6976e503",
             "source": {
               "bundle": "defaultpackage_share_7597b8b84ad0dd546d887fff276e9543.bundle",
@@ -6261,7 +5283,6 @@
                 "guid": "7336370a5004b599426f0cb870896696",
                 "type": 2
               },
-              "receipt": "assets/reference/current-material-property-maps-source-manifest.json",
               "record_pointer": "/outputs/34"
             },
             "content_changes": [
@@ -6302,7 +5323,6 @@
           "field": "/m_Materials/0",
           "file_id": 33,
           "path_id": "-1665385578608137027",
-          "historical_file_id": 33,
           "cab": "archive:/CAB-fc079adf4ce38498edc8f5cf6a1b39af/CAB-fc079adf4ce38498edc8f5cf6a1b39af",
           "relocation": null
         },
@@ -6311,7 +5331,6 @@
           "field": "/m_Materials/0",
           "file_id": 11,
           "path_id": "6043655544308958644",
-          "historical_file_id": 11,
           "cab": "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
           "relocation": null
         },
@@ -6320,7 +5339,6 @@
           "field": "/m_Materials/0",
           "file_id": 13,
           "path_id": "3306510103538664169",
-          "historical_file_id": 13,
           "cab": "archive:/CAB-9dfa8d7e06d93423c736f5496ce0d338/CAB-9dfa8d7e06d93423c736f5496ce0d338",
           "relocation": null
         },
@@ -6329,7 +5347,6 @@
           "field": "/m_Materials/0",
           "file_id": 2,
           "path_id": "1419505037369228759",
-          "historical_file_id": 2,
           "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
           "relocation": null
         },
@@ -6338,7 +5355,6 @@
           "field": "/m_Sprite",
           "file_id": 3,
           "path_id": "1110417944164273372",
-          "historical_file_id": 3,
           "cab": "archive:/CAB-9e95844602294be3ccd7165269169096/CAB-9e95844602294be3ccd7165269169096",
           "relocation": null
         },
@@ -6347,7 +5363,6 @@
           "field": "/m_Materials/0",
           "file_id": 2,
           "path_id": "1419505037369228759",
-          "historical_file_id": 2,
           "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
           "relocation": null
         },
@@ -6356,7 +5371,6 @@
           "field": "/m_Sprite",
           "file_id": 3,
           "path_id": "6369202089964092403",
-          "historical_file_id": 3,
           "cab": "archive:/CAB-9e95844602294be3ccd7165269169096/CAB-9e95844602294be3ccd7165269169096",
           "relocation": null
         },
@@ -6365,7 +5379,6 @@
           "field": "/m_Materials/0",
           "file_id": 2,
           "path_id": "1419505037369228759",
-          "historical_file_id": 2,
           "cab": "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
           "relocation": null
         },
@@ -6374,7 +5387,6 @@
           "field": "/m_Sprite",
           "file_id": 3,
           "path_id": "6388286615153558768",
-          "historical_file_id": 3,
           "cab": "archive:/CAB-9e95844602294be3ccd7165269169096/CAB-9e95844602294be3ccd7165269169096",
           "relocation": null
         }
@@ -7132,12 +6144,6 @@
   },
   "relocated_materials": [
     {
-      "historical_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-        "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-      },
-      "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-      "historical_object_sha256": "cbfed0c57a357870bd384894b4c58602fc422161547e9c4775240c79af35513c",
       "current_cab": "CAB-e56db59258a2c90ffa0bfe7de8582007",
       "source": {
         "bundle": "defaultpackage_share_2afa0b4d508cd0d06a87c7a14628b6b8.bundle",
@@ -7161,7 +6167,6 @@
           "guid": "ffadcd72273740dec46484c1039d6cb1",
           "type": 2
         },
-        "receipt": "assets/reference/current-material-dependency-aliases-source-manifest.json",
         "record_pointer": "/outputs/15"
       },
       "content_changes": [
@@ -7181,12 +6186,6 @@
       "equivalence": "Same material path ID and name; complete current material and dependency bindings already installed by the authenticated current material receipt. Material contents may change independently of the retained prefab hierarchy."
     },
     {
-      "historical_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-        "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-      },
-      "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-      "historical_object_sha256": "ecb34a87f3a4608e9e6a4b6dbdf33de9c698dc508015b5a6a752c084c38a5f73",
       "current_cab": "CAB-2ca29224d4fba13bb6ddee1e6976e503",
       "source": {
         "bundle": "defaultpackage_share_7597b8b84ad0dd546d887fff276e9543.bundle",
@@ -7210,7 +6209,6 @@
           "guid": "f6a3b365207cdb305373a4000301b4a4",
           "type": 2
         },
-        "receipt": "assets/reference/current-material-property-maps-source-manifest.json",
         "record_pointer": "/outputs/33"
       },
       "content_changes": [
@@ -7230,12 +6228,6 @@
       "equivalence": "Same material path ID and name; complete current material and dependency bindings already installed by the authenticated current material receipt. Material contents may change independently of the retained prefab hierarchy."
     },
     {
-      "historical_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-        "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-      },
-      "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-      "historical_object_sha256": "0ff00fe9ae7ef3bcbf560c43e0bad067bf702d0117234fe19e6fa9b31583d037",
       "current_cab": "CAB-2ca29224d4fba13bb6ddee1e6976e503",
       "source": {
         "bundle": "defaultpackage_share_7597b8b84ad0dd546d887fff276e9543.bundle",
@@ -7259,7 +6251,6 @@
           "guid": "7336370a5004b599426f0cb870896696",
           "type": 2
         },
-        "receipt": "assets/reference/current-material-property-maps-source-manifest.json",
         "record_pointer": "/outputs/34"
       },
       "content_changes": [
@@ -7279,12 +6270,6 @@
       "equivalence": "Same material path ID and name; complete current material and dependency bindings already installed by the authenticated current material receipt. Material contents may change independently of the retained prefab hierarchy."
     },
     {
-      "historical_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/000c2c39944f9a46412b40001844f532.bundle",
-        "sha256": "3dc43e5dfd8313a64f4977013e1509c1d026e0cafefc284f641858e37fe928d0"
-      },
-      "historical_cab": "CAB-90b6432ad679a3c312707485af2cf2e4",
-      "historical_object_sha256": "5034653e888de183108d37031bf24c4a492dfcdbf53256bc0e35259bd040eca8",
       "current_cab": "CAB-2ca29224d4fba13bb6ddee1e6976e503",
       "source": {
         "bundle": "defaultpackage_share_7597b8b84ad0dd546d887fff276e9543.bundle",
@@ -7308,7 +6293,6 @@
           "guid": "e2932681e5d8665c86ecf146236bde0c",
           "type": 2
         },
-        "receipt": "assets/reference/current-material-dependency-aliases-source-manifest.json",
         "record_pointer": "/outputs/16"
       },
       "content_changes": [

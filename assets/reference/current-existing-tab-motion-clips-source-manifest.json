@@ -7,7 +7,6 @@
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     ".tools/assetripper-1.3.14/AssetRipper.GUI.Free.exe": "11ec892dcd70b1b86f2e52db631e83e007f6103daa20a9616ecaa7a95baa9f21",
     "unity/Assets/Official/Combat/BattleReport/Animation/UI/Public/TabBottomBarCell_Off.anim.meta": "ebc4707765b4d48ee50a812b0debb1052d9d833433accf6538ac8ac4f8fee34e",
-    "assets/reference/battle-hud/report-panels-source-manifest.json": "47b3f1fe94a3097d4382af32591501421e5b0095d52a3f8884af285fca3e4191",
     ".tools/source-packages/current/native-conversion/inputs/DefaultPackage/defaultpackage_assets_animation_ui_public.bundle": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCell_Off.anim": "0c75d58a412b38eea14c16f954589f2d531ea377d9f26f34a24bf0ef9eb01562",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Plugins/Unity.TextMeshPro.dll.meta": "11995bdcdb13d6196aac152104031e1b56211d486071930f1aaebf9abf0640c1",
@@ -21,13 +20,10 @@
     "unity/Assets/Official/Combat/BattleReport/Animation/UI/Public/TabBottomBarCell_On.anim.meta": "2286b4ce97d23958dac0a958f064aff66f5b0f38afcd67ba59c012d11202f5c8",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCell_On.anim": "2e3bb59a700092a6ef31f37af557942223b063d4850c004c4ae2e5ad2c9d89f0",
     "unity/Assets/Official/Dungeons/Animation/UI/Public/TabBottomBarCell_Off.anim.meta": "f304613177dcb219aa6fd8b04dd8f564a74aa07600797be1c7e9ffacdfb53c30",
-    "assets/reference/npc-assistance/team-ui-source-manifest.json": "e6d2464746a6580bf1cf5f95590665e3d8f9b35194dba62dd9cf5f3c92eaa4fd",
     "unity/Assets/Official/Dungeons/Animation/UI/Public/TabBottomBarCell_On.anim.meta": "50b873e4202d2ca2ec23b97c4d765f1baa9834afcb685bbd1ccedaf1d47e9d08",
     "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Public/TabBottomBarCell_Off.anim.meta": "e171041de9befa658114f9d1302a6ebdd99a5a67f62f05488815965c2a6b2a4b",
-    "assets/reference/profession-ui/detail-resources-source-manifest.json": "9b3dc3f3b16c9aee9a69c7c4aa3369488d494c30d0fb2ba35f7509f56cfcc837",
     "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Public/TabBottomBarCell_On.anim.meta": "52cd9adf6d7216f0e88c1e2b73963511f4e8fada04003fdf6fb67f95f5e33393",
     "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Star_Twinkle_Off.anim.meta": "1a1d4462777a222d8ba30022756a9f6acfe3aaad618aec0225d64b2eb86f476a",
-    "assets/reference/profession-ui/skill-resources-source-manifest.json": "f89f4857e1f58b28d48206f4b5a55f824de47f6100288e3dedcc7556ec49f18c",
     ".tools/source-packages/current/native-conversion/inputs/DefaultPackage/defaultpackage_assets_animation_ui.bundle": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Star_Twinkle_Off.anim": "c8d879669025cb226f0e457c7d1436321af59d11d59c79053bf4814ca5c92555",
     "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Star_Twinkle_On.anim.meta": "58a27d5f55ecf96098bf7a481886cbb3bd92532b1f6fd46d91dc618be8ea3f24",
@@ -37,22 +33,11 @@
     "scripts/install_current_animation_assets.py": "287a94cfb202636317ceaf6d0fc6d82ebb9cfba340e9b23eb7ceb3015fc92153",
     "scripts/replace_current_native_images.py": "3f77957512f3c36febdb47f5d6e9eb666f7ce36624b3438ae87d92c6278cbafc"
   },
-  "receipt_path": "assets/reference/current-existing-tab-motion-clips-source-manifest.json",
   "outputs": [
     {
       "path": "unity/Assets/Official/Combat/BattleReport/Animation/UI/Public/TabBottomBarCell_Off.anim",
-      "previous_sha256": "146a0661f9ede1aac168fe3139cef82a8cbc8e24bb8f19caae47034eceda46b3",
       "meta_sha256": "ebc4707765b4d48ee50a812b0debb1052d9d833433accf6538ac8ac4f8fee34e",
       "format_change": false,
-      "historical": [
-        {
-          "receipt": "assets/reference/battle-hud/report-panels-source-manifest.json",
-          "pointer": "/outputs/7",
-          "manifest": "854_156383",
-          "sha256": "13be6b7659a6746a6f1745a8ab55ca012050c5cd0340edf75e5f865fbd611d0c",
-          "meta_sha256": "c19297492777fb2028fa9a6e60fa3d4bc6e475cf82b4eab1fcb0dc3618859c05"
-        }
-      ],
       "source": {
         "bundle": "defaultpackage_assets_animation_ui_public.bundle",
         "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
@@ -293,18 +278,8 @@
     },
     {
       "path": "unity/Assets/Official/Combat/BattleReport/Animation/UI/Public/TabBottomBarCell_On.anim",
-      "previous_sha256": "7835c2a39d862f03ee01fd0f9c1e7405ed45726cb93759e47888f7a9507ea529",
       "meta_sha256": "2286b4ce97d23958dac0a958f064aff66f5b0f38afcd67ba59c012d11202f5c8",
       "format_change": false,
-      "historical": [
-        {
-          "receipt": "assets/reference/battle-hud/report-panels-source-manifest.json",
-          "pointer": "/outputs/9",
-          "manifest": "854_156383",
-          "sha256": "d011f5424ac1475dfabd228290b08cfb672dcbe9461abcb6ad95d1aadb45fdaa",
-          "meta_sha256": "b7ee610e9acba856dd231d36dd8641b4159b3f89c4ddd648f7de894f4cd35f9f"
-        }
-      ],
       "source": {
         "bundle": "defaultpackage_assets_animation_ui_public.bundle",
         "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
@@ -545,18 +520,8 @@
     },
     {
       "path": "unity/Assets/Official/Dungeons/Animation/UI/Public/TabBottomBarCell_Off.anim",
-      "previous_sha256": "146a0661f9ede1aac168fe3139cef82a8cbc8e24bb8f19caae47034eceda46b3",
       "meta_sha256": "f304613177dcb219aa6fd8b04dd8f564a74aa07600797be1c7e9ffacdfb53c30",
       "format_change": false,
-      "historical": [
-        {
-          "receipt": "assets/reference/npc-assistance/team-ui-source-manifest.json",
-          "pointer": "/outputs/7",
-          "manifest": "871_156598",
-          "sha256": "13be6b7659a6746a6f1745a8ab55ca012050c5cd0340edf75e5f865fbd611d0c",
-          "meta_sha256": "6598dd09413659310f6284a0d446cefd702d50b7eaf49f46479dd688b7c3951d"
-        }
-      ],
       "source": {
         "bundle": "defaultpackage_assets_animation_ui_public.bundle",
         "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
@@ -797,18 +762,8 @@
     },
     {
       "path": "unity/Assets/Official/Dungeons/Animation/UI/Public/TabBottomBarCell_On.anim",
-      "previous_sha256": "7835c2a39d862f03ee01fd0f9c1e7405ed45726cb93759e47888f7a9507ea529",
       "meta_sha256": "50b873e4202d2ca2ec23b97c4d765f1baa9834afcb685bbd1ccedaf1d47e9d08",
       "format_change": false,
-      "historical": [
-        {
-          "receipt": "assets/reference/npc-assistance/team-ui-source-manifest.json",
-          "pointer": "/outputs/8",
-          "manifest": "871_156598",
-          "sha256": "d011f5424ac1475dfabd228290b08cfb672dcbe9461abcb6ad95d1aadb45fdaa",
-          "meta_sha256": "029402a01fa95fbaaf8133074b68361854d6e6334aa1619958a3fa08bd0ee759"
-        }
-      ],
       "source": {
         "bundle": "defaultpackage_assets_animation_ui_public.bundle",
         "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
@@ -1049,18 +1004,8 @@
     },
     {
       "path": "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Public/TabBottomBarCell_Off.anim",
-      "previous_sha256": "46309870064a363f1c59eb33bffb90d0b5b65b96030d810f40c5a6ed9cd6c54a",
       "meta_sha256": "e171041de9befa658114f9d1302a6ebdd99a5a67f62f05488815965c2a6b2a4b",
       "format_change": false,
-      "historical": [
-        {
-          "receipt": "assets/reference/profession-ui/detail-resources-source-manifest.json",
-          "pointer": "/installation/42/installed",
-          "manifest": "871_156598",
-          "sha256": "46309870064a363f1c59eb33bffb90d0b5b65b96030d810f40c5a6ed9cd6c54a",
-          "meta_sha256": null
-        }
-      ],
       "source": {
         "bundle": "defaultpackage_assets_animation_ui_public.bundle",
         "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
@@ -1301,18 +1246,8 @@
     },
     {
       "path": "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Public/TabBottomBarCell_On.anim",
-      "previous_sha256": "331beee268410b63be11785ef5cf3bff41c7fa75323756411fc997920e176cd4",
       "meta_sha256": "52cd9adf6d7216f0e88c1e2b73963511f4e8fada04003fdf6fb67f95f5e33393",
       "format_change": false,
-      "historical": [
-        {
-          "receipt": "assets/reference/profession-ui/detail-resources-source-manifest.json",
-          "pointer": "/installation/38/installed",
-          "manifest": "871_156598",
-          "sha256": "331beee268410b63be11785ef5cf3bff41c7fa75323756411fc997920e176cd4",
-          "meta_sha256": null
-        }
-      ],
       "source": {
         "bundle": "defaultpackage_assets_animation_ui_public.bundle",
         "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
@@ -1553,18 +1488,8 @@
     },
     {
       "path": "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Star_Twinkle_Off.anim",
-      "previous_sha256": "ccce278cb84d96ff2ff301b48deecd55e9e8086fa04353ad1a9751c9e0225848",
       "meta_sha256": "1a1d4462777a222d8ba30022756a9f6acfe3aaad618aec0225d64b2eb86f476a",
       "format_change": false,
-      "historical": [
-        {
-          "receipt": "assets/reference/profession-ui/skill-resources-source-manifest.json",
-          "pointer": "/installation/37/installed",
-          "manifest": "871_156598",
-          "sha256": "ccce278cb84d96ff2ff301b48deecd55e9e8086fa04353ad1a9751c9e0225848",
-          "meta_sha256": null
-        }
-      ],
       "source": {
         "bundle": "defaultpackage_assets_animation_ui.bundle",
         "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
@@ -1616,18 +1541,8 @@
     },
     {
       "path": "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Star_Twinkle_On.anim",
-      "previous_sha256": "32ae233d48913c2341d64321997637a3912cf80791aed1c7195b9d01ba3252c5",
       "meta_sha256": "58a27d5f55ecf96098bf7a481886cbb3bd92532b1f6fd46d91dc618be8ea3f24",
       "format_change": false,
-      "historical": [
-        {
-          "receipt": "assets/reference/profession-ui/skill-resources-source-manifest.json",
-          "pointer": "/installation/38/installed",
-          "manifest": "871_156598",
-          "sha256": "32ae233d48913c2341d64321997637a3912cf80791aed1c7195b9d01ba3252c5",
-          "meta_sha256": null
-        }
-      ],
       "source": {
         "bundle": "defaultpackage_assets_animation_ui.bundle",
         "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",

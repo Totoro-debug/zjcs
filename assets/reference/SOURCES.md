@@ -133,7 +133,7 @@
 
 [地图旧音频副本退役](official-map/current-obsolete-map14-audio-source-manifest.json)关联实际保留的当前 PCM 与历史 Vorbis 哈希；仅删除加载配置已切换、旧 GUID 和旧资源路径均无引用的副本，保留历史转换来源而不保留旧素材备份。
 
-一、二阶基础技能的[历史来源凭据](battle-rules/first-promotion-source-manifest.json)保留逐实体解码结果与完整技能条目投影哈希。历史复核逐项比较基础配置、依赖实体和版本适配，并检查所引用输入的身份；复用该凭据不代表重新解码当前 APK，也不证明原生演出或实机流程完成。
+一、二阶基础技能的历史来源凭据保留逐实体解码结果与完整技能条目投影哈希。历史复核逐项比较基础配置、依赖实体和版本适配，并检查所引用输入的身份；复用该凭据不代表重新解码当前 APK，也不证明原生演出或实机流程完成。
 
 培养数值按所选来源独立复核。当前 APK 的培养组映射与历史配置不一致时，停止该项数值验证并列出差异，保留历史配置与凭据；不得以历史校验通过代替当前数值一致性结论。独立技能包重新核对官方输入后，使用该版本的原始数值方法验证培养计算；对象池与数据存储由本地验证边界提供，计算方法及其属性访问器直接取自官方代码。
 
@@ -343,12 +343,12 @@
 
 [升降梯预览材质](official-map/current-map12-preview-materials-source-manifest.json)按当前完整原始材质及其着色器引用绑定，补回历史转换读取旧关键字字符串时遗漏的有效／无效关键字数组，并同步预览生成配置。保留本地材质格式与元数据；该绑定不扩展到预览几何、纹理或对话框来源。
 
-- [风魔之影](battle-rules/wind-shadow-source-manifest.json) · [技能碎片类型](skill-piece-types-source-manifest.json)
-- [召唤模型](battle-animation/live-monsters-source-manifest.json) · [动画绑定](battle-animation/monster-animator-bindings-source-manifest.json) · [控制器](battle-animation/monster-animation-controllers-source-manifest.json) · [附件](battle-animation/monster-attachments-source-manifest.json) · [阴影](battle-animation/monster-additional-shadows-source-manifest.json)
+- 风魔之影 · 技能碎片类型
+- 召唤模型 · 动画绑定 · 控制器 · 附件 · 阴影
 - [公共状态与模型生命周期](battle-animation/status-model-lifecycle-source-manifest.json)
 - [竞技场结算图片与图集](current-arena-result-images-source-manifest.json)：覆盖历史结算来源中的图片载荷身份，保留原生资源的 GUID 和加载入口；其他结算资源仍沿用各自来源凭据。
 - [魔物结算图片与图集](current-demon-result-images-source-manifest.json)：当前 Sprite 依赖重新打包的图集时独立绑定，其他模块仍使用的旧图集按共享依赖约定保留。
-- [反射装甲规则](battle-rules/reflection-armor-source-manifest.json) · [补充状态实体](battle-animation/additional-status-assets-source-manifest.json) · [原生技能图](battle-animation/skill-native-graph-assets-source-manifest.json)
+- 反射装甲规则 · 补充状态实体 · [原生技能图](battle-animation/skill-native-graph-assets-source-manifest.json)
 
 [战斗音乐子节点与事件配置](battle-animation/current-bgm-scene-assets-source-manifest.json)按当前原生场景中的实际音乐组件、事件引用及当前表构造器更新，保留既有节点提取边界、脚本绑定、GUID、本地编号和已用场景／配置选择。仅替换已有音乐资源及目录，未使用的新增配置不导入；整张场景、播放媒体与全局监听节点各沿所属来源维护。
 

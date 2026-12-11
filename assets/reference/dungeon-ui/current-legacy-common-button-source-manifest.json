@@ -3,11 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/current-native-animation-assets-source-manifest.json": "88a56983b85b09092a26c41ae9ea41448c4175baf75d0835240495dc91efebd5",
-    "assets/reference/current-exported-ui-clips-source-manifest.json": "c97088b71f266200ba4f5a22ade62842f174d295e4053079d584487123935b1c",
-    "assets/reference/current-remaining-animation-inputs-source-manifest.json": "2973d9fcf8cf43e1ad4378ca0aa8440d3d38c4bf13664c89d241d75c70221c98",
-    "assets/reference/current-remaining-animation-recovered-inputs-source-manifest.json": "e79ae789efcc29dc3c743386188bd612e1daaee9db63aa2b5805bd405cffb8dd",
-    "assets/reference/current-remaining-normal-clips-source-manifest.json": "a61478687a292d73a3f3e15aa9dbcb333afa3da67b2ddf6017c815df4686a9a7",
     "unity/Assets/Official/Dungeons/884/Animation/UI/Common/Btn_Base_Click_0.controller.meta": "174a5a37d380247976ca1e2ed58d0b79ff1492c42577a11c29aa855e4546ce8e",
     "unity/Assets/Official/Dungeons/884/Animation/UI/Common/Normal_0.anim.meta": "4b7dbf99b49b0087862ee2b6037bf739dd0c25f5dac55f0113982189c572a756",
     "unity/Assets/Official/Home/UI/CartWindows/Animation/UI/Common/Normal.anim": "db96a079b9aa95d5612005e8fc1b86289269de2e80579726ba28198eb070a79c",
@@ -81,7 +76,6 @@
   "outputs": [
     {
       "path": "unity/Assets/Official/Dungeons/884/Animation/UI/Common/Btn_Base_Click_0.controller",
-      "previous_sha256": "666a6ba96b65ba6911766e9675dcfe542d4e4cfcf15eacd0e81c84672f6238ca",
       "sha256": "9ed295ef3407a0f25e3b611bbee66091c1f29b6e58f99ccdbafb2bb5d4733ef7",
       "meta_sha256": "174a5a37d380247976ca1e2ed58d0b79ff1492c42577a11c29aa855e4546ce8e",
       "source": {
@@ -131,7 +125,6 @@
           "current_conversion": {
             "row": {
               "path": "unity/Assets/Official/Home/UI/CartWindows/Animation/UI/Common/Normal.anim",
-              "previous_sha256": "db96a079b9aa95d5612005e8fc1b86289269de2e80579726ba28198eb070a79c",
               "meta_sha256": "2a7829fdb59cad07aad725eb656f13c325750b05e1cf362874deff98b8486676",
               "type": "AnimationClip",
               "source": {
@@ -149,8 +142,6 @@
               "cab": "CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
               "name": "Normal",
               "original_sha256": "b1521a172458fba3bf28ef087b45a5959fed73b0b9132c462bb5062da3b71f07",
-              "historical_original_sha256": "b1521a172458fba3bf28ef087b45a5959fed73b0b9132c462bb5062da3b71f07",
-              "historical_receipt": "assets/reference/home-cart-windows-native-source-manifest.json",
               "serialized_version": 7,
               "non_null_pointer_count": 0,
               "candidate_sources": [
@@ -177,7 +168,6 @@
               "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
             },
             "object_sha256": "b1521a172458fba3bf28ef087b45a5959fed73b0b9132c462bb5062da3b71f07",
-            "receipt": "assets/reference/current-native-animation-assets-source-manifest.json",
             "pointer": "/outputs/20"
           }
         },
@@ -197,7 +187,6 @@
             "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
           },
           "object_sha256": "bd2cfada6cc3b52aae6074059fb93f3d07bbb2484fca5a7abe5863247d61597c",
-          "receipt": "assets/reference/current-native-animation-assets-source-manifest.json",
           "pointer": "/outputs/21"
         },
         {
@@ -216,7 +205,6 @@
             "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
           },
           "object_sha256": "b06163d231d9946d298f04fa95014bd722ea8967fb752d4a611f2b6fea9f5da4",
-          "receipt": "assets/reference/current-native-animation-assets-source-manifest.json",
           "pointer": "/outputs/22"
         },
         {
@@ -235,7 +223,6 @@
             "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
           },
           "object_sha256": "29a913ba2061a3fbcafbf0de7f7ecd48dc0f055b7b83688b78188d0f1d42eaae",
-          "receipt": "assets/reference/current-native-animation-assets-source-manifest.json",
           "pointer": "/outputs/23"
         },
         {
@@ -254,18 +241,12 @@
             "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
           },
           "object_sha256": "e1b41eacc86057fde63ae1b32f4e70ee1ad91217452325727afa6466edd2a64f",
-          "receipt": "assets/reference/current-native-animation-assets-source-manifest.json",
           "pointer": "/outputs/24"
         }
-      ],
-      "historical": {
-        "git_commit": "7800efdc3db3768df50de79b2bcd0e764b895bce",
-        "sha256": "666a6ba96b65ba6911766e9675dcfe542d4e4cfcf15eacd0e81c84672f6238ca"
-      }
+      ]
     },
     {
       "path": "unity/Assets/Official/Dungeons/884/Animation/UI/Common/Normal_0.anim",
-      "previous_sha256": "4dd795bea32dfbcfc1e82ead0098f004f2d9ba93010e9022fb2ce328e2187952",
       "sha256": "db96a079b9aa95d5612005e8fc1b86289269de2e80579726ba28198eb070a79c",
       "meta_sha256": "4b7dbf99b49b0087862ee2b6037bf739dd0c25f5dac55f0113982189c572a756",
       "source": {
@@ -285,7 +266,6 @@
       "current_conversion": {
         "row": {
           "path": "unity/Assets/Official/Home/UI/CartWindows/Animation/UI/Common/Normal.anim",
-          "previous_sha256": "db96a079b9aa95d5612005e8fc1b86289269de2e80579726ba28198eb070a79c",
           "meta_sha256": "2a7829fdb59cad07aad725eb656f13c325750b05e1cf362874deff98b8486676",
           "type": "AnimationClip",
           "source": {
@@ -303,8 +283,6 @@
           "cab": "CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
           "name": "Normal",
           "original_sha256": "b1521a172458fba3bf28ef087b45a5959fed73b0b9132c462bb5062da3b71f07",
-          "historical_original_sha256": "b1521a172458fba3bf28ef087b45a5959fed73b0b9132c462bb5062da3b71f07",
-          "historical_receipt": "assets/reference/home-cart-windows-native-source-manifest.json",
           "serialized_version": 7,
           "non_null_pointer_count": 0,
           "candidate_sources": [
@@ -331,12 +309,7 @@
           "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
         },
         "object_sha256": "b1521a172458fba3bf28ef087b45a5959fed73b0b9132c462bb5062da3b71f07",
-        "receipt": "assets/reference/current-native-animation-assets-source-manifest.json",
         "pointer": "/outputs/20"
-      },
-      "historical": {
-        "git_commit": "7800efdc3db3768df50de79b2bcd0e764b895bce",
-        "sha256": "4dd795bea32dfbcfc1e82ead0098f004f2d9ba93010e9022fb2ce328e2187952"
       }
     }
   ],

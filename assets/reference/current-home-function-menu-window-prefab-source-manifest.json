@@ -2,7 +2,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/home-function-menu-native-source-manifest.json": "288893851624ec1ce31cd3782781f9c8a8a6ffe7fbd33bf05f8127c661461a7d",
     "unity/Assets/Official/Home/UI/FunctionMenu/FunctionEntryDialog.prefab": "896c14d46eab9fc03e4706693a45a54973b257160320d71e376f19cd7ccbc854",
     "unity/Assets/Official/Home/UI/FunctionMenu/FunctionEntryDialog.prefab.meta": "2f787eae1d87cb9c03a5ec29a0ab38010615c06cd0b8fe5860b854e012524e4c",
     ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
@@ -25,18 +24,6 @@
     "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
     "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
     "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4"
-  },
-  "historical_source": {
-    "bundle": "defaultpackage_assets_prefabs_ui_functionentry.bundle",
-    "bundle_hash": "d65cab44dd21c58f4b48325e4b06ac26",
-    "path_id": "-4724597244903420903",
-    "origin": "apk_zip",
-    "manifest": "884_156692",
-    "apk_manifest": "881_156673",
-    "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-    "apk_entry": "assets/yoo/DefaultPackage/d65cab44dd21c58f4b48325e4b06ac26.bundle",
-    "raw_size": 103990,
-    "raw_sha256": "b95a11cb2421c158112efbd3e6eecec5b06c9409ef519356eb3a4992c8a9a1c9"
   },
   "current_source": {
     "bundle": "defaultpackage_assets_prefabs_ui_functionentry.bundle",
@@ -12872,19 +12859,6 @@
       "sha256": "62bea7516b2f67aeb143817ff092f480a22a7bdb8bd6ed21e281ea2b43aed42b"
     }
   },
-  "historical_external": [
-    "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-    "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
-    "archive:/CAB-ae2d5c3f68ce955e06f5f85d19eb6498/CAB-ae2d5c3f68ce955e06f5f85d19eb6498",
-    "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
-    "archive:/CAB-56deab17f1ded7ecb0b3af57751ee994/CAB-56deab17f1ded7ecb0b3af57751ee994",
-    "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-    "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-    "archive:/CAB-e91affc52c6cfd1e8db030e19a4c1afb/CAB-e91affc52c6cfd1e8db030e19a4c1afb",
-    "archive:/CAB-4b5ce555f0d5887e217607c6ee9d34cc/CAB-4b5ce555f0d5887e217607c6ee9d34cc",
-    "archive:/CAB-cfebe2ffdbf3d486feaaecee723f2954/CAB-cfebe2ffdbf3d486feaaecee723f2954",
-    "archive:/CAB-a5793799a60a3d47ab715c21c5c50156/CAB-a5793799a60a3d47ab715c21c5c50156"
-  ],
   "current_external": [
     "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
     "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
@@ -12907,20 +12881,17 @@
   "removed_local_file_id": 114799881864385010,
   "output": {
     "path": "unity/Assets/Official/Home/UI/FunctionMenu/FunctionEntryDialog.prefab",
-    "previous_sha256": "896c14d46eab9fc03e4706693a45a54973b257160320d71e376f19cd7ccbc854",
     "sha256": "5a793b711a4ada5e358506aa88c68efd5bd9e2c007e8a73894932c305760ebee",
     "meta_sha256": "2f787eae1d87cb9c03a5ec29a0ab38010615c06cd0b8fe5860b854e012524e4c"
   },
   "format_changed": true,
   "installed": true,
-  "historical_bundle_url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/d65cab44dd21c58f4b48325e4b06ac26.bundle",
   "bound": {
     "manifest": "911_156995",
     "inputs": {
       "unity/Assets/Official/Home/UI/FunctionMenu/FunctionEntryDialog.prefab": "896c14d46eab9fc03e4706693a45a54973b257160320d71e376f19cd7ccbc854",
       "unity/Assets/Official/Home/UI/FunctionMenu/FunctionEntryDialogBound.prefab": "92cd440c58dbdb07fc03a2ef8420afdf0870520bab8caeca968c4555ff00e958",
       "unity/Assets/Official/Home/UI/FunctionMenu/FunctionEntryDialogBound.prefab.meta": "f1ac2f585b8ad3d26778b6241baf2fea3201cb48f22e1450238c059bd1811f2f",
-      "assets/reference/home-function-menu-owner-source-manifest.json": "20a7968b0c51df6dcca560cff9832d9b5204056ea2d4401f13769943a9b5db94",
       "unity/Assets/Game/Runtime/Official/WorldUI/WorldSafeArea.cs.meta": "9932fda5602ab090b04d88b8ab7881a3f4fdb998a5dbc738888d5c373a18bf8b",
       "unity/Assets/Game/Runtime/Official/HomeScreenUI/SafeArea.cs.meta": "0c0b73fc12e336b0a65dc0bb654617d98dbf425f8e7a006f02f25304b50703e6",
       "scripts/stage_current_home_function_menu_bound_prefab.py": "25a88d09020c773f183804f123b874cac351da6aa8b56caa92abb2cfdb79d83b"
@@ -12930,7 +12901,6 @@
     "safe_area_bound_guid": "f44357fbd59ff79b52eae87ba02038c8",
     "output": {
       "path": "unity/Assets/Official/Home/UI/FunctionMenu/FunctionEntryDialogBound.prefab",
-      "previous_sha256": "92cd440c58dbdb07fc03a2ef8420afdf0870520bab8caeca968c4555ff00e958",
       "sha256": "a79ffa47ccc4c58fd91228b7ff8c7cdc636d4bac11c0c30b08a5718650e404ca",
       "meta_sha256": "f1ac2f585b8ad3d26778b6241baf2fea3201cb48f22e1450238c059bd1811f2f"
     }
@@ -12961,7 +12931,6 @@
       "unity/Assets/Official/Home/UI/PlayerInfo/FontAssetFontConfig.json.meta": "5b68561cf920266b8640210a85a71cd1aca5e97ca986ac37ed4ede419962b255",
       "unity/Assets/Official/Home/UI/Hud/home-hud-texts.json": "4f6f3c3afad346317a2b176ab42091faa79cae98f1dfab223556645d86381fab",
       "unity/Assets/Official/Home/UI/Hud/home-hud-texts.json.meta": "93987913b8b5bc3f0c3cf3c06ba21c8b6f1ae4b4155af24a5ce4e6ee16724f39",
-      "unity/Assets/Official/Home/UI/Hud/HomeHud.prefab": "3c4ca077b83678e6aae8fbc66cc903c5a86c72071af72ef6525977e33e55f1c9",
       "unity/Assets/Game/Runtime/Official/WorldUI/WorldPreviewTool.cs": "f05f6f9d6856814596e572e56f5dbe56ee31ab76d6b18a6965dd68b0b0b7f1cb",
       "unity/Assets/Game/Runtime/Official/WorldUI/WorldPreviewTool.cs.meta": "8aad5ead563199de195eacfec6308f5e55c9e7555472d234a6755ca44ef1e6fe",
       "unity/Assets/Game/Runtime/Official/HomeScreenUI/SafeArea.cs": "49150d82f5564bbcc6345544021cccbacf3b8f2211dbdb06d165bf48b81cb29a",
@@ -13238,7 +13207,6 @@
       "unity/Assets/Game/Runtime/Official/HomeResultUI/GameEndUIHandlerInHome.cs.meta": "7bdf263604d9cb8596ecf3e6fe23f9280d9392b2d9b1a2b1c34d076d22262d14",
       "unity/Assets/Game/Runtime/Official/HomeMainPanelUI/HomeUI.cs": "aa828de3e92cb316859f4917c044e6048dfe2ca3d86be5aab505a711604fe808",
       "unity/Assets/Game/Runtime/Official/HomeMainPanelUI/HomeUI.cs.meta": "0e671d3d8db2c831d125d012cfc621efadb22c16776f46ec28cccb1a72daaa0a",
-      "unity/Assets/Official/Home/UI/Hud/HomeHud.prefab.meta": "225f07ecafd88ea20c68bebe56483af526ff0303f031c45d6b4858c4d8fd19be",
       "unity/Assets/Official/Home/UI/HudFrame/HomeHudFrame.prefab": "94393f57ff4d54eb9609e42ee63cfe8859ea7233a0c0a9661e28f1e99207a900",
       "unity/Assets/Official/Home/UI/ScreenFrame/Image/UI/Loading/ImgBg_loading_0.asset": "4283bdab13d38a5198e644debc42f9f655c614f11971d9b4c88675d66455583a",
       "unity/Assets/Official/Home/UI/ScreenFrame/Converted/34302e790a07c4f2.asset": "f82719b85729a2d4409d77507282de711210c9b6af9e15e32b6030c759c1b623",

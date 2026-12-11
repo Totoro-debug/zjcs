@@ -1,27 +1,5 @@
 {
   "manifest": "911_156995",
-  "originals": [
-    {
-      "id": 24488,
-      "shared_dependency_bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_24488.bundle",
-      "native_export_meta": {
-        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/EcEntity/Fight/FightSkill/24488/24488.prefab.meta",
-        "sha256": "a5662738230e50e4c617b7e725a4afabc8fdfce9d9d5985c7792d07d122af67d"
-      },
-      "original_game_object_name": "24488",
-      "original_game_object_sha256": "245a8744d300a8fb1faf4f81fe2cb57c2c375c2f9538a453c765f18f6890dc96",
-      "source": {
-        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_24488.bundle",
-        "bundle_hash": "9de3262b49a16b66e9715663c870a944",
-        "path_id": "3796097883288724168",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9de3262b49a16b66e9715663c870a944.bundle",
-        "manifest": "911_156995",
-        "bundle_size": 6313,
-        "bundle_sha256": "1d1835a0a4562bcc5237261a9ac7f89adc9c037255f66335aef607be9a234e2c"
-      }
-    }
-  ],
   "native_export_receipt": {
     "path": ".tools/source-packages/current/native-conversion/native-export-source-manifest.json",
     "sha256": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9"
@@ -2391,10 +2369,6 @@
       "migrated_meta": {
         "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/WwiseEventReference.cs.meta",
         "sha256": "f393e1af77160cb98a16b745897e728620a26cafe5e3033cf0c2d23196a428e3"
-      },
-      "field_bridge_receipt": {
-        "path": "assets/reference/profession-ui/audio-source-manifest.json",
-        "sha256": "dafe9206f8b491c24d3a5e7ac7ec0d2e9a2f1784a33358ca7c706060ce1f3f06"
       }
     },
     {
@@ -2410,10 +2384,6 @@
       "migrated_meta": {
         "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/AkEvent.cs.meta",
         "sha256": "0602224978b4230f77463e940af4e49e0af160211780ec17d67938c061970678"
-      },
-      "field_bridge_receipt": {
-        "path": "assets/reference/profession-ui/audio-source-manifest.json",
-        "sha256": "dafe9206f8b491c24d3a5e7ac7ec0d2e9a2f1784a33358ca7c706060ce1f3f06"
       }
     },
     {
@@ -2429,10 +2399,6 @@
       "migrated_meta": {
         "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/AkGameObj.cs.meta",
         "sha256": "ed3a32c7989f29fa666f3549d3753443504cf58db4ce17d2fcc3732df89b9cf9"
-      },
-      "field_bridge_receipt": {
-        "path": "assets/reference/profession-ui/audio-source-manifest.json",
-        "sha256": "dafe9206f8b491c24d3a5e7ac7ec0d2e9a2f1784a33358ca7c706060ce1f3f06"
       }
     },
     {
@@ -3413,16 +3379,7 @@
     }
   ],
   "native_scripts": [],
-  "runtime_receipts": [
-    {
-      "path": "assets/reference/battle-animation/status-orbit-runtime-source-manifest.json",
-      "sha256": "5441d40bd2fdad97698c4d83861121026289501e1858e8061eac723203dae616"
-    },
-    {
-      "path": "assets/reference/battle-animation/status-view-runtime-source-manifest.json",
-      "sha256": "a6b159c66b253fb32b9208769ddd350cdc0ae1259937cac0822ede9a99528715"
-    }
-  ],
+  "runtime_receipts": [],
   "generator": {
     "path": "scripts/prepare_hurricane_grief_graphs.py",
     "sha256": "21872769c2eae463e99c09bd9f1e64989283389606f131a28fa6572f092fc494"
@@ -3828,43 +3785,6 @@
       "sha256": "9b5967c5d2a332410814d50c1712e9529decb0b2d0ab27655d8c1b4684da8efc"
     }
   ],
-  "retired_outputs": {
-    "previous_receipt_sha256": "a5e4d956029058ad7fd561a71f4b9e9e7a99a49a3191b971be0b5dfa2d634e6f",
-    "outputs": [
-      {
-        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/HurricaneGriefGraph_Noise_Mask_Pro.shader",
-        "sha256": "db8bba53453455450241e051cef53265dbf846c0114f436e0253ca1d158ce93e"
-      },
-      {
-        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/HurricaneGriefGraph_Noise_Mask_Pro.shader.meta",
-        "sha256": "8810587bef0f985a0071c72df1e2583b1c91473daad91a4ffcd994ccb42134a0"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/HurricaneGriefGraphs/Resources/Combat/HurricaneGriefGraphs/Effect/models/huan_0001.asset",
-        "sha256": "7ff9e1c7a730bb5c143969a1046ca0262607d5920c224e74915f4af261cefeb8"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/HurricaneGriefGraphs/Resources/Combat/HurricaneGriefGraphs/Effect/models/huan_0001.asset.meta",
-        "sha256": "c6d8f896c1ec51b5a1b8a9972e450b0b554dea401c319235d5b2db2039270812"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/HurricaneGriefGraphs/Resources/Combat/HurricaneGriefGraphs/Effect/models/Plane025.asset",
-        "sha256": "dcc73a7d25a01897bc5044d816bc1d1dc382988acda14ad1c7e8857a7571e417"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/HurricaneGriefGraphs/Resources/Combat/HurricaneGriefGraphs/Effect/models/Plane025.asset.meta",
-        "sha256": "807b7e0b082f84a358d0926def087fe3437c1eb0e73773dbdefab42025b4bf85"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/HurricaneGriefGraphs/Resources/Combat/HurricaneGriefGraphs/Effect/textures/Fx_RaoDon_0003.texture.asset",
-        "sha256": "07be3d12c73faa67531e8546de0bc673b2f2fa66aa99d323a9d09df9ad00618f"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/HurricaneGriefGraphs/Resources/Combat/HurricaneGriefGraphs/Effect/textures/Fx_RaoDon_0003.texture.asset.meta",
-        "sha256": "07718483ccc1b4dcde4e3b0250a943a7b4e50f558a61c9f9f18cb9a5fa082599"
-      }
-    ]
-  },
   "format_validation": {
     "mode": "Unity Editor PlayMode; production current EC status views, native playable scope and D3D11 offscreen render",
     "preparation": {
@@ -3907,10 +3827,6 @@
     "helper": {
       "path": "scripts/current_battle_native_skill_graphs.py",
       "sha256": "ea9f9d5a4e59adf547a529710c5081f5b6f0ba3973c7670a0f163d075685def7"
-    },
-    "reference_receipt": {
-      "path": "assets/reference/battle-animation/conqueror-current-graphs-source-manifest.json",
-      "sha256": "0f5ad38f3a43d6d639134bfdbe45e3b2364224d276bcb64c4735673aada6f3d1"
     }
   }
 }

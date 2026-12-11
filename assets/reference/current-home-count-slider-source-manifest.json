@@ -6,7 +6,6 @@
   "inputs": {
     "unity/Assets/Official/Home/UI/CountControls/HomeCountSlider.prefab": "55038ccd4cd8c4d7b16fc3586a04d134af11cca08ac925233ad1044494685613",
     "unity/Assets/Official/Home/UI/CountControls/HomeCountSlider.prefab.meta": "eeeb57a4ce3343aea9b92964099ac4a35c3e5e4a93e134ec029f937b96670665",
-    "assets/reference/home-count-controls-native-source-manifest.json": "f7aa43c48108166b98db94a5ef1d913f2b790c4d61532d4d8d100d8777ee7532",
     ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
     ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
     ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
@@ -22,7 +21,6 @@
     ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
     ".tools/source-packages/current/official-code/client-source/SetCountSlider.cs": "87a05dfeb7e916ea1762f888b600c0b7fb5fc9cc335f5cc4b6b9c8541d0c5a43",
     ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
-    "assets/reference/dungeon-ui/current-purchase-source-manifest.json": "27606b27e89959d1af8e9596dc644cdc7d850ae0f993d08c8ca7ec0d5da7589b",
     "unity/Assets/Game/Runtime/Official/HomeCountControlsUI/SetCountSlider.cs": "ebe0fd23723af97aafa79ae771bdb23354c414cba7c9878ab5a5d8ca809c6012",
     "unity/Assets/Game/Runtime/Official/HomeCountControlsUI/SetCountSlider.cs.meta": "1a3fcd8d1106dec5761c7edd439f18c7f2402c1fb49b1f4b6e93fd32226d0bb7",
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
@@ -36,23 +34,6 @@
     "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4",
     "scripts/stage_current_home_count_slider.py": "cfb45d65e7a93137978c9014741bc3ed26aafb71c01f1d0cc4c323c85f7e5634"
   },
-  "historical_bundle": {
-    "source": {
-      "bundle": "defaultpackage_assets_prefabs_ui_shop.bundle",
-      "bundle_hash": "670346427ffaf2a49d73a05b0b03020f",
-      "path_id": "791264200737595293",
-      "origin": "apk_zip",
-      "manifest": "884_156692",
-      "apk_manifest": "881_156673",
-      "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-      "apk_entry": "assets/yoo/DefaultPackage/670346427ffaf2a49d73a05b0b03020f.bundle",
-      "raw_size": 469871,
-      "raw_sha256": "be771ac31ecd975283582008fb0f9377beeb09b001fade1618dabaeaf20a9aaf"
-    },
-    "sha256": "be771ac31ecd975283582008fb0f9377beeb09b001fade1618dabaeaf20a9aaf",
-    "size": 469871
-  },
-  "historical_receipt": "assets/reference/home-count-controls-native-source-manifest.json",
   "current_source": {
     "bundle": "defaultpackage_assets_prefabs_ui_shop.bundle",
     "bundle_hash": "18df1cd15f672def84bc4102c915ebf7",
@@ -67,679 +48,418 @@
     {
       "path_id": "-1267542716317327459",
       "type": "RectTransform",
-      "previous_sha256": "e0d8bf60d56c1c599c969b651d4c011f6b1803c77fc98fa5c978d062fa4d0276",
       "sha256": "e0d8bf60d56c1c599c969b651d4c011f6b1803c77fc98fa5c978d062fa4d0276",
       "common_fields_sha256": "68783d2c4ab49932c7e4b4be68d5402fbed036ee2a1a9e3027ddc9e75387ed45"
     },
     {
       "path_id": "-1298044920956084323",
       "type": "MonoBehaviour",
-      "previous_sha256": "e2ada348f9bc47e140b33ff10d88d20463039a28b310c91ba1a4b1378fff073d",
       "sha256": "e2ada348f9bc47e140b33ff10d88d20463039a28b310c91ba1a4b1378fff073d",
       "common_fields_sha256": "9c52df290621460d17b1ced9f1021058dd4419ccb294b9a82418ed76ffb18dbf"
     },
     {
       "path_id": "-1341747516222431331",
       "type": "Animator",
-      "previous_sha256": "0a592ce458d2f2649c7d946f46340f4ffc4715340785bb0e4d462258c2e8f8a0",
       "sha256": "0a592ce458d2f2649c7d946f46340f4ffc4715340785bb0e4d462258c2e8f8a0",
       "common_fields_sha256": "6157cdec22377f463bd87b1a605afefa4386ce9f592d11c8cee78c66d4c8b221"
     },
     {
       "path_id": "-1501056795267260515",
       "type": "GameObject",
-      "previous_sha256": "f310eacb5a3b901e95cca61ca45eb13ddeaf94e7bbcf1a2f16618fdcadb752b3",
       "sha256": "f310eacb5a3b901e95cca61ca45eb13ddeaf94e7bbcf1a2f16618fdcadb752b3",
       "common_fields_sha256": "7b944f41beebcf012b86f096fac3118e4079d994f15697f8dfc5442852a56b65"
     },
     {
       "path_id": "-1935729985299046499",
       "type": "CanvasRenderer",
-      "previous_sha256": "4b29cff186fc7c34055ca5e0804c053c498de96d76bfb72e68cfa533136149f9",
       "sha256": "4b29cff186fc7c34055ca5e0804c053c498de96d76bfb72e68cfa533136149f9",
       "common_fields_sha256": "4d31063ddec0cceab2657b0a7c51954697e73f9ade4e65f486c25012ce4ff126"
     },
     {
       "path_id": "-2943366229851660387",
       "type": "MonoBehaviour",
-      "previous_sha256": "4a8ce8e767ffa6b4c57eaccd33f0795750c1e092baa15176567216f4e8afbaa7",
       "sha256": "8ba57524603bf25e53792a6d414261a3f6595bf552bb31b6976a6804052e2e51",
       "common_fields_sha256": "02f7eff2e63d3d1442152c6629ce45d54046657bc64a40b026f8a639a3139c1f"
     },
     {
       "path_id": "-3328899015721640035",
       "type": "CanvasRenderer",
-      "previous_sha256": "90eff897891387742f848736286712fd50626b924eb43f8053b09023048da5f1",
       "sha256": "90eff897891387742f848736286712fd50626b924eb43f8053b09023048da5f1",
       "common_fields_sha256": "799cc261c0a2b6be0b7d9d1edfa8d18c6752f179efaf9728df979a3c3f125c16"
     },
     {
       "path_id": "-3579027316259971171",
       "type": "MonoBehaviour",
-      "previous_sha256": "2b4ca1c97424de6144c42a39182816db466debf7a8653e71b17a72fcc5514a64",
       "sha256": "2b4ca1c97424de6144c42a39182816db466debf7a8653e71b17a72fcc5514a64",
       "common_fields_sha256": "7058981ae860859bf0b1753cf93bd03b43e83ec3965cc7f942e7cce5acf6febd"
     },
     {
       "path_id": "-3594908002160107619",
       "type": "MonoBehaviour",
-      "previous_sha256": "32d5bfb5a4fd36a2affb1946184cbcd35f1e150d2fd39e9ec31b2e5f10bbde0f",
       "sha256": "32d5bfb5a4fd36a2affb1946184cbcd35f1e150d2fd39e9ec31b2e5f10bbde0f",
       "common_fields_sha256": "c88cc99a4b8e2fbdc8b2bc51ddcc2d11fc6673bb9799fd03d3a4b3076458ce26"
     },
     {
       "path_id": "-4075146627745341539",
       "type": "RectTransform",
-      "previous_sha256": "c3ffd901e2e66695ab3ab8d3341a96a5deccb92c2c4ecc9269d3f337ed0973eb",
       "sha256": "c3ffd901e2e66695ab3ab8d3341a96a5deccb92c2c4ecc9269d3f337ed0973eb",
       "common_fields_sha256": "736854771cf15c3f66c183c77a1fea76f24dfc402e84a90ed26b4f79df575ffc"
     },
     {
       "path_id": "-4091850635715174499",
       "type": "CanvasRenderer",
-      "previous_sha256": "1d8a3bfb30096852bd3d05ac9bbb02278b5863775f5b25e333ab3ea5662464fb",
       "sha256": "1d8a3bfb30096852bd3d05ac9bbb02278b5863775f5b25e333ab3ea5662464fb",
       "common_fields_sha256": "91aadf35469f8914c0cc4eef4ca4ecc0915d8eeac6f45693dee44bec757d2aa0"
     },
     {
       "path_id": "-4146119123852288099",
       "type": "CanvasRenderer",
-      "previous_sha256": "0bf1a7dec924a6c5944da8e70c7f21128b947e95cdf05c69ea120c3b797abb55",
       "sha256": "0bf1a7dec924a6c5944da8e70c7f21128b947e95cdf05c69ea120c3b797abb55",
       "common_fields_sha256": "4328d437266740ce8886d237a6690077e49aeafc190ec93fe2769a2275976907"
     },
     {
       "path_id": "-4162388044756705379",
       "type": "MonoBehaviour",
-      "previous_sha256": "653aa5868a3ba555df830a41116482d756fd275707ca0d882b2170cdb6bf4a7c",
       "sha256": "653aa5868a3ba555df830a41116482d756fd275707ca0d882b2170cdb6bf4a7c",
       "common_fields_sha256": "6b357fe23005be85b70eb13a291c0949d10c58f675f788f2340f7a2eb2a436e6"
     },
     {
       "path_id": "-4165876420014202979",
       "type": "GameObject",
-      "previous_sha256": "ac4e79309aedfc46bb8a6a245059a7d6e36dfdcd5201ea6ac1251645dbda6c6d",
       "sha256": "ac4e79309aedfc46bb8a6a245059a7d6e36dfdcd5201ea6ac1251645dbda6c6d",
       "common_fields_sha256": "8ca063fc0f73b7dcfe8dd58b42e5c20e3363577a245c8fa29ee2f1cf23a1f34c"
     },
     {
       "path_id": "-4299512501746229347",
       "type": "RectTransform",
-      "previous_sha256": "04a54b668aa06a52b23fc18d9ed10ca4bb5c3803150a8e3b42f0f1f59fde451b",
       "sha256": "04a54b668aa06a52b23fc18d9ed10ca4bb5c3803150a8e3b42f0f1f59fde451b",
       "common_fields_sha256": "3abfcdead5397191e9f4419ed9c29593d68a433139e5fd0380be266f7533b681"
     },
     {
       "path_id": "-4706656657489420387",
       "type": "GameObject",
-      "previous_sha256": "d2eba7d55f7ab33ead4f37f08819ffbbfe21dd1e27e76cdd79a83dbbecf01776",
       "sha256": "d2eba7d55f7ab33ead4f37f08819ffbbfe21dd1e27e76cdd79a83dbbecf01776",
       "common_fields_sha256": "c42fd144ae9f4b64a58ae94bd8240c535d4566832b89977ce6519c02081c0480"
     },
     {
       "path_id": "-5185775179734933603",
       "type": "MonoBehaviour",
-      "previous_sha256": "e1367b6f5472fee0b86306beab2a17d1501e72c5c1c912fd0031b62018514b47",
       "sha256": "e1367b6f5472fee0b86306beab2a17d1501e72c5c1c912fd0031b62018514b47",
       "common_fields_sha256": "9bec6ffcb9a853cb9e5bab110479e4ff5e2224a3ecda3ba9b691fd82b0dcb1ff"
     },
     {
       "path_id": "-522889533961887843",
       "type": "CanvasRenderer",
-      "previous_sha256": "5b23917f67d8d92694ade2c94ba963a5a4fd420a7603654cf24b45fe70889814",
       "sha256": "5b23917f67d8d92694ade2c94ba963a5a4fd420a7603654cf24b45fe70889814",
       "common_fields_sha256": "183e02a6a877c17298ec7e25f2014ff686731dcdabd2a13cc7c98058e2ecd3b5"
     },
     {
       "path_id": "-5367847289688776803",
       "type": "MonoBehaviour",
-      "previous_sha256": "480fd7de3ab0399c3ecaf088688336f93abcc42a10d3d910f4a0afb3023a3603",
       "sha256": "480fd7de3ab0399c3ecaf088688336f93abcc42a10d3d910f4a0afb3023a3603",
       "common_fields_sha256": "0c9f9bd6bdddeb089f9074ca32a75c49cfa22df98e00754977dbec3a0c1f9d44"
     },
     {
       "path_id": "-5394200957099794531",
       "type": "Animator",
-      "previous_sha256": "527cee7a949f82c01bf2adfee8d6fdb293c91299df0490807e5a6d858dedbd30",
       "sha256": "527cee7a949f82c01bf2adfee8d6fdb293c91299df0490807e5a6d858dedbd30",
       "common_fields_sha256": "87faa7fd23a9a91e6ab9b7744e4c4745904da50bcd41cf0edeea7d6e7df2ccc3"
     },
     {
       "path_id": "-5437321618068234339",
       "type": "RectTransform",
-      "previous_sha256": "14d1a216c47d2b11fcaa8275dece0a3793ba15825ee7f46364f02a70143b39a5",
       "sha256": "14d1a216c47d2b11fcaa8275dece0a3793ba15825ee7f46364f02a70143b39a5",
       "common_fields_sha256": "d17419e92c4da018998ea14c59be47b5fcd62845421daf145d014ad2513f834a"
     },
     {
       "path_id": "-581393299309420643",
       "type": "CanvasRenderer",
-      "previous_sha256": "5fa3275248d02e4d7bc4a9ca10a3c6c9e18f8a019a786e11bbc1ca6056c89969",
       "sha256": "5fa3275248d02e4d7bc4a9ca10a3c6c9e18f8a019a786e11bbc1ca6056c89969",
       "common_fields_sha256": "e520d55be507952491e40734859b1174889acfe5a5352276e9cfc52866a237e4"
     },
     {
       "path_id": "-6150613070448910435",
       "type": "GameObject",
-      "previous_sha256": "dee2e3cba64750b9f088242a18b9fb1bb3a8e97369bca201849244f465237681",
       "sha256": "dee2e3cba64750b9f088242a18b9fb1bb3a8e97369bca201849244f465237681",
       "common_fields_sha256": "119c7bab09e54c351ab646c652843fa4062e9b49de686a635ea78c002274a638"
     },
     {
       "path_id": "-6489493340060803171",
       "type": "GameObject",
-      "previous_sha256": "06f29a88c14a69899ceb39c7ac2daa1c99dfc79bae48cf9e36ce552449ee0c12",
       "sha256": "06f29a88c14a69899ceb39c7ac2daa1c99dfc79bae48cf9e36ce552449ee0c12",
       "common_fields_sha256": "13554c6194ee22df47c8555ef69878dd06a331e16145b8c8e3db2e0eaf3b0c43"
     },
     {
       "path_id": "-7293759985990000739",
       "type": "MonoBehaviour",
-      "previous_sha256": "78243908f0d8a0e3f908b8f40e7e123aacabf6b3afcdea75dce85f3aa0c840a5",
       "sha256": "78243908f0d8a0e3f908b8f40e7e123aacabf6b3afcdea75dce85f3aa0c840a5",
       "common_fields_sha256": "d3e59d36a2a2a793c4e6dfd2a34d320ab52e49d0611f12154175a3ab923503c8"
     },
     {
       "path_id": "-7718085900687663203",
       "type": "MonoBehaviour",
-      "previous_sha256": "45be02e832a790e92d3b9d30db16e6988b907dbc88f2ddba5046cfb8db07e88a",
       "sha256": "45be02e832a790e92d3b9d30db16e6988b907dbc88f2ddba5046cfb8db07e88a",
       "common_fields_sha256": "c08eeecc00cf85e27a26123e0ff7c49384565793e099db0e5a025201305515a0"
     },
     {
       "path_id": "-7822642194845360227",
       "type": "MonoBehaviour",
-      "previous_sha256": "740a6af69d5661793a247e101eef3358e9931e9d570ff20f87b1d0087d0b99bf",
       "sha256": "740a6af69d5661793a247e101eef3358e9931e9d570ff20f87b1d0087d0b99bf",
       "common_fields_sha256": "9c30de15e7d0a1458cdde9c5ae63012c0c3e1bd83929941c756a1cc9641aa285"
     },
     {
       "path_id": "-8055611279395741795",
       "type": "RectTransform",
-      "previous_sha256": "ce797c1f68039ad301556d6e486f01d57c112b30acf2b7a4c70c14f29527a9f7",
       "sha256": "ce797c1f68039ad301556d6e486f01d57c112b30acf2b7a4c70c14f29527a9f7",
       "common_fields_sha256": "c55c3d4e2922c4b2e419beaf17a70338e317b16dc14328f394961494a76db52f"
     },
     {
       "path_id": "-8141736216349991011",
       "type": "MonoBehaviour",
-      "previous_sha256": "ef4e5fff8833434ba10d53a6dce1de69f287a16b085fc3ae9ab74c81d858b9d7",
       "sha256": "ef4e5fff8833434ba10d53a6dce1de69f287a16b085fc3ae9ab74c81d858b9d7",
       "common_fields_sha256": "87fe4612ce6687fb80d951bd0b356a4b3f0e15e80da204a1c5d059a5d285e43a"
     },
     {
       "path_id": "-8356204757585322083",
       "type": "CanvasRenderer",
-      "previous_sha256": "8423c99e1a472063d7b224322916af2f250d66718edbdd4a697c4564a7498c94",
       "sha256": "8423c99e1a472063d7b224322916af2f250d66718edbdd4a697c4564a7498c94",
       "common_fields_sha256": "ed6722abfa5fb1eb3b93d2750941fdae06aa3f2d5c612c0976051ac408c0172c"
     },
     {
       "path_id": "-83586034515075171",
       "type": "MonoBehaviour",
-      "previous_sha256": "965aa652653ca1b745bcc9c54f016b5ee10f51498cbe89e084a4a979c3b05c76",
       "sha256": "965aa652653ca1b745bcc9c54f016b5ee10f51498cbe89e084a4a979c3b05c76",
       "common_fields_sha256": "5b51da928eb8fb1c9ada25220d69aef320e2711d6973c86ee1452c6e57ccaf5d"
     },
     {
       "path_id": "-8824944541182353507",
       "type": "GameObject",
-      "previous_sha256": "55dc8d0731528632ab3eb62944fcc95907e43145ba920bff0b6489ef263148f3",
       "sha256": "55dc8d0731528632ab3eb62944fcc95907e43145ba920bff0b6489ef263148f3",
       "common_fields_sha256": "0dadd0457267e3acbd7049413e5172768a61715fa37d0f76eeac5a7923cfe14e"
     },
     {
       "path_id": "-990254096219201635",
       "type": "RectTransform",
-      "previous_sha256": "dcd67c408b2f74c9d8aef1f485daaa3379ce765ab28eec73cd8e9028dbce7b51",
       "sha256": "dcd67c408b2f74c9d8aef1f485daaa3379ce765ab28eec73cd8e9028dbce7b51",
       "common_fields_sha256": "570dbd0edc007c3ab699c9c7de5136bdfd1d06a4e8d9f63bb0ed32ce21b1c354"
     },
     {
       "path_id": "1145247002599530397",
       "type": "GameObject",
-      "previous_sha256": "a0a290f4e50d9db0093fb971613c583c53bd461c7c174cee6f57b84a23f9b173",
       "sha256": "a0a290f4e50d9db0093fb971613c583c53bd461c7c174cee6f57b84a23f9b173",
       "common_fields_sha256": "f77c66e5b39191982bfe4e3660538cf7b3f02681e15e4f4f9717e6b74f32bacf"
     },
     {
       "path_id": "1302161840587579293",
       "type": "RectTransform",
-      "previous_sha256": "4e3a3c45c60f3934e9c7ad13d2dd287527cf05434c571e1dc7acf365de754a2a",
       "sha256": "4e3a3c45c60f3934e9c7ad13d2dd287527cf05434c571e1dc7acf365de754a2a",
       "common_fields_sha256": "412b70aaec543caf17c8b33e42cad5c35ec7d19c7399e1e42dfb69bf8ba32059"
     },
     {
       "path_id": "1542402611024404381",
       "type": "RectTransform",
-      "previous_sha256": "67d931b6ff0d7c2a812afee839019f547173f2a122b2d965f36081ed1b0ddaeb",
       "sha256": "67d931b6ff0d7c2a812afee839019f547173f2a122b2d965f36081ed1b0ddaeb",
       "common_fields_sha256": "0870a4fe523abf13ba115efeaae57851fb5ecc620c0771734b66a3ffd3106b02"
     },
     {
       "path_id": "2092645522365718429",
       "type": "RectTransform",
-      "previous_sha256": "5bd8e010526550cb2f6a721ee6ba1e56201688b0ce985a63cfebaac0462250af",
       "sha256": "5bd8e010526550cb2f6a721ee6ba1e56201688b0ce985a63cfebaac0462250af",
       "common_fields_sha256": "e741dd3da97ed20ee2a9ffe251855afb1cb560536a2d0c542274231f268408ef"
     },
     {
       "path_id": "2170413203322871709",
       "type": "GameObject",
-      "previous_sha256": "669d6135cf10680238503c881af170b8d03c36e6e1ddf4e888ded9f9184061b1",
       "sha256": "669d6135cf10680238503c881af170b8d03c36e6e1ddf4e888ded9f9184061b1",
       "common_fields_sha256": "298ebec9460eb291253645de98cd3bba0f95608599cacecafeac512452069165"
     },
     {
       "path_id": "3011613549573939101",
       "type": "GameObject",
-      "previous_sha256": "0f9ffaabad526899e48905435080c26b60cc305e7439e0f063fdb5232f6b287f",
       "sha256": "0f9ffaabad526899e48905435080c26b60cc305e7439e0f063fdb5232f6b287f",
       "common_fields_sha256": "9813e8d902b5d45ca3c19e72f2355ab71e7f2048635b66477a26ad331f04d18d"
     },
     {
       "path_id": "3346128697307537309",
       "type": "GameObject",
-      "previous_sha256": "895f479f938641abcc816fb8fadeed444c664890d5a7b0e6bfe182ab136ba0fc",
       "sha256": "895f479f938641abcc816fb8fadeed444c664890d5a7b0e6bfe182ab136ba0fc",
       "common_fields_sha256": "98fef6902a53f64de5b74aff749e01422b6b44ce3b41c10c5c2ae4448b6edcb6"
     },
     {
       "path_id": "3477366601015664541",
       "type": "GameObject",
-      "previous_sha256": "0031df1356d72244023bd3cc0e5b9cfe23d6a297179a81102f90c2c5094e3454",
       "sha256": "0031df1356d72244023bd3cc0e5b9cfe23d6a297179a81102f90c2c5094e3454",
       "common_fields_sha256": "c0628b9ff56875a6676a10c356bb87ca065db0749a5f1cd8b66158377562e932"
     },
     {
       "path_id": "3736514957228482461",
       "type": "CanvasRenderer",
-      "previous_sha256": "e5e764ecf27d67e228124a473bdbe93f3c5e5f4f642682106b97221a9d502304",
       "sha256": "e5e764ecf27d67e228124a473bdbe93f3c5e5f4f642682106b97221a9d502304",
       "common_fields_sha256": "0622ea9b52d40b9a383f3cc79e3abd7bdbb25ed5077ac961ace0e9c9350172aa"
     },
     {
       "path_id": "3838075242457440157",
       "type": "RectTransform",
-      "previous_sha256": "4ce484311641564baaa81d44546ffd7f2ebf72b84faf3f2f1d6d9dc7ab2b30e1",
       "sha256": "4ce484311641564baaa81d44546ffd7f2ebf72b84faf3f2f1d6d9dc7ab2b30e1",
       "common_fields_sha256": "700062b154926050105f2e2ad21bf0a5d1065cb2f7848f99223a10c7cf1aa11f"
     },
     {
       "path_id": "3983199183894060957",
       "type": "CanvasRenderer",
-      "previous_sha256": "c0c662808821b42753b6df2c6b13aa0a2cdb13f12038d49612f4055ded96a2e7",
       "sha256": "c0c662808821b42753b6df2c6b13aa0a2cdb13f12038d49612f4055ded96a2e7",
       "common_fields_sha256": "1cb79303b21c2c02491763ba0746d26e8afa34c3c8bbedfb871ae342dd957ec0"
     },
     {
       "path_id": "4109419836998328221",
       "type": "RectTransform",
-      "previous_sha256": "a14e141837b81b45ee0c29fb78ab99b173570eb6f94198fb9c7b0709e20b9440",
       "sha256": "a14e141837b81b45ee0c29fb78ab99b173570eb6f94198fb9c7b0709e20b9440",
       "common_fields_sha256": "26dadefa5f3ba3b08b6f1c00fef624638870421a658bc100e914f18baf05d8e8"
     },
     {
       "path_id": "4137272854457917341",
       "type": "Animator",
-      "previous_sha256": "d01225fd0e6146cf641401cbc71311701e857fe7b248e79e6873507b4330e0c5",
       "sha256": "d01225fd0e6146cf641401cbc71311701e857fe7b248e79e6873507b4330e0c5",
       "common_fields_sha256": "849436e49169aebf9c3976d61732578247b16950f354c8ab2ce1a78da7d812e5"
     },
     {
       "path_id": "4826277113943924637",
       "type": "RectTransform",
-      "previous_sha256": "a787dd102ca841a5ec614281d7fdfa84f96e3837cf545792b9bf6e25fc05a538",
       "sha256": "a787dd102ca841a5ec614281d7fdfa84f96e3837cf545792b9bf6e25fc05a538",
       "common_fields_sha256": "43353c7a94c1b392a6cce819c44b5eafc2b2f1a41f02dac352da14c3318ecadf"
     },
     {
       "path_id": "4918206842164977565",
       "type": "MonoBehaviour",
-      "previous_sha256": "2988faa35062fd027e3d2917acc8421cc617ac0fb21289791bfc3420d2358e2e",
       "sha256": "2988faa35062fd027e3d2917acc8421cc617ac0fb21289791bfc3420d2358e2e",
       "common_fields_sha256": "817fa3f8d7e8b4d256ae976ba29728627be15865636b89aa57b560a58dfd216b"
     },
     {
       "path_id": "5002956108986359709",
       "type": "RectTransform",
-      "previous_sha256": "22d09d29ffe38327237a6f7654b9925e6bf0b927a5452d0238f09bf6cb35b37c",
       "sha256": "22d09d29ffe38327237a6f7654b9925e6bf0b927a5452d0238f09bf6cb35b37c",
       "common_fields_sha256": "5e5a7572d5d6074fa6b26bc9fe12f80f92c3573a64c17e0ec34ed9b3ca2c6c3e"
     },
     {
       "path_id": "536561641300860829",
       "type": "GameObject",
-      "previous_sha256": "b7cf007ca752aaabb30b2b47df40398be217bd72e642e59cf54392ed7f2e9a58",
       "sha256": "b7cf007ca752aaabb30b2b47df40398be217bd72e642e59cf54392ed7f2e9a58",
       "common_fields_sha256": "175b20af81c293efd1a5bf28469028bbd94c6e8ddf0ea8b18118dd9414d39386"
     },
     {
       "path_id": "5381687342679302045",
       "type": "MonoBehaviour",
-      "previous_sha256": "7c516555904a426b0ea7772338d238bb5cd3791b9a575ad6ee482b6a0eca93c8",
       "sha256": "7c516555904a426b0ea7772338d238bb5cd3791b9a575ad6ee482b6a0eca93c8",
       "common_fields_sha256": "9d1855b7c5abf2caf8d03e185faad4668149366a52bdcb9b11afc718583654de"
     },
     {
       "path_id": "5517353183123054493",
       "type": "GameObject",
-      "previous_sha256": "1c609e8080cbb2d613d1b56c462160d5cb06fc1a0f358f272b56614bb2d0d748",
       "sha256": "1c609e8080cbb2d613d1b56c462160d5cb06fc1a0f358f272b56614bb2d0d748",
       "common_fields_sha256": "f04468019dc02627f100c400c51a2940eecf12c66c5ae7a0daeb1719272f5456"
     },
     {
       "path_id": "5690492244824924061",
       "type": "MonoBehaviour",
-      "previous_sha256": "1987df6727e6ff0eb19dc98f918420dd1fb6f860548b6e8248c053b6754cc23c",
       "sha256": "1987df6727e6ff0eb19dc98f918420dd1fb6f860548b6e8248c053b6754cc23c",
       "common_fields_sha256": "7e4eb6ca3ae57a892a611b7c56ddc8e0d1b04428a549ce95815e7abd108f056b"
     },
     {
       "path_id": "5856036888106737565",
       "type": "RectTransform",
-      "previous_sha256": "57e604e6dbb48e618b973b8ad47a4e1fa7b2f98b20d4dceeaf858691bb19a248",
       "sha256": "57e604e6dbb48e618b973b8ad47a4e1fa7b2f98b20d4dceeaf858691bb19a248",
       "common_fields_sha256": "25b90b4ae8cc4c4952ecc0084323023498a96137a22d067f56a482de903a908a"
     },
     {
       "path_id": "6099874816770678685",
       "type": "GameObject",
-      "previous_sha256": "4f9bf3f847e86043af05ab5f34e7273a0628f26f7cb46a58d591f74938546cb3",
       "sha256": "4f9bf3f847e86043af05ab5f34e7273a0628f26f7cb46a58d591f74938546cb3",
       "common_fields_sha256": "37e231b238af6e77e9cbf68069ddb412aa41b61643830b6fe94a43ed10f60a39"
     },
     {
       "path_id": "6645391049896402845",
       "type": "RectTransform",
-      "previous_sha256": "b044cd14f5c767abfa331d7bee01c4dfa83d47c6281cf7315dc148006b741ec7",
       "sha256": "b044cd14f5c767abfa331d7bee01c4dfa83d47c6281cf7315dc148006b741ec7",
       "common_fields_sha256": "2bde5686afbc7a88bff579e4129c11cecff1ad4f85e699b9e1e43448494b03b4"
     },
     {
       "path_id": "666068459441004445",
       "type": "CanvasRenderer",
-      "previous_sha256": "ad5f0ab789d2ad13b8852c0a235b2a7029c1151afd47e103b86abd21d3635298",
       "sha256": "ad5f0ab789d2ad13b8852c0a235b2a7029c1151afd47e103b86abd21d3635298",
       "common_fields_sha256": "9cca613a00b4c51f0ac155403a2ec1fb94177338e55c166ac9efec7b5394bdff"
     },
     {
       "path_id": "6675165500317015965",
       "type": "MonoBehaviour",
-      "previous_sha256": "3f1daf6ad939d22b8e3eac369b270f670e1ffaccfd16239aaead94d1f5693775",
       "sha256": "3f1daf6ad939d22b8e3eac369b270f670e1ffaccfd16239aaead94d1f5693775",
       "common_fields_sha256": "20c84b57c08adca983a86ce9b78e95184d82d19f03a9c5d6167f99afc393b83e"
     },
     {
       "path_id": "7440079400497291165",
       "type": "MonoBehaviour",
-      "previous_sha256": "ac6a066e4e660c84d05d360cd604169e1eca61a89bcbc7c64526aa7b36f03684",
       "sha256": "ac6a066e4e660c84d05d360cd604169e1eca61a89bcbc7c64526aa7b36f03684",
       "common_fields_sha256": "524a521ce7aadbfc2b60c0f02e904c80ac6bc59a36f840857601fd331ecb49a5"
     },
     {
       "path_id": "7536844911362088861",
       "type": "RectTransform",
-      "previous_sha256": "d49a6422c34029272263b17aa2b150f4eb2b51c6c22d8d8c37cb8bd35b54d9ab",
       "sha256": "d49a6422c34029272263b17aa2b150f4eb2b51c6c22d8d8c37cb8bd35b54d9ab",
       "common_fields_sha256": "19e7f09c9521b80389edf49898ac606fba220255a978d2a9bf50d6105296cf0b"
     },
     {
       "path_id": "7542177721098477469",
       "type": "MonoBehaviour",
-      "previous_sha256": "0757ae63ab21ac1199fa304ad539c8ef58095c87fb884e5f36b4589ee6bd713f",
       "sha256": "0757ae63ab21ac1199fa304ad539c8ef58095c87fb884e5f36b4589ee6bd713f",
       "common_fields_sha256": "692c979c18f8d194bfb8387da38f208f8f1877730c6986b91524b4c2d0a92769"
     },
     {
       "path_id": "7606898747567677341",
       "type": "GameObject",
-      "previous_sha256": "287212fd5b4b8e1f34909ab2173074aed5581ac60e4d01f52fdb0879ecd48648",
       "sha256": "287212fd5b4b8e1f34909ab2173074aed5581ac60e4d01f52fdb0879ecd48648",
       "common_fields_sha256": "fcd3abc3cda1254a975d3f670d71616f391f43efa9286248959110709d4614a7"
     },
     {
       "path_id": "7634988721211547549",
       "type": "RectTransform",
-      "previous_sha256": "f5aae049b08368b5c8d172dba1bddaec965fd6b3a20f8129c5f170db8ca12e8f",
       "sha256": "f5aae049b08368b5c8d172dba1bddaec965fd6b3a20f8129c5f170db8ca12e8f",
       "common_fields_sha256": "ae0f694e0a827e4e4635a334e7c9e8a002c8380efb2cbc89d4474e9cdde2bf77"
     },
     {
       "path_id": "7902757038704926621",
       "type": "MonoBehaviour",
-      "previous_sha256": "23fe9cec83dd1f65091cc4b487a8c1578d965f3b74efbb33fd60d458961d6571",
       "sha256": "23fe9cec83dd1f65091cc4b487a8c1578d965f3b74efbb33fd60d458961d6571",
       "common_fields_sha256": "b111dda67b96a8c10632f83e5dd9f6e05e424300ef2e017f568634fe51fe7679"
     },
     {
       "path_id": "8186471283735568285",
       "type": "MonoBehaviour",
-      "previous_sha256": "b0cac8d6b1c54040cd9e8bdc2b2908e69c543c9985403633a44fe5ca4266b2ad",
       "sha256": "b0cac8d6b1c54040cd9e8bdc2b2908e69c543c9985403633a44fe5ca4266b2ad",
       "common_fields_sha256": "a2babae1d43cbcc6139c62f2b25034d6e97a9b0fb72690b63fb07392390f5061"
     },
     {
       "path_id": "8282273374009139101",
       "type": "CanvasRenderer",
-      "previous_sha256": "6142e30cb1e0b78290aef4851bbeac0233bcbaf220f5cd247d58449917833b16",
       "sha256": "6142e30cb1e0b78290aef4851bbeac0233bcbaf220f5cd247d58449917833b16",
       "common_fields_sha256": "514635d4490f1e6bbc4dd2eba45e6dd518be63f26a11b0f791e305d3b0895739"
     },
     {
       "path_id": "8626173145106784157",
       "type": "GameObject",
-      "previous_sha256": "d55c2fbd0464c3712d683ff60ea0d9b01f03154ab512afcf8274e1a323320720",
       "sha256": "d55c2fbd0464c3712d683ff60ea0d9b01f03154ab512afcf8274e1a323320720",
       "common_fields_sha256": "9e6f0071cc51f844b106e9abf0593c4c496308667e4cd4cf9b85e8c70dfd54c5"
     },
     {
       "path_id": "8661036245834440605",
       "type": "CanvasRenderer",
-      "previous_sha256": "459fd999139c1deea183db5473447e0587ab68490631b6b0bf2e557c28430593",
       "sha256": "459fd999139c1deea183db5473447e0587ab68490631b6b0bf2e557c28430593",
       "common_fields_sha256": "c8559fc7668244737d272e98127c2700f2f47d8f9d11614b1c5b2f87bb264184"
     },
     {
       "path_id": "8821454339076235165",
       "type": "GameObject",
-      "previous_sha256": "0a3000afea7fd65b92856c3dbfb44bb549720b985d4ccba3141e40612a1dd5e5",
       "sha256": "0a3000afea7fd65b92856c3dbfb44bb549720b985d4ccba3141e40612a1dd5e5",
       "common_fields_sha256": "62757e640b0aa4eec959d77221cb7c08e024239fb6f23afa3d51e3395ee93f2f"
     }
   ],
-  "legacy_layout": {
-    "native_id": "-2943366229851660387",
-    "previous_bytes": 116,
-    "current_bytes": 144,
-    "historical_nodes": [
-      {
-        "level": 0,
-        "type": "SetCountSlider",
-        "name": "Base",
-        "flags": 0
-      },
-      {
-        "level": 1,
-        "type": "PPtr<GameObject>",
-        "name": "m_GameObject",
-        "flags": 16384
-      },
-      {
-        "level": 2,
-        "type": "int",
-        "name": "m_FileID",
-        "flags": 0
-      },
-      {
-        "level": 2,
-        "type": "SInt64",
-        "name": "m_PathID",
-        "flags": 0
-      },
-      {
-        "level": 1,
-        "type": "UInt8",
-        "name": "m_Enabled",
-        "flags": 16384
-      },
-      {
-        "level": 1,
-        "type": "PPtr<MonoScript>",
-        "name": "m_Script",
-        "flags": 16384
-      },
-      {
-        "level": 2,
-        "type": "int",
-        "name": "m_FileID",
-        "flags": 0
-      },
-      {
-        "level": 2,
-        "type": "SInt64",
-        "name": "m_PathID",
-        "flags": 0
-      },
-      {
-        "level": 1,
-        "type": "string",
-        "name": "m_Name",
-        "flags": 16384
-      },
-      {
-        "level": 1,
-        "type": "PPtr<$Button>",
-        "name": "MaxBtn",
-        "flags": 0
-      },
-      {
-        "level": 2,
-        "type": "int",
-        "name": "m_FileID",
-        "flags": 0
-      },
-      {
-        "level": 2,
-        "type": "SInt64",
-        "name": "m_PathID",
-        "flags": 0
-      },
-      {
-        "level": 1,
-        "type": "PPtr<$Button>",
-        "name": "AddBtn",
-        "flags": 0
-      },
-      {
-        "level": 2,
-        "type": "int",
-        "name": "m_FileID",
-        "flags": 0
-      },
-      {
-        "level": 2,
-        "type": "SInt64",
-        "name": "m_PathID",
-        "flags": 0
-      },
-      {
-        "level": 1,
-        "type": "PPtr<$Button>",
-        "name": "MinusBtn",
-        "flags": 0
-      },
-      {
-        "level": 2,
-        "type": "int",
-        "name": "m_FileID",
-        "flags": 0
-      },
-      {
-        "level": 2,
-        "type": "SInt64",
-        "name": "m_PathID",
-        "flags": 0
-      },
-      {
-        "level": 1,
-        "type": "PPtr<$Slider>",
-        "name": "Slider",
-        "flags": 0
-      },
-      {
-        "level": 2,
-        "type": "int",
-        "name": "m_FileID",
-        "flags": 0
-      },
-      {
-        "level": 2,
-        "type": "SInt64",
-        "name": "m_PathID",
-        "flags": 0
-      },
-      {
-        "level": 1,
-        "type": "PPtr<$MultiLanguageText>",
-        "name": "CurrentCountText",
-        "flags": 0
-      },
-      {
-        "level": 2,
-        "type": "int",
-        "name": "m_FileID",
-        "flags": 0
-      },
-      {
-        "level": 2,
-        "type": "SInt64",
-        "name": "m_PathID",
-        "flags": 0
-      },
-      {
-        "level": 1,
-        "type": "PPtr<$LongTouch>",
-        "name": "AddLongTouch",
-        "flags": 0
-      },
-      {
-        "level": 2,
-        "type": "int",
-        "name": "m_FileID",
-        "flags": 0
-      },
-      {
-        "level": 2,
-        "type": "SInt64",
-        "name": "m_PathID",
-        "flags": 0
-      },
-      {
-        "level": 1,
-        "type": "PPtr<$LongTouch>",
-        "name": "MinusLongTouch",
-        "flags": 0
-      },
-      {
-        "level": 2,
-        "type": "int",
-        "name": "m_FileID",
-        "flags": 0
-      },
-      {
-        "level": 2,
-        "type": "SInt64",
-        "name": "m_PathID",
-        "flags": 0
-      }
-    ],
-    "added_fields": {
-      "mCountFormatKey": "ui_common_contrast_1",
-      "mZeroCountFormatKey": ""
-    },
-    "basis": "Current official field types/order, historical installed seven-field projection, and complete historical-byte consumption; no inferred values."
-  },
   "component_schemas": {
     "Framework.FirstPass.Runtime:MultiLanguageText": [
       {
@@ -4885,7 +4605,6 @@
     ]
   },
   "reused_current_runtime": {
-    "receipt": "assets/reference/dungeon-ui/current-purchase-source-manifest.json",
     "binding": {
       "path": "unity/Assets/Game/Runtime/Official/HomeCountControlsUI/SetCountSlider.cs",
       "pointer": {
@@ -4900,7 +4619,6 @@
   "outputs": [
     {
       "path": "unity/Assets/Official/Home/UI/CountControls/HomeCountSlider.prefab",
-      "previous_sha256": "55038ccd4cd8c4d7b16fc3586a04d134af11cca08ac925233ad1044494685613",
       "sha256": "a56a42280fbaf32eb1c3ad23d47f94ed8117ba6b9f1575070a6ed7b2fc101dc5",
       "meta_sha256": "eeeb57a4ce3343aea9b92964099ac4a35c3e5e4a93e134ec029f937b96670665",
       "staged": "output/validation/resource-refresh-c54fe41685a04c8dbc9866f54104bdc5/home-count-slider-candidate.prefab"
@@ -9790,13 +9508,11 @@
     "default_metadata_imports": [
       {
         "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureCatalog.cs.meta",
-        "previous_sha256": "d57308d76a07c8630a7fdc298d4e1458fff69c666e1edc9883b5bf6603e11e69",
         "sha256": "526655b8e6afe50ad03f2381de18d6b1aaa93b16bc1b8d0c46086c22cc0d66cd",
         "operation": "Same script/assembly GUID; Unity expanded authenticated minimal metadata with explicit default importer settings only."
       },
       {
         "path": "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureService.cs.meta",
-        "previous_sha256": "07a2fccdec42fa6d9995a25761fc095f09fc53238f87769a8665bca2e7dcba9b",
         "sha256": "39b2b785acc067995ee9bd98b06474c32dc578981e92b140a52437fb8ee4472f",
         "operation": "Same script/assembly GUID; Unity expanded authenticated minimal metadata with explicit default importer settings only."
       }

@@ -3,16 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/home-repair-native-source-manifest.json": "a4a463a156332c3b5a5c843556f6c75871d2cc447c0e4f5a13fa012f0483d41d",
-    "assets/reference/current-home-repair-images-source-manifest.json": "abc067726470d086554c094ad162779ca22b5c17a2c939cfce3788c9974480cb",
-    "assets/reference/current-existing-sprites-source-manifest.json": "646fcdb66f15f97e74c2efa35a384ba5856b055dd5672fd2674541646a8ee137",
-    "assets/reference/current-material-assets-source-manifest.json": "005ca6f2305d605084cc59cf360420690097c79580749f707c96a410b0e928b5",
-    "assets/reference/current-identical-native-assets-source-manifest.json": "1cae6f5752095651344a838a5c2f169521e5cdd0c668969df959c525f7f4ceeb",
-    "assets/reference/current-home-cart-windows-images-source-manifest.json": "3ff72d7bc47100f138c73dd687a1b372c069a8db4da4f16775f8651f7f38334e",
-    "assets/reference/current-existing-sdf-fonts-source-manifest.json": "6b6e1db1e1ecd6b08f6048856d7e93ab61615334aed2b9378f577f8775ca84cc",
-    "assets/reference/current-wwise-reference-assets-source-manifest.json": "f35e3d52dfd79ca14ff69c2cb09551f5be0027a19636c458117e677a493de7ec",
-    "assets/reference/current-native-animation-assets-source-manifest.json": "88a56983b85b09092a26c41ae9ea41448c4175baf75d0835240495dc91efebd5",
-    "assets/reference/current-existing-native-audio-source-manifest.json": "a1b61174a203041f4e1af540b6e5d65594abee1965511b1f4777a1950cdc7848",
     ".tools/source-packages/current/native-conversion/native-export-source-manifest.json": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9",
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
@@ -183,7 +173,6 @@
     {
       "path": "unity/Assets/Official/Home/UI/Repair/PlayerPropItemVariant.prefab",
       "sha256": "f03d6679d6891cf6d3a0155fe48e4110c68c1e74ebf922583b076d34cd159efa",
-      "previous_sha256": "0b74bbb37d3d3d336dc8253c8c865a1bdb9adc431d578221bfd2f77a0dcccd69",
       "meta_sha256": "f8eec456483c36224ec902d1cabdbfdca00253f257f625d750411f2049a9d5d9",
       "root_source": {
         "bundle": "defaultpackage_assets_prefabs_ui_public.bundle",
@@ -1589,7 +1578,6 @@
     {
       "path": "unity/Assets/Official/Home/UI/Repair/FurnitureRepairDialog.prefab",
       "sha256": "1ca2495dfa690c7815ce2923ca657ec47812bda3a49130c4417b3072a841d732",
-      "previous_sha256": "bcd6e827a9109c98c920f16ad2c835d05d56ab9f7312f19d0d768919697a02ae",
       "meta_sha256": "f8e0e74fcd64fca195e939a6174ef0776a9d2c3901fc09cbd18c363bd2455682",
       "root_source": {
         "bundle": "defaultpackage_assets_prefabs_ui_furniture.bundle",
@@ -3441,7 +3429,6 @@
     {
       "path": "unity/Assets/Official/Home/UI/Repair/FurnitureRepairedNotifyDialog.prefab",
       "sha256": "db1a2b31f85f6d09efe94379bc671932cb979e9fa823ac3cb79b08ea90aad02b",
-      "previous_sha256": "c22a9a47637b62f2e5d2bac48ea5978729a33747360039c940cca2debff01309",
       "meta_sha256": "08af353edd7e2a21f50290fa1c152cb2f1ff49d3606b93100e1612146df72a8f",
       "root_source": {
         "bundle": "defaultpackage_assets_prefabs_ui_commonnotify.bundle",
@@ -13481,18 +13468,10 @@
     "result_sha256": "11c11db30f4b3f6c758722ba3e27eea08145b7d212f6a157451e364b48475280",
     "inputs": {
       "unity/Assets/Game/Resources/Partners/OfficialPartnerFriendshipWindowAssetCatalog.asset": "7df9f636f73cb5be9e278e7acd26790abdfb2f529cca2c0019f143db51246737",
-      "unity/Assets/Official/World/Map/13/NativePipeline/UniversalRenderPipeline.asset": "4758dc004257cb79a5a7f7c81ff5e25949a9782355f0d49184eeed865bb4eb63",
-      "unity/Assets/Official/World/Map/13/NativePipeline/UniversalRenderPipeline.asset.meta": "51769c1cdf693bd3897d9afea99d7c20f8450cd64942b5e27a0d0a2e9b7c3dde",
-      "unity/Assets/Official/World/Map/13/NativePipeline/Simple2DRenderer.asset": "6473f802e20ef09f09b3526e3de623b22118823ff40ff0a2cddb9f43d8f6c975",
-      "unity/Assets/Official/World/Map/13/NativePipeline/Simple2DRenderer.asset.meta": "dcd1ddbe40ca1a92cc7b38b2245de833c6ad0b663b4073ab6d07dd7020d523dd",
       "unity/Assets/Game/Runtime/Official/World/NativeWater/Shaders/LightShape.shader": "6c78af9ce51c03df31e50ba378839fe9159fed1bca8c6f1db14a0b4c22e9f495",
       "unity/Assets/Game/Runtime/Official/World/NativeWater/Shaders/LightShape.shader.meta": "dbafc6e547df179c61bc7aeb09e05e587adaa39b9ee91319ee703b74bc675993",
       "unity/Assets/Official/World/Map/13/NativePipeline/Textures/16-FalloffLookupTexture.texture.asset": "ab094cdd0bb44f5c9d423cacad34801357e00dc200425161d2b46c653fe74c54",
       "unity/Assets/Official/World/Map/13/NativePipeline/Textures/16-FalloffLookupTexture.texture.asset.meta": "0036ee83c96227d2385510ef2518bafcc060c8221c026f9e7c2c1575dc7e1190",
-      "unity/Assets/Official/World/Map/13/NativePipeline/Renderer2D.asset": "6e8ba0f1ce2e4ed6d669f4b5b07430e2f71e6865f1965ea3d21f0d48e98bbc82",
-      "unity/Assets/Official/World/Map/13/NativePipeline/Renderer2D.asset.meta": "84416916a1feb3e699621856dad42e48a832e7f37c6d18d1153c301dfe7ddad4",
-      "unity/Assets/Official/World/Map/13/NativePipeline/PostProcessData.asset": "bc79b6a407e4db1ea26f9e75fc3873b0db511c99140d52e45ed457638a6254db",
-      "unity/Assets/Official/World/Map/13/NativePipeline/PostProcessData.asset.meta": "0e310f4a4baa305d5d8dc43d44bd4af2d027a6ee7ffe7861f8ebf80023724585",
       "unity/Assets/Official/World/Map/13/NativePipeline/Textures/44-LDR_LLL1_22.texture.asset": "6f384d9e937a5d353d7c2f5a86d68b10c89f66dca910aa64000f282c865509db",
       "unity/Assets/Official/World/Map/13/NativePipeline/Textures/44-LDR_LLL1_22.texture.asset.meta": "d2b95f7867b8876a077cc66c1cb00b8976c0fb95de9dca4c2231f80dfc7a0c76",
       "unity/Assets/Official/World/Map/13/NativePipeline/Textures/9-LDR_LLL1_25.texture.asset": "17368ea892f9435b5577b664c5b76111b161c414cb59b4cf146684d6d17230e4",

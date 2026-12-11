@@ -3,11 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/dungeon-ui/884_156692/source-manifest.json": "1e6b469f4f5323969bc577a5e6b176c0dbf7a76d0af08d486da1ce81f1994a6f",
-    "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/GenJyuuGothic-P-Medium SDF.asset.meta": "424e2771627f32d92de5a8afe25363adc323a8891afe588e9ed1494c75184a80",
-    "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/GenJyuuGothic-P-Medium SDF Material.mat.meta": "abca08b635ba5ac8537b1363838a5435b6bfb0f7a3335a319f8449e95efd3b0c",
-    "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/GenJyuuGothic-P-Medium SDF Material.mat": "3e31aefb16bd52b4ae241a36b80e531cfcbe6bd04894f7fbd8f8e8eb146e4c8b",
-    "unity/Assets/Official/World/Map/13/NativeText/FZY4K-Dynamic.asset": "b08ebb6fea17df55cf37449eb453dcba4265325acb4f72c291e2ae98b2c15e48",
     ".tools/source-packages/current/native-conversion/all-assets/windows-textures/source-manifest.json": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52",
     ".tools/source-packages/current/native-conversion/all-assets/inventory.json": "8d7a318d6069f9dc307f8a13322acca8dbb6ac88fdbc3bf4ad72b07863b464b9",
     ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/69/696dd8affc814418df4cf67a048c851740851de397a194ed8d47aa9ea66f2480.asset": "224d16ba3fe1e87773acc90d75bb731ad0557fa1b63a3e0154dd3e54ec98cc42",
@@ -97,8 +92,6 @@
   },
   "outputs": [
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/GenJyuuGothic-P-Medium SDF.asset",
-      "previous_sha256": "06ba2c4ddc00eeabd9127a069919689c28c77f6d34697d334a63ab9d1c44b1fd",
       "sha256": "ceef26402a005355189d37863650acc3fea576252285b8a7343183e91c9cf9b5",
       "meta_sha256": "424e2771627f32d92de5a8afe25363adc323a8891afe588e9ed1494c75184a80",
       "source": {
@@ -115,7 +108,6 @@
       "adaptation": "Complete current native fields match; bind the existing common TMP_FontAsset script and retain the atlas GUID with native Texture2D PPtr type"
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/GenJyuuGothic-P-Medium SDF Atlas.texture.asset",
       "sha256": "224d16ba3fe1e87773acc90d75bb731ad0557fa1b63a3e0154dd3e54ec98cc42",
       "meta_sha256": "4e10c4950c34f84792ba39dd32261e5f68332934964aabdce34a42a7062cecea",
       "source": {
@@ -136,10 +128,7 @@
         "bytes": 939,
         "sha256": "224d16ba3fe1e87773acc90d75bb731ad0557fa1b63a3e0154dd3e54ec98cc42"
       },
-      "dependency_for": [
-        "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/GenJyuuGothic-P-Medium SDF.asset",
-        "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/GenJyuuGothic-P-Medium SDF Material.mat"
-      ],
+      "dependency_for": [],
       "format": "Actual official 0x0 readable Alpha8 dynamic atlas; existing missing-PNG GUID recovered"
     }
   ],

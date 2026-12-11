@@ -3,7 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/partner-detail-actor-native-source-manifest.json": "b7a3692284d4af192fb464be7820ac8e36d9d360cbbd9542386e7a5e60951f41",
     ".tools/skeltojson-1.0.1/skeltojson-1.0.1-py3-none-any.whl": "e6a0c0c5a38c811c7b23074fb22381615edbbc0be42db2cd12468764228e8897",
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     "unity/Assets/Official/Partners/UI/DetailActors/ActorData/e213859aac02cf67.asset": "aedadc9aecc80c281f8d3c11ac45fe7535cd8b7c9bb18b33186b17484cc54dea",
@@ -117,11 +116,9 @@
   "outputs": [
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/1aab00a24f0da36c.bytes",
-      "previous_sha256": "25b92d64086a3fce25f50667962b8e7e6b2dae2839b36783c84b3f322f6991eb",
       "sha256": "25b92d64086a3fce25f50667962b8e7e6b2dae2839b36783c84b3f322f6991eb",
       "meta_sha256": "faefd8004f73741ad6cfa088775aedadf4bd22456e316a71202c7cec0cb6d62a",
       "npc_id": 10709,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-cb26097ff0594087940e80b03b5fb7fe:-6558127613003031503",
         "fields": {
@@ -19372,25 +19369,6 @@
           ]
         },
         "inputs": [],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "atlas": {
@@ -19424,54 +19402,6 @@
         },
         "text_identity": "cab-cb26097ff0594087940e80b03b5fb7fe:5710720441510292489",
         "payload_sha256": "dce173642810d175b6e30a23ef4830d9e7ac148d9a41784777febb02020d81de"
-      },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/63",
-        "actor": {
-          "npcId": 10709,
-          "source": "cab-cb26097ff0594087940e80b03b5fb7fe:-6558127613003031503",
-          "scale": 0.009999999776482582,
-          "textureLoader": {
-            "path": "Assets/AppearanceAssets/Npc/npc_10709/npc_10709_TextureLoader_High.asset",
-            "fields": "10709-model/texture-loader.json"
-          },
-          "npcIds": [
-            10709
-          ],
-          "splitSource": "cab-ab3d3c909fcb15167d8f81dcdf082f92:8859905527773330599",
-          "metadata": "10709-model/metadata.json",
-          "skeleton": "10709-model/skeleton.json",
-          "binary": "10709-model/original.skel.bytes",
-          "atlas": "10709-model/original.atlas.txt",
-          "regions": "10709-model/regions.json",
-          "materials": "10709-model/materials.json",
-          "package": "10709-model/native.bytes",
-          "counts": {
-            "bones": 65,
-            "slots": 70,
-            "skins": 1,
-            "animations": 11,
-            "ik": 2,
-            "transform": 0,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "block_01",
-            "die_01",
-            "hit_01",
-            "hit_02",
-            "hit_02_weiyi",
-            "idle_01",
-            "run_01",
-            "skill_01",
-            "skill_02",
-            "skill_03",
-            "stun_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~11aab00a24f0da36c.bytes"
       },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/1aab00a24f0da36c.asset",

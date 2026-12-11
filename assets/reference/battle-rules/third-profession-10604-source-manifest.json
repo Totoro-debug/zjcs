@@ -127,7 +127,6 @@
         "bundle_size": 7692508,
         "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
       },
-      "legacy_prefix": false,
       "payload_sha256": "25f312e44b137a238485d9d44dd601db58a5429f38d3cb7f671ad2e0a979e928",
       "entities": {
         "12150": {
@@ -402,7 +401,6 @@
         "bundle_size": 7692508,
         "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
       },
-      "legacy_prefix": false,
       "payload_sha256": "e10ffac34d5044145c6efd0079d4f0d6e8d0748dfc40d277d7208d8afa5c952a",
       "entities": {
         "24389": {
@@ -483,7 +481,6 @@
         "bundle_size": 7692508,
         "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
       },
-      "legacy_prefix": false,
       "payload_sha256": "fa9bd2d6241e9daf3bc2ff1e732e8515868740901b343010e3ae5d2e72aefac6",
       "entities": {
         "25113": {
@@ -1201,10 +1198,6 @@
     "count": 0,
     "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
   },
-  "reused_native_conversion": {
-    "path": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
-    "sha256": "cdd9985436816a9e37c4c6d6788d4f95b974b016533ce9cbcfa125c61d9de069"
-  },
   "formatters": [
     {
       "path": ".tools/source-packages/current/official-code/common-source/Common/ActionComponent.cs",
@@ -1517,16 +1510,7 @@
     "path": "scripts/prepare_third_profession_skill_sources.py",
     "sha256": "cecf4fe72a893bb92bfa611a24957c1ee33708251d61b52dcdbf1f6d2faa242d"
   },
-  "current_native_conversions": [
-    {
-      "path": "assets/reference/battle-animation/quick-casting-current-skill-graphs-source-manifest.json",
-      "sha256": "810bf0cc8554ef1c19ac6d9d1165bdc8266c97446573ef7bac79f84353e2b460"
-    },
-    {
-      "path": "assets/reference/battle-animation/quick-casting-current-status-graphs-source-manifest.json",
-      "sha256": "98ad793e4acb3171d69eda267d74d53b654fefb86aa36aac7ca097ecdccdea21"
-    }
-  ],
+  "current_native_conversions": [],
   "current_rule_packs": [
     {
       "payload": {
@@ -1544,10 +1528,6 @@
     "payload": {
       "path": "unity/Assets/Game/Resources/Combat/SkillRules/10604-passive.json",
       "sha256": "4af9ffdd056abb7393c4fc00d4cec361a66cb5b7b8be4d0f2215359a6ab2950b"
-    },
-    "receipt": {
-      "path": "assets/reference/battle-rules/passive-property-10604-source-manifest.json",
-      "sha256": "7582d024535e3a63cef9fa63815bdad1db1d66f9477a2dd41879194024f4c59b"
     },
     "manifest": "911_156995"
   }

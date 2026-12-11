@@ -54,32 +54,8 @@
       "sha256": "ee51ee6e91d10e947e6c13c6be27978d6aa2cce27ae91e75f47eece8622322b0"
     },
     {
-      "path": "assets/reference/battle-hud/materials-source-manifest.json",
-      "sha256": "36f199c7ade16ef5b8be1ae8c17ff4fa647b2b11eeb644f8fd925e17464d454c"
-    },
-    {
       "path": "unity/Assets/Official/Combat/Timeline/Resources/Combat/battle-timeline.json",
       "sha256": "49483c87105dfd3d25f2998b4bf4c4734eb9aeb00bb81d3e0e4c8708a380a744"
-    },
-    {
-      "path": "assets/reference/battle-hud/timeline-source-manifest.json",
-      "sha256": "390a127bfe936aaa51e3f4452f2a56d1d8d4c2801be0e9e8776aa9fee5c615d5"
-    },
-    {
-      "path": "assets/reference/current-png-bindings-source-manifest.json",
-      "sha256": "9f09431eb938f8615eec5c9a4d9c1aa3c4cc3659c29aef79f1c1df5d53f7f897"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/14/UI/HandIn/handin-ui.json",
-      "sha256": "1e7e9a366583da39ec672ac2cb177b67394e263faf0c286279304e5245c941e0"
-    },
-    {
-      "path": "assets/reference/official-map/map14-handin-ui-source-manifest.json",
-      "sha256": "bb4664d9d59f21955744f131628d0ef3317a657ba9dda86c31f14e674e221074"
-    },
-    {
-      "path": "assets/reference/official-map/map12-building-preview-source-manifest.json",
-      "sha256": "8c52a12b4e85fee7e9a9627957dfcff2646c3b2cae5e9c69ef7cf1813e79507f"
     },
     {
       "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
@@ -112,7 +88,6 @@
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/HudCapsuleBorderFlow.shader",
       "type": "Shader",
-      "previous_sha256": "7208d735b759752eb426cb712db1d418fbc78fd9db116e0a5c964fb9cdb89cd4",
       "sha256": "3b1e383c02c3474f4c45e2caf3a8c74fc963b81ae85c13a9e1b4b0f1ed7ed4d7",
       "meta_sha256": "c3feb5b25b035d5969d064daa946d84185006d2ddad7cf41ef5791b872c54a23",
       "source": {
@@ -130,11 +105,6 @@
       "name": "UI/CapsuleBorderFlow",
       "native_name": "Zjcs/Combat/HudCapsuleBorderFlow",
       "native_fallback": "",
-      "historical_receipt": "assets/reference/battle-hud/materials-source-manifest.json",
-      "historical_record_keys": [
-        "outputs",
-        "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/HudCapsuleBorderFlow.shader"
-      ],
       "identity_binding": "Catalog native shader",
       "catalog_binding": {
         "path": "unity/Assets/Official/Combat/HudMaterials/Resources/Combat/battle-hud-materials.json",
@@ -155,7 +125,6 @@
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/HudEffectSequeue.shader",
       "type": "Shader",
-      "previous_sha256": "89806f20775514fd4e0e1af56744280b2d5ffda54a60dccd698e2f6357e6ac0f",
       "sha256": "302e499ef97270ecceb134b42da4a55101d3704f3ceb46edd9f6575c8d7059f8",
       "meta_sha256": "d2678a6cf27a8ead633e76565798fd24c5eccdd542c2f9266d75a9343fce17b8",
       "source": {
@@ -173,11 +142,6 @@
       "name": "UI/EffectSequeue",
       "native_name": "Zjcs/Combat/HudEffectSequeue",
       "native_fallback": "",
-      "historical_receipt": "assets/reference/battle-hud/materials-source-manifest.json",
-      "historical_record_keys": [
-        "outputs",
-        "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/HudEffectSequeue.shader"
-      ],
       "identity_binding": "Catalog native shader",
       "catalog_binding": {
         "path": "unity/Assets/Official/Combat/HudMaterials/Resources/Combat/battle-hud-materials.json",
@@ -198,7 +162,6 @@
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/TimelineSpriteZWrite.shader",
       "type": "Shader",
-      "previous_sha256": "907e105a0e53018a519308e51930a1f45843e58688452d9e38c1d58c9524faf7",
       "sha256": "6b5823a941526caf05ab24da5150ce6ef48f43ee31cb0bbfb0386477b59e1bf9",
       "meta_sha256": "6d9a0b69b88ae0d1740d4557a0616011ff282a44e13f41eba49995197985a613",
       "source": {
@@ -216,11 +179,6 @@
       "name": "Sprites/DefaultZWrite",
       "native_name": "Zjcs/Combat/TimelineSpriteZWrite",
       "native_fallback": "",
-      "historical_receipt": "assets/reference/battle-hud/timeline-source-manifest.json",
-      "historical_record_keys": [
-        "shader_conversions",
-        3
-      ],
       "identity_binding": "Catalog native shader",
       "catalog_binding": {
         "path": "unity/Assets/Official/Combat/Timeline/Resources/Combat/battle-timeline.json",
@@ -241,7 +199,6 @@
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/TimelineEffectDistort.shader",
       "type": "Shader",
-      "previous_sha256": "50942af2c7b84c893e26469eac22afe75ee139aa90a90bd21365e22182f3ea29",
       "sha256": "b7ac3f6510b36b7469deac2cd873b04334a310e49f5d5f443bdd8792a2a34482",
       "meta_sha256": "74e44475adcb1b673267d6fbf67ab46050e234cab28befb4a4a13eaeda53c101",
       "source": {
@@ -259,11 +216,6 @@
       "name": "UI/EffectDistort",
       "native_name": "Zjcs/Combat/TimelineEffectDistort",
       "native_fallback": "",
-      "historical_receipt": "assets/reference/battle-hud/timeline-source-manifest.json",
-      "historical_record_keys": [
-        "shader_conversions",
-        0
-      ],
       "identity_binding": "Catalog native shader",
       "catalog_binding": {
         "path": "unity/Assets/Official/Combat/Timeline/Resources/Combat/battle-timeline.json",
@@ -284,7 +236,6 @@
     {
       "path": "unity/Assets/Game/Runtime/Official/UI/Map14HandInGray.shader",
       "type": "Shader",
-      "previous_sha256": "cd39cca51e2a9bf9b4aae9f8fb2f0f50658389a9bfbf353d8078f74ce021cd9f",
       "sha256": "d845d16ecd70a8ed0e47a6452764961b666b4a318cc88704fc75c4318fef9974",
       "meta_sha256": "39abb4481a62e4ac7d8b2508216f07263b0f3242374450b71b0a23725378fdfd",
       "source": {
@@ -302,21 +253,7 @@
       "name": "UI/Gray",
       "native_name": "Zjcs/Official/UI/Gray",
       "native_fallback": "",
-      "historical_receipt": "assets/reference/official-map/map14-handin-ui-source-manifest.json",
-      "historical_record_keys": [
-        "outputs",
-        36
-      ],
       "identity_binding": "Catalog native shader",
-      "catalog_binding": {
-        "path": "unity/Assets/Official/World/Map/14/UI/HandIn/handin-ui.json",
-        "sha256": "1e7e9a366583da39ec672ac2cb177b67394e263faf0c286279304e5245c941e0",
-        "record_keys": [
-          "grayMaterial"
-        ],
-        "kind": "gray",
-        "transition_receipt": "assets/reference/current-png-bindings-source-manifest.json"
-      },
       "converted_path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Assets/Shaders/5cf2bb66e56fafa578519b5eebbb7e21171a90687ab4fbb30eea34acf08b11d9.shader",
       "converted_sha256": "858c973b88409f42321b0ebd6fdcc160eb10e9733205bfc84edce35b95ed84f9",
       "pass_count": 1,
@@ -327,7 +264,6 @@
     {
       "path": "unity/Assets/Game/Runtime/Offline/World/Map12/BuildingPreview.shader",
       "type": "Shader",
-      "previous_sha256": "148902e6d83e75d60a598eb1ee49f31c59f9a5ac2dcd894638341f7f5a8d4c84",
       "sha256": "578698b10ffecb31a5216dda3b5ce5bb87436bec478b3dc6e70b00d71e3a559f",
       "meta_sha256": "40617b3e0cf417bd69af1e90a8e123fe2b296f42665c75c15d9da092afa5c7bc",
       "source": {
@@ -345,11 +281,6 @@
       "name": "Spine/SkeletonGraphic",
       "native_name": "Zjcs/Official/World/Map12/BuildingPreview",
       "native_fallback": "Off",
-      "historical_receipt": "assets/reference/official-map/map12-building-preview-source-manifest.json",
-      "historical_record_keys": [
-        "inputs",
-        6
-      ],
       "identity_binding": "Explicit native source/output record",
       "catalog_binding": {},
       "converted_path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Assets/Shaders/5dfd400a7875c92f11c94054b85b919f509d80f243d3a79a7f90b5a0c38d78aa.shader",
@@ -362,7 +293,6 @@
     {
       "path": "unity/Assets/Official/Combat/HudMaterials/Resources/Combat/battle-hud-materials.json",
       "type": "TextAsset",
-      "previous_sha256": "ee51ee6e91d10e947e6c13c6be27978d6aa2cce27ae91e75f47eece8622322b0",
       "sha256": "8aec38d5b77ada804cd9b78761bbcba786f87c2ac04074f1ef4101511a28c7d6",
       "meta_sha256": "a9fff69c7be688409625fb8d274495431774550c8fd3da3af72ef21c94d0b944",
       "operation": "Update only the existing shader content-hash fields; retain catalog structure, legacy loading identities and unrelated module provenance",
@@ -371,78 +301,36 @@
           "sha256": "662fbae8b0df7834a112ea63ceeadd05907771bc5f604f75a3d9373676df23d5"
         }
       ]
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/14/UI/HandIn/handin-ui.json",
-      "type": "TextAsset",
-      "previous_sha256": "1e7e9a366583da39ec672ac2cb177b67394e263faf0c286279304e5245c941e0",
-      "sha256": "8929b9e4645072d24b8d679e373dfbc19683f0ef597f5399c4b95c723f42aeb0",
-      "meta_sha256": "c1ca1d40237d487f4623608f613e058d106cbf77e36829032f78e5a32ab59dd5",
-      "operation": "Update only the existing shader content-hash fields; retain catalog structure, legacy loading identities and unrelated module provenance",
-      "intermediate_outputs": [
-        {
-          "sha256": "f47938e7834f25f37fedc94b6dfa535a5d5bffbf9bd86f4fc151ae9ebf453051"
-        }
-      ]
-    },
-    {
-      "path": "unity/Assets/Game/Resources/Map14/UI/HandIn/catalog.json",
-      "type": "TextAsset",
-      "previous_sha256": "1e7e9a366583da39ec672ac2cb177b67394e263faf0c286279304e5245c941e0",
-      "sha256": "8929b9e4645072d24b8d679e373dfbc19683f0ef597f5399c4b95c723f42aeb0",
-      "meta_sha256": "e74980f3b98ff9e7df5f3accc4066873507c540c5edfaf68fc18955cce81de03",
-      "operation": "Update only the existing shader content-hash fields; retain catalog structure, legacy loading identities and unrelated module provenance",
-      "intermediate_outputs": [
-        {
-          "sha256": "f47938e7834f25f37fedc94b6dfa535a5d5bffbf9bd86f4fc151ae9ebf453051"
-        }
-      ]
     }
   ],
   "pending": [
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/TimelineParticleMainTex.shader",
-      "owners": [
-        "assets/reference/battle-hud/timeline-particles-source-manifest.json",
-        "assets/reference/battle-hud/timeline-source-manifest.json"
-      ],
+      "owners": [],
       "reason": "Recover original shader mapping",
       "matches": 0
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/TimelineSprite.shader",
-      "owners": [
-        "assets/reference/battle-hud/timeline-source-manifest.json"
-      ],
+      "owners": [],
       "reason": "Recover original shader mapping",
       "matches": 0
     },
     {
       "path": "unity/Assets/Official/Dungeons/Shaders/UIEffect/UIEffectDistort.shader",
-      "owners": [
-        "assets/reference/dungeon-ui/884_156692/prefab-binding-source-manifest.json",
-        "assets/reference/dungeon-ui/prefab-binding-source-manifest.json"
-      ],
+      "owners": [],
       "reason": "Recover original shader mapping",
       "matches": 0
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/World/NativeWater/Shaders/Pipeline/OriginalBokehDepthOfField.shader",
-      "owners": [
-        "assets/reference/official-map/map12-shared-environment-source-manifest.json",
-        "assets/reference/official-map/map14-shared-environment-source-manifest.json",
-        "assets/reference/official-map/map13-native-pipeline-source-manifest.json"
-      ],
+      "owners": [],
       "reason": "Recover original shader mapping",
       "matches": 0
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/World/NativeWater/Shaders/Pipeline/OriginalFinalPost.shader",
-      "owners": [
-        "assets/reference/official-map/map12-shared-environment-source-manifest.json",
-        "assets/reference/official-map/map14-shared-environment-source-manifest.json",
-        "assets/reference/official-map/map13-native-pipeline-source-manifest.json"
-      ],
+      "owners": [],
       "reason": "Recover original shader mapping",
       "matches": 0
     }
@@ -456,7 +344,6 @@
     "working_before_sha256": "f129f80decc424d306b2bbf5f8df956357aeae64cb4f84134c1c0f3f093b129d",
     "working_after_sha256": "f129f80decc424d306b2bbf5f8df956357aeae64cb4f84134c1c0f3f093b129d"
   },
-  "destination": "assets/reference/current-ui-shader-catalogs-source-manifest.json",
   "operation": "Refresh only selected existing shader files from the complete current Windows conversion. Preserve program container formats, load names, fallback declarations, paths and metadata GUIDs; update exact build program domains. Same-format direct replacement requires no runtime validation. Unresolved priority hints are outside the completed output scope.",
   "catalog_updates": [
     {
@@ -467,7 +354,6 @@
       ],
       "field": "sha256",
       "shader": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/HudCapsuleBorderFlow.shader",
-      "previous_sha256": "7208d735b759752eb426cb712db1d418fbc78fd9db116e0a5c964fb9cdb89cd4",
       "sha256": "3b1e383c02c3474f4c45e2caf3a8c74fc963b81ae85c13a9e1b4b0f1ed7ed4d7"
     },
     {
@@ -478,18 +364,7 @@
       ],
       "field": "sha256",
       "shader": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/HudEffectSequeue.shader",
-      "previous_sha256": "89806f20775514fd4e0e1af56744280b2d5ffda54a60dccd698e2f6357e6ac0f",
       "sha256": "302e499ef97270ecceb134b42da4a55101d3704f3ceb46edd9f6575c8d7059f8"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/14/UI/HandIn/handin-ui.json",
-      "record_keys": [
-        "grayMaterial"
-      ],
-      "field": "shaderSha256",
-      "shader": "unity/Assets/Game/Runtime/Official/UI/Map14HandInGray.shader",
-      "previous_sha256": "cd39cca51e2a9bf9b4aae9f8fb2f0f50658389a9bfbf353d8078f74ce021cd9f",
-      "sha256": "d845d16ecd70a8ed0e47a6452764961b666b4a318cc88704fc75c4318fef9974"
     }
   ],
   "catalog_serialization": {
@@ -497,7 +372,6 @@
       "path": "scripts/synchronize_current_shader_catalogs.py",
       "sha256": "e8914b717c069a52b9a081abc89024809ccf9b5fce5474f29eef271ddfd385d5"
     },
-    "previous_receipt_sha256": "10357373407ac3e47fb31d59bcd4777761bec5fe1d790c74bda05a85283e6380",
     "baseline_ref": "43675cf11d272e6055cba69176ae3295664d73aa",
     "operation": "Preserve the exact original JSON formatting and replace only the selected shader hash strings; parsed catalog content equals the installed shader update"
   }

@@ -1,57 +1,5 @@
 {
-  "official_code": [
-    {
-      "manifest": "854_156383",
-      "files": [
-        {
-          "path": ".tools/source-packages/current/884_156692/official-code/client-source/CharacterDamageUIManager.cs",
-          "sha256": "f7a12d43771a2436519444a053964fb2b2879c572e0555a08f2e7db545f59910"
-        },
-        {
-          "path": ".tools/source-packages/current/884_156692/official-code/client-source/CharacterDamageUI.cs",
-          "sha256": "d328a4a655e12de7b030bd69fff92008d8221699424cb4af4f68348232e7850c"
-        },
-        {
-          "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/DamageResultParameter.cs",
-          "sha256": "23830ee94f74e3dc573ab2d70e6ed91f7ce3c6773b613ea6ff1e692bb29f7671"
-        },
-        {
-          "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/FightDamageComponentImplement.cs",
-          "sha256": "19ccdea699e765707483dbe8ba57a42c7018a364a4f7f631b7885d9706df3b8c"
-        }
-      ]
-    },
-    {
-      "manifest": "871_156598",
-      "files": [
-        {
-          "path": ".tools/source-packages/current/871_156598/official-code/client-source/CharacterDamageUIManager.cs",
-          "sha256": "f7a12d43771a2436519444a053964fb2b2879c572e0555a08f2e7db545f59910"
-        },
-        {
-          "path": ".tools/source-packages/current/871_156598/official-code/client-source/CharacterDamageUI.cs",
-          "sha256": "d328a4a655e12de7b030bd69fff92008d8221699424cb4af4f68348232e7850c"
-        },
-        {
-          "path": ".tools/source-packages/current/871_156598/official-code/common-source/Common/DamageResultParameter.cs",
-          "sha256": "23830ee94f74e3dc573ab2d70e6ed91f7ce3c6773b613ea6ff1e692bb29f7671"
-        },
-        {
-          "path": ".tools/source-packages/current/871_156598/official-code/common-source/Common/FightDamageComponentImplement.cs",
-          "sha256": "19ccdea699e765707483dbe8ba57a42c7018a364a4f7f631b7885d9706df3b8c"
-        }
-      ]
-    }
-  ],
-  "original_prefabs": {
-    "manifest": "854_156383",
-    "source_path": "assets/reference/battle-hud/source-manifest.json",
-    "source_sha256": "01962eb1dbfbebe32f4b161fdb57775827de9de6c3aa151b220052b79f42b485",
-    "runtime_path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/world-damage.json",
-    "runtime_sha256": "3437f79ab4c834c86d25ca7be77be4f2abb9581c42a8c5419769dfb179f0e191",
-    "world_source_path": "assets/reference/battle-hud/world-damage-source-manifest.json",
-    "world_source_sha256": "b55df339a64d124e5474a45cedb1ad12b65da041a30b2f18218547344221eda5"
-  },
+  "official_code": [],
   "generator_sha256": "97c9bdde526ef0c474194bd4ff40aaa914f4716ae0c261c800e88e5abf52bc56",
   "runtime": [
     {
@@ -96,6 +44,5 @@
     }
   ],
   "operation": "Preserve the original DamageResultParameter.DamageValue separately from RealDamageValue. CharacterDamageUIManager displays DamageValue minus ShieldValue, including full shield absorption, overkill and overhealing; actual HP changes remain the basis of local statistics and magic-mark contribution. Reuse the original number prefabs and animation/format/color paths.",
-  "legacy_checkpoints": "Absent HasDamageValue retains the previously saved actual HP change and available shield amount. Historical overkill/overheal cannot be reconstructed and is not fabricated.",
   "remaining": "Status-specific display distinctions and complete per-event timing remain incomplete. See damage-visibility-source-manifest.json for restored zero/hide filters and element-feedback-source-manifest.json for element labels and animations."
 }

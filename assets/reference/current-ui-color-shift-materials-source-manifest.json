@@ -5,12 +5,8 @@
   "inputs": {
     ".tools/source-packages/current/native-conversion/all-assets/windows-textures/source-manifest.json": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52",
     ".tools/source-packages/current/native-conversion/all-assets/inventory.json": "8d7a318d6069f9dc307f8a13322acca8dbb6ac88fdbc3bf4ad72b07863b464b9",
-    "assets/reference/official-map/map12-ui-native-source-manifest.json": "a65f49d24d67cc3c7c6953dcdad15f37bff1e69e12ff2cf2421c90b5e8168df6",
     "unity/Assets/Game/Shaders/OfficialUIColorShift.shader": "a11d1ae37b4f132bc7d6785b6941a9282040579348642a8e5203a66b53f3d294",
     "unity/Assets/Game/Shaders/OfficialUIColorShift.shader.meta": "3c4f9ee3c7542d18df1f0a90bf7cb1281de80aa90cb3bb6ccba37018ff2ed97c",
-    "assets/reference/current-ui-color-shift-shader-source-manifest.json": "ee96cbfcc1e9501c07a950e5dc9b32d8b775ff034da475f8056096ddc0a8da00",
-    "assets/reference/official-map/map13-ui-binding-source-manifest.json": "6fb17ee6b4543248938c0b8a26853ab3ede19c32c5a44173cb000189620fdbb3",
-    "assets/reference/official-map/map14-ui-binding-source-manifest.json": "019b2c471618b15a5c2e9158e46edff1857e1b3451e96c52704628aae14ca42e",
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     "scripts/refresh_current_material_property_maps.py": "c8f65ce15f3fb96b736674a66131e1867d384f9c1688e081f0f91cd320c9107d",
     "scripts/bind_current_material_fields.py": "38c9f292c20ded14a66a6c6b2212b4fe42957abe98e609b6ba4b693078d99ca0",
@@ -22,16 +18,8 @@
   "outputs": [
     {
       "path": "unity/Assets/Game/Resources/Map12/UI/UI-ColorShift.mat",
-      "previous_sha256": "f8bd21cb2251b8d101c850415cafc32ea1a35e8efd7d45862100469f4844a571",
       "sha256": "a275bca801cee1db867cbc6de538c769b13fdd7ec25b42bd845db5ae0c0276c5",
       "meta_sha256": "1a9f5cef39b208ab8e46da506dfd8ff5e37cb50acce12b487743b94031e34245",
-      "historical": [
-        {
-          "receipt": "assets/reference/official-map/map12-ui-native-source-manifest.json",
-          "pointer": "/outputs/324/sha256",
-          "sha256": "f8bd21cb2251b8d101c850415cafc32ea1a35e8efd7d45862100469f4844a571"
-        }
-      ],
       "history_transition": null,
       "sources": [
         {
@@ -66,7 +54,6 @@
                 "bundle_size": 2934299,
                 "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
               },
-              "receipt": "assets/reference/current-ui-color-shift-shader-source-manifest.json",
               "record_pointer": "/outputs/0",
               "retained_texture": false,
               "class_id": 48
@@ -108,16 +95,8 @@
     },
     {
       "path": "unity/Assets/Game/Resources/Map13/UI/UI-ColorShift.mat",
-      "previous_sha256": "f8bd21cb2251b8d101c850415cafc32ea1a35e8efd7d45862100469f4844a571",
       "sha256": "a275bca801cee1db867cbc6de538c769b13fdd7ec25b42bd845db5ae0c0276c5",
       "meta_sha256": "b8f0ddad32617df38b368907a48e983aa2150bae1a4ce56ccac31c6d101a848e",
-      "historical": [
-        {
-          "receipt": "assets/reference/official-map/map13-ui-binding-source-manifest.json",
-          "pointer": "/outputs/162/sha256",
-          "sha256": "f8bd21cb2251b8d101c850415cafc32ea1a35e8efd7d45862100469f4844a571"
-        }
-      ],
       "history_transition": null,
       "sources": [
         {
@@ -152,7 +131,6 @@
                 "bundle_size": 2934299,
                 "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
               },
-              "receipt": "assets/reference/current-ui-color-shift-shader-source-manifest.json",
               "record_pointer": "/outputs/0",
               "retained_texture": false,
               "class_id": 48
@@ -194,16 +172,8 @@
     },
     {
       "path": "unity/Assets/Game/Resources/Map14/UI/UI-ColorShift.mat",
-      "previous_sha256": "f8bd21cb2251b8d101c850415cafc32ea1a35e8efd7d45862100469f4844a571",
       "sha256": "a275bca801cee1db867cbc6de538c769b13fdd7ec25b42bd845db5ae0c0276c5",
       "meta_sha256": "2061b1390f07c2e0e5eeb52f3c37f4dffe26ae7220c1eae93d64d84035fddca3",
-      "historical": [
-        {
-          "receipt": "assets/reference/official-map/map14-ui-binding-source-manifest.json",
-          "pointer": "/outputs/164/sha256",
-          "sha256": "f8bd21cb2251b8d101c850415cafc32ea1a35e8efd7d45862100469f4844a571"
-        }
-      ],
       "history_transition": null,
       "sources": [
         {
@@ -238,7 +208,6 @@
                 "bundle_size": 2934299,
                 "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
               },
-              "receipt": "assets/reference/current-ui-color-shift-shader-source-manifest.json",
               "record_pointer": "/outputs/0",
               "retained_texture": false,
               "class_id": 48

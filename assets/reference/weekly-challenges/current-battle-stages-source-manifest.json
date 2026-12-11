@@ -241,11 +241,6 @@
       "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
       "manifest": "911_156995",
       "payload_sha256": "7feb368aceddeefc1fefd647344a627ab00eaaa21ceb453810d945c0f5a7fc7a"
-    },
-    {
-      "path": "unity/Assets/Official/Combat/skill-rules.json",
-      "sha256": "560f556ee615125f17c7ced02f0197442d2b5c5f3dfbcf6c2d398f84e0dbfac8",
-      "usage": "Verify original active skill entities against the migrated combat catalog"
     }
   ],
   "manifest": "911_156995",
@@ -254,22 +249,16 @@
     "path": "unity/Assets/Game/Resources/WeeklyChallenges/battle-stages.json",
     "sha256": "c5922de6f0857ef7925caed07a2ceeafa76d3e59bc1fb424823ef18c826237e5",
     "size": 4012971,
-    "previous_sha256": "492ab605cd6d10a81245dc9a8bb591d458450e0a45b53345489ba123e3d0006c",
     "meta_sha256": "3a7e2a96d47ee755fba8f7ee69dcc9409c5bb0cafe4f70a45d3f37e705dc4517"
   },
   "propertyTypeSourceSha256": "265a81dbeab87b90e3a1c1423884610ed43ea9b535e488e20de0e0c41f9831b0",
   "tableProofSha256": "2d39087a3abdd2c6314781215da5d6164debcad90ab10a1f32572cf293381da0",
-  "historical_receipt": {
-    "path": "assets/reference/weekly-challenges/battle-stages-source-manifest.json",
-    "sha256": "8661d0951d87e56266b2330d8b905b8b7719c308d61e9fe6236eab4aeb4d0b8b"
-  },
   "binding_tool": {
     "path": "scripts/bind_current_weekly_battle_data.py",
     "sha256": "55babad2951d6b986f303e319e93c9dc3ccc81a04060bf095216a4941899bd48"
   },
   "loader": {
     "path": "unity/Assets/Game/Runtime/Presentation/World/OfflineWeeklyChallengeBattleCatalog.cs",
-    "previous_sha256": "c692dfc0b89191acb9d8311e53638408c85033fcb7dbe443c9510c79036d7f06",
     "sha256": "1145312c638a0e03dc41b74e290c1ad2d8f66f7aebdb07cec60a34e31a6b5d80"
   }
 }

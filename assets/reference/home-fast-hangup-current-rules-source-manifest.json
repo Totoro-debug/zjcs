@@ -3,9 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/home-fast-hangup-native-source-manifest.json": "f692921f85908531ded8d2479f4a9f513931fd93e56e4044b0d812377a7eab6d",
-    "assets/reference/home-currency-current-rules-source-manifest.json": "7e8027a27386d11b1154c9f2d2cda262a0e7ba9f0fef34e9b5f68176b93f1535",
-    "assets/reference/current-home-text-catalogs-source-manifest.json": "daab73aab56867828bafab088737630cc544dc30c7ef40983e47b0e969a32f55",
     "unity/Assets/Official/Home/UI/FastHangUp/home-fast-hangup-rules.json": "2a952857448a3347d94c6832f1c86c6acf48131cb306f00b5a65e64ec61eb6cb",
     "unity/Assets/Official/Home/UI/FastHangUp/home-fast-hangup-rules.json.meta": "0c0fdeb4092cd6571971a34bb29e6a1be9c9625fa2b92e8d521495dbe6b13402",
     "unity/Assets/Official/Home/UI/CurrencyWindows/home-currency-windows-rules.json": "762478fee133d76ba6b1c7c3772747ebc1324c4fd65fc004996efca9252f8aad",
@@ -411,8 +408,6 @@
       }
     ]
   },
-  "current_currency_receipt": "assets/reference/home-currency-current-rules-source-manifest.json",
-  "current_text_receipt": "assets/reference/current-home-text-catalogs-source-manifest.json",
   "selection": {
     "fast_hang_up": [
       1
@@ -2566,13 +2561,11 @@
   },
   "output": {
     "path": "unity/Assets/Official/Home/UI/FastHangUp/home-fast-hangup-rules.json",
-    "previous_sha256": "2a952857448a3347d94c6832f1c86c6acf48131cb306f00b5a65e64ec61eb6cb",
     "sha256": "ce25fe1b1c5e40df7cce4ae6e6f177a6f60abad772df29187cb31a0bf8680360",
     "meta_sha256": "0c0fdeb4092cd6571971a34bb29e6a1be9c9625fa2b92e8d521495dbe6b13402"
   },
   "fixture": {
     "path": "scripts/fixtures/home_fast_hangup_native_validation.cs",
-    "previous_sha256": "ed70b5715792b7148b87a9df9a3eed94655ab22a69256d5b1a4491a7f390fdb6",
     "sha256": "d4fa8cfc0daadf8c64122bdbcdaf7b2d6d6fd66d9a0ce277f9b8796e604e00d9"
   },
   "tools": {

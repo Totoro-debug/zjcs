@@ -4,14 +4,6 @@
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": [
     {
-      "path": "assets/reference/current-weapon-meshes-source-manifest.json",
-      "sha256": "fb168872acab26e45daadd1f4100f72ae37c2da64392313c00453f0f4b23f04c"
-    },
-    {
-      "path": "assets/reference/current-weapon-prefabs-source-manifest.json",
-      "sha256": "8d23e4e0e9a9f2c0c0f194e2aaf6d1e5d7ff3169dcc653f3dc5f31659e884795"
-    },
-    {
       "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
       "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
     }
@@ -41,7 +33,6 @@
     }
   ],
   "supersedes_pending": {
-    "receipt": "assets/reference/current-weapon-meshes-source-manifest.json",
     "path": "unity/Assets/Official/Combat/WeaponPrefabs/Resources/Combat/WeaponPrefabs/Effect/models/youdoong_0.asset"
   },
   "scope": "Remaining existing Mesh only. Every current native Mesh field, binary buffer and Float32 value equals the installed asset. The current prefab references are already independently rebuilt; a new native mesh is reused from its own current installed dependency instead of overwriting this distinct old local binding. Retain identical data, GUID and path; no conversion or runtime validation."

@@ -1,1 +1,120 @@
-{"manifest":"911_156995","selection_sha256":"02b03fa6937505644ef4f183100e14161e2718a8b16ae44ea83e1d4df2ba646c","source_receipt_sha256":"fa0041a87502bacc5c951aa0ae47c0f7758816d77c0e65b3742eed95da1909d8","originals":[{"entityId":3283,"fields":{"m_GameObject":{"m_FileID":0,"m_PathID":586398432753839066},"m_Enabled":1,"m_Script":{"m_FileID":0,"m_PathID":7068246151300635464},"m_Name":"","InitOnAwake":1,"myAnimator":{"m_FileID":0,"m_PathID":-4552903665446327334},"CreateOverrideController":0,"NotCreateGraph":0,"mResetAnimatorInitedOnDisable":0},"objects":[{"source":{"bundle":"defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3283.bundle","bundle_hash":"dcf7ed6b252f1f4ddb8d94929f76bdf3","path_id":"-3615523121012249638","origin":"official_cdn","url":"https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/dcf7ed6b252f1f4ddb8d94929f76bdf3.bundle","manifest":"911_156995","bundle_size":14543,"bundle_sha256":"baa3a924d6a07d35789b29841bca253b32048330a4d2f54bb2408a961dea2ab6"},"sha256":"5989f7d4050ca44465c33275c3e035f6af4e7102e509560363dcb7f992a04c1f"},{"source":{"bundle":"defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3283.bundle","bundle_hash":"dcf7ed6b252f1f4ddb8d94929f76bdf3","path_id":"-4552903665446327334","origin":"official_cdn","url":"https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/dcf7ed6b252f1f4ddb8d94929f76bdf3.bundle","manifest":"911_156995","bundle_size":14543,"bundle_sha256":"baa3a924d6a07d35789b29841bca253b32048330a4d2f54bb2408a961dea2ab6"},"sha256":"bd225d934f979188b9ab60482751594fc652349576ee4474b660fff708ab2168"},{"source":{"bundle":"defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3283.bundle","bundle_hash":"dcf7ed6b252f1f4ddb8d94929f76bdf3","path_id":"126716519492381658","origin":"official_cdn","url":"https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/dcf7ed6b252f1f4ddb8d94929f76bdf3.bundle","manifest":"911_156995","bundle_size":14543,"bundle_sha256":"baa3a924d6a07d35789b29841bca253b32048330a4d2f54bb2408a961dea2ab6"},"sha256":"e0600ded2b246fc8bf44d9ec8ce80fabb7821e07f6c70d9878961057a3f88e69"}]}],"schemas":{"Assembly-CSharp:AnimationController":[{"level":0,"type":"AnimationController","name":"Base","flags":0},{"level":1,"type":"PPtr<GameObject>","name":"m_GameObject","flags":16384},{"level":2,"type":"int","name":"m_FileID","flags":0},{"level":2,"type":"SInt64","name":"m_PathID","flags":0},{"level":1,"type":"UInt8","name":"m_Enabled","flags":16384},{"level":1,"type":"PPtr<MonoScript>","name":"m_Script","flags":16384},{"level":2,"type":"int","name":"m_FileID","flags":0},{"level":2,"type":"SInt64","name":"m_PathID","flags":0},{"level":1,"type":"string","name":"m_Name","flags":16384},{"level":1,"type":"UInt8","name":"InitOnAwake","flags":16384},{"level":1,"type":"PPtr<$Animator>","name":"myAnimator","flags":0},{"level":2,"type":"int","name":"m_FileID","flags":0},{"level":2,"type":"SInt64","name":"m_PathID","flags":0},{"level":1,"type":"UInt8","name":"CreateOverrideController","flags":16384},{"level":1,"type":"UInt8","name":"NotCreateGraph","flags":16384},{"level":1,"type":"UInt8","name":"mResetAnimatorInitedOnDisable","flags":16384}]},"application":{"path":".tools/source-packages/current/official-code/client-source/AnimationController.cs","sha256":"cd59a6e68288133c542c5b7a8f03049be528775a299ddc841f883f1a1fd15a47"},"generator_sha256":"a613d3c1da1e9c330ac371fdb4a47942478b480e89d6f2718ec99c88ee309cb3","outputs":{"unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283/animation-controllers.json":"92cb2eab8d6bf065954135f7adaf2eaa878321170196d157a0eacfc1ee3f3456","unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283/animation-controllers.json.meta":"32410cabdd59931787d31945c641722713be50fc8c58730cb0a478f18837f2fd"},"bindings":{"unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleMonsterAnimationController.cs":"e811729e5a80964c38bb3356a4bcbf6c596e163afbb4a96e73bc2fb5a8d1b991","unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleMonsterAnimationController.cs.meta":"851faa4e5e3ab212c229d801f2644a76a540935aa7a65ec51ffaaba753367b67","unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleLiveMonsterModelView.cs":"279251fe2613ae5ca63c8ec8cd8c8a0ef9e93455fcc07cf5cd57923506d288bf"},"operation":"Decode selected original root AnimationController fields and verify its exact Animator and complete parent chain against the installed verified monster inventory. Preserve serialized flags and source object identity; no art conversion."}
+{
+  "manifest": "911_156995",
+  "selection_sha256": "02b03fa6937505644ef4f183100e14161e2718a8b16ae44ea83e1d4df2ba646c",
+  "source_receipt_sha256": "fa0041a87502bacc5c951aa0ae47c0f7758816d77c0e65b3742eed95da1909d8",
+  "schemas": {
+    "Assembly-CSharp:AnimationController": [
+      {
+        "level": 0,
+        "type": "AnimationController",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "InitOnAwake",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Animator>",
+        "name": "myAnimator",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "CreateOverrideController",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "NotCreateGraph",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mResetAnimatorInitedOnDisable",
+        "flags": 16384
+      }
+    ]
+  },
+  "application": {
+    "path": ".tools/source-packages/current/official-code/client-source/AnimationController.cs",
+    "sha256": "cd59a6e68288133c542c5b7a8f03049be528775a299ddc841f883f1a1fd15a47"
+  },
+  "generator_sha256": "a613d3c1da1e9c330ac371fdb4a47942478b480e89d6f2718ec99c88ee309cb3",
+  "outputs": {
+    "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283/animation-controllers.json": "92cb2eab8d6bf065954135f7adaf2eaa878321170196d157a0eacfc1ee3f3456",
+    "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283/animation-controllers.json.meta": "32410cabdd59931787d31945c641722713be50fc8c58730cb0a478f18837f2fd"
+  },
+  "bindings": {
+    "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleMonsterAnimationController.cs": "e811729e5a80964c38bb3356a4bcbf6c596e163afbb4a96e73bc2fb5a8d1b991",
+    "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleMonsterAnimationController.cs.meta": "851faa4e5e3ab212c229d801f2644a76a540935aa7a65ec51ffaaba753367b67",
+    "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleLiveMonsterModelView.cs": "279251fe2613ae5ca63c8ec8cd8c8a0ef9e93455fcc07cf5cd57923506d288bf"
+  },
+  "operation": "Decode selected original root AnimationController fields and verify its exact Animator and complete parent chain against the installed verified monster inventory. Preserve serialized flags and source object identity; no art conversion."
+}

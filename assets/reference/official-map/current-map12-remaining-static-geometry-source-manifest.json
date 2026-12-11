@@ -3,11 +3,6 @@
   "format": 1,
   "inputs": {
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
-    "assets/reference/current-png-sprites-source-manifest.json": "4f1799068d6ab647206496e00f7b57b3d1fedf2734ef4258566f9379035d3a23",
-    "assets/reference/current-png-textures-source-manifest.json": "367ddea1eb259954b19802dc5748acd85f04ed852c001db454a1370c2ae430e2",
-    "assets/reference/current-ui-png-images-source-manifest.json": "b99f73ff8a873839568c998f2a95cfebc75e7420c2e5a6fb626032e3af94a3b8",
-    "assets/reference/official-map/map12-coordinate-source-manifest.json": "8323a01ef59fe8e066654ffb02e4a5692feda1bfde090e00b28874864f7352fe",
-    "assets/reference/official-map/map12-unity-source-manifest.json": "42e7e1f6e243d841c1010791768755e63ddf5bdf9af35e911d67e0b5f6aa086c",
     "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
     "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
     "scripts/map10_geometry.py": "1a2b15e929f6606103136ac1e88ec45df9587ec43febd80a1999bd9407e3575b",
@@ -15,7 +10,6 @@
     "scripts/prepare_unity_map12_coordinates.py": "5e0f23e2244c10d36b5ef55a4f85d74fbcbdd213e453cccc650540e33113aeec",
     "scripts/refresh_current_map12_existing_geometry.py": "183a6fdddcca8e3bad20dcd6be6dd6df3ed0b8409b0edade57745dfb852cfd42",
     "unity/Assets/Official/World/Map/12/Resources/Map12/Entities/catalog.json.meta": "226d7f978d785b4f9ef3f1a6a3b98c741e2c617b832d98a17b24239bfdd741f9",
-    "unity/Assets/Official/World/Map/12/Resources/Map12/Entities/native-catalog.json.meta": "d69edab9ff236d8cedd914f8c6569dd71e96fd4b7199b36111a8389c5684ae6d",
     "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/01bff26c7b2288d0.geom.bytes.meta": "92e096ab42f9f0b0800fd8ab04f5ac7ea63bfd4674e4382f8e28b5f7395a6df5",
     "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/08b2b291f52d197e.geom.bytes.meta": "ba07639e9aab7a42526f80015992c95d2d0f0646ef04fdcd91a779480400a9d4",
     "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/22d02785d67415fe.geom.bytes.meta": "e01db42dd7b9aee7e33eac3b5d12b1b493fd8346dba07001df3fef5a92d1c697",
@@ -114,9 +108,7 @@
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/shadow-057cf0758b.png": "74b72d1b6fdc906a8a4a1d953116b8f7e65e20f6d71fc74a1b653d6357d6a4e5",
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/shadow-057cf0758b.png.meta": "ea9df754af0da6e12cc60eb88934fa036f8a59a0ac8d048cb5cb82c35df940e6",
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/shadow_fangjianbei-b25bb3ebdf.png": "3e0678a3a09b9bd18dbbc1c16c81eb54f3eef1c7c361b4b1fd7ba110fa7dc05e",
-    "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/shadow_fangjianbei-b25bb3ebdf.png.meta": "c2f2e9df2caf2abd44c21def6357b7d679fac3487150d6d698ccf1d48b509269",
-    "unity/Assets/Official/World/Map/12/map12-entities.json.meta": "e7f4fe3e232753bbb036bdb30cc6b0222fe06e3ee7eb2296ccc7679d9cc73f60",
-    "unity/Assets/Official/World/Map/12/map12-native-entities.json.meta": "6b4d6dc4708f8b009bccf7ece99aae14c4fc815e7acc2a7227a491a72dae95a7"
+    "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/shadow_fangjianbei-b25bb3ebdf.png.meta": "c2f2e9df2caf2abd44c21def6357b7d679fac3487150d6d698ccf1d48b509269"
   },
   "manifest": "911_156995",
   "models": [
@@ -16120,7 +16112,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldBonusExplore/7050_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/57b34aebebfd43c1.geom.bytes",
-      "previous_sha256": "7e2a7ae540889c9bfab1e6b4583452111c5f051bc153d8ec0b19c56b01376b29",
       "sha256": "f86d9a0b0d9dc6ab0705538d4e4583a93bf08b9bff8e3e5fd339bf575f4afb0a"
     },
     {
@@ -16131,7 +16122,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldBonusExplore/8200_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/2d64a80891c52ea2.geom.bytes",
-      "previous_sha256": "5c0a924700e3ecad3dbd71c490b119551e51ab65fd36083c5411f404f6a3451e",
       "sha256": "568d3bba74a791baf0033fa7201b2ecee0b602fdc034450044350fd5b6233fdc"
     },
     {
@@ -16142,7 +16132,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldBonusExplore/8201_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/ba8a3cc39739e1ca.geom.bytes",
-      "previous_sha256": "7bfc5a93ac220fbf496c13fe6a2f09892f49559242857afdb26ef6a19c51e869",
       "sha256": "0c22344b3a036d34506047e806ffdf31ebf06038aaa238b65c07fc1823b18c07"
     },
     {
@@ -16153,7 +16142,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldBonusExplore/8202_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/5d73e6a49ded0406.geom.bytes",
-      "previous_sha256": "543453138a80dcf544c5391223224d53718b213d9789bd9732b1959ff2f6c572",
       "sha256": "49295d9deede1a71e2faf648fade59a47e3d0a74e034afd645fc567107db2086"
     },
     {
@@ -16164,7 +16152,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldBonusExplore/8203_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/6648bdffb91288e0.geom.bytes",
-      "previous_sha256": "90281c394395b31a42f001423a6eda0d89a4c051755ac0b9d21ea7f19b59322c",
       "sha256": "5e5a99bd62480416fd0362f05890008f6616ad0c18be02d43f0a6252e7d22fbb"
     },
     {
@@ -16175,7 +16162,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldBonusExplore/8380_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/9040ef95fef0ca94.geom.bytes",
-      "previous_sha256": "5005669a72c84c5d1bbb9665c212c4501281573f475c41359fca1c9d5cf30adf",
       "sha256": "5005669a72c84c5d1bbb9665c212c4501281573f475c41359fca1c9d5cf30adf"
     },
     {
@@ -16186,7 +16172,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldNPC/WorldNPC_12/8421_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/4f9095d7168f3ac3.geom.bytes",
-      "previous_sha256": "cfbf5751ebd6c154d33daf8f8b49932e1acbc5ebeec3b1fbb61abc5c87dd0fd7",
       "sha256": "fb9ca8e7734ad983a92095e79aa3124f977f9c79daf3fc05983fb1d3a3f61ba8"
     },
     {
@@ -16197,7 +16182,6 @@
       "model_path": "Map/Map_12/EntityDisplays/WorldBuilding/6024_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/9179c03e00341bf4.geom.bytes",
-      "previous_sha256": "6eca02adc0f18837651721ac7695eccfa1691ca5904b7413bab818ae4b2ccf84",
       "sha256": "6eca02adc0f18837651721ac7695eccfa1691ca5904b7413bab818ae4b2ccf84"
     },
     {
@@ -16208,7 +16192,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldNPC/WorldNPC_12/8424_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/22d02785d67415fe.geom.bytes",
-      "previous_sha256": "ef14e1ae819fbeea1d7214dc6a56a83305884b25b8a42ecfddccce39ef670778",
       "sha256": "2083aed666d458edb92da83bb211f98df2de95c71c2c330be258319ad0f207c2"
     },
     {
@@ -16219,7 +16202,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldNPC/WorldNPC_12/8428_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/e3c0b71539ac0741.geom.bytes",
-      "previous_sha256": "cfbf5751ebd6c154d33daf8f8b49932e1acbc5ebeec3b1fbb61abc5c87dd0fd7",
       "sha256": "fb9ca8e7734ad983a92095e79aa3124f977f9c79daf3fc05983fb1d3a3f61ba8"
     },
     {
@@ -16230,7 +16212,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldNPC/WorldNPC_12/8429_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/b2397cf4cb41620c.geom.bytes",
-      "previous_sha256": "399239ec1ff6484aaf471e1dbf2149eeb6f3bb3982c86e64747b4e4750044709",
       "sha256": "9f6fc85442197833a18e79575f7f99c3f6dd4f178445135c4258c0b0d60c6e15"
     },
     {
@@ -16241,7 +16222,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldNPC/WorldNPC_12/8423_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/f3e1c2f732384b1f.geom.bytes",
-      "previous_sha256": "42bbf600c36c0d4416123b1f6c6f5b16a8d896b26af947fd0e64f3959a8e8f4b",
       "sha256": "f0d149ea6c3fafc1fe30b8478a82788ca1403d3da1d6cb14b0e3c6cce43990d5"
     },
     {
@@ -16252,7 +16232,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldNPC/WorldNPC_12/8422_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/25f72dd8dd8264fa.geom.bytes",
-      "previous_sha256": "d8d241e496c7b7b2f06cf7e69c004e49e04188e71fe29d05ed7418917faff5f5",
       "sha256": "561e2ccd16ad3d62961b6e328abe66fc473741236c3b4fe9249df8f772e398f7"
     },
     {
@@ -16263,7 +16242,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldNPC/WorldNPC_12/8427_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/608e93b8dad10a14.geom.bytes",
-      "previous_sha256": "a8443501004788a500954f8edf2c82d93bdad24798dde9926d5db6d9a80a607b",
       "sha256": "b80e96e970fa9aa77a1de25d8ba924c92728edab055e23fc1d70daac51f2dd14"
     },
     {
@@ -16274,7 +16252,6 @@
       "model_path": "Map/Map_12/EntityDisplays/WorldDoor/8611_12_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/44dc1d3ea2ec7fe9.geom.bytes",
-      "previous_sha256": "b24c44d6e733056dbc9493d1aeecac1777a4998d09133d830eed43ceaff7295c",
       "sha256": "be32a2c90fc15228b0569772f2f73006dc731b0104eef9c2c1d7f31cd7dee456"
     },
     {
@@ -16285,7 +16262,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldMonster/5013_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/53448d79add8e41b.geom.bytes",
-      "previous_sha256": "0b91b6c658480d4d73b19bbb6fae99da834aae7fdee3517c792344f8ffb043d0",
       "sha256": "4b2ed24beb1e5d5cb1d08221ab97f05d5fcd765ea5a6dfef1d044a76732699cc"
     },
     {
@@ -16296,7 +16272,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldNPC/WorldNPC_12/8431_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/08b2b291f52d197e.geom.bytes",
-      "previous_sha256": "42bbf600c36c0d4416123b1f6c6f5b16a8d896b26af947fd0e64f3959a8e8f4b",
       "sha256": "f0d149ea6c3fafc1fe30b8478a82788ca1403d3da1d6cb14b0e3c6cce43990d5"
     },
     {
@@ -16307,7 +16282,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldNPC/WorldNPC_12/8430_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/9eccfb107adb0727.geom.bytes",
-      "previous_sha256": "d8d241e496c7b7b2f06cf7e69c004e49e04188e71fe29d05ed7418917faff5f5",
       "sha256": "561e2ccd16ad3d62961b6e328abe66fc473741236c3b4fe9249df8f772e398f7"
     },
     {
@@ -16318,7 +16292,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldMonster/5014_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/79b0394a29577a75.geom.bytes",
-      "previous_sha256": "cb6eabf39bd3b21068e9dfc6df6802b84268d7527a76dbe58ecd8fc0e5a76883",
       "sha256": "3b52de94118fa74c934aea5c8ec6064d8e88ab9e45e3cf93c5a0080c10947ad8"
     },
     {
@@ -16329,7 +16302,6 @@
       "model_path": "Map/Map_12/EntityDisplays/WorldMonster/5008_12_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/e431550af330337f.geom.bytes",
-      "previous_sha256": "0b7b608bf9f1936679f312ad9f102f7858a68543866ea6f2cb1775133d2bb59a",
       "sha256": "4994a79c463307718d4c3697a552c8fd3f96b3f8a5707ddd2a28bf6300d58244"
     },
     {
@@ -16340,7 +16312,6 @@
       "model_path": "Map/Map_12/EntityDisplays/WorldMonster/5007_12_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/01bff26c7b2288d0.geom.bytes",
-      "previous_sha256": "adc4afb4353860c08f99fcd94d3cec2711ec1ec683f535466e60f9446493b91e",
       "sha256": "d5bb447b0e116a304942d428ddfdaef6989309a03fc4740d7dd6713c38bdf7d6"
     },
     {
@@ -16351,7 +16322,6 @@
       "model_path": "Map/Common/EntityDisplaysWorldMonster/5015_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/b5cda7f72a319be1.geom.bytes",
-      "previous_sha256": "e3b0b674a0f271a5cc794cb88378bc2237437071aa293fd96fd4a48a933532f1",
       "sha256": "d9c45527396ac0b667aeead0e7eef644321898d6cac75fff3cd2e5f12ee7e901"
     },
     {
@@ -16362,7 +16332,6 @@
       "model_path": "Map/Map_12/EntityDisplays/WorldBuilding/6002_12_view",
       "native_coordinates": false,
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/EntityGeometry/cb1811e3e100a51c.geom.bytes",
-      "previous_sha256": "35ebbd17c1e981dad25e7788e5ba869233b5f5bf3d1d4e2878d96fdf31eabc4b",
       "sha256": "39f83f735d43993d2dca7e41519c28e306e59b92adfea1efd52e8a8b4892b758"
     }
   ],
@@ -16416,10 +16385,8 @@
         "/models/134/geometryBatchCount",
         "/geometryFiles/cb1811e3e100a51c"
       ],
-      "installed_path": "unity/Assets/Official/World/Map/12/map12-entities.json",
       "installed_sha256": "71eb0668f539a5a6e6096a01aa0b36eb9218ac3fcb188e19792bc68dc994cb1b",
       "meta_sha256": "e7f4fe3e232753bbb036bdb30cc6b0222fe06e3ee7eb2296ccc7679d9cc73f60",
-      "previous_sha256": "e00fa6ce5b04c06082759babdc97018e7a061456476181b8a4e8739f13a215b7",
       "scope": "Only listed existing model geometry counts, projected file identities/current prefab source addresses and required installed image URI entries. Entity rules, story data, state variants and Spine frames retain separate provenance."
     },
     {
@@ -16448,10 +16415,8 @@
         "/geometryFiles/b5cda7f72a319be1",
         "/geometryFiles/cb1811e3e100a51c"
       ],
-      "installed_path": "unity/Assets/Official/World/Map/12/map12-native-entities.json",
       "installed_sha256": "fd0b0dc6009df4468010961c58559d0c7ebaad140231aaf4664d56ee90b9420e",
       "meta_sha256": "6b4d6dc4708f8b009bccf7ece99aae14c4fc815e7acc2a7227a491a72dae95a7",
-      "previous_sha256": "141c435f1ec38706fcedc5a83bf3fa36b019f2a9b65e13b170979290cc4debf6",
       "scope": "Only listed existing model geometry counts, projected file identities/current prefab source addresses and required installed image URI entries. Entity rules, story data, state variants and Spine frames retain separate provenance."
     },
     {
@@ -16506,7 +16471,6 @@
       "installed_path": "unity/Assets/Official/World/Map/12/Resources/Map12/Entities/catalog.json",
       "installed_sha256": "71eb0668f539a5a6e6096a01aa0b36eb9218ac3fcb188e19792bc68dc994cb1b",
       "meta_sha256": "226d7f978d785b4f9ef3f1a6a3b98c741e2c617b832d98a17b24239bfdd741f9",
-      "previous_sha256": "e00fa6ce5b04c06082759babdc97018e7a061456476181b8a4e8739f13a215b7",
       "scope": "Only listed existing model geometry counts, projected file identities/current prefab source addresses and required installed image URI entries. Entity rules, story data, state variants and Spine frames retain separate provenance."
     },
     {
@@ -16535,10 +16499,8 @@
         "/geometryFiles/b5cda7f72a319be1",
         "/geometryFiles/cb1811e3e100a51c"
       ],
-      "installed_path": "unity/Assets/Official/World/Map/12/Resources/Map12/Entities/native-catalog.json",
       "installed_sha256": "fd0b0dc6009df4468010961c58559d0c7ebaad140231aaf4664d56ee90b9420e",
       "meta_sha256": "d69edab9ff236d8cedd914f8c6569dd71e96fd4b7199b36111a8389c5684ae6d",
-      "previous_sha256": "141c435f1ec38706fcedc5a83bf3fa36b019f2a9b65e13b170979290cc4debf6",
       "scope": "Only listed existing model geometry counts, projected file identities/current prefab source addresses and required installed image URI entries. Entity rules, story data, state variants and Spine frames retain separate provenance."
     }
   ],
@@ -16698,165 +16660,137 @@
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/Eff_Map_Box_03-7734234877.png": {
       "current_native": "CAB-2463f1e92729d43f28de988d09168917:-7915479403298647806",
       "meta_sha256": "1c6e3ffd360189d4ef2fcf71c98a1595aa79ba0c31798b48c71740ac8e391e9f",
-      "receipt": "assets/reference/current-png-sprites-source-manifest.json",
       "sha256": "ffd3c630f22e1a44800471496f7bce2a6d241300b07e6ec63e3876085d555822"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/Eff_Map_Box_04-4c65425717.png": {
       "current_native": "CAB-2463f1e92729d43f28de988d09168917:1364213797908695143",
       "meta_sha256": "693eac34f15b3a105488fb08964fe83d7090796441abf0d1205a32a17ffaf001",
-      "receipt": "assets/reference/current-png-sprites-source-manifest.json",
       "sha256": "76a5dea1c6cb9e542023bde69fb7cba4cac697378c90b7258e6fd9796b88afe8"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/ImgBg_RoundLoad-42b5051b1d.png": {
       "current_native": "CAB-9a373e6baf859439be3108684b6c6d3a:-2439824862430159790",
       "meta_sha256": "034d79e10ba9c3869b51c9d1cf1c082721c60a7da9ad9dd6c87c34dad8ca1cfa",
-      "receipt": "assets/reference/current-png-sprites-source-manifest.json",
       "sha256": "5d3b116f0877ab7ee3ebecd3d19b4c8e47ca93ad865e5ec3efa7015e660a2ece"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/bridge_shadow_H-c46047b653.png": {
       "current_native": "CAB-503612d59a5a0be1ad7e21ebb623894e:4390485432364541983",
       "meta_sha256": "6cb21c3b41bac0723ac28ae4805f9d293b921550f03409649db2e563552e676b",
-      "receipt": "assets/reference/current-png-sprites-source-manifest.json",
       "sha256": "113d1c4fabf4c84a2e2fc4abe757d8ab8143b68edaa914262858628726cbfe25"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/entity_shadow-4ec9974307.png": {
       "current_native": "CAB-867aef759a79e37b578839d466094dcb:-8997177642242018630",
       "meta_sha256": "7fefcfc2e9d8e3d76a0906705e080585650e40818e605e3592384c650ee5ab50",
-      "receipt": "assets/reference/current-png-sprites-source-manifest.json",
       "sha256": "f95f9be049f001870bb4c321f4ccad8a25f118e670358b111a3ca520cad9c678"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_baoXiang_01-c87262ff37.png": {
       "current_native": "CAB-1459ea81a9c46f791d23980752a1d57a:-2134980323444458201",
       "meta_sha256": "77f44b23e631d85eb5c17cf6745f60fd0d14badae646e619403b63be30a7c526",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "c6197b132b85407b4d348cb2e14be90e42fb72e3bc31c96f84a0a368eb4c68ed"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_baoXiang_02-38ab35b3fa.png": {
       "current_native": "CAB-e3572ed564a206e769d29d969e5563b0:237970510160495843",
       "meta_sha256": "1b8b8f0a6065dccd54110032846097dcc7d0bea26075fe7f6b368618fc1cda9e",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "b256554623026bb02989bd3fdd01efddc22bebe026dcda1dc8ba2bb9e3b2e551"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_baoXiang_03-ca01e2f808.png": {
       "current_native": "CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63:-9092637962932497962",
       "meta_sha256": "6d40c33d5b012cb2c06e536f8e64add798b8203ee7d1980cc9acd675dd4081c4",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "2545adf30a378f0356efb24e2340915d1b5b2f8f6f8dfe3ab49546d1725f7fc8"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_baoXiang_04-2e359c7259.png": {
       "current_native": "CAB-aa759bb362f958b601e0982a63d2a387:3067603400376640227",
       "meta_sha256": "8d117554a92d7060a92f158f6ad874fa72775104ed441943247d02099b174ab1",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "f37adaec158ddd98a28868d29d5037a03d121ac49cb5c0b6fd910d554645f60d"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_diaoQiao_H_B_1-4be99e8f69.png": {
       "current_native": "CAB-031358221b463399c3e60a9d26b7b11e:4755690669339237062",
       "meta_sha256": "e588cb88dcb31eb3b1ced7e2d1a9dcac6cd560e40a04a42148cd276488d9fee1",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "1b45eedc03a22259f563e98f77c1dbc81cf6acb5ae7e1f067f6ea4827fd64d61"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_diaoQiao_H_B_2-03e299f4e8.png": {
       "current_native": "CAB-e82a4415345aea7dc641791f624848ff:2482777937278283034",
       "meta_sha256": "291f249baaf0136b36cf1a3b953e55636628458baa787621a9417c21f76fec04",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "427622800d75ec3524e7d2c80ce685351b9869dd900e92d21c497bc2dfb347f9"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_fangJianBei_B_1-1c865f274a.png": {
       "current_native": "CAB-600c88fc5bebb8d875d5ac987f5f8b3d:-7328913463093938326",
       "meta_sha256": "147bcdd8b32eeabb0e026ab9c715f7d60702a7ab2ab0830f2bf7d8e2911f333e",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "f019fe8b4ac20de3734037336c5a89871d9cb1143300ed7e9b6520a196281e52"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_fangJianBei_B_2-785147a084.png": {
       "current_native": "CAB-1e6237c291021960780d00df66c0ee59:4148460005951038259",
       "meta_sha256": "cab89c6937d62bcc752c4ca3f28d0bf6396e0d7d2aae563ae93d57bdd5b13f67",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "4933cc9d80d6f78d875b02862bae4353bfe3227f0cdd21e21f1f0f35e7416913"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_jueDouChang_B-da4e47ec73.png": {
       "current_native": "CAB-d007dd4d390241d9724f27569e05f09f:6179118893613756732",
       "meta_sha256": "cd61cfd1eea8185a0a48bc2d332570314a666c6b1245b1b6e31ca28a58fbc7b8",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "3ff28418d29126ee82220677e77576d771730a73d637f812a59e1152dbe5488f"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_shuangRenBaoXiang_1-79e478d7ee.png": {
       "current_native": "CAB-f0635a1403c6755da717d5555d3c4bdb:-5010628163658189460",
       "meta_sha256": "2ac845b10a70945ed0dbb426df25edd86fa1cb5444ae93d16b2c7d9fda7a7dba",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "3691646626bee6322f985b19d1871381ea41ba02d73f4204d953e0774a64762b"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/map_tiaoZhanShu_01-d28b886759.png": {
       "current_native": "CAB-0dce9da1de18dbf0f9b0057816e31472:6804494381435305268",
       "meta_sha256": "79c29f872736cb048f33ba4b8fce14702198a0dbcade523c5c7f5dc9ada8297b",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "ba25d6032ac8f19152db1ecff1f34086382b4e2d08c44c7780646c489c339e5b"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/monster_3291_placeholder-c71fe896bf.png": {
       "current_native": "CAB-203beb1edc2ef94c0c5ee375ceae182e:-7119282713445469079",
       "meta_sha256": "b534ea4ac70761a012960de98f077fd56133a0135e8ebbc72b68d8df4cb4c7e5",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "350e3550f823ec82b21b88152a1a25577c58a0b2abb96e092b2b466e28c08665"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/monster_3491_placeholder-8bbeee36c4.png": {
       "current_native": "CAB-810e0e11530eb34e02b019b78bb3e375:-2550515686908851147",
       "meta_sha256": "16976fff2b19ded4efee5184c4c10e91e07ecf59131babcef83a4b4c4a9053a9",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "68ed40a0138f1272c0ac7cc959d6e3a41bfb7c556d37184c34292c6ec8b65a4d"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/monster_3652_placeholder-65774a7938.png": {
       "current_native": "CAB-6a8962c803a88f58eb58aa7482376b1c:-5263684769855069893",
       "meta_sha256": "6cac636dcb31afb4436558c1d7d575f49ba191d3183bfb0d7cda63ac1ec8a805",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "a7c54e4a061a5c4ede2012e79d348844e64c4394f15cb1ed3d28220514b9e4fa"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/monster_3704_placeholder-f572789f9e.png": {
       "current_native": "CAB-5d78e0b6673182a4ebc977234a9676fc:-8083842218544086518",
       "meta_sha256": "91e622a55375114f6926e80278c1167a1701eb56dc747553d67d9043f9c8828a",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "1bb0c8e24e812d754a4d3ea61cf2aef6a22f13cc303bfa28fcce6c286f57c23f"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/npc_8421_placeholder-ec712706b7.png": {
       "current_native": "CAB-3037154a2bafd59012e723c999e4d1d6:2893748735991479465",
       "meta_sha256": "23395be0dafce5dae724264bfb4e4956250dac09fd5dd08ba6de5b88c9680167",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "dfdcd5f06888a1fc555a13386ebfadfb7e95872f9a25f4b7c2a4589c4221f89d"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/npc_8422_placeholder-75d4acd678.png": {
       "current_native": "CAB-fc7a4c5e62135cab57e88658fc73d205:8910416996908010935",
       "meta_sha256": "71a4b601d74cc9c10bae0e9d1606bdd7678fa7c66fe81315b362630980480eb0",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "ed990dd5895c5ba949f6498fa700de77b13ca6874126ffd89746d92e74ba027a"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/npc_8423_placeholder-677f8e5fe3.png": {
       "current_native": "CAB-fc7a4c5e62135cab57e88658fc73d205:-1348488669887334463",
       "meta_sha256": "c8134eed316e4d48253e2584c5dc5f3f63251cae284c8f6e47b585a9cb160221",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "2f4f408df8a29229518782d35fc51b62ce0f1ccfaea3e79d4f17a872d5b29b43"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/npc_8424_placeholder-c535a178a9.png": {
       "current_native": "CAB-fc7a4c5e62135cab57e88658fc73d205:-2264656680826688904",
       "meta_sha256": "f995a217d086bab67aea6344cc6701d7f561e89fc81eb5446be235d786baf5b2",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "b481a24bd884140b2fe4a2b6b3bed1a2f068f803243b600759978d86d475c9c8"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/npc_8427_placeholder-1af775c319.png": {
       "current_native": "CAB-3037154a2bafd59012e723c999e4d1d6:-979543459654061090",
       "meta_sha256": "0c9b8da1bcdc7341ad7fe6db3865ec98f32c5193043fd67a25238716062407c7",
-      "receipt": "assets/reference/current-png-textures-source-manifest.json",
       "sha256": "720bc4048b7b10e6b6098258d20f7bbf814467cf1c78f8e44dbe55c800aeb588"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/shadow-057cf0758b.png": {
       "current_native": "CAB-a27db8b955802d7d7390ccbcff32da8c:5212472164433198905",
       "meta_sha256": "ea9df754af0da6e12cc60eb88934fa036f8a59a0ac8d048cb5cb82c35df940e6",
-      "receipt": "assets/reference/current-png-sprites-source-manifest.json",
       "sha256": "74b72d1b6fdc906a8a4a1d953116b8f7e65e20f6d71fc74a1b653d6357d6a4e5"
     },
     "unity/Assets/Official/World/Map/12/Resources/Map12/Textures/shadow_fangjianbei-b25bb3ebdf.png": {
       "current_native": "CAB-867aef759a79e37b578839d466094dcb:4686028764277526162",
       "meta_sha256": "c2f2e9df2caf2abd44c21def6357b7d679fac3487150d6d698ccf1d48b509269",
-      "receipt": "assets/reference/current-png-sprites-source-manifest.json",
       "sha256": "3e0678a3a09b9bd18dbbc1c16c81eb54f3eef1c7c361b4b1fd7ba110fa7dc05e"
     }
-  },
-  "target_receipt": "assets/reference/official-map/current-map12-remaining-static-geometry-source-manifest.json"
+  }
 }

@@ -1,11 +1,4 @@
 {
-  "selected_manifest": "884_156692",
-  "reused_native_ui_manifest": "871_156598",
-  "historical_ui_receipt": {
-    "path": "assets/reference/dungeon-ui/prefab-binding-source-manifest.json",
-    "sha256": "fb4865eab3c2980a791d82ac6793926750068f9ef323d77249e24485d23a868d",
-    "hashLineEndings": "raw"
-  },
   "ui_bindings": {
     "path": "unity/Assets/StreamingAssets/Dungeons/UI/official-bindings.json",
     "sha256": "78e9a7dccbc1640bb47fb9e6f1f1e520643be5f43f27d6a10e4237b3facbff5a",
@@ -30,22 +23,18 @@
   ],
   "official_code": [
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/client-source/DailyDungeonBigMapDialog.cs",
       "sha256": "ba6031fe1f9806f8b3caabf4c7fd4d4bc80d405b14ca3dfafdf9e6493bc7b2bc",
       "hashLineEndings": "LF"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/client-source/DailyDungeonBigMapRoomItem.cs",
       "sha256": "991f3affdb24a1b91d767e5bbe4718cd69a53736d2eb2120acdd906cc33c546f",
       "hashLineEndings": "LF"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/client-source/DailyDungeonRoomItem.cs",
       "sha256": "c660a8bc65f479ef288941cebab6744a611d30573b1388722c12cd2c93d2ef84",
       "hashLineEndings": "LF"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/DailyDungeonMapGroupInfoParser.cs",
       "sha256": "756b8748f008d5039b60ea31e395e6ab5b6bc3fd130ada90e2469c5947f3421d",
       "hashLineEndings": "LF"
     }
@@ -105,9 +94,5 @@
     "hashLineEndings": "LF"
   },
   "operation": "Extract the already validated Map12 route presentation into one module: original cell pooling, coordinates, normal/choose views, roads, grades, selection order and eligible room callbacks. Home and Map12 retain their existing session, room result and exit decisions.",
-  "scope": "No new art or audio payload. The original 871 native UI identity is preserved separately from the selected 884 code references. No active online matchmaking or route reward rule is added.",
-  "current_image_bindings": "assets/reference/dungeon-ui/current-images-source-manifest.json",
-  "current_grade_bindings": "assets/reference/dungeon-ui/current-grade-source-manifest.json",
-  "current_room_bindings": "assets/reference/dungeon-ui/current-room-source-manifest.json",
-  "current_window_bindings": "assets/reference/dungeon-ui/current-window-source-manifest.json"
+  "scope": "No new art or audio payload. The original 871 native UI identity is preserved separately from the selected 884 code references. No active online matchmaking or route reward rule is added."
 }

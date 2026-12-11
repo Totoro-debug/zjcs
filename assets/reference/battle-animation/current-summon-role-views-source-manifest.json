@@ -2,11 +2,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/battle-animation/summon-role-views-source-manifest.json": "b1ce6fa8ba5a5241d4751d3fa67c9917d80e4f65f684af1732440bf75cd06a35",
-    "assets/reference/current-existing-material-payloads-source-manifest.json": "c6981e3535d1ee8f0297e9d4534e46586a0d6856463e46d4bc53e2c1299b8cc7",
-    "assets/reference/current-additional-native-textures-source-manifest.json": "8cc131db499add773d297737baa88ff2fd4858058a9aeab0c38870dff7fd8fbb",
-    "assets/reference/current-existing-mesh-payloads-source-manifest.json": "67567bac0c7695bc165efbd415ae02d76d6055e6c34d50ec00c296ebac2a18b8",
-    "assets/reference/current-existing-shaders-coverage-source-manifest.json": "7792c56fab207617f0dc36d87a1dc559f27067b5ca53e47351d5aeed2ff78d2b",
     "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/SummonRoleViews_Noise_Mask_Pro_0.shader": "0298ecc8f39601d07a6c8b5660373ce36b06ea6dcdb50bb110dbfb7923cee7a3",
     "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/SummonRoleViews_Noise_Mask_Pro_0.shader.meta": "2ac9300f5695de9b3eb3e03858ca4188513362bf026b1422d1f5a4efe0c83d3f",
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/Materials/Fx_GuangDian_14.mat": "24cd4de37cdfb45cc04c099534b736e6337feeff16c6c10bb783ebf27f159395",
@@ -71,7 +66,6 @@
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat.meta": "ea8b4193eceac40b9a17e9ec777e3c18c37e7d31bf26037efd3ff7c664289296",
     "unity/Assets/Official/Combat/SummonRoleViews/Resources.meta": "36d7af1445a065d6de43efea26d6ec1bb7d090964aa78ca0ced8e4a7fb87fa57",
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/role-views.json.meta": "9a96dc33c00bea064af8004367d3386d86c1dbaada156d0eded1f52aab612916",
-    "unity/Assets/Official/Combat/battle-rules.json": "9e1f1cf7332760f55ad27b39966f5a97bb8b227d0d8bff8c98a5c856dafd6803",
     "unity/Assets/Official/Combat/skill-rules-source-manifest.json": "9b447a15838602a598b7530eb0398a3b0c9e1a6d93d7eb8d0e194932cd24d8bf",
     "unity/Assets/Official/Combat/battle-rules-source-manifest.json": "cef8b0b5a12460f2bdb2b4d8031f95fb8d560a391a9170641e401b67ef08968b",
     ".tools/source-packages/current/official-code/common-source/Common/FightRoleCharacterComponent.cs": "6e4e17d6993ea3b18a9350ab79ec4d1252c5cb26dbf8e50222ebde6b7e39b473",
@@ -130,13 +124,11 @@
     {
       "path": "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/graphs.json",
       "sha256": "423d6e37c13c1609e7e856cdda72d016fb6f978d84dc21ae87ade30c98a430ca",
-      "previous_sha256": "f4f73a59e510c622aa47131da0758c89da59774ed68599b409cd564211fef9e3",
       "meta_sha256": "b537fc9f76684e74156206331e8cbef1aa4a5f0656c1c2365d42b0e72a13e448"
     },
     {
       "path": "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/role-views.json",
       "sha256": "1865ae630693ac1e6f84a627029a8651a20cee9d5a9bc7fb42bd97349f7e7761",
-      "previous_sha256": "f892ef922f9c8ec1a5e0203ef44d069a9cdf0c798a26da7efc50bdedc6aef928",
       "meta_sha256": "9a96dc33c00bea064af8004367d3386d86c1dbaada156d0eded1f52aab612916"
     }
   ],
@@ -144,18 +136,6 @@
     {
       "id": "playable_die_1",
       "path": "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Prefabs/Playables/playable_die_1.prefab",
-      "historical": {
-        "bundle": "defaultpackage_share_d6f0ff729e8d876a8892766fd99144a2.bundle",
-        "bundle_hash": "e0be471846cb0ee4830333bb84530f97",
-        "path_id": "-7962210796830536476",
-        "origin": "apk_zip",
-        "manifest": "884_156692",
-        "apk_manifest": "881_156673",
-        "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-        "apk_entry": "assets/yoo/DefaultPackage/e0be471846cb0ee4830333bb84530f97.bundle",
-        "raw_size": 4940,
-        "raw_sha256": "3856bdbfede3444a2f94ac12fbc2e8819d6a5670f38bc1a4d60ee68fe2cfc251"
-      },
       "source": {
         "bundle": "defaultpackage_share_d6f0ff729e8d876a8892766fd99144a2.bundle",
         "bundle_hash": "e0be471846cb0ee4830333bb84530f97",
@@ -174,16 +154,6 @@
     {
       "id": "playable_3181_generate",
       "path": "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Prefabs/Playables/EC/Battle/Monster/playable_3181_generate.prefab",
-      "historical": {
-        "bundle": "defaultpackage_share_a58e9ff46cc1ead97cee1d5a0fa9cfdf.bundle",
-        "bundle_hash": "67848af91e404d265dece90aadd74ed2",
-        "path_id": "-8406336913279800363",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/67848af91e404d265dece90aadd74ed2.bundle",
-        "manifest": "884_156692",
-        "bundle_size": 861,
-        "bundle_sha256": "3e133f0f6aa5f5c84e501c997df66f9581c1d22b70adc3172cbff58ecb13e806"
-      },
       "source": {
         "bundle": "defaultpackage_share_a58e9ff46cc1ead97cee1d5a0fa9cfdf.bundle",
         "bundle_hash": "67848af91e404d265dece90aadd74ed2",
@@ -202,16 +172,6 @@
     {
       "id": "playable_3182_generate",
       "path": "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Prefabs/Playables/EC/Battle/Monster/playable_3182_generate.prefab",
-      "historical": {
-        "bundle": "defaultpackage_share_4ce0d757ee7d834665733e35f4684117.bundle",
-        "bundle_hash": "31422f2512289497d0b89dfb936e5211",
-        "path_id": "8074366856437274201",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/31422f2512289497d0b89dfb936e5211.bundle",
-        "manifest": "884_156692",
-        "bundle_size": 847,
-        "bundle_sha256": "f202381b7c5610cc5d145dab3bec3868aab2041e2f975d5b85d99ad7cd6c4d92"
-      },
       "source": {
         "bundle": "defaultpackage_share_4ce0d757ee7d834665733e35f4684117.bundle",
         "bundle_hash": "31422f2512289497d0b89dfb936e5211",
@@ -230,16 +190,6 @@
     {
       "id": "playable_3183_generate",
       "path": "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Prefabs/Playables/EC/Battle/Monster/playable_3183_generate.prefab",
-      "historical": {
-        "bundle": "defaultpackage_share_8a6769282c03685002ef5a530254305b.bundle",
-        "bundle_hash": "47f388e059a6032e3f08ee1e4ae12cd2",
-        "path_id": "4529285291143863039",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/47f388e059a6032e3f08ee1e4ae12cd2.bundle",
-        "manifest": "884_156692",
-        "bundle_size": 851,
-        "bundle_sha256": "2cdb344f43f64514f041bc9eaf4e8987ed14c5cc950f0b5c429abe3190d8036d"
-      },
       "source": {
         "bundle": "defaultpackage_share_8a6769282c03685002ef5a530254305b.bundle",
         "bundle_hash": "47f388e059a6032e3f08ee1e4ae12cd2",
@@ -258,16 +208,6 @@
     {
       "id": "playable_3935_generate",
       "path": "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/GameObject/playable_3935_generate.prefab",
-      "historical": {
-        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3935.bundle",
-        "bundle_hash": "b08028c49ad38f0facc9eba28938c9de",
-        "path_id": "-528386962000020222",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/b08028c49ad38f0facc9eba28938c9de.bundle",
-        "manifest": "884_156692",
-        "bundle_size": 16250,
-        "bundle_sha256": "5b22ee322a5dc23ca31a4a3699834bed207f9ab4d581add691603c7dcd7fb223"
-      },
       "source": {
         "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3935.bundle",
         "bundle_hash": "f6a8cdd2a200ea7f6696fa4e873f51fc",
@@ -310,48 +250,6 @@
             "sha256": "d3c94c8317ddd7ccf1d8b0ccb476bf9b0bc48f96348e75743eddfc8aa702ff52"
           }
         },
-        "historical_external": [
-          [
-            "archive:/CAB-f3d9a2e3635054f1f0cfbeb6db15aa30/CAB-f3d9a2e3635054f1f0cfbeb6db15aa30",
-            "00000000000000000000000000000000",
-            0
-          ],
-          [
-            "archive:/CAB-a25363fd5dafbc3021a95bf594013743/CAB-a25363fd5dafbc3021a95bf594013743",
-            "00000000000000000000000000000000",
-            0
-          ],
-          [
-            "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-            "00000000000000000000000000000000",
-            0
-          ],
-          [
-            "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-            "00000000000000000000000000000000",
-            0
-          ],
-          [
-            "archive:/CAB-a27db8b955802d7d7390ccbcff32da8c/CAB-a27db8b955802d7d7390ccbcff32da8c",
-            "00000000000000000000000000000000",
-            0
-          ],
-          [
-            "archive:/CAB-0da9fe148581212d3cec06be0ff310e9/CAB-0da9fe148581212d3cec06be0ff310e9",
-            "00000000000000000000000000000000",
-            0
-          ],
-          [
-            "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-            "00000000000000000000000000000000",
-            0
-          ],
-          [
-            "archive:/CAB-de60032d05abc72a0656809528f549b2/CAB-de60032d05abc72a0656809528f549b2",
-            "00000000000000000000000000000000",
-            0
-          ]
-        ],
         "current_external": [
           [
             "archive:/CAB-f3d9a2e3635054f1f0cfbeb6db15aa30/CAB-f3d9a2e3635054f1f0cfbeb6db15aa30",
@@ -400,16 +298,6 @@
   "role_sources": [
     {
       "entityId": 3181,
-      "historical": {
-        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3181.bundle",
-        "bundle_hash": "8e07f42c95e9430614d2d0ae52107e38",
-        "path_id": "-5822200786768990138",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/8e07f42c95e9430614d2d0ae52107e38.bundle",
-        "manifest": "884_156692",
-        "bundle_size": 11525,
-        "bundle_sha256": "ea368d7adc44914f54806506a8860e4e3aaa1205904c0ec640af3ad1dae39db3"
-      },
       "source": {
         "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3181.bundle",
         "bundle_hash": "2babf0311d05c21d10670600c53b4003",
@@ -428,7 +316,6 @@
             "m_FileID": 4,
             "m_PathID": -7962210796830536476
           },
-          "historical_external": "archive:/CAB-a25363fd5dafbc3021a95bf594013743/CAB-a25363fd5dafbc3021a95bf594013743",
           "current_external": "archive:/CAB-a25363fd5dafbc3021a95bf594013743/CAB-a25363fd5dafbc3021a95bf594013743",
           "graph": "playable_die_1"
         },
@@ -438,7 +325,6 @@
             "m_FileID": 5,
             "m_PathID": -8406336913279800363
           },
-          "historical_external": "archive:/CAB-373433d4d794339eaf2542cb3cce5f81/CAB-373433d4d794339eaf2542cb3cce5f81",
           "current_external": "archive:/CAB-373433d4d794339eaf2542cb3cce5f81/CAB-373433d4d794339eaf2542cb3cce5f81",
           "graph": "playable_3181_generate"
         }
@@ -446,16 +332,6 @@
     },
     {
       "entityId": 3182,
-      "historical": {
-        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3182.bundle",
-        "bundle_hash": "611e61ddba1cc5ae848fd860140984bd",
-        "path_id": "940025245536199941",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/611e61ddba1cc5ae848fd860140984bd.bundle",
-        "manifest": "884_156692",
-        "bundle_size": 14875,
-        "bundle_sha256": "8402ea5da8a252a488d224eb17087a7086ecc477afd5fae5e52d89f1687f3060"
-      },
       "source": {
         "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3182.bundle",
         "bundle_hash": "1901440772dd184c83773bd2b5c93c21",
@@ -474,7 +350,6 @@
             "m_FileID": 6,
             "m_PathID": -7962210796830536476
           },
-          "historical_external": "archive:/CAB-a25363fd5dafbc3021a95bf594013743/CAB-a25363fd5dafbc3021a95bf594013743",
           "current_external": "archive:/CAB-a25363fd5dafbc3021a95bf594013743/CAB-a25363fd5dafbc3021a95bf594013743",
           "graph": "playable_die_1"
         },
@@ -484,7 +359,6 @@
             "m_FileID": 5,
             "m_PathID": 8074366856437274201
           },
-          "historical_external": "archive:/CAB-6085957ffbfe253c07134e618de7fb30/CAB-6085957ffbfe253c07134e618de7fb30",
           "current_external": "archive:/CAB-6085957ffbfe253c07134e618de7fb30/CAB-6085957ffbfe253c07134e618de7fb30",
           "graph": "playable_3182_generate"
         }
@@ -492,16 +366,6 @@
     },
     {
       "entityId": 3183,
-      "historical": {
-        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3183.bundle",
-        "bundle_hash": "95d0e7708b9b019fcfd69249d81a64f7",
-        "path_id": "2575238167255082466",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/95d0e7708b9b019fcfd69249d81a64f7.bundle",
-        "manifest": "884_156692",
-        "bundle_size": 11202,
-        "bundle_sha256": "ceee4af20daeba369b52fdf4dc6621d26d653f624576f831e0ea957fec4d273f"
-      },
       "source": {
         "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3183.bundle",
         "bundle_hash": "87c3a62bd83056a611e23eea47acf459",
@@ -520,7 +384,6 @@
             "m_FileID": 6,
             "m_PathID": -7962210796830536476
           },
-          "historical_external": "archive:/CAB-a25363fd5dafbc3021a95bf594013743/CAB-a25363fd5dafbc3021a95bf594013743",
           "current_external": "archive:/CAB-a25363fd5dafbc3021a95bf594013743/CAB-a25363fd5dafbc3021a95bf594013743",
           "graph": "playable_die_1"
         },
@@ -530,7 +393,6 @@
             "m_FileID": 5,
             "m_PathID": 4529285291143863039
           },
-          "historical_external": "archive:/CAB-23d8ecbccc7194585906276b789bf859/CAB-23d8ecbccc7194585906276b789bf859",
           "current_external": "archive:/CAB-23d8ecbccc7194585906276b789bf859/CAB-23d8ecbccc7194585906276b789bf859",
           "graph": "playable_3183_generate"
         }
@@ -538,16 +400,6 @@
     },
     {
       "entityId": 3190,
-      "historical": {
-        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3190.bundle",
-        "bundle_hash": "17259f0211afddfe7f71d995d94914fd",
-        "path_id": "-6141323837900544490",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/17259f0211afddfe7f71d995d94914fd.bundle",
-        "manifest": "884_156692",
-        "bundle_size": 12080,
-        "bundle_sha256": "2a237ec5c2eb9de94d9b16819c030980729e1d8e7d9a29a67e2823af179f14f3"
-      },
       "source": {
         "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3190.bundle",
         "bundle_hash": "e277c6ebfa021b6a3e23b1d8d104b895",
@@ -566,7 +418,6 @@
             "m_FileID": 3,
             "m_PathID": -7962210796830536476
           },
-          "historical_external": "archive:/CAB-a25363fd5dafbc3021a95bf594013743/CAB-a25363fd5dafbc3021a95bf594013743",
           "current_external": "archive:/CAB-a25363fd5dafbc3021a95bf594013743/CAB-a25363fd5dafbc3021a95bf594013743",
           "graph": "playable_die_1"
         },
@@ -576,7 +427,6 @@
             "m_FileID": 4,
             "m_PathID": -8406336913279800363
           },
-          "historical_external": "archive:/CAB-373433d4d794339eaf2542cb3cce5f81/CAB-373433d4d794339eaf2542cb3cce5f81",
           "current_external": "archive:/CAB-373433d4d794339eaf2542cb3cce5f81/CAB-373433d4d794339eaf2542cb3cce5f81",
           "graph": "playable_3181_generate"
         }
@@ -584,16 +434,6 @@
     },
     {
       "entityId": 3932,
-      "historical": {
-        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3932.bundle",
-        "bundle_hash": "a72bb2f8e28a52479a202cf842ea8bb3",
-        "path_id": "-613391823941316624",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/a72bb2f8e28a52479a202cf842ea8bb3.bundle",
-        "manifest": "884_156692",
-        "bundle_size": 13873,
-        "bundle_sha256": "720e573c15c94cd478af49294278b3c33fb4d4fc92f1afa6e37bade52594dcff"
-      },
       "source": {
         "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3932.bundle",
         "bundle_hash": "0c1016c3da9a4ef3f99dac678e0d5b4c",
@@ -612,7 +452,6 @@
             "m_FileID": 5,
             "m_PathID": -7962210796830536476
           },
-          "historical_external": "archive:/CAB-a25363fd5dafbc3021a95bf594013743/CAB-a25363fd5dafbc3021a95bf594013743",
           "current_external": "archive:/CAB-a25363fd5dafbc3021a95bf594013743/CAB-a25363fd5dafbc3021a95bf594013743",
           "graph": "playable_die_1"
         },
@@ -622,7 +461,6 @@
             "m_FileID": 6,
             "m_PathID": -8406336913279800363
           },
-          "historical_external": "archive:/CAB-373433d4d794339eaf2542cb3cce5f81/CAB-373433d4d794339eaf2542cb3cce5f81",
           "current_external": "archive:/CAB-373433d4d794339eaf2542cb3cce5f81/CAB-373433d4d794339eaf2542cb3cce5f81",
           "graph": "playable_3181_generate"
         }
@@ -630,16 +468,6 @@
     },
     {
       "entityId": 3935,
-      "historical": {
-        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3935.bundle",
-        "bundle_hash": "b08028c49ad38f0facc9eba28938c9de",
-        "path_id": "4726784829118884401",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/b08028c49ad38f0facc9eba28938c9de.bundle",
-        "manifest": "884_156692",
-        "bundle_size": 16250,
-        "bundle_sha256": "5b22ee322a5dc23ca31a4a3699834bed207f9ab4d581add691603c7dcd7fb223"
-      },
       "source": {
         "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3935.bundle",
         "bundle_hash": "f6a8cdd2a200ea7f6696fa4e873f51fc",
@@ -658,7 +486,6 @@
             "m_FileID": 2,
             "m_PathID": -7962210796830536476
           },
-          "historical_external": "archive:/CAB-a25363fd5dafbc3021a95bf594013743/CAB-a25363fd5dafbc3021a95bf594013743",
           "current_external": "archive:/CAB-a25363fd5dafbc3021a95bf594013743/CAB-a25363fd5dafbc3021a95bf594013743",
           "graph": "playable_die_1"
         },
@@ -668,7 +495,6 @@
             "m_FileID": 0,
             "m_PathID": -528386962000020222
           },
-          "historical_external": "CAB-5075768ffc75542f865e4ceaed107ac2",
           "current_external": "CAB-5075768ffc75542f865e4ceaed107ac2",
           "graph": "playable_3935_generate"
         }
@@ -692,7 +518,6 @@
         },
         "object_sha256": "321d6b09c09404ba43da66e484528cb1eddf00b85f74e45a68a748128bee5f42",
         "payload_sha256": "c2eb820cc52cba5be86cf98f6f91fe4628ad62e805003afecff7749502b019c1",
-        "legacy_prefix": false,
         "entities": {
           "3181": {
             "parent": 0,
@@ -770,7 +595,6 @@
         },
         "object_sha256": "fc35d43f96e71a6a898fd6fab2f85dbb66b3d0e1bfaa2891696945dba8db8aba",
         "payload_sha256": "745c7bffb488a9ad10905ff140cc1a179698ff71f3c07e40fb1fae8671bc0c62",
-        "legacy_prefix": false,
         "entities": {
           "3932": {
             "parent": 0,
@@ -856,97 +680,78 @@
   },
   "dependencies": {
     "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/SummonRoleViews_Noise_Mask_Pro_0.shader": {
-      "receipt": "assets/reference/current-existing-shaders-coverage-source-manifest.json",
       "sha256": "0298ecc8f39601d07a6c8b5660373ce36b06ea6dcdb50bb110dbfb7923cee7a3",
       "meta_sha256": "2ac9300f5695de9b3eb3e03858ca4188513362bf026b1422d1f5a4efe0c83d3f"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/Materials/Fx_GuangDian_14.mat": {
-      "receipt": "assets/reference/current-existing-material-payloads-source-manifest.json",
       "sha256": "24cd4de37cdfb45cc04c099534b736e6337feeff16c6c10bb783ebf27f159395",
       "meta_sha256": "dc386175dbdeb6e16d113d81f6eac4adb9fab57bd1fefacaf58559a2e53fc81a"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/Materials/Fx_GuangDian_18.mat": {
-      "receipt": "assets/reference/current-existing-material-payloads-source-manifest.json",
       "sha256": "2c9f9cab419070a822a56d91d242bf7c9b6d3d1c79b74ef0f8db6103b388c85e",
       "meta_sha256": "45d3699cc8d64615cbee1bb9338807d7faa25b3709b557169bf560cb3e4a70c3"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/Materials/Fx_GuangQuan_95.mat": {
-      "receipt": "assets/reference/current-existing-material-payloads-source-manifest.json",
       "sha256": "a7c8a0f529637562a0c850be2b07cbb0ecfbc6964183c1fee42a550c1d70e961",
       "meta_sha256": "15c6df4f9dd8db343c52d7535a94d1ffb3feb33ab3f25a486d0a418daaceaa83"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/Materials/Fx_GuangYun_18.mat": {
-      "receipt": "assets/reference/current-existing-material-payloads-source-manifest.json",
       "sha256": "ceeba10c1adadcd12bcb24e1a0300417357f97225ba341bdc52cd59dfd309e24",
       "meta_sha256": "e95d6103a8d1bcc0c087469c1608b85ffa6193bd9cc351f6d6469a055994c163"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/Materials/Fx_LiuTi_98.mat": {
-      "receipt": "assets/reference/current-existing-material-payloads-source-manifest.json",
       "sha256": "adcc9ad7be8e57a71927b2b1c6eefcd36b98f4473087b894ba0401a8faaf4f58",
       "meta_sha256": "6a977897b4d1381e78a177e11a0948e920895bc8954457766d95ad5017b86b74"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/Materials/Fx_WenLi_119.mat": {
-      "receipt": "assets/reference/current-existing-material-payloads-source-manifest.json",
       "sha256": "b92164c779bc3f9fa819a22a78176d7d934aa1c0824fb0a5e5b62d5e4ab50a63",
       "meta_sha256": "bbc90c89e775a2b815ddda184cfaa0f76dfcc8cc643d0c8ce4ceef72d9af94f8"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/Materials/Fx_Yan_167.mat": {
-      "receipt": "assets/reference/current-existing-material-payloads-source-manifest.json",
       "sha256": "b0877fddc3cd50a5810634613024d5795d35e87c995f9ed20f750127da7693a2",
       "meta_sha256": "b6dfd7b2baac95c3e2e4167187d2ce786e61bdb0dd3126e8796caf4a4556938e"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/models/Sphere001.asset": {
-      "receipt": "assets/reference/current-existing-mesh-payloads-source-manifest.json",
       "sha256": "0e0c40e72b012459f8b45af4e69714f5d9ece1a117634256b948d24d98890949",
       "meta_sha256": "b803e67258b806bbd73e873b246b7b2afede4ebd984bac0c8a59776d72f0331c"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/textures/Fx_GuangDian_14.texture.asset": {
-      "receipt": "assets/reference/current-additional-native-textures-source-manifest.json",
       "sha256": "34d4877de4475e848c5feefd27788f9ca575b81f32fd8fc026160e2ca626058c",
       "meta_sha256": "077aff2459b858dae8a78e8127bcec2179b579318046f657af9bd39ccd0eac56"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/textures/Fx_GuangDian_18.texture.asset": {
-      "receipt": "assets/reference/current-additional-native-textures-source-manifest.json",
       "sha256": "39c6f42ac434dfaa89e9e63ba37c2492a512ad0987a7b130858b9c1322cd2f95",
       "meta_sha256": "5c00ff38382b25fe3bf67b2bd377d79a4bb28f9ce333118b18bd388ea2a96cff"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/textures/Fx_GuangQuan_95.texture.asset": {
-      "receipt": "assets/reference/current-additional-native-textures-source-manifest.json",
       "sha256": "64956641be7f2d3f1c8b42765b795f611725ac1ab8a7e8af0fec8ac8a885741c",
       "meta_sha256": "760d7faecafedf65bdba0d4f1c4d1fbff0bc4e398a33db3546569e6cf6aa0928"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/textures/Fx_GuangYun_18.texture.asset": {
-      "receipt": "assets/reference/current-additional-native-textures-source-manifest.json",
       "sha256": "9bee533b1f105f3344f894f44ee323fe9eb10294bc83d8bf135082390c308537",
       "meta_sha256": "090f793b8873f1dfa973a14a927fdd7cfb75e4fb74d2c8e00c9f8a866227300b"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/textures/Fx_LiuTi_98.texture.asset": {
-      "receipt": "assets/reference/current-additional-native-textures-source-manifest.json",
       "sha256": "24196eabb7ff304dd20429adabe75fd8246bbae26f80d1de26690e6e827340b1",
       "meta_sha256": "5ded956d8e2b91634b62519c9bbc968e0749efe1d70ddd7a2378112afb9bde9e"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/textures/Fx_Mask_01.texture.asset": {
-      "receipt": "assets/reference/current-additional-native-textures-source-manifest.json",
       "sha256": "acb38c9f673e47166b0b6a34ac2b80d76972867a9e25f8ac7c6c4d1f1a071b50",
       "meta_sha256": "6f7f689211b0ddeb02ac285e1945b559ead28a8ea8e14b0e6105f78a2a329358"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/textures/Fx_WenLi_122_0.texture.asset": {
-      "receipt": "assets/reference/current-additional-native-textures-source-manifest.json",
       "sha256": "9cccec5e791e90e1172221530591dff9f1efa39ccf3e32f54056c26c210bd08e",
       "meta_sha256": "67deb3e6988a3da36c3f88d7372369a30b23d77ac5645ec85c15991541cc2132"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/textures/Fx_WenLi_16_5.texture.asset": {
-      "receipt": "assets/reference/current-additional-native-textures-source-manifest.json",
       "sha256": "d54ce2da529a918f6acb0315e636922909537c89d932a51cd57a4618394c53a0",
       "meta_sha256": "d78e8e31ff0f610d44a258ff6f32be8237a481681ed8f8dc7dd79314e0607a47"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/textures/Fx_WenLi_45.texture.asset": {
-      "receipt": "assets/reference/current-additional-native-textures-source-manifest.json",
       "sha256": "3679684f78df1a7cebc46e2d5606a3b39d50e0d9568a1bef99fe93e0eb8a7d1e",
       "meta_sha256": "ab29a0f952bdff1dcb982e4599fc99a15b5e8b210baa1ca4d628647d3a03e6f2"
     },
     "unity/Assets/Official/Combat/SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Effect/textures/Fx_Yan_167.texture.asset": {
-      "receipt": "assets/reference/current-additional-native-textures-source-manifest.json",
       "sha256": "b5538e8589cf7036758970778eddbb25b41d874eaeef964e236a84136d3f56cd",
       "meta_sha256": "bd8025dd287c5cc06225ddea1fc0729d6c9dc9a6ea8f1feef7ee5d6ac6674242"
     }

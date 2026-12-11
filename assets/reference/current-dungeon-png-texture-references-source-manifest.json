@@ -2,7 +2,6 @@
   "format": 1,
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
-  "source_receipt": "assets/reference/current-dungeon-png-reference-inputs-source-manifest.json",
   "tools": {
     "scripts/native_texture_reference_types.py": "8dc182d240fcc6fc9a01c8663a02563612391bd31c21a2a83fbe5bd7ab10e1b9",
     "scripts/normalize_current_png_texture_references.py": "4c1917a80eb7802633cd3afc435adc88dd0f06dce491a947c8fe65e8cd020a06",
@@ -10,566 +9,415 @@
     "scripts/normalize_current_dungeon_png_references.py": "2c39da071027e20e3fa16b0666222b265748ec7dface5164468d022de8fdff6a"
   },
   "inputs": {
-    "assets/reference/current-dungeon-png-reference-inputs-source-manifest.json": "104e287c44d34689b0ef741217e7729340301c5a7b286ebc2da7b653bd00f92f",
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-GameRoom_Atlas-865ed5a4.png": "4b8453d3907ac1323ca9ff6245873fd7add568092d064f2b342f5e52f6de25f0",
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-GameRoom_Atlas-865ed5a4.png.meta": "f9c6ed91f2a9e0a0f5411154d23df9aade6f67582375a5d3379741a126ce3d39",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Common/Repeat/ImgLine_MapSmall.png": "9e6fb44dd4ac79a110534132ee860401057d65f5814cd84a83b19c2a104537a9",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Common/Repeat/ImgLine_MapSmall.png.meta": "39cb1111a37d9cf64f5638797d830befc864a0e512fb39cc285aaeeea5edf3dc",
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-Store_Atlas-0bacecdb.png": "7e8a3c1f8d3a2fcf322ae75427a1bda6ad34a203db17532c595d4e774e3e2b3c",
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-Store_Atlas-0bacecdb.png.meta": "94d6103df60c39933c7533260d0f166b85cb6d2bb05e1b8c3074380c380a08e8",
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-NPCFavor_Atlas-fd960f21.png": "7e7887679f1fba5f421941f6bbc59f22001c513b4df41cef9062486a3a31f8b9",
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-NPCFavor_Atlas-fd960f21.png.meta": "d8073e77a75814ca21fd8381440cfd08ddaa1fc0e1a434dbdfecfcf6c177a1c8",
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-Arena_Atlas-a768ac17.png": "49ddef748ecbfe7dc39fcdf21c07417a44b0877cd95692683f0333f40a553bef",
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-Arena_Atlas-a768ac17.png.meta": "8740645c1c31f8067dd87ee472447966cbba2d460c3d97bd674e592a7f163cb6",
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-Task_Atlas-ee0eb949.png": "c518ad330ad39ef73c10a551dd587bdee5d7a9e89ca53758b8dd2e186c390f46",
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-Task_Atlas-ee0eb949.png.meta": "544cc0fcbf88088fa2be05a96654a7e3c0a20aec69e4a9e67e73ef34c1a98e68",
     "unity/Assets/Official/Dungeons/884/Image/UI/Common/Mask/ImgMask.png": "ce62b85b2d60c8ee8f9f5f7417425fa732cdcd34101034273795f40032e90bdd",
     "unity/Assets/Official/Dungeons/884/Image/UI/Common/Mask/ImgMask.png.meta": "28b99fa16c78a1e7b309da96f38dd0ccc9aba5896f6462469e45bdb0a2322452",
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-GameMatch_Atlas-794a559a.png": "cadfab28bee986f771ecd57ac0cf7f729e872a9d4d17c15c016b1d103598ca6a",
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-GameMatch_Atlas-794a559a.png.meta": "d6ac351a1f82884b70348e368fa31b567dbabbfe40d6fec7173e157498eb8322",
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x2048-ASTC 6x6-BG_Atlas-8f980eda_0.png": "d6b8f078bab9aee818e873a0ce3d623efdf0b93ee994ba8c87063b72285da90e",
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x2048-ASTC 6x6-BG_Atlas-8f980eda_0.png.meta": "9c9f58261aa9d38aa8434769a8d9565b5613c9c956f7543b8dde90a8f136867e",
-    "unity/Assets/Official/Dungeons/884/Image/UI/Common/Mask/ImgMask.asset.meta": "a8d8fdff924ea2a9befa9d620eb5802950f87306675352b11a624cf0e0d8ff0b",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Common/Repeat/ImgLine_MapSmall.asset.meta": "2fbf056bff82bbb7f7097376597cc1ec529cb5baa4685fb904c3952d78f88efc",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/BgChallengeWindow.asset.meta": "cc9f97700a519893a2840591c3a22f4c695bdb88ab85118ae4b4f712cab0e28c",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgBgTopAward.asset.meta": "70e5cff37b70607d09aefb3209830b2f4fb4b4ff2af96f5378f49bf4d0a8b5d0",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/IconBattle_Def.asset.meta": "b6e29f52acc78db4c7fe33d1aebc72373e7ca522735d48e1221933bdc84b9df8",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgBattle_Lose.asset.meta": "685414c7ff917b504d42d10639e79386ecf6a0547fb0189d0752ffe43564406f",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/BgChoose.asset.meta": "dfdeb534ec12d168e89c91de5a43de0170f1fce2fe01155182db21e6a63debcf",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/BgArenaSeason.asset.meta": "aafca55399e5f31659c0945c4b40501c9fb0c6ae5e35ad83137b4fef5abf1089",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgRankingStar.asset.meta": "2ac6099534f71053e06f9841876f881b35fa6c276f6dea6e9ba6676f34e7d9eb",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgPlayerArena.asset.meta": "172a4b54ccc65a578075cd2c3aaed96871d79d812f52a80a4698b54e899ba48f",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgBgArena_Pet.asset.meta": "acff5032aa4171fa60cb048fa5e8076fea842c7df155317dc838e4c5362eec0e",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgLineArena.asset.meta": "3242e44a1ceb047354a454c4521ea7e96b14ec266737bea69806938e833f0c07",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgFightArena_Lose.asset.meta": "ea479980a1a4e6f53e9868fa80732bb218813e3d7f6db760cacaaeb7af7370a7",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgFightArena_Win.asset.meta": "c2c37fafbd49eeee04c068b15f584ade886bcbc92036c4fc8cae1c5924c199d1",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/BG/BG_Atlas/ImgBg_PopUpsTitle_0.asset.meta": "4a4987792d2e7bfb2bd015df89ac972c8c58c0668c21286a52b264a5c94879d3",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgTab.asset.meta": "c0ce406b2377616b86efb1da7b4d404feca13fbee34e88cdbdabc97c72fc98f5",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/IconBattle_Dot.asset.meta": "13e4be0755683d3dd9fdc160e8995b0486fefaabbcd75603563efb54ece31216",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/IconBattle_Buff.asset.meta": "c3ba8deeff2142baa47715a8c23e5484d35109e85d480e71ae6d15898dc2e0b7",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgSub_R1.asset.meta": "d080e6615a952b903a1a19202f0590ffff81c066ae9b65a3c0fb20eed4b39847",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgBg_CombatValue.asset.meta": "6ac8760e8bca7ca93764ca417915a4352efe2516b61517d3800644f4b92eeac3",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgBg_Battle.asset.meta": "62644c67e7e44151a3c8edd47cf0d89a4a3e8618a5046a6e4603595bc084f503",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/IconBattle_Hps.asset.meta": "632e2e387f10dc89d52a79ecc184ef06f04b7e35843cbe0c6cefd20f6dad36c6",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgBg_MapSmall.asset.meta": "a4344e0875ae73fcfab7579443c81eca749b939f704b6b61a1cb0c4672ad8247",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgBg_MapSmall1.asset.meta": "72e40d1fd2e45c5461f06126ea8e48bc495e91b007ec588e66ba4030e43b7d05",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/GameMatch/GameMatch_Atlas/ImgOffline.asset.meta": "882400be7b9f72712bd907fb120d43597a85835aa0834a7fa51febebabb453d0",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/GameMatch/GameMatch_Atlas/BgImgMatch_Note.asset.meta": "bf72d7be23d243a887e91bca5a4e874af79b3859e5b31974a472a92e07dcc6c0",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/NPCFavor/NPCFavor_Atlas/ImgBg_NPCLove1.asset.meta": "be8864dd7ac8534fafe934022f050cbfb7f15de81f5e65d882550de185dfb650",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/NPCFavor/NPCFavor_Atlas/ImgBg_NPCLove.asset.meta": "1af28a158beacb0991608fd19e467c02cf3d6441d1024d9a6f57e3a1d2e7b4a2",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/NPCFavor/NPCFavor_Atlas/ImgBg_NPCLoveMax.asset.meta": "a3ab9a341e63d804bbbbeef6acad95ba87ba307c6e812843c0a548cbdc8508be",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Store/Store_Atlas/ImgStore_Sellout.asset.meta": "3038b7cee983efad964d7c0544dfe8f85f218ef3a6b00b59cb2a6fddf8c28ec4",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Store/Store_Atlas/BtnStore.asset.meta": "d9578ec288d6533f94aa947baa83214974e9536fc156fc43b35baa86119056ef",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Store/Store_Atlas/ImgDiscount.asset.meta": "40819f2e10107b97a2ff79be2cdeb78f52489841a879094610b802f3cb91790a",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Store/Store_Atlas/ImgBg_Store.asset.meta": "64d92169e5fdc49447592517a6c4249a2fc87b59fcb172a68495e626f29a90f0",
-    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Task/Task_Atlas/ImgNPCUpgrade.asset.meta": "46ddd7914759af139922f399c0a72fe4d5a8d62a168295f251282b7c9d61b241"
+    "unity/Assets/Official/Dungeons/884/Image/UI/Common/Mask/ImgMask.asset.meta": "a8d8fdff924ea2a9befa9d620eb5802950f87306675352b11a624cf0e0d8ff0b"
   },
   "sprites": [
     {
       "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Mask/ImgMask.asset",
-      "previous_sha256": "7135e5a5ff966511f0f6f659c6930c45353c6c6da7a59008ca3890cca95b6542",
       "sha256": "f73a080af55a3546dc2e7871f4ef6f89b23d1bd32041a4081e9dd61198fb85d8",
       "meta_sha256": "a8d8fdff924ea2a9befa9d620eb5802950f87306675352b11a624cf0e0d8ff0b",
       "changes": [
         {
           "offset": 648,
           "guid": "db302ef4a53b2e64da42b3389c4b6331",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 0
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Common/Repeat/ImgLine_MapSmall.asset",
-      "previous_sha256": "1f1fa4f04646343d54d3a215d7aae504e7eaf5c1b6602af76a8ce37622c9259f",
       "sha256": "c7f728d37c03fc1c55f5b98689e6310e26f1e7d2dbb3327835691801724d9cef",
       "meta_sha256": "2fbf056bff82bbb7f7097376597cc1ec529cb5baa4685fb904c3952d78f88efc",
       "changes": [
         {
           "offset": 655,
           "guid": "6456e22c4b73837498154dc3fb4979d2",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 1
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/BgChallengeWindow.asset",
-      "previous_sha256": "364b4587570965e796481aaba4f3e7e984adeaa8a6edb6d296ac3e1629bb4434",
       "sha256": "f320d455004ad98baeb7a2aa3e778e6df5dd4a9eb47640f614b0f54e45ba318a",
       "meta_sha256": "cc9f97700a519893a2840591c3a22f4c695bdb88ab85118ae4b4f712cab0e28c",
       "changes": [
         {
           "offset": 671,
           "guid": "a8aa11ed0fe1b1145a9fa4e5f6c48eeb",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 2
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgBgTopAward.asset",
-      "previous_sha256": "b4f2536738676b36947ae37b7b93213d79ecd72557a97ec8d7c0920427a27d76",
       "sha256": "9c575f8a68969e64f5fb33078b8939a5bb320dca77b12620e5b76fd3553a27b1",
       "meta_sha256": "70e5cff37b70607d09aefb3209830b2f4fb4b4ff2af96f5378f49bf4d0a8b5d0",
       "changes": [
         {
           "offset": 670,
           "guid": "a8aa11ed0fe1b1145a9fa4e5f6c48eeb",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 3
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/IconBattle_Def.asset",
-      "previous_sha256": "f5d010a289c16e5218b6e60e27fdbaa058e59797c041b62577bc56f46c040dc8",
       "sha256": "3d672ae9435365291e180d5ab37953d25bfa8887753ff670f9e5dee57092572c",
       "meta_sha256": "b6e29f52acc78db4c7fe33d1aebc72373e7ca522735d48e1221933bdc84b9df8",
       "changes": [
         {
           "offset": 666,
           "guid": "a8aa11ed0fe1b1145a9fa4e5f6c48eeb",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 4
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgBattle_Lose.asset",
-      "previous_sha256": "44a5738031282c79887deb4282ddc24b5b25ccabda6c5082cdf7444913aa1f2d",
       "sha256": "c2195375c037c6f8e47064802d0b4c90bae2719e169cff1b9df5e937fdfb6192",
       "meta_sha256": "685414c7ff917b504d42d10639e79386ecf6a0547fb0189d0752ffe43564406f",
       "changes": [
         {
           "offset": 670,
           "guid": "a8aa11ed0fe1b1145a9fa4e5f6c48eeb",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 5
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/BgChoose.asset",
-      "previous_sha256": "836d7c8d46d0a06a6ed193070f16301518626a7e21255ea3665f1541f1fb1b56",
       "sha256": "1863897ce7a1e3fefdbe0acda098a400d80570d3fac1c8c1fc05ffbe9c8de555",
       "meta_sha256": "dfdeb534ec12d168e89c91de5a43de0170f1fce2fe01155182db21e6a63debcf",
       "changes": [
         {
           "offset": 661,
           "guid": "a8aa11ed0fe1b1145a9fa4e5f6c48eeb",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 6
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/BgArenaSeason.asset",
-      "previous_sha256": "711e79a7851e99ab0beddbb06c9ba62eef711aed8522635285ce66bede5b641e",
       "sha256": "1784e538f1e3258c30c39412b4668addf5c46d3c481513e4c605bd0afbaf0da8",
       "meta_sha256": "aafca55399e5f31659c0945c4b40501c9fb0c6ae5e35ad83137b4fef5abf1089",
       "changes": [
         {
           "offset": 668,
           "guid": "a8aa11ed0fe1b1145a9fa4e5f6c48eeb",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 7
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgRankingStar.asset",
-      "previous_sha256": "2c5ebf14d09c3843f6379769350ce85d21ea0a78f312d7c9ecb4a0b7180f6775",
       "sha256": "2353fb9ae220c480ef7545a3f250bbe99d644a4abf03f85fcb2013862f555e68",
       "meta_sha256": "2ac6099534f71053e06f9841876f881b35fa6c276f6dea6e9ba6676f34e7d9eb",
       "changes": [
         {
           "offset": 668,
           "guid": "a8aa11ed0fe1b1145a9fa4e5f6c48eeb",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 8
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgPlayerArena.asset",
-      "previous_sha256": "40e1aa5d2f8cec62cea2ef096e98dc0ad77cd8a941c1549050c6de9a6eb0c2d8",
       "sha256": "796d800c715fd3394c6c4253ec8fbd47732fef79729a58cb29646e2b828bd9b8",
       "meta_sha256": "172a4b54ccc65a578075cd2c3aaed96871d79d812f52a80a4698b54e899ba48f",
       "changes": [
         {
           "offset": 672,
           "guid": "a8aa11ed0fe1b1145a9fa4e5f6c48eeb",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 9
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgBgArena_Pet.asset",
-      "previous_sha256": "e9922f924e9f1d1e54313d690163c158a0b425928de6991b3e41013e1853f855",
       "sha256": "7424cf1551d8db66d6b9caca163d806a4486d56fa4282afbb4110bc485b4bf62",
       "meta_sha256": "acff5032aa4171fa60cb048fa5e8076fea842c7df155317dc838e4c5362eec0e",
       "changes": [
         {
           "offset": 670,
           "guid": "a8aa11ed0fe1b1145a9fa4e5f6c48eeb",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 10
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgLineArena.asset",
-      "previous_sha256": "52d19b77316c380a3a126ef2dd90b20e5ec4b6236667d767a0cd3fa4ea7ae1e3",
       "sha256": "a4ac74ee67fdea728db343c73ed7719a82f99fbc8b763999018586e35c8c214e",
       "meta_sha256": "3242e44a1ceb047354a454c4521ea7e96b14ec266737bea69806938e833f0c07",
       "changes": [
         {
           "offset": 666,
           "guid": "a8aa11ed0fe1b1145a9fa4e5f6c48eeb",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 11
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgFightArena_Lose.asset",
-      "previous_sha256": "187cb37054bb18a9b38f41613906d811ffecaa26678c08f11ab1128c431159b2",
       "sha256": "9713ded65408cb1d59775e6fc559de8985a2ed6eef9f63586a63131d540060ff",
       "meta_sha256": "ea479980a1a4e6f53e9868fa80732bb218813e3d7f6db760cacaaeb7af7370a7",
       "changes": [
         {
           "offset": 672,
           "guid": "a8aa11ed0fe1b1145a9fa4e5f6c48eeb",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 12
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgFightArena_Win.asset",
-      "previous_sha256": "8d97eb16ff50b8c374591372960d7358c0c12a84d481dfe1c94f021573d66139",
       "sha256": "4404837ce08fd0667ef7195a85ba13779edfeebdcbe9117e79b4b1d89e8d8a26",
       "meta_sha256": "c2c37fafbd49eeee04c068b15f584ade886bcbc92036c4fc8cae1c5924c199d1",
       "changes": [
         {
           "offset": 671,
           "guid": "a8aa11ed0fe1b1145a9fa4e5f6c48eeb",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 13
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/BG/BG_Atlas/ImgBg_PopUpsTitle_0.asset",
-      "previous_sha256": "045042f3baa72d7ef913cee366e1e505f4e21ee0b67840c8a330310b0ec00df7",
       "sha256": "41078bd9c935e02ff4b88fd4e35e9a9f3b0af3d548a7da4ce833edd731adbdb8",
       "meta_sha256": "4a4987792d2e7bfb2bd015df89ac972c8c58c0668c21286a52b264a5c94879d3",
       "changes": [
         {
           "offset": 667,
           "guid": "fd681b24d31abc0419633e801ac44263",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 14
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgTab.asset",
-      "previous_sha256": "c27aeef85149e44066e4fecb3eae2d7136b72729e6b44e61c6495f2b34fdd5ce",
       "sha256": "067699160cdcfadf85bdb3a4f42a655328c733ccfeaa9cb4817d346014768fb8",
       "meta_sha256": "c0ce406b2377616b86efb1da7b4d404feca13fbee34e88cdbdabc97c72fc98f5",
       "changes": [
         {
           "offset": 662,
           "guid": "572f42fe2cb54ad46b092f614f0550b9",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 15
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/IconBattle_Dot.asset",
-      "previous_sha256": "0ddb333428f6bc00aaf80dab13727916ade936e86090455caad44b85a0b990c7",
       "sha256": "0d4b2023ce2b5589c695b3a906859a8972684caa6dedc1c8bb0b6815f1608585",
       "meta_sha256": "13e4be0755683d3dd9fdc160e8995b0486fefaabbcd75603563efb54ece31216",
       "changes": [
         {
           "offset": 669,
           "guid": "572f42fe2cb54ad46b092f614f0550b9",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 16
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/IconBattle_Buff.asset",
-      "previous_sha256": "361c732b354fd82e81020914c9c4fb878de2ba58e908f4c58f0b91599b9d036f",
       "sha256": "b9eca46d9c323875e2ffc686ddc8d46f1d77c48cf707a5da8dfd44c59b7f76b8",
       "meta_sha256": "c3ba8deeff2142baa47715a8c23e5484d35109e85d480e71ae6d15898dc2e0b7",
       "changes": [
         {
           "offset": 670,
           "guid": "572f42fe2cb54ad46b092f614f0550b9",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 17
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgSub_R1.asset",
-      "previous_sha256": "79e48ef56712a702cb3f9cd29c9e5eaf8b09faefa467ca63a3cdf1acb88a2d8e",
       "sha256": "04eb791f0697a0978230e11c169a68cca92549d7b0a284f11e10a71b1e51ff3d",
       "meta_sha256": "d080e6615a952b903a1a19202f0590ffff81c066ae9b65a3c0fb20eed4b39847",
       "changes": [
         {
           "offset": 665,
           "guid": "572f42fe2cb54ad46b092f614f0550b9",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 18
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgBg_CombatValue.asset",
-      "previous_sha256": "c5bebee181bb21b33cbe0f47bc2a2b6fcb5bd398efdeb481b8ef96fa23b77ee6",
       "sha256": "92bc158b1ed742944a626d4ec11ee9510f08b1175ce361a1d306da9879fbb76b",
       "meta_sha256": "6ac8760e8bca7ca93764ca417915a4352efe2516b61517d3800644f4b92eeac3",
       "changes": [
         {
           "offset": 678,
           "guid": "572f42fe2cb54ad46b092f614f0550b9",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 19
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgBg_Battle.asset",
-      "previous_sha256": "3b3b52f5942cacdac164d2cc582b80c799e4a19db87a42c6d8585a96a440f657",
       "sha256": "8af9cfdf645bd9bd072e5ef728a5a4f37b67165db3ef99e1b5cd1cd670c7cde1",
       "meta_sha256": "62644c67e7e44151a3c8edd47cf0d89a4a3e8618a5046a6e4603595bc084f503",
       "changes": [
         {
           "offset": 671,
           "guid": "572f42fe2cb54ad46b092f614f0550b9",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 20
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/IconBattle_Hps.asset",
-      "previous_sha256": "e3cbb18f5995420ad61ac806259520cdcf85192d1bc39ce709d3d3894a734ece",
       "sha256": "9838ae5a982e7a528f32cfb10f09910a388abc913ea13fb9cd8af99b147e7199",
       "meta_sha256": "632e2e387f10dc89d52a79ecc184ef06f04b7e35843cbe0c6cefd20f6dad36c6",
       "changes": [
         {
           "offset": 669,
           "guid": "572f42fe2cb54ad46b092f614f0550b9",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 21
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgBg_MapSmall.asset",
-      "previous_sha256": "4794c239c71dae7f6a3ee221606d8f9a72351f75f7db16e61c8b0063cfa22426",
       "sha256": "67ff7b95e06636f279395a802eac1c9173a1be1feca6c1952d1d2ca33569668a",
       "meta_sha256": "a4344e0875ae73fcfab7579443c81eca749b939f704b6b61a1cb0c4672ad8247",
       "changes": [
         {
           "offset": 673,
           "guid": "572f42fe2cb54ad46b092f614f0550b9",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 22
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgBg_MapSmall1.asset",
-      "previous_sha256": "03dfd1ad3745552aa2b7f7f4a0311a971c86aef57473c1671531de7d5fe17126",
       "sha256": "d423d02f0a7787979bb6003cd0a0e5463c1fc21987de025f57eff3d6fb513abb",
       "meta_sha256": "72e40d1fd2e45c5461f06126ea8e48bc495e91b007ec588e66ba4030e43b7d05",
       "changes": [
         {
           "offset": 674,
           "guid": "572f42fe2cb54ad46b092f614f0550b9",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 23
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/GameMatch/GameMatch_Atlas/ImgOffline.asset",
-      "previous_sha256": "7417e3eb687db63f00a2f7284b1a852a76273b73cece732833b8a87a9900c333",
       "sha256": "70b2fbfe24dd9b83dcd52a938176018078ba0c094fc2b3cb66de38834bf2cf90",
       "meta_sha256": "882400be7b9f72712bd907fb120d43597a85835aa0834a7fa51febebabb453d0",
       "changes": [
         {
           "offset": 666,
           "guid": "e56f4be7d87926b43924ecb4aa14492c",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 24
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/GameMatch/GameMatch_Atlas/BgImgMatch_Note.asset",
-      "previous_sha256": "a8632946ca09be33067eff891e06a4d7bea6436f7e121513e4ea5e4e97881aa6",
       "sha256": "e1521db813dab2040cd9f30d32f56aa4e13c12bedb627b662bfcbd8c6c266aaf",
       "meta_sha256": "bf72d7be23d243a887e91bca5a4e874af79b3859e5b31974a472a92e07dcc6c0",
       "changes": [
         {
           "offset": 676,
           "guid": "e56f4be7d87926b43924ecb4aa14492c",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 25
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/NPCFavor/NPCFavor_Atlas/ImgBg_NPCLove1.asset",
-      "previous_sha256": "9a4b476dd9f3e489df6604a81f80f12b4b7e0f5530745c6f562b241f32c7abcf",
       "sha256": "918b569596638d1ea5b86aa4cbdf12326bdad4e6de3ee75462f08fd8e9b71d7e",
       "meta_sha256": "be8864dd7ac8534fafe934022f050cbfb7f15de81f5e65d882550de185dfb650",
       "changes": [
         {
           "offset": 669,
           "guid": "6b790fd8e4b95db47819db0cf6a9fc17",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 26
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/NPCFavor/NPCFavor_Atlas/ImgBg_NPCLove.asset",
-      "previous_sha256": "6c6cd0b802b862a4f6b518c806990f8c8ca0d54a3a8b4064c0ca62be85fdbf67",
       "sha256": "3db936a517b7b19287e317d27c3d28b9fcdefa1284afb1df5b0bbbdd2ed96b6f",
       "meta_sha256": "1af28a158beacb0991608fd19e467c02cf3d6441d1024d9a6f57e3a1d2e7b4a2",
       "changes": [
         {
           "offset": 668,
           "guid": "6b790fd8e4b95db47819db0cf6a9fc17",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 27
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/NPCFavor/NPCFavor_Atlas/ImgBg_NPCLoveMax.asset",
-      "previous_sha256": "62c45bddb8ee74ee6895aadadbbfc15ae013055abb2645ae85e736c8e8a60934",
       "sha256": "10e2c9bddf0d4dda4eee8563166e175fceb851cc8543e61c93e7dea992bf77bf",
       "meta_sha256": "a3ab9a341e63d804bbbbeef6acad95ba87ba307c6e812843c0a548cbdc8508be",
       "changes": [
         {
           "offset": 672,
           "guid": "6b790fd8e4b95db47819db0cf6a9fc17",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 28
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Store/Store_Atlas/ImgStore_Sellout.asset",
-      "previous_sha256": "a866bcc1e5fc5ff7892bce1b3b8dc13da771750ccf860da39f0c34d57efde7b1",
       "sha256": "7ea0858621635c382ac01c989d61699728ed1d3330f4fb82df1e7a75c45b307e",
       "meta_sha256": "3038b7cee983efad964d7c0544dfe8f85f218ef3a6b00b59cb2a6fddf8c28ec4",
       "changes": [
         {
           "offset": 670,
           "guid": "683681bcbd444f74cb622d8cee56978e",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 29
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Store/Store_Atlas/BtnStore.asset",
-      "previous_sha256": "1e6b667b8325d42f3326dc3ab618fe4318e5dc6fcdbeae88f89ced3554732a38",
       "sha256": "31157e82303a56f503700a9b44db792953a8f3e6c46bb60161e0f6c6a57a38f3",
       "meta_sha256": "d9578ec288d6533f94aa947baa83214974e9536fc156fc43b35baa86119056ef",
       "changes": [
         {
           "offset": 664,
           "guid": "683681bcbd444f74cb622d8cee56978e",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 30
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Store/Store_Atlas/ImgDiscount.asset",
-      "previous_sha256": "49de80a5423b0d5d68a368d6ae4e037180cdf564c79729e81d24d27ac4d97d44",
       "sha256": "5dc04098609f78151aa4d2057c64df7fb23d827cdb8ce3dbd61052af7eed548d",
       "meta_sha256": "40819f2e10107b97a2ff79be2cdeb78f52489841a879094610b802f3cb91790a",
       "changes": [
         {
           "offset": 665,
           "guid": "683681bcbd444f74cb622d8cee56978e",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 31
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Store/Store_Atlas/ImgBg_Store.asset",
-      "previous_sha256": "e05022b8b91a29db14c546b5b24407d1882a108b63a4a1d570925c14668f4e2b",
       "sha256": "3743fedcbca2f60261b534f516af794e7b94fa1d179278147004bf7334e07164",
       "meta_sha256": "64d92169e5fdc49447592517a6c4249a2fc87b59fcb172a68495e626f29a90f0",
       "changes": [
         {
           "offset": 668,
           "guid": "683681bcbd444f74cb622d8cee56978e",
-          "previous": 2,
           "current": 3
         }
       ],
       "source_index": 32
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Task/Task_Atlas/ImgNPCUpgrade.asset",
-      "previous_sha256": "699d57a2814aa3261196f495745b50a3db4b6b100d766eafdf2581302c701f35",
       "sha256": "9f39e347ef346eae93ba13daac865dde173983a8276e58fa07b6266b1f45670a",
       "meta_sha256": "46ddd7914759af139922f399c0a72fe4d5a8d62a168295f251282b7c9d61b241",
       "changes": [
         {
           "offset": 664,
           "guid": "d77135ef7cb74d44ba9e500446e78183",
-          "previous": 2,
           "current": 3
         }
       ],
@@ -578,42 +426,36 @@
   ],
   "textures": [
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-GameRoom_Atlas-865ed5a4.png",
       "sha256": "4b8453d3907ac1323ca9ff6245873fd7add568092d064f2b342f5e52f6de25f0",
       "meta_sha256": "f9c6ed91f2a9e0a0f5411154d23df9aade6f67582375a5d3379741a126ce3d39",
       "guid": "572f42fe2cb54ad46b092f614f0550b9",
       "source_index": 0
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Common/Repeat/ImgLine_MapSmall.png",
       "sha256": "9e6fb44dd4ac79a110534132ee860401057d65f5814cd84a83b19c2a104537a9",
       "meta_sha256": "39cb1111a37d9cf64f5638797d830befc864a0e512fb39cc285aaeeea5edf3dc",
       "guid": "6456e22c4b73837498154dc3fb4979d2",
       "source_index": 1
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-Store_Atlas-0bacecdb.png",
       "sha256": "7e8a3c1f8d3a2fcf322ae75427a1bda6ad34a203db17532c595d4e774e3e2b3c",
       "meta_sha256": "94d6103df60c39933c7533260d0f166b85cb6d2bb05e1b8c3074380c380a08e8",
       "guid": "683681bcbd444f74cb622d8cee56978e",
       "source_index": 2
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-NPCFavor_Atlas-fd960f21.png",
       "sha256": "7e7887679f1fba5f421941f6bbc59f22001c513b4df41cef9062486a3a31f8b9",
       "meta_sha256": "d8073e77a75814ca21fd8381440cfd08ddaa1fc0e1a434dbdfecfcf6c177a1c8",
       "guid": "6b790fd8e4b95db47819db0cf6a9fc17",
       "source_index": 3
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-Arena_Atlas-a768ac17.png",
       "sha256": "49ddef748ecbfe7dc39fcdf21c07417a44b0877cd95692683f0333f40a553bef",
       "meta_sha256": "8740645c1c31f8067dd87ee472447966cbba2d460c3d97bd674e592a7f163cb6",
       "guid": "a8aa11ed0fe1b1145a9fa4e5f6c48eeb",
       "source_index": 4
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-Task_Atlas-ee0eb949.png",
       "sha256": "c518ad330ad39ef73c10a551dd587bdee5d7a9e89ca53758b8dd2e186c390f46",
       "meta_sha256": "544cc0fcbf88088fa2be05a96654a7e3c0a20aec69e4a9e67e73ef34c1a98e68",
       "guid": "d77135ef7cb74d44ba9e500446e78183",
@@ -627,14 +469,12 @@
       "source_index": 6
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-GameMatch_Atlas-794a559a.png",
       "sha256": "cadfab28bee986f771ecd57ac0cf7f729e872a9d4d17c15c016b1d103598ca6a",
       "meta_sha256": "d6ac351a1f82884b70348e368fa31b567dbabbfe40d6fec7173e157498eb8322",
       "guid": "e56f4be7d87926b43924ecb4aa14492c",
       "source_index": 7
     },
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x2048-ASTC 6x6-BG_Atlas-8f980eda_0.png",
       "sha256": "d6b8f078bab9aee818e873a0ce3d623efdf0b93ee994ba8c87063b72285da90e",
       "meta_sha256": "9c9f58261aa9d38aa8434769a8d9565b5613c9c956f7543b8dde90a8f136867e",
       "guid": "fd681b24d31abc0419633e801ac44263",

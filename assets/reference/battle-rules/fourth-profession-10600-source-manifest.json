@@ -114,7 +114,6 @@
         "raw_size": 6879371,
         "raw_sha256": "4ac3d96c533455cd6c1af8f2c64a3276f4fc21d95764c118f2e4c6fb2de03578"
       },
-      "legacy_prefix": false,
       "payload_sha256": "6af4d01c1608f796541885bff25ac7df67ab27b9f73be4f60738ab01143dcad1",
       "entities": {
         "12050": {
@@ -359,7 +358,6 @@
         "raw_size": 6879371,
         "raw_sha256": "4ac3d96c533455cd6c1af8f2c64a3276f4fc21d95764c118f2e4c6fb2de03578"
       },
-      "legacy_prefix": false,
       "payload_sha256": "08854a710715bf97d6b55b632c4ba02807732524afc1e7f761b7b10e6e6190c2",
       "entities": {
         "25105": {
@@ -892,10 +890,6 @@
     "count": 0,
     "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
   },
-  "reused_native_conversion": {
-    "path": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
-    "sha256": "cdd9985436816a9e37c4c6d6788d4f95b974b016533ce9cbcfa125c61d9de069"
-  },
   "formatters": [
     {
       "path": ".tools/source-packages/current/903_156948/official-code/common-source/Common/ActionComponent.cs",
@@ -1164,52 +1158,27 @@
     "path": "scripts/prepare_third_profession_skill_sources.py",
     "sha256": "fdc779870974b750338dc1e0010be6d0e8710fcc3a2582a73bd233397e76733c"
   },
-  "current_native_conversions": [
-    {
-      "path": "assets/reference/battle-animation/sage-summon-restoration-current-status-graphs-source-manifest.json",
-      "sha256": "761c01fded4d5a59315e79b53abeefb94253074da11d298cf2a8e6344603ede0"
-    },
-    {
-      "path": "assets/reference/battle-animation/sage-summon-restoration-current-skill-graphs-source-manifest.json",
-      "sha256": "fda8f59d9991de0238d6a216627c8edaa59e45a610c14dfe27aa661b26d9dc2a"
-    }
-  ],
+  "current_native_conversions": [],
   "reused_client_implementations": [
     {
-      "historical": {
-        "path": ".tools/source-packages/current/884_156692/official-code/client-source/MyFightStatusRoleDie.cs",
-        "sha256": "f627993e9dc63716d4ff7210011d8fb5b3dadf94ee85fc742f37881fa3061369"
-      },
       "current": {
         "path": ".tools/source-packages/current/903_156948/official-code/client-source/MyFightStatusRoleDie.cs",
         "sha256": "f627993e9dc63716d4ff7210011d8fb5b3dadf94ee85fc742f37881fa3061369"
       }
     },
     {
-      "historical": {
-        "path": ".tools/source-packages/current/884_156692/official-code/client-source/MyFightSkill.cs",
-        "sha256": "9c6035e4ef62e7a7acd5c4346cd2e52bbc6a7e058bee59010ca048bee2fd92af"
-      },
       "current": {
         "path": ".tools/source-packages/current/903_156948/official-code/client-source/MyFightSkill.cs",
         "sha256": "9c6035e4ef62e7a7acd5c4346cd2e52bbc6a7e058bee59010ca048bee2fd92af"
       }
     },
     {
-      "historical": {
-        "path": ".tools/source-packages/current/884_156692/official-code/client-source/MyFightHitFixed.cs",
-        "sha256": "0ca7fd1d15c9892617490bbfcd624dc94f8755a9dbee122c36ee5603d7db82a6"
-      },
       "current": {
         "path": ".tools/source-packages/current/903_156948/official-code/client-source/MyFightHitFixed.cs",
         "sha256": "0ca7fd1d15c9892617490bbfcd624dc94f8755a9dbee122c36ee5603d7db82a6"
       }
     },
     {
-      "historical": {
-        "path": ".tools/source-packages/current/884_156692/official-code/client-source/MyFightDamage.cs",
-        "sha256": "6ce2cb93b6e7df9c11d366ddf5398e8ad90baed282f04318269c521df139ed98"
-      },
       "current": {
         "path": ".tools/source-packages/current/903_156948/official-code/client-source/MyFightDamage.cs",
         "sha256": "6ce2cb93b6e7df9c11d366ddf5398e8ad90baed282f04318269c521df139ed98"

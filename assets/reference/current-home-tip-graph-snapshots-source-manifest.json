@@ -3,18 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/current-home-tip-source-objects-source-manifest.json": "9803bc75dd98f8183b38b5b808efa24e1540a712e2f4e0ecff9f6323ba7a67a9",
-    "assets/reference/home-activity-entry-native-source-manifest.json": "624606ae89e46d91038e1ffac4d6f99a187a8ef87e210d35ced7ef7d0829aa49",
-    "assets/reference/home-bottom-bar-native-source-manifest.json": "29eaeae9fda861cb7df146fda67e77aeaa5eded3ae357f6824eca85865981e58",
-    "assets/reference/home-first-pay-entry-native-source-manifest.json": "1881c7ebe6ea6091372dee3b39778c67d1201306e844c66e7d66cb9428399365",
-    "assets/reference/home-function-entry-native-source-manifest.json": "f25cf95aa208d8fd454d40fb55463099fb3c9a35d1ec38eeddb1f1775f2cc07c",
-    "assets/reference/home-function-menu-native-source-manifest.json": "288893851624ec1ce31cd3782781f9c8a8a6ffe7fbd33bf05f8127c661461a7d",
-    "assets/reference/home-hangup-windows-native-source-manifest.json": "aeaa97b7b7b2314b6042e0cbbd40587dcaade2bca5c2b83c99a978171a8e5276",
-    "assets/reference/home-hud-infrastructure-native-source-manifest.json": "38e903c0062853dc381ea3c3882f2150b45b7378b37b3fee191db2ae703ed380",
-    "assets/reference/home-hud-native-source-manifest.json": "5d36c663f48bf234c89eec121d11e1303f257c60473cdfff159dad7a3a34ba0b",
-    "assets/reference/home-result-ui-native-source-manifest.json": "259707e6a5297cc17c7a339b0fe7386c925c646fabdd22ca44dc874c089158df",
-    "assets/reference/home-social-ui-native-source-manifest.json": "793ab45029ad8259b3065165c41552c4854ed44015f47ddcf838525c5ddd5799",
-    "assets/reference/home-task-ui-native-source-manifest.json": "4aa8dc534bf82c7a4fe8157dbb3dd982db8bd8fd1361235cd3fe6739bb55716a",
     "unity/Assets/Official/Home/UI/ActivityEntry/home-activity-tip-source-objects.json.meta": "b34e7a274f9317f65a327ae2dfa4499419a696347511f6fcf80a1cd031b23445",
     "unity/Assets/Official/Home/UI/BottomBar/home-bottom-tip-source-objects.json.meta": "1497e3b0f7edf7408fe0430e79e1ad1e4044b972e10ba92f3a154a9d7f6034db",
     "unity/Assets/Official/Home/UI/FunctionEntry/home-function-tip-source-objects.json.meta": "2e83a9e1ded473484cb03905ce3cb58882cbf6743fec7c18f79f847352ded71c",
@@ -112,16 +100,8 @@
   "outputs": [
     {
       "path": "unity/Assets/Official/Home/UI/ActivityEntry/home-activity-tip-source-objects.json",
-      "previous_sha256": "d3c876920f22015b6570e11a7890eab3176e1c49fc5257355a48e8b520873f6f",
       "sha256": "28424a577dd12eca2fed3c5ac8e3000edfc0d6c911d158f2d5f10ecc498de082",
       "meta_sha256": "b34e7a274f9317f65a327ae2dfa4499419a696347511f6fcf80a1cd031b23445",
-      "historical_projections": [
-        {
-          "receipt": "assets/reference/home-activity-entry-native-source-manifest.json",
-          "pointer": "/installed_output_sha256/unity~1Assets~1Official~1Home~1UI~1ActivityEntry~1home-activity-tip-source-objects.json",
-          "sha256": "d3c876920f22015b6570e11a7890eab3176e1c49fc5257355a48e8b520873f6f"
-        }
-      ],
       "selector_addresses": [
         {
           "path": "unity/Assets/Official/Home/UI/ActivityEntry/TipAddresses/140130ca2574f3a2.asset",
@@ -392,21 +372,8 @@
     },
     {
       "path": "unity/Assets/Official/Home/UI/BottomBar/home-bottom-tip-source-objects.json",
-      "previous_sha256": "a0688a86639186dd24785ca0938698305f72c159f03fd143e4ec8d579e6f2f08",
       "sha256": "620fb1d32851bd6fb76eaf3f4709419618eecb09d91bf3127cdb7827f91df7e2",
       "meta_sha256": "1497e3b0f7edf7408fe0430e79e1ad1e4044b972e10ba92f3a154a9d7f6034db",
-      "historical_projections": [
-        {
-          "receipt": "assets/reference/home-bottom-bar-native-source-manifest.json",
-          "pointer": "/installed_output_sha256/unity~1Assets~1Official~1Home~1UI~1BottomBar~1home-bottom-tip-source-objects.json",
-          "sha256": "a0688a86639186dd24785ca0938698305f72c159f03fd143e4ec8d579e6f2f08"
-        },
-        {
-          "receipt": "assets/reference/home-bottom-bar-native-source-manifest.json",
-          "pointer": "/reused/57",
-          "sha256": "a0688a86639186dd24785ca0938698305f72c159f03fd143e4ec8d579e6f2f08"
-        }
-      ],
       "selector_addresses": [
         {
           "path": "unity/Assets/Official/Home/UI/BottomBar/TipAddresses/031ed4bde9b8eb2c.asset",
@@ -1066,16 +1033,8 @@
     },
     {
       "path": "unity/Assets/Official/Home/UI/FunctionEntry/home-function-tip-source-objects.json",
-      "previous_sha256": "917f52a15b65a8b56ccd4a5af966429562111e4c780ddb08369862a18d052322",
       "sha256": "6ca7db72dcfe286dbf6efd5fbab145adaad1741614cca73b1d6531c88b11c40d",
       "meta_sha256": "2e83a9e1ded473484cb03905ce3cb58882cbf6743fec7c18f79f847352ded71c",
-      "historical_projections": [
-        {
-          "receipt": "assets/reference/home-function-entry-native-source-manifest.json",
-          "pointer": "/installed_output_sha256/unity~1Assets~1Official~1Home~1UI~1FunctionEntry~1home-function-tip-source-objects.json",
-          "sha256": "917f52a15b65a8b56ccd4a5af966429562111e4c780ddb08369862a18d052322"
-        }
-      ],
       "selector_addresses": [
         {
           "path": "unity/Assets/Official/Home/UI/FunctionEntry/TipAddresses/b4f375ddbf7dddc1.asset",
@@ -1406,16 +1365,8 @@
     },
     {
       "path": "unity/Assets/Official/Home/UI/FunctionMenu/home-menu-tip-source-objects.json",
-      "previous_sha256": "54f5c644984747f6eb0dad52914fa730844c569d8e2482ceb8e39a0fdd98bf31",
       "sha256": "d5c2b9ce0c8c16699a7b4ca8e325b82bb3cf6049ec01ed1032d0650eef8c6127",
       "meta_sha256": "37c49b4fcfa19c898a5399fa088aeb321b1be9ad0af6359327a01ca72aeb3367",
-      "historical_projections": [
-        {
-          "receipt": "assets/reference/home-function-menu-native-source-manifest.json",
-          "pointer": "/installed_output_sha256/unity~1Assets~1Official~1Home~1UI~1FunctionMenu~1home-menu-tip-source-objects.json",
-          "sha256": "54f5c644984747f6eb0dad52914fa730844c569d8e2482ceb8e39a0fdd98bf31"
-        }
-      ],
       "selector_addresses": [
         {
           "path": "unity/Assets/Official/Home/UI/FunctionMenu/TipAddresses/00389879094b54b1.asset",
@@ -1826,16 +1777,8 @@
     },
     {
       "path": "unity/Assets/Official/Home/UI/Hud/home-hud-tip-source-objects.json",
-      "previous_sha256": "917f52a15b65a8b56ccd4a5af966429562111e4c780ddb08369862a18d052322",
       "sha256": "6ca7db72dcfe286dbf6efd5fbab145adaad1741614cca73b1d6531c88b11c40d",
       "meta_sha256": "09c4976c9a244ad231790d68d454051b4e62771a6fc31d190ae18b5154b74193",
-      "historical_projections": [
-        {
-          "receipt": "assets/reference/home-hud-native-source-manifest.json",
-          "pointer": "/installed_output_sha256/unity~1Assets~1Official~1Home~1UI~1Hud~1home-hud-tip-source-objects.json",
-          "sha256": "917f52a15b65a8b56ccd4a5af966429562111e4c780ddb08369862a18d052322"
-        }
-      ],
       "selector_addresses": [
         {
           "path": "unity/Assets/Official/Home/UI/Hud/TipAddresses/b4f375ddbf7dddc1.asset",

@@ -2,18 +2,14 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/home-hud-frame-native-source-manifest.json": "786a1bcd2dea7fbc9d22a9c49889a8430eb2262ef34ccc6e9fd4921c7994a6a9",
     "unity/Assets/Official/Home/UI/HudFrame/HomeHudFrame.prefab": "94393f57ff4d54eb9609e42ee63cfe8859ea7233a0c0a9661e28f1e99207a900",
     "unity/Assets/Official/Home/UI/HudFrame/HomeHudFrame.prefab.meta": "3bffbb65cf431a1080fde4212e5e2a5b2d8e563f3cf28ba6ebf61c9b6e48a72f",
-    "assets/reference/current-home-screen-images-source-manifest.json": "5a260f769d259747bf03d25d61ecc90e0ce7eb5ee0943df854849258be474420",
     "unity/Assets/Official/Home/UI/ScreenFrame/Image/UI/Loading/ImgBg_loading_0.asset": "4283bdab13d38a5198e644debc42f9f655c614f11971d9b4c88675d66455583a",
     "unity/Assets/Official/Home/UI/ScreenFrame/Image/UI/Loading/ImgBg_loading_0.asset.meta": "ed41b80302271576f96ce58ee9244003cd4884b2279e38e2707b2ef4d10041b6",
     "unity/Assets/Official/Home/UI/ScreenFrame/Converted/34302e790a07c4f2.asset": "f82719b85729a2d4409d77507282de711210c9b6af9e15e32b6030c759c1b623",
     "unity/Assets/Official/Home/UI/ScreenFrame/Converted/34302e790a07c4f2.asset.meta": "1c31727ae3aa5ffe572b214b49fee61c5a79ab10c90b3c51996b2b94c48a1b72",
-    "assets/reference/current-partner-panel-images-source-manifest.json": "b312bc7ba2db0c59d5e758995336890033ccf478ba80d034221e4697a0b0c39e",
     "unity/Assets/Official/Partners/UI/Card/Image/UI/Common/Common_Atlas/C_none_0.asset": "c878de3fe7f240ac785f9bf081f8a8a5adc7ddb95f930fc4548375848c2fcedc",
     "unity/Assets/Official/Partners/UI/Card/Image/UI/Common/Common_Atlas/C_none_0.asset.meta": "b473d70e4460bae02a3ff40de523fa13eec603864c52f39c2b75e73c92b7db6f",
-    "assets/reference/current-partner-atlas-duplicates-source-manifest.json": "684f409722ef3cb1f16db263d17e411ac81464ee4193c9ed07b54e83d84c27f4",
     "unity/Assets/Official/Partners/UI/Card/Converted/65b73523b080e5e7.asset": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
     "unity/Assets/Official/Partners/UI/Card/Converted/65b73523b080e5e7.asset.meta": "72b156950e249ca94ae8df0294acf646dfd1ccf163fc31211826fe6343664471",
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
@@ -23,7 +19,6 @@
     "scripts/prepare_home_screen_native.py": "d5808ef12dec30e9599c4fcd68c28d37075c82d1b61ee8a0f6f828610869e2c4",
     "scripts/bind_current_home_hud_frame.py": "68b0c6e17a1bc9b160fcc01d418879aac5709896a5df4ad09de0b646541a0d65"
   },
-  "historical_receipt": "assets/reference/home-hud-frame-native-source-manifest.json",
   "current_source": {
     "bundle": "defaultpackage_assets_prefabs_ui_main.bundle",
     "bundle_hash": "c0c008fff237b5ee659d9cd6a193e208",
@@ -252,28 +247,24 @@
       "path": "unity/Assets/Official/Home/UI/ScreenFrame/Image/UI/Loading/ImgBg_loading_0.asset",
       "sha256": "4283bdab13d38a5198e644debc42f9f655c614f11971d9b4c88675d66455583a",
       "meta_sha256": "ed41b80302271576f96ce58ee9244003cd4884b2279e38e2707b2ef4d10041b6",
-      "receipt": "assets/reference/current-home-screen-images-source-manifest.json",
       "receipt_sha256": "5a260f769d259747bf03d25d61ecc90e0ce7eb5ee0943df854849258be474420"
     },
     {
       "path": "unity/Assets/Official/Home/UI/ScreenFrame/Converted/34302e790a07c4f2.asset",
       "sha256": "f82719b85729a2d4409d77507282de711210c9b6af9e15e32b6030c759c1b623",
       "meta_sha256": "1c31727ae3aa5ffe572b214b49fee61c5a79ab10c90b3c51996b2b94c48a1b72",
-      "receipt": "assets/reference/current-home-screen-images-source-manifest.json",
       "receipt_sha256": "5a260f769d259747bf03d25d61ecc90e0ce7eb5ee0943df854849258be474420"
     },
     {
       "path": "unity/Assets/Official/Partners/UI/Card/Image/UI/Common/Common_Atlas/C_none_0.asset",
       "sha256": "c878de3fe7f240ac785f9bf081f8a8a5adc7ddb95f930fc4548375848c2fcedc",
       "meta_sha256": "b473d70e4460bae02a3ff40de523fa13eec603864c52f39c2b75e73c92b7db6f",
-      "receipt": "assets/reference/current-partner-panel-images-source-manifest.json",
       "receipt_sha256": "b312bc7ba2db0c59d5e758995336890033ccf478ba80d034221e4697a0b0c39e"
     },
     {
       "path": "unity/Assets/Official/Partners/UI/Card/Converted/65b73523b080e5e7.asset",
       "sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
       "meta_sha256": "72b156950e249ca94ae8df0294acf646dfd1ccf163fc31211826fe6343664471",
-      "receipt": "assets/reference/current-partner-atlas-duplicates-source-manifest.json",
       "receipt_sha256": "684f409722ef3cb1f16db263d17e411ac81464ee4193c9ed07b54e83d84c27f4"
     }
   ],

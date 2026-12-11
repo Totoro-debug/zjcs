@@ -1,29 +1,5 @@
 {
   "manifest": "911_156995",
-  "originals": [
-    {
-      "id": "playable_die_1",
-      "shared_dependency_bundle": "defaultpackage_share_d6f0ff729e8d876a8892766fd99144a2.bundle",
-      "native_export_meta": {
-        "path": ".tools/source-packages/current/soul-splash-group-actors/native-export/ExportedProject/Assets/Prefabs/Playables/playable_die_1.prefab.meta",
-        "sha256": "8e90eafbad5e7d062cc8a066e9131a563c05d9458a78fe3fc7593b4df97d78c4"
-      },
-      "original_game_object_name": "playable_die_1",
-      "original_game_object_sha256": "1bea8d7c1d9bf62a30cd5029cf1836b26753cb4784a70e1af0244c601ee4b0aa",
-      "source": {
-        "bundle": "defaultpackage_share_d6f0ff729e8d876a8892766fd99144a2.bundle",
-        "bundle_hash": "e0be471846cb0ee4830333bb84530f97",
-        "path_id": "-7962210796830536476",
-        "origin": "apk_zip",
-        "manifest": "911_156995",
-        "apk_manifest": "895_156822",
-        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
-        "apk_entry": "assets/yoo/DefaultPackage/e0be471846cb0ee4830333bb84530f97.bundle",
-        "raw_size": 4940,
-        "raw_sha256": "3856bdbfede3444a2f94ac12fbc2e8819d6a5670f38bc1a4d60ee68fe2cfc251"
-      }
-    }
-  ],
   "native_export_receipt": {
     "path": ".tools/source-packages/current/soul-splash-group-actors/native-export-source-manifest.json",
     "sha256": "90d68df3c4225f11c57e1215c8118552d95040a9c5cdd237d08d59ef4392110c"
@@ -1863,12 +1839,7 @@
   ],
   "external_assets": [],
   "native_scripts": [],
-  "runtime_receipts": [
-    {
-      "path": "assets/reference/battle-animation/scene-player-animator-source-manifest.json",
-      "sha256": "b4df5fb5dd61a7fa98413b6d7868e7ad9a1aecd20434deb8653886331c745311"
-    }
-  ],
+  "runtime_receipts": [],
   "generator": {
     "path": "scripts/prepare_battle_summon_role_views.py",
     "sha256": "797e565a33b13b95cbad608438e60eaa9808e67da5da20db84223542872f1085"
@@ -2717,7 +2688,6 @@
         },
         "object_sha256": "321d6b09c09404ba43da66e484528cb1eddf00b85f74e45a68a748128bee5f42",
         "payload_sha256": "c2eb820cc52cba5be86cf98f6f91fe4628ad62e805003afecff7749502b019c1",
-        "legacy_prefix": false,
         "entities": {
           "3205": {
             "parent": 0,
@@ -2816,16 +2786,8 @@
       "sha256": "78a971ea06b729aab02dd946c5e2445ba6fe9f1e914e12f6682b628b3dace561"
     },
     {
-      "path": "assets/reference/battle-animation/soul-splash-group-3205-current-animation-controllers-source-manifest.json",
-      "sha256": "2dffd5b043fe25614702f4cf0adb4d9388045ea0bd2ceb3f31d2491fa18109a3"
-    },
-    {
       "path": "assets/reference/battle-animation/soul-splash-group-3205-current-attachments-source-manifest.json",
       "sha256": "62973d3b09d0b96cdcddda67da5f258759538b2921afc7971de586a47ed88d2f"
-    },
-    {
-      "path": "assets/reference/battle-animation/soul-splash-group-3205-current-shadow-source-manifest.json",
-      "sha256": "9321838f05f230c56d84070bb57ab98466cd7fe5d6dfc6fda0c6e33d4f4e4e47"
     }
   ],
   "native_actor_installer": {

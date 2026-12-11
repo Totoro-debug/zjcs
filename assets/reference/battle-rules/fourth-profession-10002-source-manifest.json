@@ -116,7 +116,6 @@
         "raw_size": 6879371,
         "raw_sha256": "4ac3d96c533455cd6c1af8f2c64a3276f4fc21d95764c118f2e4c6fb2de03578"
       },
-      "legacy_prefix": false,
       "payload_sha256": "6a284627f44df109d8f909ae8130e25a2e148970bb2fb2d106415e8e40b760ab",
       "entities": {
         "11450": {
@@ -864,7 +863,6 @@
         "raw_size": 6879371,
         "raw_sha256": "4ac3d96c533455cd6c1af8f2c64a3276f4fc21d95764c118f2e4c6fb2de03578"
       },
-      "legacy_prefix": false,
       "payload_sha256": "fe719a29697828c9d1b759acd8965d75a6a1fee2f1ad9a7b0d9a7c567a49157a",
       "entities": {
         "24234": {
@@ -2130,10 +2128,6 @@
     "count": 456,
     "sha256": "8f2fbe4b133ffd7035125fc7c75c666265265794a35a4f30296545a4b7a9c393"
   },
-  "reused_native_conversion": {
-    "path": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
-    "sha256": "cdd9985436816a9e37c4c6d6788d4f95b974b016533ce9cbcfa125c61d9de069"
-  },
   "formatters": [
     {
       "path": ".tools/source-packages/current/903_156948/official-code/common-source/Common/ActionComponent.cs",
@@ -2398,68 +2392,39 @@
     "path": "scripts/prepare_third_profession_skill_sources.py",
     "sha256": "9c813af99fe228e1ec65273a815cc58eed685aa30dc381aa64c9659831bbd4e8"
   },
-  "current_native_conversions": [
-    {
-      "path": "assets/reference/battle-animation/star-burst-current-graphs-source-manifest.json",
-      "sha256": "15e60ed149c974799ca48f8e35919403fdc77ebd0e6c8649342322977957951c"
-    }
-  ],
+  "current_native_conversions": [],
   "reused_client_implementations": [
     {
-      "historical": {
-        "path": ".tools/source-packages/current/884_156692/official-code/client-source/MyFightStatus.cs",
-        "sha256": "6703467530851893a67bd76e3d6a2d15253cf336d3c6abe23b6a1a104ddace1d"
-      },
       "current": {
         "path": ".tools/source-packages/current/903_156948/official-code/client-source/MyFightStatus.cs",
         "sha256": "6703467530851893a67bd76e3d6a2d15253cf336d3c6abe23b6a1a104ddace1d"
       }
     },
     {
-      "historical": {
-        "path": ".tools/source-packages/current/884_156692/official-code/client-source/MyAction.cs",
-        "sha256": "6adf75aa0f477aab0ada42d10bd0b3ea7e8b3a77b111e02206faa7aa15e9a140"
-      },
       "current": {
         "path": ".tools/source-packages/current/903_156948/official-code/client-source/MyAction.cs",
         "sha256": "6adf75aa0f477aab0ada42d10bd0b3ea7e8b3a77b111e02206faa7aa15e9a140"
       }
     },
     {
-      "historical": {
-        "path": ".tools/source-packages/current/884_156692/official-code/client-source/MyEntity.cs",
-        "sha256": "1d3cb29ee8e21bb2e8717aa95c8922434f1a20bf90fafb941b5ffcbf26bd2ae1"
-      },
       "current": {
         "path": ".tools/source-packages/current/903_156948/official-code/client-source/MyEntity.cs",
         "sha256": "1d3cb29ee8e21bb2e8717aa95c8922434f1a20bf90fafb941b5ffcbf26bd2ae1"
       }
     },
     {
-      "historical": {
-        "path": ".tools/source-packages/current/884_156692/official-code/client-source/MyFightSkill.cs",
-        "sha256": "9c6035e4ef62e7a7acd5c4346cd2e52bbc6a7e058bee59010ca048bee2fd92af"
-      },
       "current": {
         "path": ".tools/source-packages/current/903_156948/official-code/client-source/MyFightSkill.cs",
         "sha256": "9c6035e4ef62e7a7acd5c4346cd2e52bbc6a7e058bee59010ca048bee2fd92af"
       }
     },
     {
-      "historical": {
-        "path": ".tools/source-packages/current/884_156692/official-code/client-source/MyFightHitFixed.cs",
-        "sha256": "0ca7fd1d15c9892617490bbfcd624dc94f8755a9dbee122c36ee5603d7db82a6"
-      },
       "current": {
         "path": ".tools/source-packages/current/903_156948/official-code/client-source/MyFightHitFixed.cs",
         "sha256": "0ca7fd1d15c9892617490bbfcd624dc94f8755a9dbee122c36ee5603d7db82a6"
       }
     },
     {
-      "historical": {
-        "path": ".tools/source-packages/current/884_156692/official-code/client-source/MyFightDamage.cs",
-        "sha256": "6ce2cb93b6e7df9c11d366ddf5398e8ad90baed282f04318269c521df139ed98"
-      },
       "current": {
         "path": ".tools/source-packages/current/903_156948/official-code/client-source/MyFightDamage.cs",
         "sha256": "6ce2cb93b6e7df9c11d366ddf5398e8ad90baed282f04318269c521df139ed98"

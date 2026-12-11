@@ -3,9 +3,6 @@
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "generator_sha256": "8d4526eabec52e135b16c8e3661aba444482400cf847f103e1d747f8037ee9e7",
   "inputs": {
-    "assets/reference/official-map/map13-native-flags-source-manifest.json": "1c9f2094f20948bb97a4a27710e2b4929d1b87afaac42b4f96b9080b68a77f0f",
-    "assets/reference/official-map/map13-native-flags-binding-source-manifest.json": "bc1679ead82f16827e069e6faef63821048fab98f8c25044fba101df1a590bd6",
-    "unity/Assets/Official/World/Map/13/Source/native-flags.json": "fc93cb4fcfa9798f75fa48b330cfe00b6038ce93591061f720c8467b59efef18",
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     "unity/Assets/Official/World/Map/13/NativeFlags/map_yuanShuiShenShe_Piaodai_01-loop.anim": "548c7d2e8725e0a49de06e13cdd883e25beb8526b90a42ba9afa032dfb10e3f9",
     "unity/Assets/Official/World/Map/13/NativeFlags/map_yuanShuiShenShe_Piaodai_01-loop.anim.meta": "9cc57ba7ba79b70c426359b46d61a34516078a1821ed10e80612fbb0e2497dd4",
@@ -267,16 +264,5 @@
       "format": "Existing native skeletal-loop projection, original clock clip or derived controller; identical complete source bundle and decoded configuration, installed bytes, GUID and local IDs retained"
     }
   ],
-  "historical_projection": {
-    "receipt": "assets/reference/official-map/map13-native-flags-source-manifest.json",
-    "revision": "6c4d4a02ac2daedc2aba4e781be7112610c16a52",
-    "sha256": "9aaf893a4598a681d602125b6c4ea6506f6a5ff8b2e5255af083b6f687e40f20"
-  },
-  "configuration": {
-    "path": "unity/Assets/Official/World/Map/13/Source/native-flags.json",
-    "sha256": "fc93cb4fcfa9798f75fa48b330cfe00b6038ce93591061f720c8467b59efef18",
-    "manifest": "871_156598",
-    "scope": "Existing skeletal-loop and clock/controller projection inputs only; texture, shader, mesh and scene-instance sources remain independently maintained."
-  },
   "operation": "Associate only existing flag animation outputs with current complete bundle bytes and original skeleton/atlas/material object identities. Verify the decoded configuration against its historical output and the native binding receipt against that exact source receipt. Preserve complete same-format animations and metadata without converting unused resources or adding runtime source-version selection."
 }

@@ -11,10 +11,6 @@
       "sha256": "a6d1fca63d9c5749bf36951a843debd0895da60b6c3228107a0242d0b7d081da"
     },
     {
-      "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
-      "sha256": "b5180cbf899b69a8da44a323ae956eec3a9dee709fdbefeb1deee373fc594f6a"
-    },
-    {
       "path": "unity/Assets/StreamingAssets/Dungeons/UI/npc-adventure-bindings.json",
       "sha256": "3ee19f0e334ddaae8e3f5c117a5c7d346657c787aefbd384b0348dfb4018e931"
     },
@@ -240865,14 +240861,6 @@
       "sha256": "9a1697c407e40b2c9e200dd743a51ae2c79eac2ae8e16d11987c8cca96031503"
     },
     {
-      "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
-      "sha256": "05270425ad8e74fd391f585ed4fb4b77868720fd8fd248722bea73d9f080642f"
-    },
-    {
-      "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json.meta",
-      "sha256": "bca151bd00b80ccca5dd6e4648f9230113d9991ae1d41310e985732cabff24bd"
-    },
-    {
       "path": "unity/Assets/StreamingAssets/Dungeons/UI/npc-adventure-bindings.json",
       "sha256": "bf4352d4f2488f9ca2ae9598a34f37d0715ad9b53eb23c3de57abe32c18f0553"
     },
@@ -241017,18 +241005,6 @@
       "sha256": "dbb1d4da989b2d2a4bd808fd50c8e882c67370c28ee7c55cb3529466d125b000"
     },
     {
-      "path": "assets/reference/npc-adventure-ui/884_156692/source-manifest.json",
-      "sha256": "7a211fd0e853101fd78445193b05c4bcf433c18ecb8aebd53806c50542958f98"
-    },
-    {
-      "path": "assets/reference/dungeon-ui/route-presenter-source-manifest.json",
-      "sha256": "8b65213b146cf2a2e95425c6e4635b98ab3e285066794902797b225218f6a116"
-    },
-    {
-      "path": "assets/reference/dungeon-ui/matching-panel-source-manifest.json",
-      "sha256": "d28cfe22ef9c83baad804e5b62ac068dd6761d6c26ff7f095db84f88946e4a88"
-    },
-    {
       "path": "unity/Assets/Official/Dungeons/Images/note_DemonBattleEntry-154d5d5c9e.texture2d.asset",
       "sha256": "2c0f0017c51e1c250bc336bd04670f17cbe0ea12fc550a3ccfd96676150f8876"
     },
@@ -241120,21 +241096,8 @@
       }
     ]
   },
-  "legacy_images_removed": true,
-  "current_appearance_bindings": "assets/reference/dungeon-ui/current-appearance-source-manifest.json",
-  "current_title_bindings": "assets/reference/dungeon-ui/current-titles-source-manifest.json",
-  "shared_runtime_consumers": {
-    "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json": "assets/reference/dungeon-ui/current-probability-source-manifest.json",
-    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonUiBindingModule.cs": "assets/reference/dungeon-ui/current-node-reward-source-manifest.json",
-    "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.Dungeons.cs": "assets/reference/dungeon-ui/current-probability-source-manifest.json",
-    "unity/Assets/Game/Runtime/Presentation/Home/Zjcs.Presentation.Home.asmdef": "assets/reference/dungeon-ui/current-result-window-source-manifest.json",
-    "unity/Assets/StreamingAssets/Dungeons/UI/npc-adventure-bindings.json": "assets/reference/dungeon-ui/current-node-reward-source-manifest.json"
-  },
+  "shared_runtime_consumers": {},
   "native_entry_extension": {
-    "receipt": {
-      "path": "assets/reference/dungeon-ui/current-native-image-bindings-source-manifest.json",
-      "sha256": "fc250a4a411f7e8d90d8cb5a41fdba1576ca7d6f745bf61a106411f58226024c"
-    },
     "scope": "Two current native entry sprites and complete textures additionally consumed by retained embedded layouts; original image validation remains scoped to its recorded inputs."
   }
 }

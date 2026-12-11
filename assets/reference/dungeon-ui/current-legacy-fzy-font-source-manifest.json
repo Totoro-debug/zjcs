@@ -4,7 +4,6 @@
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
     "unity/Assets/Official/Dungeons/884/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset.meta": "81543c8635ffe624a3858e81de09c5bb39325579fa6e4c58354b763674eecfb7",
-    "assets/reference/current-dungeon-dynamic-font-material-source-manifest.json": "84a74533a1eb99ea065dfd5419dfedff1b1e96612e1da01585b687926643cba7",
     "unity/Assets/Official/Dungeons/884/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_2.mat": "ed958048e908ee26c3d3a1468bceb80a11fa28c0fa9b79a27bbef7d915bcc174",
     "unity/Assets/Official/Dungeons/884/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_2.mat.meta": "3203ceb1c8a55cf38ebfef072640da6123ef8c9f23cd379162c2a9724e8ff30a",
     "unity/Assets/Official/Dungeons/884/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic Atlas_0.png": "13120d0b0bb3b9f6af23a80e88a81dcfab4fc11da9da994ea3eb414e1f467563",
@@ -498,7 +497,6 @@
   "outputs": [
     {
       "path": "unity/Assets/Official/Dungeons/884/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
-      "previous_sha256": "c775159727acc550a82b0ecc2ad98ff788ac29d2643147df18222189b88e8e70",
       "sha256": "6a4a888c986963243875eba92d9c2ee06cf1ec2986771c836224f32134acc23c",
       "meta_sha256": "81543c8635ffe624a3858e81de09c5bb39325579fa6e4c58354b763674eecfb7",
       "source": {
@@ -523,11 +521,7 @@
       "native_glyphs": 2,
       "native_characters": 2,
       "format_change": false,
-      "validation_required": false,
-      "historical": {
-        "git_commit": "25c349143ec8103451a1dcdca4cf4b62b8549760",
-        "sha256": "c775159727acc550a82b0ecc2ad98ff788ac29d2643147df18222189b88e8e70"
-      }
+      "validation_required": false
     }
   ],
   "schemas": {
@@ -2121,16 +2115,8 @@
   "source_proofs": {
     "current_material": {
       "path": "unity/Assets/Official/Dungeons/884/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_2.mat",
-      "previous_sha256": "f465cf50b955ba2a9f593f4594bcc53e831682c68fce2eec2bfca9e873f8b69a",
       "sha256": "ed958048e908ee26c3d3a1468bceb80a11fa28c0fa9b79a27bbef7d915bcc174",
       "meta_sha256": "3203ceb1c8a55cf38ebfef072640da6123ef8c9f23cd379162c2a9724e8ff30a",
-      "historical": [
-        {
-          "receipt": "assets/reference/dungeon-ui/884_156692/prefab-binding-source-manifest.json",
-          "pointer": "/native_route_dependencies/current/assets/52/sha256",
-          "sha256": "f465cf50b955ba2a9f593f4594bcc53e831682c68fce2eec2bfca9e873f8b69a"
-        }
-      ],
       "history_transition": null,
       "sources": [
         {
@@ -2165,7 +2151,6 @@
                 "bundle_size": 2934299,
                 "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
               },
-              "receipt": "assets/reference/current-existing-material-payloads-source-manifest.json",
               "record_pointer": "/outputs/0/references/0",
               "retained_texture": false,
               "class_id": 48

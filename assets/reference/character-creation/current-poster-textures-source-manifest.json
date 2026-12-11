@@ -3,7 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/character-creation/poster-textures-source-manifest.json": "ad7e781e843781bfe2cb63931f90d46522c0ebc73db07ff43765a88628347eb6",
     "scripts/restore_creation_poster_textures.py": "6d18b2bad8788ad284cbb487a75b2cb28de6e929dd03a6faaf46d55058afb41b",
     "unity/Assets/Official/CharacterCreation/RuntimeUI/Sprites/ImgRole_Male-f13908db32.png.meta": "6d16e30302345be42b2f936f4a3b50f438f6d8850e43912d10e65bc8576c94ff",
     "unity/Assets/Official/CharacterCreation/RuntimeUI/Sprites/ImgRole_Female-49e8988709.png.meta": "a64779734ac3f5fa2d3073c521d30ec23e4ed551eeae03afa60d8bfbf5bda98b",
@@ -17,7 +16,6 @@
   "outputs": [
     {
       "path": "unity/Assets/Official/CharacterCreation/RuntimeUI/Sprites/ImgRole_Male-f13908db32.png",
-      "previous_sha256": "76416a6cda4a1f16bbe8b2eae0aa77a16d01e53e1618eb201514b395087822aa",
       "sha256": "76416a6cda4a1f16bbe8b2eae0aa77a16d01e53e1618eb201514b395087822aa",
       "meta_sha256": "6d16e30302345be42b2f936f4a3b50f438f6d8850e43912d10e65bc8576c94ff",
       "guid": "e270232b51e60a642a7449070ce26311",
@@ -60,37 +58,10 @@
           ],
           "mip_count": 1
         }
-      },
-      "historical": {
-        "receipt": "assets/reference/character-creation/poster-textures-source-manifest.json",
-        "original": {
-          "name": "ImgRole_Male",
-          "sprite_path_id": -875077172619116736,
-          "texture_path_id": -9214016174430290112,
-          "source_cropped_sha256": "195cbe178efba8315b849bc5944df84089cab9632b2c65af1c2104ca53f4f823",
-          "source_cropped_size": [
-            676,
-            1446
-          ],
-          "source_rect": [
-            754.0,
-            1485.0
-          ],
-          "texture_rect_offset": [
-            38.087093353271484,
-            0.0
-          ],
-          "path": "unity/Assets/Official/CharacterCreation/RuntimeUI/Sprites/ImgRole_Male-f13908db32.png",
-          "sha256": "76416a6cda4a1f16bbe8b2eae0aa77a16d01e53e1618eb201514b395087822aa",
-          "bytes": 635172,
-          "binding": "CreatePlayerPanel/Content/BgGo/RoleContent/MaleGo/ColorImg/RoleImg"
-        },
-        "identical_complete_bundle_sha256": "231020bc6c1f399ca72997a099ee4f26c8735afe576795fb7d3bcdafbf7d9ce4"
       }
     },
     {
       "path": "unity/Assets/Official/CharacterCreation/RuntimeUI/Sprites/ImgRole_Female-49e8988709.png",
-      "previous_sha256": "92f501a48599850f898e40e5aa8b509f558ec2eb470bd79edd836e1f3ccc82d8",
       "sha256": "92f501a48599850f898e40e5aa8b509f558ec2eb470bd79edd836e1f3ccc82d8",
       "meta_sha256": "a64779734ac3f5fa2d3073c521d30ec23e4ed551eeae03afa60d8bfbf5bda98b",
       "guid": "347c89efd04d1e24a8cb4b5d17499b27",
@@ -133,32 +104,6 @@
           ],
           "mip_count": 1
         }
-      },
-      "historical": {
-        "receipt": "assets/reference/character-creation/poster-textures-source-manifest.json",
-        "original": {
-          "name": "ImgRole_Female",
-          "sprite_path_id": 1724044646271766493,
-          "texture_path_id": -5268907059091517475,
-          "source_cropped_sha256": "804d6e87c6288aad3024de23122da112363263baf01405f82cd88dd8d7549900",
-          "source_cropped_size": [
-            804,
-            1447
-          ],
-          "source_rect": [
-            879.0,
-            1486.0
-          ],
-          "texture_rect_offset": [
-            40.07612228393555,
-            0.0
-          ],
-          "path": "unity/Assets/Official/CharacterCreation/RuntimeUI/Sprites/ImgRole_Female-49e8988709.png",
-          "sha256": "92f501a48599850f898e40e5aa8b509f558ec2eb470bd79edd836e1f3ccc82d8",
-          "bytes": 645478,
-          "binding": "CreatePlayerPanel/Content/BgGo/RoleContent/FemaleGo/ColorImg/RoleImg"
-        },
-        "identical_complete_bundle_sha256": "231020bc6c1f399ca72997a099ee4f26c8735afe576795fb7d3bcdafbf7d9ce4"
       }
     }
   ],

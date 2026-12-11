@@ -12,7 +12,7 @@
 
 ## 原始官方实现
 
-邀请窗口沿用原生 prefab、虚拟列表及安全区域适配。来源凭据见 [邀请界面来源清单](../../assets/reference/npc-assistance/team-ui-source-manifest.json)。
+邀请窗口沿用原生 prefab、虚拟列表及安全区域适配。来源凭据见 邀请界面来源清单。
 
 组队下拉框的既有控制器和空闲片段按[当前下拉控件来源](../../assets/reference/npc-assistance/current-team-dropdown-controller-source-manifest.json)维护；完整状态机与当前共用控制器一致，三个动作分别对应现有当前片段，保留原目录、GUID、对象编号及导入设置。窗口层级及交互字段分别维护来源。
 

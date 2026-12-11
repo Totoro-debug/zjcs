@@ -237,10 +237,6 @@
       "sha256": "ad234a16bd04c7573225e66801322e25597592e48c1c372bf2bc467e37e98702"
     },
     {
-      "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
-      "sha256": "05270425ad8e74fd391f585ed4fb4b77868720fd8fd248722bea73d9f080642f"
-    },
-    {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.DungeonClaimWindows.cs.meta",
       "sha256": "e3b80e1256c2893e088d0d25ed1e73de056ca6f3fc08194190216f564c221b94"
     }
@@ -358,9 +354,5 @@
     "sha256": "858915db54f0d7e4741f68b5c1d7820b56107f49e28b01c20e953c71a8d49ad6"
   },
   "required_assembly_reference": "Zjcs.Official.BattleBgm",
-  "shared_runtime_consumers": {
-    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonUiBindingModule.cs": "assets/reference/dungeon-ui/current-node-reward-source-manifest.json",
-    "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.Dungeons.cs": "assets/reference/dungeon-ui/current-probability-source-manifest.json",
-    "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json": "assets/reference/dungeon-ui/current-probability-source-manifest.json"
-  }
+  "shared_runtime_consumers": {}
 }

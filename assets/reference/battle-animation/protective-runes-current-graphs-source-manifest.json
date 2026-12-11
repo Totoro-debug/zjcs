@@ -1,27 +1,5 @@
 {
   "manifest": "911_156995",
-  "originals": [
-    {
-      "id": 24201,
-      "shared_dependency_bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_24201.bundle",
-      "native_export_meta": {
-        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/EcEntity/Fight/FightSkill/24201/24201.prefab.meta",
-        "sha256": "1454c9eacf7f3808a7c5d73ef395bee67387b581a2563cbd439c273db6c6a3a5"
-      },
-      "original_game_object_name": "24201",
-      "original_game_object_sha256": "931b46c92ab56727e8c5037f1da5f234cca4347428126faafb4bfedaa9e6ade4",
-      "source": {
-        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_24201.bundle",
-        "bundle_hash": "14fb7e8b9568145d181a094d82c1c00d",
-        "path_id": "4185479178953660948",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/14fb7e8b9568145d181a094d82c1c00d.bundle",
-        "manifest": "911_156995",
-        "bundle_size": 13330,
-        "bundle_sha256": "02c1ec0d36e18a6ba817b848f4f191cfe62178ba8413b92608ca956120d3f56b"
-      }
-    }
-  ],
   "native_export_receipt": {
     "path": ".tools/source-packages/current/native-conversion/native-export-source-manifest.json",
     "sha256": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9"
@@ -3273,10 +3251,6 @@
       "migrated_meta": {
         "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/WwiseEventReference.cs.meta",
         "sha256": "f393e1af77160cb98a16b745897e728620a26cafe5e3033cf0c2d23196a428e3"
-      },
-      "field_bridge_receipt": {
-        "path": "assets/reference/profession-ui/audio-source-manifest.json",
-        "sha256": "dafe9206f8b491c24d3a5e7ac7ec0d2e9a2f1784a33358ca7c706060ce1f3f06"
       }
     },
     {
@@ -3292,10 +3266,6 @@
       "migrated_meta": {
         "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/AkEvent.cs.meta",
         "sha256": "0602224978b4230f77463e940af4e49e0af160211780ec17d67938c061970678"
-      },
-      "field_bridge_receipt": {
-        "path": "assets/reference/profession-ui/audio-source-manifest.json",
-        "sha256": "dafe9206f8b491c24d3a5e7ac7ec0d2e9a2f1784a33358ca7c706060ce1f3f06"
       }
     },
     {
@@ -3311,10 +3281,6 @@
       "migrated_meta": {
         "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/AkGameObj.cs.meta",
         "sha256": "ed3a32c7989f29fa666f3549d3753443504cf58db4ce17d2fcc3732df89b9cf9"
-      },
-      "field_bridge_receipt": {
-        "path": "assets/reference/profession-ui/audio-source-manifest.json",
-        "sha256": "dafe9206f8b491c24d3a5e7ac7ec0d2e9a2f1784a33358ca7c706060ce1f3f06"
       }
     },
     {
@@ -4295,16 +4261,7 @@
     }
   ],
   "native_scripts": [],
-  "runtime_receipts": [
-    {
-      "path": "assets/reference/battle-animation/status-orbit-runtime-source-manifest.json",
-      "sha256": "5441d40bd2fdad97698c4d83861121026289501e1858e8061eac723203dae616"
-    },
-    {
-      "path": "assets/reference/battle-animation/status-view-runtime-source-manifest.json",
-      "sha256": "a6b159c66b253fb32b9208769ddd350cdc0ae1259937cac0822ede9a99528715"
-    }
-  ],
+  "runtime_receipts": [],
   "generator": {
     "path": "scripts/prepare_protective_runes_graphs.py",
     "sha256": "fe03fee5cbe0bd0ec8d23252dd393cf1f0da47793307df93cb5bb7f147b71758"
@@ -4802,51 +4759,6 @@
       "sha256": "9b5967c5d2a332410814d50c1712e9529decb0b2d0ab27655d8c1b4684da8efc"
     }
   ],
-  "retired_outputs": {
-    "previous_receipt_sha256": "8cd002db1d1e54c6db0a04d9048566522df43e75f807c7c1ae8e59533c90288b",
-    "outputs": [
-      {
-        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/ProtectiveRunesGraph_Noise_Mask_Pro.shader",
-        "sha256": "56220a116b4a25adde07c4489f14ce9946830df72f81b1ed21aaf97e2de56c57"
-      },
-      {
-        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/ProtectiveRunesGraph_Noise_Mask_Pro.shader.meta",
-        "sha256": "1e0a50a5cc2caf4b053b5d63421a890d5b719627896652cfd21c00098390f20f"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/ProtectiveRunesGraphs/Resources/Combat/ProtectiveRunesGraphs/Effect/models/fx_ms_banqiu_01.asset",
-        "sha256": "57dd16bd6b73ff2e592c73457774431ef70cf1b0e2b3f0fd6570219506fe6575"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/ProtectiveRunesGraphs/Resources/Combat/ProtectiveRunesGraphs/Effect/models/fx_ms_banqiu_01.asset.meta",
-        "sha256": "318553d8afe040d458002c60d357726afb6f3df38fa315c31be3e8a747b0274e"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/ProtectiveRunesGraphs/Resources/Combat/ProtectiveRunesGraphs/Effect/models/Sphere001.asset",
-        "sha256": "485563c39447d339762486e44a5df3f5929f94472c5ae800aabe23813a439667"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/ProtectiveRunesGraphs/Resources/Combat/ProtectiveRunesGraphs/Effect/models/Sphere001.asset.meta",
-        "sha256": "381672ea62608e4ad894fd32f4c22c1cce17000ed6000970361894f1959a3841"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/ProtectiveRunesGraphs/Resources/Combat/ProtectiveRunesGraphs/Effect/textures/Fx_glow02.texture.asset",
-        "sha256": "f1028695d7fff76d11b1ea0aec8b6a1b956d025b4e14f3b58cfdb9f582c912fe"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/ProtectiveRunesGraphs/Resources/Combat/ProtectiveRunesGraphs/Effect/textures/Fx_glow02.texture.asset.meta",
-        "sha256": "d38bcfdaa4b293f3324bfbb21abb01f1b7ee71b3519dc873ad5108dc7615fb39"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/ProtectiveRunesGraphs/Resources/Combat/ProtectiveRunesGraphs/Effect/textures/Fx_RaoDon_0003.texture.asset",
-        "sha256": "07be3d12c73faa67531e8546de0bc673b2f2fa66aa99d323a9d09df9ad00618f"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/ProtectiveRunesGraphs/Resources/Combat/ProtectiveRunesGraphs/Effect/textures/Fx_RaoDon_0003.texture.asset.meta",
-        "sha256": "75d8c106affa7815fe4e483d17cf4e3cb2b7e2ad9e7e195cd5b6129e0128424c"
-      }
-    ]
-  },
   "format_validation": {
     "mode": "Unity Editor PlayMode; current EC view registry, production native playable scope and offscreen D3D11 rendering",
     "preparation": {
@@ -4896,10 +4808,6 @@
     "helper": {
       "path": "scripts/current_battle_native_skill_graphs.py",
       "sha256": "ea9f9d5a4e59adf547a529710c5081f5b6f0ba3973c7670a0f163d075685def7"
-    },
-    "reference_receipt": {
-      "path": "assets/reference/battle-animation/conqueror-current-graphs-source-manifest.json",
-      "sha256": "0f5ad38f3a43d6d639134bfdbe45e3b2364224d276bcb64c4735673aada6f3d1"
     }
   }
 }

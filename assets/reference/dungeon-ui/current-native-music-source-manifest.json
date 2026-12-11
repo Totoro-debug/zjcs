@@ -31,10 +31,6 @@
       "sha256": "a971144bf92bde21af9827ef16e2cb7b58962b3ed77a39f7b2562c53ca323172"
     }
   },
-  "packages": {
-    "path": "assets/reference/battle-animation/current-sound-packages-source-manifest.json",
-    "sha256": "6a812e7dbcff3c75563a71c2d78b587cecc8a72e97ee64bd62cf8466b64d5742"
-  },
   "installed_outputs": [
     {
       "path": "unity/Assets/Official/Combat/NativeSound/Packages/Battle_ME_00.pck",
@@ -66,8 +62,5 @@
     "path": "scripts/fixtures/battle_wwise_package_build_harness.cs",
     "sha256": "f9b043845ac0ff2ffbae3dfa3fa68ce6e56ac7be451e325237144ebd3306a743"
   },
-  "shared_package_update": "assets/reference/battle-animation/current-all-sound-packages-source-manifest.json",
-  "shared_runtime_consumers": {
-    "unity/Assets/Game/Runtime/Offline/BattleNativePlayables/OfflineBattleWwiseRuntime.Bgm.cs": "assets/reference/dungeon-ui/current-result-window-source-manifest.json"
-  }
+  "shared_runtime_consumers": {}
 }

@@ -2,32 +2,13 @@
   "format": 1,
   "inputs": [
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/PlayerMap.cs",
       "sha256": "a569827e2bbaf6e10f13c17be01f77eac8db1a562190bf7b9efa86ef30e3e709"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/MapPartInfoBase.cs",
       "sha256": "88f4d8137d4f45c6b09f78a9d630f0f60806fb9e87388c1356f03e11c57925aa"
     }
   ],
-  "dependencies": [
-    {
-      "path": "assets/reference/official-map/mainline-shared-world-data-source-manifest.json",
-      "sha256": "fae2cf0545035403da426ae48e8a36c6aaceb8df3c717be8c8fd04198d24c995"
-    },
-    {
-      "path": "assets/reference/official-map/mainline-shared-client-configuration-source-manifest.json",
-      "sha256": "33d3b81613b4435a7e2711e03c303f1ce0c8c92ef5d240bc0d2d27f430d5f0ac"
-    },
-    {
-      "path": "assets/reference/official-map/mainline-shared-map-configuration-source-manifest.json",
-      "sha256": "c11063a67c7805202dd4e27dbc286aea04b75a32ce6b47f9154ef25826886fcc"
-    },
-    {
-      "path": "assets/reference/official-map/map14-shared-ec-runtime-source-manifest.json",
-      "sha256": "47e6bc331d431896a45ddc5a53efffaba6c6458750e8ece758beb3e9a63e98cd"
-    }
-  ],
+  "dependencies": [],
   "tools": [
     {
       "path": "scripts/record_mainline_shared_world_host.py",
@@ -81,9 +62,7 @@
   ],
   "operation": "Move original client-world loading, saved-player projection, entity/region/character synchronization and disposal from the Map14 terrain branch into the common formal map host. Select original data with the host map identity and preserve the local private/public container split. Query the unchanged original RegionStatusSupported and MapDefaultRegionStatus for single-status maps, as consumed by original PlayerMap. Terrain14 borrows the running common world. Dispose original scopes on failed/aborted startup and after map presentation closes. Rebuild transient UI sprite/panel lookups after Unity Play reload retains the parsed payload. No new gameplay formula, art or original serialized hierarchy is generated.",
   "source_versions": {
-    "host": "offline integration",
-    "official_consumer": "884_156692",
-    "retained_shared_IL": "871_156598; see dependency receipts; not whole-assembly equivalence"
+    "host": "offline integration"
   },
   "verification_entry": "Zjcs.Editor.Map13Mainline.OfficialMap13MainlinePlayAcceptance.RunSharedWorlds",
   "verification_scope": [

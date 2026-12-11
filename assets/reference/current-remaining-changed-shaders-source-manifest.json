@@ -57,14 +57,6 @@
       "sha256": "a4a35bbcfa39444a672229c88ac5008ee1d7a11c97f48cc1cff3c0443c86026b"
     },
     {
-      "path": "assets/reference/battle-hud/timeline-source-manifest.json",
-      "sha256": "390a127bfe936aaa51e3f4452f2a56d1d8d4c2801be0e9e8776aa9fee5c615d5"
-    },
-    {
-      "path": "assets/reference/dungeon-ui/prefab-binding-source-manifest.json",
-      "sha256": "abc9f87c50d4f1ebd0c15cf1176bf27f91d8ed8b23f67c95e600613c4317728d"
-    },
-    {
       "path": "scripts/prepare_remaining_shader_formats.py",
       "sha256": "513e3f4f006d86f9fb6d78181511cef042c1354710facb0a07500d273624a0ac"
     },
@@ -183,38 +175,6 @@
     {
       "path": "unity/Assets/Official/Dungeons/UIEffect/VFXTexture/Square/Square_014_tex.png.meta",
       "sha256": "b5101d0e5e9830e7095fade6e5921ec231f65a3afbf9ea64c62009eb869adeea"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/13/NativePipeline/PostProcessData.asset",
-      "sha256": "bc79b6a407e4db1ea26f9e75fc3873b0db511c99140d52e45ed457638a6254db"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/13/NativePipeline/PostProcessData.asset.meta",
-      "sha256": "0e310f4a4baa305d5d8dc43d44bd4af2d027a6ee7ffe7861f8ebf80023724585"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/13/NativePipeline/Renderer2D.asset",
-      "sha256": "6e8ba0f1ce2e4ed6d669f4b5b07430e2f71e6865f1965ea3d21f0d48e98bbc82"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/13/NativePipeline/Renderer2D.asset.meta",
-      "sha256": "84416916a1feb3e699621856dad42e48a832e7f37c6d18d1153c301dfe7ddad4"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/13/NativePipeline/Simple2DRenderer.asset",
-      "sha256": "6473f802e20ef09f09b3526e3de623b22118823ff40ff0a2cddb9f43d8f6c975"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/13/NativePipeline/Simple2DRenderer.asset.meta",
-      "sha256": "dcd1ddbe40ca1a92cc7b38b2245de833c6ad0b663b4073ab6d07dd7020d523dd"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/13/NativePipeline/UniversalRenderPipeline.asset",
-      "sha256": "4758dc004257cb79a5a7f7c81ff5e25949a9782355f0d49184eeed865bb4eb63"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/13/NativePipeline/UniversalRenderPipeline.asset.meta",
-      "sha256": "51769c1cdf693bd3897d9afea99d7c20f8450cd64942b5e27a0d0a2e9b7c3dde"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativePipeline/Textures/10-LDR_LLL1_4.texture.asset",
@@ -602,7 +562,6 @@
   "outputs": [
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/TimelineSprite.shader",
-      "previous_sha256": "4910eb8252c32184b7c8e88c2224baab320a65fc6106e36a7ffc38e86b7992a3",
       "sha256": "66c7f1b3a4419ee50ef8624e787596804c531aedd907812a985337b573aba6d7",
       "meta_sha256": "86034100cd0edc29993a9d8b4994139bc60facc89a62ec8d7e8204fdb7208c23",
       "source": {
@@ -618,11 +577,6 @@
       "cab": "CAB-014000ed2538cb87d1aa4612be612002",
       "original_sha256": "0df63853ac1d3f16660b8a15f843c0d48408274d8ad6e172d2dd54ab76af71f7",
       "type": "Shader",
-      "previous_revision": "c0393cd6b288b5801304abf0224c36d444f2bece",
-      "previous_committed_sha256": "4910eb8252c32184b7c8e88c2224baab320a65fc6106e36a7ffc38e86b7992a3",
-      "previous_dialects": [
-        "CGPROGRAM"
-      ],
       "dialects": [
         "CGPROGRAM",
         "CGPROGRAM"
@@ -630,7 +584,6 @@
     },
     {
       "path": "unity/Assets/Official/Dungeons/Shaders/UIEffect/UIEffectDistort.shader",
-      "previous_sha256": "fed3e126f4eff9f2d332fdff9405774cd4f2ae9a1176b9ce5ce42d2610ae9bba",
       "sha256": "e1246543b99e4e7e358993b07aba28924af2e90dbb5e3323706c8a2cfd00170a",
       "meta_sha256": "491535b922fab3692a8fa118b451140976a160eed8a8bc6435a33a8eb71ee534",
       "source": {
@@ -646,11 +599,6 @@
       "cab": "CAB-014000ed2538cb87d1aa4612be612002",
       "original_sha256": "80b71a5449b2d2d721e9581e0f86f02d0d27bf87d031ba36c47d831d515b317d",
       "type": "Shader",
-      "previous_revision": "c0393cd6b288b5801304abf0224c36d444f2bece",
-      "previous_committed_sha256": "cc31f3cc5aeb2edf8fd2fa0180e0a22bbf259c97c17c4905a2ab3946a2b9e7af",
-      "previous_dialects": [
-        "HLSLPROGRAM"
-      ],
       "dialects": [
         "CGPROGRAM"
       ]
@@ -729,14 +677,6 @@
       "unity/Assets/Official/Dungeons/UIEffect/VFXTexture/Mask/Mask_035_tex.png.meta",
       "unity/Assets/Official/Dungeons/UIEffect/VFXTexture/Square/Square_014_tex.png",
       "unity/Assets/Official/Dungeons/UIEffect/VFXTexture/Square/Square_014_tex.png.meta",
-      "unity/Assets/Official/World/Map/13/NativePipeline/PostProcessData.asset",
-      "unity/Assets/Official/World/Map/13/NativePipeline/PostProcessData.asset.meta",
-      "unity/Assets/Official/World/Map/13/NativePipeline/Renderer2D.asset",
-      "unity/Assets/Official/World/Map/13/NativePipeline/Renderer2D.asset.meta",
-      "unity/Assets/Official/World/Map/13/NativePipeline/Simple2DRenderer.asset",
-      "unity/Assets/Official/World/Map/13/NativePipeline/Simple2DRenderer.asset.meta",
-      "unity/Assets/Official/World/Map/13/NativePipeline/UniversalRenderPipeline.asset",
-      "unity/Assets/Official/World/Map/13/NativePipeline/UniversalRenderPipeline.asset.meta",
       "unity/Assets/Official/World/Map/13/NativePipeline/Textures/10-LDR_LLL1_4.texture.asset",
       "unity/Assets/Official/World/Map/13/NativePipeline/Textures/10-LDR_LLL1_4.texture.asset.meta",
       "unity/Assets/Official/World/Map/13/NativePipeline/Textures/11-LDR_LLL1_6.texture.asset",

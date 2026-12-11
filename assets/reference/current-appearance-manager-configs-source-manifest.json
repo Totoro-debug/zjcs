@@ -7,20 +7,14 @@
     "unity/Assets/Game/Runtime/Official/ProfessionUI/AppearanceAssetManagerConfig.cs.meta": "b20f361076c3da9502a9076d075ddddf8d18f29db168c51a8d877413defde91e",
     "unity/Assets/Official/Combat/WeaponTextures/Bindings/asset-manager-config.asset": "72a47953ac164a4f54033a43c9a2755d1af2e9f93be2811264e4146f5665697e",
     "unity/Assets/Official/Combat/WeaponTextures/Bindings/asset-manager-config.asset.meta": "2ed9cffcfb9e8df9331ca4544a81566a007f360f8f18a39ff84820f07262178e",
-    "assets/reference/battle-animation/weapon-high-textures-source-manifest.json": "f053d2a27dad81d734649a5241c4c88510c5d2cbf167087e3f503b827e068740",
-    "assets/reference/battle-animation/weapon-low-textures-source-manifest.json": "97ea65525d4efc442203c66578267ecd18cb8bf1fb81f23684b0812ff593cd8d",
     "unity/Assets/Game/Runtime/Official/CombatWeaponShaders/5e087281015e8b0da271b501f5434a6e8abb371ec8bc25865eab3cc6db4f855e.shader": "2088d0cfd3013ed66671d4ddcd82097695cc3bfdad79abbbb498efd68702e729",
     "unity/Assets/Game/Runtime/Official/CombatWeaponShaders/5e087281015e8b0da271b501f5434a6e8abb371ec8bc25865eab3cc6db4f855e.shader.meta": "767a5c1eaec3aacf3a9d24e8e99fff2319d58f4b01f3e8961825c57664e24170",
-    "assets/reference/current-existing-shaders-coverage-source-manifest.json": "7792c56fab207617f0dc36d87a1dc559f27067b5ca53e47351d5aeed2ff78d2b",
     "unity/Assets/Official/Combat/WeaponTextures/Bindings/26fcfd5245c460548b4daf429582ed66483c15b98726c87d0e37bc34ef942ba5.mat": "10872135445a25c8212392802bb3a7ebfe2441ed9e8fe062c014fdd96db4b6b2",
     "unity/Assets/Official/Combat/WeaponTextures/Bindings/26fcfd5245c460548b4daf429582ed66483c15b98726c87d0e37bc34ef942ba5.mat.meta": "63eaf01894c883549b74b7ad9cc13d1ab84dac362aaba5d372453f65252130e9",
-    "assets/reference/current-weapon-materials-source-manifest.json": "8a42986eacd2ef85020c3c45cd1957ea4f7589a6046855a02e51daf058dcc035",
     "unity/Assets/Official/Partners/Appearance/Resources/Partners/appearance-asset-manager-config.asset": "e6a9e639ae8f6fd6b0a817c3efd12b0ffa3f0e379bc6f0f1044aae5d294d59dd",
     "unity/Assets/Official/Partners/Appearance/Resources/Partners/appearance-asset-manager-config.asset.meta": "2a559e8518b91da7116bf8b5e417e58914622be03978a210f3f4172f00095ba6",
-    "assets/reference/partner-ui-appearance-assets-source-manifest.json": "3f1c1dfd9cd9c7181e3325080ab0c4b496575621d5e8f26d1c94d0fc03869f27",
     "unity/Assets/Official/Partners/UI/Panel/Converted/a47e585df18fdd49.shader": "8f3c35467486abffac293dd89c3106d340d42b3acd21379b76e31515bf7c5805",
     "unity/Assets/Official/Partners/UI/Panel/Converted/a47e585df18fdd49.shader.meta": "e9636c79a4c42d486c4e2bd3c6c4441c24eeeb5feeaf20df238920ecc1139014",
-    "assets/reference/current-installed-native-shaders-source-manifest.json": "d496c37a54303865b7894191706d786f7b9e6b74f98d61af17966209be97318f",
     "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/Skeleton.mat": "6b2a6cf3eafd9291c8b05f3b89ee33effa9e0c037050d78de4b8baf40fcd653d",
     "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/Skeleton.mat.meta": "a23b3ac3686b110b361fa064b1dd3c7ccbe9e0f8880c68153a46ea5cf5811394",
     "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
@@ -42,22 +36,6 @@
   "configs": [
     {
       "path": "unity/Assets/Official/Combat/WeaponTextures/Bindings/asset-manager-config.asset",
-      "historical": [
-        {
-          "receipt": "assets/reference/battle-animation/weapon-high-textures-source-manifest.json",
-          "pointer": "/outputs/541",
-          "manifest": "884_156692",
-          "sha256": "72a47953ac164a4f54033a43c9a2755d1af2e9f93be2811264e4146f5665697e",
-          "meta_sha256": null
-        },
-        {
-          "receipt": "assets/reference/battle-animation/weapon-low-textures-source-manifest.json",
-          "pointer": "/reused/4",
-          "manifest": "884_156692",
-          "sha256": "72a47953ac164a4f54033a43c9a2755d1af2e9f93be2811264e4146f5665697e",
-          "meta_sha256": null
-        }
-      ],
       "dependencies": [
         {
           "field": "UIDyeShader",
@@ -70,7 +48,6 @@
           "sha256": "2088d0cfd3013ed66671d4ddcd82097695cc3bfdad79abbbb498efd68702e729",
           "meta_sha256": "767a5c1eaec3aacf3a9d24e8e99fff2319d58f4b01f3e8961825c57664e24170",
           "proof": {
-            "receipt": "assets/reference/current-existing-shaders-coverage-source-manifest.json",
             "pointer": "/outputs/5",
             "manifest": "911_156995",
             "sha256": "2088d0cfd3013ed66671d4ddcd82097695cc3bfdad79abbbb498efd68702e729",
@@ -88,7 +65,6 @@
           "sha256": "10872135445a25c8212392802bb3a7ebfe2441ed9e8fe062c014fdd96db4b6b2",
           "meta_sha256": "63eaf01894c883549b74b7ad9cc13d1ab84dac362aaba5d372453f65252130e9",
           "proof": {
-            "receipt": "assets/reference/current-weapon-materials-source-manifest.json",
             "pointer": "/outputs/63",
             "manifest": "911_156995",
             "sha256": "10872135445a25c8212392802bb3a7ebfe2441ed9e8fe062c014fdd96db4b6b2",
@@ -99,15 +75,6 @@
     },
     {
       "path": "unity/Assets/Official/Partners/Appearance/Resources/Partners/appearance-asset-manager-config.asset",
-      "historical": [
-        {
-          "receipt": "assets/reference/partner-ui-appearance-assets-source-manifest.json",
-          "pointer": "/outputs/0",
-          "manifest": "884_156692",
-          "sha256": "e6a9e639ae8f6fd6b0a817c3efd12b0ffa3f0e379bc6f0f1044aae5d294d59dd",
-          "meta_sha256": null
-        }
-      ],
       "dependencies": [
         {
           "field": "UIDyeShader",
@@ -120,7 +87,6 @@
           "sha256": "8f3c35467486abffac293dd89c3106d340d42b3acd21379b76e31515bf7c5805",
           "meta_sha256": "e9636c79a4c42d486c4e2bd3c6c4441c24eeeb5feeaf20df238920ecc1139014",
           "proof": {
-            "receipt": "assets/reference/current-installed-native-shaders-source-manifest.json",
             "pointer": "/outputs/68",
             "manifest": "911_156995",
             "sha256": "8f3c35467486abffac293dd89c3106d340d42b3acd21379b76e31515bf7c5805",
@@ -138,7 +104,6 @@
           "sha256": "6b2a6cf3eafd9291c8b05f3b89ee33effa9e0c037050d78de4b8baf40fcd653d",
           "meta_sha256": "a23b3ac3686b110b361fa064b1dd3c7ccbe9e0f8880c68153a46ea5cf5811394",
           "proof": {
-            "receipt": "assets/reference/current-weapon-materials-source-manifest.json",
             "pointer": "/outputs/399",
             "manifest": "911_156995",
             "sha256": "6b2a6cf3eafd9291c8b05f3b89ee33effa9e0c037050d78de4b8baf40fcd653d",

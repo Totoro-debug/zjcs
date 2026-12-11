@@ -237,25 +237,12 @@
   },
   "shared_sources": [
     {
-      "path": "assets/reference/home-airship-rebate-take-source-manifest.json",
-      "sha256": "40a40820dbbdfb8990e4edbc81732248624661d4b5f649389a5860c1bfb28b4e"
-    },
-    {
       "path": "assets/reference/home-airship-rebate-confirmation-source-manifest.json",
       "sha256": "90e50cf053f7add81c246585d907e6cae9a6c7ab34109fd0d572f25f2b06c02f"
-    },
-    {
-      "path": "assets/reference/home-airship-rebate-introduction-source-manifest.json",
-      "sha256": "9385d34f681b53843564fd399bb9f0f944be8b36cabc7d3dea80981e01e9ca85"
-    },
-    {
-      "path": "assets/reference/home-award-appearance-navigation-source-manifest.json",
-      "sha256": "69c8d991a22de45b4e80a408a239db2158dda30572be4cc99492e612590dd1af"
     }
   ],
   "scope": "Complete original take page installed. Actual saved male/female profiles, native rule/formula/direct item children, confirmation countdown, failed save retry, committed awards and costume detail/try-on, incremental claims, stale-session closure and cold restoration verified in the full independent Unity project. Original confirmation-then-award-then-page closure and per-instance icon sound bindings retained. Airship entry/unlock and Windows Player remain pending.",
   "native_home_integration": {
-    "source_manifest": "assets/reference/home-rebate-runtime-source-manifest.json",
     "scope": "The shared rule currency argument now resolves with the owning original popup catalog; actual Home introduction and take/claim routes exercised together."
   }
 }

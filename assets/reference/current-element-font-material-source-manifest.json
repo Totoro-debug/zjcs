@@ -5,16 +5,11 @@
   "inputs": {
     ".tools/source-packages/current/native-conversion/all-assets/windows-textures/source-manifest.json": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52",
     ".tools/source-packages/current/native-conversion/all-assets/inventory.json": "8d7a318d6069f9dc307f8a13322acca8dbb6ac88fdbc3bf4ad72b07863b464b9",
-    "assets/reference/battle-hud/element-feedback-source-manifest.json": "71c24f1ccba4dba162a0e5f427cd2eca6f7a0d076589a27251f8cb1789e0c619",
-    "assets/reference/battle-hud/report-graphics-source-manifest.json": "9dad9d48a62f0accbf88195d060d9aa31efe08fa6efdf265813efde79126a7fd",
-    "assets/reference/battle-hud/world-tips-source-manifest.json": "711c136075dccbf84a66b90444b7945bf9763948c88e29e0c36d71cd919985ee",
     "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/WorldTextMeshPro.shader": "2c02e044aeb5c3e9d9bf309d65b1e79c768d4c337b137d9b4fdb4c32940981a5",
     "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/WorldTextMeshPro.shader.meta": "a0ae1858e47e3351292330493dd3d671c97846a1cf32af9aed1d44796b8b4bc4",
-    "assets/reference/current-existing-shaders-coverage-source-manifest.json": "7792c56fab207617f0dc36d87a1dc559f27067b5ca53e47351d5aeed2ff78d2b",
     ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/ac/ac573a40fda4c096503f63b6fb416a5c988e043d77cf8a59540bbc4e45c652f5.asset": "3c2d4082c52c96edb636f8e4a27bd11616b531b1ed30720d662b2d1d2201f8c9",
     "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Font_993fe9f48bba80bc.asset": "dbc7b0a472a9914bf92035a09b2cc4c7e4a4dbc211179e9a959d21164078157e",
     "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Font_993fe9f48bba80bc.asset.meta": "e7156dc00b6a205320ad264e20af141a7573f4206f464006b528a5b2bcfa91fd",
-    "assets/reference/current-element-font-cache-source-manifest.json": "0fda5bc6e3cdb21a3aa1ad12aa793f57a29ff26a06b6ce7fbfa2a4da2d4ae312",
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     "scripts/refresh_current_material_property_maps.py": "eab391daedffd817f714e430f1b9e804d4a707d0b1f271b234c317cad9553e44",
     "scripts/bind_current_material_fields.py": "38c9f292c20ded14a66a6c6b2212b4fe42957abe98e609b6ba4b693078d99ca0",
@@ -26,26 +21,8 @@
   "outputs": [
     {
       "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Material_57b7f2adeb457a8f.mat",
-      "previous_sha256": "afe38731d0a8ffadf9f75a3c303aef80da6c661d05c4c27d0d1e2390738b6431",
       "sha256": "b813a19fbc8183776cba3a9f697a3b1bc89e602103f2b572028148f7eb1914f2",
       "meta_sha256": "f14bf7fdbb9069e753f33131e12f3f32876eedae4cd56db3a5f57ad5263374eb",
-      "historical": [
-        {
-          "receipt": "assets/reference/battle-hud/element-feedback-source-manifest.json",
-          "pointer": "/outputs/8/sha256",
-          "sha256": "afe38731d0a8ffadf9f75a3c303aef80da6c661d05c4c27d0d1e2390738b6431"
-        },
-        {
-          "receipt": "assets/reference/battle-hud/report-graphics-source-manifest.json",
-          "pointer": "/reused/Material_57b7f2adeb457a8f/sha256",
-          "sha256": "afe38731d0a8ffadf9f75a3c303aef80da6c661d05c4c27d0d1e2390738b6431"
-        },
-        {
-          "receipt": "assets/reference/battle-hud/world-tips-source-manifest.json",
-          "pointer": "/shared_assets/1/sha256",
-          "sha256": "afe38731d0a8ffadf9f75a3c303aef80da6c661d05c4c27d0d1e2390738b6431"
-        }
-      ],
       "history_transition": null,
       "sources": [
         {
@@ -80,7 +57,6 @@
                 "bundle_size": 2934299,
                 "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
               },
-              "receipt": "assets/reference/current-existing-shaders-coverage-source-manifest.json",
               "record_pointer": "/outputs/75",
               "retained_texture": false,
               "class_id": 48,
@@ -104,7 +80,6 @@
                 "bundle_size": 409847,
                 "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
               },
-              "receipt": "assets/reference/current-element-font-cache-source-manifest.json",
               "record_pointer": "/bindings/0",
               "retained_texture": false,
               "class_id": 28,

@@ -6,10 +6,8 @@
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     ".tools/source-packages/current/official-data/game_settings.g.bytes": "2e1a3181062eb5a0ebe6bef3adb06ed08b45fac82dbc953a0993d6a8ce9958d8",
     ".tools/source-packages/current/official-data/rule_tip.g.bytes": "d7ce629b0eb5089da483de566d9b6b85cd45ef277676cec1409723e5fa5944d8",
-    "assets/reference/daily-challenges/activity-page-native-source-manifest.json": "fdde8fc177eba692cb5bebf011e2b5677aacf9de4a1b49bd105f2a8f59b6fe40",
     "unity/Assets/Official/DailyChallenges/UI/Activity/Resources/DailyChallenges/Activity/config.json": "0e7c625bd98ee015b1fcf90deac2516ebeebe8fe8cc45ba3834dc8d31bf852d7",
     "unity/Assets/Official/DailyChallenges/UI/Activity/Resources/DailyChallenges/Activity/config.json.meta": "66de3f175a5c9d70eb8da1a0925fb87de2f053ef88fcf6f15d1989904ddb7d2c",
-    "assets/reference/daily-challenges/activity-rank-native-source-manifest.json": "92cde0fee39f619cd8a96ac85ab33bd6045dc9d07f757d70e0e2a6a9102adefb",
     "unity/Assets/Official/DailyChallenges/UI/Rank/Resources/DailyChallenges/Rank/config.json": "0e7c625bd98ee015b1fcf90deac2516ebeebe8fe8cc45ba3834dc8d31bf852d7",
     "unity/Assets/Official/DailyChallenges/UI/Rank/Resources/DailyChallenges/Rank/config.json.meta": "ba6bc4f4f86b37c940699d6ce27c94a8319b2d9ad567d89ec34748a197e57167",
     "scripts/bind_current_884_activity_rank_configuration.py": "6afecedd20e08b2e69da64b047cbd2a2eb106158e9864eed7fb0c4fddd7ce298",
@@ -204,14 +202,12 @@
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Activity/Resources/DailyChallenges/Activity/config.json",
       "sha256": "0e7c625bd98ee015b1fcf90deac2516ebeebe8fe8cc45ba3834dc8d31bf852d7",
-      "meta_sha256": "66de3f175a5c9d70eb8da1a0925fb87de2f053ef88fcf6f15d1989904ddb7d2c",
-      "historical_receipt": "assets/reference/daily-challenges/activity-page-native-source-manifest.json"
+      "meta_sha256": "66de3f175a5c9d70eb8da1a0925fb87de2f053ef88fcf6f15d1989904ddb7d2c"
     },
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Rank/Resources/DailyChallenges/Rank/config.json",
       "sha256": "0e7c625bd98ee015b1fcf90deac2516ebeebe8fe8cc45ba3834dc8d31bf852d7",
-      "meta_sha256": "ba6bc4f4f86b37c940699d6ce27c94a8319b2d9ad567d89ec34748a197e57167",
-      "historical_receipt": "assets/reference/daily-challenges/activity-rank-native-source-manifest.json"
+      "meta_sha256": "ba6bc4f4f86b37c940699d6ce27c94a8319b2d9ad567d89ec34748a197e57167"
     }
   ],
   "operation": "Bind the two existing 884 activity/rank configuration projections to complete current official settings and rule-tip inputs decoded by current generated constructors. Full projected values match; preserve both existing JSON files, importers, GUIDs and selected rules. Texts and prefabs retain independent source records."

@@ -1,10 +1,7 @@
 {
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
-  "audio_proof": "assets/reference/current-standalone-ui-audio-source-manifest.json",
-  "clip_proof": "assets/reference/current-remaining-normal-clips-source-manifest.json",
   "format": 1,
   "format_changed": true,
-  "image_proof": "assets/reference/official-map/current-mainline-handin-ui-images-source-manifest.json",
   "inputs": {
     ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
     ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
@@ -19,10 +16,6 @@
     ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
-    "assets/reference/current-remaining-normal-clips-source-manifest.json": "a61478687a292d73a3f3e15aa9dbcb333afa3da67b2ddf6017c815df4686a9a7",
-    "assets/reference/current-standalone-ui-audio-source-manifest.json": "7ff473701783328871f47cbb709ed5d0daf85b8d6067d906e27171198604e916",
-    "assets/reference/official-map/current-handin-ui-image-catalogs-source-manifest.json": "7f794f6e171f44a9032f0b7e83fd16995d64b471ba838ce3b81a74bb19301c32",
-    "assets/reference/official-map/current-mainline-handin-ui-images-source-manifest.json": "7f4f59dd45c722134ecaed6000c8fc124bd130e8a7ebcdd14048df6034d654d1",
     "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
     "scripts/bind_current_unchanged_map14_prefab_graphs.py": "01156171c0333ccda13c8564fc5fe9ab8d31bda74941e737b483909bec375f60",
     "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
@@ -47,8 +40,6 @@
     "unity/Assets/Game/Resources/World/Mainline/HandIn/Disabled.anim.meta": "9df3825a24aa96430d442d0825aed814beaf75c80b10dc5969f27c790083b3cb",
     "unity/Assets/Game/Resources/World/Mainline/HandIn/Highlighted.anim": "11c0bfc0348200c8a9d70e2ab44c681a447bb73e5ecfd20e0ac930e35e80ee07",
     "unity/Assets/Game/Resources/World/Mainline/HandIn/Highlighted.anim.meta": "4650f31f929cb623e8b91975be5e322e5c255356b780bd003ef0ef5a4094c1a5",
-    "unity/Assets/Game/Resources/World/Mainline/HandIn/ItemIconDefault.prefab": "120ec47ce780dccb61f0ba7629925e6046c4fccec6026d70a50ad5adf76db33b",
-    "unity/Assets/Game/Resources/World/Mainline/HandIn/ItemIconDefault.prefab.meta": "d0f9b66a503bc66c9b2283bcba52641641db9bff3186b86a03ac18080294662f",
     "unity/Assets/Game/Resources/World/Mainline/HandIn/Normal.anim": "db96a079b9aa95d5612005e8fc1b86289269de2e80579726ba28198eb070a79c",
     "unity/Assets/Game/Resources/World/Mainline/HandIn/Normal.anim.meta": "d430ee55f9ac6996af8116bab76487ca54dc0bcfc7fd1eef7c2f932ee53ac5d0",
     "unity/Assets/Game/Resources/World/Mainline/HandIn/Pressed.anim": "6115af211859758598fa85d9e665897bdd12ac92d35237f82aeb4c2d7dfe3a49",
@@ -1324,37 +1315,31 @@
     {
       "meta_sha256": "647672ea2e711b7232935a3afdc8790d7ea5666970bcae57c7ce30d730a0907c",
       "path": "unity/Assets/Official/World/Mainline/HandIn/handin-ui.json",
-      "previous_sha256": "c619cb9f98df69b5c3288278f1705b2af45bc9ec178e8bce29cb74190820279a",
       "sha256": "a459019a38ad846b8af7ed87a9adc7d8fa798a706e2b6b3ace7e725f3702353a"
     },
     {
       "meta_sha256": "5e7c86456fa2f7c1541586602d7b9c4268f73c0b2b63798f78c1878972f4341a",
       "path": "unity/Assets/Game/Resources/World/Mainline/HandIn/catalog.json",
-      "previous_sha256": "c619cb9f98df69b5c3288278f1705b2af45bc9ec178e8bce29cb74190820279a",
       "sha256": "a459019a38ad846b8af7ed87a9adc7d8fa798a706e2b6b3ace7e725f3702353a"
     },
     {
       "meta_sha256": "201edbf5cde2c36b68d110a2a3826187d63a4a9f24eeadd816f27efd4c1c7b58",
       "path": "unity/Assets/Game/Resources/World/Mainline/HandIn/DialogHandInItemDialog.prefab",
-      "previous_sha256": "18a5e10b8ea8c0ec475c5949bbead4f765bdfb0c1a96888b36b24bfee69f1160",
       "sha256": "0a7eac0906ee6304efd885242bdb09ebf2442f40546878250a491c5bb37bf2e6"
     },
     {
       "meta_sha256": "b34b2deb12facca14b7f7b424a63795282ee5d13787f7d3b2ce8be30973ba32a",
       "path": "unity/Assets/Game/Editor/OfficialMap11UiTools.Map14HandIn.cs",
-      "previous_sha256": "3e25e7e47dcbf1ca191dfc2afe3e5a483a7a4004d70d8e01345f1e95a3bc9c35",
       "sha256": "b0d1136670aec5b135f75cff223c3b6e0af91e95854ed83b6a8db92cb66d7ea3"
     },
     {
       "meta_sha256": "cc92862101419fa250897eb8c9d3fd347ffa143337fa1896e1b802c42f909b64",
       "path": "unity/Assets/Game/Editor/OfficialMap11UiTools.Map14HandInAnimation.cs",
-      "previous_sha256": "c074947aca468e9a6803c6cabf867a0dbd7fee4984f0d3a6a03769f78b342f9c",
       "sha256": "2c8492eb409e00b40f9cc30ed085fd4218292e21819fdf848ee67734291c8da2"
     },
     {
       "meta_sha256": "b2ae3ad79de189659a695eb25c470b71527676186da7bbc32dd360f6f0ebd7eb",
       "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.HandIn.cs",
-      "previous_sha256": "2279d87527c1b8a2542e93f192398e0a290bb25d4adf940d1d15ab443753d600",
       "sha256": "e79324068699d951240bb2e4fa87c09f5a7570fefc7ea4f33479af31e2719d3d"
     }
   ]

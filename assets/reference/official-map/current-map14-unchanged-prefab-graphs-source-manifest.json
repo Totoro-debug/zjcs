@@ -3,8 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json": "1b127e4ba00f726bdab87adcd2db0c8cb51d673aecbfb882aad54ace24a48c0b",
-    "assets/reference/official-map/current-map14-unchanged-entity-prefabs-source-manifest.json": "6994776cd277312d50cbd3958888acf3216145ffe441542cc7929d346ceb2d60",
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     ".tools/source-packages/cloud/DefaultPackage/c742e44ee3106400ed33dfff9c4e500d.bundle": "728fe5305f1b2552d79e371ec2fa14c0c2fd66a28c80c5cbc6f49e7d0e133170",
     "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldMonster/5012.prefab.meta": "29d0ea666bf6e615b8963c0de2ce5941374baadbe1cc7c079d1701eee116d84a",
@@ -90,326 +88,77 @@
     "scripts/bind_current_unchanged_map14_prefab_graphs.py": "060e873e204c961afaba47ad5577d54ce1dddd84afacffa6cc7e3046204fee10",
     "scripts/bind_current_unchanged_map14_prefabs.py": "7cb921dc43c41da12910e373c1858e715c5b0aca371a213c3969b6b289c71a52"
   },
-  "historical_input_snapshot": {
-    "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-    "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-    "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-    "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-  },
   "bundles": [
     {
-      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmonster.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/c742e44ee3106400ed33dfff9c4e500d.bundle",
-      "historical_sha256": "728fe5305f1b2552d79e371ec2fa14c0c2fd66a28c80c5cbc6f49e7d0e133170",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/422"
-      }
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmonster.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbuilding_commonbuilding.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/bad4f8c61dda1490ca51b859e5fced1f.bundle",
-      "historical_sha256": "16413fe04af5886630693836eec99ea095a121d7e434c1e7b999fd9f061ba6fb",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/416"
-      }
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbuilding_commonbuilding.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbuilding_map_14_building.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/45808773f28652c76ff01286bb0f35b8.bundle",
-      "historical_sha256": "2b79c8c5242b8744774fb8ce743372a513c20fc876ba6f77ed986f3b7218564a",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/417"
-      }
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbuilding_map_14_building.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_commonbonus.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/3070469e9e1c4434df3bcfa59a244542.bundle",
-      "historical_sha256": "8cc6abd4b8845085b4d02ff56d43c5d56c0bfe986696529d15f1f7d2f890d8d5",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/413"
-      }
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_commonbonus.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_map_14_bonus.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/383316954814af17bdc240ee2805448b.bundle",
-      "historical_sha256": "bf4d3246ab6c8f6d6f750f1b429f96bbb62a5091ab278895037d2a1f1865fb63",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/415"
-      }
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_map_14_bonus.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_map_11_bonus.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/d196ab4e8bc471a7425fff20340fb40a.bundle",
-      "historical_sha256": "70eb5c8490c0c9b69ce179afff39eb8e1b773e8c941c7b405b043b712d2281c1",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/414"
-      }
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldbonus_map_11_bonus.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldnpc_map_14_npc.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/d321ff8d2a4989300f1004882c6738ad.bundle",
-      "historical_sha256": "acfb01eb99a45e3e7ef07cca76f7428697f3965da06319e35d9de27c3cdc7629",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/423"
-      }
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldnpc_map_14_npc.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worlddoor_commondoor.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/c7fdc2c1f08a09a24827a8f58acb6b50.bundle",
-      "historical_sha256": "95d2f725adebaa720946312eb9598b7aad91b0c426bddad7b9c0e597504b59e6",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/418"
-      }
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worlddoor_commondoor.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldmonster.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/40bc0673ef55ed3771da6844d543813e.bundle",
-      "historical_sha256": "fc0c9c848b0c4e9213dec464b526c9bc5f38e3b5d51b0354062d7cbfaa89809d",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/429"
-      }
+      "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldmonster.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbuilding.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/b63147a968f0394cf7e63a6f0bf6db8a.bundle",
-      "historical_sha256": "1d42591dd1c240173e0fa62f0b4397ec97adfadbc0b8b550580ac8f46682a3fc",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/428"
-      }
+      "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbuilding.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_map_map_14_entitydisplays_worldbuilding.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/9f6e734690ddd6a83a1522e69f0ddc33.bundle",
-      "historical_sha256": "c4313ed3e1e2fd384b73cea4af1aa441246a8cffb6bbcd7d0b99f7e71aec91f4",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/437"
-      }
+      "bundle": "defaultpackage_assets_prefabs_map_map_14_entitydisplays_worldbuilding.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_map_map_14_entitydisplays_worldbuildingspecial.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/80e3ccb11ae52740bd22b914550f41e0.bundle",
-      "historical_sha256": "70bfc7a555c4f2f8477ad1e53c71d0e58a3c25f85850f4c3b52209c9d8cd38ba",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/438"
-      }
+      "bundle": "defaultpackage_assets_prefabs_map_map_14_entitydisplays_worldbuildingspecial.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_map_map_14_entitydisplays_worldgameplay.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/c1e3c03a72c0ccfc8c9923fef5c005f4.bundle",
-      "historical_sha256": "3948641cec575342a11750bf66260123d6889a7f0a568e192ea07a3c22e7a96a",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/441"
-      }
+      "bundle": "defaultpackage_assets_prefabs_map_map_14_entitydisplays_worldgameplay.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_map_map_14_entitydisplays_worldgameplayspecial.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/baf54229dcdb5b59b28312b681beb167.bundle",
-      "historical_sha256": "74b382c5b8efb1685312aaa76233fb382fb5d44c916bce3221dc568ce152783c",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/442"
-      }
+      "bundle": "defaultpackage_assets_prefabs_map_map_14_entitydisplays_worldgameplayspecial.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_map_map_11_entitydisplays_worldgameplay.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/7cffb3db2f1f9d204c14d58f32040cae.bundle",
-      "historical_sha256": "1a135ed8286e8004a93b311efb23acce5244dea5af55c8ca764449ed9c02abab",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/435"
-      }
+      "bundle": "defaultpackage_assets_prefabs_map_map_11_entitydisplays_worldgameplay.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonustap.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/ba9dd26401fd29d226d7c0d9f9ea84cd.bundle",
-      "historical_sha256": "94b8ac1ea8640e625605fa848dad9eeba8a370b9180395ed2cec52c02a15daad",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/426"
-      }
+      "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonustap.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_map_commonshallow_worldbonustap.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/4dfe0813167a084c9dd61382c372bbc6.bundle",
-      "historical_sha256": "68bedb3e6c58acb7ba61b8b6a29cc452a677729260442f57490e2bc5b46a3b01",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/433"
-      }
+      "bundle": "defaultpackage_assets_prefabs_map_commonshallow_worldbonustap.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_map_map_14_entitydisplays_worldbonus.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/f18390e6e01840a49b6952ffa3c2f8af.bundle",
-      "historical_sha256": "879799e0efc620c1182ff905d205ec2d73939b2a0e8ac9843e33d9acfa4dc861",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/436"
-      }
+      "bundle": "defaultpackage_assets_prefabs_map_map_14_entitydisplays_worldbonus.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/84df53fcb4cf9f732a5f7cfcd3a39aa4.bundle",
-      "historical_sha256": "b5e8295cfcb2ff67d1a93c5968cf71c7e1edfda41e025437046082e3deb1235a",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/425"
-      }
+      "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonusexplore.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_map_commonshallow_worldbonustouch.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/5189864d4cbb9fe1bb901cf81475dd45.bundle",
-      "historical_sha256": "24364c2d620736565689b7b8a175fecd5b85ebd864c5fe27c685b6b946f193f0",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/434"
-      }
+      "bundle": "defaultpackage_assets_prefabs_map_commonshallow_worldbonustouch.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_map_common_entitytemplate.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/c52e5340b9d3f2911fd5daaffe7990c9.bundle",
-      "historical_sha256": "9545e744716e5d090557c07e7ae6330c750306924297457ba313c552f8bdbb4c",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/431"
-      }
+      "bundle": "defaultpackage_assets_prefabs_map_common_entitytemplate.bundle"
     },
     {
-      "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonustouch.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/2ed82bd0b3e0ee535529af521f202b0e.bundle",
-      "historical_sha256": "ffce49276163ee82e76be0a4889a31e6dea47f152f1dfc77af3f73b61e37f15a",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/427"
-      }
+      "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldbonustouch.bundle"
     }
   ],
   "outputs": [
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldMonster/5012.prefab",
-      "previous_sha256": "9bdd14bc1a1441341e7dcad23e530dd7cf2ed41739903ed34a89b218179cfc4b",
       "sha256": "9bdd14bc1a1441341e7dcad23e530dd7cf2ed41739903ed34a89b218179cfc4b",
       "meta_sha256": "29d0ea666bf6e615b8963c0de2ce5941374baadbe1cc7c079d1701eee116d84a",
       "source": {
@@ -548,28 +297,10 @@
         "archive:/CAB-51a36c9e83da0498b43342e38659f8b4/CAB-51a36c9e83da0498b43342e38659f8b4",
         "archive:/CAB-e8141826977e6619adda7c9fc9287fd5/CAB-e8141826977e6619adda7c9fc9287fd5"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/8",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldMonster/5012.prefab",
-          "classId": 5012,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldMonster/5012.prefab",
-            "sha256": "9f54bde1945313ea41ce925724f49fe9728151a5b8c9ce3ab6b7b48261a884d9"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldMonster/5012.prefab.meta",
-            "sha256": "dd794d36023b5bead7787f4b2d1e297ad0d3163c3a247cce060b949888652afa"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldMonster/5013.prefab",
-      "previous_sha256": "22901d2e7ea79b044d13e15f51221247074c771d8aba8ca47207a427d0bcb3c3",
       "sha256": "22901d2e7ea79b044d13e15f51221247074c771d8aba8ca47207a427d0bcb3c3",
       "meta_sha256": "c0969771eaf70c7087a35d38d1a488b60673d1a1d5247a76a4455cca8bcc3a4d",
       "source": {
@@ -708,28 +439,10 @@
         "archive:/CAB-51a36c9e83da0498b43342e38659f8b4/CAB-51a36c9e83da0498b43342e38659f8b4",
         "archive:/CAB-e8141826977e6619adda7c9fc9287fd5/CAB-e8141826977e6619adda7c9fc9287fd5"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/9",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldMonster/5013.prefab",
-          "classId": 5013,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldMonster/5013.prefab",
-            "sha256": "dff8ffec0cad663661f8be5988f8e854a96a8847e1be30f820d15b1e0e508621"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldMonster/5013.prefab.meta",
-            "sha256": "b6945347d0d8ee454c53775b62aa3843527e7db1d67503a9d3998610baf5ded0"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6000.prefab",
-      "previous_sha256": "825b31fdb2b0abf100251854f65bb2b5274f59836afc0c2f77c72746a79ddb45",
       "sha256": "825b31fdb2b0abf100251854f65bb2b5274f59836afc0c2f77c72746a79ddb45",
       "meta_sha256": "f67fc4ab59d7c5570e4b66110036f70f23c0e0c8a5c40f164ec44acdca2d4165",
       "source": {
@@ -821,28 +534,10 @@
         "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
         "archive:/CAB-b1c343e94a0bf7c588a3c31f7aee4a23/CAB-b1c343e94a0bf7c588a3c31f7aee4a23"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/12",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6000.prefab",
-          "classId": 6000,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6000.prefab",
-            "sha256": "e2dffa33137b2467ba62eece2e06b80fd22b30046d4776f5ad23a49428f3f1b5"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6000.prefab.meta",
-            "sha256": "2f23197d27f3192161f4d0a76b0c700b94b751e67013094a71930ff4813ef173"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6010.prefab",
-      "previous_sha256": "391a796fefdaa64e9b4c9b1e7336185bdfeaee759e74eec18dac95c25a214ac4",
       "sha256": "391a796fefdaa64e9b4c9b1e7336185bdfeaee759e74eec18dac95c25a214ac4",
       "meta_sha256": "80f53ad4035e00c7fbb94aa16636a636f8ad95311f6627569f03d5ac630967ba",
       "source": {
@@ -946,28 +641,10 @@
         "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
         "archive:/CAB-b1c343e94a0bf7c588a3c31f7aee4a23/CAB-b1c343e94a0bf7c588a3c31f7aee4a23"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/14",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6010.prefab",
-          "classId": 6010,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6010.prefab",
-            "sha256": "7386dad4ecb75c0b06dc7d30f436ffceaa9082ae502f11901210c6871bbd9031"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6010.prefab.meta",
-            "sha256": "f6798f24339f1b1edec57891a916434a08bc9917b76c8a3411aa4284cdcaf65c"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6011.prefab",
-      "previous_sha256": "6b09ca846f1e2f2011bf0d524ad34c4b4cc3e06f0119816baa27af890c9644f1",
       "sha256": "6b09ca846f1e2f2011bf0d524ad34c4b4cc3e06f0119816baa27af890c9644f1",
       "meta_sha256": "701489d25c5e913ed100be275362409033e11dcc043721f542bb32b70c3fc436",
       "source": {
@@ -1075,28 +752,10 @@
         "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
         "archive:/CAB-b1c343e94a0bf7c588a3c31f7aee4a23/CAB-b1c343e94a0bf7c588a3c31f7aee4a23"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/15",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6011.prefab",
-          "classId": 6011,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6011.prefab",
-            "sha256": "d3c3d71e1f745b60483f14df0d4347a52abbab1dfc00516841ed7bae664a8851"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6011.prefab.meta",
-            "sha256": "6b5376daaf5e085d53faa3cd028e27e1d51d3ce729df7ea055f2c895341a1b0b"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6015.prefab",
-      "previous_sha256": "19766f544aefa35566b520dd446130f761d60694563ef7e4bad81888330b129c",
       "sha256": "19766f544aefa35566b520dd446130f761d60694563ef7e4bad81888330b129c",
       "meta_sha256": "e513f1c5e90a94fa5beeb2d1e49578cf48bc8b928f8e7637ce447d687ea25e18",
       "source": {
@@ -1184,28 +843,10 @@
         "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
         "archive:/CAB-b1c343e94a0bf7c588a3c31f7aee4a23/CAB-b1c343e94a0bf7c588a3c31f7aee4a23"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/16",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6015.prefab",
-          "classId": 6015,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6015.prefab",
-            "sha256": "6b5eae9c6fb4ca76e6edcb324108272de643b29c5383df1207f76ee54e0515a2"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6015.prefab.meta",
-            "sha256": "44dd7aaca2549bcd253f0b284ae754c9b7386d31f3fa1b66a852e056d0f805b4"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6320.prefab",
-      "previous_sha256": "aa6ca808aee27e928937422ba60b5db359fc5e5b5ce163ca64978260213b8832",
       "sha256": "aa6ca808aee27e928937422ba60b5db359fc5e5b5ce163ca64978260213b8832",
       "meta_sha256": "5ae8b745db515624916100b570c4184f1fc9c854694b46192c93a9975a8c307c",
       "source": {
@@ -1305,28 +946,10 @@
         "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
         "archive:/CAB-b1c343e94a0bf7c588a3c31f7aee4a23/CAB-b1c343e94a0bf7c588a3c31f7aee4a23"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/29",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6320.prefab",
-          "classId": 6320,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6320.prefab",
-            "sha256": "d4d08838e91d97b0b2fe8b94cef22a721cf0f51b1e364b5a581d024e3dffaaf4"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6320.prefab.meta",
-            "sha256": "5a297e8b120c967983a3a501a508c8838b8dda1d32bc0f7f00606a62dc68c76f"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6330.prefab",
-      "previous_sha256": "06666283eb1d535e71812c2d7a36ceb9733d05196908a485faaede4878d00982",
       "sha256": "06666283eb1d535e71812c2d7a36ceb9733d05196908a485faaede4878d00982",
       "meta_sha256": "960322d09113bd2ebcadb3a946fc683c4f6ff58f9e348a4b5b77127612b4af2f",
       "source": {
@@ -1426,28 +1049,10 @@
         "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
         "archive:/CAB-b1c343e94a0bf7c588a3c31f7aee4a23/CAB-b1c343e94a0bf7c588a3c31f7aee4a23"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/30",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6330.prefab",
-          "classId": 6330,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6330.prefab",
-            "sha256": "f866b8017a4b3f4a9d09a86f6abc4b8270b830c86124aee8c7019648d076539e"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6330.prefab.meta",
-            "sha256": "59647cf0103bd39f08ad570d0deba7ca07f6c56e7e49af94a643c995c642f9c5"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6340.prefab",
-      "previous_sha256": "64c39b4835d55bd8c8236044ae7d75058e730f0c7e6e78c5c8d2855faa214055",
       "sha256": "64c39b4835d55bd8c8236044ae7d75058e730f0c7e6e78c5c8d2855faa214055",
       "meta_sha256": "ed71c076740644c51e6140e504739cf5257128aaa33df21535f85e5d82256d29",
       "source": {
@@ -1543,28 +1148,10 @@
         "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
         "archive:/CAB-b1c343e94a0bf7c588a3c31f7aee4a23/CAB-b1c343e94a0bf7c588a3c31f7aee4a23"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/31",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6340.prefab",
-          "classId": 6340,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6340.prefab",
-            "sha256": "b29d8c74c87e2f7a94fc6fc6158e31e9bddcac5546bb55ffb5da3bdafa383c84"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6340.prefab.meta",
-            "sha256": "a2dfa689ec7508ff3e8e3a02e5399bdeb763eb2b48c2a08bd2d2f1d37a8e53fe"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6350.prefab",
-      "previous_sha256": "272974373f20de2df3750d5025d3567809e2f06f396bdeb7858544e813f4a328",
       "sha256": "272974373f20de2df3750d5025d3567809e2f06f396bdeb7858544e813f4a328",
       "meta_sha256": "dee4c298af63155fac0c663f9e7c0c648f9be94c7c6cc5c1f3c6cb7ab62e7a9a",
       "source": {
@@ -1664,28 +1251,10 @@
         "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
         "archive:/CAB-b1c343e94a0bf7c588a3c31f7aee4a23/CAB-b1c343e94a0bf7c588a3c31f7aee4a23"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/32",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6350.prefab",
-          "classId": 6350,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6350.prefab",
-            "sha256": "2cd243382945238da6d2f13fce761aefc1a0e0bc4f36e5a5907f563cc2103e2e"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6350.prefab.meta",
-            "sha256": "d40bf36e784812aa327b9739c8fa6a44c320b49bde4cbdae1519e06e63c71f18"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6360.prefab",
-      "previous_sha256": "09eb96db3287e4b63ed860a03844179045ef2dfbf418e9507b11ecccab210ec2",
       "sha256": "09eb96db3287e4b63ed860a03844179045ef2dfbf418e9507b11ecccab210ec2",
       "meta_sha256": "7fc6fc3e4587824f54558c0659669fa4aba672f329e3e81e7e0525c514773552",
       "source": {
@@ -1785,28 +1354,10 @@
         "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
         "archive:/CAB-b1c343e94a0bf7c588a3c31f7aee4a23/CAB-b1c343e94a0bf7c588a3c31f7aee4a23"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/33",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6360.prefab",
-          "classId": 6360,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6360.prefab",
-            "sha256": "869757d224679039e5218666fc9befad7ffbc1c52e708278a3e28aaed2149a9d"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6360.prefab.meta",
-            "sha256": "a60fd8f64aa154a69d4ebf2ef3c14f32ce956a9db96475326c455bb86d072eef"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6370.prefab",
-      "previous_sha256": "6f5fa947e003b537c345ed2c083193ec0201325b38a8f4022e15477515cce794",
       "sha256": "6f5fa947e003b537c345ed2c083193ec0201325b38a8f4022e15477515cce794",
       "meta_sha256": "f3ce922aa3260d0cf0fb3f46de6e9d492425d180dfe04e903d8c877b23ea8829",
       "source": {
@@ -1906,28 +1457,10 @@
         "archive:/CAB-7ffe1a78aef57dda3e58148407d5e2eb/CAB-7ffe1a78aef57dda3e58148407d5e2eb",
         "archive:/CAB-b1c343e94a0bf7c588a3c31f7aee4a23/CAB-b1c343e94a0bf7c588a3c31f7aee4a23"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/34",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6370.prefab",
-          "classId": 6370,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6370.prefab",
-            "sha256": "fd442c3e4905592536f54e2c1249de5f2c8ab2c48ff1f80b8f67971fd0c6bfa5"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldBuilding/CommonBuilding/6370.prefab.meta",
-            "sha256": "8cb2cf1a5c4d9ef78f414b10db2bf85a9119334f9013047910581a2ac0d3182e"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8610.prefab",
-      "previous_sha256": "8554ca8c7011daf871de1b241fcd07a97b0ff38c1e4466599ae10de2cb651b7f",
       "sha256": "8554ca8c7011daf871de1b241fcd07a97b0ff38c1e4466599ae10de2cb651b7f",
       "meta_sha256": "559b02e64de43ae2f6e399d277372cc564c755ddf2d855582bce32b553252669",
       "source": {
@@ -2011,28 +1544,10 @@
         "archive:/CAB-e43b57e7e96b8eb37c3237f9a010ed98/CAB-e43b57e7e96b8eb37c3237f9a010ed98",
         "archive:/CAB-b0b93ab89f4e6aa7d0255a31caa5c885/CAB-b0b93ab89f4e6aa7d0255a31caa5c885"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/138",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8610.prefab",
-          "classId": 8610,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8610.prefab",
-            "sha256": "be58dd583f34a0c70c26a76c3efe5a8d7f5a92c6964637a914c837e36706186f"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8610.prefab.meta",
-            "sha256": "d9a9fcee3c8c258559ce4babcef26a67fe016ddd080aa39056372e1b2cdbac0b"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8611.prefab",
-      "previous_sha256": "bc1681f3bc584ad0bc0a40cb2a8827483f8c683c90228a985d1a64e727ebae7e",
       "sha256": "bc1681f3bc584ad0bc0a40cb2a8827483f8c683c90228a985d1a64e727ebae7e",
       "meta_sha256": "7bf94e075570719d428918af71d4b06d5481001d88d21298d9f1efbdc41022fe",
       "source": {
@@ -2112,28 +1627,10 @@
         "archive:/CAB-e43b57e7e96b8eb37c3237f9a010ed98/CAB-e43b57e7e96b8eb37c3237f9a010ed98",
         "archive:/CAB-b0b93ab89f4e6aa7d0255a31caa5c885/CAB-b0b93ab89f4e6aa7d0255a31caa5c885"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/139",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8611.prefab",
-          "classId": 8611,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8611.prefab",
-            "sha256": "ef7930681993dafb36959b68c4bcef2f170cd74be5371249fec3c16b284008db"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8611.prefab.meta",
-            "sha256": "d541d25df40b740478c0649f9532ec0f5541925f4075524fd2800f5393e62ab2"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8620.prefab",
-      "previous_sha256": "63bdbb04c91e704bbf23a0ec88d8e31bbba090cdfa68504c939e766eee44324a",
       "sha256": "63bdbb04c91e704bbf23a0ec88d8e31bbba090cdfa68504c939e766eee44324a",
       "meta_sha256": "dc57e23273cd6d921a9de9cfdb30f94e2c4c658af6fabec689fb2859a15c7bb2",
       "source": {
@@ -2221,28 +1718,10 @@
         "archive:/CAB-e43b57e7e96b8eb37c3237f9a010ed98/CAB-e43b57e7e96b8eb37c3237f9a010ed98",
         "archive:/CAB-b0b93ab89f4e6aa7d0255a31caa5c885/CAB-b0b93ab89f4e6aa7d0255a31caa5c885"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/140",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8620.prefab",
-          "classId": 8620,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8620.prefab",
-            "sha256": "cc4f2c2dd1589c7fd1f22b758947c02e6c243a0374e54ab84b83f49613245871"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8620.prefab.meta",
-            "sha256": "989e61282955f59a278c4690e0143736ad2d39777e13c4d4c67bcca2b56bb165"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8621.prefab",
-      "previous_sha256": "5e43ee5c1688613e721bf29378f89dc76a9494dd47698c9de18cee734d3933d9",
       "sha256": "5e43ee5c1688613e721bf29378f89dc76a9494dd47698c9de18cee734d3933d9",
       "meta_sha256": "5a7b9458b2c21027168fd84ce9d1e61c26777a1984c4ba6c19cc1440ef563f15",
       "source": {
@@ -2330,28 +1809,10 @@
         "archive:/CAB-e43b57e7e96b8eb37c3237f9a010ed98/CAB-e43b57e7e96b8eb37c3237f9a010ed98",
         "archive:/CAB-b0b93ab89f4e6aa7d0255a31caa5c885/CAB-b0b93ab89f4e6aa7d0255a31caa5c885"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/141",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8621.prefab",
-          "classId": 8621,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8621.prefab",
-            "sha256": "0af7d7bd8902bda0e4cfb3fbcb52868d247b7b945558193a123e0bde82b19075"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8621.prefab.meta",
-            "sha256": "21429792812b14a22121e5c38440d39ce90d72aca8add83c6836dda11574a471"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8622.prefab",
-      "previous_sha256": "b06dcfafa55f0b38525f140e66e70c589562d251e75c3d710c7a4fb7fca47823",
       "sha256": "b06dcfafa55f0b38525f140e66e70c589562d251e75c3d710c7a4fb7fca47823",
       "meta_sha256": "2c622a33203a65f37c3ce5ab76352cda9e0fbf007fcb73c1d2ab7cdc29aac338",
       "source": {
@@ -2435,28 +1896,10 @@
         "archive:/CAB-e43b57e7e96b8eb37c3237f9a010ed98/CAB-e43b57e7e96b8eb37c3237f9a010ed98",
         "archive:/CAB-b0b93ab89f4e6aa7d0255a31caa5c885/CAB-b0b93ab89f4e6aa7d0255a31caa5c885"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/142",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8622.prefab",
-          "classId": 8622,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8622.prefab",
-            "sha256": "3fb2246c350ee0d8be595a7b7fdce0b0720a14c791f6ffb4243ce1f5cbe54591"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8622.prefab.meta",
-            "sha256": "55788cf57ca9cbd2c3cda517e3f6cee8dde4dc767f60bcb69059146d5ddaeaf5"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8625.prefab",
-      "previous_sha256": "7849d18b4edc5dd305a1527f63c9d76f87c71af1f871ebc7045b6c5557956eff",
       "sha256": "7849d18b4edc5dd305a1527f63c9d76f87c71af1f871ebc7045b6c5557956eff",
       "meta_sha256": "8ebf39c1099225bfae43f575581c55e2d1718f5135df168271f7d96c62dbf58a",
       "source": {
@@ -2548,28 +1991,10 @@
         "archive:/CAB-e43b57e7e96b8eb37c3237f9a010ed98/CAB-e43b57e7e96b8eb37c3237f9a010ed98",
         "archive:/CAB-b0b93ab89f4e6aa7d0255a31caa5c885/CAB-b0b93ab89f4e6aa7d0255a31caa5c885"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/143",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8625.prefab",
-          "classId": 8625,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8625.prefab",
-            "sha256": "b2a7b873ee3bd773236673740616e66a12310a5499a6470743b779f03f6a4abd"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8625.prefab.meta",
-            "sha256": "f94f4ee682b6728ba80f5ceef86aafe1de0a4f49dafa4f64d17bb45d325da936"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8626.prefab",
-      "previous_sha256": "d1458226f3165600166ed8ca112759483d00a4dde6f3ec2d463d7a107ee616a8",
       "sha256": "d1458226f3165600166ed8ca112759483d00a4dde6f3ec2d463d7a107ee616a8",
       "meta_sha256": "5aad0ae2de890df3255f046239efb5dfb80002df1a7efcc289d668f2449b5a03",
       "source": {
@@ -2661,28 +2086,10 @@
         "archive:/CAB-e43b57e7e96b8eb37c3237f9a010ed98/CAB-e43b57e7e96b8eb37c3237f9a010ed98",
         "archive:/CAB-b0b93ab89f4e6aa7d0255a31caa5c885/CAB-b0b93ab89f4e6aa7d0255a31caa5c885"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/144",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8626.prefab",
-          "classId": 8626,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8626.prefab",
-            "sha256": "d2d5e3e2f1cebc00583dbe618b02c936ac8eb880d59e4eac53ca0a35d89600c3"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8626.prefab.meta",
-            "sha256": "f23fdf76f6c29d0cf775d271f083c5fc618c40d0e206ad378bc9d1113c4b363b"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8628.prefab",
-      "previous_sha256": "5e791b6b511b76f0ca527788427267759c86fd5fa67d3ef2d89f3594eef83f2e",
       "sha256": "5e791b6b511b76f0ca527788427267759c86fd5fa67d3ef2d89f3594eef83f2e",
       "meta_sha256": "61a984ba9a29170db3987318f0cfb7c3b6970742c9f36a86789d47ded9d15b48",
       "source": {
@@ -2762,28 +2169,10 @@
         "archive:/CAB-e43b57e7e96b8eb37c3237f9a010ed98/CAB-e43b57e7e96b8eb37c3237f9a010ed98",
         "archive:/CAB-b0b93ab89f4e6aa7d0255a31caa5c885/CAB-b0b93ab89f4e6aa7d0255a31caa5c885"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/145",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8628.prefab",
-          "classId": 8628,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8628.prefab",
-            "sha256": "e5b10940f61383bf483acc0a6bd44541c5c8d06606772bb852173d7a93f197ba"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8628.prefab.meta",
-            "sha256": "7d218d42be90835ddcb016e539bf9b5f533a78f8e29307e78ffe0c1737a8b265"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8629.prefab",
-      "previous_sha256": "72b21a877d176dbe54e236216451a930782b0783e5e49c90c802050a751f204b",
       "sha256": "72b21a877d176dbe54e236216451a930782b0783e5e49c90c802050a751f204b",
       "meta_sha256": "90784b6453a38093ef4da41c718c049183049adf62730e6eefade9e7463efb8d",
       "source": {
@@ -2863,28 +2252,10 @@
         "archive:/CAB-e43b57e7e96b8eb37c3237f9a010ed98/CAB-e43b57e7e96b8eb37c3237f9a010ed98",
         "archive:/CAB-b0b93ab89f4e6aa7d0255a31caa5c885/CAB-b0b93ab89f4e6aa7d0255a31caa5c885"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/146",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8629.prefab",
-          "classId": 8629,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8629.prefab",
-            "sha256": "639e70c9cc08983a481b8534e7493e8723c14a0528d6df2417a8727f401f6d90"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8629.prefab.meta",
-            "sha256": "812a1dd0aabb41b16011d6ac911edf428250d6a081a895916b9498e76d557160"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8630.prefab",
-      "previous_sha256": "49cd761b8d64018f4a036988d8c43f195ba8d5e5de35380e55262cc67cb42d67",
       "sha256": "49cd761b8d64018f4a036988d8c43f195ba8d5e5de35380e55262cc67cb42d67",
       "meta_sha256": "de9415177cc7e3ed8b77cbe694161a2c23e20b938413ccabea29dced1db04feb",
       "source": {
@@ -2964,28 +2335,10 @@
         "archive:/CAB-e43b57e7e96b8eb37c3237f9a010ed98/CAB-e43b57e7e96b8eb37c3237f9a010ed98",
         "archive:/CAB-b0b93ab89f4e6aa7d0255a31caa5c885/CAB-b0b93ab89f4e6aa7d0255a31caa5c885"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/147",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8630.prefab",
-          "classId": 8630,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8630.prefab",
-            "sha256": "03745bd172d0c3a64e3f74223f20c3c4f95e3b51adb291ea72bced1e1d28a0e0"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8630.prefab.meta",
-            "sha256": "823f2889c92d6b3364430dd9438709d0b78f3bdeec4987ff0a43e194d824ef05"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8633.prefab",
-      "previous_sha256": "893649e44d538251f948aca5421de11d0ab8da6b287820c090a71c33fda9cf95",
       "sha256": "893649e44d538251f948aca5421de11d0ab8da6b287820c090a71c33fda9cf95",
       "meta_sha256": "15d76fa2ecd08bdba89655b4bfdae38dc1f150ff28a662d4fbbe5b23caa7df1b",
       "source": {
@@ -3077,28 +2430,10 @@
         "archive:/CAB-e43b57e7e96b8eb37c3237f9a010ed98/CAB-e43b57e7e96b8eb37c3237f9a010ed98",
         "archive:/CAB-b0b93ab89f4e6aa7d0255a31caa5c885/CAB-b0b93ab89f4e6aa7d0255a31caa5c885"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/148",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8633.prefab",
-          "classId": 8633,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8633.prefab",
-            "sha256": "03f5ba1031350c29718a82716897346ac000f29887e7e24ed14d8f84d98c15d0"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8633.prefab.meta",
-            "sha256": "2f77ba6e6204dcc1d3947ca06dd7467dcdbbaabfb84d704e0e24da31002f5dbc"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8634.prefab",
-      "previous_sha256": "e104b091b43fe2b476379cf4fe3a1ef5798f80fb3c7ed3c57dbb6db9e6513377",
       "sha256": "e104b091b43fe2b476379cf4fe3a1ef5798f80fb3c7ed3c57dbb6db9e6513377",
       "meta_sha256": "54e58160db21d2371c9dcb4d9d4324e6d0e9ac13cc1f9813a430b5f5dc8cde71",
       "source": {
@@ -3190,28 +2525,10 @@
         "archive:/CAB-e43b57e7e96b8eb37c3237f9a010ed98/CAB-e43b57e7e96b8eb37c3237f9a010ed98",
         "archive:/CAB-b0b93ab89f4e6aa7d0255a31caa5c885/CAB-b0b93ab89f4e6aa7d0255a31caa5c885"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/149",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8634.prefab",
-          "classId": 8634,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8634.prefab",
-            "sha256": "e35bc13d9a55ff82e8521b2edf4207aeab93f63fc7a6e381c058d01cf1352aef"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8634.prefab.meta",
-            "sha256": "e5a6075d5895a34ea5c0cd8fe873a2f8b4fd36dc57d563099a693d15ac4d350a"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8637.prefab",
-      "previous_sha256": "7294d7dc8a101e6ba9d1283fa982fcc7f6247366ff304e77f9b7e3ffe984f36e",
       "sha256": "7294d7dc8a101e6ba9d1283fa982fcc7f6247366ff304e77f9b7e3ffe984f36e",
       "meta_sha256": "644def6cf9b93fe0324cf733f979662d5b2006015e3e5d7a19d966572ee3ce12",
       "source": {
@@ -3303,28 +2620,10 @@
         "archive:/CAB-e43b57e7e96b8eb37c3237f9a010ed98/CAB-e43b57e7e96b8eb37c3237f9a010ed98",
         "archive:/CAB-b0b93ab89f4e6aa7d0255a31caa5c885/CAB-b0b93ab89f4e6aa7d0255a31caa5c885"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/150",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8637.prefab",
-          "classId": 8637,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8637.prefab",
-            "sha256": "62ff9019134567c5402be48e33f0e59a787f4b3867d380abad96dc0862153c5d"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8637.prefab.meta",
-            "sha256": "1ce95e3e7cb68ca08f246d36224cd159ba07a2ba331d7f33c0adb2f303afc392"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8638.prefab",
-      "previous_sha256": "1dbb405751bd043777a9fabaea435d4e00e76ca3560ca8415292e149e7eed9f1",
       "sha256": "1dbb405751bd043777a9fabaea435d4e00e76ca3560ca8415292e149e7eed9f1",
       "meta_sha256": "7b23cdd67092143b16c4c8fa2725455692c9b134931dcfe3f4de7362874b1526",
       "source": {
@@ -3400,28 +2699,10 @@
         "archive:/CAB-e43b57e7e96b8eb37c3237f9a010ed98/CAB-e43b57e7e96b8eb37c3237f9a010ed98",
         "archive:/CAB-b0b93ab89f4e6aa7d0255a31caa5c885/CAB-b0b93ab89f4e6aa7d0255a31caa5c885"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/151",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8638.prefab",
-          "classId": 8638,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8638.prefab",
-            "sha256": "5abb76ba66b1afeae063adf4f6f6312a833e72e60b4a8fa26412cec0f9322028"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8638.prefab.meta",
-            "sha256": "1d6aa3e211d880555830fb18927b58d1df0bd765ddbdc962b936b631b22e77fb"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8641.prefab",
-      "previous_sha256": "84da0ad8ab84ce118c59b40665b992c1faf67bcd8658b43b6df439714babcfe3",
       "sha256": "84da0ad8ab84ce118c59b40665b992c1faf67bcd8658b43b6df439714babcfe3",
       "meta_sha256": "82fe60ce3b4ecac65f51906be2d02451f8c9abf5b03f578f9cd3be61253f1648",
       "source": {
@@ -3493,28 +2774,10 @@
         "archive:/CAB-e43b57e7e96b8eb37c3237f9a010ed98/CAB-e43b57e7e96b8eb37c3237f9a010ed98",
         "archive:/CAB-b0b93ab89f4e6aa7d0255a31caa5c885/CAB-b0b93ab89f4e6aa7d0255a31caa5c885"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/152",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8641.prefab",
-          "classId": 8641,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8641.prefab",
-            "sha256": "4b7eca5e280b458da9f8b7460414b1a607eb4a0de06e63cac04244a0439e6a42"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldDoor/CommonDoor/8641.prefab.meta",
-            "sha256": "572f8d5838d194f77337b381fa6cc525c3bf4ef8b7718bbe18ab8684a4176c64"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6000_14_Bamboo_view.prefab",
-      "previous_sha256": "34962051bdb9213bbf206ebabbc651616bc94416c8d0492a67f48903fb4ef1a4",
       "sha256": "34962051bdb9213bbf206ebabbc651616bc94416c8d0492a67f48903fb4ef1a4",
       "meta_sha256": "6c42f39eaaece5cc66565ca56e15b40669cfc6fc5eac51145474b53088864dcb",
       "source": {
@@ -4058,28 +3321,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/161",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6000_14_Bamboo_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6000_14_Bamboo_view.prefab",
-            "sha256": "0ad1bfd95cc5c90ca467373b8ff27f35144f42877f4ec19f89960601993648d0"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6000_14_Bamboo_view.prefab.meta",
-            "sha256": "264d8fb4958c6af08a4f5db12b37e8e7d590d6db4410c6e50044bb67e9afd1fc"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6000_14_Rotten_view.prefab",
-      "previous_sha256": "7caa2d10a3ecfa27fe51d801f114536bec2730d9bbbc9bb7b459ee9d91350349",
       "sha256": "7caa2d10a3ecfa27fe51d801f114536bec2730d9bbbc9bb7b459ee9d91350349",
       "meta_sha256": "5502f11581eb92433f06d480152bf817862e8086fdc96074774966f1ae1ca9a5",
       "source": {
@@ -4623,28 +3868,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/162",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6000_14_Rotten_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6000_14_Rotten_view.prefab",
-            "sha256": "44aac17ac4787eea09d4ed7e58fc38fe82755594fc1d3307b4508ce96758a6b9"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6000_14_Rotten_view.prefab.meta",
-            "sha256": "94b730fa282ca6cb817554a9bb4719787375ff1ca464fd5b43ccba9026a95fc9"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6000_14_Bronze_view.prefab",
-      "previous_sha256": "5bbeb71bdfb4d8ea891ed66fc6f0b6b0b7ecd53527e387a9be77fe3721793d45",
       "sha256": "5bbeb71bdfb4d8ea891ed66fc6f0b6b0b7ecd53527e387a9be77fe3721793d45",
       "meta_sha256": "35c992ab89a958c193e8621cb606d42c42d3fa776288f0cbfdf7f11fec5248d2",
       "source": {
@@ -5188,28 +4415,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/163",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6000_14_Bronze_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6000_14_Bronze_view.prefab",
-            "sha256": "bdf77e733aaedaa4cd951a4242e37f7c7d260fd43810dfb91e352d5d7a43125e"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6000_14_Bronze_view.prefab.meta",
-            "sha256": "81ff10ea758da81a54edde5350417413aa032bb8f044d1ce40e0a747e7af3078"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6000_14_Snow_view.prefab",
-      "previous_sha256": "a317f53c2e8b80dfa84f1803f6955a19ae4648f6cfe63dab8304bd6bb672f53c",
       "sha256": "a317f53c2e8b80dfa84f1803f6955a19ae4648f6cfe63dab8304bd6bb672f53c",
       "meta_sha256": "7ae22ae0f5d9d14f56514a36f2508cba8e48cc2ea5c6c2f43c13b58783e69084",
       "source": {
@@ -5753,28 +4962,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/164",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6000_14_Snow_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6000_14_Snow_view.prefab",
-            "sha256": "81ef460cfbc597bef183cf3c1133a02d2ad749e989c3733c1df2043d29f0b2c9"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6000_14_Snow_view.prefab.meta",
-            "sha256": "7d9605df49951ca3a37815f13cae869630c3a719a58aac4f2d298bd770c5c108"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6010_14_Bamboo_view.prefab",
-      "previous_sha256": "f3d693089e3795167d44a34e51cb8978ad611a3fb9346798d2bbc435ac94ec3b",
       "sha256": "f3d693089e3795167d44a34e51cb8978ad611a3fb9346798d2bbc435ac94ec3b",
       "meta_sha256": "3a218a7f37c386284ca31d3734f4885e0df45b3afebd698ee09dab3aade6a52e",
       "source": {
@@ -6630,28 +5821,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/167",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6010_14_Bamboo_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6010_14_Bamboo_view.prefab",
-            "sha256": "1b4e369fcfd2016c5b34ae5148a50811b0d6425a493b21bf9551aaf4d068ed75"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6010_14_Bamboo_view.prefab.meta",
-            "sha256": "958b0c726905c3eafac4df9cae367753d18ad1dd289d9029451ef3f4b331882b"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6010_14_Rotten_view.prefab",
-      "previous_sha256": "09fe7e98da019ab4e37954bba7ab7c567e798dec5f03d8d0f002378a5112b509",
       "sha256": "09fe7e98da019ab4e37954bba7ab7c567e798dec5f03d8d0f002378a5112b509",
       "meta_sha256": "87305e1ab4a4c7d87e7d28caa078a21fdd2d11f37becdcf695c6a0e8cfa1c504",
       "source": {
@@ -7507,28 +6680,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/168",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6010_14_Rotten_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6010_14_Rotten_view.prefab",
-            "sha256": "55f8c1b5baa6c4f6f78ff05e3c27728f543e2176cdda403e48afa5aaa7ad1965"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6010_14_Rotten_view.prefab.meta",
-            "sha256": "1388b60ec8a53c55e21ca94a8526b04a3e66deabba263f6631536154cfc285b4"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6010_14_Bronze_view.prefab",
-      "previous_sha256": "07409291376684870f72a44fb17021765c6ed737f93d842356890437736ba25d",
       "sha256": "07409291376684870f72a44fb17021765c6ed737f93d842356890437736ba25d",
       "meta_sha256": "83f3ef0009d619528cf1432ee1f6ead14cf9dc84d9910ce03285b2a8bee9e229",
       "source": {
@@ -8384,28 +7539,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/169",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6010_14_Bronze_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6010_14_Bronze_view.prefab",
-            "sha256": "a23c67696007f73863c82d2cf7047bba296a88f145af53039d603625bcd3b6c6"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6010_14_Bronze_view.prefab.meta",
-            "sha256": "fdcf852cb04cf7138f40e3fd8edcc81054df2f7b2410072eff85f617f12e634c"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6010_14_Snow_view.prefab",
-      "previous_sha256": "e8e39fd35420fb4714d201f94faf162edbe375e3e3b5275493a52571e435005f",
       "sha256": "e8e39fd35420fb4714d201f94faf162edbe375e3e3b5275493a52571e435005f",
       "meta_sha256": "379708221590c63df5c53681901def9fb1da24fbf1ee4b8140036ad54d0b24ca",
       "source": {
@@ -9261,28 +8398,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/170",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6010_14_Snow_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6010_14_Snow_view.prefab",
-            "sha256": "5ab79385bc051f0c1bbbea0ac7d39f3b7306ebc9a966ee8ba3edee1e6fb1b6c1"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6010_14_Snow_view.prefab.meta",
-            "sha256": "e9b189861e0eb58b1a8c245c9b906897c4b1c50a3c8b44944e34cb0d1bdf72e1"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6011_14_Bamboo_view.prefab",
-      "previous_sha256": "a8a74d8df1a8edea9642bbf026e64297049dbe5f0c062d1adb5b123ce0810c81",
       "sha256": "a8a74d8df1a8edea9642bbf026e64297049dbe5f0c062d1adb5b123ce0810c81",
       "meta_sha256": "72b029eb198dee8e9b648efea4d8560dd3970e6873fa2e7e03dd896d10c9b0e1",
       "source": {
@@ -9550,28 +8669,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/173",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6011_14_Bamboo_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6011_14_Bamboo_view.prefab",
-            "sha256": "98b31b3a84f7377e2ab2ab1e5fdedd0fd9440197b04d60f20f12e2584417a424"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6011_14_Bamboo_view.prefab.meta",
-            "sha256": "b3c52850591c3728d8186e015aac95f7f7cfceaa4d6335588321b9228608a051"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6011_14_Rotten_view.prefab",
-      "previous_sha256": "f11ba145effc2da676118bc5ffd6a63585b1bad2e1441408017b06bc788becfe",
       "sha256": "f11ba145effc2da676118bc5ffd6a63585b1bad2e1441408017b06bc788becfe",
       "meta_sha256": "3ceb7067cf77baf38798182d51911a61a3d27d709627ce1077b16f74f80d7762",
       "source": {
@@ -9839,28 +8940,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/174",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6011_14_Rotten_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6011_14_Rotten_view.prefab",
-            "sha256": "02b4905e3c6bc3680ccebbe13e9eba39899301a26d0e4ac31f497efcfaaab97e"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6011_14_Rotten_view.prefab.meta",
-            "sha256": "14edc655b1bd9572f79c40302f1c80f56f2f12cb6cd418e8bd1a405d95a1dac5"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6011_14_Bronze_view.prefab",
-      "previous_sha256": "9b3677d236f321f8025d377f0ae8ad1e85918bcfae78ff0d2d3a605629e90398",
       "sha256": "9b3677d236f321f8025d377f0ae8ad1e85918bcfae78ff0d2d3a605629e90398",
       "meta_sha256": "1373eaab5abc0d14304466a5f5312327b7aa62385f84244819967f8dabc93017",
       "source": {
@@ -10128,28 +9211,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/175",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6011_14_Bronze_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6011_14_Bronze_view.prefab",
-            "sha256": "62d87dbd7d703ae85a8329cb7913f873f3a6c001c9ad18a8a150cc7dd4fabb67"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6011_14_Bronze_view.prefab.meta",
-            "sha256": "30f421816d251de00018abd01aae3b3194c2c6f66e9377cc8b3a21b6f3405698"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6011_14_Snow_view.prefab",
-      "previous_sha256": "0d72d6acc79117ee1d3c235a43a4e94e7326e2e0341fe14150b870b91ecaeb80",
       "sha256": "0d72d6acc79117ee1d3c235a43a4e94e7326e2e0341fe14150b870b91ecaeb80",
       "meta_sha256": "82c92bbc81279b072339539e7be4cd6b6bd7ac821ead99bf8707313f244b2659",
       "source": {
@@ -10429,28 +9494,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/176",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6011_14_Snow_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6011_14_Snow_view.prefab",
-            "sha256": "e38800c478b62f638c5d3fcd07e5e4b09b8d12d1d4c18eb3753de7c862338545"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6011_14_Snow_view.prefab.meta",
-            "sha256": "e6e4e530acc6f05c67aa4123643743b81bc6a047d4023cb64dee98b454fb88ac"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6320_14_Bronze_view.prefab",
-      "previous_sha256": "2d299db37d90bca45bb8642d9688f3b8734b4bf3f8263f74b53b0ee5b31e7ed7",
       "sha256": "2d299db37d90bca45bb8642d9688f3b8734b4bf3f8263f74b53b0ee5b31e7ed7",
       "meta_sha256": "48e5698d01e7823466c7c2863a28c66beae84d19611136b0ad4d113080b56595",
       "source": {
@@ -11250,28 +10297,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/182",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6320_14_Bronze_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6320_14_Bronze_view.prefab",
-            "sha256": "c4ffc2e117b396e08b4c26848a2cf500028f880cba57eb55540448c2d87d019c"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6320_14_Bronze_view.prefab.meta",
-            "sha256": "a780a211adb703728204ded99fdeaf5e01ab3f8ab07e0d6b6839c735faeef1f1"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6320_14_Snow_view.prefab",
-      "previous_sha256": "ffc546059d36497cda4c2aa15db216a349c60914ff396aaf82fc1180dc23910c",
       "sha256": "ffc546059d36497cda4c2aa15db216a349c60914ff396aaf82fc1180dc23910c",
       "meta_sha256": "8f51707644544affd018daf86f475e2b7ce205e5f6c4675b9a8ecd5b0d42c0fb",
       "source": {
@@ -12451,28 +11480,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/183",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6320_14_Snow_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6320_14_Snow_view.prefab",
-            "sha256": "311635418426efafd4388d188b13c6f0b3840753353165d10a397cde9d12606c"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6320_14_Snow_view.prefab.meta",
-            "sha256": "77f33a370ea4ef62bcc62fac26901bdea22676b6ab45300fd03ca159f9f4edde"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6340_14_Rotten_view.prefab",
-      "previous_sha256": "951be7a129a8be5b8bf8066a8369a631cef3b3752b1533adabddc251fddf98ab",
       "sha256": "951be7a129a8be5b8bf8066a8369a631cef3b3752b1533adabddc251fddf98ab",
       "meta_sha256": "611d02c2801ae44f4e35afd9ec0f415821a6c5ce909174c4f2e67c1b888031ad",
       "source": {
@@ -13128,28 +12139,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/187",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6340_14_Rotten_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6340_14_Rotten_view.prefab",
-            "sha256": "574d991bf4ac6d04d0d8b2339dfde255bf43e8bb47c280d707fdb560d5e6a863"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6340_14_Rotten_view.prefab.meta",
-            "sha256": "e9c196dc054de3c943e6208551629ee23c514a049eba3db1329eaf73796e1612"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6340_14_Snow_view.prefab",
-      "previous_sha256": "088aec74d63c6359868bb61bee56e29ca319e0697046f89ec25a033ef363cf5b",
       "sha256": "088aec74d63c6359868bb61bee56e29ca319e0697046f89ec25a033ef363cf5b",
       "meta_sha256": "7364bb343446aa257ebefd1c3bcc6e4d476f3bb131a8147f658c25d068861dd9",
       "source": {
@@ -13805,28 +12798,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/188",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6340_14_Snow_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6340_14_Snow_view.prefab",
-            "sha256": "6a999a3ed9e2beb2ec8527bb6ab660a3ffa473e35c2b6e7c7af00f1db78d3e45"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6340_14_Snow_view.prefab.meta",
-            "sha256": "a203dd7e97d582e4c6b6163a5e6df520a01bf4ee80bf0ab9ebcaa0f5eddd74ac"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6350_14_Bronze_view.prefab",
-      "previous_sha256": "25c3ace81b06d36ed769f14cdbce7ad72242915b01bda8d034c0032505e91b4b",
       "sha256": "25c3ace81b06d36ed769f14cdbce7ad72242915b01bda8d034c0032505e91b4b",
       "meta_sha256": "94eb5295321550e8b5fdc6c0cc8220b8093b87c8bc8927ae614c6211b6d4a8e7",
       "source": {
@@ -14142,28 +13117,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/190",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6350_14_Bronze_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6350_14_Bronze_view.prefab",
-            "sha256": "24f177723ec1a1072c8330684cee4eb179adf8ef58ddc6c0f5eaa4828c13031b"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6350_14_Bronze_view.prefab.meta",
-            "sha256": "f06f39671a144e8e153f8a32ed4c22609ab4d92f2169ba80281acf3dfee204df"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6350_14_Snow_view.prefab",
-      "previous_sha256": "fb6a081d1f9b726958f9108fc1eeaf9978a3685d1af0f8cb658d54aa73bf0367",
       "sha256": "fb6a081d1f9b726958f9108fc1eeaf9978a3685d1af0f8cb658d54aa73bf0367",
       "meta_sha256": "e3464e8e5a0fd35eec94a0f06e56a58423b43ba3b288f4343d0c3da50155dc1a",
       "source": {
@@ -14491,28 +13448,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/191",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6350_14_Snow_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6350_14_Snow_view.prefab",
-            "sha256": "7ef6cfbf2f27a07afecd8d648067b38583f40c442a9cf54ba1a0343887b30a1e"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6350_14_Snow_view.prefab.meta",
-            "sha256": "278555e0c0c8a39e3cf6d28d4b036884c93e8abd258cad2bbc49282a6109317e"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6360_14_Rotten_view.prefab",
-      "previous_sha256": "3a441a3c785a62eff2ff6d89815914e899b2e8f25977ce31753cb34083eae1cf",
       "sha256": "3a441a3c785a62eff2ff6d89815914e899b2e8f25977ce31753cb34083eae1cf",
       "meta_sha256": "9db0640d7c80525e3d0babfd4e38b3a8790e38c7d17f26537ba5718eaf48f816",
       "source": {
@@ -14828,28 +13767,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/193",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6360_14_Rotten_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6360_14_Rotten_view.prefab",
-            "sha256": "cb287619c88ab4c1e0880afcd02355397a60b2ad9599700223653178dd48317b"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6360_14_Rotten_view.prefab.meta",
-            "sha256": "8779cc3c97d77b8a88a1e80d915897ba4cdd57134115bdf39bf1b3de582385aa"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6360_14_Bronze_view.prefab",
-      "previous_sha256": "8524e01c428e456c5281ed168105b3462a904486aace5c758e0710054d87211b",
       "sha256": "8524e01c428e456c5281ed168105b3462a904486aace5c758e0710054d87211b",
       "meta_sha256": "00fcb0b3ade2a0dac754b07335fb84ea2de34340d1fd53e00687c6fe4a167b78",
       "source": {
@@ -15165,28 +14086,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/194",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6360_14_Bronze_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6360_14_Bronze_view.prefab",
-            "sha256": "d13614ec4e98d6efd7dd703bfe6fd5b1ad4b53aa93bf24f8fea740b2f0152953"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6360_14_Bronze_view.prefab.meta",
-            "sha256": "3f63c0e8893fe3ebc0f43d71e5ffbd763213c9b7bb02405f632fa955d2c36488"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6370_14_Bronze_view.prefab",
-      "previous_sha256": "ac6092bd394343aa0898a18107ba4af8970277306d6077650dc2d806832e95ef",
       "sha256": "ac6092bd394343aa0898a18107ba4af8970277306d6077650dc2d806832e95ef",
       "meta_sha256": "193dada2b6e2caf366bd4554ad7a2ae2b949761363246379adc074ad6951939f",
       "source": {
@@ -15502,28 +14405,10 @@
         "archive:/CAB-9b162b1cf8357bf52fdef5f65e666452/CAB-9b162b1cf8357bf52fdef5f65e666452",
         "archive:/CAB-f8b730a53505a9b663a3ae1860b46b1f/CAB-f8b730a53505a9b663a3ae1860b46b1f"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/196",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6370_14_Bronze_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6370_14_Bronze_view.prefab",
-            "sha256": "0f46fc7af64e9df2455abbd4c04093e2000180cda34125c7721b7fc1c1d6a7c3"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBuildingSpecial/6370_14_Bronze_view.prefab.meta",
-            "sha256": "8003ac438a829d4051618fc5071c429abfce87ea7c3cf296e98f30a3f511b901"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6501_14_Bronze_view.prefab",
-      "previous_sha256": "b3fca79ec813ed317887d678f7546d5085a7215f9970ebf57970bc28894aef0b",
       "sha256": "b3fca79ec813ed317887d678f7546d5085a7215f9970ebf57970bc28894aef0b",
       "meta_sha256": "d2e27163dbe111553a3bd4a8899e0adff412abe3f6c8cd6e7b6d73f2d39a9f91",
       "source": {
@@ -15712,28 +14597,10 @@
         "archive:/CAB-88436938486f981b56d6d66e55926b7f/CAB-88436938486f981b56d6d66e55926b7f",
         "archive:/CAB-a338cab63383c105fb4ee7655c656007/CAB-a338cab63383c105fb4ee7655c656007"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/199",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6501_14_Bronze_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6501_14_Bronze_view.prefab",
-            "sha256": "1e8b268a30dfc0444622d4cb0e208c9e907ef4a726403da2ce309d1b98659bc9"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6501_14_Bronze_view.prefab.meta",
-            "sha256": "862b198d427f95af8fb0d39fa96d3d7ddfe23522ef3caa4dd6c67b8d30119d10"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6501_14_Snow_view.prefab",
-      "previous_sha256": "f9c22e3c0d2c3b3c9928a5fa3a77bae3be5c4eb6e08273cb60ef032fa799691e",
       "sha256": "f9c22e3c0d2c3b3c9928a5fa3a77bae3be5c4eb6e08273cb60ef032fa799691e",
       "meta_sha256": "0e4cd97d8ecf86a1d46eaa1592e5911d8ae659cae2a514b574a1afa961c52d50",
       "source": {
@@ -15922,28 +14789,10 @@
         "archive:/CAB-88436938486f981b56d6d66e55926b7f/CAB-88436938486f981b56d6d66e55926b7f",
         "archive:/CAB-a338cab63383c105fb4ee7655c656007/CAB-a338cab63383c105fb4ee7655c656007"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/200",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6501_14_Snow_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6501_14_Snow_view.prefab",
-            "sha256": "49ec867b43c7dd069ceb689782506a8f84996230b6fa2c306b595f49e03c27ce"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6501_14_Snow_view.prefab.meta",
-            "sha256": "c34991ab5c2fbf94876814ad3b366559d3b2c171782491640532e58f896e2ec6"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6650_14_Bamboo_view.prefab",
-      "previous_sha256": "8d4dd7174e92250e83a50314dea90a51cb94dd408bfeda2bd070213e217c12f8",
       "sha256": "8d4dd7174e92250e83a50314dea90a51cb94dd408bfeda2bd070213e217c12f8",
       "meta_sha256": "15adc68ae47cb1882b29baa0362abcc89f4bb77f47baf7a804c4409133459330",
       "source": {
@@ -16016,28 +14865,10 @@
         "archive:/CAB-88436938486f981b56d6d66e55926b7f/CAB-88436938486f981b56d6d66e55926b7f",
         "archive:/CAB-a338cab63383c105fb4ee7655c656007/CAB-a338cab63383c105fb4ee7655c656007"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/274",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6650_14_Bamboo_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6650_14_Bamboo_view.prefab",
-            "sha256": "36c9aba771cb4004e7eeb42db7a79af287448d8cee74ab23ced4a475722f07a4"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6650_14_Bamboo_view.prefab.meta",
-            "sha256": "52b91ea59e0c10274ca9056f891e99ba91ad17eaadf736ce5050eb38e05dd54d"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6650_14_Bronze_view.prefab",
-      "previous_sha256": "640ba04b9011b4a866e61f6ef002123b2216af3cf98fc4ecdfa72327bbb8ccd2",
       "sha256": "640ba04b9011b4a866e61f6ef002123b2216af3cf98fc4ecdfa72327bbb8ccd2",
       "meta_sha256": "efee38b966db3fdc2afe700a331e7242f9c3877dda0e06cd4305280fa1947c5c",
       "source": {
@@ -16110,28 +14941,10 @@
         "archive:/CAB-88436938486f981b56d6d66e55926b7f/CAB-88436938486f981b56d6d66e55926b7f",
         "archive:/CAB-a338cab63383c105fb4ee7655c656007/CAB-a338cab63383c105fb4ee7655c656007"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/275",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6650_14_Bronze_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6650_14_Bronze_view.prefab",
-            "sha256": "cc5bab1a37d7a9a1b89fb12cae03f7f3fdfd8ce7f1b4d40687e72834a485a805"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6650_14_Bronze_view.prefab.meta",
-            "sha256": "c7cd4c9935c1da8d0619f34cfcbb74071d3ab284015a33d6ff69979a2c207b36"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6650_14_Rotten_view.prefab",
-      "previous_sha256": "7a918b10984a22e1d3599d7ba8f5d00cd2238c021f47e703e66c566751faad25",
       "sha256": "7a918b10984a22e1d3599d7ba8f5d00cd2238c021f47e703e66c566751faad25",
       "meta_sha256": "0a2ab9076af72070ad415a60f8cce0abb2f3ed258b8b180429dfd651854a4838",
       "source": {
@@ -16204,28 +15017,10 @@
         "archive:/CAB-88436938486f981b56d6d66e55926b7f/CAB-88436938486f981b56d6d66e55926b7f",
         "archive:/CAB-a338cab63383c105fb4ee7655c656007/CAB-a338cab63383c105fb4ee7655c656007"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/276",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6650_14_Rotten_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6650_14_Rotten_view.prefab",
-            "sha256": "f155e8db60eba0a4bd3d34f7b8a21075ed139f6a8cd4ed4ee9d52fb1396b80c3"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6650_14_Rotten_view.prefab.meta",
-            "sha256": "280b55ff24a01bac5f0992e607c85471a972db1f9373b25185cc3bb792cda469"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6650_14_Snow_view.prefab",
-      "previous_sha256": "81380f34b941f0704f4920f47cc65d5b5c7a9096ec213c3f3ec4c70c3a70e5d9",
       "sha256": "81380f34b941f0704f4920f47cc65d5b5c7a9096ec213c3f3ec4c70c3a70e5d9",
       "meta_sha256": "6b396aaab728737910f1734b685f1856270665a3e1ad2f718e0b8258451e55ba",
       "source": {
@@ -16298,28 +15093,10 @@
         "archive:/CAB-88436938486f981b56d6d66e55926b7f/CAB-88436938486f981b56d6d66e55926b7f",
         "archive:/CAB-a338cab63383c105fb4ee7655c656007/CAB-a338cab63383c105fb4ee7655c656007"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/277",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6650_14_Snow_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6650_14_Snow_view.prefab",
-            "sha256": "2d5af1ace05808288d3a057c1195b69eee28a1a824fce2accfe32dcc4efac0ae"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6650_14_Snow_view.prefab.meta",
-            "sha256": "958a2d498132847e8cdf766289df0f44fa3888d9323db2e51d6fc5c4f29df194"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6655_14_Bamboo_view.prefab",
-      "previous_sha256": "b1379d8b1cea82eb075073bed150ffb3f844e1f267cf699d52778f559f6187ef",
       "sha256": "b1379d8b1cea82eb075073bed150ffb3f844e1f267cf699d52778f559f6187ef",
       "meta_sha256": "58edd31d13924bb4eb2c3de8f0c8c976d378ec1d759646666ceed210c88af4bd",
       "source": {
@@ -16392,28 +15169,10 @@
         "archive:/CAB-88436938486f981b56d6d66e55926b7f/CAB-88436938486f981b56d6d66e55926b7f",
         "archive:/CAB-a338cab63383c105fb4ee7655c656007/CAB-a338cab63383c105fb4ee7655c656007"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/279",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6655_14_Bamboo_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6655_14_Bamboo_view.prefab",
-            "sha256": "7e98e689d29b5b67e4a9c457b28a7c95eade8513209a0fdd48f689eda43b5eaa"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6655_14_Bamboo_view.prefab.meta",
-            "sha256": "40cfca7706c2e76c8eccabf72854fce61124e345c27489259835a867fd5355d5"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6655_14_Bronze_view.prefab",
-      "previous_sha256": "6e753ed4d8688981c9235195f9e772ee6cef0bf6acd16dfcdf6ce679a7fa86a4",
       "sha256": "6e753ed4d8688981c9235195f9e772ee6cef0bf6acd16dfcdf6ce679a7fa86a4",
       "meta_sha256": "381b4530f3e1bf3214e651007919cb15e0e25aff441d5a5c533c227ff31d5e16",
       "source": {
@@ -16486,28 +15245,10 @@
         "archive:/CAB-88436938486f981b56d6d66e55926b7f/CAB-88436938486f981b56d6d66e55926b7f",
         "archive:/CAB-a338cab63383c105fb4ee7655c656007/CAB-a338cab63383c105fb4ee7655c656007"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/280",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6655_14_Bronze_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6655_14_Bronze_view.prefab",
-            "sha256": "147d93ff993891dba1bceb526d5559c888b8b128118fb52bcf9ac027fdaffc7a"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6655_14_Bronze_view.prefab.meta",
-            "sha256": "b64c7a16a8200aa04607848ef77df493c3636e87a9565b44dd56062989a66fc9"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6655_14_Rotten_view.prefab",
-      "previous_sha256": "5633a7e5077f7c57e9045b78bd0ece26b0f322ce1d5250ce49b0a11770eb242d",
       "sha256": "5633a7e5077f7c57e9045b78bd0ece26b0f322ce1d5250ce49b0a11770eb242d",
       "meta_sha256": "943e52a921bb91d8a9f756634d515dfb5a80f6126d963c85873a88ca16342952",
       "source": {
@@ -16580,28 +15321,10 @@
         "archive:/CAB-88436938486f981b56d6d66e55926b7f/CAB-88436938486f981b56d6d66e55926b7f",
         "archive:/CAB-a338cab63383c105fb4ee7655c656007/CAB-a338cab63383c105fb4ee7655c656007"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/281",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6655_14_Rotten_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6655_14_Rotten_view.prefab",
-            "sha256": "92419cf05b58938088d7dc4a9c28a1bfd8e0f77df39bca0f4ea9aeadd5bf62f0"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6655_14_Rotten_view.prefab.meta",
-            "sha256": "aff082b1a1c3ae279220469388b14459dd49fec83eebc36ec532145c9b765325"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6655_14_Snow_view.prefab",
-      "previous_sha256": "58351ecac14515ad5f6b75a02b3a010f5f479917804df76af37a9f6583b44a6e",
       "sha256": "58351ecac14515ad5f6b75a02b3a010f5f479917804df76af37a9f6583b44a6e",
       "meta_sha256": "914ce567731a01723160b1738f8b10b95bcb3b5f99ff84be1754103adc89a7b0",
       "source": {
@@ -16674,28 +15397,10 @@
         "archive:/CAB-88436938486f981b56d6d66e55926b7f/CAB-88436938486f981b56d6d66e55926b7f",
         "archive:/CAB-a338cab63383c105fb4ee7655c656007/CAB-a338cab63383c105fb4ee7655c656007"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/282",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6655_14_Snow_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6655_14_Snow_view.prefab",
-            "sha256": "4093468decd42b031a1a06c38569db62bc60f52a34b9c5e6c2c02c7235629185"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlaySpecial/6655_14_Snow_view.prefab.meta",
-            "sha256": "af2b57be1ebbfaf95418f069fc42c4d0b44d0bc20cc1f611e0a73e54804ce697"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBonus/8365_14_view.prefab",
-      "previous_sha256": "414432f7f62bbbf74c6e9fa554bd045ed1873344f4558261e03eae05829281ba",
       "sha256": "414432f7f62bbbf74c6e9fa554bd045ed1873344f4558261e03eae05829281ba",
       "meta_sha256": "f9bf710cbdc81ab698e044900866dc152cb31b1da32577f1af1d64fdc29065b2",
       "source": {
@@ -16875,23 +15580,6 @@
         "archive:/CAB-a57c2347c35e9b033d017230372f7cc2/CAB-a57c2347c35e9b033d017230372f7cc2",
         "archive:/CAB-deaf4bf50e3a365e758b2da11dde3ac6/CAB-deaf4bf50e3a365e758b2da11dde3ac6"
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/376",
-        "binding": {
-          "originalPath": "Assets/Prefabs/Map/Map_14/EntityDisplays/WorldBonus/8365_14_view.prefab",
-          "classId": 0,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBonus/8365_14_view.prefab",
-            "sha256": "f1d60149353b9072df78b8d58e85c331d46322250811a99bfff71bca877e9998"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/Map/Map_14/EntityDisplays/WorldBonus/8365_14_view.prefab.meta",
-            "sha256": "28422b1b17f187caff6fe7642df33b7e224b589fb91611f8521c5b15328af400"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same native hierarchy objects and complete raw fields, including MonoBehaviours; same ordered external table; existing local prefab bytes and GUID retained"
     }
   ],

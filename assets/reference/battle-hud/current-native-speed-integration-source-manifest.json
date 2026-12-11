@@ -3,10 +3,6 @@
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": [
     {
-      "path": "assets/reference/battle-hud/current-panel-source-manifest.json",
-      "sha256": "0223ecea1a5273651f64c459e46068b865e26125b7c39d56a2a1c61ab9c66ccd"
-    },
-    {
       "path": ".tools/source-packages/current/battle-hud-native/recovered-hud/FightMainPanel-b0782cd8a31176fce424ae3a98f96c7656a6048bdd2a31997f075140aaadf90a.json",
       "sha256": "b0782cd8a31176fce424ae3a98f96c7656a6048bdd2a31997f075140aaadf90a"
     },
@@ -138,39 +134,12 @@
     "path": "scripts/fixtures/current_native_speed_integration_editor.cs",
     "sha256": "da2abfc602920acfbf33778ac2cf41fcd8067c1b48df4edb13fc24ec3612d12e"
   },
-  "previous_outputs": [
-    {
-      "path": "unity/Assets/Official/Combat/HUD/panels.json",
-      "sha256": "fc67362482f43325681c5b7560840d3eb72657c1304ef89647dce94b0ebc22c9"
-    },
-    {
-      "path": "unity/Assets/Official/Combat/HUD/panels-runtime.json",
-      "sha256": "f331018ba32e5a28f731e724f21e9fc1bfbeb64b29d1cacbd39cc56f50e5d385"
-    },
-    {
-      "path": "unity/Assets/Official/Combat/HUD/panels-runtime-source-manifest.json",
-      "sha256": "d30a8c4f15cffaee497ccdb32a2f0fb76cb1955d04241bf794663f032a63ee7e"
-    },
-    {
-      "path": "unity/Assets/Game/Resources/Combat/battle-hud-graphic-bindings.json",
-      "sha256": "93354ea0edbe9fa0ce6027da9b581f5476c700d748abfa6251d74a7cc3c3c476"
-    },
-    {
-      "path": "unity/Assets/Game/Resources/Combat/battle-hud-graphic-bindings-source-manifest.json",
-      "sha256": "7d9e4d052ccb48e4dfd3014333f44f68e8a4217dcfa274b0c3bb71025967e6be"
-    }
-  ],
   "scope": "Current native speed module bound to the production main HUD, local battle controller, profile history and current system-message panel. Other main-HUD modules retain their own migration scope.",
   "dependency_receipt_updates": [
     {
       "generator": {
         "path": "scripts/prepare_current_number_fonts.py",
         "sha256": "726e7ac92f12fb8354bd2adfd906aeee1a5df84eae8497953423b8999764a736"
-      },
-      "receipt": "assets/reference/battle-hud/current-number-fonts-source-manifest.json",
-      "previous": {
-        "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-        "sha256": "e180fdc1351cf93cd1674ccac6e6d91214fc17df21a8a15fa90c180f81b10f11"
       },
       "operation": "Complete current bitmap fonts and independent native material/texture/shader dependencies retain existing font loading keys; old PNGs, approximate materials and unused font Sprite aliases are retired."
     }

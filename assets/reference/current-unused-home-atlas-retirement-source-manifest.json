@@ -6,324 +6,70 @@
     "assets/reference/home-cart-native-source-manifest.json": "e7233d0674a5afbc9371ada116c8c4eea6e8b5a4bb73d543cdd3f285612a896a",
     "assets/reference/home-fruit-tree-native-source-manifest.json": "872bd23fd247b85c9debd7e25cd5fd7a4ea95cbdfd0b27f394c18f3c49e01438",
     "assets/reference/home-storage-native-source-manifest.json": "a6a8396789f4fbb91897c628d59654595bb0b29d120a16d06fd6c1c586e1e3e5",
-    "assets/reference/home-cart-windows-native-source-manifest.json": "bf16d388d53115e97f0ad6b664721ecbaa6c285bbef45adc65108aa7d0bcd40b",
     "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
     "scripts/home_native_output_retirement.py": "634ba6721c8b09bafd5c709126f23f6799449c2f39aee1211fe914dd5852ca5b",
     "scripts/inventory_resource_source_versions.py": "64ce7cf8ff9700c4421bae653b42ef35a176d311b925ec32f2cc878b3d229918",
     "scripts/refresh_current_remaining_native_textures.py": "a3a7a1f5e904002563a15b57cd61d5e6e79ed9f34eaf0f61313420988fcaaa2e",
     "scripts/retire_current_unused_atlas_textures.py": "d03f7fcd36684baf67cb18c260643ea13a8da66daf11e8ef5805a168c0388667"
   },
-  "basis": {
-    "path": "assets/reference/current-remaining-native-textures-source-manifest.json",
-    "sha256": "950c0e56fa9dac2798b8c1c25fb534832691f51d325a4c9e5b3c6dca05fa516d",
-    "git_revision": "f4c352c24e56391583e3f010391396a492796719"
-  },
   "candidates": [
     {
       "path": "unity/Assets/Official/Home/Cart/Native/Converted/2088b478fddf3d11.asset",
-      "previous_sha256": "3da47aabc90552896d7843ec568a2688c81ba72d26d905ecb423ccf7e2547a5f",
       "meta_sha256": "d41a3ca04f108cbafee490781fa7f5f4e3cfef6555b1e6eb7bb61af1b31b5b66",
       "guid": "9f63ee28fdc261f6303be7b8bb139184",
       "installed_loading_alias": "sactx-0-2048x2048-ASTC 6x6-Common_Atlas-ba059036",
-      "historical_mappings": [
-        {
-          "source": {
-            "bundle": "defaultpackage_assets_image_ui_common.bundle",
-            "bundle_hash": "37777652294c6072266dae22586695ce",
-            "path_id": "2649011165395151831",
-            "origin": "apk_zip",
-            "manifest": "903_156948",
-            "apk_manifest": "895_156822",
-            "apk_sha256": "08d7f7f1dd847d37ff888789844129bc869dbde397da4e0fdc9eed1e5e573abb",
-            "apk_entry": "assets/yoo/DefaultPackage/37777652294c6072266dae22586695ce.bundle",
-            "raw_size": 1361530,
-            "raw_sha256": "d8decb856ab498e8b9fd71c435ff6dc116359eae8e7f9df60f1db8017a961398"
-          },
-          "object_sha256": "41ba2ec6968df8377195177c1978638d7437db94b0d0195b2ed010be26d49959",
-          "receipt": "assets/reference/home-cart-native-source-manifest.json",
-          "object_pointer": "/resources/cab-b162472e6e43e3e3d8cef5582d2f004d:2649011165395151831",
-          "installed_output_pointers": [
-            "/outputs/unity~1Assets~1Official~1Home~1Cart~1Native~1Converted~12088b478fddf3d11.asset"
-          ]
-        }
-      ],
       "reason": "Current texture recovery identified removed or reassigned atlas pages; the old installed carrier has no remaining consumer."
     },
     {
       "path": "unity/Assets/Official/Home/Cart/Native/Converted/65b73523b080e5e7.asset",
-      "previous_sha256": "10dfc7c5f3357625ac7d2acc44b417356eeb37b0994ea9a04b0e5071151442fb",
       "meta_sha256": "192ad7ce9711ea9580e84a3ec2d5610193e2701eeb7751243791e3fb101c32f5",
       "guid": "22cca5afdaa243c5d1d3a29ca276da3b",
       "installed_loading_alias": "sactx-1-256x128-ASTC 6x6-Common_Atlas-ba059036",
-      "historical_mappings": [
-        {
-          "source": {
-            "bundle": "defaultpackage_assets_image_ui_common.bundle",
-            "bundle_hash": "37777652294c6072266dae22586695ce",
-            "path_id": "8373551068376853463",
-            "origin": "apk_zip",
-            "manifest": "903_156948",
-            "apk_manifest": "895_156822",
-            "apk_sha256": "08d7f7f1dd847d37ff888789844129bc869dbde397da4e0fdc9eed1e5e573abb",
-            "apk_entry": "assets/yoo/DefaultPackage/37777652294c6072266dae22586695ce.bundle",
-            "raw_size": 1361530,
-            "raw_sha256": "d8decb856ab498e8b9fd71c435ff6dc116359eae8e7f9df60f1db8017a961398"
-          },
-          "object_sha256": "d5a3461a6e5713b8efe785905027307d719cfffa25032767def541a3d0b8c095",
-          "receipt": "assets/reference/home-cart-native-source-manifest.json",
-          "object_pointer": "/resources/cab-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
-          "installed_output_pointers": [
-            "/outputs/unity~1Assets~1Official~1Home~1Cart~1Native~1Converted~165b73523b080e5e7.asset"
-          ]
-        }
-      ],
       "reason": "Current texture recovery identified removed or reassigned atlas pages; the old installed carrier has no remaining consumer."
     },
     {
       "path": "unity/Assets/Official/Home/FruitTree/Native/Converted/2088b478fddf3d11.asset",
-      "previous_sha256": "3da47aabc90552896d7843ec568a2688c81ba72d26d905ecb423ccf7e2547a5f",
       "meta_sha256": "77e3d52d5e368d9ff838c6e46041d1d0ae93d8a3a7783c4ced599ea2dce642cc",
       "guid": "5cc0b077ed158e46e36c9c0d5d880607",
       "installed_loading_alias": "sactx-0-2048x2048-ASTC 6x6-Common_Atlas-ba059036",
-      "historical_mappings": [
-        {
-          "source": {
-            "bundle": "defaultpackage_assets_image_ui_common.bundle",
-            "bundle_hash": "37777652294c6072266dae22586695ce",
-            "path_id": "2649011165395151831",
-            "origin": "apk_zip",
-            "manifest": "903_156948",
-            "apk_manifest": "895_156822",
-            "apk_sha256": "08d7f7f1dd847d37ff888789844129bc869dbde397da4e0fdc9eed1e5e573abb",
-            "apk_entry": "assets/yoo/DefaultPackage/37777652294c6072266dae22586695ce.bundle",
-            "raw_size": 1361530,
-            "raw_sha256": "d8decb856ab498e8b9fd71c435ff6dc116359eae8e7f9df60f1db8017a961398"
-          },
-          "object_sha256": "41ba2ec6968df8377195177c1978638d7437db94b0d0195b2ed010be26d49959",
-          "receipt": "assets/reference/home-fruit-tree-native-source-manifest.json",
-          "object_pointer": "/resources/cab-b162472e6e43e3e3d8cef5582d2f004d:2649011165395151831",
-          "installed_output_pointers": [
-            "/outputs/unity~1Assets~1Official~1Home~1FruitTree~1Native~1Converted~12088b478fddf3d11.asset"
-          ]
-        }
-      ],
       "reason": "Current texture recovery identified removed or reassigned atlas pages; the old installed carrier has no remaining consumer."
     },
     {
       "path": "unity/Assets/Official/Home/FruitTree/Native/Converted/65b73523b080e5e7.asset",
-      "previous_sha256": "10dfc7c5f3357625ac7d2acc44b417356eeb37b0994ea9a04b0e5071151442fb",
       "meta_sha256": "bc96258ac3414da8be977748ea7540447f8510dc6174a74bf7aceb0c7a425753",
       "guid": "31342597d580412b751866e949c5ce15",
       "installed_loading_alias": "sactx-1-256x128-ASTC 6x6-Common_Atlas-ba059036",
-      "historical_mappings": [
-        {
-          "source": {
-            "bundle": "defaultpackage_assets_image_ui_common.bundle",
-            "bundle_hash": "37777652294c6072266dae22586695ce",
-            "path_id": "8373551068376853463",
-            "origin": "apk_zip",
-            "manifest": "903_156948",
-            "apk_manifest": "895_156822",
-            "apk_sha256": "08d7f7f1dd847d37ff888789844129bc869dbde397da4e0fdc9eed1e5e573abb",
-            "apk_entry": "assets/yoo/DefaultPackage/37777652294c6072266dae22586695ce.bundle",
-            "raw_size": 1361530,
-            "raw_sha256": "d8decb856ab498e8b9fd71c435ff6dc116359eae8e7f9df60f1db8017a961398"
-          },
-          "object_sha256": "d5a3461a6e5713b8efe785905027307d719cfffa25032767def541a3d0b8c095",
-          "receipt": "assets/reference/home-fruit-tree-native-source-manifest.json",
-          "object_pointer": "/resources/cab-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
-          "installed_output_pointers": [
-            "/outputs/unity~1Assets~1Official~1Home~1FruitTree~1Native~1Converted~165b73523b080e5e7.asset"
-          ]
-        }
-      ],
       "reason": "Current texture recovery identified removed or reassigned atlas pages; the old installed carrier has no remaining consumer."
     },
     {
       "path": "unity/Assets/Official/Home/StorageBox/Native/Converted/2088b478fddf3d11.asset",
-      "previous_sha256": "3da47aabc90552896d7843ec568a2688c81ba72d26d905ecb423ccf7e2547a5f",
       "meta_sha256": "b85d3afd41f0fd4c08683e8577e4b7a375c7d0711fb9337b83fdcf13ca3557dd",
       "guid": "efd7dadaa2a7fa90423f0109cc25c5de",
       "installed_loading_alias": "sactx-0-2048x2048-ASTC 6x6-Common_Atlas-ba059036",
-      "historical_mappings": [
-        {
-          "source": {
-            "bundle": "defaultpackage_assets_image_ui_common.bundle",
-            "bundle_hash": "37777652294c6072266dae22586695ce",
-            "path_id": "2649011165395151831",
-            "origin": "apk_zip",
-            "manifest": "903_156948",
-            "apk_manifest": "895_156822",
-            "apk_sha256": "08d7f7f1dd847d37ff888789844129bc869dbde397da4e0fdc9eed1e5e573abb",
-            "apk_entry": "assets/yoo/DefaultPackage/37777652294c6072266dae22586695ce.bundle",
-            "raw_size": 1361530,
-            "raw_sha256": "d8decb856ab498e8b9fd71c435ff6dc116359eae8e7f9df60f1db8017a961398"
-          },
-          "object_sha256": "41ba2ec6968df8377195177c1978638d7437db94b0d0195b2ed010be26d49959",
-          "receipt": "assets/reference/home-storage-native-source-manifest.json",
-          "object_pointer": "/resources/cab-b162472e6e43e3e3d8cef5582d2f004d:2649011165395151831",
-          "installed_output_pointers": [
-            "/outputs/unity~1Assets~1Official~1Home~1StorageBox~1Native~1Converted~12088b478fddf3d11.asset"
-          ]
-        }
-      ],
       "reason": "Current texture recovery identified removed or reassigned atlas pages; the old installed carrier has no remaining consumer."
     },
     {
       "path": "unity/Assets/Official/Home/StorageBox/Native/Converted/65b73523b080e5e7.asset",
-      "previous_sha256": "10dfc7c5f3357625ac7d2acc44b417356eeb37b0994ea9a04b0e5071151442fb",
       "meta_sha256": "711e2456443fbbb8d20c674e6f4d6332eb18c35182ca69dd77597819ae35b8dd",
       "guid": "1c87571cfc7c57e331327e44ec10910b",
       "installed_loading_alias": "sactx-1-256x128-ASTC 6x6-Common_Atlas-ba059036",
-      "historical_mappings": [
-        {
-          "source": {
-            "bundle": "defaultpackage_assets_image_ui_common.bundle",
-            "bundle_hash": "37777652294c6072266dae22586695ce",
-            "path_id": "8373551068376853463",
-            "origin": "apk_zip",
-            "manifest": "903_156948",
-            "apk_manifest": "895_156822",
-            "apk_sha256": "08d7f7f1dd847d37ff888789844129bc869dbde397da4e0fdc9eed1e5e573abb",
-            "apk_entry": "assets/yoo/DefaultPackage/37777652294c6072266dae22586695ce.bundle",
-            "raw_size": 1361530,
-            "raw_sha256": "d8decb856ab498e8b9fd71c435ff6dc116359eae8e7f9df60f1db8017a961398"
-          },
-          "object_sha256": "d5a3461a6e5713b8efe785905027307d719cfffa25032767def541a3d0b8c095",
-          "receipt": "assets/reference/home-storage-native-source-manifest.json",
-          "object_pointer": "/resources/cab-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
-          "installed_output_pointers": [
-            "/outputs/unity~1Assets~1Official~1Home~1StorageBox~1Native~1Converted~165b73523b080e5e7.asset"
-          ]
-        }
-      ],
       "reason": "Current texture recovery identified removed or reassigned atlas pages; the old installed carrier has no remaining consumer."
     },
     {
       "path": "unity/Assets/Official/Home/UI/CartWindows/Converted/2088b478fddf3d11.asset",
-      "previous_sha256": "3da47aabc90552896d7843ec568a2688c81ba72d26d905ecb423ccf7e2547a5f",
       "meta_sha256": "025b389dd445ccdc17c3f2b3f2a90dbb4c603f0a9e751e85aa510d50ee0ca42b",
       "guid": "2157e7211ca8880540d673ebf565b776",
       "installed_loading_alias": "sactx-0-2048x2048-ASTC 6x6-Common_Atlas-ba059036",
-      "historical_mappings": [
-        {
-          "source": {
-            "bundle": "defaultpackage_assets_image_ui_common.bundle",
-            "bundle_hash": "37777652294c6072266dae22586695ce",
-            "path_id": "2649011165395151831",
-            "origin": "apk_zip",
-            "manifest": "903_156948",
-            "apk_manifest": "895_156822",
-            "apk_sha256": "08d7f7f1dd847d37ff888789844129bc869dbde397da4e0fdc9eed1e5e573abb",
-            "apk_entry": "assets/yoo/DefaultPackage/37777652294c6072266dae22586695ce.bundle",
-            "raw_size": 1361530,
-            "raw_sha256": "d8decb856ab498e8b9fd71c435ff6dc116359eae8e7f9df60f1db8017a961398"
-          },
-          "object_sha256": "41ba2ec6968df8377195177c1978638d7437db94b0d0195b2ed010be26d49959",
-          "receipt": "assets/reference/home-cart-windows-native-source-manifest.json",
-          "object_pointer": "/objects/cab-b162472e6e43e3e3d8cef5582d2f004d:2649011165395151831",
-          "installed_output_pointers": [
-            "/installed_output_sha256/unity~1Assets~1Official~1Home~1UI~1CartWindows~1Converted~12088b478fddf3d11.asset",
-            "/reused/122"
-          ]
-        },
-        {
-          "source": {
-            "bundle": "defaultpackage_assets_image_ui_common.bundle",
-            "bundle_hash": "37777652294c6072266dae22586695ce",
-            "path_id": "2649011165395151831",
-            "origin": "apk_zip",
-            "manifest": "903_156948",
-            "apk_manifest": "895_156822",
-            "apk_sha256": "08d7f7f1dd847d37ff888789844129bc869dbde397da4e0fdc9eed1e5e573abb",
-            "apk_entry": "assets/yoo/DefaultPackage/37777652294c6072266dae22586695ce.bundle",
-            "raw_size": 1361530,
-            "raw_sha256": "d8decb856ab498e8b9fd71c435ff6dc116359eae8e7f9df60f1db8017a961398"
-          },
-          "object_sha256": "41ba2ec6968df8377195177c1978638d7437db94b0d0195b2ed010be26d49959",
-          "receipt": "assets/reference/home-cart-windows-native-source-manifest.json",
-          "object_pointer": "/objects/cab-b162472e6e43e3e3d8cef5582d2f004d:2649011165395151831",
-          "installed_output_pointers": [
-            "/installed_output_sha256/unity~1Assets~1Official~1Home~1UI~1CartWindows~1Converted~12088b478fddf3d11.asset",
-            "/reused/122"
-          ]
-        }
-      ],
       "reason": "Current texture recovery identified removed or reassigned atlas pages; the old installed carrier has no remaining consumer."
     },
     {
       "path": "unity/Assets/Official/Home/UI/CartWindows/Converted/65b73523b080e5e7.asset",
-      "previous_sha256": "10dfc7c5f3357625ac7d2acc44b417356eeb37b0994ea9a04b0e5071151442fb",
       "meta_sha256": "56d240ace56b9948b5d3cd9ee06d7847547ffef84e4c3be24514fb5adb621bfe",
       "guid": "05198b1179f06254562fbeee5b57b1ac",
       "installed_loading_alias": "sactx-1-256x128-ASTC 6x6-Common_Atlas-ba059036",
-      "historical_mappings": [
-        {
-          "source": {
-            "bundle": "defaultpackage_assets_image_ui_common.bundle",
-            "bundle_hash": "37777652294c6072266dae22586695ce",
-            "path_id": "8373551068376853463",
-            "origin": "apk_zip",
-            "manifest": "903_156948",
-            "apk_manifest": "895_156822",
-            "apk_sha256": "08d7f7f1dd847d37ff888789844129bc869dbde397da4e0fdc9eed1e5e573abb",
-            "apk_entry": "assets/yoo/DefaultPackage/37777652294c6072266dae22586695ce.bundle",
-            "raw_size": 1361530,
-            "raw_sha256": "d8decb856ab498e8b9fd71c435ff6dc116359eae8e7f9df60f1db8017a961398"
-          },
-          "object_sha256": "d5a3461a6e5713b8efe785905027307d719cfffa25032767def541a3d0b8c095",
-          "receipt": "assets/reference/home-cart-windows-native-source-manifest.json",
-          "object_pointer": "/objects/cab-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
-          "installed_output_pointers": [
-            "/installed_output_sha256/unity~1Assets~1Official~1Home~1UI~1CartWindows~1Converted~165b73523b080e5e7.asset",
-            "/reused/129"
-          ]
-        },
-        {
-          "source": {
-            "bundle": "defaultpackage_assets_image_ui_common.bundle",
-            "bundle_hash": "37777652294c6072266dae22586695ce",
-            "path_id": "8373551068376853463",
-            "origin": "apk_zip",
-            "manifest": "903_156948",
-            "apk_manifest": "895_156822",
-            "apk_sha256": "08d7f7f1dd847d37ff888789844129bc869dbde397da4e0fdc9eed1e5e573abb",
-            "apk_entry": "assets/yoo/DefaultPackage/37777652294c6072266dae22586695ce.bundle",
-            "raw_size": 1361530,
-            "raw_sha256": "d8decb856ab498e8b9fd71c435ff6dc116359eae8e7f9df60f1db8017a961398"
-          },
-          "object_sha256": "d5a3461a6e5713b8efe785905027307d719cfffa25032767def541a3d0b8c095",
-          "receipt": "assets/reference/home-cart-windows-native-source-manifest.json",
-          "object_pointer": "/objects/cab-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
-          "installed_output_pointers": [
-            "/installed_output_sha256/unity~1Assets~1Official~1Home~1UI~1CartWindows~1Converted~165b73523b080e5e7.asset",
-            "/reused/129"
-          ]
-        }
-      ],
       "reason": "Current texture recovery identified removed or reassigned atlas pages; the old installed carrier has no remaining consumer."
     }
   ],
-  "retained_previous_outputs": {},
   "operation": "Retire only the eight authenticated old Common atlas carriers outside Resources in the existing Home modules. Reuse the shared retirement reference scan over Unity assets, metadata, scripts and serialized paths; retain any still-referenced carrier and its dependencies. Keep source hashes and identities only, without backing up old payloads or converting unused replacements.",
-  "retired_previous_outputs": {
-    "unity/Assets/Official/Home/Cart/Native/Converted/2088b478fddf3d11.asset": "3da47aabc90552896d7843ec568a2688c81ba72d26d905ecb423ccf7e2547a5f",
-    "unity/Assets/Official/Home/Cart/Native/Converted/2088b478fddf3d11.asset.meta": "d41a3ca04f108cbafee490781fa7f5f4e3cfef6555b1e6eb7bb61af1b31b5b66",
-    "unity/Assets/Official/Home/Cart/Native/Converted/65b73523b080e5e7.asset": "10dfc7c5f3357625ac7d2acc44b417356eeb37b0994ea9a04b0e5071151442fb",
-    "unity/Assets/Official/Home/Cart/Native/Converted/65b73523b080e5e7.asset.meta": "192ad7ce9711ea9580e84a3ec2d5610193e2701eeb7751243791e3fb101c32f5",
-    "unity/Assets/Official/Home/FruitTree/Native/Converted/2088b478fddf3d11.asset": "3da47aabc90552896d7843ec568a2688c81ba72d26d905ecb423ccf7e2547a5f",
-    "unity/Assets/Official/Home/FruitTree/Native/Converted/2088b478fddf3d11.asset.meta": "77e3d52d5e368d9ff838c6e46041d1d0ae93d8a3a7783c4ced599ea2dce642cc",
-    "unity/Assets/Official/Home/FruitTree/Native/Converted/65b73523b080e5e7.asset": "10dfc7c5f3357625ac7d2acc44b417356eeb37b0994ea9a04b0e5071151442fb",
-    "unity/Assets/Official/Home/FruitTree/Native/Converted/65b73523b080e5e7.asset.meta": "bc96258ac3414da8be977748ea7540447f8510dc6174a74bf7aceb0c7a425753",
-    "unity/Assets/Official/Home/StorageBox/Native/Converted/2088b478fddf3d11.asset": "3da47aabc90552896d7843ec568a2688c81ba72d26d905ecb423ccf7e2547a5f",
-    "unity/Assets/Official/Home/StorageBox/Native/Converted/2088b478fddf3d11.asset.meta": "b85d3afd41f0fd4c08683e8577e4b7a375c7d0711fb9337b83fdcf13ca3557dd",
-    "unity/Assets/Official/Home/StorageBox/Native/Converted/65b73523b080e5e7.asset": "10dfc7c5f3357625ac7d2acc44b417356eeb37b0994ea9a04b0e5071151442fb",
-    "unity/Assets/Official/Home/StorageBox/Native/Converted/65b73523b080e5e7.asset.meta": "711e2456443fbbb8d20c674e6f4d6332eb18c35182ca69dd77597819ae35b8dd",
-    "unity/Assets/Official/Home/UI/CartWindows/Converted/2088b478fddf3d11.asset": "3da47aabc90552896d7843ec568a2688c81ba72d26d905ecb423ccf7e2547a5f",
-    "unity/Assets/Official/Home/UI/CartWindows/Converted/2088b478fddf3d11.asset.meta": "025b389dd445ccdc17c3f2b3f2a90dbb4c603f0a9e751e85aa510d50ee0ca42b",
-    "unity/Assets/Official/Home/UI/CartWindows/Converted/65b73523b080e5e7.asset": "10dfc7c5f3357625ac7d2acc44b417356eeb37b0994ea9a04b0e5071151442fb",
-    "unity/Assets/Official/Home/UI/CartWindows/Converted/65b73523b080e5e7.asset.meta": "56d240ace56b9948b5d3cd9ee06d7847547ffef84e4c3be24514fb5adb621bfe"
-  },
-  "previous_output_references": {},
   "retirement_scope": "Verified old-only payloads and metadata; retained external reference roots and their full candidate dependency closure."
 }

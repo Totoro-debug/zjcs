@@ -3,10 +3,6 @@
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": [
     {
-      "path": "assets/reference/battle-hud/current-panel-source-manifest.json",
-      "sha256": "0223ecea1a5273651f64c459e46068b865e26125b7c39d56a2a1c61ab9c66ccd"
-    },
-    {
       "path": ".tools/source-packages/current/battle-hud-native/recovered-hud/FightMainPanel-b0782cd8a31176fce424ae3a98f96c7656a6048bdd2a31997f075140aaadf90a.json",
       "sha256": "b0782cd8a31176fce424ae3a98f96c7656a6048bdd2a31997f075140aaadf90a"
     }
@@ -34,7 +30,6 @@
         "bundle_size": 1332283,
         "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
       },
-      "previous_guid": "27f9159970a77b6429ffb9251ac62bc7",
       "pointer": {
         "fileID": 21300000,
         "guid": "4451a00566f35ffd03d254b07ccef423",
@@ -64,7 +59,6 @@
         "bundle_size": 1332283,
         "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
       },
-      "previous_guid": "a7250b6ab87591b43b6bce5f0d77444e",
       "pointer": {
         "fileID": 21300000,
         "guid": "22b035272e9b9163d8c5d9d007590a27",
@@ -531,14 +525,6 @@
     "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/round-title-images-fixture.json",
     "sha256": "f804b3997d7b1373bcfddd35705d8705858b16fe8303dfeb4b48de038b5f6e1c"
   },
-  "previous_hud_receipt": {
-    "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-    "sha256": "ff5bc32affab16d0aec709b8e5d8ad002991ffd0bcddf25bf8a2196dfaa4e9d4"
-  },
-  "previous_consumer_layout": {
-    "path": "unity/Assets/Official/Combat/HUD/panels-runtime.json",
-    "sha256": "5cd4cf3a605ad28b8ddf12e44acf6ee5db2c26f642039a9a154a245fb616757f"
-  },
   "validation": [
     {
       "path": "scripts/fixtures/current_round_title_images_validation.cs",
@@ -558,52 +544,12 @@
     }
   ],
   "scope": "Only the two round-title image aliases and their full current native dependencies are replaced; round/record rules retain their actual separate sources.",
-  "previous_dependency_receipts": [
-    {
-      "path": "assets/reference/battle-hud/status-item-source-manifest.json",
-      "sha256": "bdf89ba0ad5e11ab079032094f4855d3f32edfa44f654beccb100ff897cf7180"
-    },
-    {
-      "path": "assets/reference/battle-hud/current-world-tip-images-source-manifest.json",
-      "sha256": "a379bf12928d5e42e2c52d28edeb8111c5f03f474da80cd3c4e08f0e72d5d70a"
-    }
-  ],
-  "consumer_receipts": [
-    {
-      "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-      "sha256": "02b4f681e284f18e9c9a10d55c33131c09d3bc0171b7fb8129f2ea5e20645862"
-    },
-    {
-      "path": "assets/reference/npc-icons-source-manifest.json",
-      "sha256": "47d3e148df013d84e97cc8e6591cb5011bc3c0e0d4ff007bacca89b30b4308fc"
-    },
-    {
-      "path": "assets/reference/battle-hud/npc-portraits-source-manifest.json",
-      "sha256": "0381b04451d9fef525807b4fa6879e51de516a590bcdb4766fbf74a52b6d1a8f"
-    },
-    {
-      "path": "assets/reference/partner-npc-icons-source-manifest.json",
-      "sha256": "a26058a8c8ced444cbffa45cdfeebaaf011f9c25395c3a2295a0b7fe2b5f3694"
-    },
-    {
-      "path": "assets/reference/battle-hud/status-item-source-manifest.json",
-      "sha256": "cfe60d1aac0c5132c69624540ef213f3d1fb00fba855a02eb9a9c17d14dfc430"
-    },
-    {
-      "path": "assets/reference/battle-hud/current-world-tip-images-source-manifest.json",
-      "sha256": "61e4772cd9ab0bf3aa2a1866b257f368ee7de421b6ef4171e6bf2add66e9492f"
-    }
-  ],
+  "consumer_receipts": [],
   "dependency_receipt_updates": [
     {
       "generator": {
         "path": "scripts/prepare_current_embedded_hud_images.py",
         "sha256": "8e3e33d3610cf1afa73fdb7e24a9cb0b2298d2a5ce529c2078e20214ec693255"
-      },
-      "receipt": "assets/reference/battle-hud/current-embedded-images-source-manifest.json",
-      "previous": {
-        "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-        "sha256": "e73662f7ad570ec0213432e41e4e43d0a405a2c9a5823a3675932687ad24aba3"
       },
       "operation": "Only the declared image aliases change; all status and world-tip payloads and bindings remain identical."
     },
@@ -611,11 +557,6 @@
       "generator": {
         "path": "scripts/prepare_current_number_fonts.py",
         "sha256": "726e7ac92f12fb8354bd2adfd906aeee1a5df84eae8497953423b8999764a736"
-      },
-      "receipt": "assets/reference/battle-hud/current-number-fonts-source-manifest.json",
-      "previous": {
-        "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-        "sha256": "e180fdc1351cf93cd1674ccac6e6d91214fc17df21a8a15fa90c180f81b10f11"
       },
       "operation": "Complete current bitmap fonts and independent native material/texture/shader dependencies retain existing font loading keys; old PNGs, approximate materials and unused font Sprite aliases are retired."
     }

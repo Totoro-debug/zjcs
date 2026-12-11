@@ -30,10 +30,6 @@
   },
   "outputs": [
     {
-      "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
-      "sha256": "05270425ad8e74fd391f585ed4fb4b77868720fd8fd248722bea73d9f080642f"
-    },
-    {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonUiBindingModule.cs",
       "sha256": "2eee8c1b74fb12cc19d8b26f24e874a7a265cb1ca794cfd117e325871d5ef465"
     },
@@ -66,24 +62,6 @@
       "sha256": "9f54d87036590975d059c7bc0d7a722749e2e39a3a1734b992d0581d591ca326"
     }
   ],
-  "retired_language_files": [
-    {
-      "path": "unity/Assets/StreamingAssets/Map13/NativeText/launch-zh_CN.bytes",
-      "sha256": "a068ee47db184c96c8923172a104ed90b37f72e2b4adb5d73211d894d7ec9001"
-    },
-    {
-      "path": "unity/Assets/StreamingAssets/Map13/NativeText/launch-zh_CN.bytes.meta",
-      "sha256": "b55c420940425df0894c3131fb59ce734abcf23e64432430e4232771cd0ca864"
-    },
-    {
-      "path": "unity/Assets/StreamingAssets/Map13/NativeText/game-zh_CN.bytes",
-      "sha256": "7e8be8308de8c611097b37b116c697510827379b1d6f7aca99949d1e05832f24"
-    },
-    {
-      "path": "unity/Assets/StreamingAssets/Map13/NativeText/game-zh_CN.bytes.meta",
-      "sha256": "d940f6c539bdc4b3951823bdcf06a3f3b01f9a30ba2b904837ae546b8dbb8f66"
-    }
-  ],
   "generator": {
     "path": "scripts/prepare_current_dungeon_titles.py",
     "sha256": "8f1511f81a802bdc90e9356dc396f16985525f013892973af8454bf84b6ec90b"
@@ -111,8 +89,5 @@
     },
     "operation": "Current rawfile/evidence provenance refresh; installed runtime payloads are unchanged."
   },
-  "shared_runtime_consumers": {
-    "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json": "assets/reference/dungeon-ui/current-probability-source-manifest.json",
-    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonUiBindingModule.cs": "assets/reference/dungeon-ui/current-node-reward-source-manifest.json"
-  }
+  "shared_runtime_consumers": {}
 }

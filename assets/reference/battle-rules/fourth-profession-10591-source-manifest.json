@@ -109,7 +109,6 @@
         "raw_size": 6879371,
         "raw_sha256": "4ac3d96c533455cd6c1af8f2c64a3276f4fc21d95764c118f2e4c6fb2de03578"
       },
-      "legacy_prefix": false,
       "payload_sha256": "d0312dff84399f9c4be5ba4d377442436734521b1d9488771ef96dfe804228a1",
       "entities": {
         "24133": {
@@ -203,7 +202,6 @@
         "raw_size": 6879371,
         "raw_sha256": "4ac3d96c533455cd6c1af8f2c64a3276f4fc21d95764c118f2e4c6fb2de03578"
       },
-      "legacy_prefix": false,
       "payload_sha256": "038fd445548e95ea8206a42abd5d659fb844d09c9fb1614275be1c88c91ac2d7",
       "entities": {
         "25104": {
@@ -369,10 +367,6 @@
     "count": 0,
     "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
   },
-  "reused_native_conversion": {
-    "path": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
-    "sha256": "cdd9985436816a9e37c4c6d6788d4f95b974b016533ce9cbcfa125c61d9de069"
-  },
   "formatters": [
     {
       "path": ".tools/source-packages/current/903_156948/official-code/common-source/Common/ActionComponent.cs",
@@ -529,48 +523,27 @@
     "path": "scripts/prepare_third_profession_skill_sources.py",
     "sha256": "fdc779870974b750338dc1e0010be6d0e8710fcc3a2582a73bd233397e76733c"
   },
-  "current_native_conversions": [
-    {
-      "path": "assets/reference/battle-animation/sage-summon-resonance-current-status-graphs-source-manifest.json",
-      "sha256": "0fce4bab83a3d50c8c93419a4b1206b4dfc9190c58be6ad43aaf746168792fea"
-    }
-  ],
+  "current_native_conversions": [],
   "reused_client_implementations": [
     {
-      "historical": {
-        "path": ".tools/source-packages/current/884_156692/official-code/client-source/MyFightStatus.cs",
-        "sha256": "6703467530851893a67bd76e3d6a2d15253cf336d3c6abe23b6a1a104ddace1d"
-      },
       "current": {
         "path": ".tools/source-packages/current/903_156948/official-code/client-source/MyFightStatus.cs",
         "sha256": "6703467530851893a67bd76e3d6a2d15253cf336d3c6abe23b6a1a104ddace1d"
       }
     },
     {
-      "historical": {
-        "path": ".tools/source-packages/current/884_156692/official-code/client-source/MyFightStatusRoleSummonCount.cs",
-        "sha256": "e26f370db0ac6df7a0598d261806010de81cb44782e5138810c5faa1f34040e2"
-      },
       "current": {
         "path": ".tools/source-packages/current/903_156948/official-code/client-source/MyFightStatusRoleSummonCount.cs",
         "sha256": "e26f370db0ac6df7a0598d261806010de81cb44782e5138810c5faa1f34040e2"
       }
     },
     {
-      "historical": {
-        "path": ".tools/source-packages/current/884_156692/official-code/client-source/MyFightStatusProp.cs",
-        "sha256": "cf5c69df7ccdc0aa14d18841153d5f6e3ccda5e9096400b5b818b8d6f5ce6d2c"
-      },
       "current": {
         "path": ".tools/source-packages/current/903_156948/official-code/client-source/MyFightStatusProp.cs",
         "sha256": "cf5c69df7ccdc0aa14d18841153d5f6e3ccda5e9096400b5b818b8d6f5ce6d2c"
       }
     },
     {
-      "historical": {
-        "path": ".tools/source-packages/current/884_156692/official-code/client-source/MyFightStatusHitSkill.cs",
-        "sha256": "7835fcb0ce3efb0a55efb174efe41507a19c719ffc2a9e885f4307b686268925"
-      },
       "current": {
         "path": ".tools/source-packages/current/903_156948/official-code/client-source/MyFightStatusHitSkill.cs",
         "sha256": "7835fcb0ce3efb0a55efb174efe41507a19c719ffc2a9e885f4307b686268925"

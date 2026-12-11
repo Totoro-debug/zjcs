@@ -3,7 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/partner-npc-runtime-source-manifest.json": "1c42e943a68c6422a2c89aa343b670c9a91be0b8b10b70f1472f4c1b84e39ddc",
     ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
     "unity/Assets/Official/Partners/NpcRuntime/Zjcs.Partners884.Framework.FirstPass.Runtime.bytes.meta": "d1aad9790b7f0c7dca12915e91384a93fc4a055dd6687181ffa3538336d78e07",
     ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
@@ -219,13 +218,11 @@
     ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
     "scripts/prepare_partner_shared_identity.ps1": "d2b25c00507a6e4a493a519e98ec8dd20d2584e7a0e2e0262dd99de98a691427",
     "scripts/prepare_current_partner_npc_resources.py": "e5e1d382385d509f5feffa979697c3a7648b22b5c3a42c660101b32f488a8da8",
-    "assets/reference/official-map/current-shared-map-resources-source-manifest.json": "e48d84c0464be9971a2bab086a2693388528c8c874285769748ac4216953367e",
     "scripts/install_current_partner_npc_resources.py": "d783a14c3cd41da169b6cd33469be236ac7942d6d079933fee79cc8427f1faef"
   },
   "outputs": [
     {
       "path": "unity/Assets/Official/Partners/NpcRuntime/Zjcs.Partners884.Framework.FirstPass.Runtime.bytes",
-      "previous_sha256": "25479079b9319d5c9239d743ae8dc82f6ee863f233a6b98716d5e13e832104dc",
       "sha256": "7016742cb052e44d44f185f2c191686a82676c6d94d8b62c265ea5775770ebe3",
       "meta_sha256": "d1aad9790b7f0c7dca12915e91384a93fc4a055dd6687181ffa3538336d78e07",
       "native_identity": {
@@ -241,7 +238,6 @@
     },
     {
       "path": "unity/Assets/Official/Partners/NpcRuntime/Zjcs.Partners884.Console.bytes",
-      "previous_sha256": "740824cb134816d92c978176d43736efd4f5c743cd0e1d06cb94f6611f489216",
       "sha256": "b3644569c6f360fcdecdfc2b05c893f7020085716364a351d58be5581f8da5fd",
       "meta_sha256": "38d0dcdca3fc1d14a5acfe6523d4d73d31b579e65630b45838b989db9c645fec",
       "native_identity": {
@@ -283,7 +279,6 @@
     },
     {
       "path": "unity/Assets/Official/Partners/NpcRuntime/LiteDB.bytes",
-      "previous_sha256": "cb20227a771e862fe98301d1407a2eaab26b032e54c1c429c1a8fbed6d1d4c7e",
       "sha256": "cb20227a771e862fe98301d1407a2eaab26b032e54c1c429c1a8fbed6d1d4c7e",
       "meta_sha256": "2e6b44f24ffc82d58b14986a74c5d87de5d20c5bedc95af927209e20bb1d4e94",
       "native_identity": {
@@ -296,7 +291,6 @@
     },
     {
       "path": "unity/Assets/Official/Partners/NpcRuntime/Tables/game_settings.g.bytes",
-      "previous_sha256": "fca2ae301cb5d5fc345377fedb2a97634682e286f6bede6a738c1be96d1a890e",
       "sha256": "2e1a3181062eb5a0ebe6bef3adb06ed08b45fac82dbc953a0993d6a8ce9958d8",
       "meta_sha256": "90dbb507ecfe5b88036db5d6b648635e28b8bd2cb1da38c22a8de77e6a961842",
       "original_path": "Config/Luban/game_settings.g.bytes",
@@ -316,7 +310,6 @@
     },
     {
       "path": "unity/Assets/Official/Partners/NpcRuntime/Tables/npc_dialogue.g.bytes",
-      "previous_sha256": "ed3c1ac353b2577d67714a8c89930aa7b857e5667e6df9ac97883f3b025f99b1",
       "sha256": "bb812721846c85b5289027aaeb7335de92fab6a6f8ca13fe887e6ee7568bf23c",
       "meta_sha256": "4d0bd2066576e2aed168f55c0000d854ec488f031742571d748cf954155b8ce5",
       "original_path": "Config/Luban/npc_dialogue.g.bytes",
@@ -336,7 +329,6 @@
     },
     {
       "path": "unity/Assets/Official/Partners/NpcRuntime/Tables/npc.g.bytes",
-      "previous_sha256": "3ae4b5dd63d07b7d80a03ecbc511f04d32839c82b301ef966328be81b71aa76a",
       "sha256": "8950dfe4ba4c62f611d1631cfa314059ea63936309470ecb649796be451b92a2",
       "meta_sha256": "1f173300ec81cc2c30c4113ebcffd2a48f1b0eb666c6a9f934cb9a82886c13b8",
       "original_path": "Config/Luban/npc.g.bytes",
@@ -356,7 +348,6 @@
     },
     {
       "path": "unity/Assets/Official/Partners/NpcRuntime/Tables/npc_profession_detail.g.bytes",
-      "previous_sha256": "4b4f55355380754cb7a8257d3f7d28f59bc73d5031747e017c69d27eda1fe592",
       "sha256": "0331db6b5576fd4fe85958cf2ed7c295684c067b69fdb8588605670c2c5f44fa",
       "meta_sha256": "d4b05c86508acc34f3b344cb36f4b14e3d75ca7a5679bb1674b773f62ed9b91d",
       "original_path": "Config/Luban/npc_profession_detail.g.bytes",
@@ -376,7 +367,6 @@
     },
     {
       "path": "unity/Assets/Official/Partners/NpcRuntime/Tables/npc_level_detail.g.bytes",
-      "previous_sha256": "f618fafc2155a57d5c06aa4e499e4ae81e611998a3d38b65922552bb62017144",
       "sha256": "b91d0e015016c323d316ace36bad022bcc30bee834f7b729a6669657e35f6435",
       "meta_sha256": "751b6f80349d6401e2f00866ce3ce118f8113fb37381bafa14bf1e93c85dd2bd",
       "original_path": "Config/Luban/npc_level_detail.g.bytes",
@@ -396,7 +386,6 @@
     },
     {
       "path": "unity/Assets/Official/Partners/NpcRuntime/Tables/prop_cfg.g.bytes",
-      "previous_sha256": "849cde72b0a26881cb224119dfd31b6af1d7665ec41a2635c4fad97442da046c",
       "sha256": "849cde72b0a26881cb224119dfd31b6af1d7665ec41a2635c4fad97442da046c",
       "meta_sha256": "0b1d2d064b1cd5f4af7c02d167ec1b3aff1a2275258ee468ca0fb0b0d7bd9712",
       "original_path": "Config/Luban/prop_cfg.g.bytes",
@@ -416,7 +405,6 @@
     },
     {
       "path": "unity/Assets/Official/Partners/NpcRuntime/Tables/level_prop_default_value.g.bytes",
-      "previous_sha256": "e866fc9ed6f08b9c2debb0639c7626817e45efa7451cc5b88514720d5210ef98",
       "sha256": "7e34b67eeea6d7d086506c7aed593c1709266049e47537c9ee5d3ebc3d4dc71d",
       "meta_sha256": "0c4d08aea7c9091e40aec83ab11048c3fe4592865955629cff865bc93c379085",
       "original_path": "Config/Luban/level_prop_default_value.g.bytes",
@@ -436,7 +424,6 @@
     },
     {
       "path": "unity/Assets/Official/Partners/NpcRuntime/Tables/role_prop_group.g.bytes",
-      "previous_sha256": "b52c3e07f08399423244cc858114098dc3712902524836fab2e8e03f681ddf13",
       "sha256": "ffdb14069a3ae89578e5b3831421b74b5dbae407f963afbcbd113c166325b53c",
       "meta_sha256": "75c8ad96c36c374f45dfe30d9de851d265b6578cdcfdb57f1e47fc2e5121260a",
       "original_path": "Config/Luban/role_prop_group.g.bytes",
@@ -456,7 +443,6 @@
     },
     {
       "path": "unity/Assets/Official/Partners/NpcRuntime/Tables/level_number.g.bytes",
-      "previous_sha256": "dcc3a4302e5b2c71049880398a606e801291321e9ecccf72aa391ec99aa6341c",
       "sha256": "930be69350f1d2ac93d93fd2d2356080dae03ee6c7f1f956bb88a767ca1e8150",
       "meta_sha256": "583f43e7367d4a53c09d8c1cead219eaf2ec0302fd3af43487dd6c5661740b0c",
       "original_path": "Config/Luban/level_number.g.bytes",
@@ -476,7 +462,6 @@
     },
     {
       "path": "unity/Assets/Official/Partners/NpcRuntime/Tables/item.g.bytes",
-      "previous_sha256": "da276129e605494f2392572880d2cbc0354da14c4151bea6d7dcc90a69be7888",
       "sha256": "0f777902783fc584a8043fc14a2df8fe0f07bbb3fcd3887e564657c2f17e285d",
       "meta_sha256": "86b2e74618ebc4e9ae97f810cd157978252b5a7327a3a9df21c149baee186b9f",
       "original_path": "Config/Luban/item.g.bytes",
@@ -496,7 +481,6 @@
     },
     {
       "path": "unity/Assets/Official/Partners/NpcRuntime/Tables/skill.g.bytes",
-      "previous_sha256": "5da6dd4982bdb6259e13043da7e2b7b4dc6b655beff1661b5f92f4fd65e0c81f",
       "sha256": "f25b5c0da3cd438c9b6f7d02b9e253fc053cee85ad6e298ab13a17b99b0d6ca9",
       "meta_sha256": "8957aa701e59ec1633f874875612d5ae25be004e8d2b6995a706b17945a26037",
       "original_path": "Config/Luban/skill.g.bytes",
@@ -516,7 +500,6 @@
     },
     {
       "path": "unity/Assets/Official/Partners/NpcRuntime/Tables/profession_base.g.bytes",
-      "previous_sha256": "92eba63835e3300821811c21bb9fc5cbdeb36699e12bbeb9f0c0e1dab79170a5",
       "sha256": "76d19b35a8b38dc3002f468e66eada67c57f9c02bd0228a55ea3ff79de831bb0",
       "meta_sha256": "4cca8bd93f684a5458ee56a6d72bb017015fc14c18a80384d22ab50ee845d899",
       "original_path": "Config/Luban/profession_base.g.bytes",
@@ -536,7 +519,6 @@
     },
     {
       "path": "unity/Assets/Official/Partners/NpcRuntime/Tables/entity_prop_group_level.g.bytes",
-      "previous_sha256": "edefac87ee6014d53b97cf6235c6d73581b1199a65fb5cfd796d1cd2e5fecd27",
       "sha256": "7d488bc20e64c063b03baf883b2c99401b1ba556df91bd0badd7d014a1dfbf70",
       "meta_sha256": "607016bf0cabea151c4f946a82bf97562a30af9ef912cafe6e6c2185ecaa049a",
       "original_path": "Config/Luban/entity_prop_group_level.g.bytes",
@@ -556,7 +538,6 @@
     },
     {
       "path": "unity/Assets/Official/Partners/NpcRuntime/Tables/score_level_group.g.bytes",
-      "previous_sha256": "beba3649421b3ef5f6bcecca40b1396bed911c2f070b40f56a7fce1e5d61174e",
       "sha256": "0c0b5d6425c8f7dc78877304bbc958511ded25c36551bfc6e6f3293a26a8b796",
       "meta_sha256": "4b1ed197a63a829371ee4990cd14250b7808ded76cce22f44917ef5104003ad2",
       "original_path": "Config/Luban/score_level_group.g.bytes",
@@ -576,7 +557,6 @@
     },
     {
       "path": "unity/Assets/Game/Resources/Partners/OfficialPartnerNpcRuntimeCatalog.asset",
-      "previous_sha256": "0ecd35dbcf10f8b60e6c6803cbff9e010e649b7ff79e83b1f74fc85b749f5fea",
       "sha256": "15b852cfd9685f5d01495f7c335e51da634b2c0d1ae0f983d0f6b0a82dbd7267",
       "meta_sha256": "e0300fdc06ad5c4d4cf155539e94cdf6843897273d414bf54feb700fd155ed55",
       "format": "Existing NPC catalog fields and original resource GUIDs; current table/module hashes and source identity"
@@ -586,7 +566,6 @@
     {
       "installed_path": "unity/Assets/Game/Runtime/Offline/PartnersNpc/OfficialPartnerNpcRuntimeCatalog.cs",
       "installed_sha256": "ef6e0a725be04200e2718371e31e1155dd9d5fd245afae2fe1eef08b31590f81",
-      "previous_sha256": "c8ecd8e7fd507ba68605e9287255e400a18012b2935976dc000b03feb747c07b",
       "meta_sha256": "f5b1cecbb7c74735987658b870730fdedd783c8335ce1da741cacf38d906aa4e",
       "scope": "Current NPC catalog source identity guard only"
     }

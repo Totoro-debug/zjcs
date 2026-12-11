@@ -3,8 +3,6 @@
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
     "unity/Assets/Official/Home/UI/ActivityEntry/home-activity-tip-source-objects.json": "28424a577dd12eca2fed3c5ac8e3000edfc0d6c911d158f2d5f10ecc498de082",
-    "assets/reference/current-home-tip-graph-snapshots-source-manifest.json": "c8290985766f85703d50cd53e89faceb57cc168c9cdca37f9752fa4e59c201e6",
-    "assets/reference/home-rebate-entries-native-source-manifest.json": "9df019750454b0213035c77b7b1865e5d6d260b87e5d515f3836ee90ad5dc051",
     "unity/Assets/Official/Home/Activities/Rebate/Data/RebateEntryTipBinder.asset": "2219be2f984e0e69ff772dfda038134093c77195196acbd36e2bc3b6af6d3f20"
   },
   "original_graph": "cab-a5793799a60a3d47ab715c21c5c50156:2293856468241540912",
@@ -238,89 +236,41 @@
   ],
   "shared_api_compatibility": {
     "api": "unity/Assets/Game/Runtime/Official/ProfessionUI/IDynamicTipDotNodeManager.cs",
-    "previous_sha256": "f11684a885f44af84ab2f0e80297d60f346bc847b8a11df8bc37ba769d468c31",
     "current_sha256": "ee5ea48650f9fb4ecdfd15da57ae8f16c8b59c0992a9c118867e24b1b0c139d3",
     "validation": "The existing contract and implementations are unchanged. Two already-implemented native operations are now exposed on the shared interface; full source compilation and the actual original Activity graph/native flow passed 30 checks.",
     "receipts": {
       "assets/reference/home-tip-dots-source-manifest.json": {
-        "previous_sha256": "67e48177c85c52382adcbf9082d813ad20e16023e7e6e0fd4403c1a54f413d96",
         "sha256": "19dc46d56702e97cf970cdbd846e3abf84421ab28eaee886f99d4e895f586c7d"
       },
-      "assets/reference/partner-tip-player-source-manifest.json": {
-        "previous_sha256": "3634137135e3a0206db372b703ab116810458bde0e630a5aceee4ccd950f0ba2",
-        "sha256": "c34e71c8f3e22d474704a6fd206e504f990b93879345714865e75b1bc610e3e1"
-      },
-      "assets/reference/partner-tip-services-source-manifest.json": {
-        "previous_sha256": "21d19ec6429757cac854395fc655868f2d8e8ff864f789916151ef1970569328",
-        "sha256": "06c7243051f92dbb3a381cdbf9dcd2e1084ca07445a64e272bfbf7e86e86a7ca"
-      },
-      "assets/reference/partner-tipdot-source-manifest.json": {
-        "previous_sha256": "59313b65f9351d362ba2eba14f017d20b358570df1045ffcdb1ea83b85289967",
-        "sha256": "7604e0cd43c1ff9be15a06ca2e77e8b9aa38158561857c32e79a5a44712a855c"
-      },
       "assets/reference/treasure-detail-native-source-manifest.json": {
-        "previous_sha256": "0990c3357f886930fcf9fb25c365de2be1b8fb2b5815718fe4ace0c83fdf8079",
         "sha256": "ececa2a20316c583c8876aa5a8ad0ac1e6d4751066899fbeecdc3a59ba9874f9"
       },
       "assets/reference/treasure-element-native-source-manifest.json": {
-        "previous_sha256": "4b2825e222b69b8003c3c74f244f65435d2fa2e37ece8dd3eee1a2926ae88809",
         "sha256": "ac878d633e8f1877fd177a75ad9f0b04854a6cc4a3bb34735be270b13ab823ee"
       },
       "assets/reference/treasure-icon-native-source-manifest.json": {
-        "previous_sha256": "bd316b516cd0b65f634cf0295accf95d18cd1f4f2676a9b95892af0c04456fcc",
         "sha256": "be293f48f2c160a0ba0403fbec34fc9f1db8e2cd51d3e932fa758a0c163edc3e"
       },
       "assets/reference/treasure-page-native-source-manifest.json": {
-        "previous_sha256": "e00cd844f51ffdb00a4856858c710632ee3ab3b7d7f0ff3d37db547c685a6bf7",
         "sha256": "aca028c203dcae86a11712a640bb3cfff1e1d2ea4074b2083162e0e4a0f253fb"
       },
       "assets/reference/treasure-panel-native-source-manifest.json": {
-        "previous_sha256": "3fd92c92fbe8d2641c92c58e5d191b976add116aaedfca79a7b18de90022b62c",
         "sha256": "78f22d3320f8965cc1d7dbe34096094b8eab561a6bb1a4115d1e9a01cc159571"
       },
-      "assets/reference/treasure-piece-native-source-manifest.json": {
-        "previous_sha256": "0c541ee118f72a10e164378708680f770d2efc61d4fd42e702143d4cc92d3db2",
-        "sha256": "7d174a1c62bb2a0d627f1fbed6804f5ba7889ffb9cdefce1e0d906121062d0b3"
-      },
       "assets/reference/treasure-promote-native-source-manifest.json": {
-        "previous_sha256": "1a9a94cd2ad28962c08d402059b3c1ba3559c642bc723911de281e1cdd4b75ff",
         "sha256": "353ce81ee9805712bc4a9b4f1d7d46a94085ffe335dbe7f18e7c7834fa26aa4d"
       },
       "assets/reference/treasure-slots-native-source-manifest.json": {
-        "previous_sha256": "f778404add32984029fb84b7f91adab372c3e8e291dcfc017634d3e8218b60f7",
         "sha256": "54cb970c24d4d30686d2763f6936a32716c3f046b9f5ed98e3a67dd066da8359"
       },
       "assets/reference/treasure-suit-native-source-manifest.json": {
-        "previous_sha256": "3f8fb5e0314af13d12760b40deebe68d0ce1ddd3e16e585bb70cd66a7984d102",
         "sha256": "c4853ef2c3499e13c41160bf6fbaf303dc19fdac703da134fd46fd229a945c86"
       },
       "assets/reference/treasure-window-native-source-manifest.json": {
-        "previous_sha256": "e01a25ca8095e2acde5f1fcde079c89672d7e6254809a2714fdbcf0eee6d0089",
         "sha256": "483988962b523bea671285d52a9cb4f9d6baed05ae105678e70173db06ee389b"
       },
-      "assets/reference/home-treasure-runtime-assets-source-manifest.json": {
-        "previous_sha256": "dbc4088ebc974c6df20591933a97b8b1fa9278a58ab82f4db10eb169a9923b52",
-        "sha256": "478dbf8a00e5ff12bbecb0044a3cf3dfe733c3aacc2639d1703badff6fae724e"
-      },
-      "assets/reference/home-treasure-windows-source-manifest.json": {
-        "previous_sha256": "974f963cb8b8e252cc44004d0a31fa3c0054b3bc773181da303e5b8f471840f5",
-        "sha256": "cd31e0d24849efd2802d78677ad0abd3b3be37693b27ad5a2a13d9da463b2457"
-      },
       "assets/reference/property-tooltip-runtime-source-manifest.json": {
-        "previous_sha256": "73149540d460a4f8a302e0b8cd74d2182618bd790b49a1744581d5d65caf599a",
         "sha256": "d510c8bcf1c6b5b0f7e7a3935a37ab2c5570356e87d2173ec9880f4a2dea1ea1"
-      },
-      "assets/reference/treasure-collection-runtime-source-manifest.json": {
-        "previous_sha256": "b9c5a27c2fbc6e1b56d4ec16e6ecbc3e19ae70a3eb0939d3a2c68c11913cc96c",
-        "sha256": "24c9f43c8e078a1e440f74006c6b16f96fc0fc175a62cbd7a7764241794d66dd"
-      },
-      "assets/reference/treasure-family-runtime-source-manifest.json": {
-        "previous_sha256": "43cb091fb2c813649446d2490b96c626dd670c927bb230ee9836189cc753d093",
-        "sha256": "92f0c92836d7d023251741934060b29cef24382b0c6f8355663881aaf9f8f49b"
-      },
-      "assets/reference/treasure-piece-runtime-source-manifest.json": {
-        "previous_sha256": "e9d10a0cb980e967f4f0ff8540c1d2dfd6230ee1eebab2c60419a82d701c6f09",
-        "sha256": "f95ca61081d49811447e4f5c7d366df5d306492329ca6b0e1a6521db27326909"
       }
     }
   }

@@ -3,8 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/battle-animation/theme-npc-native-source-manifest.json": "6abcf58cb34710d1f254723c4a7c094d220614b75df3cb1989d1f1081a103b16",
-    "assets/reference/battle-animation/current-theme-npc-images-source-manifest.json": "11e33953f5e10484f951780d84c1f19f4f377d1612a4cc062f185cd317e19deb",
     ".tools/source-packages/current/native-conversion/all-assets/windows-textures/source-manifest.json": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52",
     ".tools/source-packages/current/native-conversion/all-assets/inventory.json": "8d7a318d6069f9dc307f8a13322acca8dbb6ac88fdbc3bf4ad72b07863b464b9",
     "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/CollectNote_Atlas/ImgLuoTianYi_BattleLight1.asset": "d1e2e9a7d6c4bbe06692bc73ca938ee12ebd131a3a8bcf5c228ed1a2a0942cb0",
@@ -29,32 +27,11 @@
     "scripts/refresh_current_weapon_meshes.py": "9a5ba7eaf235aac80ac0bd35623fe18bcc287ee803880e5d209837372ec300be",
     "scripts/retire_current_unused_theme_atlas.py": "126191f7449a24a5fa1faac3f237ee428ddceef48b21c616ee0fa1cf2cebea89"
   },
-  "basis": {
-    "path": "assets/reference/current-remaining-native-textures-source-manifest.json",
-    "sha256": "c3e4e14d15b632e6df8a381bd0206b46574cf4731c1f287450de4624e5a4a477",
-    "git_revision": "3b5038b8778d1461754b35b9edbc964b3e6633dc"
-  },
   "candidates": [
     {
       "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/ef8030cc68347acf.asset",
       "guid": "5f2b82b60c1256b2adf3b1697e09310e",
-      "previous_sha256": "aba1f21611886d4708cf73064d40804fb860371ab35b5de05758d676940a330f",
-      "meta_sha256": "291ab16eefd92ec7cc37f98bd0253971ad6f80f972f3f822123bc131b1791deb",
-      "historical": {
-        "receipt": "assets/reference/battle-animation/theme-npc-native-source-manifest.json",
-        "object_pointer": "/objects/cab-16e770e3846b8e94689675781a7067d3:-2877936916775738416",
-        "source": {
-          "bundle": "defaultpackage_assets_image_ui_luotianyi.bundle",
-          "bundle_hash": "bffaa53ee88928c488aa4e7cf2371488",
-          "path_id": "-2877936916775738416",
-          "origin": "official_cdn",
-          "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/bffaa53ee88928c488aa4e7cf2371488.bundle",
-          "manifest": "884_156692",
-          "bundle_size": 10347960,
-          "bundle_sha256": "7a1997c06158eefc5f8c73057092ae919140ec65f61b9085d573ffe1b2fca126"
-        },
-        "object_sha256": "3a568926829546c62ff916b0b142698cbb9f4bdd8a227b3b4223c43be65b2f9d"
-      }
+      "meta_sha256": "291ab16eefd92ec7cc37f98bd0253971ad6f80f972f3f822123bc131b1791deb"
     }
   ],
   "current_consumers": [
@@ -144,12 +121,6 @@
       "texture_guid": "15cb23a892cd6dfdfc0d0d39fbad410a"
     }
   ],
-  "retained_previous_outputs": {},
   "operation": "Retire only the authenticated old CollectNote texture and metadata. All five installed old-page Sprites already use their complete current replacement page. Verify current native objects, installed output hashes and full mip data, then scan GUIDs and Resources addresses before removing any carrier. Keep source identities and hashes without old payload backups or new conversions.",
-  "retired_previous_outputs": {
-    "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/ef8030cc68347acf.asset": "aba1f21611886d4708cf73064d40804fb860371ab35b5de05758d676940a330f",
-    "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/ef8030cc68347acf.asset.meta": "291ab16eefd92ec7cc37f98bd0253971ad6f80f972f3f822123bc131b1791deb"
-  },
-  "previous_output_references": {},
   "retirement_scope": "Verified old-only payloads and metadata; retained external reference roots and their full candidate dependency closure."
 }

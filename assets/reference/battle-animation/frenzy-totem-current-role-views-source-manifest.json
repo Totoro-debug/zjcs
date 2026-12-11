@@ -1,51 +1,5 @@
 {
   "manifest": "911_156995",
-  "originals": [
-    {
-      "id": "playable_die_1",
-      "shared_dependency_bundle": "defaultpackage_share_d6f0ff729e8d876a8892766fd99144a2.bundle",
-      "native_export_meta": {
-        "path": ".tools/source-packages/current/frenzy-totem/native-export/ExportedProject/Assets/Prefabs/Playables/playable_die_1.prefab.meta",
-        "sha256": "d0efd6d4239a07ae174a1e6536910476c3f9d34d97c0d0bd66ae894d5ad9d247"
-      },
-      "original_game_object_name": "playable_die_1",
-      "original_game_object_sha256": "1bea8d7c1d9bf62a30cd5029cf1836b26753cb4784a70e1af0244c601ee4b0aa",
-      "source": {
-        "bundle": "defaultpackage_share_d6f0ff729e8d876a8892766fd99144a2.bundle",
-        "bundle_hash": "e0be471846cb0ee4830333bb84530f97",
-        "path_id": "-7962210796830536476",
-        "origin": "apk_zip",
-        "manifest": "911_156995",
-        "apk_manifest": "895_156822",
-        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
-        "apk_entry": "assets/yoo/DefaultPackage/e0be471846cb0ee4830333bb84530f97.bundle",
-        "raw_size": 4940,
-        "raw_sha256": "3856bdbfede3444a2f94ac12fbc2e8819d6a5670f38bc1a4d60ee68fe2cfc251"
-      }
-    },
-    {
-      "id": "playable_3181_generate",
-      "shared_dependency_bundle": "defaultpackage_share_a58e9ff46cc1ead97cee1d5a0fa9cfdf.bundle",
-      "native_export_meta": {
-        "path": ".tools/source-packages/current/frenzy-totem/native-export/ExportedProject/Assets/Prefabs/Playables/EC/Battle/Monster/playable_3181_generate.prefab.meta",
-        "sha256": "35eea63d6c13bc407722eb07c2ea0783981b2627a022c5557f4f6d1845d7b73e"
-      },
-      "original_game_object_name": "playable_3181_generate",
-      "original_game_object_sha256": "a471904a3f71ba1cfaabf733c6d9995cc5d83b4f6174244bccb7b6cb01da305c",
-      "source": {
-        "bundle": "defaultpackage_share_a58e9ff46cc1ead97cee1d5a0fa9cfdf.bundle",
-        "bundle_hash": "67848af91e404d265dece90aadd74ed2",
-        "path_id": "-8406336913279800363",
-        "origin": "apk_zip",
-        "manifest": "911_156995",
-        "apk_manifest": "895_156822",
-        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
-        "apk_entry": "assets/yoo/DefaultPackage/67848af91e404d265dece90aadd74ed2.bundle",
-        "raw_size": 861,
-        "raw_sha256": "3e133f0f6aa5f5c84e501c997df66f9581c1d22b70adc3172cbff58ecb13e806"
-      }
-    }
-  ],
   "native_export_receipt": {
     "path": ".tools/source-packages/current/frenzy-totem/native-export-source-manifest.json",
     "sha256": "401df1bd2d1f67a6064bc1cbc15b0887e2c482d2e06c997e0a77afc0d3f1b9ff"
@@ -1893,12 +1847,7 @@
   ],
   "external_assets": [],
   "native_scripts": [],
-  "runtime_receipts": [
-    {
-      "path": "assets/reference/battle-animation/scene-player-animator-source-manifest.json",
-      "sha256": "b4df5fb5dd61a7fa98413b6d7868e7ad9a1aecd20434deb8653886331c745311"
-    }
-  ],
+  "runtime_receipts": [],
   "generator": {
     "path": "scripts/prepare_battle_summon_role_views.py",
     "sha256": "797e565a33b13b95cbad608438e60eaa9808e67da5da20db84223542872f1085"
@@ -2751,7 +2700,6 @@
         },
         "object_sha256": "321d6b09c09404ba43da66e484528cb1eddf00b85f74e45a68a748128bee5f42",
         "payload_sha256": "c2eb820cc52cba5be86cf98f6f91fe4628ad62e805003afecff7749502b019c1",
-        "legacy_prefix": false,
         "entities": {
           "3190": {
             "parent": 0,
@@ -2838,10 +2786,6 @@
   ],
   "native_actor_receipts": [
     {
-      "path": "assets/reference/battle-animation/frenzy-totem-current-actor-source-manifest.json",
-      "sha256": "28dfbb6dcf4482c548ede6a342147aced31562b2adac70d5967b46af842a2dd0"
-    },
-    {
       "path": "assets/reference/battle-animation/frenzy-totem-current-appearance-source-manifest.json",
       "sha256": "6397164aab4717cd4f8c7430159a1a8271feea5c267cc465020d80e12fd8fe1c"
     },
@@ -2850,16 +2794,8 @@
       "sha256": "18577286e2f00b7ae07bdb787d9d268bbc0508b415bb02cb661817676ac374a1"
     },
     {
-      "path": "assets/reference/battle-animation/frenzy-totem-current-animation-controllers-source-manifest.json",
-      "sha256": "8c8e65dfc644b52a1b962e144f35a4c948d7ed2c25e95f7af26d72c417fa81af"
-    },
-    {
       "path": "assets/reference/battle-animation/frenzy-totem-current-attachments-source-manifest.json",
       "sha256": "362387a20c608aee3d6bca96889de10a56c03353197e650a108aa65fd439f5a4"
-    },
-    {
-      "path": "assets/reference/battle-animation/frenzy-totem-current-shadow-source-manifest.json",
-      "sha256": "0081e0c97f7705c382f2f40944d7abd178f2cd2a53f76e8c1912344478e1990b"
     }
   ],
   "native_actor_installer": {

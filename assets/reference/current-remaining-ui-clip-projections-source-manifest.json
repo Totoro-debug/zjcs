@@ -7,7 +7,6 @@
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     ".tools/assetripper-1.3.14/AssetRipper.GUI.Free.exe": "11ec892dcd70b1b86f2e52db631e83e007f6103daa20a9616ecaa7a95baa9f21",
     "unity/Assets/Official/Dungeons/Animation/UI/Cooking/HpSlider.anim.meta": "89b4503d89ff9b731fbfe1b76b6685b080da5f92a1c15001169cdcbdbed9c5cf",
-    "assets/reference/npc-assistance/team-ui-source-manifest.json": "e6d2464746a6580bf1cf5f95590665e3d8f9b35194dba62dd9cf5f3c92eaa4fd",
     ".tools/source-packages/current/native-conversion/inputs/DefaultPackage/defaultpackage_assets_animation_ui_cooking.bundle": "cd0f1dd8d4c8d9e7153e3f1dc5a2385ca18339f872a48c1171e7ae3ef594e887",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Cooking/HpSlider.anim": "9d46c9494e717c9356235c424357e488ac64ceb1f9ae5da2b7096abb7a796747",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Plugins/UnityEngine.UI.dll.meta": "784984dd65d7b06d044e4dbefbf4fa9efd096d18e396f6746dacd5093af8d85a",
@@ -15,7 +14,6 @@
     "unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Image.cs.meta": "5d5268c445723f854020175a8fdfe91d4ca7fbc62f360438d4224a3ecca32066",
     "unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UnityEngine.UI.asmdef": "5e1a5809db8304714763c1eab0c2086b4816b806902da5aac2aa46b18addffde",
     "unity/Assets/Official/ProfessionUI/Native/AnimationClip/ProfessionPanel_Show.anim.meta": "8b506768c7c892517134d809dfb6bb6cd9fd7a968f9c129b0d67cc4e5ddecc7e",
-    "assets/reference/profession-ui/detail-resources-source-manifest.json": "9b3dc3f3b16c9aee9a69c7c4aa3369488d494c30d0fb2ba35f7509f56cfcc837",
     ".tools/source-packages/current/native-conversion/inputs/DefaultPackage/defaultpackage_assets_prefabs_ui_profession.bundle": "f7d1aa464bc76fe5387eba6b6ce8d0f69bcd0cd85e4d47a3e4b6e3e454c97209",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AnimationClip/ProfessionPanel_Show.anim": "2ab324e8c13fa0ccf6267cb9fd1a8c6199c874128604eff80bd95e8bf0aee5cc",
     "scripts/refresh_current_884_ui_motion_clips.py": "e6af14f0768d4d929e61954ad547d2ea7c7a97d2e4614342ee11ac1d759149dd",
@@ -23,22 +21,11 @@
     "scripts/install_current_animation_assets.py": "287a94cfb202636317ceaf6d0fc6d82ebb9cfba340e9b23eb7ceb3015fc92153",
     "scripts/replace_current_native_images.py": "3f77957512f3c36febdb47f5d6e9eb666f7ce36624b3438ae87d92c6278cbafc"
   },
-  "receipt_path": "assets/reference/current-remaining-ui-clip-projections-source-manifest.json",
   "outputs": [
     {
       "path": "unity/Assets/Official/Dungeons/Animation/UI/Cooking/HpSlider.anim",
-      "previous_sha256": "5e02113857798cd2bb79d347aa58aef4c1bb5156e3b47a88ce4b47b40345ab98",
       "meta_sha256": "89b4503d89ff9b731fbfe1b76b6685b080da5f92a1c15001169cdcbdbed9c5cf",
       "format_change": false,
-      "historical": [
-        {
-          "receipt": "assets/reference/npc-assistance/team-ui-source-manifest.json",
-          "pointer": "/outputs/6",
-          "manifest": "871_156598",
-          "sha256": "cd9374ca4455230e9e7e37f4c01c85788ee0ac1f72302b968410c8913465ec76",
-          "meta_sha256": "927b29f221f3a7962673b457f8ca94944bb06886a6c13e2b343c28844bb338c4"
-        }
-      ],
       "source": {
         "bundle": "defaultpackage_assets_animation_ui_cooking.bundle",
         "bundle_hash": "03b323b61d795e3158347601f0306ead",
@@ -90,18 +77,8 @@
     },
     {
       "path": "unity/Assets/Official/ProfessionUI/Native/AnimationClip/ProfessionPanel_Show.anim",
-      "previous_sha256": "b309bd449fc4351a9299e7900869819e5b8023a73da3ab2024f0e51a72962075",
       "meta_sha256": "8b506768c7c892517134d809dfb6bb6cd9fd7a968f9c129b0d67cc4e5ddecc7e",
       "format_change": false,
-      "historical": [
-        {
-          "receipt": "assets/reference/profession-ui/detail-resources-source-manifest.json",
-          "pointer": "/installation/27/installed",
-          "manifest": "871_156598",
-          "sha256": "b309bd449fc4351a9299e7900869819e5b8023a73da3ab2024f0e51a72962075",
-          "meta_sha256": null
-        }
-      ],
       "source": {
         "bundle": "defaultpackage_assets_prefabs_ui_profession.bundle",
         "bundle_hash": "2a3fe4c71f78fc5ba5db693c35fbd5e5",

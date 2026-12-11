@@ -12,7 +12,7 @@
 
 - 属性组按关卡等级及阶位读取基础成长和附加成长，经过基础属性与比例处理后应用怪物组倍率并加上额外属性。倍率以万分数配置，`10000` 为 100%。表中倍率空缺标为 `—`，额外属性沿原始单位记录。
 - 召唤专属配置记录按培养计算的固定属性和继承召唤者的比例。技能、状态和场景还可修改实战属性。 [人物属性](../character/character.md) · [战斗执行](../combat/battle-execution.md)
-- 战斗占格按 `GridTransformComponent.BodyRangeInfos`，选敌、范围命中、可移动落点检查使用实际身体格。模型大小及地图占地沿各自配置。 [单机体型绑定来源](../../assets/reference/battle-rules/monster-bodies-source-manifest.json)
+- 战斗占格按 `GridTransformComponent.BodyRangeInfos`，选敌、范围命中、可移动落点检查使用实际身体格。模型大小及地图占地沿各自配置。 单机体型绑定来源
 - 配置了生命层数组时，按等级取已达到的最高下限对应的血条层数。无层数组时显示为 `—`。
 
 ## 技能与实现状态

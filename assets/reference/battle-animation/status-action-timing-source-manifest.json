@@ -1,44 +1,31 @@
 {
-  "code_manifest": "884_156692",
-  "configuration_manifest": "854_156383",
   "original": [
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/FightStatusSkillModifyCDComponent.cs",
       "bytes": 955,
       "sha256": "aac37534aa598527aab42fe95e674a0983f14db1a6265119057fefaafe1cfcb2"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/FightStatusAgentComponent.cs",
       "bytes": 8939,
       "sha256": "25ff2bb6d454ca5fb497e74435261f51b6e38d8de36d00e8ced3472377bca572"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/StatusStatusApplyConditionComponent.cs",
       "bytes": 1557,
       "sha256": "adeccb48950187a0fdc3d3c90fba51598bf81cf6c749dded8e33266b1831ef2f"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/EStatusCustomAction.cs",
       "bytes": 106,
       "sha256": "09322140b0f419004edd3823fb99e3eedc497171d85c2deb771570489880cb4e"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/client-source/MyFightStatusSkillModifyCD.cs",
       "bytes": 158,
       "sha256": "38872bc41cb0894ca343f11e596229cdcfb8dd481f614988f237fb186ed1e869"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/client-source/CharacterDamageUIManager.cs",
       "bytes": 19052,
       "sha256": "f7a12d43771a2436519444a053964fb2b2879c572e0555a08f2e7db545f59910"
     }
   ],
   "configuration": [
-    {
-      "path": "unity/Assets/Official/Combat/skill-rules.json",
-      "bytes": 22729433,
-      "sha256": "560f556ee615125f17c7ced02f0197442d2b5c5f3dfbcf6c2d398f84e0dbfac8"
-    },
     {
       "path": "unity/Assets/Official/Combat/skill-rules-source-manifest.json",
       "bytes": 566429,
@@ -48,11 +35,6 @@
       "path": "unity/Assets/Official/Combat/rules.json",
       "bytes": 37209479,
       "sha256": "ce75dd1cfa8309ccf5eb1b9eac01599404ad1f6579a7aa235c70ab2d730fc22c"
-    },
-    {
-      "path": "unity/Assets/Official/Combat/rules-source-manifest.json",
-      "bytes": 1759,
-      "sha256": "895c97957bb034eed4cc7351ff7477a5d9726a092fa6469f9c57db5d3c1b5250"
     }
   ],
   "migration": [
@@ -107,23 +89,7 @@
       "sha256": "01ff9a68654df49155b117c67bf5e39c709a3963ce10b49ccd17c7fcda0ad2e1"
     }
   ],
-  "assets": [
-    {
-      "path": "assets/reference/battle-animation/damage-view-runtime-source-manifest.json",
-      "bytes": 10274,
-      "sha256": "8acf6a2ada494d2d4bca3068d07ea220b01354da12bd6cee9cfb6c65630fb519"
-    },
-    {
-      "path": "assets/reference/battle-hud/damage-ui-runtime-source-manifest.json",
-      "bytes": 12226,
-      "sha256": "e605a3b1585dfb8e3ce9f45b74f37fb48702d06d68d13e3ae254916ff43f8730"
-    },
-    {
-      "path": "assets/reference/battle-hud/damage-ui-native-source-manifest.json",
-      "bytes": 224268,
-      "sha256": "7c0b0185e6181ccbb86d9e3155a16be62d98ff47d6b20645b994b68b12c31372"
-    }
-  ],
+  "assets": [],
   "validation": [
     {
       "path": "scripts/test_battle_status_action_timing.ps1",

@@ -3,7 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/partner-detail-actor-native-source-manifest.json": "b7a3692284d4af192fb464be7820ac8e36d9d360cbbd9542386e7a5e60951f41",
     ".tools/skeltojson-1.0.1/skeltojson-1.0.1-py3-none-any.whl": "e6a0c0c5a38c811c7b23074fb22381615edbbc0be42db2cd12468764228e8897",
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     "unity/Assets/Official/Partners/UI/DetailActors/ActorData/e213859aac02cf67.asset": "aedadc9aecc80c281f8d3c11ac45fe7535cd8b7c9bb18b33186b17484cc54dea",
@@ -110,7 +109,6 @@
     "scripts/prepare_native_character_geometry.py": "495ca231d89cfc0f04d3244fd554c018a6b35f7c25694a455c0e085e8ce427f6",
     "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4",
     "scripts/official_manifest.py": "1aae5bd86af587511466e17308719c2e6b356be4117942809c7e6ba89e2d7399",
-    "assets/reference/current-partner-detail-split-skeleton-packets-source-manifest.json": "a47b5f8cd5d868c212529c4fc3f0cf4c117c2d23f9fe049571682588f8c995ac",
     "scripts/replace_current_partner_detail_packets.py": "3b3be015e3263fc92f231c58004cee3188f1058105a46a5a2e3c3e68688794b6",
     "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeSkeletonData.PartnerUi.cs": "f80f4bad931436cf74913b3cc09f991717265ac0721151f425f48c960bd46cb7"
   },
@@ -119,7 +117,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/8c806e236636990a.bytes",
       "actor": 10,
       "npc_id": 8421,
-      "previous_sha256": "948e8387c76c23e2fbaaa9efc3a06c7f57e01eeed464feda99b4dfcd8bc5e67c",
       "meta_sha256": "6c9fa4410cbf5759a0ca205d878f46d0bd77f78b0d61b9287842725b50bc6802",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -5728,23 +5725,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/cb7fb8531cbddb4db233aadc848c238a.bundle",
-          "sha256": "de77fc21d873e854f7194df591c95e965d3fc7678b2fcefc50c3e96615c5c363",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_big_model.bundle",
-              "bundle_hash": "cb7fb8531cbddb4db233aadc848c238a",
-              "path_id": "-5526707642397274290",
-              "origin": "official_cdn",
-              "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/cb7fb8531cbddb4db233aadc848c238a.bundle",
-              "manifest": "884_156692",
-              "bundle_size": 273846,
-              "bundle_sha256": "de77fc21d873e854f7194df591c95e965d3fc7678b2fcefc50c3e96615c5c363"
-            },
-            "payload_sha256": "60c94c995c57aafed46c51b2ecb96d594129aa2eb64c88ef9470681f32761458"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/8c806e236636990a.asset",
@@ -5760,7 +5740,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/e213859aac02cf67.bytes",
       "actor": 0,
       "npc_id": 8402,
-      "previous_sha256": "bd47847b6ab3c58c090f3f725f036e7f2a77e0365fd8fa8d671ead718e142b75",
       "meta_sha256": "1d8bdd2018aa51496a76690234c08fa82259955451361c3db4078479701c6527",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -30916,25 +30895,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/e213859aac02cf67.asset",
@@ -30980,7 +30940,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/6bf16dc1d54df559.bytes",
       "actor": 5,
       "npc_id": 8407,
-      "previous_sha256": "60cc0d18923d64fa74eca638e827b4672e0c3e585efd4ae8fc74ef25279a2501",
       "meta_sha256": "09d390c9843ab6180fc6016638c163c9e81116368f4c42808f050402e0d78eee",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -50288,25 +50247,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/6bf16dc1d54df559.asset",
@@ -50360,7 +50300,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/1619445824706c03.bytes",
       "actor": 52,
       "npc_id": 10608,
-      "previous_sha256": "0be4a4c0b8372c3e5ca186b2c896d9d3d99ecb26a4b2686fee634e6b593a589b",
       "meta_sha256": "c7475352a3253add42c6d806e91bec3b6433652dc5d7203ffcec73a1a3b32f64",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -69866,25 +69805,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/1619445824706c03.asset",
@@ -69979,7 +69899,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/67775347a1b109c1.bytes",
       "actor": 61,
       "npc_id": 10708,
-      "previous_sha256": "c7067905a5838445f9f8223ff1c681ae31e13101e7125180e3a68f73bb0d405a",
       "meta_sha256": "01cfb45f6c732f312d2642db848a3698114f4e3abec3f7764df7bdbdcf91762b",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -89474,25 +89393,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/67775347a1b109c1.asset",
@@ -89542,7 +89442,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/d95a7264a78b26da.bytes",
       "actor": 64,
       "npc_id": 10801,
-      "previous_sha256": "bed64c466ad31911dc932cb5311ad25de4c7e0369c7fb10126c94965b4f8c310",
       "meta_sha256": "c9ca596c1343d8de145600b375341b67f11d8afd9c86264cba82aafdbfd1d7eb",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -108993,25 +108892,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/d95a7264a78b26da.asset",
@@ -109069,7 +108949,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/a6041cdb72b95c10.bytes",
       "actor": 71,
       "npc_id": 11001,
-      "previous_sha256": "7900f9e0fc907207e438c5f7e699df0c19f119dba11ede97e5d2c74c3685ac9d",
       "meta_sha256": "6d5ed6d494521c2146b0d62e5bb12ab521de15776396717c2c0becc941e245b0",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -128531,25 +128410,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/a6041cdb72b95c10.asset",
@@ -128636,7 +128496,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/7304844455306ea6.bytes",
       "actor": 72,
       "npc_id": 11002,
-      "previous_sha256": "19588c97074404c647635c5abefeb27ddb175a41140f5c7e459fe19af5000a7c",
       "meta_sha256": "9aa3b33df6751560554ff35e6fecf941ac56c4d06ece7fe1b2fd3a417f45c978",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -148109,25 +147968,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/7304844455306ea6.asset",
@@ -148169,7 +148009,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/d1aec44fe2c72740.bytes",
       "actor": 73,
       "npc_id": 11003,
-      "previous_sha256": "2db7bda10c0377b0a9ed1f1cf6f99df232292171a25f149f2888530bcb6dcdad",
       "meta_sha256": "0bbea66c77870e28869e015aef782c2d9e668325c19cdf67b805fbc4831a57a0",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -167631,25 +167470,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/d1aec44fe2c72740.asset",
@@ -167728,7 +167548,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/03545b1ae9f15611.bytes",
       "actor": 74,
       "npc_id": 11004,
-      "previous_sha256": "f423caafb41da10a30f980f7c5fee7a3d855f17a96fd10d4c7aee3cddd38f885",
       "meta_sha256": "0b9a840e655e8100c9e5943836cd9c1fa01e07a1e04a2e26a454342f8b63f973",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -187135,25 +186954,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/03545b1ae9f15611.asset",
@@ -187183,7 +186983,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/a676f153b8bb25da.bytes",
       "actor": 75,
       "npc_id": 11005,
-      "previous_sha256": "924851857893ff43fdcc84ee1899f286c33e54b94848a4dd1ee002a648a9fc14",
       "meta_sha256": "0c5c7dc4a844f23d81c66f4ea3146ae8f298db4e4a2bfc1a8d3498a2ae2b5eea",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -206667,25 +206466,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/a676f153b8bb25da.asset",
@@ -206727,7 +206507,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/257c94a42f8b0e52.bytes",
       "actor": 77,
       "npc_id": 11006,
-      "previous_sha256": "8e8821b5416d15cf1deb2c2bca7e6bf3c37a471c352c9fe063c639d4a3748cc5",
       "meta_sha256": "0aaab4fc6019631e56c6868b6c22a132ef552eee7a86580f31daa49bf9928310",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -226178,25 +225957,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/257c94a42f8b0e52.asset",
@@ -226238,7 +225998,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/bb257a1b9e420b18.bytes",
       "actor": 78,
       "npc_id": 11007,
-      "previous_sha256": "80cdbb7fa135a5abc84b5602861d599ee35d6cf70233a6a72fcbc3f4507b27ae",
       "meta_sha256": "429a115f8eed55368d9e979aa94e25a8e50473d4c76992296adb6420e4351c93",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -245711,25 +245470,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/bb257a1b9e420b18.asset",
@@ -245820,7 +245560,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/699c3f0c7f576e42.bytes",
       "actor": 79,
       "npc_id": 11008,
-      "previous_sha256": "f0f23b9fe3b6680ae797b6ff5f7a9e0330ffa2032c2b5a819f73f8ba953482b3",
       "meta_sha256": "b6360eb83d89d1ddc6ff507aafc1fc407553ae79070866cda7e6ff83d19e1dc7",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -265194,25 +264933,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/699c3f0c7f576e42.asset",
@@ -265283,7 +265003,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/4b8fe3066c2f2221.bytes",
       "actor": 80,
       "npc_id": 11009,
-      "previous_sha256": "f3ef30780538368a5df672bb2b5a3868f6e3febb42c30533fb4bd2a8b13832fe",
       "meta_sha256": "45a06115bab0170ee9d4a1bb742d50fd97c5d0bd10237ecc7bc440e5b42832eb",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -284723,25 +284442,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/4b8fe3066c2f2221.asset",
@@ -284820,7 +284520,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/2e98124c88784d8d.bytes",
       "actor": 81,
       "npc_id": 11010,
-      "previous_sha256": "c5dcfe97bb25ca578f66105fa558ac5fe4b1df6db8a230883cb49963d759a4d3",
       "meta_sha256": "c96f7422906dd6b16e30cd00aa5e151c7db2e34395fb83126775aaa7a9d9c4cf",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -304271,25 +303970,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/2e98124c88784d8d.asset",
@@ -304384,7 +304064,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/8c04ef8a1e9955e0.bytes",
       "actor": 82,
       "npc_id": 11011,
-      "previous_sha256": "52c5a2de66519d0546472887283225c9a07b5d3d429ce2ef3c20f16b0bca9b0f",
       "meta_sha256": "9efcb7a0f72f35da2091dad2019748ea9336b20102780a2c947ac76e44def105",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -323835,25 +323514,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/8c04ef8a1e9955e0.asset",
@@ -323912,7 +323572,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/0f2e6f41849aa0bf.bytes",
       "actor": 83,
       "npc_id": 11012,
-      "previous_sha256": "d1f37992aae8269c11233e08a836d666a905c950b022e4a9d6c55f4302533d4f",
       "meta_sha256": "482e99a4525811b0f3384a7bd661684a80e6d9e848b54d40b93766d5a8ae0630",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -343396,25 +343055,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/0f2e6f41849aa0bf.asset",
@@ -343505,7 +343145,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/3dc9a4840291dfb6.bytes",
       "actor": 84,
       "npc_id": 11013,
-      "previous_sha256": "403b97e6e1c78eeeecfd50241abacb528bb3ae6030adbf9612d2a587c213de0b",
       "meta_sha256": "f4b957133e81c4d752ce3cfa8c974f63c888da83a9b1a8f00cda5b3fc96157b8",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -362978,25 +362617,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/3dc9a4840291dfb6.asset",
@@ -363066,7 +362686,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/a806e108f2e899b5.bytes",
       "actor": 85,
       "npc_id": 11014,
-      "previous_sha256": "cb5f1b9543fa6cf9cad07635c830069396987da8071d59ca88837c5815a94562",
       "meta_sha256": "864aa3ea85171e4edae05f5633199621236826e5cc74bda71352f23e820e988e",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -382550,25 +382169,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/a806e108f2e899b5.asset",
@@ -382647,7 +382247,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/6e1f9d094bb95195.bytes",
       "actor": 86,
       "npc_id": 11024,
-      "previous_sha256": "5223f587f3fdc3e07557994cd046981f77e63ab9caf275dddb84e63040fcdc0c",
       "meta_sha256": "5a94bf6f617e2ccd7bb017f87856a62fd9beee68920508c6eb61f57efe320b25",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -402109,25 +401708,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/6e1f9d094bb95195.asset",
@@ -402242,7 +401822,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/ccc99f7d31a29cf4.bytes",
       "actor": 87,
       "npc_id": 11025,
-      "previous_sha256": "4cd8d80a4e85ccd732fdc57984082ed284e7adb5577adfcc4e80a75e91533687",
       "meta_sha256": "a15b9e2b9410ac52c4e73e3b1ac465c23d7fc59c0a6ff1cf6d70a5cc1f59bdcc",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -421682,25 +421261,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/ccc99f7d31a29cf4.asset",
@@ -421763,7 +421323,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/a31ac8ec26c6b3a3.bytes",
       "actor": 88,
       "npc_id": 11026,
-      "previous_sha256": "e857e24b9fe05b3c40c9c935426729009f27bc531d886ed86d384018c38fc1b2",
       "meta_sha256": "664e685782df4bb8a9eeac7d9ee07c02928b2a75ddfb177bc13b0800cc7179e6",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -441214,25 +440773,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/a31ac8ec26c6b3a3.asset",
@@ -441274,7 +440814,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/08338d7dcf3ee6d9.bytes",
       "actor": 89,
       "npc_id": 11027,
-      "previous_sha256": "975f12dcefb7e3b3ce380c80a172438ee3ba8738fd91bf472a4e294598cd8d0a",
       "meta_sha256": "845459819639c2815c7f97df2f234076f7232ee86b893cb1c150d46b617e8333",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -460725,25 +460264,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/08338d7dcf3ee6d9.asset",
@@ -460786,7 +460306,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/95eba76eb465e8fd.bytes",
       "actor": 90,
       "npc_id": 11033,
-      "previous_sha256": "ac4c91fefa1d1b23a5515a9c94c05a1d446420b8f79add4c5d028b546b12fc02",
       "meta_sha256": "c7eabbeac63564f6564ac4705798570686070ab01684e2d6522c2ba6077767bf",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -480281,25 +479800,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/95eba76eb465e8fd.asset",
@@ -480341,7 +479841,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/247a607f09825b76.bytes",
       "actor": 91,
       "npc_id": 11038,
-      "previous_sha256": "73bf5f041ab8612ac32de5bbfaf353399261b1493baf4385fa96035cb47ff937",
       "meta_sha256": "3bb2cb31b8b42869640686bf9ccd7cab890c4d604e684018f2c05df081e37419",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -499781,25 +499280,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/247a607f09825b76.asset",
@@ -499825,7 +499305,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/7aff381843307eb5.bytes",
       "actor": 92,
       "npc_id": 11039,
-      "previous_sha256": "824c0da433cf1821a8e074898363a47e1e1c0d880d5ca84c37f38282f4b41697",
       "meta_sha256": "78feb7a2e160ba47eee1b8d18cc8e364f725af15fc232bee8ade551ce435eac2",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -519265,25 +518744,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/7aff381843307eb5.asset",
@@ -519325,7 +518785,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/cf92867c89b19934.bytes",
       "actor": 93,
       "npc_id": 11040,
-      "previous_sha256": "6e512a629aa21c3b4600248d713854befddee79046822eab6d3c64f3f38ceeb9",
       "meta_sha256": "e12dd226f0dbf72d1682efe617515cdee5c6bd04922b9ceb755d914da5877eb5",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -538776,25 +538235,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/cf92867c89b19934.asset",
@@ -538836,7 +538276,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/4d53bf6c282bcb3c.bytes",
       "actor": 94,
       "npc_id": 11041,
-      "previous_sha256": "53071ca4dd190335465a5bb749574ca64fb45c2a75b1fcff620ebbf83abf7a2a",
       "meta_sha256": "2263530d223f7c8e124b8b01463c567b5b17431600f3eea9f72830b5504d0f8f",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -558276,25 +557715,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/4d53bf6c282bcb3c.asset",
@@ -558324,7 +557744,6 @@
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/19ed57c8b058e9b2.bytes",
       "actor": 95,
       "npc_id": 11042,
-      "previous_sha256": "c934cb0e8c062c72f2931841242b9eabf0ebface55b2a39c24cefd16acdd334b",
       "meta_sha256": "beb016529599fe6c462bdf81a4d4996f7f7f4ff485ed885e44f98c30f9d1d54c",
       "spine_version": "4.2.28",
       "skeleton_data": {
@@ -577775,25 +577194,6 @@
             }
           }
         ],
-        "historical_input": {
-          "path": ".tools/source-packages/cloud/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-          "sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3",
-          "source": {
-            "source": {
-              "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
-              "bundle_hash": "4e363b945d6386f5997c87f93424e1d6",
-              "path_id": "8859905527773330599",
-              "origin": "apk_zip",
-              "manifest": "884_156692",
-              "apk_manifest": "881_156673",
-              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-              "apk_entry": "assets/yoo/DefaultPackage/4e363b945d6386f5997c87f93424e1d6.bundle",
-              "raw_size": 1989180,
-              "raw_sha256": "0e4b96ded9c2590d155ba380c4cf0b45c3548fa8d6b28cf15b65e03650fe7ab3"
-            },
-            "payload_sha256": "83cfc4f1f6a3491744e4160d4a35b24af51dc1309224cf1483c5ea722fe7d033"
-          }
-        },
         "selection": "Only split names already present in the complete installed packet and referenced by its wrapper; do not convert new unused split assets"
       },
       "wrapper_path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/19ed57c8b058e9b2.asset",

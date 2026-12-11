@@ -3,9 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/battle-animation/bgm-scene-source-manifest.json": "6f5cf62fd4352679be8fcba86661f277b1e6dceef1700b23af3fe919ded4ebb9",
-    "assets/reference/battle-animation/sound-listener-source-manifest.json": "28166ac3859cc30b11828b2f8fe15d7f97794046450e0dc5add7337c55bf672e",
-    "assets/reference/battle-animation/current-bgm-scene-assets-source-manifest.json": "9fe9d92716c1639789d715277bfcfe539dced11b73fa8b636874922e9486ffd0",
     "unity/Assets/Official/Combat/NativeSound/Resources/Combat/Wwise/Bgm/BgmGameObject.prefab.meta": "112bc92be2d2c5d7d150fccaff986962ef38ece8ddb57eb5ceba470ca027f3ca",
     "unity/Assets/Game/Runtime/Official/BattleBgm/BgmGameObject.cs": "f53b39c579e9fcda04964fb0c9decd1f96e035fa4f3389eb4173f59115f9b60f",
     "unity/Assets/Game/Runtime/Official/BattleBgm/BgmGameObject.cs.meta": "785279fa232acfff7d17e51f996affa74fd8b9d4cfa0b457667622d692b96997",
@@ -504,7 +501,6 @@
     {
       "path": "unity/Assets/Official/Combat/NativeSound/Resources/Combat/Wwise/Bgm/BgmGameObject.prefab",
       "sha256": "5ae2e417ea4febfa7e7809428d4e70d485d55082c9fd0f4cf5d11d6503560f1a",
-      "previous_sha256": "5ae2e417ea4febfa7e7809428d4e70d485d55082c9fd0f4cf5d11d6503560f1a",
       "meta_sha256": "112bc92be2d2c5d7d150fccaff986962ef38ece8ddb57eb5ceba470ca027f3ca",
       "source": {
         "origin": "apk_zip",
@@ -760,20 +756,11 @@
           }
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/battle-animation/bgm-scene-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/Combat/NativeSound/Resources/Combat/Wwise/Bgm/BgmGameObject.prefab",
-          "bytes": 2456,
-          "sha256": "5ae2e417ea4febfa7e7809428d4e70d485d55082c9fd0f4cf5d11d6503560f1a"
-        }
-      },
       "format": "Complete current native subtree and used references match; retain installed prefab and metadata"
     },
     {
       "path": "unity/Assets/Official/Combat/NativeSound/Resources/Combat/Wwise/AudioListener.prefab",
       "sha256": "456b4e4daa3a9f635ee6252edd3c287e5d271d239a729b88b5d4e39e417780b0",
-      "previous_sha256": "456b4e4daa3a9f635ee6252edd3c287e5d271d239a729b88b5d4e39e417780b0",
       "meta_sha256": "f06a89a4435869b14fa38aeb257baaa1a8dd4183096e5ae19d1617350f24c191",
       "sources": [
         {
@@ -56451,29 +56438,12 @@
           ]
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/battle-animation/sound-listener-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/Combat/NativeSound/Resources/Combat/Wwise/AudioListener.prefab",
-          "bytes": 2426,
-          "sha256": "456b4e4daa3a9f635ee6252edd3c287e5d271d239a729b88b5d4e39e417780b0"
-        }
-      },
       "format": "All existing selected current scene listener nodes share complete fields and camera parenting; retain standalone extracted prefab, script pointers, GUID and local IDs"
     },
     {
       "path": "unity/Assets/Official/Combat/NativeSound/Resources/Combat/Wwise/listener-bindings.json",
       "sha256": "6060d1f13c82015ea156b44745eceb8b74c77bb502ed09a77bc4ac6c5a819865",
-      "previous_sha256": "09291c3f8bd8bc83bbcea5f8873a99f93c1ad2e48b9d5cb1ddead83885d3f653",
       "meta_sha256": "cb471f708aeaac1bc9ba53f1e8f0ed7b72aa6597fc3972d52496cdcbf7d6e554",
-      "historical": {
-        "receipt": "assets/reference/battle-animation/sound-listener-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/Combat/NativeSound/Resources/Combat/Wwise/listener-bindings.json",
-          "bytes": 2646,
-          "sha256": "09291c3f8bd8bc83bbcea5f8873a99f93c1ad2e48b9d5cb1ddead83885d3f653"
-        }
-      },
       "format": "Existing JSON field schema and exact selected game IDs, camera parent and resource path retained"
     }
   ],

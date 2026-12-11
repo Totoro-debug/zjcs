@@ -7,8 +7,6 @@
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     ".tools/assetripper-1.3.14/AssetRipper.GUI.Free.exe": "11ec892dcd70b1b86f2e52db631e83e007f6103daa20a9616ecaa7a95baa9f21",
     "unity/Assets/Official/Combat/BattleReport/Animation/UI/UIDropDown_Hide.anim.meta": "4d8bc770b21a6fc0817d0ee7ac8825bd8891b38ff8f05591db45f9be0e3058a2",
-    "assets/reference/battle-hud/report-dropdown-source-manifest.json": "eeeda0e41df86f323ade27eec49c18f94c4abb7042c058266f7de919d95f24ec",
-    "assets/reference/battle-hud/report-panels-source-manifest.json": "47b3f1fe94a3097d4382af32591501421e5b0095d52a3f8884af285fca3e4191",
     ".tools/source-packages/current/native-conversion/inputs/DefaultPackage/defaultpackage_assets_animation_ui.bundle": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/UIDropDown_Hide.anim": "7977749404054fd3521d0ef5a558aa5e601bd0056a79851d6d19673fa46994f1",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Plugins/UnityEngine.UI.dll.meta": "784984dd65d7b06d044e4dbefbf4fa9efd096d18e396f6746dacd5093af8d85a",
@@ -18,36 +16,17 @@
     "unity/Assets/Official/Combat/BattleReport/Animation/UI/UIDropDown_Show.anim.meta": "a147cefe0c12e5bb4ad01d1f71e269276f3335de05b55fb25b8de3fdabdf3053",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/UIDropDown_Show.anim": "ab8ee62c3cd5ba6057325ac5cc21e46e16de881f1b9172d919e8a21c2e56e45e",
     "unity/Assets/Official/Dungeons/Animation/UI/UIDropDown_Hide.anim.meta": "e7c2ce2dc845521e40c9ab339fda677ab92a8df3353772220ad537a2a5630ef1",
-    "assets/reference/npc-assistance/team-ui-source-manifest.json": "e6d2464746a6580bf1cf5f95590665e3d8f9b35194dba62dd9cf5f3c92eaa4fd",
     "unity/Assets/Official/Dungeons/Animation/UI/UIDropDown_Show.anim.meta": "cef1fb821e933a9eb54bb380746b50d1adf9e17e50e6736233fdf16a6806ce4f",
     "scripts/refresh_current_884_ui_motion_clips.py": "e6af14f0768d4d929e61954ad547d2ea7c7a97d2e4614342ee11ac1d759149dd",
     "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
     "scripts/install_current_animation_assets.py": "287a94cfb202636317ceaf6d0fc6d82ebb9cfba340e9b23eb7ceb3015fc92153",
     "scripts/replace_current_native_images.py": "3f77957512f3c36febdb47f5d6e9eb666f7ce36624b3438ae87d92c6278cbafc"
   },
-  "receipt_path": "assets/reference/current-dropdown-motion-clips-source-manifest.json",
   "outputs": [
     {
       "path": "unity/Assets/Official/Combat/BattleReport/Animation/UI/UIDropDown_Hide.anim",
-      "previous_sha256": "6c23e377fa93c621934b2ee695c28d7f7fbb238ec534e6dde65f0711c18dd4cd",
       "meta_sha256": "4d8bc770b21a6fc0817d0ee7ac8825bd8891b38ff8f05591db45f9be0e3058a2",
       "format_change": false,
-      "historical": [
-        {
-          "receipt": "assets/reference/battle-hud/report-dropdown-source-manifest.json",
-          "pointer": "/reused_animations/0",
-          "manifest": "854_156383",
-          "sha256": "033f50e05d22cc776be97b3dc54313d80c6422ba51de79d38f93f46608cb9ac0",
-          "meta_sha256": "4ca51600357a1722d56f93c7c6a9f66f9f0d1f89be9c73f9750facef2942d4f9"
-        },
-        {
-          "receipt": "assets/reference/battle-hud/report-panels-source-manifest.json",
-          "pointer": "/outputs/15",
-          "manifest": "854_156383",
-          "sha256": "033f50e05d22cc776be97b3dc54313d80c6422ba51de79d38f93f46608cb9ac0",
-          "meta_sha256": "4ca51600357a1722d56f93c7c6a9f66f9f0d1f89be9c73f9750facef2942d4f9"
-        }
-      ],
       "source": {
         "bundle": "defaultpackage_assets_animation_ui.bundle",
         "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
@@ -99,25 +78,8 @@
     },
     {
       "path": "unity/Assets/Official/Combat/BattleReport/Animation/UI/UIDropDown_Show.anim",
-      "previous_sha256": "c77d160c31357172e5d7b53fc5a48cce432cb85f4af6aee60e1c00f80aadec94",
       "meta_sha256": "a147cefe0c12e5bb4ad01d1f71e269276f3335de05b55fb25b8de3fdabdf3053",
       "format_change": false,
-      "historical": [
-        {
-          "receipt": "assets/reference/battle-hud/report-dropdown-source-manifest.json",
-          "pointer": "/reused_animations/2",
-          "manifest": "854_156383",
-          "sha256": "d736dfa7e565216a59e97d96081083b8e739725bb8a5a9fc5eed99370034c8c3",
-          "meta_sha256": "b51f00e54eabffc2619eec5e34f70cf3b715191568c658cb4e9acce2e04e6586"
-        },
-        {
-          "receipt": "assets/reference/battle-hud/report-panels-source-manifest.json",
-          "pointer": "/outputs/17",
-          "manifest": "854_156383",
-          "sha256": "d736dfa7e565216a59e97d96081083b8e739725bb8a5a9fc5eed99370034c8c3",
-          "meta_sha256": "b51f00e54eabffc2619eec5e34f70cf3b715191568c658cb4e9acce2e04e6586"
-        }
-      ],
       "source": {
         "bundle": "defaultpackage_assets_animation_ui.bundle",
         "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
@@ -169,18 +131,8 @@
     },
     {
       "path": "unity/Assets/Official/Dungeons/Animation/UI/UIDropDown_Hide.anim",
-      "previous_sha256": "6c23e377fa93c621934b2ee695c28d7f7fbb238ec534e6dde65f0711c18dd4cd",
       "meta_sha256": "e7c2ce2dc845521e40c9ab339fda677ab92a8df3353772220ad537a2a5630ef1",
       "format_change": false,
-      "historical": [
-        {
-          "receipt": "assets/reference/npc-assistance/team-ui-source-manifest.json",
-          "pointer": "/outputs/13",
-          "manifest": "871_156598",
-          "sha256": "033f50e05d22cc776be97b3dc54313d80c6422ba51de79d38f93f46608cb9ac0",
-          "meta_sha256": "6f1512b3c6b417bb2b7835b3827604355cc0e1fd2e243ba8c4a5cf14bd2aa0d0"
-        }
-      ],
       "source": {
         "bundle": "defaultpackage_assets_animation_ui.bundle",
         "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
@@ -232,18 +184,8 @@
     },
     {
       "path": "unity/Assets/Official/Dungeons/Animation/UI/UIDropDown_Show.anim",
-      "previous_sha256": "c77d160c31357172e5d7b53fc5a48cce432cb85f4af6aee60e1c00f80aadec94",
       "meta_sha256": "cef1fb821e933a9eb54bb380746b50d1adf9e17e50e6736233fdf16a6806ce4f",
       "format_change": false,
-      "historical": [
-        {
-          "receipt": "assets/reference/npc-assistance/team-ui-source-manifest.json",
-          "pointer": "/outputs/15",
-          "manifest": "871_156598",
-          "sha256": "d736dfa7e565216a59e97d96081083b8e739725bb8a5a9fc5eed99370034c8c3",
-          "meta_sha256": "2e7f7af58fafd0a3fefdf187a6fdc290ffba736f0c763b9e66dc818e95723ff4"
-        }
-      ],
       "source": {
         "bundle": "defaultpackage_assets_animation_ui.bundle",
         "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",

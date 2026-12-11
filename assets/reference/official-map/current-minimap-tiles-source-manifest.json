@@ -4,10 +4,6 @@
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
     "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
-    "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json": "0e69b81760268f6d56f749b62d10f78cfad30ad63d7c92ff724fe18a5f6e20be",
-    "assets/reference/official-map/map13-native-minimap-regions-source-manifest.json": "8b5a7872785a2833e5744a06e18b1397fce7b4626e0f95f9f00ceb6a490e63c0",
-    "assets/reference/current-existing-sprites-source-manifest.json": "646fcdb66f15f97e74c2efa35a384ba5856b055dd5672fd2674541646a8ee137",
-    "assets/reference/official-map/current-region-label-native-graphs-source-manifest.json": "2b94c0024fb1ba4d4eeb5a8fd6ac5c8d00743da1bb115ba202ff5da8967abada",
     ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
     ".tools/source-packages/current/native-conversion/inputs/Managed/Ak.Wwise.Api.WAAPI.dll": "dfd070e5dc170ffe996e9b6f3152a5e8f32c91a3140507fef64ef33317c54325",
     ".tools/source-packages/current/native-conversion/inputs/Managed/AK.Wwise.Unity.API.dll": "344029c4da41e1f7194ca68d5df698aaa17f870bf856be860e7de5a3059b8d0b",
@@ -580,7 +576,6 @@
   "outputs": [
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_11_block.asset",
-      "previous_sha256": "2c5ead1331589d240db94bf5fd658da6f31ffcef0c9b7a5f994c334ca7d97129",
       "sha256": "2c5ead1331589d240db94bf5fd658da6f31ffcef0c9b7a5f994c334ca7d97129",
       "meta_sha256": "4f2865ba5f60d0b1645c72f760129b192071dd098f7b77d599c96e079390138c",
       "source": {
@@ -666,7 +661,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -683,19 +677,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_11_block.asset",
-          "sha256": "2c5ead1331589d240db94bf5fd658da6f31ffcef0c9b7a5f994c334ca7d97129",
-          "meta_sha256": "4f2865ba5f60d0b1645c72f760129b192071dd098f7b77d599c96e079390138c"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_11_block_spider.asset",
-      "previous_sha256": "0c04d7b8072eee7054ed94346adb189efdb4d570a3fc6ebb0702097f7ec12af8",
       "sha256": "0c04d7b8072eee7054ed94346adb189efdb4d570a3fc6ebb0702097f7ec12af8",
       "meta_sha256": "539bf56a8d504d38a228e73e5ae1395163f4e1fcaa1b4dcb4f1e4984151dfe94",
       "source": {
@@ -777,7 +762,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -794,19 +778,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_11_block_spider.asset",
-          "sha256": "0c04d7b8072eee7054ed94346adb189efdb4d570a3fc6ebb0702097f7ec12af8",
-          "meta_sha256": "539bf56a8d504d38a228e73e5ae1395163f4e1fcaa1b4dcb4f1e4984151dfe94"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_11_none.asset",
-      "previous_sha256": "b25be1dd9f06e85f37519bd387cc68eb5f44a103b25fcd34bd259d13522ea403",
       "sha256": "b25be1dd9f06e85f37519bd387cc68eb5f44a103b25fcd34bd259d13522ea403",
       "meta_sha256": "81caf4dc1e9f0d248dabf7b67fbda3d171816a17bc5e949091bfe7d3a2866826",
       "source": {
@@ -886,7 +861,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -903,19 +877,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_11_none.asset",
-          "sha256": "b25be1dd9f06e85f37519bd387cc68eb5f44a103b25fcd34bd259d13522ea403",
-          "meta_sha256": "81caf4dc1e9f0d248dabf7b67fbda3d171816a17bc5e949091bfe7d3a2866826"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_11_none_spider.asset",
-      "previous_sha256": "1945e9b82a53166bdadda5f5d39ea00a158e46ab90617aeff397b0bcf50b5ba1",
       "sha256": "1945e9b82a53166bdadda5f5d39ea00a158e46ab90617aeff397b0bcf50b5ba1",
       "meta_sha256": "66aa38bcad8424aae4dc7d4c757d40d6e6e07e104fc245a4ce1cf9f6a161df97",
       "source": {
@@ -994,7 +959,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -1011,19 +975,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_11_none_spider.asset",
-          "sha256": "1945e9b82a53166bdadda5f5d39ea00a158e46ab90617aeff397b0bcf50b5ba1",
-          "meta_sha256": "66aa38bcad8424aae4dc7d4c757d40d6e6e07e104fc245a4ce1cf9f6a161df97"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_12_block.asset",
-      "previous_sha256": "4a9a45b37271609747733fc4abdd779dd3cf62ea4a2764c17c628f85afa49c4a",
       "sha256": "4a9a45b37271609747733fc4abdd779dd3cf62ea4a2764c17c628f85afa49c4a",
       "meta_sha256": "bbf9acdd6dcf481f9d00e9cd64d33652a9cb4cdf59f21136fb8dd40db00fe649",
       "source": {
@@ -1108,7 +1063,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -1125,19 +1079,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_12_block.asset",
-          "sha256": "4a9a45b37271609747733fc4abdd779dd3cf62ea4a2764c17c628f85afa49c4a",
-          "meta_sha256": "bbf9acdd6dcf481f9d00e9cd64d33652a9cb4cdf59f21136fb8dd40db00fe649"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_12_block_lava.asset",
-      "previous_sha256": "c25bac4481da1614f2f8190ce38f5cd287ecd2494aa2ba4580335a422b578349",
       "sha256": "c25bac4481da1614f2f8190ce38f5cd287ecd2494aa2ba4580335a422b578349",
       "meta_sha256": "2326725cc13d61122654a3346e5411b663ca91e356e398687d675b1a597f601a",
       "source": {
@@ -1218,7 +1163,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -1235,19 +1179,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_12_block_lava.asset",
-          "sha256": "c25bac4481da1614f2f8190ce38f5cd287ecd2494aa2ba4580335a422b578349",
-          "meta_sha256": "2326725cc13d61122654a3346e5411b663ca91e356e398687d675b1a597f601a"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_12_block_oasis.asset",
-      "previous_sha256": "a9d7b7dc7ef19db97a833b58ab3e2923616f33f72c40065434eacb956306ebf2",
       "sha256": "a9d7b7dc7ef19db97a833b58ab3e2923616f33f72c40065434eacb956306ebf2",
       "meta_sha256": "ea7a01a2a07b6704bddc83e7af35a758f1ce6689912b804cb98c4e9b8c44faa1",
       "source": {
@@ -1329,7 +1264,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -1346,19 +1280,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_12_block_oasis.asset",
-          "sha256": "a9d7b7dc7ef19db97a833b58ab3e2923616f33f72c40065434eacb956306ebf2",
-          "meta_sha256": "ea7a01a2a07b6704bddc83e7af35a758f1ce6689912b804cb98c4e9b8c44faa1"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_12_none.asset",
-      "previous_sha256": "2f6daa78c3177d2799b14e7b78319e844dddebdac47bb19886d50f59e8b75c8b",
       "sha256": "2f6daa78c3177d2799b14e7b78319e844dddebdac47bb19886d50f59e8b75c8b",
       "meta_sha256": "7361e7ac4396fca6b99b636049ab17ac5af13507351fbee533d2e4618ba9dc9f",
       "source": {
@@ -1438,7 +1363,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -1455,19 +1379,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_12_none.asset",
-          "sha256": "2f6daa78c3177d2799b14e7b78319e844dddebdac47bb19886d50f59e8b75c8b",
-          "meta_sha256": "7361e7ac4396fca6b99b636049ab17ac5af13507351fbee533d2e4618ba9dc9f"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_12_none_lava.asset",
-      "previous_sha256": "52b9622973abba8dbb1f3b10ea201c131498517e62c3198322dbce00b87ece14",
       "sha256": "52b9622973abba8dbb1f3b10ea201c131498517e62c3198322dbce00b87ece14",
       "meta_sha256": "d06c7bad70b2f00b6da8ff768dcaa8ebeb27f1c60108debec5a77b88ba76c8e6",
       "source": {
@@ -1546,7 +1461,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -1563,19 +1477,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_12_none_lava.asset",
-          "sha256": "52b9622973abba8dbb1f3b10ea201c131498517e62c3198322dbce00b87ece14",
-          "meta_sha256": "d06c7bad70b2f00b6da8ff768dcaa8ebeb27f1c60108debec5a77b88ba76c8e6"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_12_none_oasis.asset",
-      "previous_sha256": "8a3ae63d5c6d4f95ea0ed89bb2bf1c5319c20ea0693f5cad1f65127da23632ed",
       "sha256": "8a3ae63d5c6d4f95ea0ed89bb2bf1c5319c20ea0693f5cad1f65127da23632ed",
       "meta_sha256": "0f8da642018db06cc43dcd320e360a7a06382c5b9b05d7e8654d934529a1a3a6",
       "source": {
@@ -1654,7 +1559,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -1671,19 +1575,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_12_none_oasis.asset",
-          "sha256": "8a3ae63d5c6d4f95ea0ed89bb2bf1c5319c20ea0693f5cad1f65127da23632ed",
-          "meta_sha256": "0f8da642018db06cc43dcd320e360a7a06382c5b9b05d7e8654d934529a1a3a6"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_12_water_lava.asset",
-      "previous_sha256": "893a45cb9cf70d1ddc7491421a73d460a67506fc797cd1dba4d4ca3b880b3556",
       "sha256": "893a45cb9cf70d1ddc7491421a73d460a67506fc797cd1dba4d4ca3b880b3556",
       "meta_sha256": "b8d86a861ec8bf5837ea676dd4fd38f0bb5c1131550df5460fb4af15913ead9e",
       "source": {
@@ -1762,7 +1657,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -1779,19 +1673,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_12_water_lava.asset",
-          "sha256": "893a45cb9cf70d1ddc7491421a73d460a67506fc797cd1dba4d4ca3b880b3556",
-          "meta_sha256": "b8d86a861ec8bf5837ea676dd4fd38f0bb5c1131550df5460fb4af15913ead9e"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_12_water_oasis.asset",
-      "previous_sha256": "4b1655c727095e623bb09ac6cde25614f90bae5c77818dd5db2575916634be0e",
       "sha256": "4b1655c727095e623bb09ac6cde25614f90bae5c77818dd5db2575916634be0e",
       "meta_sha256": "8e9c52b515b507e943eaba9cc23e4d635482654016a9eb242fe2a3c765d3f27c",
       "source": {
@@ -1870,7 +1755,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -1887,19 +1771,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_12_water_oasis.asset",
-          "sha256": "4b1655c727095e623bb09ac6cde25614f90bae5c77818dd5db2575916634be0e",
-          "meta_sha256": "8e9c52b515b507e943eaba9cc23e4d635482654016a9eb242fe2a3c765d3f27c"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_block.asset",
-      "previous_sha256": "6028d348f9034851686b6c81f08115974f96f2db03a203231b9f455571846ce0",
       "sha256": "6028d348f9034851686b6c81f08115974f96f2db03a203231b9f455571846ce0",
       "meta_sha256": "c3661c0e32c7db70956dfe300f432a6637321d4275e67f67f6d11aee6805bf9d",
       "source": {
@@ -1984,7 +1859,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -2001,19 +1875,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_block.asset",
-          "sha256": "6028d348f9034851686b6c81f08115974f96f2db03a203231b9f455571846ce0",
-          "meta_sha256": "c3661c0e32c7db70956dfe300f432a6637321d4275e67f67f6d11aee6805bf9d"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_block_hell.asset",
-      "previous_sha256": "38f1f73c3f90a0f2f482dd8310332bbad536053c67e17500188df1d4a166780e",
       "sha256": "38f1f73c3f90a0f2f482dd8310332bbad536053c67e17500188df1d4a166780e",
       "meta_sha256": "a83bd1b71aa575a6045a8ae12800facb2406d991b049fcfdc79dd09fefcb9914",
       "source": {
@@ -2095,7 +1960,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -2112,19 +1976,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_block_hell.asset",
-          "sha256": "38f1f73c3f90a0f2f482dd8310332bbad536053c67e17500188df1d4a166780e",
-          "meta_sha256": "a83bd1b71aa575a6045a8ae12800facb2406d991b049fcfdc79dd09fefcb9914"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_block_yaoqi.asset",
-      "previous_sha256": "92d43ed7d074dbef151214fbbf3f2606f688ba1b3cd69ad0605e98b0bc225de9",
       "sha256": "92d43ed7d074dbef151214fbbf3f2606f688ba1b3cd69ad0605e98b0bc225de9",
       "meta_sha256": "b7e635a0d55b12ba39a113243b29dd23b071cbfb28e5103132d967da7b7137ec",
       "source": {
@@ -2209,7 +2064,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -2226,19 +2080,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_block_yaoqi.asset",
-          "sha256": "92d43ed7d074dbef151214fbbf3f2606f688ba1b3cd69ad0605e98b0bc225de9",
-          "meta_sha256": "b7e635a0d55b12ba39a113243b29dd23b071cbfb28e5103132d967da7b7137ec"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_none.asset",
-      "previous_sha256": "88a9f991864dda6763d68d1e6247364cdaf5e1f389aa76751f260c88e04be341",
       "sha256": "88a9f991864dda6763d68d1e6247364cdaf5e1f389aa76751f260c88e04be341",
       "meta_sha256": "4a5a081128e555c5c99dc3041d5a5974262b41bf269131bb064d3c036efdf7e9",
       "source": {
@@ -2318,7 +2163,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -2335,19 +2179,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_none.asset",
-          "sha256": "88a9f991864dda6763d68d1e6247364cdaf5e1f389aa76751f260c88e04be341",
-          "meta_sha256": "4a5a081128e555c5c99dc3041d5a5974262b41bf269131bb064d3c036efdf7e9"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_none_hell.asset",
-      "previous_sha256": "324906870d136457fa46695bdd8bbc21e5c638ce1a4cf46ad8cba4b437462a59",
       "sha256": "324906870d136457fa46695bdd8bbc21e5c638ce1a4cf46ad8cba4b437462a59",
       "meta_sha256": "4d4a56275c4ed7eacb82ec2b6f4d59febc54a555c33a40f923e5d6ea7b955d07",
       "source": {
@@ -2426,7 +2261,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -2443,19 +2277,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_none_hell.asset",
-          "sha256": "324906870d136457fa46695bdd8bbc21e5c638ce1a4cf46ad8cba4b437462a59",
-          "meta_sha256": "4d4a56275c4ed7eacb82ec2b6f4d59febc54a555c33a40f923e5d6ea7b955d07"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_none_yaoqi.asset",
-      "previous_sha256": "227001b3dbd635eb8a22a5f5dbe9f7ca8147c80d26ad1f80af09e62ad7f9be52",
       "sha256": "227001b3dbd635eb8a22a5f5dbe9f7ca8147c80d26ad1f80af09e62ad7f9be52",
       "meta_sha256": "8f1d52378172434d157f4dfd2bbf80d903902799e789aea35e9a4c426b7e4b14",
       "source": {
@@ -2535,7 +2360,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -2552,19 +2376,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_none_yaoqi.asset",
-          "sha256": "227001b3dbd635eb8a22a5f5dbe9f7ca8147c80d26ad1f80af09e62ad7f9be52",
-          "meta_sha256": "8f1d52378172434d157f4dfd2bbf80d903902799e789aea35e9a4c426b7e4b14"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_shallow.asset",
-      "previous_sha256": "bb9de1938a883c9f056fd626b5ac0a7ecbb9decffe98db13bc8442be525857c3",
       "sha256": "bb9de1938a883c9f056fd626b5ac0a7ecbb9decffe98db13bc8442be525857c3",
       "meta_sha256": "f05864994dbe03b5811f459c8dd9b89cbc1eb65ed04749ec9af7556f48c10b7b",
       "source": {
@@ -2644,7 +2459,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -2661,19 +2475,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_shallow.asset",
-          "sha256": "bb9de1938a883c9f056fd626b5ac0a7ecbb9decffe98db13bc8442be525857c3",
-          "meta_sha256": "f05864994dbe03b5811f459c8dd9b89cbc1eb65ed04749ec9af7556f48c10b7b"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_shallow_hell.asset",
-      "previous_sha256": "8316ab25f73e5eb32d1d5c888038f8abe7486d32f19df33dca76a6b7948576a8",
       "sha256": "8316ab25f73e5eb32d1d5c888038f8abe7486d32f19df33dca76a6b7948576a8",
       "meta_sha256": "3df924c1173cbde89608f6d946713d9c3ad833ff3502460b7abe95a56cd5c987",
       "source": {
@@ -2752,7 +2557,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -2769,19 +2573,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_shallow_hell.asset",
-          "sha256": "8316ab25f73e5eb32d1d5c888038f8abe7486d32f19df33dca76a6b7948576a8",
-          "meta_sha256": "3df924c1173cbde89608f6d946713d9c3ad833ff3502460b7abe95a56cd5c987"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_shallow_yaoqi.asset",
-      "previous_sha256": "260cbf5b40b906e23d55e9ac61ac03c0400d3057b85e4e20a8392a3a8641d6ee",
       "sha256": "260cbf5b40b906e23d55e9ac61ac03c0400d3057b85e4e20a8392a3a8641d6ee",
       "meta_sha256": "1696b2a160fc800b3ebabf735b0d7641b66d441f4b9c89ee9cf583aa2b156132",
       "source": {
@@ -2860,7 +2655,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -2877,19 +2671,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_shallow_yaoqi.asset",
-          "sha256": "260cbf5b40b906e23d55e9ac61ac03c0400d3057b85e4e20a8392a3a8641d6ee",
-          "meta_sha256": "1696b2a160fc800b3ebabf735b0d7641b66d441f4b9c89ee9cf583aa2b156132"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_water_hell.asset",
-      "previous_sha256": "94b713e17e9faace1c775fa1c51d49dd229c5f486d9a4215d274402606ea6583",
       "sha256": "94b713e17e9faace1c775fa1c51d49dd229c5f486d9a4215d274402606ea6583",
       "meta_sha256": "66c49bae3af2935605e98605353dc2c19db73f5fd5ace4efb9292528925acc80",
       "source": {
@@ -2968,7 +2753,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -2985,19 +2769,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_water_hell.asset",
-          "sha256": "94b713e17e9faace1c775fa1c51d49dd229c5f486d9a4215d274402606ea6583",
-          "meta_sha256": "66c49bae3af2935605e98605353dc2c19db73f5fd5ace4efb9292528925acc80"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_water_yaoqi.asset",
-      "previous_sha256": "1397f6ec415bb84c4d10c8443159d586abc91e9b58be7b243d0407052bc1e801",
       "sha256": "1397f6ec415bb84c4d10c8443159d586abc91e9b58be7b243d0407052bc1e801",
       "meta_sha256": "22138e88eaa7d0029d244bec1adcc7e0971be2436923aa6a4156fb61021e6626",
       "source": {
@@ -3076,7 +2851,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -3093,19 +2867,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_13_water_yaoqi.asset",
-          "sha256": "1397f6ec415bb84c4d10c8443159d586abc91e9b58be7b243d0407052bc1e801",
-          "meta_sha256": "22138e88eaa7d0029d244bec1adcc7e0971be2436923aa6a4156fb61021e6626"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_block.asset",
-      "previous_sha256": "7a8758667879976167f6b1a49a5a6f952c1a3e85e0caaa68b8d2e81aecd2e5f7",
       "sha256": "7a8758667879976167f6b1a49a5a6f952c1a3e85e0caaa68b8d2e81aecd2e5f7",
       "meta_sha256": "4650aa5a4ccef959188563fca9b59ce8caa572237e73d89a6688259fe3d1a34b",
       "source": {
@@ -3195,7 +2960,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -3212,19 +2976,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_block.asset",
-          "sha256": "7a8758667879976167f6b1a49a5a6f952c1a3e85e0caaa68b8d2e81aecd2e5f7",
-          "meta_sha256": "4650aa5a4ccef959188563fca9b59ce8caa572237e73d89a6688259fe3d1a34b"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_block_bamboo.asset",
-      "previous_sha256": "498fdbbd1fc47c2027f139a7c3d3a9d84c3c4c4ba08946b829c5ed27f5684d87",
       "sha256": "498fdbbd1fc47c2027f139a7c3d3a9d84c3c4c4ba08946b829c5ed27f5684d87",
       "meta_sha256": "620ad547bf6c2245579d3719d8e9e10fbb4424cc85cc4a5f4429fbb94f372256",
       "source": {
@@ -3306,7 +3061,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -3323,19 +3077,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_block_bamboo.asset",
-          "sha256": "498fdbbd1fc47c2027f139a7c3d3a9d84c3c4c4ba08946b829c5ed27f5684d87",
-          "meta_sha256": "620ad547bf6c2245579d3719d8e9e10fbb4424cc85cc4a5f4429fbb94f372256"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_block_bronze.asset",
-      "previous_sha256": "a3a5f3acdb69731984d9f600961c5ff69e33059c09421cbe9f1d05a15f8f4f9d",
       "sha256": "a3a5f3acdb69731984d9f600961c5ff69e33059c09421cbe9f1d05a15f8f4f9d",
       "meta_sha256": "32d40628f52fc708d641e88cb7daffb7b3800b8244e2b3b9f353f2be5942ccc8",
       "source": {
@@ -3417,7 +3162,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -3434,19 +3178,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_block_bronze.asset",
-          "sha256": "a3a5f3acdb69731984d9f600961c5ff69e33059c09421cbe9f1d05a15f8f4f9d",
-          "meta_sha256": "32d40628f52fc708d641e88cb7daffb7b3800b8244e2b3b9f353f2be5942ccc8"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_block_lake.asset",
-      "previous_sha256": "86f677bb83086c3ebb0799dfdc051f44ed2bc6b737b3c8abd6bfc77f0878dbf7",
       "sha256": "86f677bb83086c3ebb0799dfdc051f44ed2bc6b737b3c8abd6bfc77f0878dbf7",
       "meta_sha256": "b3b73f4c75401e397b49f8d905627afce182a08f7d9169de1192525a7331e662",
       "source": {
@@ -3528,7 +3263,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -3545,19 +3279,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_block_lake.asset",
-          "sha256": "86f677bb83086c3ebb0799dfdc051f44ed2bc6b737b3c8abd6bfc77f0878dbf7",
-          "meta_sha256": "b3b73f4c75401e397b49f8d905627afce182a08f7d9169de1192525a7331e662"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_block_rotten.asset",
-      "previous_sha256": "2d701f8ece9adabdb1759fa426e71e881f6508b8727542ca61608ffa539c61a3",
       "sha256": "2d701f8ece9adabdb1759fa426e71e881f6508b8727542ca61608ffa539c61a3",
       "meta_sha256": "e12602a629eb29ff58395e9a233038ba8b1aae568d095dabbce0dc3587d5d2e1",
       "source": {
@@ -3639,7 +3364,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -3656,19 +3380,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_block_rotten.asset",
-          "sha256": "2d701f8ece9adabdb1759fa426e71e881f6508b8727542ca61608ffa539c61a3",
-          "meta_sha256": "e12602a629eb29ff58395e9a233038ba8b1aae568d095dabbce0dc3587d5d2e1"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_block_snow.asset",
-      "previous_sha256": "8b7896c64a76366d3a4a6d6f3b9934d5d40fef0f4205d13b4508de44d8840c90",
       "sha256": "8b7896c64a76366d3a4a6d6f3b9934d5d40fef0f4205d13b4508de44d8840c90",
       "meta_sha256": "817b9065a8db6642e02a53194179e6a667776699862c9a7d47723a177dbe6be0",
       "source": {
@@ -3750,7 +3465,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -3767,19 +3481,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_block_snow.asset",
-          "sha256": "8b7896c64a76366d3a4a6d6f3b9934d5d40fef0f4205d13b4508de44d8840c90",
-          "meta_sha256": "817b9065a8db6642e02a53194179e6a667776699862c9a7d47723a177dbe6be0"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_none.asset",
-      "previous_sha256": "dfd4836907b7a840f4c857c5aa7dc4ca711ab3b146d5567a43610337bf42f611",
       "sha256": "dfd4836907b7a840f4c857c5aa7dc4ca711ab3b146d5567a43610337bf42f611",
       "meta_sha256": "be077af21edc79ed079a192a060924b04dba37704ad5c300e8eb24c2176bd90e",
       "source": {
@@ -3860,7 +3565,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -3877,19 +3581,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_none.asset",
-          "sha256": "dfd4836907b7a840f4c857c5aa7dc4ca711ab3b146d5567a43610337bf42f611",
-          "meta_sha256": "be077af21edc79ed079a192a060924b04dba37704ad5c300e8eb24c2176bd90e"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_none_bamboo.asset",
-      "previous_sha256": "1aa8eabe6989260de4eca069eb13cfedd405a3dc774019d2488e5252737a5834",
       "sha256": "1aa8eabe6989260de4eca069eb13cfedd405a3dc774019d2488e5252737a5834",
       "meta_sha256": "c29be3705d27f64b59f40519f63edebc70cdd7732d2cba7050e5f999957585ff",
       "source": {
@@ -3968,7 +3663,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -3985,19 +3679,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_none_bamboo.asset",
-          "sha256": "1aa8eabe6989260de4eca069eb13cfedd405a3dc774019d2488e5252737a5834",
-          "meta_sha256": "c29be3705d27f64b59f40519f63edebc70cdd7732d2cba7050e5f999957585ff"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_none_bronze.asset",
-      "previous_sha256": "d1500f9fe03f401d434cac690e0b7212af61764886cd35429e758013b6f26861",
       "sha256": "d1500f9fe03f401d434cac690e0b7212af61764886cd35429e758013b6f26861",
       "meta_sha256": "bd5fa575d6210ad5d8175940378b4044088bcc43edb17b8b9e3867f102d26db2",
       "source": {
@@ -4076,7 +3761,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -4093,19 +3777,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_none_bronze.asset",
-          "sha256": "d1500f9fe03f401d434cac690e0b7212af61764886cd35429e758013b6f26861",
-          "meta_sha256": "bd5fa575d6210ad5d8175940378b4044088bcc43edb17b8b9e3867f102d26db2"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_none_lake.asset",
-      "previous_sha256": "1db5309317fa1226c6dbbcf2be4fd4aac5090f11fa5987d21a53df43e396604c",
       "sha256": "1db5309317fa1226c6dbbcf2be4fd4aac5090f11fa5987d21a53df43e396604c",
       "meta_sha256": "abbbea36474ce1b3ac9ea5f4acc82a8dce53768c253f00381d3aa2379243a89e",
       "source": {
@@ -4184,7 +3859,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -4201,19 +3875,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_none_lake.asset",
-          "sha256": "1db5309317fa1226c6dbbcf2be4fd4aac5090f11fa5987d21a53df43e396604c",
-          "meta_sha256": "abbbea36474ce1b3ac9ea5f4acc82a8dce53768c253f00381d3aa2379243a89e"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_none_rotten.asset",
-      "previous_sha256": "f6e23ca86837d1685a122c363c0ed2617c47abecc4441c99d1b045f6b56cb532",
       "sha256": "f6e23ca86837d1685a122c363c0ed2617c47abecc4441c99d1b045f6b56cb532",
       "meta_sha256": "6b8a89609581ba4e98761bfbe21ae6d10217d06ba7a5db4d65af8ed32ca2a50e",
       "source": {
@@ -4292,7 +3957,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -4309,19 +3973,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_none_rotten.asset",
-          "sha256": "f6e23ca86837d1685a122c363c0ed2617c47abecc4441c99d1b045f6b56cb532",
-          "meta_sha256": "6b8a89609581ba4e98761bfbe21ae6d10217d06ba7a5db4d65af8ed32ca2a50e"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_none_snow.asset",
-      "previous_sha256": "98d85800729b8475c7fbfd8ff5b2945acf14403f737c5e779817ec20641ee43f",
       "sha256": "98d85800729b8475c7fbfd8ff5b2945acf14403f737c5e779817ec20641ee43f",
       "meta_sha256": "4b2faa3705d34566e7c7c0c41c02bf595feceee2476871f6d81272e005325584",
       "source": {
@@ -4400,7 +4055,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -4417,19 +4071,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_14_none_snow.asset",
-          "sha256": "98d85800729b8475c7fbfd8ff5b2945acf14403f737c5e779817ec20641ee43f",
-          "meta_sha256": "4b2faa3705d34566e7c7c0c41c02bf595feceee2476871f6d81272e005325584"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_17_block.asset",
-      "previous_sha256": "543c60b11577986bbc972d895d297981523c5aa120f5744926478ce7e757baa1",
       "sha256": "543c60b11577986bbc972d895d297981523c5aa120f5744926478ce7e757baa1",
       "meta_sha256": "22ffec438cd060aaeec87c39c3376a5e72268f623f105498396ed0961bf46cde",
       "source": {
@@ -4511,7 +4156,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -4528,19 +4172,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_17_block.asset",
-          "sha256": "543c60b11577986bbc972d895d297981523c5aa120f5744926478ce7e757baa1",
-          "meta_sha256": "22ffec438cd060aaeec87c39c3376a5e72268f623f105498396ed0961bf46cde"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_17_block_dirt.asset",
-      "previous_sha256": "88c0bbdb9c1a62f4444fbff502795edd11fc1b139942d5cac421e5294ef0df71",
       "sha256": "88c0bbdb9c1a62f4444fbff502795edd11fc1b139942d5cac421e5294ef0df71",
       "meta_sha256": "1628a9696bf1abe5f80154fd215bab91b9d46dbb6b9665c6015a7af4c8f105d9",
       "source": {
@@ -4622,7 +4257,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -4639,19 +4273,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_17_block_dirt.asset",
-          "sha256": "88c0bbdb9c1a62f4444fbff502795edd11fc1b139942d5cac421e5294ef0df71",
-          "meta_sha256": "1628a9696bf1abe5f80154fd215bab91b9d46dbb6b9665c6015a7af4c8f105d9"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_17_block_ruins.asset",
-      "previous_sha256": "3c4d06c3492d59926aef8f71a2b4c0d5b46058d65028560a9f6375b20b4be2c9",
       "sha256": "3c4d06c3492d59926aef8f71a2b4c0d5b46058d65028560a9f6375b20b4be2c9",
       "meta_sha256": "fb214fc954657f332a55d95097d6d0910a81f0e1083878fb9d084ac43a38dc13",
       "source": {
@@ -4733,7 +4358,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -4750,19 +4374,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_17_block_ruins.asset",
-          "sha256": "3c4d06c3492d59926aef8f71a2b4c0d5b46058d65028560a9f6375b20b4be2c9",
-          "meta_sha256": "fb214fc954657f332a55d95097d6d0910a81f0e1083878fb9d084ac43a38dc13"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_17_none.asset",
-      "previous_sha256": "79dffc833dc0d2e56bcbb7de3b4c2ac99eabc152408fc5e9d75cdae4ddb85eca",
       "sha256": "79dffc833dc0d2e56bcbb7de3b4c2ac99eabc152408fc5e9d75cdae4ddb85eca",
       "meta_sha256": "42776c2e7dd8e6acb5c2a7b8cfbf201dcf9d6d5a056e831fc51c8b12a8c01cd1",
       "source": {
@@ -4841,7 +4456,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -4858,19 +4472,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_17_none.asset",
-          "sha256": "79dffc833dc0d2e56bcbb7de3b4c2ac99eabc152408fc5e9d75cdae4ddb85eca",
-          "meta_sha256": "42776c2e7dd8e6acb5c2a7b8cfbf201dcf9d6d5a056e831fc51c8b12a8c01cd1"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_17_none_dirt.asset",
-      "previous_sha256": "4dc708ce3309374b70356f94ec68339a0465fa3bfd8d950b57b0381cf29b53a8",
       "sha256": "4dc708ce3309374b70356f94ec68339a0465fa3bfd8d950b57b0381cf29b53a8",
       "meta_sha256": "db38476c3ae51d355c402c9d25e700033ce90ab62ce14c3f097bfa5aba947e9c",
       "source": {
@@ -4949,7 +4554,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -4966,19 +4570,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_17_none_dirt.asset",
-          "sha256": "4dc708ce3309374b70356f94ec68339a0465fa3bfd8d950b57b0381cf29b53a8",
-          "meta_sha256": "db38476c3ae51d355c402c9d25e700033ce90ab62ce14c3f097bfa5aba947e9c"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_17_none_ruins.asset",
-      "previous_sha256": "55de938eeb9ebbfa61c5b717df82e8514df9cbc6b555e9605227c9d64b84ae99",
       "sha256": "55de938eeb9ebbfa61c5b717df82e8514df9cbc6b555e9605227c9d64b84ae99",
       "meta_sha256": "81d913b03aa422ed017abf547a6e6fc7bc7ee5c944dc4b1452401de8f6252055",
       "source": {
@@ -5057,7 +4652,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -5074,19 +4668,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_17_none_ruins.asset",
-          "sha256": "55de938eeb9ebbfa61c5b717df82e8514df9cbc6b555e9605227c9d64b84ae99",
-          "meta_sha256": "81d913b03aa422ed017abf547a6e6fc7bc7ee5c944dc4b1452401de8f6252055"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_block_beach.asset",
-      "previous_sha256": "8e6fa4d5b8685d18c24e7354a7319d8877425a13e8795256b2ca80baaa815259",
       "sha256": "8e6fa4d5b8685d18c24e7354a7319d8877425a13e8795256b2ca80baaa815259",
       "meta_sha256": "85e128515675f6b3abcd7d32ecd8982ac7a966fcda6dad3228599e24e4e5cfc1",
       "source": {
@@ -5168,7 +4753,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -5185,19 +4769,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_block_beach.asset",
-          "sha256": "8e6fa4d5b8685d18c24e7354a7319d8877425a13e8795256b2ca80baaa815259",
-          "meta_sha256": "85e128515675f6b3abcd7d32ecd8982ac7a966fcda6dad3228599e24e4e5cfc1"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_block_factory.asset",
-      "previous_sha256": "60183567d3d45e806471d66e3851aab8a66b15a0365c615e5136ab4153b05723",
       "sha256": "60183567d3d45e806471d66e3851aab8a66b15a0365c615e5136ab4153b05723",
       "meta_sha256": "8b979e5744be05d778b9165d3be53594c69f6498cf78c9f06a3b693a680f7dde",
       "source": {
@@ -5279,7 +4854,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -5296,19 +4870,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_block_factory.asset",
-          "sha256": "60183567d3d45e806471d66e3851aab8a66b15a0365c615e5136ab4153b05723",
-          "meta_sha256": "8b979e5744be05d778b9165d3be53594c69f6498cf78c9f06a3b693a680f7dde"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_block_field.asset",
-      "previous_sha256": "0d5ef0606d920e6cec7d247ef2823f6f2748c5580af82877063435ba27e0b5e6",
       "sha256": "0d5ef0606d920e6cec7d247ef2823f6f2748c5580af82877063435ba27e0b5e6",
       "meta_sha256": "165011b9c23b360ca543b036327aeadd528c81e84364c082f4bde1459568c195",
       "source": {
@@ -5390,7 +4955,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -5407,19 +4971,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_block_field.asset",
-          "sha256": "0d5ef0606d920e6cec7d247ef2823f6f2748c5580af82877063435ba27e0b5e6",
-          "meta_sha256": "165011b9c23b360ca543b036327aeadd528c81e84364c082f4bde1459568c195"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_block_sky.asset",
-      "previous_sha256": "86f22138e0a4550ffd0c8fb562376be456434dddce41975318c7b2b267e641ea",
       "sha256": "86f22138e0a4550ffd0c8fb562376be456434dddce41975318c7b2b267e641ea",
       "meta_sha256": "2087365131b2ecafe6c8570021ccc7687e6be37abdd32eb3581bc79b57c9fe0b",
       "source": {
@@ -5501,7 +5056,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -5518,19 +5072,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_block_sky.asset",
-          "sha256": "86f22138e0a4550ffd0c8fb562376be456434dddce41975318c7b2b267e641ea",
-          "meta_sha256": "2087365131b2ecafe6c8570021ccc7687e6be37abdd32eb3581bc79b57c9fe0b"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_block_underground.asset",
-      "previous_sha256": "3284ee345f1919c3819b7f5e6e34d4ffade2482fe1774e8c4ad079e2d66537cd",
       "sha256": "3284ee345f1919c3819b7f5e6e34d4ffade2482fe1774e8c4ad079e2d66537cd",
       "meta_sha256": "30a1c784564ffc4e2d38d92f718ada57095a331adec9485a2b005cf4c6e698b6",
       "source": {
@@ -5612,7 +5157,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -5629,19 +5173,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_block_underground.asset",
-          "sha256": "3284ee345f1919c3819b7f5e6e34d4ffade2482fe1774e8c4ad079e2d66537cd",
-          "meta_sha256": "30a1c784564ffc4e2d38d92f718ada57095a331adec9485a2b005cf4c6e698b6"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_none_beach.asset",
-      "previous_sha256": "20ef2f5260428e171c56dd5485e88a75773c4c525a927845ab20329edbd389da",
       "sha256": "20ef2f5260428e171c56dd5485e88a75773c4c525a927845ab20329edbd389da",
       "meta_sha256": "ec81af03631e93e70369d7909c38b57b5f99a2d942850a19cc787d7912096546",
       "source": {
@@ -5720,7 +5255,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -5737,19 +5271,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_none_beach.asset",
-          "sha256": "20ef2f5260428e171c56dd5485e88a75773c4c525a927845ab20329edbd389da",
-          "meta_sha256": "ec81af03631e93e70369d7909c38b57b5f99a2d942850a19cc787d7912096546"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_none_factory.asset",
-      "previous_sha256": "5b25cc12c974f6e3572e8d1085e69132a40cc8216bc4bc7d5492a53027af458f",
       "sha256": "5b25cc12c974f6e3572e8d1085e69132a40cc8216bc4bc7d5492a53027af458f",
       "meta_sha256": "79a5ddf4e10c29d6ea5226b71ca9e2ebf8c89bf2a2b836ea05ca851a7645307e",
       "source": {
@@ -5828,7 +5353,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -5845,19 +5369,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_none_factory.asset",
-          "sha256": "5b25cc12c974f6e3572e8d1085e69132a40cc8216bc4bc7d5492a53027af458f",
-          "meta_sha256": "79a5ddf4e10c29d6ea5226b71ca9e2ebf8c89bf2a2b836ea05ca851a7645307e"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_none_field.asset",
-      "previous_sha256": "ececacee1149ebf86b57cb21b5c299a6961c1b193c6800507642e327fdbce9c9",
       "sha256": "ececacee1149ebf86b57cb21b5c299a6961c1b193c6800507642e327fdbce9c9",
       "meta_sha256": "a5705971dcd97a8eaea7355f827e47430b0e142d6f9413cb85c7d15152c5b872",
       "source": {
@@ -5936,7 +5451,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -5953,19 +5467,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_none_field.asset",
-          "sha256": "ececacee1149ebf86b57cb21b5c299a6961c1b193c6800507642e327fdbce9c9",
-          "meta_sha256": "a5705971dcd97a8eaea7355f827e47430b0e142d6f9413cb85c7d15152c5b872"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_none_sky.asset",
-      "previous_sha256": "323c3ec0f8a3b129d30106d6fc21abd3cd86b76d959ff42fc64f6c9619dbde38",
       "sha256": "323c3ec0f8a3b129d30106d6fc21abd3cd86b76d959ff42fc64f6c9619dbde38",
       "meta_sha256": "247ad37b3e951936c7a10afacb9de838c69c607cbac92ba3cbee7211943f0a6b",
       "source": {
@@ -6044,7 +5549,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -6061,19 +5565,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_none_sky.asset",
-          "sha256": "323c3ec0f8a3b129d30106d6fc21abd3cd86b76d959ff42fc64f6c9619dbde38",
-          "meta_sha256": "247ad37b3e951936c7a10afacb9de838c69c607cbac92ba3cbee7211943f0a6b"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_none_underground.asset",
-      "previous_sha256": "8f29ef872a708e8a4082cc4a5b4cec2c94a1b2d2f34db40eb14fac631d10ec1c",
       "sha256": "8f29ef872a708e8a4082cc4a5b4cec2c94a1b2d2f34db40eb14fac631d10ec1c",
       "meta_sha256": "6dcc925bec3dcf16f56b144c288fd88bfb5aec1a7bce1d8a8eeb9bc9042f6bf2",
       "source": {
@@ -6152,7 +5647,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -6169,19 +5663,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_19_none_underground.asset",
-          "sha256": "8f29ef872a708e8a4082cc4a5b4cec2c94a1b2d2f34db40eb14fac631d10ec1c",
-          "meta_sha256": "6dcc925bec3dcf16f56b144c288fd88bfb5aec1a7bce1d8a8eeb9bc9042f6bf2"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_21_block_fire.asset",
-      "previous_sha256": "c859078053de2d26d38c0843f331c165881d323c15ef4744fc72709557dbde91",
       "sha256": "c859078053de2d26d38c0843f331c165881d323c15ef4744fc72709557dbde91",
       "meta_sha256": "6e2d41d1fbd46d094a9701aadbed4873dce027b7fb4deaf0b4017ecb69347271",
       "source": {
@@ -6267,7 +5752,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -6284,19 +5768,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_21_block_fire.asset",
-          "sha256": "c859078053de2d26d38c0843f331c165881d323c15ef4744fc72709557dbde91",
-          "meta_sha256": "6e2d41d1fbd46d094a9701aadbed4873dce027b7fb4deaf0b4017ecb69347271"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_21_block_fireruins.asset",
-      "previous_sha256": "4eb222c3d6b702568d505a7c436094629bf5a91523c1b32c3bc7b7adff4c73ca",
       "sha256": "4eb222c3d6b702568d505a7c436094629bf5a91523c1b32c3bc7b7adff4c73ca",
       "meta_sha256": "59d40e2e9dba2c610381c03f32f1d0aaa3c6c98795447dd1a88e19086c980e7a",
       "source": {
@@ -6378,7 +5853,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -6395,19 +5869,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_21_block_fireruins.asset",
-          "sha256": "4eb222c3d6b702568d505a7c436094629bf5a91523c1b32c3bc7b7adff4c73ca",
-          "meta_sha256": "59d40e2e9dba2c610381c03f32f1d0aaa3c6c98795447dd1a88e19086c980e7a"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_21_block_ice.asset",
-      "previous_sha256": "8ff0cbd0961cc7fdb1323b6c5f75e06e0de0087c87691a7157a873990a761859",
       "sha256": "8ff0cbd0961cc7fdb1323b6c5f75e06e0de0087c87691a7157a873990a761859",
       "meta_sha256": "1b0254f91e6cfbebf3cb26c1089cfadba9322dfee890a87c95d46a1a3a9495dd",
       "source": {
@@ -6489,7 +5954,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -6506,19 +5970,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_21_block_ice.asset",
-          "sha256": "8ff0cbd0961cc7fdb1323b6c5f75e06e0de0087c87691a7157a873990a761859",
-          "meta_sha256": "1b0254f91e6cfbebf3cb26c1089cfadba9322dfee890a87c95d46a1a3a9495dd"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_21_none_fire.asset",
-      "previous_sha256": "177112faf4c7a67072295cf4b420ba9f572da23bfaeefddbec8875769aee29ea",
       "sha256": "177112faf4c7a67072295cf4b420ba9f572da23bfaeefddbec8875769aee29ea",
       "meta_sha256": "bbc4ea2bef934896a7731ceb948e335e6f3d2359ba691d75c1e1d68e5a652101",
       "source": {
@@ -6598,7 +6053,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -6615,19 +6069,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_21_none_fire.asset",
-          "sha256": "177112faf4c7a67072295cf4b420ba9f572da23bfaeefddbec8875769aee29ea",
-          "meta_sha256": "bbc4ea2bef934896a7731ceb948e335e6f3d2359ba691d75c1e1d68e5a652101"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_21_none_fireruins.asset",
-      "previous_sha256": "6669f81ff5b661a9a9e1f458f6dd2f0bfa01326b7b9a2a2dbbeae38ea73471f0",
       "sha256": "6669f81ff5b661a9a9e1f458f6dd2f0bfa01326b7b9a2a2dbbeae38ea73471f0",
       "meta_sha256": "8ad1e7eb03107c1c58ebe085ccff7f78ade98a208eb54d40a022250698dcbf7a",
       "source": {
@@ -6706,7 +6151,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -6723,19 +6167,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_21_none_fireruins.asset",
-          "sha256": "6669f81ff5b661a9a9e1f458f6dd2f0bfa01326b7b9a2a2dbbeae38ea73471f0",
-          "meta_sha256": "8ad1e7eb03107c1c58ebe085ccff7f78ade98a208eb54d40a022250698dcbf7a"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_21_none_ice.asset",
-      "previous_sha256": "b088f9305daf94d1a100da5ce621f185e59892d652eb80fb55e4ae2a254e7003",
       "sha256": "b088f9305daf94d1a100da5ce621f185e59892d652eb80fb55e4ae2a254e7003",
       "meta_sha256": "0b5c6ae436f407c7470bbdcb04b1ac07e98becdf717b60ca3228a66da5b89322",
       "source": {
@@ -6814,7 +6249,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -6831,19 +6265,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_21_none_ice.asset",
-          "sha256": "b088f9305daf94d1a100da5ce621f185e59892d652eb80fb55e4ae2a254e7003",
-          "meta_sha256": "0b5c6ae436f407c7470bbdcb04b1ac07e98becdf717b60ca3228a66da5b89322"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_21_water_fire.asset",
-      "previous_sha256": "311ad5b9f39ba437cdc93d649a5cc4bbe5bac1c029c31ec75c4b57038c038245",
       "sha256": "311ad5b9f39ba437cdc93d649a5cc4bbe5bac1c029c31ec75c4b57038c038245",
       "meta_sha256": "26bb72dc2ff86e634bd5209f908976b3d1c9995eba58b7e6be4a998e6a1f9702",
       "source": {
@@ -6922,7 +6347,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -6939,19 +6363,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_21_water_fire.asset",
-          "sha256": "311ad5b9f39ba437cdc93d649a5cc4bbe5bac1c029c31ec75c4b57038c038245",
-          "meta_sha256": "26bb72dc2ff86e634bd5209f908976b3d1c9995eba58b7e6be4a998e6a1f9702"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_block_blue.asset",
-      "previous_sha256": "bc5e269de9349f7286b035df0b96aa64d61c329937b128bec955b566f0f6a9f7",
       "sha256": "bc5e269de9349f7286b035df0b96aa64d61c329937b128bec955b566f0f6a9f7",
       "meta_sha256": "eb6d96f218c9ccd3078adb92098dd637c1704a0f511797bdb02a54ec36238a32",
       "source": {
@@ -7033,7 +6448,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -7050,19 +6464,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_block_blue.asset",
-          "sha256": "bc5e269de9349f7286b035df0b96aa64d61c329937b128bec955b566f0f6a9f7",
-          "meta_sha256": "eb6d96f218c9ccd3078adb92098dd637c1704a0f511797bdb02a54ec36238a32"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_block_dark.asset",
-      "previous_sha256": "35e6baaf34cef9948e30e58f4edcf157f0c1fd4f2018e93c9754ae655746b34b",
       "sha256": "35e6baaf34cef9948e30e58f4edcf157f0c1fd4f2018e93c9754ae655746b34b",
       "meta_sha256": "b849938662127f4e060902e3e23f635f9a410e5b6a9a47c0bb3f8958b9ee1142",
       "source": {
@@ -7144,7 +6549,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -7161,19 +6565,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_block_dark.asset",
-          "sha256": "35e6baaf34cef9948e30e58f4edcf157f0c1fd4f2018e93c9754ae655746b34b",
-          "meta_sha256": "b849938662127f4e060902e3e23f635f9a410e5b6a9a47c0bb3f8958b9ee1142"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_block_green.asset",
-      "previous_sha256": "823e878ea5605d1e9634150651fb8ed9a6c75ffa380581fab8a7841f7b2d0da0",
       "sha256": "823e878ea5605d1e9634150651fb8ed9a6c75ffa380581fab8a7841f7b2d0da0",
       "meta_sha256": "dd8677d19add77866aa781e69cdb55c0123439a5f78a80a5fe4d32dbd4fcd3a7",
       "source": {
@@ -7259,7 +6654,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -7276,19 +6670,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_block_green.asset",
-          "sha256": "823e878ea5605d1e9634150651fb8ed9a6c75ffa380581fab8a7841f7b2d0da0",
-          "meta_sha256": "dd8677d19add77866aa781e69cdb55c0123439a5f78a80a5fe4d32dbd4fcd3a7"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_block_red.asset",
-      "previous_sha256": "2bcefe60a15adef337c5b9c9cad834328f6619564664b546c24bc3d82ce80dde",
       "sha256": "2bcefe60a15adef337c5b9c9cad834328f6619564664b546c24bc3d82ce80dde",
       "meta_sha256": "974665742a075cd8269174193afe30f346965cc0db5dcdd86209bef29ed39b8a",
       "source": {
@@ -7370,7 +6755,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -7387,19 +6771,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_block_red.asset",
-          "sha256": "2bcefe60a15adef337c5b9c9cad834328f6619564664b546c24bc3d82ce80dde",
-          "meta_sha256": "974665742a075cd8269174193afe30f346965cc0db5dcdd86209bef29ed39b8a"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_block_yellow.asset",
-      "previous_sha256": "7531da26281c41f74c46ee2ad704526a20c9478e6d474f251aa002b6b737ac53",
       "sha256": "7531da26281c41f74c46ee2ad704526a20c9478e6d474f251aa002b6b737ac53",
       "meta_sha256": "c6e58dd2c6a7da70a369300563207a619b757a0fc5d1c40c3972ef964aadeb18",
       "source": {
@@ -7481,7 +6856,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -7498,19 +6872,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_block_yellow.asset",
-          "sha256": "7531da26281c41f74c46ee2ad704526a20c9478e6d474f251aa002b6b737ac53",
-          "meta_sha256": "c6e58dd2c6a7da70a369300563207a619b757a0fc5d1c40c3972ef964aadeb18"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_none_blue.asset",
-      "previous_sha256": "b6d911ee68625f8dcc4e0ec063577e368b06b073d25839b8e92c8eb2dea78087",
       "sha256": "b6d911ee68625f8dcc4e0ec063577e368b06b073d25839b8e92c8eb2dea78087",
       "meta_sha256": "e8845e1f73005c183cd0392b8d9ca5e7cfa9936580aa969adf3f26e1dc018f86",
       "source": {
@@ -7589,7 +6954,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -7606,19 +6970,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_none_blue.asset",
-          "sha256": "b6d911ee68625f8dcc4e0ec063577e368b06b073d25839b8e92c8eb2dea78087",
-          "meta_sha256": "e8845e1f73005c183cd0392b8d9ca5e7cfa9936580aa969adf3f26e1dc018f86"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_none_dark.asset",
-      "previous_sha256": "4427dc469b23344e4050fe64c606ccdb83f6f1b33638bd3a3691693aa8263c83",
       "sha256": "4427dc469b23344e4050fe64c606ccdb83f6f1b33638bd3a3691693aa8263c83",
       "meta_sha256": "7d4e26fab436baaf8d2f83c12d3d54143d4ceff4f37dbfbadcf5646c95f0f367",
       "source": {
@@ -7697,7 +7052,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -7714,19 +7068,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_none_dark.asset",
-          "sha256": "4427dc469b23344e4050fe64c606ccdb83f6f1b33638bd3a3691693aa8263c83",
-          "meta_sha256": "7d4e26fab436baaf8d2f83c12d3d54143d4ceff4f37dbfbadcf5646c95f0f367"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_none_green.asset",
-      "previous_sha256": "7c1bcc47deec55cd8c5d9f3b20ccb1258137b16487d3420f4053c14c8c634bd7",
       "sha256": "7c1bcc47deec55cd8c5d9f3b20ccb1258137b16487d3420f4053c14c8c634bd7",
       "meta_sha256": "727ee4b0a84107cc4fd724d33cbac6be5f85da2b564f025f1de313a02807a16c",
       "source": {
@@ -7806,7 +7151,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -7823,19 +7167,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_none_green.asset",
-          "sha256": "7c1bcc47deec55cd8c5d9f3b20ccb1258137b16487d3420f4053c14c8c634bd7",
-          "meta_sha256": "727ee4b0a84107cc4fd724d33cbac6be5f85da2b564f025f1de313a02807a16c"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_none_red.asset",
-      "previous_sha256": "dd5bd9c17cba72564c6d1e9800580eaa44efbdf5c120b5eed32790122750479d",
       "sha256": "dd5bd9c17cba72564c6d1e9800580eaa44efbdf5c120b5eed32790122750479d",
       "meta_sha256": "bf50c1ec1f765982434110ec99438419388fee20397fe1d248b9f3ac6feac6cb",
       "source": {
@@ -7914,7 +7249,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -7931,19 +7265,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_none_red.asset",
-          "sha256": "dd5bd9c17cba72564c6d1e9800580eaa44efbdf5c120b5eed32790122750479d",
-          "meta_sha256": "bf50c1ec1f765982434110ec99438419388fee20397fe1d248b9f3ac6feac6cb"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_none_yellow.asset",
-      "previous_sha256": "26042e81b9eaafdee44a011b20b2c1baa2477098797c3fc85477cea346a20545",
       "sha256": "26042e81b9eaafdee44a011b20b2c1baa2477098797c3fc85477cea346a20545",
       "meta_sha256": "ab2a01a2015fd3cab2df300e317153ef70e2c39d93270763626d18f063536a88",
       "source": {
@@ -8022,7 +7347,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -8039,19 +7363,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_23_none_yellow.asset",
-          "sha256": "26042e81b9eaafdee44a011b20b2c1baa2477098797c3fc85477cea346a20545",
-          "meta_sha256": "ab2a01a2015fd3cab2df300e317153ef70e2c39d93270763626d18f063536a88"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_default_deepwater.asset",
-      "previous_sha256": "ada905c9716c9f423458e968b9404e9b5e5f28939fd35ab2fcfeedf1e5106df6",
       "sha256": "ada905c9716c9f423458e968b9404e9b5e5f28939fd35ab2fcfeedf1e5106df6",
       "meta_sha256": "1b1e5feb980b6df49b6aeaf2cec036a80a755115961e4674e798ca5cd36f6693",
       "source": {
@@ -8161,7 +7476,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -8178,19 +7492,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_default_deepwater.asset",
-          "sha256": "ada905c9716c9f423458e968b9404e9b5e5f28939fd35ab2fcfeedf1e5106df6",
-          "meta_sha256": "1b1e5feb980b6df49b6aeaf2cec036a80a755115961e4674e798ca5cd36f6693"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_default_hyaline.asset",
-      "previous_sha256": "8c52455af279ba1424aaa6440146de5e2c0a31f1d9785de5bccdfe203d881a4d",
       "sha256": "8c52455af279ba1424aaa6440146de5e2c0a31f1d9785de5bccdfe203d881a4d",
       "meta_sha256": "95bcda644fab4eae6d34fe6848bbe3c462b01924de81471d9e0953c9cae44c58",
       "source": {
@@ -8300,7 +7605,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -8317,19 +7621,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_default_hyaline.asset",
-          "sha256": "8c52455af279ba1424aaa6440146de5e2c0a31f1d9785de5bccdfe203d881a4d",
-          "meta_sha256": "95bcda644fab4eae6d34fe6848bbe3c462b01924de81471d9e0953c9cae44c58"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_default_shallow.asset",
-      "previous_sha256": "06db9a17021258f2b5f216ce343424de8673a65a370b32c98610eab772819c8b",
       "sha256": "06db9a17021258f2b5f216ce343424de8673a65a370b32c98610eab772819c8b",
       "meta_sha256": "a2775a57e62bfde44c9627c9f9c2b8d1f07b8fd2f0ffd9b680ec282e881ce515",
       "source": {
@@ -8437,7 +7732,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -8454,19 +7748,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Image/MapWorld/MiniMapTile/ground_type_default_shallow.asset",
-          "sha256": "06db9a17021258f2b5f216ce343424de8673a65a370b32c98610eab772819c8b",
-          "meta_sha256": "a2775a57e62bfde44c9627c9f9c2b8d1f07b8fd2f0ffd9b680ec282e881ce515"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_block.asset",
-      "previous_sha256": "bc9724ec1f7a20878b542f533226c8c68717f061a025134bc2f03cb59c3a761a",
       "sha256": "bc9724ec1f7a20878b542f533226c8c68717f061a025134bc2f03cb59c3a761a",
       "meta_sha256": "0ea158bf7c90d5444fd0f4ddbe5a67f1bb0a11623c85df7d194faf801645b80d",
       "source": {
@@ -8551,7 +7836,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -8568,19 +7852,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-regions-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_block.asset",
-          "sha256": "bc9724ec1f7a20878b542f533226c8c68717f061a025134bc2f03cb59c3a761a",
-          "meta_sha256": "0ea158bf7c90d5444fd0f4ddbe5a67f1bb0a11623c85df7d194faf801645b80d"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_block_hell.asset",
-      "previous_sha256": "74c3858a2cc26d8c27a12c7b0ba201b92ce41391f0a6a169a2b0ae7143aa8a2f",
       "sha256": "74c3858a2cc26d8c27a12c7b0ba201b92ce41391f0a6a169a2b0ae7143aa8a2f",
       "meta_sha256": "8799693a1378e0bae7ffb45a75b8659982effb9dbdf535bdfdd356c001f13f71",
       "source": {
@@ -8662,7 +7937,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -8679,19 +7953,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-regions-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_block_hell.asset",
-          "sha256": "74c3858a2cc26d8c27a12c7b0ba201b92ce41391f0a6a169a2b0ae7143aa8a2f",
-          "meta_sha256": "8799693a1378e0bae7ffb45a75b8659982effb9dbdf535bdfdd356c001f13f71"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_block_yaoqi.asset",
-      "previous_sha256": "2bd99034f59ce143a89f6a26764e44db82912f403c51352367e53b73c7a1683a",
       "sha256": "2bd99034f59ce143a89f6a26764e44db82912f403c51352367e53b73c7a1683a",
       "meta_sha256": "b4bfd0ca1592e909c3c9e0d7cff10ea45ffeccf412c1bd2dc9425f64c35e72bb",
       "source": {
@@ -8776,7 +8041,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -8793,19 +8057,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-regions-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_block_yaoqi.asset",
-          "sha256": "2bd99034f59ce143a89f6a26764e44db82912f403c51352367e53b73c7a1683a",
-          "meta_sha256": "b4bfd0ca1592e909c3c9e0d7cff10ea45ffeccf412c1bd2dc9425f64c35e72bb"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_none.asset",
-      "previous_sha256": "d1abb828e691624982e3e54322fa0f6a0c79430b8943b35840acc715dec74e85",
       "sha256": "d1abb828e691624982e3e54322fa0f6a0c79430b8943b35840acc715dec74e85",
       "meta_sha256": "3ab0e406f591042abd2da9433742e9d0a46ebab867f3ea57f24997eb3c168c26",
       "source": {
@@ -8885,7 +8140,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -8902,19 +8156,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-regions-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_none.asset",
-          "sha256": "d1abb828e691624982e3e54322fa0f6a0c79430b8943b35840acc715dec74e85",
-          "meta_sha256": "3ab0e406f591042abd2da9433742e9d0a46ebab867f3ea57f24997eb3c168c26"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_none_hell.asset",
-      "previous_sha256": "5968bfec6d8f7bab928bb433f4c3cc27a04d6991cba6b08ab19857b2082795a6",
       "sha256": "5968bfec6d8f7bab928bb433f4c3cc27a04d6991cba6b08ab19857b2082795a6",
       "meta_sha256": "9c1a7741859e67e424ce38a184ee5f564afd905390b71e19300d3a662efdb8aa",
       "source": {
@@ -8993,7 +8238,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -9010,19 +8254,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-regions-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_none_hell.asset",
-          "sha256": "5968bfec6d8f7bab928bb433f4c3cc27a04d6991cba6b08ab19857b2082795a6",
-          "meta_sha256": "9c1a7741859e67e424ce38a184ee5f564afd905390b71e19300d3a662efdb8aa"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_none_yaoqi.asset",
-      "previous_sha256": "6297feac08e7d59d9e68bb8dbeae911e1b37eb27229b631f7dae382d52183d08",
       "sha256": "6297feac08e7d59d9e68bb8dbeae911e1b37eb27229b631f7dae382d52183d08",
       "meta_sha256": "2c8ac27979ba531d7bc67e4a8871898fc3db2acaf75485af109ce760fa3bc5ff",
       "source": {
@@ -9102,7 +8337,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -9119,19 +8353,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-regions-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_none_yaoqi.asset",
-          "sha256": "6297feac08e7d59d9e68bb8dbeae911e1b37eb27229b631f7dae382d52183d08",
-          "meta_sha256": "2c8ac27979ba531d7bc67e4a8871898fc3db2acaf75485af109ce760fa3bc5ff"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_shallow.asset",
-      "previous_sha256": "3201af1045d7172fa46a578dabd5968761ebad86f7a4ead882d151b725e9fc49",
       "sha256": "3201af1045d7172fa46a578dabd5968761ebad86f7a4ead882d151b725e9fc49",
       "meta_sha256": "c081264949a49d57fa51185db5047ba29f1d47c45cd156d1f14bf67ed3dfa624",
       "source": {
@@ -9211,7 +8436,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -9228,19 +8452,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-regions-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_shallow.asset",
-          "sha256": "3201af1045d7172fa46a578dabd5968761ebad86f7a4ead882d151b725e9fc49",
-          "meta_sha256": "c081264949a49d57fa51185db5047ba29f1d47c45cd156d1f14bf67ed3dfa624"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_shallow_hell.asset",
-      "previous_sha256": "110c0aeb055da2e5b50b178ac2cae15b08dec488a84e62a9f687705a1ad7e211",
       "sha256": "110c0aeb055da2e5b50b178ac2cae15b08dec488a84e62a9f687705a1ad7e211",
       "meta_sha256": "bd982c722b2b05b816b388836b89b565b58ecaf07bdebbd806bc6e16952fb3af",
       "source": {
@@ -9319,7 +8534,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -9336,19 +8550,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-regions-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_shallow_hell.asset",
-          "sha256": "110c0aeb055da2e5b50b178ac2cae15b08dec488a84e62a9f687705a1ad7e211",
-          "meta_sha256": "bd982c722b2b05b816b388836b89b565b58ecaf07bdebbd806bc6e16952fb3af"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_shallow_yaoqi.asset",
-      "previous_sha256": "fb60b77cc4d9d055a28117c7989270323990751c31b61cc01d4e746308b83e6e",
       "sha256": "fb60b77cc4d9d055a28117c7989270323990751c31b61cc01d4e746308b83e6e",
       "meta_sha256": "b617ec3176e78216ac7c07a43ba16f14e3b87d38e57a48084462f67e58572f8d",
       "source": {
@@ -9427,7 +8632,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -9444,19 +8648,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-regions-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_shallow_yaoqi.asset",
-          "sha256": "fb60b77cc4d9d055a28117c7989270323990751c31b61cc01d4e746308b83e6e",
-          "meta_sha256": "b617ec3176e78216ac7c07a43ba16f14e3b87d38e57a48084462f67e58572f8d"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_water_hell.asset",
-      "previous_sha256": "eee65e7a20c027111ef7240636534dbd0d581c3e4d57d6e30a6e0420f29500d0",
       "sha256": "eee65e7a20c027111ef7240636534dbd0d581c3e4d57d6e30a6e0420f29500d0",
       "meta_sha256": "e1526fb4dbf82b95707e25c46420f9c57b9561e36a7c7e698a4c7b97357710bb",
       "source": {
@@ -9535,7 +8730,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -9552,19 +8746,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-regions-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_water_hell.asset",
-          "sha256": "eee65e7a20c027111ef7240636534dbd0d581c3e4d57d6e30a6e0420f29500d0",
-          "meta_sha256": "e1526fb4dbf82b95707e25c46420f9c57b9561e36a7c7e698a4c7b97357710bb"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_water_yaoqi.asset",
-      "previous_sha256": "7a0243a376bdd67c8edb3b75178c0e0297c3fa1f601604362fe6067d5287338a",
       "sha256": "7a0243a376bdd67c8edb3b75178c0e0297c3fa1f601604362fe6067d5287338a",
       "meta_sha256": "8d753ade51c4d504f61df48acd1206e5b4beff9be299b3b98ea8cc82b69da279",
       "source": {
@@ -9643,7 +8828,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -9660,19 +8844,10 @@
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
       },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-regions-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_13_water_yaoqi.asset",
-          "sha256": "7a0243a376bdd67c8edb3b75178c0e0297c3fa1f601604362fe6067d5287338a",
-          "meta_sha256": "8d753ade51c4d504f61df48acd1206e5b4beff9be299b3b98ea8cc82b69da279"
-        }
-      },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_default_deepwater.asset",
-      "previous_sha256": "d0db7d341e29a72b622c7283e22ba8b1ad0d3521f78fff02ca8d471c59be6371",
       "sha256": "d0db7d341e29a72b622c7283e22ba8b1ad0d3521f78fff02ca8d471c59be6371",
       "meta_sha256": "b2490a3a74beff580080bf6e0a4207fb9d04faabc50a73a13f5716be148ee984",
       "source": {
@@ -9782,7 +8957,6 @@
         "object_sha256": "73e2686af114b54eae7fd3a29d32a1269a3961996b89095dede8d3c59a57c7bd"
       },
       "sprite": {
-        "receipt": "assets/reference/current-existing-sprites-source-manifest.json",
         "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMap_Special/ground_type_none1.asset",
         "sha256": "7890caac8096ce5288c3ac737ee248cf6a89334b8d01024bccbba435c2ffbcce",
         "source": {
@@ -9798,14 +8972,6 @@
           "raw_sha256": "e8310f7c225ee0be5fdc6bac1cf9371bfbf336689fc9b9dace52de4dc59d2e8e"
         },
         "object_sha256": "7b34cc7723e9543cfc6633943ef4b9438da4b71cd159da5025c4c50553606677"
-      },
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-regions-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMapTile/ground_type_default_deepwater.asset",
-          "sha256": "d0db7d341e29a72b622c7283e22ba8b1ad0d3521f78fff02ca8d471c59be6371",
-          "meta_sha256": "b2490a3a74beff580080bf6e0a4207fb9d04faabc50a73a13f5716be148ee984"
-        }
       },
       "format": "Existing native Tile class 114, builtin script 13312, complete fields, matrix layout, native Sprite binding, GUID and local ID retained; current numeric contents projected without new dependencies"
     }

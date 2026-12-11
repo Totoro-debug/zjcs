@@ -2,7 +2,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/battle-hud/stage-status-native-source-manifest.json": "2d95e00ebf83c7423ad808cadc1e1a02deb82d9ffa622484e79bb3f5e50c27fc",
     "unity/Assets/Official/Combat/StageStatusUI/Resources/Combat/StageStatusUI/FightStageStatusDialog.prefab": "ea01ccac79d1d1cbaccab5e036d6c7a503bc2ab88a53151c56acba1b06a553ec",
     "unity/Assets/Official/Combat/StageStatusUI/Resources/Combat/StageStatusUI/FightStageStatusDialog.prefab.meta": "a35a6b2d74410616da65be76f0218f9b058c3b856bdd21c6acc1c8342e0e4c7f",
     ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
@@ -26,16 +25,6 @@
     "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
     "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
     "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4"
-  },
-  "historical_source": {
-    "bundle": "defaultpackage_assets_prefabs_ui_fight_stagestatus_fightstagestatusdialog.bundle",
-    "bundle_hash": "0643a0d275f8c97dfa8ddaea316dac14",
-    "path_id": "6209786404458698936",
-    "origin": "official_cdn",
-    "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/0643a0d275f8c97dfa8ddaea316dac14.bundle",
-    "manifest": "884_156692",
-    "bundle_size": 3972,
-    "bundle_sha256": "3c8bf41537a4106c6243c5a3d21bfa8e953d71ad91ae801cc9558ffadeb32f92"
   },
   "current_source": {
     "bundle": "defaultpackage_assets_prefabs_ui_fight_stagestatus_fightstagestatusdialog.bundle",
@@ -423,14 +412,6 @@
       "sha256": "33b8a0a82a17cf5176400a853a3c18a77b0da1bbcd075226b750574b924486d1"
     }
   },
-  "historical_external": [
-    "archive:/CAB-a2dd210618121c3f6dca49fb3446999e/CAB-a2dd210618121c3f6dca49fb3446999e",
-    "archive:/CAB-acb89e46c0e3f584025132259703b7fd/CAB-acb89e46c0e3f584025132259703b7fd",
-    "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-    "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
-    "archive:/CAB-919f7bfeb57d2ef24dceebf11e1b4624/CAB-919f7bfeb57d2ef24dceebf11e1b4624",
-    "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d"
-  ],
   "current_external": [
     "archive:/CAB-a2dd210618121c3f6dca49fb3446999e/CAB-a2dd210618121c3f6dca49fb3446999e",
     "archive:/CAB-acb89e46c0e3f584025132259703b7fd/CAB-acb89e46c0e3f584025132259703b7fd",
@@ -448,13 +429,11 @@
   "removed_local_file_id": 114161607090078389,
   "output": {
     "path": "unity/Assets/Official/Combat/StageStatusUI/Resources/Combat/StageStatusUI/FightStageStatusDialog.prefab",
-    "previous_sha256": "ea01ccac79d1d1cbaccab5e036d6c7a503bc2ab88a53151c56acba1b06a553ec",
     "sha256": "b03b13475b8ed00a9b5348d2b51e0f564714edf07e73034a4fcb901e937ef955",
     "meta_sha256": "a35a6b2d74410616da65be76f0218f9b058c3b856bdd21c6acc1c8342e0e4c7f"
   },
   "format_changed": true,
   "installed": true,
-  "historical_bundle_url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/0643a0d275f8c97dfa8ddaea316dac14.bundle",
   "validation": {
     "mode": "Isolated Unity native Play Mode",
     "visual_inspected": true,
@@ -463,7 +442,6 @@
     "version_check_fix": {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleStageStatusDialogView.cs",
       "sha256": "65b20b2740e5bbe521d40a8d899fe0c4231f4e66074cbb6ee0f8e5461d3e41f6",
-      "previous_sha256": "5c69622cf9bdd07979faad10c4cd56a4a10f42ff4aca7d45375356c3328f27f1",
       "tested_sha256": "e07e8ce1012ac86947b529595325a623337874f61f83d07544417233d64c9d4c"
     },
     "test_capture_adapter": {
@@ -556,7 +534,6 @@
       "unity/Assets/Official/Home/UI/PlayerInfo/FontAssetFontConfig.json.meta": "5b68561cf920266b8640210a85a71cd1aca5e97ca986ac37ed4ede419962b255",
       "unity/Assets/Official/Home/UI/Hud/home-hud-texts.json": "4f6f3c3afad346317a2b176ab42091faa79cae98f1dfab223556645d86381fab",
       "unity/Assets/Official/Home/UI/Hud/home-hud-texts.json.meta": "93987913b8b5bc3f0c3cf3c06ba21c8b6f1ae4b4155af24a5ce4e6ee16724f39",
-      "unity/Assets/Official/Home/UI/Hud/HomeHud.prefab": "3c4ca077b83678e6aae8fbc66cc903c5a86c72071af72ef6525977e33e55f1c9",
       "unity/Assets/Game/Runtime/Official/WorldUI/WorldPreviewTool.cs": "f05f6f9d6856814596e572e56f5dbe56ee31ab76d6b18a6965dd68b0b0b7f1cb",
       "unity/Assets/Game/Runtime/Official/WorldUI/WorldPreviewTool.cs.meta": "8aad5ead563199de195eacfec6308f5e55c9e7555472d234a6755ca44ef1e6fe",
       "unity/Assets/Game/Runtime/Official/HomeScreenUI/SafeArea.cs": "49150d82f5564bbcc6345544021cccbacf3b8f2211dbdb06d165bf48b81cb29a",
@@ -821,7 +798,6 @@
       "unity/Assets/Game/Runtime/Official/HomeResultUI/GameEndUIHandlerInHome.cs.meta": "7bdf263604d9cb8596ecf3e6fe23f9280d9392b2d9b1a2b1c34d076d22262d14",
       "unity/Assets/Game/Runtime/Official/HomeMainPanelUI/HomeUI.cs": "aa828de3e92cb316859f4917c044e6048dfe2ca3d86be5aab505a711604fe808",
       "unity/Assets/Game/Runtime/Official/HomeMainPanelUI/HomeUI.cs.meta": "0e671d3d8db2c831d125d012cfc621efadb22c16776f46ec28cccb1a72daaa0a",
-      "unity/Assets/Official/Home/UI/Hud/HomeHud.prefab.meta": "225f07ecafd88ea20c68bebe56483af526ff0303f031c45d6b4858c4d8fd19be",
       "unity/Assets/Official/Home/UI/HudFrame/HomeHudFrame.prefab": "94393f57ff4d54eb9609e42ee63cfe8859ea7233a0c0a9661e28f1e99207a900",
       "unity/Assets/Official/Home/UI/ScreenFrame/Image/UI/Loading/ImgBg_loading_0.asset": "4283bdab13d38a5198e644debc42f9f655c614f11971d9b4c88675d66455583a",
       "unity/Assets/Official/Home/UI/ScreenFrame/Converted/34302e790a07c4f2.asset": "f82719b85729a2d4409d77507282de711210c9b6af9e15e32b6030c759c1b623",

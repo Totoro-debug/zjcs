@@ -1,12 +1,7 @@
 {
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
-  "inputs": [
-    {
-      "path": "assets/reference/battle-hud/damage-ui-native-source-manifest.json",
-      "sha256": "61c0471278f585e4bca7775549e244affeb39ca2cfdda0db71b23aada3f30c3d"
-    }
-  ],
+  "inputs": [],
   "canonical_inputs": [
     {
       "path": "unity/Assets/Official/Combat/DamageUI/Fonts/AbyssCritDamagerNumber.asset",
@@ -568,12 +563,7 @@
         "m_UseLegacyBoundsCalculation": 0,
         "m_ShouldRoundAdvanceValue": 1
       },
-      "material": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat",
-      "previous": {
-        "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssCritDamagerNumber_88c2eba0671d.fontsettings",
-        "sha256": "1b9e2db1f4e123ccdf4c404a6828d5e14b91890b4c7172e2f34eb90390392bf3"
-      },
-      "retired_image": "font-c4f53cd2d87a.png"
+      "material": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat"
     },
     {
       "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssDamageNumber_78cf3f0e4e44.fontsettings",
@@ -1067,12 +1057,7 @@
         "m_UseLegacyBoundsCalculation": 0,
         "m_ShouldRoundAdvanceValue": 1
       },
-      "material": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat",
-      "previous": {
-        "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssDamageNumber_78cf3f0e4e44.fontsettings",
-        "sha256": "9be1ec55679733c77df098b16edaa8c63f65f7be070f7728917d61a5039163ce"
-      },
-      "retired_image": "font-404e256baaf9.png"
+      "material": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat"
     },
     {
       "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CritDamageNumber_84400dd860a8.fontsettings",
@@ -1566,12 +1551,7 @@
         "m_UseLegacyBoundsCalculation": 0,
         "m_ShouldRoundAdvanceValue": 1
       },
-      "material": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat",
-      "previous": {
-        "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CritDamageNumber_84400dd860a8.fontsettings",
-        "sha256": "bab44d8474e790df8b0ab431f11239117e7dc5f600952019505e5bfdde1637e8"
-      },
-      "retired_image": "font-c50ddcc38d7e.png"
+      "material": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat"
     },
     {
       "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CureNumber_4da1300f962a.fontsettings",
@@ -2065,12 +2045,7 @@
         "m_UseLegacyBoundsCalculation": 0,
         "m_ShouldRoundAdvanceValue": 1
       },
-      "material": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat",
-      "previous": {
-        "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CureNumber_4da1300f962a.fontsettings",
-        "sha256": "6b06d710a03feaf90f7596ed7b21408c522bcc719fed6a8e7ba2c96ef086f8e9"
-      },
-      "retired_image": "font-930c874ce62e.png"
+      "material": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat"
     },
     {
       "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/DamageNumber_70f2bdccd150.fontsettings",
@@ -2564,12 +2539,7 @@
         "m_UseLegacyBoundsCalculation": 0,
         "m_ShouldRoundAdvanceValue": 1
       },
-      "material": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat",
-      "previous": {
-        "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/DamageNumber_70f2bdccd150.fontsettings",
-        "sha256": "94d849111095b93842e99cdb964ff7e9692ca6b5f0f184586bf45823ba720e63"
-      },
-      "retired_image": "font-e7e196f9b23d.png"
+      "material": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat"
     }
   ],
   "dependencies": [
@@ -2817,10 +2787,6 @@
     "path": "scripts/prepare_current_number_fonts.py",
     "sha256": "726e7ac92f12fb8354bd2adfd906aeee1a5df84eae8497953423b8999764a736"
   },
-  "previous_hud_receipt": {
-    "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-    "sha256": "e180fdc1351cf93cd1674ccac6e6d91214fc17df21a8a15fa90c180f81b10f11"
-  },
   "validation": [
     {
       "path": "scripts/templates/OfficialBattleNumberFontAssetTools.cs",
@@ -2844,84 +2810,5 @@
     }
   ],
   "scope": "Complete current bitmap fonts and independent native material/texture/shader dependencies retain existing font loading keys; old PNGs, approximate materials and unused font Sprite aliases are retired.",
-  "previous_receipts": [
-    {
-      "path": "assets/reference/npc-icons-source-manifest.json",
-      "sha256": "24d104f80dbd45ddf9af01bc57129fcc4a974dd0d51aa632af1301d4d3d7a7d5"
-    },
-    {
-      "path": "assets/reference/battle-hud/npc-portraits-source-manifest.json",
-      "sha256": "03470f1cbf6934595759fd50bddb5a5d1e3fc5569deb117f4411ee0f802d57aa"
-    },
-    {
-      "path": "assets/reference/partner-npc-icons-source-manifest.json",
-      "sha256": "4742489a0804cfa5458f21429ff908f60941c4c957ec1aab3907931aaa0364a1"
-    },
-    {
-      "path": "assets/reference/battle-hud/status-item-source-manifest.json",
-      "sha256": "3982f84a4bc15013891d31371cc2867acd578138950b8c846e8a06f18f26b932"
-    },
-    {
-      "path": "assets/reference/battle-hud/current-world-tip-images-source-manifest.json",
-      "sha256": "9508df0dcd9c5ad4a628ef32d33b0bfadf504e76d3306b824281aa63a000c546"
-    },
-    {
-      "path": "assets/reference/battle-hud/current-round-title-images-source-manifest.json",
-      "sha256": "ec1e6bbe4081249adec61ce62c36067741ceb6097ddac3015573fa7608d4d04f"
-    },
-    {
-      "path": "assets/reference/battle-hud/current-embedded-images-source-manifest.json",
-      "sha256": "fa26f28d56b17f296b79439128eb748aac38d054c643d391f5fe57ac05f87210"
-    },
-    {
-      "path": "assets/reference/battle-hud/current-native-speed-integration-source-manifest.json",
-      "sha256": "c38e92fd9d631d5829b40cc70baa716881ff818d2bb2819081a4a3715bf59f94"
-    },
-    {
-      "path": "assets/reference/battle-hud/world-damage-source-manifest.json",
-      "sha256": "b38d5a81fd866f6f148fca0a50c2a80368503e613d7df6ea6bc298677a312c52"
-    }
-  ],
-  "consumer_receipts": [
-    {
-      "path": "assets/reference/npc-icons-source-manifest.json",
-      "sha256": "47d3e148df013d84e97cc8e6591cb5011bc3c0e0d4ff007bacca89b30b4308fc"
-    },
-    {
-      "path": "assets/reference/battle-hud/npc-portraits-source-manifest.json",
-      "sha256": "0381b04451d9fef525807b4fa6879e51de516a590bcdb4766fbf74a52b6d1a8f"
-    },
-    {
-      "path": "assets/reference/partner-npc-icons-source-manifest.json",
-      "sha256": "a26058a8c8ced444cbffa45cdfeebaaf011f9c25395c3a2295a0b7fe2b5f3694"
-    },
-    {
-      "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-      "sha256": "02b4f681e284f18e9c9a10d55c33131c09d3bc0171b7fb8129f2ea5e20645862"
-    },
-    {
-      "path": "assets/reference/battle-hud/status-item-source-manifest.json",
-      "sha256": "fbcde93bdc89f5cd52cbb8fd5ba1471fe744b89e897bdec8b663dadf6b37e3de"
-    },
-    {
-      "path": "assets/reference/battle-hud/current-world-tip-images-source-manifest.json",
-      "sha256": "61e4772cd9ab0bf3aa2a1866b257f368ee7de421b6ef4171e6bf2add66e9492f"
-    },
-    {
-      "path": "assets/reference/battle-hud/current-round-title-images-source-manifest.json",
-      "sha256": "c31ae6267b2f1cadad3d9e3534f5b230e979da385b398d201577dd0db33245a3"
-    },
-    {
-      "path": "assets/reference/battle-hud/current-embedded-images-source-manifest.json",
-      "sha256": "22c0ddcdb7be3dfe6e018d234c8f79d0930dbff384342a759bc42eb9789081ef"
-    },
-    {
-      "path": "assets/reference/battle-hud/current-native-speed-integration-source-manifest.json",
-      "sha256": "c84783f2de409b591f750850bed6f1fb098775e7dc685ab08a52306e5a159685"
-    },
-    {
-      "path": "assets/reference/battle-hud/world-damage-source-manifest.json",
-      "sha256": "b067c97e4cff9e4e2fc8337cc11a6141fa7d3ce627b8f9f9db7fe95130104e6b"
-    }
-  ]
+  "consumer_receipts": []
 }

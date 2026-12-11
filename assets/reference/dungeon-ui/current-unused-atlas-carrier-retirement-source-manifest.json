@@ -2,30 +2,9 @@
   "format": 1,
   "manifest": "911_156995",
   "inputs": {
-    "assets/reference/dungeon-ui/884_156692/source-manifest.json": "1e6b469f4f5323969bc577a5e6b176c0dbf7a76d0af08d486da1ce81f1994a6f",
     "scripts/home_native_output_retirement.py": "634ba6721c8b09bafd5c709126f23f6799449c2f39aee1211fe914dd5852ca5b"
   },
   "outputs": [],
-  "historical": [
-    {
-      "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
-      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x1024-ASTC 6x6-CompanionPanel_Atlas-81104230.png",
-      "source_guid": "7f46ccfc10afa924da02eb9fd781b309"
-    },
-    {
-      "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
-      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x1024-ASTC 6x6-Legion_Atlas-31169dd2.png",
-      "source_guid": "41e6784747e30774e9f719f943c0629c"
-    }
-  ],
-  "retained_previous_outputs": {},
   "operation": "Retire only the two unreferenced legacy CompanionPanel/Legion atlas carriers and metadata after complete Unity GUID/path reference scanning. Preserve referenced Common and font atlas carriers for separate migration. No unused current resources are converted and no old payload backups are retained.",
-  "retired_previous_outputs": {
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x1024-ASTC 6x6-CompanionPanel_Atlas-81104230.png": "b3775449075d2dd66dee09141a7c9bf6a05b9df384a8cd1fdb1f887d33f95e09",
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x1024-ASTC 6x6-CompanionPanel_Atlas-81104230.png.meta": "28d9aee59f478bd5ce1c9e91e27e9f135e7f8082df267c23ddb7ca1108bb79d3",
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x1024-ASTC 6x6-Legion_Atlas-31169dd2.png": "778d5da90840f8f0b181f797a6a7aedeb1a51966c13ab136a999425fe30c76fc",
-    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x1024-ASTC 6x6-Legion_Atlas-31169dd2.png.meta": "9c33af551330fe056bef902e798bdcc7db2c87c2ef923b7a746bf335082865a1"
-  },
-  "previous_output_references": {},
   "retirement_scope": "Verified old-only payloads and metadata; retained external reference roots and their full candidate dependency closure."
 }

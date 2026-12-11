@@ -109,7 +109,6 @@
         "raw_size": 6879371,
         "raw_sha256": "4ac3d96c533455cd6c1af8f2c64a3276f4fc21d95764c118f2e4c6fb2de03578"
       },
-      "legacy_prefix": false,
       "payload_sha256": "ee446a64cedd432f8c3e5e97c14118ae9abf8581cf3d7057c7ff7dcdac19020b",
       "entities": {
         "10023": {
@@ -180,7 +179,6 @@
         "raw_size": 6879371,
         "raw_sha256": "4ac3d96c533455cd6c1af8f2c64a3276f4fc21d95764c118f2e4c6fb2de03578"
       },
-      "legacy_prefix": false,
       "payload_sha256": "0545a5c6110712bd458a16f51ad2c4df770add26effeee74245783fe1703a4be",
       "entities": {
         "10540": {
@@ -620,7 +618,6 @@
         "raw_size": 6879371,
         "raw_sha256": "4ac3d96c533455cd6c1af8f2c64a3276f4fc21d95764c118f2e4c6fb2de03578"
       },
-      "legacy_prefix": false,
       "payload_sha256": "8103ae4da3f4030f8c6167b35b28cac27bd507159f3a3ed30693a1bea7bc1877",
       "entities": {
         "25001": {
@@ -2498,10 +2495,6 @@
     "count": 0,
     "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
   },
-  "reused_native_conversion": {
-    "path": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
-    "sha256": "cdd9985436816a9e37c4c6d6788d4f95b974b016533ce9cbcfa125c61d9de069"
-  },
   "formatters": [
     {
       "path": ".tools/source-packages/current/903_156948/official-code/common-source/Common/ActionComponent.cs",
@@ -2770,16 +2763,7 @@
     "path": "scripts/prepare_third_profession_skill_sources.py",
     "sha256": "8eb7106e0f6c4e4c2d94ed0fb541f2fde2fca3bcfeac345d030057fe6bdb5297"
   },
-  "current_native_conversions": [
-    {
-      "path": "assets/reference/battle-animation/fire-core-current-skill-graphs-source-manifest.json",
-      "sha256": "67074419637b9bdd4fe5365d590971e7534747162c4cfe4c42e22de774fd0b37"
-    },
-    {
-      "path": "assets/reference/battle-animation/conqueror-passive-current-skill-graphs-source-manifest.json",
-      "sha256": "f820366ec0a2a1db888b48cf52fdf77eb6787976a55bc09bc695abb804275c30"
-    }
-  ],
+  "current_native_conversions": [],
   "entry_generator": {
     "path": "scripts/prepare_fourth_profession_skill_sources.py",
     "sha256": "5b2b735a98ee4f566e94117e0f78f7d916fd9b523ae07d7346f3dce29ec8d4e4"

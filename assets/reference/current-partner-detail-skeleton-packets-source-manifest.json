@@ -3,7 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/partner-detail-actor-native-source-manifest.json": "b7a3692284d4af192fb464be7820ac8e36d9d360cbbd9542386e7a5e60951f41",
     ".tools/skeltojson-1.0.1/skeltojson-1.0.1-py3-none-any.whl": "e6a0c0c5a38c811c7b23074fb22381615edbbc0be42db2cd12468764228e8897",
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/4550b287b5aedf49.asset": "0d8d913a5ebe93ef2607e61193bd1de94c8a77a44c45b19affc9f823f1018144",
@@ -216,11 +215,9 @@
   "outputs": [
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/4550b287b5aedf49.bytes",
-      "previous_sha256": "deef18351a0da82cf6be1fd3f978f6e43e86574e9615e299ec37c8b522c94e29",
       "sha256": "deef18351a0da82cf6be1fd3f978f6e43e86574e9615e299ec37c8b522c94e29",
       "meta_sha256": "0bda250a7e3d335455ce1280f66351f5f7a41f29ac1125494d94aef7fdb5ed27",
       "npc_id": 8402,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-30fcb26316eff723ddb3f1f3ba01534a:-3453933855564824920",
         "fields": {
@@ -301,42 +298,6 @@
         "text_identity": "cab-30fcb26316eff723ddb3f1f3ba01534a:-107307351637460328",
         "payload_sha256": "92d598e4491cc90da62369be65c895cd596f61e244cd43369325ca651ee344b5"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/1",
-        "actor": {
-          "npcId": 8402,
-          "source": "cab-30fcb26316eff723ddb3f1f3ba01534a:-3453933855564824920",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8402
-          ],
-          "splitSource": null,
-          "metadata": "8402-live/metadata.json",
-          "skeleton": "8402-live/skeleton.json",
-          "binary": "8402-live/original.skel.bytes",
-          "atlas": "8402-live/original.atlas.txt",
-          "regions": "8402-live/regions.json",
-          "materials": "8402-live/materials.json",
-          "package": "8402-live/native.bytes",
-          "counts": {
-            "bones": 243,
-            "slots": 94,
-            "skins": 1,
-            "animations": 2,
-            "ik": 2,
-            "transform": 17,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~14550b287b5aedf49.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/4550b287b5aedf49.asset",
         "sha256": "0d8d913a5ebe93ef2607e61193bd1de94c8a77a44c45b19affc9f823f1018144",
@@ -346,11 +307,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/55674e4542ec8ab1.bytes",
-      "previous_sha256": "21b5cd29249e87cb444fe42c6fba247b9be393fed362b51fa51f949e74302c02",
       "sha256": "21b5cd29249e87cb444fe42c6fba247b9be393fed362b51fa51f949e74302c02",
       "meta_sha256": "b1768a290ef464179e35797251edf77aac2ce285116afda23908999f2408908d",
       "npc_id": 8401,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-d04431fb276622dd55778aedba917c1b:-4492516479950154255",
         "fields": {
@@ -431,42 +390,6 @@
         "text_identity": "cab-d04431fb276622dd55778aedba917c1b:4271534683897087758",
         "payload_sha256": "a6a3861722315b4955acea579197be5976f459e285be0de26b976b41eeb80247"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/2",
-        "actor": {
-          "npcId": 8401,
-          "source": "cab-d04431fb276622dd55778aedba917c1b:-4492516479950154255",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8401
-          ],
-          "splitSource": null,
-          "metadata": "8401-live/metadata.json",
-          "skeleton": "8401-live/skeleton.json",
-          "binary": "8401-live/original.skel.bytes",
-          "atlas": "8401-live/original.atlas.txt",
-          "regions": "8401-live/regions.json",
-          "materials": "8401-live/materials.json",
-          "package": "8401-live/native.bytes",
-          "counts": {
-            "bones": 225,
-            "slots": 73,
-            "skins": 1,
-            "animations": 2,
-            "ik": 4,
-            "transform": 12,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~155674e4542ec8ab1.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/55674e4542ec8ab1.asset",
         "sha256": "9ca66e0a363e5de977fb68568c233351348ac34e1e71105787e363aee1aa3e01",
@@ -476,11 +399,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/862da7bb70dd7936.bytes",
-      "previous_sha256": "49e2ad6d2ca8cc91a81675ded05dfebdfeaa179c5dd4ed178c5f65d70f3ff4b7",
       "sha256": "49e2ad6d2ca8cc91a81675ded05dfebdfeaa179c5dd4ed178c5f65d70f3ff4b7",
       "meta_sha256": "b9756de04afddf63e60ba7bf50f51e45bfce4c10acb0d0b5446583ea00f50959",
       "npc_id": 8404,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-f11bb94a966b3a25416dd8b164a5f1ce:-1588199407217215518",
         "fields": {
@@ -569,42 +490,6 @@
         "text_identity": "cab-f11bb94a966b3a25416dd8b164a5f1ce:-6024480600007046036",
         "payload_sha256": "8cbcc1d5d639073a210b3d6652934d582d586959773297667012015232f45938"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/3",
-        "actor": {
-          "npcId": 8404,
-          "source": "cab-f11bb94a966b3a25416dd8b164a5f1ce:-1588199407217215518",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8404
-          ],
-          "splitSource": null,
-          "metadata": "8404-live/metadata.json",
-          "skeleton": "8404-live/skeleton.json",
-          "binary": "8404-live/original.skel.bytes",
-          "atlas": "8404-live/original.atlas.txt",
-          "regions": "8404-live/regions.json",
-          "materials": "8404-live/materials.json",
-          "package": "8404-live/native.bytes",
-          "counts": {
-            "bones": 150,
-            "slots": 101,
-            "skins": 1,
-            "animations": 2,
-            "ik": 4,
-            "transform": 14,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1862da7bb70dd7936.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/862da7bb70dd7936.asset",
         "sha256": "eb93f38b025d8a9544b403e53d7c4d42e055dd80580ff09150a7530b414e0b60",
@@ -614,11 +499,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/fde50e02010ea695.bytes",
-      "previous_sha256": "8a13448e3aaa5246b5d55dc528187d80ffe9620b0809abf6853e5154993abe29",
       "sha256": "8a13448e3aaa5246b5d55dc528187d80ffe9620b0809abf6853e5154993abe29",
       "meta_sha256": "ac5afb2c8e5e695fdf0c81d8f3e36b76fc1edffd7160054aacceeb51cf34e703",
       "npc_id": 8406,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-0c80a6ccfbce8a8277b1b615eb64f384:-4596017413428018968",
         "fields": {
@@ -699,42 +582,6 @@
         "text_identity": "cab-0c80a6ccfbce8a8277b1b615eb64f384:-5943583603221407574",
         "payload_sha256": "e6851e0fff523893f1bb6c32a49edaddd8702adb83ee42f79653df8f210194fa"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/4",
-        "actor": {
-          "npcId": 8406,
-          "source": "cab-0c80a6ccfbce8a8277b1b615eb64f384:-4596017413428018968",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8406
-          ],
-          "splitSource": null,
-          "metadata": "8406-live/metadata.json",
-          "skeleton": "8406-live/skeleton.json",
-          "binary": "8406-live/original.skel.bytes",
-          "atlas": "8406-live/original.atlas.txt",
-          "regions": "8406-live/regions.json",
-          "materials": "8406-live/materials.json",
-          "package": "8406-live/native.bytes",
-          "counts": {
-            "bones": 217,
-            "slots": 99,
-            "skins": 1,
-            "animations": 2,
-            "ik": 2,
-            "transform": 8,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1fde50e02010ea695.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/fde50e02010ea695.asset",
         "sha256": "d26a497fba5e8b9efd268da5fa666537ed372d1ba300b4790c25b2df3cd7964e",
@@ -744,11 +591,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/57270f3251129157.bytes",
-      "previous_sha256": "ac3198c66647d40016d02f372b35703f7e1e6f4fc2b4b84037fe78d53ec7ae60",
       "sha256": "ac3198c66647d40016d02f372b35703f7e1e6f4fc2b4b84037fe78d53ec7ae60",
       "meta_sha256": "1f210b83804d87589c64654c939371516ab0e17bb8a822a94bb0cb85d1ae72ce",
       "npc_id": 8408,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-f8c6ee7cac44a6dab3fdcd4cae9051c2:664763355779255087",
         "fields": {
@@ -829,42 +674,6 @@
         "text_identity": "cab-f8c6ee7cac44a6dab3fdcd4cae9051c2:815326739473835677",
         "payload_sha256": "64d30ac19fbf092ed353071d53c538530e20ba43085cd81113e4ac8f54d166b5"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/6",
-        "actor": {
-          "npcId": 8408,
-          "source": "cab-f8c6ee7cac44a6dab3fdcd4cae9051c2:664763355779255087",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8408
-          ],
-          "splitSource": null,
-          "metadata": "8408-live/metadata.json",
-          "skeleton": "8408-live/skeleton.json",
-          "binary": "8408-live/original.skel.bytes",
-          "atlas": "8408-live/original.atlas.txt",
-          "regions": "8408-live/regions.json",
-          "materials": "8408-live/materials.json",
-          "package": "8408-live/native.bytes",
-          "counts": {
-            "bones": 322,
-            "slots": 125,
-            "skins": 1,
-            "animations": 2,
-            "ik": 8,
-            "transform": 18,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~157270f3251129157.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/57270f3251129157.asset",
         "sha256": "9dea5244ff3f979806eb6746f70c4f3d12cb7f2ac87fb1210a3d73f619a68f05",
@@ -874,11 +683,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/932655a1282e5e72.bytes",
-      "previous_sha256": "078362559c198bfbe5c55cc4b365ef9f4696d0f062596d95db049a6409bad825",
       "sha256": "078362559c198bfbe5c55cc4b365ef9f4696d0f062596d95db049a6409bad825",
       "meta_sha256": "f774e03ce63b368292452c241eee108bf4596b2759ba6b215e0717c1a93debe6",
       "npc_id": 8409,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-12a794b02ad640166c8b8a10638ca997:3382126651440461345",
         "fields": {
@@ -967,42 +774,6 @@
         "text_identity": "cab-12a794b02ad640166c8b8a10638ca997:7951580457535278875",
         "payload_sha256": "ebdd494e0721939cc2d466d1f215c6695217818a62fd9ac4ca0cf10564b2a59e"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/7",
-        "actor": {
-          "npcId": 8409,
-          "source": "cab-12a794b02ad640166c8b8a10638ca997:3382126651440461345",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8409
-          ],
-          "splitSource": null,
-          "metadata": "8409-live/metadata.json",
-          "skeleton": "8409-live/skeleton.json",
-          "binary": "8409-live/original.skel.bytes",
-          "atlas": "8409-live/original.atlas.txt",
-          "regions": "8409-live/regions.json",
-          "materials": "8409-live/materials.json",
-          "package": "8409-live/native.bytes",
-          "counts": {
-            "bones": 249,
-            "slots": 100,
-            "skins": 1,
-            "animations": 2,
-            "ik": 2,
-            "transform": 7,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1932655a1282e5e72.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/932655a1282e5e72.asset",
         "sha256": "288dd6b9f835742d3f7b478f88f114d38c0e8e431cfdf481e3b462788ae08181",
@@ -1012,11 +783,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/73102c776d87862e.bytes",
-      "previous_sha256": "9ff0ed807c6b0e31d951d4071d17fbec18213a227e6a71ab7d532f7f1b79b588",
       "sha256": "9ff0ed807c6b0e31d951d4071d17fbec18213a227e6a71ab7d532f7f1b79b588",
       "meta_sha256": "6e63b752873e66e2e4ff8876b83d244c6e7f0f3bf41c78f2f551e97710a8671f",
       "npc_id": 8411,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-9b90be4b10d56a8252bf50474eebd2f2:-8852415662616510907",
         "fields": {
@@ -1097,42 +866,6 @@
         "text_identity": "cab-9b90be4b10d56a8252bf50474eebd2f2:-7289175277252624284",
         "payload_sha256": "a2c397cde2f33c26656b8a1767d3c0c671e0a3423f4f5e23a09fa3a1121cff72"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/8",
-        "actor": {
-          "npcId": 8411,
-          "source": "cab-9b90be4b10d56a8252bf50474eebd2f2:-8852415662616510907",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8411
-          ],
-          "splitSource": null,
-          "metadata": "8411-live/metadata.json",
-          "skeleton": "8411-live/skeleton.json",
-          "binary": "8411-live/original.skel.bytes",
-          "atlas": "8411-live/original.atlas.txt",
-          "regions": "8411-live/regions.json",
-          "materials": "8411-live/materials.json",
-          "package": "8411-live/native.bytes",
-          "counts": {
-            "bones": 223,
-            "slots": 98,
-            "skins": 1,
-            "animations": 2,
-            "ik": 3,
-            "transform": 27,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~173102c776d87862e.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/73102c776d87862e.asset",
         "sha256": "c6db7b48215186bb23ea82bfc7951bf6d5c351a6276cb058d0d7258552b01a68",
@@ -1142,11 +875,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/68fafda0a87d2f3e.bytes",
-      "previous_sha256": "da8dc0077537e7ca5d169a0403496ded32d334d15d8f9e1d902360ad59a13eff",
       "sha256": "da8dc0077537e7ca5d169a0403496ded32d334d15d8f9e1d902360ad59a13eff",
       "meta_sha256": "63e872359481e0038f515f04b2e11718e20b36917be97bf5c1c9264afdf5c4a4",
       "npc_id": 8416,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-bb55b787655f4500379e0dde6e3d7621:-6708416122969313544",
         "fields": {
@@ -1227,42 +958,6 @@
         "text_identity": "cab-bb55b787655f4500379e0dde6e3d7621:1666492977224747897",
         "payload_sha256": "833081a609fca4b566e6001c9f921ba51d2b1b8a0b2cd15941fc38a29ba4f5db"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/9",
-        "actor": {
-          "npcId": 8416,
-          "source": "cab-bb55b787655f4500379e0dde6e3d7621:-6708416122969313544",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8416
-          ],
-          "splitSource": null,
-          "metadata": "8416-live/metadata.json",
-          "skeleton": "8416-live/skeleton.json",
-          "binary": "8416-live/original.skel.bytes",
-          "atlas": "8416-live/original.atlas.txt",
-          "regions": "8416-live/regions.json",
-          "materials": "8416-live/materials.json",
-          "package": "8416-live/native.bytes",
-          "counts": {
-            "bones": 192,
-            "slots": 48,
-            "skins": 1,
-            "animations": 2,
-            "ik": 0,
-            "transform": 3,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~168fafda0a87d2f3e.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/68fafda0a87d2f3e.asset",
         "sha256": "7a68a16258bf8b678b810b35f10dfe407485cd2a3d73a81e1962e956b3d6eef2",
@@ -1272,11 +967,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/c1c551211d7b09f6.bytes",
-      "previous_sha256": "9c56a1d05e0109a159b4e0ff334c5477ad927a24f3ce35fcba29af2efd1000fd",
       "sha256": "9c56a1d05e0109a159b4e0ff334c5477ad927a24f3ce35fcba29af2efd1000fd",
       "meta_sha256": "4e7ad342578fd1fac8330849b6d77b3d9c2d9566a9ce9a7c047daba1ce2128c2",
       "npc_id": 8421,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-35722885acf6862d049f074bf078f701:6210987134359579716",
         "fields": {
@@ -1373,42 +1066,6 @@
         "text_identity": "cab-35722885acf6862d049f074bf078f701:3393985853132570865",
         "payload_sha256": "8253071729469ba1c424798fbb81f172abd1ceb2ad6a0433ad975f9372405b93"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/11",
-        "actor": {
-          "npcId": 8421,
-          "source": "cab-35722885acf6862d049f074bf078f701:6210987134359579716",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8421
-          ],
-          "splitSource": null,
-          "metadata": "8421-live/metadata.json",
-          "skeleton": "8421-live/skeleton.json",
-          "binary": "8421-live/original.skel.bytes",
-          "atlas": "8421-live/original.atlas.txt",
-          "regions": "8421-live/regions.json",
-          "materials": "8421-live/materials.json",
-          "package": "8421-live/native.bytes",
-          "counts": {
-            "bones": 174,
-            "slots": 90,
-            "skins": 1,
-            "animations": 2,
-            "ik": 6,
-            "transform": 23,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1c1c551211d7b09f6.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/c1c551211d7b09f6.asset",
         "sha256": "543ad644624dac93831fb5e1fd72abe67186d39d7e7331d5764eb87b3a5c8e94",
@@ -1418,11 +1075,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/79c1d214ba589a9e.bytes",
-      "previous_sha256": "cb97a9175e7b42f7805f5666ff29daece102e7c9eace964a859ca5b64cd53b06",
       "sha256": "cb97a9175e7b42f7805f5666ff29daece102e7c9eace964a859ca5b64cd53b06",
       "meta_sha256": "ae89de0a045c9ceb32f18c5feb3557894e0749ebf2d19e87b8ac38747c9c513b",
       "npc_id": 8422,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-5323a3df4b6233caccd726307603e185:8296013173032583261",
         "fields": {
@@ -1503,42 +1158,6 @@
         "text_identity": "cab-5323a3df4b6233caccd726307603e185:3883976667397254992",
         "payload_sha256": "fc42b8938616cf8cf9330d4996cd13906da5ad57f0b3525867bc32a68f191ad4"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/12",
-        "actor": {
-          "npcId": 8422,
-          "source": "cab-5323a3df4b6233caccd726307603e185:8296013173032583261",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8422
-          ],
-          "splitSource": null,
-          "metadata": "8422-live/metadata.json",
-          "skeleton": "8422-live/skeleton.json",
-          "binary": "8422-live/original.skel.bytes",
-          "atlas": "8422-live/original.atlas.txt",
-          "regions": "8422-live/regions.json",
-          "materials": "8422-live/materials.json",
-          "package": "8422-live/native.bytes",
-          "counts": {
-            "bones": 180,
-            "slots": 97,
-            "skins": 1,
-            "animations": 2,
-            "ik": 5,
-            "transform": 8,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~179c1d214ba589a9e.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/79c1d214ba589a9e.asset",
         "sha256": "af22ef83950f31f1d8e4e16ebbc6f7cb8e00bb27650c1b35b6e1acdd28a11eaf",
@@ -1548,11 +1167,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/a20d0eced9718dda.bytes",
-      "previous_sha256": "e95a037da154f591ea677288426c41bbd112712346a028bf19eacb00a0dba7d8",
       "sha256": "e95a037da154f591ea677288426c41bbd112712346a028bf19eacb00a0dba7d8",
       "meta_sha256": "30747372b45421287fe44c12822c91dfffeb6b54b42976d2325e50eb02a38781",
       "npc_id": 8423,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-e80df4b6e38299fa2bb6f82a6389edf7:6374868951036753400",
         "fields": {
@@ -1633,42 +1250,6 @@
         "text_identity": "cab-e80df4b6e38299fa2bb6f82a6389edf7:-5397735706798616089",
         "payload_sha256": "c99096ba583031e708fc853104c607bb60f4623b188e50db72b14e734c6b837f"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/13",
-        "actor": {
-          "npcId": 8423,
-          "source": "cab-e80df4b6e38299fa2bb6f82a6389edf7:6374868951036753400",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8423
-          ],
-          "splitSource": null,
-          "metadata": "8423-live/metadata.json",
-          "skeleton": "8423-live/skeleton.json",
-          "binary": "8423-live/original.skel.bytes",
-          "atlas": "8423-live/original.atlas.txt",
-          "regions": "8423-live/regions.json",
-          "materials": "8423-live/materials.json",
-          "package": "8423-live/native.bytes",
-          "counts": {
-            "bones": 285,
-            "slots": 98,
-            "skins": 1,
-            "animations": 2,
-            "ik": 4,
-            "transform": 12,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1a20d0eced9718dda.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/a20d0eced9718dda.asset",
         "sha256": "cf7bab7374ad1fbc56c84d932fc96590ffd1f32bc6fd2cdc26951145d6476456",
@@ -1678,11 +1259,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/8a2972414ce872ed.bytes",
-      "previous_sha256": "451e08e73f824ade6a6f36a8f0afa8ca44aeaadae98c38f2cae12f57e5f087c6",
       "sha256": "451e08e73f824ade6a6f36a8f0afa8ca44aeaadae98c38f2cae12f57e5f087c6",
       "meta_sha256": "f30426b73659a5df5e8d722558b058324d26656ed8ab2df8303a97369b46cbb5",
       "npc_id": 8424,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-4582ce59e423f88c99d6132ce963b2c0:-1397397158542809731",
         "fields": {
@@ -1771,42 +1350,6 @@
         "text_identity": "cab-4582ce59e423f88c99d6132ce963b2c0:7684133250675669918",
         "payload_sha256": "da91d915507648ca92af9ce20a5362ae775ed0ef4756c593b093e6f5b33a30f9"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/14",
-        "actor": {
-          "npcId": 8424,
-          "source": "cab-4582ce59e423f88c99d6132ce963b2c0:-1397397158542809731",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8424
-          ],
-          "splitSource": null,
-          "metadata": "8424-live/metadata.json",
-          "skeleton": "8424-live/skeleton.json",
-          "binary": "8424-live/original.skel.bytes",
-          "atlas": "8424-live/original.atlas.txt",
-          "regions": "8424-live/regions.json",
-          "materials": "8424-live/materials.json",
-          "package": "8424-live/native.bytes",
-          "counts": {
-            "bones": 244,
-            "slots": 94,
-            "skins": 1,
-            "animations": 2,
-            "ik": 2,
-            "transform": 4,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~18a2972414ce872ed.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/8a2972414ce872ed.asset",
         "sha256": "184ba0c2e4867d37921acff9ead189137f87f1ea3c8c6cdccf99da11ef3cc9c7",
@@ -1816,11 +1359,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/ad1fb9646db06cfb.bytes",
-      "previous_sha256": "2ffd8b95f0add168f4b4dac61155c226455e4d66bb79d426d72b3cc04eccd7eb",
       "sha256": "2ffd8b95f0add168f4b4dac61155c226455e4d66bb79d426d72b3cc04eccd7eb",
       "meta_sha256": "1f251756e12f162e93f7021664128d47ec5c0686dba409f38ece11683d3baeec",
       "npc_id": 8427,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-b3873519ca1e79b97bd1ed522928da99:2192731096097607568",
         "fields": {
@@ -1901,43 +1442,6 @@
         "text_identity": "cab-b3873519ca1e79b97bd1ed522928da99:86103142852724308",
         "payload_sha256": "a8f215c4852641d7267409ac1300cabff34be42b286f7fe00316722922b3ef8e"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/15",
-        "actor": {
-          "npcId": 8427,
-          "source": "cab-b3873519ca1e79b97bd1ed522928da99:2192731096097607568",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8427
-          ],
-          "splitSource": null,
-          "metadata": "8427-live/metadata.json",
-          "skeleton": "8427-live/skeleton.json",
-          "binary": "8427-live/original.skel.bytes",
-          "atlas": "8427-live/original.atlas.txt",
-          "regions": "8427-live/regions.json",
-          "materials": "8427-live/materials.json",
-          "package": "8427-live/native.bytes",
-          "counts": {
-            "bones": 188,
-            "slots": 76,
-            "skins": 1,
-            "animations": 3,
-            "ik": 8,
-            "transform": 4,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "3",
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1ad1fb9646db06cfb.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/ad1fb9646db06cfb.asset",
         "sha256": "96fc6d6df6944ea5a12a6283553b7e4654d407e8741bdc299f39d4c1d912fd46",
@@ -1947,11 +1451,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/629b63717844d4d6.bytes",
-      "previous_sha256": "d447ea6fa0f256df9e423a96def45a39b52d912cd69fbb631ffe1ced30e20159",
       "sha256": "d447ea6fa0f256df9e423a96def45a39b52d912cd69fbb631ffe1ced30e20159",
       "meta_sha256": "bb27a912756c031b800f421b789ccde1a8b9941c0a84ccccab1c59d3ddf5fb21",
       "npc_id": 8438,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-ccc2abb986f7b191795dcec922077347:-7618997829453331412",
         "fields": {
@@ -2032,42 +1534,6 @@
         "text_identity": "cab-ccc2abb986f7b191795dcec922077347:-3382988334803361252",
         "payload_sha256": "bbd21ca679dbebb5a2172976e64003ac23617d3844e76418125698bc229ca887"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/16",
-        "actor": {
-          "npcId": 8438,
-          "source": "cab-ccc2abb986f7b191795dcec922077347:-7618997829453331412",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8438
-          ],
-          "splitSource": null,
-          "metadata": "8438-live/metadata.json",
-          "skeleton": "8438-live/skeleton.json",
-          "binary": "8438-live/original.skel.bytes",
-          "atlas": "8438-live/original.atlas.txt",
-          "regions": "8438-live/regions.json",
-          "materials": "8438-live/materials.json",
-          "package": "8438-live/native.bytes",
-          "counts": {
-            "bones": 334,
-            "slots": 94,
-            "skins": 1,
-            "animations": 2,
-            "ik": 6,
-            "transform": 19,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1629b63717844d4d6.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/629b63717844d4d6.asset",
         "sha256": "916bb114fadb701a682bbdff60c0974cb121703a82172ee5fab450cda4c75173",
@@ -2077,11 +1543,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/5ba671c182974c47.bytes",
-      "previous_sha256": "648b5cb3153e996984501bf8e89df64933db29efb685136665839d19531269a5",
       "sha256": "648b5cb3153e996984501bf8e89df64933db29efb685136665839d19531269a5",
       "meta_sha256": "1ed8cf6adc2b36c84b85e47686dcba478abb80bba7d13174ba56f95c475b47a6",
       "npc_id": 8439,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-7cee2505f93933b6ce7b949acc62bb77:4719287367828341045",
         "fields": {
@@ -2162,42 +1626,6 @@
         "text_identity": "cab-7cee2505f93933b6ce7b949acc62bb77:-1162354541640007254",
         "payload_sha256": "f7a51d2f40c0b96c13d69a37c90fc8664ae798df7d086fbbc1b3b7c46e7151c7"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/17",
-        "actor": {
-          "npcId": 8439,
-          "source": "cab-7cee2505f93933b6ce7b949acc62bb77:4719287367828341045",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8439
-          ],
-          "splitSource": null,
-          "metadata": "8439-live/metadata.json",
-          "skeleton": "8439-live/skeleton.json",
-          "binary": "8439-live/original.skel.bytes",
-          "atlas": "8439-live/original.atlas.txt",
-          "regions": "8439-live/regions.json",
-          "materials": "8439-live/materials.json",
-          "package": "8439-live/native.bytes",
-          "counts": {
-            "bones": 404,
-            "slots": 231,
-            "skins": 1,
-            "animations": 2,
-            "ik": 0,
-            "transform": 15,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~15ba671c182974c47.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/5ba671c182974c47.asset",
         "sha256": "8fb49938d9ba062c1cd9d3a5abe49dc1bcbf3cd957f6f0e67ddb1e4283a43d73",
@@ -2207,11 +1635,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/505aedd419326149.bytes",
-      "previous_sha256": "636761befda567b0c257bc6026d798c5294a08a1ac32592405f5dd4b36c7ccfa",
       "sha256": "636761befda567b0c257bc6026d798c5294a08a1ac32592405f5dd4b36c7ccfa",
       "meta_sha256": "8becbef4ab2d1e8ef1239188c62e23268696cf965ab6e1e59de979fd4f1be289",
       "npc_id": 8440,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-c55ee6bbfda3f4fb09c699bd3a7d6714:2426707684010363130",
         "fields": {
@@ -2292,42 +1718,6 @@
         "text_identity": "cab-c55ee6bbfda3f4fb09c699bd3a7d6714:-1533080605602269211",
         "payload_sha256": "fdb27808b55940913cbb01f00884834dce4958a42719f9175d62a892112db126"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/18",
-        "actor": {
-          "npcId": 8440,
-          "source": "cab-c55ee6bbfda3f4fb09c699bd3a7d6714:2426707684010363130",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8440
-          ],
-          "splitSource": null,
-          "metadata": "8440-live/metadata.json",
-          "skeleton": "8440-live/skeleton.json",
-          "binary": "8440-live/original.skel.bytes",
-          "atlas": "8440-live/original.atlas.txt",
-          "regions": "8440-live/regions.json",
-          "materials": "8440-live/materials.json",
-          "package": "8440-live/native.bytes",
-          "counts": {
-            "bones": 193,
-            "slots": 85,
-            "skins": 1,
-            "animations": 2,
-            "ik": 3,
-            "transform": 8,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1505aedd419326149.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/505aedd419326149.asset",
         "sha256": "9d46d986930fa2ba9720e836e34893b9e2dc4a0f01592c6970a40f95fc6ecf78",
@@ -2337,11 +1727,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/71760201bed2792f.bytes",
-      "previous_sha256": "1964e61f39019c081a9cc7fb2379c899cb0bd5ecd1fda780b6714fdd80e7a8e5",
       "sha256": "1964e61f39019c081a9cc7fb2379c899cb0bd5ecd1fda780b6714fdd80e7a8e5",
       "meta_sha256": "bf2681f89f7d11ccb6062ee577f8e59bc3e86071e8c12cf936b4562518bb3ec1",
       "npc_id": 8441,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-86015ceaa78db7afbb28a83cad6cf787:-8178621944326264328",
         "fields": {
@@ -2422,42 +1810,6 @@
         "text_identity": "cab-86015ceaa78db7afbb28a83cad6cf787:231624542039111601",
         "payload_sha256": "9e5c9be45a838c23d2cdb41019cca2b76000f0e4e70feb26e2707256521ba160"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/19",
-        "actor": {
-          "npcId": 8441,
-          "source": "cab-86015ceaa78db7afbb28a83cad6cf787:-8178621944326264328",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8441
-          ],
-          "splitSource": null,
-          "metadata": "8441-live/metadata.json",
-          "skeleton": "8441-live/skeleton.json",
-          "binary": "8441-live/original.skel.bytes",
-          "atlas": "8441-live/original.atlas.txt",
-          "regions": "8441-live/regions.json",
-          "materials": "8441-live/materials.json",
-          "package": "8441-live/native.bytes",
-          "counts": {
-            "bones": 241,
-            "slots": 117,
-            "skins": 1,
-            "animations": 2,
-            "ik": 2,
-            "transform": 5,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~171760201bed2792f.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/71760201bed2792f.asset",
         "sha256": "d94c440bc950b86e45a6d810ce07cec3778aea463367e5598ae225a674f95947",
@@ -2467,11 +1819,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/3af093020b506656.bytes",
-      "previous_sha256": "ab972393a26cd32b762f6849a3d21fcc25de8e8bf39e48511d8ad786acfd45a0",
       "sha256": "ab972393a26cd32b762f6849a3d21fcc25de8e8bf39e48511d8ad786acfd45a0",
       "meta_sha256": "70f60943e04e8b2b67863149fb9b35f62234d7da4d51712df5d75d492499f320",
       "npc_id": 8442,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-a0d0b0915b8a564f6a1ee3a4a77265c9:1055393285041276573",
         "fields": {
@@ -2552,42 +1902,6 @@
         "text_identity": "cab-a0d0b0915b8a564f6a1ee3a4a77265c9:-1611972250500229268",
         "payload_sha256": "3da9a5c84360aa318debbb8d4910ded913bd2f43938ff56648a634d17941d5d4"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/20",
-        "actor": {
-          "npcId": 8442,
-          "source": "cab-a0d0b0915b8a564f6a1ee3a4a77265c9:1055393285041276573",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8442
-          ],
-          "splitSource": null,
-          "metadata": "8442-live/metadata.json",
-          "skeleton": "8442-live/skeleton.json",
-          "binary": "8442-live/original.skel.bytes",
-          "atlas": "8442-live/original.atlas.txt",
-          "regions": "8442-live/regions.json",
-          "materials": "8442-live/materials.json",
-          "package": "8442-live/native.bytes",
-          "counts": {
-            "bones": 263,
-            "slots": 103,
-            "skins": 1,
-            "animations": 2,
-            "ik": 6,
-            "transform": 5,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~13af093020b506656.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/3af093020b506656.asset",
         "sha256": "6d5a172ddd980976e61fffb44b7a93a84d62328b8510b9590fd3f8d160a9cede",
@@ -2597,11 +1911,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/103bde38f4dc71dd.bytes",
-      "previous_sha256": "19e70add4fa74b1a9ed9dc61d4e7427cc39be8f706185b1c2df2af69549d0c95",
       "sha256": "19e70add4fa74b1a9ed9dc61d4e7427cc39be8f706185b1c2df2af69549d0c95",
       "meta_sha256": "af5511a36c204182670584995e1841475bde6e4601285fc1e40f1236390b0120",
       "npc_id": 8451,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-7377824d2e011e1156b4a713a73a7767:7714968856941960360",
         "fields": {
@@ -2682,42 +1994,6 @@
         "text_identity": "cab-7377824d2e011e1156b4a713a73a7767:-7148461915656376132",
         "payload_sha256": "8f24470f17ceecda021cbc3d740b4002c5e12ccb88de8de3a9381e1378a6b275"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/21",
-        "actor": {
-          "npcId": 8451,
-          "source": "cab-7377824d2e011e1156b4a713a73a7767:7714968856941960360",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8451
-          ],
-          "splitSource": null,
-          "metadata": "8451-live/metadata.json",
-          "skeleton": "8451-live/skeleton.json",
-          "binary": "8451-live/original.skel.bytes",
-          "atlas": "8451-live/original.atlas.txt",
-          "regions": "8451-live/regions.json",
-          "materials": "8451-live/materials.json",
-          "package": "8451-live/native.bytes",
-          "counts": {
-            "bones": 235,
-            "slots": 96,
-            "skins": 1,
-            "animations": 2,
-            "ik": 4,
-            "transform": 17,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1103bde38f4dc71dd.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/103bde38f4dc71dd.asset",
         "sha256": "2e28b1e4e609984d5945c7d729996a638773eb21d9e7ced5a11f165360f29889",
@@ -2727,11 +2003,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/62ffcd5b7eb1640f.bytes",
-      "previous_sha256": "8cdde9c84518ffc2635300042f09bd861c23840a9c2435fce6e504467335ccfb",
       "sha256": "8cdde9c84518ffc2635300042f09bd861c23840a9c2435fce6e504467335ccfb",
       "meta_sha256": "c49c6cec6b129f849a1bb91b069c5083554b091f7880f6062e1d9a37d7546b4a",
       "npc_id": 8452,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-3220b2839d2e0c5fa248176e0666a52b:-608484735970205689",
         "fields": {
@@ -2812,42 +2086,6 @@
         "text_identity": "cab-3220b2839d2e0c5fa248176e0666a52b:-3026675332933512910",
         "payload_sha256": "0a035a50fdc732d3302c3fd1c91f436f0942f5879bd5853aa0c455b2892ec013"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/22",
-        "actor": {
-          "npcId": 8452,
-          "source": "cab-3220b2839d2e0c5fa248176e0666a52b:-608484735970205689",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8452
-          ],
-          "splitSource": null,
-          "metadata": "8452-live/metadata.json",
-          "skeleton": "8452-live/skeleton.json",
-          "binary": "8452-live/original.skel.bytes",
-          "atlas": "8452-live/original.atlas.txt",
-          "regions": "8452-live/regions.json",
-          "materials": "8452-live/materials.json",
-          "package": "8452-live/native.bytes",
-          "counts": {
-            "bones": 455,
-            "slots": 160,
-            "skins": 1,
-            "animations": 2,
-            "ik": 4,
-            "transform": 10,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~162ffcd5b7eb1640f.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/62ffcd5b7eb1640f.asset",
         "sha256": "896f0ee12bd32bf35518525a8ed7f30da53607d48f55ed6c506cdb70c1e2b308",
@@ -2857,11 +2095,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/1dd1093fb6993ca9.bytes",
-      "previous_sha256": "d1b897094a78c5e3cc7330ee7ddece755a71b1b0a425bed897fa8a8faa9013f2",
       "sha256": "d1b897094a78c5e3cc7330ee7ddece755a71b1b0a425bed897fa8a8faa9013f2",
       "meta_sha256": "ee690b109603328d7790f31ef2442559ab133a5c9c9af19c08c63fc82af2d57d",
       "npc_id": 8453,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-f58fd75f0ccfd7158f70da8789c65b8c:-7891122469989156882",
         "fields": {
@@ -2950,42 +2186,6 @@
         "text_identity": "cab-f58fd75f0ccfd7158f70da8789c65b8c:6489930574685969665",
         "payload_sha256": "8cd45d019ae4434f2851e5cd8da71e7a547b5919b4c8abcc2668a80800d93c35"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/23",
-        "actor": {
-          "npcId": 8453,
-          "source": "cab-f58fd75f0ccfd7158f70da8789c65b8c:-7891122469989156882",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8453
-          ],
-          "splitSource": null,
-          "metadata": "8453-live/metadata.json",
-          "skeleton": "8453-live/skeleton.json",
-          "binary": "8453-live/original.skel.bytes",
-          "atlas": "8453-live/original.atlas.txt",
-          "regions": "8453-live/regions.json",
-          "materials": "8453-live/materials.json",
-          "package": "8453-live/native.bytes",
-          "counts": {
-            "bones": 487,
-            "slots": 121,
-            "skins": 1,
-            "animations": 2,
-            "ik": 0,
-            "transform": 5,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~11dd1093fb6993ca9.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/1dd1093fb6993ca9.asset",
         "sha256": "811dbd999f2ad7cb112b8c0ed0f01bc2f38a6b03f556faeaf77208ad13ca5806",
@@ -2995,11 +2195,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/ad8b8fd146d4494f.bytes",
-      "previous_sha256": "d886a5c9b0cc1590d0d46c8ab2f8f3081503804f0a5996426837c80f93ad470e",
       "sha256": "d886a5c9b0cc1590d0d46c8ab2f8f3081503804f0a5996426837c80f93ad470e",
       "meta_sha256": "a9e9a7a578973680e4747a8c86268146d5d6d808ae2c0b2f774e4987f3c0f0be",
       "npc_id": 8454,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-e99a97daf8657f1d1b8601cd6fa2de00:-2685546239618216493",
         "fields": {
@@ -3080,42 +2278,6 @@
         "text_identity": "cab-e99a97daf8657f1d1b8601cd6fa2de00:-2432954282755100768",
         "payload_sha256": "a0495494b32f08a594b15f44bd385c68e805b04dc99b47cedd5a1db21978556a"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/24",
-        "actor": {
-          "npcId": 8454,
-          "source": "cab-e99a97daf8657f1d1b8601cd6fa2de00:-2685546239618216493",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8454
-          ],
-          "splitSource": null,
-          "metadata": "8454-live/metadata.json",
-          "skeleton": "8454-live/skeleton.json",
-          "binary": "8454-live/original.skel.bytes",
-          "atlas": "8454-live/original.atlas.txt",
-          "regions": "8454-live/regions.json",
-          "materials": "8454-live/materials.json",
-          "package": "8454-live/native.bytes",
-          "counts": {
-            "bones": 288,
-            "slots": 103,
-            "skins": 1,
-            "animations": 2,
-            "ik": 6,
-            "transform": 10,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1ad8b8fd146d4494f.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/ad8b8fd146d4494f.asset",
         "sha256": "669d2abb649e56caad4498a111ffd838ed44146e4e46d6adf7789406709462a2",
@@ -3125,11 +2287,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/daea4d68fb6667c6.bytes",
-      "previous_sha256": "7b7fd5bb8a2d6286c284f71c809d23f8f28f1093c1a473d0ea5c6a78a1047c5e",
       "sha256": "7b7fd5bb8a2d6286c284f71c809d23f8f28f1093c1a473d0ea5c6a78a1047c5e",
       "meta_sha256": "e44079ec27b882a5895c0b9c95028beea65a84114a3ccfcf2327902559b7c29a",
       "npc_id": 8455,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-9a6fddac3b160610196bc516641d5ab2:-7275398362267504870",
         "fields": {
@@ -3218,42 +2378,6 @@
         "text_identity": "cab-9a6fddac3b160610196bc516641d5ab2:8330629003776621121",
         "payload_sha256": "48adf3a48a899a74619a8267df52de802fb82b6a2fce2f7e7e5fea8e5620a8db"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/25",
-        "actor": {
-          "npcId": 8455,
-          "source": "cab-9a6fddac3b160610196bc516641d5ab2:-7275398362267504870",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            8455
-          ],
-          "splitSource": null,
-          "metadata": "8455-live/metadata.json",
-          "skeleton": "8455-live/skeleton.json",
-          "binary": "8455-live/original.skel.bytes",
-          "atlas": "8455-live/original.atlas.txt",
-          "regions": "8455-live/regions.json",
-          "materials": "8455-live/materials.json",
-          "package": "8455-live/native.bytes",
-          "counts": {
-            "bones": 257,
-            "slots": 97,
-            "skins": 1,
-            "animations": 2,
-            "ik": 4,
-            "transform": 27,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1daea4d68fb6667c6.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/daea4d68fb6667c6.asset",
         "sha256": "b67a929b461925f40c9b24bd5d7872c1850ccc625d9d2880498cb1d4e911c285",
@@ -3263,11 +2387,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/3c24c18b66990e8b.bytes",
-      "previous_sha256": "ba5d1549c2344cbc7df26cfd95f667e772745cbcb260e73695a3ac601d7fa5f7",
       "sha256": "ba5d1549c2344cbc7df26cfd95f667e772745cbcb260e73695a3ac601d7fa5f7",
       "meta_sha256": "c348448f1021505f8b11c2e2e56d0f1b4bec238603be3bb31ecfd56a416128c4",
       "npc_id": 10109,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-050654d721d83e68d145a9984d695691:-4971629861150176392",
         "fields": {
@@ -3348,42 +2470,6 @@
         "text_identity": "cab-050654d721d83e68d145a9984d695691:-7755540584607708989",
         "payload_sha256": "6cfdb2e922c6ae9c53b61b6bb03dd13d977549d3b882d60a1797ae3247d20b0c"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/26",
-        "actor": {
-          "npcId": 10109,
-          "source": "cab-050654d721d83e68d145a9984d695691:-4971629861150176392",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10109
-          ],
-          "splitSource": null,
-          "metadata": "10109-live/metadata.json",
-          "skeleton": "10109-live/skeleton.json",
-          "binary": "10109-live/original.skel.bytes",
-          "atlas": "10109-live/original.atlas.txt",
-          "regions": "10109-live/regions.json",
-          "materials": "10109-live/materials.json",
-          "package": "10109-live/native.bytes",
-          "counts": {
-            "bones": 231,
-            "slots": 96,
-            "skins": 1,
-            "animations": 2,
-            "ik": 2,
-            "transform": 13,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~13c24c18b66990e8b.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/3c24c18b66990e8b.asset",
         "sha256": "8df7fd285bd2ba1158ee8941bfc1929e89753db9591f2373985396f90a1599ed",
@@ -3393,11 +2479,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/d6fe781afcb05be8.bytes",
-      "previous_sha256": "a322ac75687186fce06f1511f4d7eea4d02069a70ec9b24d9177efe330ce6364",
       "sha256": "a322ac75687186fce06f1511f4d7eea4d02069a70ec9b24d9177efe330ce6364",
       "meta_sha256": "975aeaf3cee75d2ebe12b07c53c5ced8611c90c19f2425f699230cdd27d8c8f6",
       "npc_id": 10110,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-0e6c0ab5861381cd94763600d05a7c11:2183864902427930339",
         "fields": {
@@ -3478,42 +2562,6 @@
         "text_identity": "cab-0e6c0ab5861381cd94763600d05a7c11:-235909887400780610",
         "payload_sha256": "a9fc7ac3ed847dcf1d80bbe33f50d24c3827c342d7eb4e31dbaf48c4f80aec49"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/27",
-        "actor": {
-          "npcId": 10110,
-          "source": "cab-0e6c0ab5861381cd94763600d05a7c11:2183864902427930339",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10110
-          ],
-          "splitSource": null,
-          "metadata": "10110-live/metadata.json",
-          "skeleton": "10110-live/skeleton.json",
-          "binary": "10110-live/original.skel.bytes",
-          "atlas": "10110-live/original.atlas.txt",
-          "regions": "10110-live/regions.json",
-          "materials": "10110-live/materials.json",
-          "package": "10110-live/native.bytes",
-          "counts": {
-            "bones": 157,
-            "slots": 79,
-            "skins": 1,
-            "animations": 2,
-            "ik": 3,
-            "transform": 4,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1d6fe781afcb05be8.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/d6fe781afcb05be8.asset",
         "sha256": "b15a0bedada4af4694760e84a02b74cf32ee6afddb8f6981375f1c96dc733df5",
@@ -3523,11 +2571,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/5ad8a1939794cbef.bytes",
-      "previous_sha256": "75eaf5356aa903f0a076aefcfcdc9a43eb3d76286b2053b2620b6ecedf366279",
       "sha256": "75eaf5356aa903f0a076aefcfcdc9a43eb3d76286b2053b2620b6ecedf366279",
       "meta_sha256": "f80d41e25eb53cf5e8f3fd98ccfdfd23d694e7e33c010ed648d411bb7a2686b7",
       "npc_id": 10111,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-29aef90a2e6692f24453906cc7c75ad5:7032008949520124338",
         "fields": {
@@ -3608,42 +2654,6 @@
         "text_identity": "cab-29aef90a2e6692f24453906cc7c75ad5:3201783094014987202",
         "payload_sha256": "e04d45771da8f1ac02cfa3f28049cc9222b64f6a6c1cdbad52ad7a429a78d703"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/28",
-        "actor": {
-          "npcId": 10111,
-          "source": "cab-29aef90a2e6692f24453906cc7c75ad5:7032008949520124338",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10111
-          ],
-          "splitSource": null,
-          "metadata": "10111-live/metadata.json",
-          "skeleton": "10111-live/skeleton.json",
-          "binary": "10111-live/original.skel.bytes",
-          "atlas": "10111-live/original.atlas.txt",
-          "regions": "10111-live/regions.json",
-          "materials": "10111-live/materials.json",
-          "package": "10111-live/native.bytes",
-          "counts": {
-            "bones": 171,
-            "slots": 85,
-            "skins": 1,
-            "animations": 2,
-            "ik": 0,
-            "transform": 5,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~15ad8a1939794cbef.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/5ad8a1939794cbef.asset",
         "sha256": "eb3f21a8872e2683b3bc0d0a86b1399e8d1ed0f6d0d43499104f3bd5f39f0eb3",
@@ -3653,11 +2663,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/e66b998135d24812.bytes",
-      "previous_sha256": "3a863d13d12b094bd24a5bd69d40ea96ad5e3d4b7fb875c1811acc524b7f34c3",
       "sha256": "3a863d13d12b094bd24a5bd69d40ea96ad5e3d4b7fb875c1811acc524b7f34c3",
       "meta_sha256": "4589752a68943f3111a6e724966f4acd22acf623cbd656517d1e2249aab817fb",
       "npc_id": 10112,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-c662a9c1a987ba576c5dcbf51bb79f8e:7093738781968249042",
         "fields": {
@@ -3738,42 +2746,6 @@
         "text_identity": "cab-c662a9c1a987ba576c5dcbf51bb79f8e:-5148445814793649990",
         "payload_sha256": "b007a7d48c48199ee0fff7d4784c14aa35dae1e0e6054d2a3cf6b319fc240562"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/29",
-        "actor": {
-          "npcId": 10112,
-          "source": "cab-c662a9c1a987ba576c5dcbf51bb79f8e:7093738781968249042",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10112
-          ],
-          "splitSource": null,
-          "metadata": "10112-live/metadata.json",
-          "skeleton": "10112-live/skeleton.json",
-          "binary": "10112-live/original.skel.bytes",
-          "atlas": "10112-live/original.atlas.txt",
-          "regions": "10112-live/regions.json",
-          "materials": "10112-live/materials.json",
-          "package": "10112-live/native.bytes",
-          "counts": {
-            "bones": 427,
-            "slots": 126,
-            "skins": 1,
-            "animations": 2,
-            "ik": 4,
-            "transform": 6,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1e66b998135d24812.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/e66b998135d24812.asset",
         "sha256": "88a6238385d74e1a42a7cbd7c49f3ef30aa1b1b9efd2295c374db72511d0ffd3",
@@ -3783,11 +2755,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/737d30527d8dd151.bytes",
-      "previous_sha256": "2599ead40ef321a5e8ba6b097925196ffee2751587f379e2c099dcafedd0229a",
       "sha256": "2599ead40ef321a5e8ba6b097925196ffee2751587f379e2c099dcafedd0229a",
       "meta_sha256": "e232f8eacde4a0e2c39a7de23352355217e322c67055a26ee144ea008c6aff03",
       "npc_id": 10113,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-7b2e646037d33ceef472327e2ed81f8e:-8111835763371329868",
         "fields": {
@@ -3868,42 +2838,6 @@
         "text_identity": "cab-7b2e646037d33ceef472327e2ed81f8e:442427377005394173",
         "payload_sha256": "a1585754da8bc20b9d73f9efb0370ddd8851413f7b863af32c1246f9e1917cfa"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/30",
-        "actor": {
-          "npcId": 10113,
-          "source": "cab-7b2e646037d33ceef472327e2ed81f8e:-8111835763371329868",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10113
-          ],
-          "splitSource": null,
-          "metadata": "10113-live/metadata.json",
-          "skeleton": "10113-live/skeleton.json",
-          "binary": "10113-live/original.skel.bytes",
-          "atlas": "10113-live/original.atlas.txt",
-          "regions": "10113-live/regions.json",
-          "materials": "10113-live/materials.json",
-          "package": "10113-live/native.bytes",
-          "counts": {
-            "bones": 266,
-            "slots": 113,
-            "skins": 1,
-            "animations": 2,
-            "ik": 5,
-            "transform": 10,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1737d30527d8dd151.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/737d30527d8dd151.asset",
         "sha256": "7441ddf2df8ec653290c6d7aca9422d6ed9f872c689f953449ef299c4f3c1f61",
@@ -3913,11 +2847,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/32ccfec64a487667.bytes",
-      "previous_sha256": "22ef4b7ed5617aa7f4e7c4643d8f82ce429593c6b7523d8f54c7ad448c55c567",
       "sha256": "22ef4b7ed5617aa7f4e7c4643d8f82ce429593c6b7523d8f54c7ad448c55c567",
       "meta_sha256": "3d1d13a9c17eed05a30c0633baacc3d93ad060d8120b93439c6d7c6487abb173",
       "npc_id": 10114,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-296d0775f7a48bdd0054bb9938247b8f:-8458992166527342938",
         "fields": {
@@ -3998,42 +2930,6 @@
         "text_identity": "cab-296d0775f7a48bdd0054bb9938247b8f:2392716843097046155",
         "payload_sha256": "8f5160f4d35b85d1d7f3157785be417ed6a31bccd8d971575ea10318b0354ac0"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/31",
-        "actor": {
-          "npcId": 10114,
-          "source": "cab-296d0775f7a48bdd0054bb9938247b8f:-8458992166527342938",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10114
-          ],
-          "splitSource": null,
-          "metadata": "10114-live/metadata.json",
-          "skeleton": "10114-live/skeleton.json",
-          "binary": "10114-live/original.skel.bytes",
-          "atlas": "10114-live/original.atlas.txt",
-          "regions": "10114-live/regions.json",
-          "materials": "10114-live/materials.json",
-          "package": "10114-live/native.bytes",
-          "counts": {
-            "bones": 230,
-            "slots": 95,
-            "skins": 1,
-            "animations": 2,
-            "ik": 0,
-            "transform": 32,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~132ccfec64a487667.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/32ccfec64a487667.asset",
         "sha256": "796d405e4510356ba0bba5b049873f33567312eb14e30c791f01eae5b86350b1",
@@ -4043,11 +2939,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/b4ffe3c013589949.bytes",
-      "previous_sha256": "3e58128deab43d1c72271040f5b490edac71c9512e4d9fe76b2984ae0069ca9e",
       "sha256": "3e58128deab43d1c72271040f5b490edac71c9512e4d9fe76b2984ae0069ca9e",
       "meta_sha256": "d4fcc728fb213872fe911f617467f8c61870993eab8aa8f84bdfc8f1e59f796e",
       "npc_id": 10206,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-b8e16e27e1b181aae2b1b0c1c694ddb6:-2855999937787387624",
         "fields": {
@@ -4128,42 +3022,6 @@
         "text_identity": "cab-b8e16e27e1b181aae2b1b0c1c694ddb6:-4656413611827120035",
         "payload_sha256": "0fa3b41c84b136c801700bbf2a69340edc811d0bfc0ecb02fbf5d9f6f6796e1f"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/32",
-        "actor": {
-          "npcId": 10206,
-          "source": "cab-b8e16e27e1b181aae2b1b0c1c694ddb6:-2855999937787387624",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10206
-          ],
-          "splitSource": null,
-          "metadata": "10206-live/metadata.json",
-          "skeleton": "10206-live/skeleton.json",
-          "binary": "10206-live/original.skel.bytes",
-          "atlas": "10206-live/original.atlas.txt",
-          "regions": "10206-live/regions.json",
-          "materials": "10206-live/materials.json",
-          "package": "10206-live/native.bytes",
-          "counts": {
-            "bones": 181,
-            "slots": 64,
-            "skins": 1,
-            "animations": 2,
-            "ik": 3,
-            "transform": 12,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1b4ffe3c013589949.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/b4ffe3c013589949.asset",
         "sha256": "1ede3b1ca73a5b8b2686ddb15579af8a6439602efb377db2f8965e63408696cc",
@@ -4173,11 +3031,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/a4641e9ead9b4514.bytes",
-      "previous_sha256": "d935b3365a77e6fed3b8b39e088522073141ea2c4f0a31de2abeefa3bf5a0f74",
       "sha256": "d935b3365a77e6fed3b8b39e088522073141ea2c4f0a31de2abeefa3bf5a0f74",
       "meta_sha256": "1c7c4fcc343979b0e568e030c1a13c86411874f3934fb75109d527c804ede7d0",
       "npc_id": 10408,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-a4a877cf6f1aa6fe718c1ba1a8eab0be:7724527958802005439",
         "fields": {
@@ -4258,42 +3114,6 @@
         "text_identity": "cab-a4a877cf6f1aa6fe718c1ba1a8eab0be:9177426528995774325",
         "payload_sha256": "882200991989a39fba33742b84c25aa53b4ac9ab9df11d1a0c853eea4bbc11f1"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/33",
-        "actor": {
-          "npcId": 10408,
-          "source": "cab-a4a877cf6f1aa6fe718c1ba1a8eab0be:7724527958802005439",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10408
-          ],
-          "splitSource": null,
-          "metadata": "10408-live/metadata.json",
-          "skeleton": "10408-live/skeleton.json",
-          "binary": "10408-live/original.skel.bytes",
-          "atlas": "10408-live/original.atlas.txt",
-          "regions": "10408-live/regions.json",
-          "materials": "10408-live/materials.json",
-          "package": "10408-live/native.bytes",
-          "counts": {
-            "bones": 193,
-            "slots": 89,
-            "skins": 1,
-            "animations": 2,
-            "ik": 0,
-            "transform": 11,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1a4641e9ead9b4514.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/a4641e9ead9b4514.asset",
         "sha256": "112e360d37e278366b7ab66a68e2ed895211191e1a511da1c6d07af297e12a48",
@@ -4303,11 +3123,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/9fad61297de6a225.bytes",
-      "previous_sha256": "dfe4fa01e752ddcd00cd435c63d44541553b5b9d182ab4c9660cab261d411291",
       "sha256": "dfe4fa01e752ddcd00cd435c63d44541553b5b9d182ab4c9660cab261d411291",
       "meta_sha256": "2b38e1ae4b99df673e9f856b28bce281630e3b4e83cb29207125d81372fba26c",
       "npc_id": 10409,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-95d31a0ba40bea2f6561c3eeb783b80c:6113903491683457162",
         "fields": {
@@ -4388,42 +3206,6 @@
         "text_identity": "cab-95d31a0ba40bea2f6561c3eeb783b80c:-3626170666907306066",
         "payload_sha256": "cef51f05ca51dd51791ea161401a47503d7e8984b5f9df0907e737a54de86c03"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/34",
-        "actor": {
-          "npcId": 10409,
-          "source": "cab-95d31a0ba40bea2f6561c3eeb783b80c:6113903491683457162",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10409
-          ],
-          "splitSource": null,
-          "metadata": "10409-live/metadata.json",
-          "skeleton": "10409-live/skeleton.json",
-          "binary": "10409-live/original.skel.bytes",
-          "atlas": "10409-live/original.atlas.txt",
-          "regions": "10409-live/regions.json",
-          "materials": "10409-live/materials.json",
-          "package": "10409-live/native.bytes",
-          "counts": {
-            "bones": 319,
-            "slots": 119,
-            "skins": 1,
-            "animations": 2,
-            "ik": 2,
-            "transform": 19,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~19fad61297de6a225.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/9fad61297de6a225.asset",
         "sha256": "7b3eb6ae6677cd1140036199032d51fea9243931f52abeb34fd08231861e6f70",
@@ -4433,11 +3215,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/4f264b02d9305134.bytes",
-      "previous_sha256": "91272cdca0a4c4903724d0cefa650a81a0a960b39f7078ed24c2a4d286371c33",
       "sha256": "91272cdca0a4c4903724d0cefa650a81a0a960b39f7078ed24c2a4d286371c33",
       "meta_sha256": "b0eda573cc7696d11d92f3c4ca077257d3cf618240652797e4dab272f9ca53c7",
       "npc_id": 10410,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-24011272c51bc55c575d24fcd701fb27:-7152878038176882020",
         "fields": {
@@ -4518,42 +3298,6 @@
         "text_identity": "cab-24011272c51bc55c575d24fcd701fb27:-1392248579290512379",
         "payload_sha256": "dbb460bb625e14f26c344e98af22a00ff40a926b22c1cd3ec87eeb9ef481fbb0"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/35",
-        "actor": {
-          "npcId": 10410,
-          "source": "cab-24011272c51bc55c575d24fcd701fb27:-7152878038176882020",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10410
-          ],
-          "splitSource": null,
-          "metadata": "10410-live/metadata.json",
-          "skeleton": "10410-live/skeleton.json",
-          "binary": "10410-live/original.skel.bytes",
-          "atlas": "10410-live/original.atlas.txt",
-          "regions": "10410-live/regions.json",
-          "materials": "10410-live/materials.json",
-          "package": "10410-live/native.bytes",
-          "counts": {
-            "bones": 207,
-            "slots": 83,
-            "skins": 1,
-            "animations": 2,
-            "ik": 0,
-            "transform": 5,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~14f264b02d9305134.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/4f264b02d9305134.asset",
         "sha256": "b664951354fcb97a55d1c0d03c8d5bf3efe56dac8ece713952e3d7d0e99fcfd5",
@@ -4563,11 +3307,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/e11ed585b9588199.bytes",
-      "previous_sha256": "474535166794be68573e5b02d7897aff51311f31f200b6fb129615d7f3a5223f",
       "sha256": "474535166794be68573e5b02d7897aff51311f31f200b6fb129615d7f3a5223f",
       "meta_sha256": "50336773ba475bfbf949174e4e29acd6df4ff23903121f6212fe5360619c7bc8",
       "npc_id": 10411,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-31e898ed1d70f895eb1216157457856d:7231343348514361974",
         "fields": {
@@ -4656,42 +3398,6 @@
         "text_identity": "cab-31e898ed1d70f895eb1216157457856d:-3384910175311459247",
         "payload_sha256": "4485e34e608ba3d6d94582b0f1ff28a139f127adc96b4f3b53177c095e03165e"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/36",
-        "actor": {
-          "npcId": 10411,
-          "source": "cab-31e898ed1d70f895eb1216157457856d:7231343348514361974",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10411
-          ],
-          "splitSource": null,
-          "metadata": "10411-live/metadata.json",
-          "skeleton": "10411-live/skeleton.json",
-          "binary": "10411-live/original.skel.bytes",
-          "atlas": "10411-live/original.atlas.txt",
-          "regions": "10411-live/regions.json",
-          "materials": "10411-live/materials.json",
-          "package": "10411-live/native.bytes",
-          "counts": {
-            "bones": 348,
-            "slots": 117,
-            "skins": 1,
-            "animations": 2,
-            "ik": 5,
-            "transform": 23,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1e11ed585b9588199.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/e11ed585b9588199.asset",
         "sha256": "abd808a574d21dc15f11bd471cc4a220bab09e9b52a9af58ab05974ceaec208e",
@@ -4701,11 +3407,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/713b91b12af90a9b.bytes",
-      "previous_sha256": "2f6190f0cd0b85b4c6c7364ebd06bd91918b31c4c2191a20a23a3fa8054eb9f7",
       "sha256": "2f6190f0cd0b85b4c6c7364ebd06bd91918b31c4c2191a20a23a3fa8054eb9f7",
       "meta_sha256": "02ea05848c1360d8d0bdf4193a407b4749248ea642ce56f2ced8c4bb4143434c",
       "npc_id": 10412,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-381939e5138bfe25905539ad8d1ff2c1:5087920768106466589",
         "fields": {
@@ -4786,42 +3490,6 @@
         "text_identity": "cab-381939e5138bfe25905539ad8d1ff2c1:8867411071183381044",
         "payload_sha256": "adaa3b9f3154449af1df1da7d412b28ae79a98fff31c018f3f7055f1212d2eda"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/37",
-        "actor": {
-          "npcId": 10412,
-          "source": "cab-381939e5138bfe25905539ad8d1ff2c1:5087920768106466589",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10412
-          ],
-          "splitSource": null,
-          "metadata": "10412-live/metadata.json",
-          "skeleton": "10412-live/skeleton.json",
-          "binary": "10412-live/original.skel.bytes",
-          "atlas": "10412-live/original.atlas.txt",
-          "regions": "10412-live/regions.json",
-          "materials": "10412-live/materials.json",
-          "package": "10412-live/native.bytes",
-          "counts": {
-            "bones": 312,
-            "slots": 129,
-            "skins": 1,
-            "animations": 2,
-            "ik": 2,
-            "transform": 15,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1713b91b12af90a9b.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/713b91b12af90a9b.asset",
         "sha256": "c11b02b383b8e4fc9846f63b7a6b3f102320cd41fb0d21d38ea1c349eff194f7",
@@ -4831,11 +3499,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/3736020b29b5f376.bytes",
-      "previous_sha256": "318bf049eab7382a3fd4d66768b531fb55f4a93c46e429fc8a83af7a40e4ee13",
       "sha256": "318bf049eab7382a3fd4d66768b531fb55f4a93c46e429fc8a83af7a40e4ee13",
       "meta_sha256": "240b20a06d84e103b9b50e7d7352c516e61a4981ab9eb422aae5647cbcdf7fc2",
       "npc_id": 10501,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-c70308e0be4d51631468528b095b20a2:6312740866258051326",
         "fields": {
@@ -4916,45 +3582,6 @@
         "text_identity": "cab-c70308e0be4d51631468528b095b20a2:-3771321027634924908",
         "payload_sha256": "15de7b157968cb2dc75f1269e5bc702cae55ecf1e52a9b06da8343590a6083d1"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/38",
-        "actor": {
-          "npcId": 10501,
-          "source": "cab-c70308e0be4d51631468528b095b20a2:6312740866258051326",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10501
-          ],
-          "splitSource": null,
-          "metadata": "10501-live/metadata.json",
-          "skeleton": "10501-live/skeleton.json",
-          "binary": "10501-live/original.skel.bytes",
-          "atlas": "10501-live/original.atlas.txt",
-          "regions": "10501-live/regions.json",
-          "materials": "10501-live/materials.json",
-          "package": "10501-live/native.bytes",
-          "counts": {
-            "bones": 238,
-            "slots": 86,
-            "skins": 1,
-            "animations": 5,
-            "ik": 9,
-            "transform": 8,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "1",
-            "2",
-            "3",
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~13736020b29b5f376.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/3736020b29b5f376.asset",
         "sha256": "3e950d7aad4b23b2de01deee0536c2438de30d3af9e0e7beafe489528b6e277e",
@@ -4964,11 +3591,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/b9a525bf8efffb3d.bytes",
-      "previous_sha256": "96f9ed1d0e13bcdfffb96b8d74ce1cc347fd723c3c6ce79edfb6f39ea27c6ade",
       "sha256": "96f9ed1d0e13bcdfffb96b8d74ce1cc347fd723c3c6ce79edfb6f39ea27c6ade",
       "meta_sha256": "8eb71bfccbbb483432b0730c876c4d736c3f574442a46a72ff164c7764a240c4",
       "npc_id": 10502,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-db0605dfa6ab7dffa2453960c3081114:-6099710169326941142",
         "fields": {
@@ -5049,42 +3674,6 @@
         "text_identity": "cab-db0605dfa6ab7dffa2453960c3081114:-8037222946264679417",
         "payload_sha256": "196ddc9438362ba3ba3707e704386e282c73f1defe3c14994800833a61f3cdcd"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/39",
-        "actor": {
-          "npcId": 10502,
-          "source": "cab-db0605dfa6ab7dffa2453960c3081114:-6099710169326941142",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10502
-          ],
-          "splitSource": null,
-          "metadata": "10502-live/metadata.json",
-          "skeleton": "10502-live/skeleton.json",
-          "binary": "10502-live/original.skel.bytes",
-          "atlas": "10502-live/original.atlas.txt",
-          "regions": "10502-live/regions.json",
-          "materials": "10502-live/materials.json",
-          "package": "10502-live/native.bytes",
-          "counts": {
-            "bones": 335,
-            "slots": 95,
-            "skins": 1,
-            "animations": 2,
-            "ik": 12,
-            "transform": 4,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1b9a525bf8efffb3d.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/b9a525bf8efffb3d.asset",
         "sha256": "a1b800bd4fc13b7914cab92b7c0322def6e199cf206fc1aca36f13ee8c0b015e",
@@ -5094,11 +3683,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/dc7839a56a12fc70.bytes",
-      "previous_sha256": "c4866ff1683a450803b9dee83689c64fab5f06ad505011e6ccc86d2efd41c7d9",
       "sha256": "c4866ff1683a450803b9dee83689c64fab5f06ad505011e6ccc86d2efd41c7d9",
       "meta_sha256": "c496f99a97403a726119dd494ac7ad312c9de71e0e9ad0f065799594d2d25a5b",
       "npc_id": 10503,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-47994013daeb84bfa7d65e80ae2d2164:-9175065008152979268",
         "fields": {
@@ -5179,42 +3766,6 @@
         "text_identity": "cab-47994013daeb84bfa7d65e80ae2d2164:8709944573556424293",
         "payload_sha256": "fba2cea7eb8a5ecfa13ba84d1548036b473ccf0f246d3d979257be1a1fc6e7f9"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/40",
-        "actor": {
-          "npcId": 10503,
-          "source": "cab-47994013daeb84bfa7d65e80ae2d2164:-9175065008152979268",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10503
-          ],
-          "splitSource": null,
-          "metadata": "10503-live/metadata.json",
-          "skeleton": "10503-live/skeleton.json",
-          "binary": "10503-live/original.skel.bytes",
-          "atlas": "10503-live/original.atlas.txt",
-          "regions": "10503-live/regions.json",
-          "materials": "10503-live/materials.json",
-          "package": "10503-live/native.bytes",
-          "counts": {
-            "bones": 433,
-            "slots": 144,
-            "skins": 1,
-            "animations": 2,
-            "ik": 2,
-            "transform": 5,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1dc7839a56a12fc70.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/dc7839a56a12fc70.asset",
         "sha256": "3d01c90c1cddcc4e9cb5cc28bcafd28dc09d4bb7667772b669f612f107e4d1d0",
@@ -5224,11 +3775,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/587120f83e1795a9.bytes",
-      "previous_sha256": "f96328fb15b20ee0d1c0d68c7d658cb674a23781f0dc80bd5876487287181f25",
       "sha256": "f96328fb15b20ee0d1c0d68c7d658cb674a23781f0dc80bd5876487287181f25",
       "meta_sha256": "e888ccbf45232762687df1a8f7b8f5013cccef56574fd0aba4e4b051b26c5daa",
       "npc_id": 10504,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-22a09e601c68b594f58f0713908f74c4:-3869611143977933914",
         "fields": {
@@ -5309,42 +3858,6 @@
         "text_identity": "cab-22a09e601c68b594f58f0713908f74c4:6219357263799455339",
         "payload_sha256": "eff45cc92557d5d19645e21fb2baa69f23e3ae741b8233ec4094271bd7b91418"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/41",
-        "actor": {
-          "npcId": 10504,
-          "source": "cab-22a09e601c68b594f58f0713908f74c4:-3869611143977933914",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10504
-          ],
-          "splitSource": null,
-          "metadata": "10504-live/metadata.json",
-          "skeleton": "10504-live/skeleton.json",
-          "binary": "10504-live/original.skel.bytes",
-          "atlas": "10504-live/original.atlas.txt",
-          "regions": "10504-live/regions.json",
-          "materials": "10504-live/materials.json",
-          "package": "10504-live/native.bytes",
-          "counts": {
-            "bones": 286,
-            "slots": 104,
-            "skins": 1,
-            "animations": 2,
-            "ik": 5,
-            "transform": 10,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1587120f83e1795a9.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/587120f83e1795a9.asset",
         "sha256": "b6a5039b77495853855df7fcb8dbd15706c15c6e7ca1691f8f6f5a67f2c015d6",
@@ -5354,11 +3867,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/08b38840a989f9f2.bytes",
-      "previous_sha256": "7bedc0940a11ee4f7940b409ac2c020b26566f46bddd3154b715573b15dd5061",
       "sha256": "7bedc0940a11ee4f7940b409ac2c020b26566f46bddd3154b715573b15dd5061",
       "meta_sha256": "f328e0580d4eaee4b7455aeda76ae2c705c79ffc228c77af86f3fcd58406f22d",
       "npc_id": 10505,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-b9d4e5cc59fcba14e0213efcb02048da:-5095594024531951192",
         "fields": {
@@ -5447,42 +3958,6 @@
         "text_identity": "cab-b9d4e5cc59fcba14e0213efcb02048da:-3936459201326850607",
         "payload_sha256": "d74f10a4647f3641d1531acabb175190c9f86ddb4d9cc36804dcd3154203d36e"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/42",
-        "actor": {
-          "npcId": 10505,
-          "source": "cab-b9d4e5cc59fcba14e0213efcb02048da:-5095594024531951192",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10505
-          ],
-          "splitSource": null,
-          "metadata": "10505-live/metadata.json",
-          "skeleton": "10505-live/skeleton.json",
-          "binary": "10505-live/original.skel.bytes",
-          "atlas": "10505-live/original.atlas.txt",
-          "regions": "10505-live/regions.json",
-          "materials": "10505-live/materials.json",
-          "package": "10505-live/native.bytes",
-          "counts": {
-            "bones": 277,
-            "slots": 108,
-            "skins": 1,
-            "animations": 2,
-            "ik": 3,
-            "transform": 14,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~108b38840a989f9f2.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/08b38840a989f9f2.asset",
         "sha256": "a2e0ddf2a1fc059a080380666ba3ca3514f929a1c2fab21753e9f24c7421238d",
@@ -5492,11 +3967,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/b6c61280ad824c1d.bytes",
-      "previous_sha256": "73017e6734126e32ae60232c6cf258c2d54d8d3e8de80c0ea980bd127634eb72",
       "sha256": "73017e6734126e32ae60232c6cf258c2d54d8d3e8de80c0ea980bd127634eb72",
       "meta_sha256": "91585109376114f8024a42d29538c0a0f2074a505ac84163b09922c35f4b63d6",
       "npc_id": 10506,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-059fd261b8aa4a229a8213fbb44de4f0:-2464027347913558778",
         "fields": {
@@ -5577,42 +4050,6 @@
         "text_identity": "cab-059fd261b8aa4a229a8213fbb44de4f0:5483350949559098432",
         "payload_sha256": "79b8c165670127b82d4bc7df4af8a942e3d3de5bc9d7396e9e969ce8e4508daa"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/43",
-        "actor": {
-          "npcId": 10506,
-          "source": "cab-059fd261b8aa4a229a8213fbb44de4f0:-2464027347913558778",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10506
-          ],
-          "splitSource": null,
-          "metadata": "10506-live/metadata.json",
-          "skeleton": "10506-live/skeleton.json",
-          "binary": "10506-live/original.skel.bytes",
-          "atlas": "10506-live/original.atlas.txt",
-          "regions": "10506-live/regions.json",
-          "materials": "10506-live/materials.json",
-          "package": "10506-live/native.bytes",
-          "counts": {
-            "bones": 308,
-            "slots": 118,
-            "skins": 1,
-            "animations": 2,
-            "ik": 6,
-            "transform": 11,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1b6c61280ad824c1d.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/b6c61280ad824c1d.asset",
         "sha256": "5a755ebaeaff52ade7bd9ef1a16f91c6b97be26387a2256f44a850e04bb0e1fb",
@@ -5622,11 +4059,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/7fb16841b10f8f20.bytes",
-      "previous_sha256": "28169ae6dd04ce84724668cf3be5ed7e34f64028d9b9c7dd04510a1013c0aee2",
       "sha256": "28169ae6dd04ce84724668cf3be5ed7e34f64028d9b9c7dd04510a1013c0aee2",
       "meta_sha256": "f474a0a26720ad686b2f1275349611ba22b83e06eeff7c8c724ac658e5b0ac63",
       "npc_id": 10507,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-a30b22fbc7808dbc13b5bb82b6c4465f:3378294536762312622",
         "fields": {
@@ -5707,46 +4142,6 @@
         "text_identity": "cab-a30b22fbc7808dbc13b5bb82b6c4465f:5630269253012182112",
         "payload_sha256": "3b5df8d63adc66ea28d71fbf6223df5889790b9b3968d390169ef86db78a861b"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/44",
-        "actor": {
-          "npcId": 10507,
-          "source": "cab-a30b22fbc7808dbc13b5bb82b6c4465f:3378294536762312622",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10507
-          ],
-          "splitSource": null,
-          "metadata": "10507-live/metadata.json",
-          "skeleton": "10507-live/skeleton.json",
-          "binary": "10507-live/original.skel.bytes",
-          "atlas": "10507-live/original.atlas.txt",
-          "regions": "10507-live/regions.json",
-          "materials": "10507-live/materials.json",
-          "package": "10507-live/native.bytes",
-          "counts": {
-            "bones": 219,
-            "slots": 90,
-            "skins": 1,
-            "animations": 6,
-            "ik": 7,
-            "transform": 31,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~17fb16841b10f8f20.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/7fb16841b10f8f20.asset",
         "sha256": "6acbbc0966d99264b8795afb8c053e02777d9424a00ebbe7a0cf05bdb0809d9f",
@@ -5756,11 +4151,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/6004c2b3bb36c35c.bytes",
-      "previous_sha256": "eb314f34f9ff5ba132fa07130a4e8286972c0f62c3cd1f0e62eb1b6ed298c4a4",
       "sha256": "eb314f34f9ff5ba132fa07130a4e8286972c0f62c3cd1f0e62eb1b6ed298c4a4",
       "meta_sha256": "5dfc319ab4dec915a49d6ebba2c4d4556b5a3f52ede5898809cf59ec2c2fc23a",
       "npc_id": 10601,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-2d76236944f82c9b1ece9c806fcd8a84:8234806409079417633",
         "fields": {
@@ -5841,43 +4234,6 @@
         "text_identity": "cab-2d76236944f82c9b1ece9c806fcd8a84:-3064876168408729526",
         "payload_sha256": "2385a15c6c4d9e1397c4b244f30724a41e8ad003e180dbcf4d14b8395d2861f0"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/45",
-        "actor": {
-          "npcId": 10601,
-          "source": "cab-2d76236944f82c9b1ece9c806fcd8a84:8234806409079417633",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10601
-          ],
-          "splitSource": null,
-          "metadata": "10601-live/metadata.json",
-          "skeleton": "10601-live/skeleton.json",
-          "binary": "10601-live/original.skel.bytes",
-          "atlas": "10601-live/original.atlas.txt",
-          "regions": "10601-live/regions.json",
-          "materials": "10601-live/materials.json",
-          "package": "10601-live/native.bytes",
-          "counts": {
-            "bones": 219,
-            "slots": 102,
-            "skins": 1,
-            "animations": 3,
-            "ik": 3,
-            "transform": 8,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "1",
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~16004c2b3bb36c35c.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/6004c2b3bb36c35c.asset",
         "sha256": "0fd3cfc3a42e8104165a01e9a431c63a6453656b699582dae466298978197846",
@@ -5887,11 +4243,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/e2202936eb8babc5.bytes",
-      "previous_sha256": "c707ffea6eb63a1a936226cb9dbb0315b5364a6b9cf5845f90e570134c286cf8",
       "sha256": "c707ffea6eb63a1a936226cb9dbb0315b5364a6b9cf5845f90e570134c286cf8",
       "meta_sha256": "eb3273fea7d69697edc852e9c42d08cf89f2771f50846ba114bde60fa65fe2c4",
       "npc_id": 10602,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-f7a82fc32ecb91d7f27c1e3cbf1688ab:3404595084624879300",
         "fields": {
@@ -5972,42 +4326,6 @@
         "text_identity": "cab-f7a82fc32ecb91d7f27c1e3cbf1688ab:-60075682057891281",
         "payload_sha256": "005af751b4373ca72d178d735c222b19a80bec1ea80292c8e79cd3062c847a8e"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/46",
-        "actor": {
-          "npcId": 10602,
-          "source": "cab-f7a82fc32ecb91d7f27c1e3cbf1688ab:3404595084624879300",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10602
-          ],
-          "splitSource": null,
-          "metadata": "10602-live/metadata.json",
-          "skeleton": "10602-live/skeleton.json",
-          "binary": "10602-live/original.skel.bytes",
-          "atlas": "10602-live/original.atlas.txt",
-          "regions": "10602-live/regions.json",
-          "materials": "10602-live/materials.json",
-          "package": "10602-live/native.bytes",
-          "counts": {
-            "bones": 179,
-            "slots": 102,
-            "skins": 1,
-            "animations": 2,
-            "ik": 0,
-            "transform": 8,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1e2202936eb8babc5.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/e2202936eb8babc5.asset",
         "sha256": "02b80f5810a011b44f0c1bb62d178007eaa16f50b30c0c9cd6497e88784fad79",
@@ -6017,11 +4335,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/117512884a51e9a5.bytes",
-      "previous_sha256": "450e648d1b60f3fe72e6acdcb3c580f2b22d0e69b266e4a0014331b1789d9aac",
       "sha256": "450e648d1b60f3fe72e6acdcb3c580f2b22d0e69b266e4a0014331b1789d9aac",
       "meta_sha256": "2515c00c0fde99bb5672835cd6e67043d21fb5aca018d0369b9522b427449847",
       "npc_id": 10603,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-5b15cebd889f38516e15fe6a1c76c979:8288989541835399119",
         "fields": {
@@ -6102,42 +4418,6 @@
         "text_identity": "cab-5b15cebd889f38516e15fe6a1c76c979:3981084314610280105",
         "payload_sha256": "66e742f10d3c7152dcf50eb705d2f27f12100886497ecb33aec92af130ebf9f5"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/47",
-        "actor": {
-          "npcId": 10603,
-          "source": "cab-5b15cebd889f38516e15fe6a1c76c979:8288989541835399119",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10603
-          ],
-          "splitSource": null,
-          "metadata": "10603-live/metadata.json",
-          "skeleton": "10603-live/skeleton.json",
-          "binary": "10603-live/original.skel.bytes",
-          "atlas": "10603-live/original.atlas.txt",
-          "regions": "10603-live/regions.json",
-          "materials": "10603-live/materials.json",
-          "package": "10603-live/native.bytes",
-          "counts": {
-            "bones": 133,
-            "slots": 85,
-            "skins": 1,
-            "animations": 2,
-            "ik": 4,
-            "transform": 8,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1117512884a51e9a5.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/117512884a51e9a5.asset",
         "sha256": "db131758d4503f4e0320a7a00c8424028dccc97541958801a31d4bd94dcd93c9",
@@ -6147,11 +4427,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/2b79c3e8f84c1be7.bytes",
-      "previous_sha256": "641b8b915e8d470d0040cca30ba87108e6d0a162dc8bb41b747cab41c5cf4a79",
       "sha256": "641b8b915e8d470d0040cca30ba87108e6d0a162dc8bb41b747cab41c5cf4a79",
       "meta_sha256": "217ac67e71a2dd30704515b8ab196840e838219d6664876f791a87f8cd460d59",
       "npc_id": 10604,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-e15380c6fa57388237e2cefe2ba0e870:-7439656820287264796",
         "fields": {
@@ -6232,43 +4510,6 @@
         "text_identity": "cab-e15380c6fa57388237e2cefe2ba0e870:2883884830900999189",
         "payload_sha256": "b957a55422195edde865f663e36049b37b520d7e929be505f8cc7373dd4dac86"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/48",
-        "actor": {
-          "npcId": 10604,
-          "source": "cab-e15380c6fa57388237e2cefe2ba0e870:-7439656820287264796",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10604
-          ],
-          "splitSource": null,
-          "metadata": "10604-live/metadata.json",
-          "skeleton": "10604-live/skeleton.json",
-          "binary": "10604-live/original.skel.bytes",
-          "atlas": "10604-live/original.atlas.txt",
-          "regions": "10604-live/regions.json",
-          "materials": "10604-live/materials.json",
-          "package": "10604-live/native.bytes",
-          "counts": {
-            "bones": 219,
-            "slots": 114,
-            "skins": 1,
-            "animations": 3,
-            "ik": 8,
-            "transform": 3,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "1",
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~12b79c3e8f84c1be7.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/2b79c3e8f84c1be7.asset",
         "sha256": "56a173428a19be2040d61c6743b72cfd12d510b640a976bb5b1eeedc40ec9f4d",
@@ -6278,11 +4519,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/d480ffeeb23298a7.bytes",
-      "previous_sha256": "7a9ff3fa415d82865e0c39684dfb1fbba358b1338bc88151fb81e60e844f19d9",
       "sha256": "7a9ff3fa415d82865e0c39684dfb1fbba358b1338bc88151fb81e60e844f19d9",
       "meta_sha256": "840747fc700901419c3682c6423e63099c86850945baa5071be3589f55bf2d8a",
       "npc_id": 10605,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-8c7273eb22e27f4fc2ac5784d5790fce:8901575313520350642",
         "fields": {
@@ -6363,42 +4602,6 @@
         "text_identity": "cab-8c7273eb22e27f4fc2ac5784d5790fce:6427957791539794183",
         "payload_sha256": "a0681cbafca2084a8f010d7265e048554f322921d0d75af692ea0160b8d71361"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/49",
-        "actor": {
-          "npcId": 10605,
-          "source": "cab-8c7273eb22e27f4fc2ac5784d5790fce:8901575313520350642",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10605
-          ],
-          "splitSource": null,
-          "metadata": "10605-live/metadata.json",
-          "skeleton": "10605-live/skeleton.json",
-          "binary": "10605-live/original.skel.bytes",
-          "atlas": "10605-live/original.atlas.txt",
-          "regions": "10605-live/regions.json",
-          "materials": "10605-live/materials.json",
-          "package": "10605-live/native.bytes",
-          "counts": {
-            "bones": 219,
-            "slots": 84,
-            "skins": 1,
-            "animations": 2,
-            "ik": 0,
-            "transform": 8,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1d480ffeeb23298a7.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/d480ffeeb23298a7.asset",
         "sha256": "0436d714b2cca423e34f9786c35a372e02103f6a670f8bc198e565e8f5714c59",
@@ -6408,11 +4611,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/c7d8234b3ef20f31.bytes",
-      "previous_sha256": "4d0bc3f41fc54b965ca2a0943a2057247b8d0f7daf6bf8f8a7084a565d455cfd",
       "sha256": "4d0bc3f41fc54b965ca2a0943a2057247b8d0f7daf6bf8f8a7084a565d455cfd",
       "meta_sha256": "c2a008328d80a4e9bf2ec0f5a9819ae7c6875654fafa2582e88ad4939cdc35b8",
       "npc_id": 10606,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-e31c4ab0beae94e69e78c1b31d2cb58d:-6604795033232497346",
         "fields": {
@@ -6493,42 +4694,6 @@
         "text_identity": "cab-e31c4ab0beae94e69e78c1b31d2cb58d:-746482309478198880",
         "payload_sha256": "0116bb8604ea68f564e8e33ab7c63cdd3b8a7104aabe222aef1346769b773797"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/50",
-        "actor": {
-          "npcId": 10606,
-          "source": "cab-e31c4ab0beae94e69e78c1b31d2cb58d:-6604795033232497346",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10606
-          ],
-          "splitSource": null,
-          "metadata": "10606-live/metadata.json",
-          "skeleton": "10606-live/skeleton.json",
-          "binary": "10606-live/original.skel.bytes",
-          "atlas": "10606-live/original.atlas.txt",
-          "regions": "10606-live/regions.json",
-          "materials": "10606-live/materials.json",
-          "package": "10606-live/native.bytes",
-          "counts": {
-            "bones": 279,
-            "slots": 101,
-            "skins": 1,
-            "animations": 2,
-            "ik": 2,
-            "transform": 0,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1c7d8234b3ef20f31.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/c7d8234b3ef20f31.asset",
         "sha256": "8ec22f6891eeefbf38f7ae25c9b883b2cb97fe4ba1cf4362585b89626ea869d1",
@@ -6538,11 +4703,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/f7b8940ff084c8d5.bytes",
-      "previous_sha256": "c8903d60cb4ca3528468ff4aec9a6c51885a855e0f581dd2ab51c1c76778efe8",
       "sha256": "c8903d60cb4ca3528468ff4aec9a6c51885a855e0f581dd2ab51c1c76778efe8",
       "meta_sha256": "2a3eb90b31fb6cb5786ae33641c97e509a994ddfcf9733005e319ceee4f637d3",
       "npc_id": 10607,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-705329ab054142552e9c63537aa8295e:-692037904022444",
         "fields": {
@@ -6623,42 +4786,6 @@
         "text_identity": "cab-705329ab054142552e9c63537aa8295e:7429533262479570491",
         "payload_sha256": "de0f79336f7379d38134f60febbf340f7c31c47e16f240e1bfe0b79d78fa97c9"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/51",
-        "actor": {
-          "npcId": 10607,
-          "source": "cab-705329ab054142552e9c63537aa8295e:-692037904022444",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10607
-          ],
-          "splitSource": null,
-          "metadata": "10607-live/metadata.json",
-          "skeleton": "10607-live/skeleton.json",
-          "binary": "10607-live/original.skel.bytes",
-          "atlas": "10607-live/original.atlas.txt",
-          "regions": "10607-live/regions.json",
-          "materials": "10607-live/materials.json",
-          "package": "10607-live/native.bytes",
-          "counts": {
-            "bones": 90,
-            "slots": 71,
-            "skins": 1,
-            "animations": 2,
-            "ik": 6,
-            "transform": 9,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1f7b8940ff084c8d5.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/f7b8940ff084c8d5.asset",
         "sha256": "a095812d7041430e6135ece9a864f6f8745649dcf4d659d54ccb358c2ff897d3",
@@ -6668,11 +4795,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/4e1b760d6f8c055b.bytes",
-      "previous_sha256": "fbcf7fcac789230a096ea1dbb7d345743176666635d6b0c6d7442c76973bce8c",
       "sha256": "fbcf7fcac789230a096ea1dbb7d345743176666635d6b0c6d7442c76973bce8c",
       "meta_sha256": "e506ddb9d83dcb1503e37754ff6fbc6f76f04550dbdfec175b2552f7bf28d521",
       "npc_id": 10608,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-2b5400a8d89c728d94963646c9798fe8:-1974014161775790361",
         "fields": {
@@ -6753,42 +4878,6 @@
         "text_identity": "cab-2b5400a8d89c728d94963646c9798fe8:-2788429997155044672",
         "payload_sha256": "25dcb7ff0cd25b326eb56ddbfa94b0fb0cf077b24169dcf6e976ea2461d29c6b"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/53",
-        "actor": {
-          "npcId": 10608,
-          "source": "cab-2b5400a8d89c728d94963646c9798fe8:-1974014161775790361",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10608
-          ],
-          "splitSource": null,
-          "metadata": "10608-live/metadata.json",
-          "skeleton": "10608-live/skeleton.json",
-          "binary": "10608-live/original.skel.bytes",
-          "atlas": "10608-live/original.atlas.txt",
-          "regions": "10608-live/regions.json",
-          "materials": "10608-live/materials.json",
-          "package": "10608-live/native.bytes",
-          "counts": {
-            "bones": 451,
-            "slots": 190,
-            "skins": 1,
-            "animations": 2,
-            "ik": 1,
-            "transform": 12,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~14e1b760d6f8c055b.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/4e1b760d6f8c055b.asset",
         "sha256": "0f58cde9c052451f631ec12b22fa827d9cb0505afa9d979cb9419dccdf62abe0",
@@ -6798,11 +4887,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/7ab9253116ca0b9a.bytes",
-      "previous_sha256": "012bc9cf7ef05160baada3b94ff20780dacd26a107ddf364d04f190deb85f8b1",
       "sha256": "012bc9cf7ef05160baada3b94ff20780dacd26a107ddf364d04f190deb85f8b1",
       "meta_sha256": "71461cbc9582a69ae4cac2d369f35d700aeef8c041f1dece9d2b78735fd76bcc",
       "npc_id": 10701,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-8d2c608457b43a1ca7cbeb48e21dcada:8017588084429123727",
         "fields": {
@@ -6883,42 +4970,6 @@
         "text_identity": "cab-8d2c608457b43a1ca7cbeb48e21dcada:-8499231337313167595",
         "payload_sha256": "adb9ee280a15dc647d1c261602d95da6921cb825a340ba32409431d60936fd4d"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/54",
-        "actor": {
-          "npcId": 10701,
-          "source": "cab-8d2c608457b43a1ca7cbeb48e21dcada:8017588084429123727",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10701
-          ],
-          "splitSource": null,
-          "metadata": "10701-live/metadata.json",
-          "skeleton": "10701-live/skeleton.json",
-          "binary": "10701-live/original.skel.bytes",
-          "atlas": "10701-live/original.atlas.txt",
-          "regions": "10701-live/regions.json",
-          "materials": "10701-live/materials.json",
-          "package": "10701-live/native.bytes",
-          "counts": {
-            "bones": 230,
-            "slots": 77,
-            "skins": 1,
-            "animations": 2,
-            "ik": 13,
-            "transform": 19,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~17ab9253116ca0b9a.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/7ab9253116ca0b9a.asset",
         "sha256": "4f8896930cf378a49321c3b903cb2d71ce83c81bcc383909b87bf34279f576f6",
@@ -6928,11 +4979,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/925da6cb829d9f8e.bytes",
-      "previous_sha256": "0018b2cd4ea153d5447a81993bbff75d8d5937c2df05e6ad3b76d9380d8bded5",
       "sha256": "0018b2cd4ea153d5447a81993bbff75d8d5937c2df05e6ad3b76d9380d8bded5",
       "meta_sha256": "467be8cf03d8cc8e47b09c16b4f2a6dd82534d5a6839840b9ea782bc93a0c430",
       "npc_id": 10702,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-1a5b6fda631423cfd96de185cbd49891:4428280447783866455",
         "fields": {
@@ -7013,42 +5062,6 @@
         "text_identity": "cab-1a5b6fda631423cfd96de185cbd49891:2332799761371931176",
         "payload_sha256": "353774cbd265064511dc9e16bb74cb154750f130769bd4d8d82aed11477c4bd8"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/55",
-        "actor": {
-          "npcId": 10702,
-          "source": "cab-1a5b6fda631423cfd96de185cbd49891:4428280447783866455",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10702
-          ],
-          "splitSource": null,
-          "metadata": "10702-live/metadata.json",
-          "skeleton": "10702-live/skeleton.json",
-          "binary": "10702-live/original.skel.bytes",
-          "atlas": "10702-live/original.atlas.txt",
-          "regions": "10702-live/regions.json",
-          "materials": "10702-live/materials.json",
-          "package": "10702-live/native.bytes",
-          "counts": {
-            "bones": 224,
-            "slots": 82,
-            "skins": 1,
-            "animations": 2,
-            "ik": 18,
-            "transform": 26,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1925da6cb829d9f8e.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/925da6cb829d9f8e.asset",
         "sha256": "598234ced1da0c7d020a3c431185610e9f639d58048c0a210deaec9837964a16",
@@ -7058,11 +5071,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/9806587d3bf21b71.bytes",
-      "previous_sha256": "14e2010791989e11fde710be7af44add4a77c6836d3f930844346f70737e1bcc",
       "sha256": "14e2010791989e11fde710be7af44add4a77c6836d3f930844346f70737e1bcc",
       "meta_sha256": "f420ab06ea0b8227d61d3e2ac9f1eacb9123579f8a887892cd054032dbc2fb1c",
       "npc_id": 10703,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-005b1d662bc698550d4cc8e548e6769d:-6553521179827367946",
         "fields": {
@@ -7151,42 +5162,6 @@
         "text_identity": "cab-005b1d662bc698550d4cc8e548e6769d:3100622706562228580",
         "payload_sha256": "46c0b4f5ec77dc56e7b51ad8a052b5020c4ce99372f3d4e1f9124ae623f68997"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/56",
-        "actor": {
-          "npcId": 10703,
-          "source": "cab-005b1d662bc698550d4cc8e548e6769d:-6553521179827367946",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10703
-          ],
-          "splitSource": null,
-          "metadata": "10703-live/metadata.json",
-          "skeleton": "10703-live/skeleton.json",
-          "binary": "10703-live/original.skel.bytes",
-          "atlas": "10703-live/original.atlas.txt",
-          "regions": "10703-live/regions.json",
-          "materials": "10703-live/materials.json",
-          "package": "10703-live/native.bytes",
-          "counts": {
-            "bones": 196,
-            "slots": 87,
-            "skins": 1,
-            "animations": 2,
-            "ik": 16,
-            "transform": 16,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~19806587d3bf21b71.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/9806587d3bf21b71.asset",
         "sha256": "6f6e76a0db396d5e8c4c6e3c062b2688a6a4d952d05c012901facec96b2eba8e",
@@ -7196,11 +5171,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/a68f24aef3085f20.bytes",
-      "previous_sha256": "f5a2607d4b886f4efc5fb3ccfe529395fe24ad4f3f7320d11bab0ea348de15fe",
       "sha256": "f5a2607d4b886f4efc5fb3ccfe529395fe24ad4f3f7320d11bab0ea348de15fe",
       "meta_sha256": "f974f212b1bc4cefe4b583a7cf664cc62d91f0f6597483611128a748b7bc246a",
       "npc_id": 10704,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-21c7c0704d60a95b50dc0ce78b1889d6:-8828216087889451467",
         "fields": {
@@ -7281,42 +5254,6 @@
         "text_identity": "cab-21c7c0704d60a95b50dc0ce78b1889d6:7777223055148108451",
         "payload_sha256": "6dccb466c10f7b5ab1bee702a31a6ed172dfa28db41c24b123b03c1e6ebe5f8f"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/57",
-        "actor": {
-          "npcId": 10704,
-          "source": "cab-21c7c0704d60a95b50dc0ce78b1889d6:-8828216087889451467",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10704
-          ],
-          "splitSource": null,
-          "metadata": "10704-live/metadata.json",
-          "skeleton": "10704-live/skeleton.json",
-          "binary": "10704-live/original.skel.bytes",
-          "atlas": "10704-live/original.atlas.txt",
-          "regions": "10704-live/regions.json",
-          "materials": "10704-live/materials.json",
-          "package": "10704-live/native.bytes",
-          "counts": {
-            "bones": 161,
-            "slots": 88,
-            "skins": 1,
-            "animations": 2,
-            "ik": 3,
-            "transform": 4,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1a68f24aef3085f20.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/a68f24aef3085f20.asset",
         "sha256": "8c1570145014fc34db1c3a75a29a697ca0c96f2bc21b23fbc21344d8c7b16749",
@@ -7326,11 +5263,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/a36c50711cc68efd.bytes",
-      "previous_sha256": "958981b173cc1c87d58e336823f33a7f58a8997fa092c43411f5aa5393699f2f",
       "sha256": "958981b173cc1c87d58e336823f33a7f58a8997fa092c43411f5aa5393699f2f",
       "meta_sha256": "9155e4f04abc8269a4e03555ad5e6a57936e5a8be67e8edc88cae663f8850581",
       "npc_id": 10705,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-f9f920d997a991a6027f4d340c97ac84:1754282132405711361",
         "fields": {
@@ -7411,42 +5346,6 @@
         "text_identity": "cab-f9f920d997a991a6027f4d340c97ac84:-6024693649937472498",
         "payload_sha256": "aa9fb969afa129541872c6427540abce0dbd68abc3b44ef2909c4e0d42241e2d"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/58",
-        "actor": {
-          "npcId": 10705,
-          "source": "cab-f9f920d997a991a6027f4d340c97ac84:1754282132405711361",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10705
-          ],
-          "splitSource": null,
-          "metadata": "10705-live/metadata.json",
-          "skeleton": "10705-live/skeleton.json",
-          "binary": "10705-live/original.skel.bytes",
-          "atlas": "10705-live/original.atlas.txt",
-          "regions": "10705-live/regions.json",
-          "materials": "10705-live/materials.json",
-          "package": "10705-live/native.bytes",
-          "counts": {
-            "bones": 167,
-            "slots": 107,
-            "skins": 1,
-            "animations": 2,
-            "ik": 4,
-            "transform": 3,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1a36c50711cc68efd.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/a36c50711cc68efd.asset",
         "sha256": "8a012bbbb6978177c014c644798bc4686a3396415a172953ef1cf443ea0932bd",
@@ -7456,11 +5355,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/8e6856d3f682df9f.bytes",
-      "previous_sha256": "9aeedd3532b52d637a7d5e7e19bdc98c7f058804ff7f6b4a6f4a2ce9728b651b",
       "sha256": "9aeedd3532b52d637a7d5e7e19bdc98c7f058804ff7f6b4a6f4a2ce9728b651b",
       "meta_sha256": "e14457538b43d80d812d96a49967e7c8143f978c3a470b93af62c7db62adec5b",
       "npc_id": 10706,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-996cad6d06dbaf5b58f862de7ea3c928:-3733012435630179",
         "fields": {
@@ -7541,42 +5438,6 @@
         "text_identity": "cab-996cad6d06dbaf5b58f862de7ea3c928:6097229853813245955",
         "payload_sha256": "40244ffd2e1a9a2c8e05b70660a12c2e388dc75da81a06cf9fbae554b95f3e57"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/59",
-        "actor": {
-          "npcId": 10706,
-          "source": "cab-996cad6d06dbaf5b58f862de7ea3c928:-3733012435630179",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10706
-          ],
-          "splitSource": null,
-          "metadata": "10706-live/metadata.json",
-          "skeleton": "10706-live/skeleton.json",
-          "binary": "10706-live/original.skel.bytes",
-          "atlas": "10706-live/original.atlas.txt",
-          "regions": "10706-live/regions.json",
-          "materials": "10706-live/materials.json",
-          "package": "10706-live/native.bytes",
-          "counts": {
-            "bones": 157,
-            "slots": 84,
-            "skins": 1,
-            "animations": 2,
-            "ik": 0,
-            "transform": 8,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~18e6856d3f682df9f.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/8e6856d3f682df9f.asset",
         "sha256": "0ec86168e8eb9f4ee85ac80dfdb2718b3d984669e59f1aaa2c53bf102d360cb3",
@@ -7586,11 +5447,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/184154d37ef668ff.bytes",
-      "previous_sha256": "f4b63bb0eba976a448aa17d26dfc6207233ad9a4a15f35ac7f6cbcedee902e2f",
       "sha256": "f4b63bb0eba976a448aa17d26dfc6207233ad9a4a15f35ac7f6cbcedee902e2f",
       "meta_sha256": "9c21f58c39b0e39b464dd8aee6d0b7e8eca32899c9b8d2dccc4f4bb5b3bb2c20",
       "npc_id": 10707,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-8996ba85d1bf9771ae338fb94dbfaf7f:6631197103355484475",
         "fields": {
@@ -7671,42 +5530,6 @@
         "text_identity": "cab-8996ba85d1bf9771ae338fb94dbfaf7f:-27491762832662405",
         "payload_sha256": "1978cce4c3527b62a5118bdeed8e629f63cb7fd242d4a8b87073ff58ed2f6a56"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/60",
-        "actor": {
-          "npcId": 10707,
-          "source": "cab-8996ba85d1bf9771ae338fb94dbfaf7f:6631197103355484475",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10707
-          ],
-          "splitSource": null,
-          "metadata": "10707-live/metadata.json",
-          "skeleton": "10707-live/skeleton.json",
-          "binary": "10707-live/original.skel.bytes",
-          "atlas": "10707-live/original.atlas.txt",
-          "regions": "10707-live/regions.json",
-          "materials": "10707-live/materials.json",
-          "package": "10707-live/native.bytes",
-          "counts": {
-            "bones": 198,
-            "slots": 90,
-            "skins": 1,
-            "animations": 2,
-            "ik": 4,
-            "transform": 3,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1184154d37ef668ff.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/184154d37ef668ff.asset",
         "sha256": "6f814087f7206fea315c5f00de4c6f63d549b50980198d602522ea4a91ef0f8a",
@@ -7716,11 +5539,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/640c20244ffd1a97.bytes",
-      "previous_sha256": "8ca6b4efeda92bca71304dfb940b66931aa59c2bfa8b0e79924cdbd7a4b9ec08",
       "sha256": "8ca6b4efeda92bca71304dfb940b66931aa59c2bfa8b0e79924cdbd7a4b9ec08",
       "meta_sha256": "25347385ab550387d1377a79d01b88a8e4da508b780370c6bf35772ce7a08ca4",
       "npc_id": 10708,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-8fb6b96b2370aeeb905abd9914838e33:-2296470635986263368",
         "fields": {
@@ -7801,42 +5622,6 @@
         "text_identity": "cab-8fb6b96b2370aeeb905abd9914838e33:-1467286024672860155",
         "payload_sha256": "e7175872796abfd5840c8ae367391cc488e58b4d4e3afd42b2d40901236a0be8"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/62",
-        "actor": {
-          "npcId": 10708,
-          "source": "cab-8fb6b96b2370aeeb905abd9914838e33:-2296470635986263368",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10708
-          ],
-          "splitSource": null,
-          "metadata": "10708-live/metadata.json",
-          "skeleton": "10708-live/skeleton.json",
-          "binary": "10708-live/original.skel.bytes",
-          "atlas": "10708-live/original.atlas.txt",
-          "regions": "10708-live/regions.json",
-          "materials": "10708-live/materials.json",
-          "package": "10708-live/native.bytes",
-          "counts": {
-            "bones": 295,
-            "slots": 150,
-            "skins": 1,
-            "animations": 2,
-            "ik": 2,
-            "transform": 11,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1640c20244ffd1a97.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/640c20244ffd1a97.asset",
         "sha256": "b98984fafcba5385656f0714b77614b2c6c22b02f4945b2393d720584a285dd2",
@@ -7846,11 +5631,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/82c9b12edd1fa314.bytes",
-      "previous_sha256": "5ea8b784fd47fc74132a5985b9e17a99c75fca30b5684831b3b156636d1d8a55",
       "sha256": "5ea8b784fd47fc74132a5985b9e17a99c75fca30b5684831b3b156636d1d8a55",
       "meta_sha256": "a922f88ee5e8b40e0d77228ede0ea8ac14010b3d19f0a0a44dfb4a7ff02bda79",
       "npc_id": 10801,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-8e8ad4e8c0fa5430382bb9c99755a6e3:-7733305484482465616",
         "fields": {
@@ -7931,42 +5714,6 @@
         "text_identity": "cab-8e8ad4e8c0fa5430382bb9c99755a6e3:7416048491709624446",
         "payload_sha256": "87a13474c6a35be14f02d2729b635f74f658afa6edfeabb805e7f61121794e52"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/65",
-        "actor": {
-          "npcId": 10801,
-          "source": "cab-8e8ad4e8c0fa5430382bb9c99755a6e3:-7733305484482465616",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10801
-          ],
-          "splitSource": null,
-          "metadata": "10801-live/metadata.json",
-          "skeleton": "10801-live/skeleton.json",
-          "binary": "10801-live/original.skel.bytes",
-          "atlas": "10801-live/original.atlas.txt",
-          "regions": "10801-live/regions.json",
-          "materials": "10801-live/materials.json",
-          "package": "10801-live/native.bytes",
-          "counts": {
-            "bones": 328,
-            "slots": 122,
-            "skins": 1,
-            "animations": 2,
-            "ik": 0,
-            "transform": 3,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~182c9b12edd1fa314.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/82c9b12edd1fa314.asset",
         "sha256": "48b92356fc576505b91f0fad7d26daafc78a3b18ace5fa79abe25254a102283d",
@@ -7976,11 +5723,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/255acca867eb992b.bytes",
-      "previous_sha256": "8636b209915d359fd07f68813257185e8710c541b1cb64565b0dc2f0439bc9ac",
       "sha256": "8636b209915d359fd07f68813257185e8710c541b1cb64565b0dc2f0439bc9ac",
       "meta_sha256": "d3c8cc0581406c42b66f13b4ecec9436671b2f21092a5e9b124c33cbe046f677",
       "npc_id": 10802,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-7e82d2044c76b7adbc64b7fa58666c89:6104009162938622829",
         "fields": {
@@ -8061,42 +5806,6 @@
         "text_identity": "cab-7e82d2044c76b7adbc64b7fa58666c89:7806459054717379845",
         "payload_sha256": "11a425c701a975b60a0dd3c161fb5ecd6c86b257274e56abf7b8136742bb9082"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/66",
-        "actor": {
-          "npcId": 10802,
-          "source": "cab-7e82d2044c76b7adbc64b7fa58666c89:6104009162938622829",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10802
-          ],
-          "splitSource": null,
-          "metadata": "10802-live/metadata.json",
-          "skeleton": "10802-live/skeleton.json",
-          "binary": "10802-live/original.skel.bytes",
-          "atlas": "10802-live/original.atlas.txt",
-          "regions": "10802-live/regions.json",
-          "materials": "10802-live/materials.json",
-          "package": "10802-live/native.bytes",
-          "counts": {
-            "bones": 284,
-            "slots": 100,
-            "skins": 1,
-            "animations": 2,
-            "ik": 0,
-            "transform": 4,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1255acca867eb992b.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/255acca867eb992b.asset",
         "sha256": "759b1b72e96771910cf05e8f7cf293ffc71ae5a46ca9ded953364920c69844cd",
@@ -8106,11 +5815,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/0c6010f22321b8a2.bytes",
-      "previous_sha256": "d9ae7a84d094bd87883a8931fd32c524a69206720b68f496e893df2679e2951a",
       "sha256": "d9ae7a84d094bd87883a8931fd32c524a69206720b68f496e893df2679e2951a",
       "meta_sha256": "50c06117d4dec1ed769936c38c63a0fda540c8db12a7ae8470aec9d9c00a8866",
       "npc_id": 10803,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-fbcf7f567caa1d2aa429431238e57851:6737566396957976278",
         "fields": {
@@ -8191,42 +5898,6 @@
         "text_identity": "cab-fbcf7f567caa1d2aa429431238e57851:-6220574023603985957",
         "payload_sha256": "0df8644e9f769fafab06c3c8474f6a14d2e64a351436a32cadbaae962cecc50c"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/67",
-        "actor": {
-          "npcId": 10803,
-          "source": "cab-fbcf7f567caa1d2aa429431238e57851:6737566396957976278",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10803
-          ],
-          "splitSource": null,
-          "metadata": "10803-live/metadata.json",
-          "skeleton": "10803-live/skeleton.json",
-          "binary": "10803-live/original.skel.bytes",
-          "atlas": "10803-live/original.atlas.txt",
-          "regions": "10803-live/regions.json",
-          "materials": "10803-live/materials.json",
-          "package": "10803-live/native.bytes",
-          "counts": {
-            "bones": 183,
-            "slots": 65,
-            "skins": 1,
-            "animations": 2,
-            "ik": 0,
-            "transform": 12,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~10c6010f22321b8a2.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/0c6010f22321b8a2.asset",
         "sha256": "68debb86f26292208d91ea5b14b077c91c2392a52b5aea2b429358d07fb89b95",
@@ -8236,11 +5907,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/63772faba1308dde.bytes",
-      "previous_sha256": "244429114b64aee9a224f86b267a02f8fe25853971ae601b02f8aa6beb2c29b7",
       "sha256": "244429114b64aee9a224f86b267a02f8fe25853971ae601b02f8aa6beb2c29b7",
       "meta_sha256": "36a43dad9cc5672695b4e90ed56026cc16d8ba07fbc5fa4647b02f041431d098",
       "npc_id": 10804,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-3c4de8bff4a68e0c8cbf37fe8a36d7cf:-6793527308950790185",
         "fields": {
@@ -8321,42 +5990,6 @@
         "text_identity": "cab-3c4de8bff4a68e0c8cbf37fe8a36d7cf:-1753479453377245447",
         "payload_sha256": "d9af1d22dc966bd6af0f85584ac3a6a27f4ceaf60b177d8a4c35527f3598abe0"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/68",
-        "actor": {
-          "npcId": 10804,
-          "source": "cab-3c4de8bff4a68e0c8cbf37fe8a36d7cf:-6793527308950790185",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10804
-          ],
-          "splitSource": null,
-          "metadata": "10804-live/metadata.json",
-          "skeleton": "10804-live/skeleton.json",
-          "binary": "10804-live/original.skel.bytes",
-          "atlas": "10804-live/original.atlas.txt",
-          "regions": "10804-live/regions.json",
-          "materials": "10804-live/materials.json",
-          "package": "10804-live/native.bytes",
-          "counts": {
-            "bones": 259,
-            "slots": 114,
-            "skins": 1,
-            "animations": 2,
-            "ik": 3,
-            "transform": 33,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~163772faba1308dde.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/63772faba1308dde.asset",
         "sha256": "3330635976545f61b112d76c8774abf27218e7fb053d3702b278f77ba3db9c1e",
@@ -8366,11 +5999,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/b67ffa2067567d08.bytes",
-      "previous_sha256": "68cb2dec22cf89da6128e6aa2782826ca35f9301c11da06edd481bd30c4f94a2",
       "sha256": "68cb2dec22cf89da6128e6aa2782826ca35f9301c11da06edd481bd30c4f94a2",
       "meta_sha256": "34d7aa483d5ed76662ffc0e0ed2a964550c78d8ab0bdb1677682e35928e3aae3",
       "npc_id": 10805,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-3887921e4c525a17499bcfbcb1d70e19:-7605595210796418595",
         "fields": {
@@ -8451,42 +6082,6 @@
         "text_identity": "cab-3887921e4c525a17499bcfbcb1d70e19:-7227486193472493305",
         "payload_sha256": "948a5a1c917ea0c177fa96c4e7a7759627e2d60000f37d740a96d3a06fe9b229"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/69",
-        "actor": {
-          "npcId": 10805,
-          "source": "cab-3887921e4c525a17499bcfbcb1d70e19:-7605595210796418595",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10805
-          ],
-          "splitSource": null,
-          "metadata": "10805-live/metadata.json",
-          "skeleton": "10805-live/skeleton.json",
-          "binary": "10805-live/original.skel.bytes",
-          "atlas": "10805-live/original.atlas.txt",
-          "regions": "10805-live/regions.json",
-          "materials": "10805-live/materials.json",
-          "package": "10805-live/native.bytes",
-          "counts": {
-            "bones": 140,
-            "slots": 92,
-            "skins": 1,
-            "animations": 2,
-            "ik": 3,
-            "transform": 13,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1b67ffa2067567d08.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/b67ffa2067567d08.asset",
         "sha256": "a50ddb6a706c12b502decf6f1c8d2f322109cf4a79f67296ff0fd1dc0ec03c12",
@@ -8496,11 +6091,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/bdea994ad558c5cb.bytes",
-      "previous_sha256": "3929d2b8a2ed926f833052d65e9471c07ebe1a0b873fa60316ab23833fcc78ec",
       "sha256": "3929d2b8a2ed926f833052d65e9471c07ebe1a0b873fa60316ab23833fcc78ec",
       "meta_sha256": "7b4756742c5f877f55f8bd3b4d30bd84d7682e1b7a3501d07fbb65e8cfe83814",
       "npc_id": 10806,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-ab1aa4ea2cedbbabcb955a0b545c081e:-5602970096927107209",
         "fields": {
@@ -8581,42 +6174,6 @@
         "text_identity": "cab-ab1aa4ea2cedbbabcb955a0b545c081e:-7307930042467796849",
         "payload_sha256": "e5eae3b641c855ade3211d34b04aaa3bdf8cc94fd08b4e80290058bceabffed3"
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/70",
-        "actor": {
-          "npcId": 10806,
-          "source": "cab-ab1aa4ea2cedbbabcb955a0b545c081e:-5602970096927107209",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            10806
-          ],
-          "splitSource": null,
-          "metadata": "10806-live/metadata.json",
-          "skeleton": "10806-live/skeleton.json",
-          "binary": "10806-live/original.skel.bytes",
-          "atlas": "10806-live/original.atlas.txt",
-          "regions": "10806-live/regions.json",
-          "materials": "10806-live/materials.json",
-          "package": "10806-live/native.bytes",
-          "counts": {
-            "bones": 178,
-            "slots": 142,
-            "skins": 1,
-            "animations": 2,
-            "ik": 7,
-            "transform": 10,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1bdea994ad558c5cb.bytes"
-      },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/bdea994ad558c5cb.asset",
         "sha256": "045ba21b8702664841987db0f33c4d14c0ce7a0f39a14e4b0c3beb5d5d8f3749",
@@ -8626,11 +6183,9 @@
     },
     {
       "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/d53815cff9fc75b7.bytes",
-      "previous_sha256": "1945fca6172e12ae12d6d0ba0af573ee89be5897824cf4055386a1119162cd04",
       "sha256": "1945fca6172e12ae12d6d0ba0af573ee89be5897824cf4055386a1119162cd04",
       "meta_sha256": "a20bfa113b878f5b6a4631815a6cc5837713f0e44e8580489abc0dd1810af263",
       "npc_id": 11042,
-      "consumer_manifest": "884_156692",
       "skeleton_data": {
         "identity": "cab-343c58f69f00ce80b71a0f172a29086c:-4478475236122143345",
         "fields": {
@@ -8710,42 +6265,6 @@
         },
         "text_identity": "cab-343c58f69f00ce80b71a0f172a29086c:8894065851490197819",
         "payload_sha256": "58cbc2e30c9bf7c2410ea93d7f556fa27eabacbe8fce1f873aad234561510ceb"
-      },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "actor_pointer": "/actor_data/actors/96",
-        "actor": {
-          "npcId": 11042,
-          "source": "cab-343c58f69f00ce80b71a0f172a29086c:-4478475236122143345",
-          "scale": 0.009999999776482582,
-          "textureLoader": null,
-          "npcIds": [
-            11042
-          ],
-          "splitSource": null,
-          "metadata": "11042-live/metadata.json",
-          "skeleton": "11042-live/skeleton.json",
-          "binary": "11042-live/original.skel.bytes",
-          "atlas": "11042-live/original.atlas.txt",
-          "regions": "11042-live/regions.json",
-          "materials": "11042-live/materials.json",
-          "package": "11042-live/native.bytes",
-          "counts": {
-            "bones": 210,
-            "slots": 114,
-            "skins": 1,
-            "animations": 2,
-            "ik": 4,
-            "transform": 4,
-            "path": 0,
-            "physics": 0
-          },
-          "animationNames": [
-            "click_01",
-            "idle_01"
-          ]
-        },
-        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1d53815cff9fc75b7.bytes"
       },
       "wrapper": {
         "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/d53815cff9fc75b7.asset",

@@ -2,16 +2,7 @@
   "format": 1,
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
-  "inputs": [
-    {
-      "path": "assets/reference/current-existing-shaders-coverage-source-manifest.json",
-      "sha256": "7792c56fab207617f0dc36d87a1dc559f27067b5ca53e47351d5aeed2ff78d2b"
-    },
-    {
-      "path": "assets/reference/current-shader-supplements-source-manifest.json",
-      "sha256": "c9fccf13e16b9726058dda8f76111b1b56acaeaa1cf84f53aec7f49781a85b82"
-    }
-  ],
+  "inputs": [],
   "generator": {
     "path": "scripts/synchronize_current_shader_catalogs.py",
     "sha256": "1d4ae771fb084f09af60f2558600812a097cc67c03cae8e6fae3c519a3fa2ffd"
@@ -20,7 +11,6 @@
     {
       "path": "unity/Assets/Official/Combat/HudMaterials/Resources/Combat/battle-hud-materials.json",
       "type": "TextAsset",
-      "previous_sha256": "8aec38d5b77ada804cd9b78761bbcba786f87c2ac04074f1ef4101511a28c7d6",
       "sha256": "a109844f2e2572e64a569fe6fb97997649ed92f5a40e597145631e87d2cf985e",
       "meta_sha256": "a9fff69c7be688409625fb8d274495431774550c8fd3da3af72ef21c94d0b944"
     }
@@ -34,7 +24,6 @@
       ],
       "field": "sha256",
       "shader": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/HudEffectAdditive.shader",
-      "previous_sha256": "9aca7c8605e99013143eec8b578d72df1a2dced8462c9def1b009ecce9dc5d0b",
       "sha256": "f0a4c3b773c62db85405153319fc8c8c187726d00101b35a39d89bf10f36f96b"
     }
   ],

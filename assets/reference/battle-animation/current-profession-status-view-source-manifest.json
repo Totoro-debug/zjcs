@@ -3,7 +3,6 @@
   "catalog_sha256": "fe502e3510d8d341af7fbc5ed360aa6235c24638464053bc8ba54f2c17f5a9b5",
   "format": 1,
   "format_changed": true,
-  "historical_compatible_schemas": {},
   "inputs": {
     ".tools/source-packages/cloud/DefaultPackage/c34755d802f92d5386bf1372fc91982d.bundle": "a020b6df431185be590eba1819dcb0294dab543111161aade99a5eaba3634088",
     ".tools/source-packages/current/apk-code-manifest.json": "c52f0cccb0d62e9a9e241c9f2648ec02c98309fd0734557f59c3cfe59c5bd0c7",
@@ -23,7 +22,6 @@
     ".tools/source-packages/current/official-code/client-source/PlayPlayableByIndexData.cs": "a2391fe167210dbb7edc13d3299ece2f7329006ab7e6ea4c2270ccd212fd047a",
     ".tools/source-packages/current/official-code/client-source/ShieldRemainDataUpdateArgs.cs": "81adfe6f7e6d8bd1c2782e156fae84750651e43d45ddc94974c1044981dd9aec",
     ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
-    "assets/reference/battle-animation/profession-status-assets-source-manifest.json": "a1eff5cb4c75671e724c44cc2dc2f656eda80591efbb4ac8d44785b8e1a92b3e",
     "scripts/current_battle_entity_views.py": "d59d6871d55d1f658477815f27f96b0f74c45d88123a4257a43ff054c9fdf229",
     "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
     "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
@@ -35,7 +33,6 @@
     "scripts/stage_current_first_promotion_status_views.py": "9ed7e6039708069f21da439bed819daf81b457d8464249a28d98bf459ac9f6a3",
     "scripts/stage_current_partner_detail_prefab_components.py": "33a2752bf29302afb5af4b3516684338945ca56782fcfff9a9d1c7e7e48d9a3f",
     "scripts/stage_current_profession_status_views.py": "576d73e9d3a69ade46508b602ca0d2d7a593b908979f9fad273b68c73d64e57b",
-    "unity/Assets/Game/Resources/Combat/profession-statuses.json": "bee35d149f56e30d681a1d104c555d6b5cda21494b5f6cf788ff8e7b669ae5aa",
     "unity/Assets/Game/Runtime/Official/BattleStatusPlayables/ECFightStatusPlayableView.cs": "af94c000557177325d294523a795040b5400eaec6d3faf9c359abb15aee73d8c",
     "unity/Assets/Game/Runtime/Official/BattleStatusPlayables/ECFightStatusPlayableView.cs.meta": "7fee9c95856487e36db1e481e4f2440b110ace70b810ef5d396b2d1d494a2f8a",
     "unity/Assets/Game/Runtime/Official/EntityViews/ECViewDriver.cs": "50005bf41df35ab989c891c6c04655ea04678864bbdd4b7f275d65e6c58ea5dd",
@@ -65,11 +62,6 @@
         }
       },
       "format": "Current original child hierarchy and complete managed view registry; existing IDs/GUIDs and native dependency aliases retained. Actual formal battle lifecycle/rendering validation required.",
-      "historical": {
-        "input": ".tools/source-packages/cloud/DefaultPackage/c34755d802f92d5386bf1372fc91982d.bundle",
-        "input_sha256": "a020b6df431185be590eba1819dcb0294dab543111161aade99a5eaba3634088",
-        "receipt": "assets/reference/battle-animation/profession-status-assets-source-manifest.json"
-      },
       "id": 24378,
       "meta_sha256": "44032d5fb69a62738c4ba2404743dab3f3d8754b086c593d403c5d0a85095bbb",
       "native_driver": {
@@ -136,7 +128,6 @@
       },
       "obsolete_empty_fields": {},
       "path": "unity/Assets/Official/Combat/ProfessionStatuses/Resources/Combat/ProfessionStatuses/Prefabs/EcEntity/Fight/FightSkill/24378/24378.prefab",
-      "previous_sha256": "d497ae259b294d8bbd313d4ac75d401f7b133854bed382083cbc0897e2cae726",
       "replaced_references": {},
       "sha256": "57ddf6cb2900b69cacbbd676ccf282d48427edcbbf32e7a3804fbc15f663c835",
       "source": {

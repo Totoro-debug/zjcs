@@ -2,10 +2,7 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/current-weapon-resource-catalogs-source-manifest.json": "59948e263e81b38320cdece31a79855f7c3904e0300b268b87ce3193c1fb9a23",
-    "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json": "b9a9c4adbc341159fbdd1ffc0decbab25b257fe2e100c21dcfdad5b81e1409d1",
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
-    "assets/reference/battle-animation/embedded-mecanim-source-manifest.json": "f25c91857bc4d8b0f92e4313287795adc58bbb107776183132772be7a5db4969",
     "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/inventory.json": "17e27af1a10f48d25ad950a93eea62192a47b816158b1f8e38f085939d75ea22",
     "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/inventory.json.meta": "4c206210b9ec2883db5f4ff7a267b269f9a32011cdf48d0f452ffc49c6986b57",
     "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/atlas.asset": "51aadd3252388e69d2b7ee30d90176cdd006433946f2a280f0c3bf3928aaadcf",
@@ -43,7 +40,6 @@
     "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Prefabs/EcEntity/Fight/FightSkill/57780/playable_16040_SourceToHit.prefab.meta": "3622041fca491678083e9f9508220c33feb2d2480b5cd626ba21a95f1e932f17",
     "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/monster_3205.native.bytes": "25c63019787bf488d699996856aed2df3c7d9a66237a39d030c5b9213c05f6d4",
     "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/monster_3205.native.bytes.meta": "1c6dc6bcff0a3b44558a5fc69736103af5b8856cdd2226327329b24bfe918687",
-    "assets/reference/battle-animation/current-remaining-monster-packets-source-manifest.json": "935b354fde3e14a380d2237c249676783df00fb0b8db4975374051e419edbd8e",
     "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/monster_3205_Controller.controller": "aae6b345347b887ebc625ce885fb0553f6bd366989fcaa9b22fc45e066397a96",
     "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/monster_3205_Controller.controller.meta": "750bf8164086a4c6ed64107a722104674f2191fdfd50995f14e9a39ddf8d8533",
     "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/AppearanceAssets/Monster/monster_3205/stun_01.anim": "0f741347a6fe98b09f0635f3e7d4148dee712db2b516fc5f794df7a7264f46f0",
@@ -87,7 +83,6 @@
     "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/appearance-asset-manager-config.asset.meta": "c0fd9ff66a81356d999f8c6564b1e57d49bebe08d8d3334ef90fa6fefa72f912",
     "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/Resources/Combat/EmbeddedMonsterMecanim/monster_3205-Low.asset": "5decd060379d43fdf957875c05c89f2f891e0301fa7c074a64db790091fe5819",
     "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/Resources/Combat/EmbeddedMonsterMecanim/monster_3205-Low.asset.meta": "5bc60d35ed7181dc60609dee4effb02012f611fa01e24ba6ca3633d906429358",
-    "assets/reference/current-unanimous-texture-contents-source-manifest.json": "031c6a7eaed2c39c21fc910e9cb5e5e468143fe8f7a0053ce37d6a8bb27b2fe4",
     "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
     "scripts/bind_current_embedded_mecanim_catalogs.py": "cda66ec4ff486d959185411bec3e13bde2fae54be65ff6dc9f37f60d4e80ce73",
     "scripts/current_installed_output_proofs.py": "5f08e7d0454604775eb193f8818723aacc5373b08559754b611b9e711695de42",
@@ -104,44 +99,32 @@
     {
       "path": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/inventory.json",
       "sha256": "17e27af1a10f48d25ad950a93eea62192a47b816158b1f8e38f085939d75ea22",
-      "previous_sha256": "17e27af1a10f48d25ad950a93eea62192a47b816158b1f8e38f085939d75ea22",
-      "meta_sha256": "4c206210b9ec2883db5f4ff7a267b269f9a32011cdf48d0f452ffc49c6986b57",
-      "historical_receipt": "assets/reference/battle-animation/embedded-mecanim-source-manifest.json"
+      "meta_sha256": "4c206210b9ec2883db5f4ff7a267b269f9a32011cdf48d0f452ffc49c6986b57"
     },
     {
       "path": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/atlas.asset",
       "sha256": "51aadd3252388e69d2b7ee30d90176cdd006433946f2a280f0c3bf3928aaadcf",
-      "previous_sha256": "51aadd3252388e69d2b7ee30d90176cdd006433946f2a280f0c3bf3928aaadcf",
-      "meta_sha256": "5dc684204f6dbe223fe43090aeedef6a381bf1913b1a6ca2fc24efa437bd4d54",
-      "historical_receipt": "assets/reference/battle-animation/embedded-mecanim-source-manifest.json"
+      "meta_sha256": "5dc684204f6dbe223fe43090aeedef6a381bf1913b1a6ca2fc24efa437bd4d54"
     },
     {
       "path": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/monster_3205_TextureLoader_Low.asset",
       "sha256": "0d7974fbb0a21c750bfc92321adc33e9c2fb1ae1349c6caef615e02949a88172",
-      "previous_sha256": "0d7974fbb0a21c750bfc92321adc33e9c2fb1ae1349c6caef615e02949a88172",
-      "meta_sha256": "faca2968a70d63994fa04b9c00fffb29cba290c60fd0b07362f84fcfa15861d5",
-      "historical_receipt": "assets/reference/battle-animation/embedded-mecanim-source-manifest.json"
+      "meta_sha256": "faca2968a70d63994fa04b9c00fffb29cba290c60fd0b07362f84fcfa15861d5"
     },
     {
       "path": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/native-assets.asset",
       "sha256": "e5cf90dab16bb04cbbb16e05d9dff5ec9e951e97dbf890c8b1a99981a2ba9439",
-      "previous_sha256": "e5cf90dab16bb04cbbb16e05d9dff5ec9e951e97dbf890c8b1a99981a2ba9439",
-      "meta_sha256": "112b642fd712337a10ec6b7c4f10f4100b6df63c26ba582d1545aff1457501c1",
-      "historical_receipt": "assets/reference/battle-animation/embedded-mecanim-source-manifest.json"
+      "meta_sha256": "112b642fd712337a10ec6b7c4f10f4100b6df63c26ba582d1545aff1457501c1"
     },
     {
       "path": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/texture-resources.asset",
       "sha256": "2d7953781e3178a76c6b1e0d840486a64db393bd3b52897860e14821aa80f0d2",
-      "previous_sha256": "2d7953781e3178a76c6b1e0d840486a64db393bd3b52897860e14821aa80f0d2",
-      "meta_sha256": "b147eddd4a505f3474ad9c69061035bdf49ee837be27b6414599d59f491d3332",
-      "historical_receipt": "assets/reference/battle-animation/embedded-mecanim-source-manifest.json"
+      "meta_sha256": "b147eddd4a505f3474ad9c69061035bdf49ee837be27b6414599d59f491d3332"
     },
     {
       "path": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/Resources/Combat/EmbeddedMonsterMecanim/catalog.asset",
       "sha256": "e7b7a92a198dd818c0d792c1b505e8a2cbcd6f9658963a43f68d0a2f3ae016be",
-      "previous_sha256": "e7b7a92a198dd818c0d792c1b505e8a2cbcd6f9658963a43f68d0a2f3ae016be",
-      "meta_sha256": "214eacb7da888f58cd1972a4198cda9de365bda8ebebf5e4537a114283dabc96",
-      "historical_receipt": "assets/reference/battle-animation/embedded-mecanim-source-manifest.json"
+      "meta_sha256": "214eacb7da888f58cd1972a4198cda9de365bda8ebebf5e4537a114283dabc96"
     }
   ],
   "dependencies": [
@@ -150,7 +133,6 @@
       "sha256": "da58985919bd17ceb02bf09cdd6cbc56099970d7f96d13a1a39a08d5a3bc8415",
       "meta_sha256": "3622041fca491678083e9f9508220c33feb2d2480b5cd626ba21a95f1e932f17",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/56998",
         "manifest": "911_156995",
         "sha256": "da58985919bd17ceb02bf09cdd6cbc56099970d7f96d13a1a39a08d5a3bc8415",
@@ -173,7 +155,6 @@
       "sha256": "25c63019787bf488d699996856aed2df3c7d9a66237a39d030c5b9213c05f6d4",
       "meta_sha256": "1c6dc6bcff0a3b44558a5fc69736103af5b8856cdd2226327329b24bfe918687",
       "proof": {
-        "receipt": "assets/reference/battle-animation/current-remaining-monster-packets-source-manifest.json",
         "pointer": "/outputs/1",
         "manifest": "911_156995",
         "sha256": "25c63019787bf488d699996856aed2df3c7d9a66237a39d030c5b9213c05f6d4",
@@ -185,7 +166,6 @@
       "sha256": "aae6b345347b887ebc625ce885fb0553f6bd366989fcaa9b22fc45e066397a96",
       "meta_sha256": "750bf8164086a4c6ed64107a722104674f2191fdfd50995f14e9a39ddf8d8533",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/698",
         "manifest": "911_156995",
         "sha256": "aae6b345347b887ebc625ce885fb0553f6bd366989fcaa9b22fc45e066397a96",
@@ -265,7 +245,6 @@
       "sha256": "0f741347a6fe98b09f0635f3e7d4148dee712db2b516fc5f794df7a7264f46f0",
       "meta_sha256": "b822b7a50054d0eb65fe0e3009d9ffff3c2b917826f574499611dfa039b1c52d",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/710",
         "manifest": "911_156995",
         "sha256": "0f741347a6fe98b09f0635f3e7d4148dee712db2b516fc5f794df7a7264f46f0",
@@ -288,7 +267,6 @@
       "sha256": "e96584abff42cad7907e3cccc187f69755f9ce6a1e8b7d7a73cdd4bed1e65e5d",
       "meta_sha256": "93238385d096c6ecd3f471da678a0027a043bcb2ba3b4c8255d73404b05568af",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/706",
         "manifest": "911_156995",
         "sha256": "e96584abff42cad7907e3cccc187f69755f9ce6a1e8b7d7a73cdd4bed1e65e5d",
@@ -311,7 +289,6 @@
       "sha256": "51d91678aee6edef7eb2d7ac855651ed8106a856ee7812f38a254cd3f166b35f",
       "meta_sha256": "085c694d638a6b55dd7a4f7bd891ad41652320c73b6602d83c53eb9e89a123b3",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/690",
         "manifest": "911_156995",
         "sha256": "51d91678aee6edef7eb2d7ac855651ed8106a856ee7812f38a254cd3f166b35f",
@@ -334,7 +311,6 @@
       "sha256": "29ed1c5d6e39b29c0a728ff35071c5d1e4281f6911a7fb1ba3abbe605610cbca",
       "meta_sha256": "bad4ffe8256bd77019ffec4aef8ad51ed4609d40282fd4d312f72f3abd86d18a",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/680",
         "manifest": "911_156995",
         "sha256": "29ed1c5d6e39b29c0a728ff35071c5d1e4281f6911a7fb1ba3abbe605610cbca",
@@ -357,7 +333,6 @@
       "sha256": "f811b30b44e2a77f3ecfe5ab9454ddd8d25796f791db15b541ea164b74edccea",
       "meta_sha256": "8a6ddd32537b9ce13b62291bf89d7eb8c329fdbfaf02d14d4d47c52f5e407d6b",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/684",
         "manifest": "911_156995",
         "sha256": "f811b30b44e2a77f3ecfe5ab9454ddd8d25796f791db15b541ea164b74edccea",
@@ -380,7 +355,6 @@
       "sha256": "eabe277f393ce5cdba48b641a0f66d7fdbbccd6fad6de4220b63bab329652dbb",
       "meta_sha256": "b7c810ad5e025996f5492605eea8db21c61afeb15e4586c845be2589d3e0e64a",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/708",
         "manifest": "911_156995",
         "sha256": "eabe277f393ce5cdba48b641a0f66d7fdbbccd6fad6de4220b63bab329652dbb",
@@ -403,7 +377,6 @@
       "sha256": "4a555834163b74f414dde7c688f3e093d98394546fb6b0c152911e71c773fb9e",
       "meta_sha256": "25ee578d02daa98e13c9e258c882b436839ada516cb5da14a5c13ccc7816aaf3",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/688",
         "manifest": "911_156995",
         "sha256": "4a555834163b74f414dde7c688f3e093d98394546fb6b0c152911e71c773fb9e",
@@ -426,7 +399,6 @@
       "sha256": "eed28dda08af3e4fa85c991331f83c48d5167124b2ad9124979757060d2bb911",
       "meta_sha256": "af48724619a6b7124c890ac868e1c3d62c124d5bb242ad050bf0bb7cb19d026b",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/682",
         "manifest": "911_156995",
         "sha256": "eed28dda08af3e4fa85c991331f83c48d5167124b2ad9124979757060d2bb911",
@@ -449,7 +421,6 @@
       "sha256": "1f485f3591698ae06e98abe925c16e9da176c37dc9f8844a7a3fcb8bdaf980c9",
       "meta_sha256": "f248f77916ef47b60a34de1d8afa04eef93790cb601a4137da8b9143df6e809a",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/686",
         "manifest": "911_156995",
         "sha256": "1f485f3591698ae06e98abe925c16e9da176c37dc9f8844a7a3fcb8bdaf980c9",
@@ -472,7 +443,6 @@
       "sha256": "55fe0bfca804edc5220db676252f79619cebf3342d4437b09ad97a95adeba168",
       "meta_sha256": "276424547e59d400b71a53cab2629571ed69fbaf34e6790d884861310458ee3f",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/692",
         "manifest": "911_156995",
         "sha256": "55fe0bfca804edc5220db676252f79619cebf3342d4437b09ad97a95adeba168",
@@ -495,7 +465,6 @@
       "sha256": "9f2bf50747a88957409b7c795f0ce4502df02bcde3842af49defad4dc1d62308",
       "meta_sha256": "261b28b341e4b2c4917c0e7d1a13cdcbeca3066a3cf8d20fb5b42bfa437b8582",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/700",
         "manifest": "911_156995",
         "sha256": "9f2bf50747a88957409b7c795f0ce4502df02bcde3842af49defad4dc1d62308",
@@ -616,7 +585,6 @@
       "sha256": "174f74e47b0cf93909921a9e53c648357df25694dfcc07540489aac11300ceb2",
       "meta_sha256": "4ba67140eacfb46700e38f2c8525a5f5225b3d22965e12b1308b90b0e49364bd",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/10",
         "manifest": "911_156995",
         "sha256": "174f74e47b0cf93909921a9e53c648357df25694dfcc07540489aac11300ceb2",
@@ -639,7 +607,6 @@
       "sha256": "f85d0983d8e876a92ef20238a14f3686fb57f458a2e5f77808f77999be08ba0e",
       "meta_sha256": "3a7ef2f8209f26388da7b077511617f8e69794dc55abeabbb26089f664a111b0",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/702",
         "manifest": "911_156995",
         "sha256": "f85d0983d8e876a92ef20238a14f3686fb57f458a2e5f77808f77999be08ba0e",
@@ -662,7 +629,6 @@
       "sha256": "6f1c50f0c6d180660fc146c89c83ad2e973ca24ac5407eaa3fa19ae674ad0a89",
       "meta_sha256": "275c55fee312e3ba3748d4dd6865822d62d2dfb4e54d0694dc79d7688b95aa47",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/70485",
         "manifest": "911_156995",
         "sha256": "6f1c50f0c6d180660fc146c89c83ad2e973ca24ac5407eaa3fa19ae674ad0a89",
@@ -687,7 +653,6 @@
       "sha256": "06aa5b0ddb4c4f395773e6638ae52290e48d6b2dd186d5d225949a2771891e2d",
       "meta_sha256": "c861e699cd6a6728864fca1b04d1586fc0d1cd61ff1c4520773b386b4be8884b",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/70487",
         "manifest": "911_156995",
         "sha256": "06aa5b0ddb4c4f395773e6638ae52290e48d6b2dd186d5d225949a2771891e2d",
@@ -712,7 +677,6 @@
       "sha256": "e06a29c253a85538afeef36da5e3f56ce95d49fb2fb53ed69d5d88d9f5ec2027",
       "meta_sha256": "ba81fb997cf051be79b1fe1d57266f5e483e3a89c361c6d9bb4d0f5afbbaa504",
       "proof": {
-        "receipt": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
         "pointer": "/outputs/70489",
         "manifest": "911_156995",
         "sha256": "e06a29c253a85538afeef36da5e3f56ce95d49fb2fb53ed69d5d88d9f5ec2027",
@@ -737,7 +701,6 @@
       "sha256": "22730dd754226949a2f5fb28728a74c0a12325aabef4e7e58baada5af2424ea8",
       "meta_sha256": "c0fd9ff66a81356d999f8c6564b1e57d49bebe08d8d3334ef90fa6fefa72f912",
       "proof": {
-        "receipt": "assets/reference/current-weapon-resource-catalogs-source-manifest.json",
         "pointer": "/outputs/0",
         "manifest": "911_156995",
         "sha256": "22730dd754226949a2f5fb28728a74c0a12325aabef4e7e58baada5af2424ea8",
@@ -749,7 +712,6 @@
       "sha256": "5decd060379d43fdf957875c05c89f2f891e0301fa7c074a64db790091fe5819",
       "meta_sha256": "5bc60d35ed7181dc60609dee4effb02012f611fa01e24ba6ca3633d906429358",
       "proof": {
-        "receipt": "assets/reference/current-unanimous-texture-contents-source-manifest.json",
         "pointer": "/outputs/4",
         "manifest": "911_156995",
         "sha256": "5decd060379d43fdf957875c05c89f2f891e0301fa7c074a64db790091fe5819",
@@ -1614,21 +1576,6 @@
           "transitions": 15
         }
       ]
-    },
-    "consumer_manifest": "884_156692",
-    "preserved_historical_prefab_provenance": {
-      "source": {
-        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_57780.bundle",
-        "bundle_hash": "387603bd80dfca42645d87011637acf5",
-        "path_id": "5734327683143305157",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/387603bd80dfca42645d87011637acf5.bundle",
-        "manifest": "884_156692",
-        "bundle_size": 38779,
-        "bundle_sha256": "065cb8ff4312aed5b12fad32573a3d453d20037a66a50fd698c67f02f1075752"
-      },
-      "root_sha256": "26768edd244c2247567be4dad8a103e0fe555480f0450648c928248da361f88e",
-      "path": "track (2)/Eff_Npc_WolfStone_Atk/MonsterModel_3205"
     }
   },
   "format_changed": false,

@@ -3,7 +3,6 @@
   "catalog_sha256": "3b5cc2f3d4edf76293bf0d6e67fbeb3369457550714e3e9faaabe334a6c0593b",
   "format": 1,
   "format_changed": true,
-  "historical_compatible_schemas": {},
   "inputs": {
     ".tools/source-packages/cloud/DefaultPackage/5d8be11c59d17f7ce3427c0f117d126e.bundle": "fe64bbb1e0950935548f095e4183167f1141e445fa8a41efe8865a7fde8c06ad",
     ".tools/source-packages/cloud/DefaultPackage/7090cf09a4e1d802201c96955a405497.bundle": "e0ab39a59b100ada05f7ce95468348fe1f7cd135c86c5141985e33c98392f558",
@@ -27,8 +26,6 @@
     ".tools/source-packages/current/official-code/client-source/ShieldRemainDataUpdateArgs.cs": "81adfe6f7e6d8bd1c2782e156fae84750651e43d45ddc94974c1044981dd9aec",
     ".tools/source-packages/current/official-code/client-source/StatusInvokedArgsToPlayPlayableWithSourceAndTargetDataConverter.cs": "0dff24c5bedbbcb2d8f3d89cd2f9cfa34c217ca719e0feb29adc2523b489ee75",
     ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
-    "assets/reference/battle-animation/air-combo-assets-source-manifest.json": "bef72f12ef11c2cd00f507bff120515af6387a99f7092f31e5557ba23515657f",
-    "assets/reference/battle-animation/current-air-combo-playable-source-manifest.json": "6c621479e926711a5ae8673180c7f0019ed29004d3f4a60d56362d648b698c2f",
     "scripts/current_battle_entity_views.py": "d59d6871d55d1f658477815f27f96b0f74c45d88123a4257a43ff054c9fdf229",
     "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
     "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
@@ -40,7 +37,6 @@
     "scripts/stage_current_air_combo_views.py": "e3e76239a906e6345a17890cd76901c586393f00477c536c0e1254cb28db201a",
     "scripts/stage_current_first_promotion_status_views.py": "9ed7e6039708069f21da439bed819daf81b457d8464249a28d98bf459ac9f6a3",
     "scripts/stage_current_partner_detail_prefab_components.py": "33a2752bf29302afb5af4b3516684338945ca56782fcfff9a9d1c7e7e48d9a3f",
-    "unity/Assets/Game/Resources/Combat/air-combo.json": "8971a0269187702a8bbf30e8dfb06e27bc10507f6c5565b42df6d2e0311678fe",
     "unity/Assets/Game/Runtime/Official/BattleSkillPlayables/PlayPlayableWithSourceAndTargetHandler.cs": "587d710057ed10158aaa43d18fd94675a89d99dbecee9b70b1b42de222c18cf6",
     "unity/Assets/Game/Runtime/Official/BattleSkillPlayables/PlayPlayableWithSourceAndTargetHandler.cs.meta": "445f8d6b324ef9c07941c566e0e71a00d47bcd445cbf935e329475ab681c1d8e",
     "unity/Assets/Game/Runtime/Official/BattleStatusPlayables/ECFightStatusPlayableView.cs": "af94c000557177325d294523a795040b5400eaec6d3faf9c359abb15aee73d8c",
@@ -77,11 +73,6 @@
         }
       },
       "format": "Current original child hierarchy and complete managed view registry; existing IDs/GUIDs and native dependency aliases retained. Actual formal battle lifecycle/rendering validation required.",
-      "historical": {
-        "input": ".tools/source-packages/cloud/DefaultPackage/5d8be11c59d17f7ce3427c0f117d126e.bundle",
-        "input_sha256": "fe64bbb1e0950935548f095e4183167f1141e445fa8a41efe8865a7fde8c06ad",
-        "receipt": "assets/reference/battle-animation/air-combo-assets-source-manifest.json"
-      },
       "id": 24269,
       "meta_sha256": "461201407225f99d1941ddbeebc9b0e908ee485d9fb9a61b4641c7e7c9f5a985",
       "native_driver": {
@@ -192,7 +183,6 @@
       },
       "obsolete_empty_fields": {},
       "path": "unity/Assets/Official/Combat/AirCombo/Resources/Combat/AirCombo/Prefabs/EcEntity/Fight/FightSkill/24269/24269.prefab",
-      "previous_sha256": "3fc1ed43895c0acb30276096117f540af18418f834e1d085629fdcb992e8a784",
       "replaced_references": {},
       "sha256": "1837d691b099a3b05503d80f19b2a588b0afa569d506d2e9870ebd038b3ec642",
       "source": {
@@ -225,11 +215,6 @@
         }
       },
       "format": "Current original child hierarchy and complete managed view registry; existing IDs/GUIDs and native dependency aliases retained. Actual formal battle lifecycle/rendering validation required.",
-      "historical": {
-        "input": ".tools/source-packages/cloud/DefaultPackage/7090cf09a4e1d802201c96955a405497.bundle",
-        "input_sha256": "e0ab39a59b100ada05f7ce95468348fe1f7cd135c86c5141985e33c98392f558",
-        "receipt": "assets/reference/battle-animation/air-combo-assets-source-manifest.json"
-      },
       "id": 24270,
       "meta_sha256": "be8f4c1ad16c7ce889844eec6620fbbfeeee05ad3b144f3256c2c993ac8ab61a",
       "native_driver": {
@@ -296,7 +281,6 @@
       },
       "obsolete_empty_fields": {},
       "path": "unity/Assets/Official/Combat/AirCombo/Resources/Combat/AirCombo/Prefabs/EcEntity/Fight/FightSkill/24270/24270.prefab",
-      "previous_sha256": "5b28a84892ee946723de4d890175520d11261f4f202ef201c74e79141cd7a7c2",
       "replaced_references": {},
       "sha256": "a8dafd4ecac721dc91a72ec3625e206a7f6b64ae87827273f887bea4dab851cc",
       "source": {

@@ -2,7 +2,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/demon-result-native-source-manifest.json": "ec1c93124b735bd8bf54905a35f5b41a6652e88d63b06ac19691c892494eaf04",
     "unity/Assets/Official/Combat/DemonResult/GameEndPanelDemonKing.prefab": "ff6966157e804c61b42bba16006defe9ad420cde07f6afa24b180a7f8dd7c12e",
     "unity/Assets/Official/Combat/DemonResult/GameEndPanelDemonKing.prefab.meta": "a220026b0a5d18c04af5b211e66294248c65e1260ef1fccd3256b43ec844b182",
     ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
@@ -25,16 +24,6 @@
     "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
     "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
     "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4"
-  },
-  "historical_source": {
-    "bundle": "defaultpackage_assets_prefabs_ui_fight_gameendpaneldemonking.bundle",
-    "bundle_hash": "9c58212efc741b3eb688c2b001f8ddcb",
-    "path_id": "4351619233202796210",
-    "origin": "official_cdn",
-    "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/9c58212efc741b3eb688c2b001f8ddcb.bundle",
-    "manifest": "884_156692",
-    "bundle_size": 15700,
-    "bundle_sha256": "45d0658f4868f588510a8c4dee973447ae18d6ae36677ad4c77eac9e13d3ccce"
   },
   "current_source": {
     "bundle": "defaultpackage_assets_prefabs_ui_fight_gameendpaneldemonking.bundle",
@@ -2822,20 +2811,6 @@
       "sha256": "8050ef1b1fc52aa7a55d3bfc674638e7df32b271cfd26ae9c442e70912e412da"
     }
   },
-  "historical_external": [
-    "archive:/CAB-82d23b85b0bcf142fec6421d13000785/CAB-82d23b85b0bcf142fec6421d13000785",
-    "archive:/CAB-059fb3a0db4b2da56bfb9816f87a5c74/CAB-059fb3a0db4b2da56bfb9816f87a5c74",
-    "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-    "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
-    "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-    "archive:/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd/CAB-1cf1e9a8ee26e87433dd3b2a09f62dcd",
-    "Library/unity default resources",
-    "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-    "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
-    "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
-    "archive:/CAB-ad2a474d148da440146c931653b710ef/CAB-ad2a474d148da440146c931653b710ef",
-    "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc"
-  ],
   "current_external": [
     "archive:/CAB-82d23b85b0bcf142fec6421d13000785/CAB-82d23b85b0bcf142fec6421d13000785",
     "archive:/CAB-059fb3a0db4b2da56bfb9816f87a5c74/CAB-059fb3a0db4b2da56bfb9816f87a5c74",
@@ -2859,13 +2834,11 @@
   "removed_local_file_id": 114693062532245359,
   "output": {
     "path": "unity/Assets/Official/Combat/DemonResult/GameEndPanelDemonKing.prefab",
-    "previous_sha256": "ff6966157e804c61b42bba16006defe9ad420cde07f6afa24b180a7f8dd7c12e",
     "sha256": "439577253da1a2bab94330e232d92ed546118dc485f1ea9633b399e5674c06b4",
     "meta_sha256": "a220026b0a5d18c04af5b211e66294248c65e1260ef1fccd3256b43ec844b182"
   },
   "format_changed": true,
   "installed": true,
-  "historical_bundle_url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/9c58212efc741b3eb688c2b001f8ddcb.bundle",
   "validation": {
     "mode": "Isolated Unity native Play Mode",
     "visual_inspected": true,
@@ -2897,7 +2870,6 @@
       "unity/Assets/Official/Home/UI/PlayerInfo/FontAssetFontConfig.json.meta": "5b68561cf920266b8640210a85a71cd1aca5e97ca986ac37ed4ede419962b255",
       "unity/Assets/Official/Home/UI/Hud/home-hud-texts.json": "4f6f3c3afad346317a2b176ab42091faa79cae98f1dfab223556645d86381fab",
       "unity/Assets/Official/Home/UI/Hud/home-hud-texts.json.meta": "93987913b8b5bc3f0c3cf3c06ba21c8b6f1ae4b4155af24a5ce4e6ee16724f39",
-      "unity/Assets/Official/Home/UI/Hud/HomeHud.prefab": "3c4ca077b83678e6aae8fbc66cc903c5a86c72071af72ef6525977e33e55f1c9",
       "unity/Assets/Official/Home/UI/SceneGuider/Image/UI/World/World_Atlas/ImgMap_Avatar.asset": "06c8f3686f249bca9fe11a1eb1ca440554467191debe7fd0136650e46630ff03",
       "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-1024x2048-ASTC 6x6-World_Atlas-817e6d5a-444fb2ee4d.texture2d.asset": "df7ac6ff1597c0e1427e7ed71cc52faaea5715aa10cd05f7c2783a7fd96b0cfb",
       "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-1024x2048-ASTC 6x6-World_Atlas-817e6d5a-444fb2ee4d.texture2d.asset.meta": "a344af8af311bb6a4d833b076a79301a1713fe5c7fff88b206bb9b48d62fe8f5",
@@ -3082,7 +3054,6 @@
       "unity/Assets/Official/Home/UI/MainPanel/Animations/MainCanvas_HomeUI_Show.anim": "b98ea20df63502a280a0bc89a05632b557517c3997ac39cf2be738c84a34807e",
       "unity/Assets/Official/Home/UI/MainPanel/Animations/MainCanvas_HomeUI_Show.anim.meta": "edafd12e51174ae36135f96ff0696329762a8112adbd9a560a10908d2d513646",
       "unity/Assets/Official/Home/UI/MainPanel/Resources/Home/MainPanel/HomeUI.controller.meta": "3ec692fbfb88702c48f76036453b47514b2f4b4d3201a6ea89440f24f1fcfa18",
-      "unity/Assets/Official/Home/UI/Hud/HomeHud.prefab.meta": "225f07ecafd88ea20c68bebe56483af526ff0303f031c45d6b4858c4d8fd19be",
       "unity/Assets/Official/Home/UI/HudFrame/HomeHudFrame.prefab": "94393f57ff4d54eb9609e42ee63cfe8859ea7233a0c0a9661e28f1e99207a900",
       "unity/Assets/Official/Home/UI/ScreenFrame/Image/UI/Loading/ImgBg_loading_0.asset": "4283bdab13d38a5198e644debc42f9f655c614f11971d9b4c88675d66455583a",
       "unity/Assets/Official/Home/UI/ScreenFrame/Converted/34302e790a07c4f2.asset": "f82719b85729a2d4409d77507282de711210c9b6af9e15e32b6030c759c1b623",

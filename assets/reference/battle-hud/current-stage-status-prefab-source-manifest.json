@@ -15,7 +15,6 @@
     ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
     ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
-    "assets/reference/battle-hud/stage-status-native-source-manifest.json": "2d95e00ebf83c7423ad808cadc1e1a02deb82d9ffa622484e79bb3f5e50c27fc",
     "unity/Assets/Official/Combat/StageStatusUI/Resources/Combat/StageStatusUI/StageStatus.prefab": "978e88057c95de99afaf6ecb0d834d56f908af0c5bd27c9b3cf6918df1e2e150",
     "unity/Assets/Official/Combat/StageStatusUI/Resources/Combat/StageStatusUI/StageStatus.prefab.meta": "1aa598e4fae84193b15cedf04ecfb7af3dc2406d6945bdb17ff26bab1d50fd61",
     "scripts/bind_current_stage_status_prefab.py": "7b8bdae45cd360095c52d5017c604aa487e36d0d742324205d3a6fa395dd8150",
@@ -33,17 +32,6 @@
         "sha256": "978e88057c95de99afaf6ecb0d834d56f908af0c5bd27c9b3cf6918df1e2e150",
         "meta_sha256": "1aa598e4fae84193b15cedf04ecfb7af3dc2406d6945bdb17ff26bab1d50fd61"
       },
-      "historical_source": {
-        "bundle": "defaultpackage_assets_prefabs_ui_fight_fightmainpanel_fightmainpanel.bundle",
-        "bundle_hash": "255543441ba4e6f9b18441d1a3efea72",
-        "path_id": "-567942336766484324",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/255543441ba4e6f9b18441d1a3efea72.bundle",
-        "manifest": "884_156692",
-        "bundle_size": 28251,
-        "bundle_sha256": "d19692dcc1dbbe68948fb814a00814805f1290fd018e6fdab168b647755d9f8f"
-      },
-      "historical_bundle_url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/255543441ba4e6f9b18441d1a3efea72.bundle",
       "current_source": {
         "bundle": "defaultpackage_assets_prefabs_ui_fight_fightmainpanel_fightmainpanel.bundle",
         "bundle_hash": "5f11351714d08216495dad05fae41897",
@@ -308,26 +296,6 @@
           "sha256": "3d0a66bd81011833eab8a131640f284644786a2856821a1d0ccf7dcb5c554961"
         }
       },
-      "historical_external": [
-        "archive:/CAB-526ee235adb487199248718bd5d737cc/CAB-526ee235adb487199248718bd5d737cc",
-        "archive:/CAB-cfebe2ffdbf3d486feaaecee723f2954/CAB-cfebe2ffdbf3d486feaaecee723f2954",
-        "archive:/CAB-0e839cfcaa1bb6f4eb7b3eb71d8ceffc/CAB-0e839cfcaa1bb6f4eb7b3eb71d8ceffc",
-        "archive:/CAB-e762ea608b200f050f7bceda255ed795/CAB-e762ea608b200f050f7bceda255ed795",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-e029d24123171860a7726071c39f6714/CAB-e029d24123171860a7726071c39f6714",
-        "archive:/CAB-9ca230ad2c5cb2471b0d7b1ac70f885b/CAB-9ca230ad2c5cb2471b0d7b1ac70f885b",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-75beb44a6ace3f224682c544e8609411/CAB-75beb44a6ace3f224682c544e8609411",
-        "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
-        "archive:/CAB-1ca49063e180642cb204b29cbf16dcb0/CAB-1ca49063e180642cb204b29cbf16dcb0",
-        "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-3d6069bc867f9fc367f7d44a6b200580/CAB-3d6069bc867f9fc367f7d44a6b200580",
-        "archive:/CAB-56deab17f1ded7ecb0b3af57751ee994/CAB-56deab17f1ded7ecb0b3af57751ee994",
-        "archive:/CAB-629a2be1ac91e1d910e0f46c90d76f48/CAB-629a2be1ac91e1d910e0f46c90d76f48",
-        "archive:/CAB-c1ed94144d2c341d1e1e1f8f2b84f6d4/CAB-c1ed94144d2c341d1e1e1f8f2b84f6d4"
-      ],
       "current_external": [
         "archive:/CAB-526ee235adb487199248718bd5d737cc/CAB-526ee235adb487199248718bd5d737cc",
         "archive:/CAB-cfebe2ffdbf3d486feaaecee723f2954/CAB-cfebe2ffdbf3d486feaaecee723f2954",
@@ -354,10 +322,6 @@
         {
           "path_id": "4640803970734350492",
           "type": "MonoBehaviour",
-          "previous_sha256": {
-            "type": "MonoBehaviour",
-            "sha256": "01d65ce7cfbc711980c481bd29ad2118aa46a4e4e2c79f18cfc9cd03263eec68"
-          },
           "sha256": {
             "type": "MonoBehaviour",
             "sha256": "0b43d729f0c47006ec4f7332bd5f7062aa938dfd92e9d3d4e9a1fc9ff87094da"

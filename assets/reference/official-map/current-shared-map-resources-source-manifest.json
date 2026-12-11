@@ -4,15 +4,6 @@
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
     "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
-    "assets/reference/official-map/mainline-shared-world-data-source-manifest.json": "13924158bd9b587da0569c40d55638c460aa35950b3bdcdd821a0fe7fc18103b",
-    "assets/reference/official-map/map14-shared-serialization-source-manifest.json": "987c864cd02e8116c26b798091f1ceb024b4d13d102038a6d95df3f0a286c0df",
-    "assets/reference/official-map/mainline-shared-map-configuration-source-manifest.json": "def2c88d0eea5d662350cc2541d7f4cc7727a57393e1085de4f2bf8f0c7a976d",
-    "assets/reference/official-map/mainline-shared-client-configuration-source-manifest.json": "33d3b81613b4435a7e2711e03c303f1ce0c8c92ef5d240bc0d2d27f430d5f0ac",
-    "assets/reference/official-map/map14-shared-config-source-manifest.json": "e935c0ee3b50643032fe5992dfd86b20080d850d72e743fbd1a8218db9aca2f0",
-    "assets/reference/official-map/map14-shared-root-source-manifest.json": "32fb3f2cdb2fcb1f7701cad4e1478840c01aa21f08b06f9fb724388d4aee8346",
-    "assets/reference/official-map/map14-shared-ec-runtime-source-manifest.json": "7e4480bb4e84baeae64e033cbef730faecb537866000d7a7dde9f7d0cd00c484",
-    "assets/reference/official-map/mainline-shared-client-dependencies-source-manifest.json": "1f183ca0d816bc3b0b15585cad3b71da534ab019f2dafd9688a5a6c79ded9047",
-    "assets/reference/official-map/mainline-shared-world-configuration-source-manifest.json": "9c03159ea2d8eefbd3d2dc14448287e382ecf6d43f02e9143b040b8fc24fea2f",
     ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
     ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
     "unity/Assets/Official/World/Map/14/SharedRuntime/Console.bytes.meta": "ffe6eea70d564ac412ca7377ceaa15061b1a27a70b51ea76b79e054469a8327a",
@@ -598,7 +589,6 @@
     "unity/Library/ScriptAssemblies/Config.dll": "43e46ed58489d747692c36a8af4d7c8e1619c8215648b76ab97734e008c6f36a",
     "scripts/prepare_current_shared_map_readers.py": "f8b7e16bb2d6d1d41865891b64edfc04732b959b76cb6565a0278bf3d68d3d67",
     "scripts/prepare_mainline_shared_map_configuration.py": "1ce6d708d9ebfee08c94635a0ab4de5f2c391bc73f7cb9019c95c868609e67fe",
-    "unity/Assets/Game/Resources/Map14/Native/shared-assembly-catalog.asset.meta": "60bfed44e118f821522583cb7cf51d03838238dfa0e3e31c4ffceed104bad101",
     "unity/Assets/Official/World/Map/14/SharedConfig/Resources/Map14/SharedConfig/game_settings.g.bytes.meta": "abfde49cbc1b8b74d2ce9e69ae825789e05830e462ea4b738113c02123e572a9",
     "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/Luban/EC/container.g.bytes.meta": "6e08f4e6fc72b698bdf627f82ff2010663af6504fd88057084225fd6310cf85b",
     "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/container-binding.json.meta": "eb169e34e33b1da3ee9a8e45fa0f6b2639c948e608eb9367728c8b1e5c332d42",
@@ -623,7 +613,6 @@
   "outputs": [
     {
       "path": "unity/Assets/Official/World/Map/14/SharedRuntime/Console.bytes",
-      "previous_sha256": "0ac0102db6f31c88da07a2ddec32b1937fe69391347f9770ff854edaa63d0397",
       "sha256": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
       "meta_sha256": "ffe6eea70d564ac412ca7377ceaa15061b1a27a70b51ea76b79e054469a8327a",
       "native": {
@@ -634,7 +623,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedRuntime/Luban.bytes",
-      "previous_sha256": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
       "sha256": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
       "meta_sha256": "f9e2fade79f7603d3cb6bdba510cacc3acd7c226f23a9ae5a68b906118a70ab7",
       "native": {
@@ -645,7 +633,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedRuntime/Framework.FirstPass.Runtime.bytes",
-      "previous_sha256": "fe49d4ce3611fbd7f9a2fe73fdd0986253b9f44517eb1044e717d901dd2caabe",
       "sha256": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
       "meta_sha256": "31d8ee17db302eb2cb081cd28944acf1ede8cde88159599709d0521dc7cb40cf",
       "native": {
@@ -656,7 +643,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedRuntime/GFrameCore.Extensions.Cloneable.bytes",
-      "previous_sha256": "ca192aac91b530e725ecc56d15399cfc0acdbb5a90c86ac8ad23557956704c12",
       "sha256": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
       "meta_sha256": "d5c400f5d608f8e9dcea7f553907efeae4dbe1ba24e7f0b982cc89104ee5b35a",
       "native": {
@@ -667,7 +653,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/formatter-map.json",
-      "previous_sha256": "5e41edc6f6e8bf34bb5d79564c2d8931abda9a9e0d753f926d4414471185399c",
       "sha256": "b08333f16eaec9ae260e4b15c1f0e7fea313fec234066564cb45f1f750c50ecd",
       "meta_sha256": "12343c158c1a68d4494afaffcb7f93d3e5ec1eb41b081619b60ec16248cffa2f",
       "format": "Existing Closed/Open formatter dictionary and TypeRecord fields",
@@ -675,7 +660,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/ActionCommon_part1.g.bytes",
-      "previous_sha256": "214b5d1ef9d9560d1d2d6fb0fd7aeccb2fa9723a01fe7c0e4506ae407758976c",
       "sha256": "214b5d1ef9d9560d1d2d6fb0fd7aeccb2fa9723a01fe7c0e4506ae407758976c",
       "meta_sha256": "48c0ea96770db5b240224358232ce53a166d995b21241195a2e946308240f72b",
       "original_path": "Config/EC/ActionCommon_part1.g.bytes",
@@ -694,7 +678,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/ActionWorldBuilding_part2.g.bytes",
-      "previous_sha256": "47fe913d9b0f7927e60bdd0d86632fa64764b42f860a6ed3d049c9f6451925bc",
       "sha256": "141324c09d30082fb09ce5b5c0ac6fb66b890abe09c53652ffb915581f982c6a",
       "meta_sha256": "43274011248b0c35799e85c716e6c95aa12bf20b39a51091cbdd70f035b3beff",
       "original_path": "Config/EC/ActionWorldBuilding_part2.g.bytes",
@@ -713,7 +696,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/ActionWorldCommon_part1.g.bytes",
-      "previous_sha256": "ad83230ea82a6563d9c0732c3d809dc52094778259f9d3f8384f4c02f647a2c1",
       "sha256": "ad83230ea82a6563d9c0732c3d809dc52094778259f9d3f8384f4c02f647a2c1",
       "meta_sha256": "f486971a67905ba05b30fa2777665892fc1aef366d9804fb86b5ffa1405dfe67",
       "original_path": "Config/EC/ActionWorldCommon_part1.g.bytes",
@@ -732,7 +714,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/ActionWorldInteraction_part1.g.bytes",
-      "previous_sha256": "640c638afd9255d9b7fa4d425cc30275394715feb70278e0145f6cac8ed30dac",
       "sha256": "640c638afd9255d9b7fa4d425cc30275394715feb70278e0145f6cac8ed30dac",
       "meta_sha256": "9fa1e5cda580e8c6f5f6d9bc35d41c2493a6b77f4b775af0bfcfc825ba3022c7",
       "original_path": "Config/EC/ActionWorldInteraction_part1.g.bytes",
@@ -751,7 +732,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/ActionWorldMonsterChest_part1.g.bytes",
-      "previous_sha256": "27dc912fdb8ae516416762a7cc2662a3097870813dd73cb15acfe4101440ba83",
       "sha256": "b26b121a9107ed0e5c1e72d7f2b605848bff25e0e6dfde4b6c920e37e793f603",
       "meta_sha256": "d675bcecf1c68aaa6b96a7273e82354ae72829df883cff5e9cd28219ac02eb3e",
       "original_path": "Config/EC/ActionWorldMonsterChest_part1.g.bytes",
@@ -770,7 +750,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/ActionWorldPuzzle_part1.g.bytes",
-      "previous_sha256": "154f16acad8958c66eb90728486ae86c6eb1582d104108bf45b93cd34efc6dec",
       "sha256": "154f16acad8958c66eb90728486ae86c6eb1582d104108bf45b93cd34efc6dec",
       "meta_sha256": "56614c3fc6780de57d1c77224431713ae3d432d12fccc2ed22cce0bd568e4a5b",
       "original_path": "Config/EC/ActionWorldPuzzle_part1.g.bytes",
@@ -789,7 +768,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/ActionWorldSpecial_part1.g.bytes",
-      "previous_sha256": "64e4f76949fa489ffc21d3a35ebd585639e3744e46bba375f103e10364285a3b",
       "sha256": "64e4f76949fa489ffc21d3a35ebd585639e3744e46bba375f103e10364285a3b",
       "meta_sha256": "4064256f721e810c8c0bcba7402c99f273d50b7d9aa04f12536a263dff478597",
       "original_path": "Config/EC/ActionWorldSpecial_part1.g.bytes",
@@ -808,7 +786,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/ActionWorldSpecial_part2.g.bytes",
-      "previous_sha256": "85688c134eeede3f6e52ba8dbb8f64962080f096f7ea7242d36552389d309604",
       "sha256": "bb7fd3d111e77250f05547775a5d54459b08e0ece20651379bb0d34a288b3a3c",
       "meta_sha256": "ceda8220a19f5dbb7951fc74e246dab7038b592c5a7213bcd6b8763c35fc7945",
       "original_path": "Config/EC/ActionWorldSpecial_part2.g.bytes",
@@ -827,7 +804,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldBonus_part1.g.bytes",
-      "previous_sha256": "1a0bda024209a390eb6961100d04c94dd07d1ba0c117bffab2b6ccea2487cc90",
       "sha256": "1a0bda024209a390eb6961100d04c94dd07d1ba0c117bffab2b6ccea2487cc90",
       "meta_sha256": "948d7a68a21ca4a1ca7c1152cbfedffad119001731d4b37e62c8194fa9164c40",
       "original_path": "Config/EC/WorldBonus_part1.g.bytes",
@@ -846,7 +822,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldBonus_part2.g.bytes",
-      "previous_sha256": "be77d301cc438c6053e7f2a5f0eac064dc0b73d043d361ad9e4681645384680b",
       "sha256": "be77d301cc438c6053e7f2a5f0eac064dc0b73d043d361ad9e4681645384680b",
       "meta_sha256": "db70f0765f8226b3a71af2ecf93b238f424fa74175709b509de0765ffff7e670",
       "original_path": "Config/EC/WorldBonus_part2.g.bytes",
@@ -865,7 +840,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldBonus_part3.g.bytes",
-      "previous_sha256": "e02bd7eb37729a88d282d2d02fe4595c17cc81328196d3f96998bdd564a6e4d4",
       "sha256": "e02bd7eb37729a88d282d2d02fe4595c17cc81328196d3f96998bdd564a6e4d4",
       "meta_sha256": "7a419526b285326a364b970bef0b7e0f8524b2708654f954cbc1029b103c650d",
       "original_path": "Config/EC/WorldBonus_part3.g.bytes",
@@ -884,7 +858,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldBonus_part4.g.bytes",
-      "previous_sha256": "6e894dc7b237dd32037902191eed30128f8bbc2fdfc7534a8f989cabfb53d0f5",
       "sha256": "e16a612dae7785b2c0f065734a40d2b9e2b543ce0b0a9cd4b7b0966a72f7eded",
       "meta_sha256": "dfa4949493c8f67b947f3525574a708a5aa4b0b986e04a53835a6c7158dffe3b",
       "original_path": "Config/EC/WorldBonus_part4.g.bytes",
@@ -903,7 +876,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldBonus_part5.g.bytes",
-      "previous_sha256": "71c83fa9d9692ff5c436a341e675a5fe338be5b7dbc789bc732985c93736ebc2",
       "sha256": "d1f263e61ea5a3df6090e2fd108029474010bd4cb69431383e7405ede7573469",
       "meta_sha256": "12f3c5c74131ef38080ae4293eecbcc06dfe407d2ba5ad1acd8c33c7b51d3d92",
       "original_path": "Config/EC/WorldBonus_part5.g.bytes",
@@ -922,7 +894,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldBonus_part6.g.bytes",
-      "previous_sha256": "9b39c32b7ad8c35b29b3a8c0944b5424a72252b6ba806b6c1088528b80065d87",
       "sha256": "c61d5246bad73e7f09bcf556770942abaec439211e9b081eb29b84ec0b37e28d",
       "meta_sha256": "9cd44ffe97eb5e9d8e76cbdaf9d91858e7111678d28225f6d65406704183254e",
       "original_path": "Config/EC/WorldBonus_part6.g.bytes",
@@ -941,7 +912,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldBonus_part7.g.bytes",
-      "previous_sha256": "9b340fb48e0df383c2568c602f6b56d4547eebe4a5cee6c9cb1985503aea3e6d",
       "sha256": "2d99c527d5cc700f6ec387dc2867b10952f5052b338e66bb88d17749a085bc1a",
       "meta_sha256": "54fa1da3e4c138da6b3f58f16fa9949a637c87319d8cd2e54e2607ee4b1d99d9",
       "original_path": "Config/EC/WorldBonus_part7.g.bytes",
@@ -960,7 +930,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldBonus_part8.g.bytes",
-      "previous_sha256": "1915b80d82348313673c5bc2a7cc8d75ec905952552f92d8929eea6797ed37b1",
       "sha256": "754c543cd0d8cbf9531005db2342caedc63427682e36af5191cebdf946818f74",
       "meta_sha256": "5cf486cf1e937e24280679966948735d0e41126ec9a7d3437031254ff224f68f",
       "original_path": "Config/EC/WorldBonus_part8.g.bytes",
@@ -979,7 +948,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldBuilding_part1.g.bytes",
-      "previous_sha256": "0aa5f5e357e6f238ce833e91b971b6ff3deb211e6de1844ab0e1740eab72477f",
       "sha256": "9f83365ad417398311ba661280ef069c4713eee52b48ba66b3b310f00b493729",
       "meta_sha256": "4cd186c3a70b65827cc3288b4b5aa6de12f6582261a53ca8b6397c2c8bb261f4",
       "original_path": "Config/EC/WorldBuilding_part1.g.bytes",
@@ -998,7 +966,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldBuilding_part2.g.bytes",
-      "previous_sha256": "2bffd4564f4f4d42d20470374588d471d5f6877c3eb4e6cee035f122f68905b2",
       "sha256": "2bffd4564f4f4d42d20470374588d471d5f6877c3eb4e6cee035f122f68905b2",
       "meta_sha256": "8b7673b4d3ed06cc1828d373b5e6edafb3a7404aad2a4b73ba1b6d376e562290",
       "original_path": "Config/EC/WorldBuilding_part2.g.bytes",
@@ -1017,7 +984,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldBuilding_part4.g.bytes",
-      "previous_sha256": "1931e6568282aed4e133c1509089cca6cf410bbc13ca7637d4fa166cd6639079",
       "sha256": "a7110dc5e2db6de29ae5a2febd2086f23ec1b9d9d26f5595f7741f755d98fe05",
       "meta_sha256": "3e368f720f0f15989bf403c5b5ba5c5dc4fc53963413da86b076e89f74444ac7",
       "original_path": "Config/EC/WorldBuilding_part4.g.bytes",
@@ -1036,7 +1002,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldBuilding_part5.g.bytes",
-      "previous_sha256": "6fb90a4bb9bbe313a31937172a51a27d57c698710482a5c82c0371727e125a75",
       "sha256": "6ea2939f5e3076b8c96f2fd26c7f27c157341ab39fd5cdc4724d4c460754b7e5",
       "meta_sha256": "c097c6a4f4a11bd5e0cc966d849a41e9c7127b1825708a7e588076c7f0a643cc",
       "original_path": "Config/EC/WorldBuilding_part5.g.bytes",
@@ -1055,7 +1020,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldBuilding_part6.g.bytes",
-      "previous_sha256": "2528bba63f6875977710279f20b816d1b1bf0cf6d0e91a08d866a6ca2fed0003",
       "sha256": "9d9b8da5324e1daacd5d9ad6c0d5b056034db978e2f4a89acb4563d829dca0f3",
       "meta_sha256": "b09443c378a577e37318951a391f434d3009f979bd2a9601b8054d079c5dde75",
       "original_path": "Config/EC/WorldBuilding_part6.g.bytes",
@@ -1074,7 +1038,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldDoor_part1.g.bytes",
-      "previous_sha256": "4cae4408addd31e335ea6cf2006d0548de844b08b5b280ac167067a59004fa5c",
       "sha256": "4cae4408addd31e335ea6cf2006d0548de844b08b5b280ac167067a59004fa5c",
       "meta_sha256": "d4ebf0b0bf67be3986fbf38db8af2550724fcb75618c8bce190d9c4a7503867b",
       "original_path": "Config/EC/WorldDoor_part1.g.bytes",
@@ -1093,7 +1056,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldDoor_part2.g.bytes",
-      "previous_sha256": "6f731e23623e6e538c6754dff8b7db737ddd2d7e4710a1f28ec9969b0c5a2135",
       "sha256": "6f731e23623e6e538c6754dff8b7db737ddd2d7e4710a1f28ec9969b0c5a2135",
       "meta_sha256": "e3f28c9f6548b5dea276caf3f03d3589f5c0a16d6236228a79627e095a216fb6",
       "original_path": "Config/EC/WorldDoor_part2.g.bytes",
@@ -1112,7 +1074,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldGamePlay_part1.g.bytes",
-      "previous_sha256": "7bfbd7fd2e4904641434b1bb9dd6d44abef35936300e1fd36a5d3ffa9296abbe",
       "sha256": "7bfbd7fd2e4904641434b1bb9dd6d44abef35936300e1fd36a5d3ffa9296abbe",
       "meta_sha256": "47ac084da9899aaf2d7e75f7cd1c3df765f55c4829a33ff7f6ae44d12dc66dae",
       "original_path": "Config/EC/WorldGamePlay_part1.g.bytes",
@@ -1131,7 +1092,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldGamePlay_part2.g.bytes",
-      "previous_sha256": "557c863d0c2357fe331801ee3cd2ab55bc0aa88b30b960f077c14ae8924a35fe",
       "sha256": "557c863d0c2357fe331801ee3cd2ab55bc0aa88b30b960f077c14ae8924a35fe",
       "meta_sha256": "6067d62f935b85eb893e1860512dca2e906376b99160d9a047b497559c6e2480",
       "original_path": "Config/EC/WorldGamePlay_part2.g.bytes",
@@ -1150,7 +1110,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldGamePlay_part3.g.bytes",
-      "previous_sha256": "04027347152e9b4bda096b2040d0506ef85e448d68a4901de45fc8324aa20501",
       "sha256": "ff270fcafb84f112b7762a7d49f38af6c983c7aa6adf10e4acdd4e60aada6058",
       "meta_sha256": "3f8bde37c410be1ce27f4661f479ce352c6bf04af9f630bc81bbb8949107213d",
       "original_path": "Config/EC/WorldGamePlay_part3.g.bytes",
@@ -1169,7 +1128,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldGamePlay_part4.g.bytes",
-      "previous_sha256": "083923e922b1b63aa66df7430b0375506331f9150eedad4163c2ec29eaaf2b9e",
       "sha256": "91edf5f36cabec3959460b9ba024fb41bfe863685407bada318d1a57a5c20d00",
       "meta_sha256": "4b51429becc883b1f55531dbc3233262a9ca66732ba7e32fa601e0ef1d87b275",
       "original_path": "Config/EC/WorldGamePlay_part4.g.bytes",
@@ -1188,7 +1146,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldGamePlay_part5.g.bytes",
-      "previous_sha256": "4609379f7d25dc63c853c2b41ec97f6be53ef7b68b0c09db1d009de22c59efac",
       "sha256": "27c21b78b7c4b5d16bd617cfb5272d1f6aff406b980ff72ca5b07a437a5e9c7e",
       "meta_sha256": "4eae22f6d6ea7897f060db6d62c18fa90406f27b02a7c35c4963c82d1e292b42",
       "original_path": "Config/EC/WorldGamePlay_part5.g.bytes",
@@ -1207,7 +1164,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldMapCharacter_part1.g.bytes",
-      "previous_sha256": "8d2c0e2294aee8123f2711296e5e2b37003591b23e04dc1e1e621ba9a1afe477",
       "sha256": "8d2c0e2294aee8123f2711296e5e2b37003591b23e04dc1e1e621ba9a1afe477",
       "meta_sha256": "0c265445fc7924a7a5a761afd1b30ce4854fa1cbedd2de40c0cbe8262f596ad4",
       "original_path": "Config/EC/WorldMapCharacter_part1.g.bytes",
@@ -1226,7 +1182,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldMonster_part1.g.bytes",
-      "previous_sha256": "a2346df6ee7a9f7efd0be29b48f73745be008132a4de569868b1006d4e25a26b",
       "sha256": "d3ca96c034ae85e0bb5d1b3cec186c131b3e4980d527273be43cf3384209cdd8",
       "meta_sha256": "1d915cd9cabb55993371c590296015202f050c7f524347427e3c0b8e3234cb5e",
       "original_path": "Config/EC/WorldMonster_part1.g.bytes",
@@ -1245,7 +1200,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldMonster_part2.g.bytes",
-      "previous_sha256": "6af918553d78a19e8239c7011b5dbe9f7b02a6185ea526e20c7820e0d0d6aba9",
       "sha256": "79e39ae6087c0a87006a0aac1c36535305877fa119b1b68e93850b7f60c4b32f",
       "meta_sha256": "562ba79984832685546068a69b453b138985470e8175b810bbd145b3e7262bf8",
       "original_path": "Config/EC/WorldMonster_part2.g.bytes",
@@ -1264,7 +1218,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldMonster_part3.g.bytes",
-      "previous_sha256": "7a4e93d151f18c668b47a67a2bfc17a32a46d4eba36903eca457e5b5c8f474b3",
       "sha256": "1f7dfdd48bebc7a2a11f5d6c220ba91f96aeb28391840f6c2a8bc5f1810e4e20",
       "meta_sha256": "756600142392dc10efacbd48394995fa0cbaa0a984e22ce1e256f7ece627c03a",
       "original_path": "Config/EC/WorldMonster_part3.g.bytes",
@@ -1283,7 +1236,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldNPC_part1.g.bytes",
-      "previous_sha256": "49d5180feb8a557e07e62e322748855bc0f5997afb7dc06ba21d353cbe69050c",
       "sha256": "1fc950d350c57be89c859b7d1415c016d19199225f20829b8ca7862491d18227",
       "meta_sha256": "4ff4678d4cb33779a53589c02df678af4f2b709a129f5474d9999d54dd9bc16b",
       "original_path": "Config/EC/WorldNPC_part1.g.bytes",
@@ -1302,7 +1254,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldNPC_part2.g.bytes",
-      "previous_sha256": "7fec162de9679813a719b483083cb501b1bb41a68386f8f826e3e6e374936b75",
       "sha256": "874c0dd52e80b5aa1fae17840e63b8477ab1fad613bf04e66775840c54c14a69",
       "meta_sha256": "93c88b2ff8798554abe2516f08adf7da9817a2f5d475368c7a312a61caf855e1",
       "original_path": "Config/EC/WorldNPC_part2.g.bytes",
@@ -1321,7 +1272,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/WorldNPC_part3.g.bytes",
-      "previous_sha256": "0d8d71d464992419e0baea44678ad924d5cb80e9ab517e4fca68d61d8e390a00",
       "sha256": "4c091df5ba6e010da13570dcdb86c2b253383e9c597c8f204e36a98f9a0e533c",
       "meta_sha256": "ed3af931b17ec3e65f1a09451c845d4d2fa6d8cafc411e3d4f2a5e84b71b37b1",
       "original_path": "Config/EC/WorldNPC_part3.g.bytes",
@@ -1340,7 +1290,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/map_10.g.bytes",
-      "previous_sha256": "cb5cc09489cb899f18b523db4fbd8d8b47f2145fc7147593f6fcb26cfdb7eb14",
       "sha256": "cb5cc09489cb899f18b523db4fbd8d8b47f2145fc7147593f6fcb26cfdb7eb14",
       "meta_sha256": "03c6f9a04c729fc287fb6b668af869f435c0b965a6a22d2827ad273bf193c1c3",
       "original_path": "Config/EC/map_10.g.bytes",
@@ -1359,7 +1308,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/MapRoot_10.g.bytes",
-      "previous_sha256": "ba10af89f57bf4f492d679082dd35f310762b377936a779771fe7aaa22e68891",
       "sha256": "ba10af89f57bf4f492d679082dd35f310762b377936a779771fe7aaa22e68891",
       "meta_sha256": "14f0f06994d1c2d97892d783271f3d820d8f761053252e2d002575dd31386fa0",
       "original_path": "Config/EC/MapRoot_10.g.bytes",
@@ -1378,7 +1326,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/MapRootEntityLite/10.g.bytes",
-      "previous_sha256": "115ead7862d38cb5a4121cbab43b7293ce4478810d8996b7c38d5ab24651a057",
       "sha256": "115ead7862d38cb5a4121cbab43b7293ce4478810d8996b7c38d5ab24651a057",
       "meta_sha256": "03396142371ec5e4605709dba69890b19228a1d6a2407cefa7554cc44e7fe84a",
       "original_path": "Config/EC/MapRootEntityLite/10.g.bytes",
@@ -1397,7 +1344,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/MapInfoWrap/mapinfowrap_10.g.bytes",
-      "previous_sha256": "6a61c10edfad48b0a3ea9173d7be0a5db3313c05b4dd26f315c51f50052cedbe",
       "sha256": "6a61c10edfad48b0a3ea9173d7be0a5db3313c05b4dd26f315c51f50052cedbe",
       "meta_sha256": "55e05dbc4f3754558526f58556e697ab28f602e923cf6f91e45eb2f7647a27bd",
       "original_path": "Config/MapInfoWrap/mapinfowrap_10.g.bytes",
@@ -1416,7 +1362,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/map_11.g.bytes",
-      "previous_sha256": "2c4eb5e1ff1934733ac319f82d39dd20a336898f17c1da7d4b7049b520c3e113",
       "sha256": "2c4eb5e1ff1934733ac319f82d39dd20a336898f17c1da7d4b7049b520c3e113",
       "meta_sha256": "d886862d4f6514e4293000c27774e433d5b67e2524e52e86f610866d9482f42b",
       "original_path": "Config/EC/map_11.g.bytes",
@@ -1435,7 +1380,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/MapRoot_11.g.bytes",
-      "previous_sha256": "c48c143c8750223551b425223b8fa60ecd6f5e8011a55b24e2a83011c1ad8a99",
       "sha256": "c48c143c8750223551b425223b8fa60ecd6f5e8011a55b24e2a83011c1ad8a99",
       "meta_sha256": "7cf7a229f14d995d809aadc8840dec957f7dfc8eb6d55ec363208764efb68648",
       "original_path": "Config/EC/MapRoot_11.g.bytes",
@@ -1454,7 +1398,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/MapRootEntityLite/11.g.bytes",
-      "previous_sha256": "97a864aa4cc2b548fcc311e659410f7eddd52ebc3e262358ab3657f227ac2943",
       "sha256": "97a864aa4cc2b548fcc311e659410f7eddd52ebc3e262358ab3657f227ac2943",
       "meta_sha256": "bec8ec739792c5ca0b6cc7106389998fb1822afec962e8e264d00aaecb90c45b",
       "original_path": "Config/EC/MapRootEntityLite/11.g.bytes",
@@ -1473,7 +1416,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/MapInfoWrap/mapinfowrap_11.g.bytes",
-      "previous_sha256": "4a0f528c24644e6deeda967f8c5b19f9fc3cc0d1ba9935a5007e537d97aa6a3c",
       "sha256": "4a0f528c24644e6deeda967f8c5b19f9fc3cc0d1ba9935a5007e537d97aa6a3c",
       "meta_sha256": "4d2b1e6f834abb70dd757da7e181302895c0ec4ee25a15c9d1cd6bcab23eaabe",
       "original_path": "Config/MapInfoWrap/mapinfowrap_11.g.bytes",
@@ -1492,7 +1434,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/map_12.g.bytes",
-      "previous_sha256": "e400359c00f12a1c3e96fed4c090977d871fa542ab486ea813a3c5601bd1450e",
       "sha256": "e400359c00f12a1c3e96fed4c090977d871fa542ab486ea813a3c5601bd1450e",
       "meta_sha256": "8074593c7032a3cb65e56864d7256dd7999217842ea925acac22749c2a4e7c85",
       "original_path": "Config/EC/map_12.g.bytes",
@@ -1511,7 +1452,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/MapRoot_12.g.bytes",
-      "previous_sha256": "4b8a2b0867d3c411da66ba00cef40bb7255fdeebb2650e9331c88136f6950ede",
       "sha256": "4b8a2b0867d3c411da66ba00cef40bb7255fdeebb2650e9331c88136f6950ede",
       "meta_sha256": "e7282534f4792a42887f8d2f731d6c21c278fc974a171ac3a01da687ff1ab024",
       "original_path": "Config/EC/MapRoot_12.g.bytes",
@@ -1530,7 +1470,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/MapRootEntityLite/12.g.bytes",
-      "previous_sha256": "537b365d0238ab42d4eb1c70ec59920e6e04bed5c074f9caf37d0768179f85ac",
       "sha256": "537b365d0238ab42d4eb1c70ec59920e6e04bed5c074f9caf37d0768179f85ac",
       "meta_sha256": "f17366ab1824047fd1823b958c41c39c110ec2899fe9c1a71aea8f4f347eeeb0",
       "original_path": "Config/EC/MapRootEntityLite/12.g.bytes",
@@ -1549,7 +1488,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/MapInfoWrap/mapinfowrap_12.g.bytes",
-      "previous_sha256": "7b2b5f8ddb98ae97e8d3dfb4746294423dc6fd7973bd6a117414c800f1cb8312",
       "sha256": "7b2b5f8ddb98ae97e8d3dfb4746294423dc6fd7973bd6a117414c800f1cb8312",
       "meta_sha256": "b9eec51b476ab5ca8b68e6621bcec092de0c4942fe9a1fc3b04b8ae7860d2da1",
       "original_path": "Config/MapInfoWrap/mapinfowrap_12.g.bytes",
@@ -1568,7 +1506,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/map_13.g.bytes",
-      "previous_sha256": "4b1a62fa12bb485df81328f446d8b0729ff48d11b52ef29ccabba386f15b1c73",
       "sha256": "4b1a62fa12bb485df81328f446d8b0729ff48d11b52ef29ccabba386f15b1c73",
       "meta_sha256": "ce6bc55d2d1026046ead37830e13197e04e07c33cf48fb13d9412b4692e4a3bc",
       "original_path": "Config/EC/map_13.g.bytes",
@@ -1587,7 +1524,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/MapRoot_13.g.bytes",
-      "previous_sha256": "ddcd4afdf5b8b52d9bb203ba0875b443bbc38916683c0432a164a2a9041f5913",
       "sha256": "ddcd4afdf5b8b52d9bb203ba0875b443bbc38916683c0432a164a2a9041f5913",
       "meta_sha256": "442453d7897e31f5f63c9ee09718f21bcfbf07148b518821557edb2ffae336c4",
       "original_path": "Config/EC/MapRoot_13.g.bytes",
@@ -1606,7 +1542,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/MapRootEntityLite/13.g.bytes",
-      "previous_sha256": "391ac46fd9e857d55a58a38a1bcdd8eac1e2fa719fa84bc47bd3b13c6ccd1ab9",
       "sha256": "391ac46fd9e857d55a58a38a1bcdd8eac1e2fa719fa84bc47bd3b13c6ccd1ab9",
       "meta_sha256": "480a2881fca4b4e683bb5294ce2510f46145df5ae2f4fe3d69d9b6d9296f74cb",
       "original_path": "Config/EC/MapRootEntityLite/13.g.bytes",
@@ -1625,7 +1560,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/MapInfoWrap/mapinfowrap_13.g.bytes",
-      "previous_sha256": "9494ead7d023406f99a2f3b2ccfad7b83b04da081c21664942936a1890cf5e1f",
       "sha256": "9494ead7d023406f99a2f3b2ccfad7b83b04da081c21664942936a1890cf5e1f",
       "meta_sha256": "6ca1a126d76535eab67fe06552a22306afb9de8d87700073f1df9896cdf37b51",
       "original_path": "Config/MapInfoWrap/mapinfowrap_13.g.bytes",
@@ -1644,7 +1578,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/map_14.g.bytes",
-      "previous_sha256": "adc9eacc4569772b5df415d9c7909301fe0fccb9275ee1328a1f54cbec1cb08b",
       "sha256": "adc9eacc4569772b5df415d9c7909301fe0fccb9275ee1328a1f54cbec1cb08b",
       "meta_sha256": "13e4cbf69dd7544f2c9855da985f4bdb5487cd4a9543723193c2bf741dbf8457",
       "original_path": "Config/EC/map_14.g.bytes",
@@ -1663,7 +1596,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/MapRoot_14.g.bytes",
-      "previous_sha256": "56c2ae414097ac46bba1a6f21c8aa4f11d0b3ae495651b2b66f313899eeae4c6",
       "sha256": "56c2ae414097ac46bba1a6f21c8aa4f11d0b3ae495651b2b66f313899eeae4c6",
       "meta_sha256": "6ceb17149d6c878d15632d5d537e142e131177596a3871d06efeebcb79596490",
       "original_path": "Config/EC/MapRoot_14.g.bytes",
@@ -1682,7 +1614,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/MapRootEntityLite/14.g.bytes",
-      "previous_sha256": "ca976d874301354925448b040560f73d3bac99107ba5a18bbb3b087105348dce",
       "sha256": "ca976d874301354925448b040560f73d3bac99107ba5a18bbb3b087105348dce",
       "meta_sha256": "86fcc49c20c811516144cc6a121b29e9041ba8ad69396dbc72370289ff8df5ee",
       "original_path": "Config/EC/MapRootEntityLite/14.g.bytes",
@@ -1701,7 +1632,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/MapInfoWrap/mapinfowrap_14.g.bytes",
-      "previous_sha256": "f42e9f4d9a6d8f130241bcfb155469fbfb52dec567e2cfc0cae316f3dfab780e",
       "sha256": "f42e9f4d9a6d8f130241bcfb155469fbfb52dec567e2cfc0cae316f3dfab780e",
       "meta_sha256": "1071302db3e20d7aebb6069b7e766bb98bd7a464e50ed49a99ce1b2c1cd3acde",
       "original_path": "Config/MapInfoWrap/mapinfowrap_14.g.bytes",
@@ -1720,7 +1650,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/map_15.g.bytes",
-      "previous_sha256": "d854f87c4695347dc66e664a2a1f49953113f8b64d82a7e05dc015931ea8572b",
       "sha256": "d854f87c4695347dc66e664a2a1f49953113f8b64d82a7e05dc015931ea8572b",
       "meta_sha256": "ac5e5fccca6df05a42ff162110ecbecddcf802f8c2661c88f75cbea587539e83",
       "original_path": "Config/EC/map_15.g.bytes",
@@ -1739,7 +1668,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/MapRoot_15.g.bytes",
-      "previous_sha256": "d8646474798c7adec98934af6404cf18553b09b8ad4ad1ce504296c7dd9bdffd",
       "sha256": "d8646474798c7adec98934af6404cf18553b09b8ad4ad1ce504296c7dd9bdffd",
       "meta_sha256": "51d5998c584a872b34892c6d2a4608e3cd38e722d16c9831903f46cb4ab98b12",
       "original_path": "Config/EC/MapRoot_15.g.bytes",
@@ -1758,7 +1686,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/MapRootEntityLite/15.g.bytes",
-      "previous_sha256": "a78204605902add9fa0d605a8d9766729f426eea8c617b1583c59aa6fcdce9e4",
       "sha256": "a78204605902add9fa0d605a8d9766729f426eea8c617b1583c59aa6fcdce9e4",
       "meta_sha256": "2c7598c6a7486530d2c698d4fff68b4c1deb5f018f7ffcc330101350b82f7ad8",
       "original_path": "Config/EC/MapRootEntityLite/15.g.bytes",
@@ -1777,7 +1704,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/MapInfoWrap/mapinfowrap_15.g.bytes",
-      "previous_sha256": "3916f3ee50e60adcc90b28be14004ff22b6028de6c1bbff95093d10592f87076",
       "sha256": "3916f3ee50e60adcc90b28be14004ff22b6028de6c1bbff95093d10592f87076",
       "meta_sha256": "ec1b889f4a34cee76cf3e545df0af4b9e72f69f3e5f7fdf150f19e19684610b8",
       "original_path": "Config/MapInfoWrap/mapinfowrap_15.g.bytes",
@@ -1796,7 +1722,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/map_16.g.bytes",
-      "previous_sha256": "fd90934c0e09219139c1ac2212dfec8c38dae645caa3469dd619609c4b31c564",
       "sha256": "de003d9b0d4b55da5b460bbe17a54294b21d3900af2a970d53eb3ce5ca2d9f69",
       "meta_sha256": "9021ffb85971f151e5890e77e357d8cb2798974bba7c14d83848268a570397f1",
       "original_path": "Config/EC/map_16.g.bytes",
@@ -1815,7 +1740,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/MapRoot_16.g.bytes",
-      "previous_sha256": "fb118dd98fdb306c8130fc9ab621d9cd36a299e357498fa62356f8556da48df6",
       "sha256": "fb118dd98fdb306c8130fc9ab621d9cd36a299e357498fa62356f8556da48df6",
       "meta_sha256": "2d2d57c9cd9d66c6e44b0829565e0cadf9485aee622284eff78d0c9c6a076092",
       "original_path": "Config/EC/MapRoot_16.g.bytes",
@@ -1834,7 +1758,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/EC/MapRootEntityLite/16.g.bytes",
-      "previous_sha256": "0413cd7426ea69da065493088bf23fdaf4d042e80e648e8b344e5e9256c7a0a3",
       "sha256": "0413cd7426ea69da065493088bf23fdaf4d042e80e648e8b344e5e9256c7a0a3",
       "meta_sha256": "f2790ed4275bf9decce6a39deca44be66773dbc929322bfaf26c98decae2cbff",
       "original_path": "Config/EC/MapRootEntityLite/16.g.bytes",
@@ -1853,7 +1776,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/MapInfoWrap/mapinfowrap_16.g.bytes",
-      "previous_sha256": "afe4f43c6b0eaad0e8808599aceae448d65d0e5e98164f74a6550aa0cf9d0cbe",
       "sha256": "afe4f43c6b0eaad0e8808599aceae448d65d0e5e98164f74a6550aa0cf9d0cbe",
       "meta_sha256": "591990081a5b988c319e535934fbb5fdf907f98c5591523e95dbf7ff46e184a5",
       "original_path": "Config/MapInfoWrap/mapinfowrap_16.g.bytes",
@@ -1872,7 +1794,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/map_14.g.bytes",
-      "previous_sha256": "adc9eacc4569772b5df415d9c7909301fe0fccb9275ee1328a1f54cbec1cb08b",
       "sha256": "adc9eacc4569772b5df415d9c7909301fe0fccb9275ee1328a1f54cbec1cb08b",
       "meta_sha256": "e3f3090249b95294c514c9114b5095ddb029a6e37bb79c9d87058867cf4d5bb2",
       "original_path": "Config/EC/map_14.g.bytes",
@@ -1891,7 +1812,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/14.g.bytes",
-      "previous_sha256": "ca976d874301354925448b040560f73d3bac99107ba5a18bbb3b087105348dce",
       "sha256": "ca976d874301354925448b040560f73d3bac99107ba5a18bbb3b087105348dce",
       "meta_sha256": "cf14e48b1dac0c82caf3bba8b0b1db4999ecdffff05c00665a07c427f8054534",
       "original_path": "Config/EC/MapRootEntityLite/14.g.bytes",
@@ -1910,7 +1830,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/mapinfowrap_14.g.bytes",
-      "previous_sha256": "f42e9f4d9a6d8f130241bcfb155469fbfb52dec567e2cfc0cae316f3dfab780e",
       "sha256": "f42e9f4d9a6d8f130241bcfb155469fbfb52dec567e2cfc0cae316f3dfab780e",
       "meta_sha256": "2243f402dd7792aaa10479c8bd89a02aba5625c25954745c296736a99404efcd",
       "original_path": "Config/MapInfoWrap/mapinfowrap_14.g.bytes",
@@ -1929,7 +1848,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/ActionCommon_part1.g.bytes",
-      "previous_sha256": "214b5d1ef9d9560d1d2d6fb0fd7aeccb2fa9723a01fe7c0e4506ae407758976c",
       "sha256": "214b5d1ef9d9560d1d2d6fb0fd7aeccb2fa9723a01fe7c0e4506ae407758976c",
       "meta_sha256": "a6664b280ea76845e8e6182872ac5e2538689673d5ff16620cb22535a7433fc2",
       "original_path": "Config/EC/ActionCommon_part1.g.bytes",
@@ -1948,7 +1866,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/ActionWorldBuilding_part1.g.bytes",
-      "previous_sha256": "13a98253a3aa0d8271d8734aea27ef4e3e815b64e40052b301a9f13c4833a135",
       "sha256": "13a98253a3aa0d8271d8734aea27ef4e3e815b64e40052b301a9f13c4833a135",
       "meta_sha256": "91ae49ff8d027ecc7285a3689955b5c7d75b7b17e0d787a03a61e423dc0d3f8a",
       "original_path": "Config/EC/ActionWorldBuilding_part1.g.bytes",
@@ -1967,7 +1884,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/ActionWorldBuilding_part2.g.bytes",
-      "previous_sha256": "47fe913d9b0f7927e60bdd0d86632fa64764b42f860a6ed3d049c9f6451925bc",
       "sha256": "141324c09d30082fb09ce5b5c0ac6fb66b890abe09c53652ffb915581f982c6a",
       "meta_sha256": "f9d380ad242ad9cd4c286bd2b321f1986b6abe2c128ba61e8cee2c834cc92992",
       "original_path": "Config/EC/ActionWorldBuilding_part2.g.bytes",
@@ -1986,7 +1902,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/ActionWorldCommon_part1.g.bytes",
-      "previous_sha256": "ad83230ea82a6563d9c0732c3d809dc52094778259f9d3f8384f4c02f647a2c1",
       "sha256": "ad83230ea82a6563d9c0732c3d809dc52094778259f9d3f8384f4c02f647a2c1",
       "meta_sha256": "1ffa9d77c754495cd426e98e006b5ac4f10b7e3f5a82cb528ea79274676a0d71",
       "original_path": "Config/EC/ActionWorldCommon_part1.g.bytes",
@@ -2005,7 +1920,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/ActionWorldInteraction_part1.g.bytes",
-      "previous_sha256": "640c638afd9255d9b7fa4d425cc30275394715feb70278e0145f6cac8ed30dac",
       "sha256": "640c638afd9255d9b7fa4d425cc30275394715feb70278e0145f6cac8ed30dac",
       "meta_sha256": "957a15ca0022dcde837ea2c766a09449752b73880faeab917e1e3774c8c8264f",
       "original_path": "Config/EC/ActionWorldInteraction_part1.g.bytes",
@@ -2024,7 +1938,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/ActionWorldMonsterChest_part1.g.bytes",
-      "previous_sha256": "27dc912fdb8ae516416762a7cc2662a3097870813dd73cb15acfe4101440ba83",
       "sha256": "b26b121a9107ed0e5c1e72d7f2b605848bff25e0e6dfde4b6c920e37e793f603",
       "meta_sha256": "8f4667722634a255b0d6a7f71cfd2dcbb5631d1e2feb6d3ecb88cfd96f7a7696",
       "original_path": "Config/EC/ActionWorldMonsterChest_part1.g.bytes",
@@ -2043,7 +1956,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/ActionWorldPuzzle_part1.g.bytes",
-      "previous_sha256": "154f16acad8958c66eb90728486ae86c6eb1582d104108bf45b93cd34efc6dec",
       "sha256": "154f16acad8958c66eb90728486ae86c6eb1582d104108bf45b93cd34efc6dec",
       "meta_sha256": "4413b72551778c09506dc0e40e64412d71c48b150a858d8e8282fdab9c528c60",
       "original_path": "Config/EC/ActionWorldPuzzle_part1.g.bytes",
@@ -2062,7 +1974,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/ActionWorldSpecial_part2.g.bytes",
-      "previous_sha256": "85688c134eeede3f6e52ba8dbb8f64962080f096f7ea7242d36552389d309604",
       "sha256": "bb7fd3d111e77250f05547775a5d54459b08e0ece20651379bb0d34a288b3a3c",
       "meta_sha256": "a6c54c1ebfd34cb648bc9cb3776dca34c1e7ce2c238b7d417e971554f45b3d5f",
       "original_path": "Config/EC/ActionWorldSpecial_part2.g.bytes",
@@ -2081,7 +1992,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/MapRoot_14.g.bytes",
-      "previous_sha256": "56c2ae414097ac46bba1a6f21c8aa4f11d0b3ae495651b2b66f313899eeae4c6",
       "sha256": "56c2ae414097ac46bba1a6f21c8aa4f11d0b3ae495651b2b66f313899eeae4c6",
       "meta_sha256": "9e22a4d6e77a65cb323d65d599a955f4fe95464bff487a91314bc771dc84d425",
       "original_path": "Config/EC/MapRoot_14.g.bytes",
@@ -2100,7 +2010,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldBonus_part1.g.bytes",
-      "previous_sha256": "1a0bda024209a390eb6961100d04c94dd07d1ba0c117bffab2b6ccea2487cc90",
       "sha256": "1a0bda024209a390eb6961100d04c94dd07d1ba0c117bffab2b6ccea2487cc90",
       "meta_sha256": "f08b424d092ac85c5f35dedd964254588b15a38497661e359e22932447975541",
       "original_path": "Config/EC/WorldBonus_part1.g.bytes",
@@ -2119,7 +2028,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldBonus_part3.g.bytes",
-      "previous_sha256": "e02bd7eb37729a88d282d2d02fe4595c17cc81328196d3f96998bdd564a6e4d4",
       "sha256": "e02bd7eb37729a88d282d2d02fe4595c17cc81328196d3f96998bdd564a6e4d4",
       "meta_sha256": "deade6e95241e5be5760f389e76c396c94ba6e39253cc1835efa40a5e51733f8",
       "original_path": "Config/EC/WorldBonus_part3.g.bytes",
@@ -2138,7 +2046,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldBonus_part4.g.bytes",
-      "previous_sha256": "6e894dc7b237dd32037902191eed30128f8bbc2fdfc7534a8f989cabfb53d0f5",
       "sha256": "e16a612dae7785b2c0f065734a40d2b9e2b543ce0b0a9cd4b7b0966a72f7eded",
       "meta_sha256": "cd47b8d695bf0cb8eb99ec8011045d9b3b6a01e0e01aaeb33979d8fe84fd7852",
       "original_path": "Config/EC/WorldBonus_part4.g.bytes",
@@ -2157,7 +2064,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldBonus_part5.g.bytes",
-      "previous_sha256": "71c83fa9d9692ff5c436a341e675a5fe338be5b7dbc789bc732985c93736ebc2",
       "sha256": "d1f263e61ea5a3df6090e2fd108029474010bd4cb69431383e7405ede7573469",
       "meta_sha256": "69ad7fe5903f476069ca6909d27f30f26dfb481f32950456731a389eebe4dd1d",
       "original_path": "Config/EC/WorldBonus_part5.g.bytes",
@@ -2176,7 +2082,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldBonus_part6.g.bytes",
-      "previous_sha256": "9b39c32b7ad8c35b29b3a8c0944b5424a72252b6ba806b6c1088528b80065d87",
       "sha256": "c61d5246bad73e7f09bcf556770942abaec439211e9b081eb29b84ec0b37e28d",
       "meta_sha256": "2c7d220635256acab522b24db52f23c067c8c8fa9bb4a735c2d12d959f02a3fb",
       "original_path": "Config/EC/WorldBonus_part6.g.bytes",
@@ -2195,7 +2100,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldBonus_part7.g.bytes",
-      "previous_sha256": "9b340fb48e0df383c2568c602f6b56d4547eebe4a5cee6c9cb1985503aea3e6d",
       "sha256": "2d99c527d5cc700f6ec387dc2867b10952f5052b338e66bb88d17749a085bc1a",
       "meta_sha256": "d74740fec1e2e9ec7233753e1e08fc62c112e44fc02bbd3ad62f24aa4959464a",
       "original_path": "Config/EC/WorldBonus_part7.g.bytes",
@@ -2214,7 +2118,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldBonus_part8.g.bytes",
-      "previous_sha256": "1915b80d82348313673c5bc2a7cc8d75ec905952552f92d8929eea6797ed37b1",
       "sha256": "754c543cd0d8cbf9531005db2342caedc63427682e36af5191cebdf946818f74",
       "meta_sha256": "f8a0cff8ff04e57a9f68a600658dae9e9c42364be912a25dbd7f9e973e206816",
       "original_path": "Config/EC/WorldBonus_part8.g.bytes",
@@ -2233,7 +2136,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldBuilding_part1.g.bytes",
-      "previous_sha256": "0aa5f5e357e6f238ce833e91b971b6ff3deb211e6de1844ab0e1740eab72477f",
       "sha256": "9f83365ad417398311ba661280ef069c4713eee52b48ba66b3b310f00b493729",
       "meta_sha256": "0eee72a5cdb5bf0cea2cd0575ee1e13234e3b8d7591f12d07f084351375caab2",
       "original_path": "Config/EC/WorldBuilding_part1.g.bytes",
@@ -2252,7 +2154,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldBuilding_part2.g.bytes",
-      "previous_sha256": "2bffd4564f4f4d42d20470374588d471d5f6877c3eb4e6cee035f122f68905b2",
       "sha256": "2bffd4564f4f4d42d20470374588d471d5f6877c3eb4e6cee035f122f68905b2",
       "meta_sha256": "220fd479df31bbd98842cf6786ecaee778ed54d24b83141c4e6c0405c8c786d0",
       "original_path": "Config/EC/WorldBuilding_part2.g.bytes",
@@ -2271,7 +2172,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldBuilding_part4.g.bytes",
-      "previous_sha256": "1931e6568282aed4e133c1509089cca6cf410bbc13ca7637d4fa166cd6639079",
       "sha256": "a7110dc5e2db6de29ae5a2febd2086f23ec1b9d9d26f5595f7741f755d98fe05",
       "meta_sha256": "2ce73e8c89d37fd51c325a418fc817fbd198ddf5a05ebe821e75b16eb842b1bf",
       "original_path": "Config/EC/WorldBuilding_part4.g.bytes",
@@ -2290,7 +2190,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldBuilding_part5.g.bytes",
-      "previous_sha256": "6fb90a4bb9bbe313a31937172a51a27d57c698710482a5c82c0371727e125a75",
       "sha256": "6ea2939f5e3076b8c96f2fd26c7f27c157341ab39fd5cdc4724d4c460754b7e5",
       "meta_sha256": "a08d07172cb2c5cc62fd467087f8c567068f0813ece9cd580b6e9fa89e94a748",
       "original_path": "Config/EC/WorldBuilding_part5.g.bytes",
@@ -2309,7 +2208,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldBuilding_part6.g.bytes",
-      "previous_sha256": "2528bba63f6875977710279f20b816d1b1bf0cf6d0e91a08d866a6ca2fed0003",
       "sha256": "9d9b8da5324e1daacd5d9ad6c0d5b056034db978e2f4a89acb4563d829dca0f3",
       "meta_sha256": "60a76df98cd4b60e4b3ec6313242205eb7475decf9b2b1e54f669ab22bfb15f2",
       "original_path": "Config/EC/WorldBuilding_part6.g.bytes",
@@ -2328,7 +2226,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldDoor_part1.g.bytes",
-      "previous_sha256": "4cae4408addd31e335ea6cf2006d0548de844b08b5b280ac167067a59004fa5c",
       "sha256": "4cae4408addd31e335ea6cf2006d0548de844b08b5b280ac167067a59004fa5c",
       "meta_sha256": "55ee69da6b0445712bb691fed91cd88e2e17e0f9fe0f06605ba09eba92f8ef02",
       "original_path": "Config/EC/WorldDoor_part1.g.bytes",
@@ -2347,7 +2244,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldDoor_part2.g.bytes",
-      "previous_sha256": "6f731e23623e6e538c6754dff8b7db737ddd2d7e4710a1f28ec9969b0c5a2135",
       "sha256": "6f731e23623e6e538c6754dff8b7db737ddd2d7e4710a1f28ec9969b0c5a2135",
       "meta_sha256": "a300345806ef61498286bec173030fa88268a17e348df6f93f090877870133c3",
       "original_path": "Config/EC/WorldDoor_part2.g.bytes",
@@ -2366,7 +2262,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldGamePlay_part1.g.bytes",
-      "previous_sha256": "7bfbd7fd2e4904641434b1bb9dd6d44abef35936300e1fd36a5d3ffa9296abbe",
       "sha256": "7bfbd7fd2e4904641434b1bb9dd6d44abef35936300e1fd36a5d3ffa9296abbe",
       "meta_sha256": "903d6ac8622b4f0c06b17d82a93d2044c978d0e2e2e8ac3701eac89f7a532f0b",
       "original_path": "Config/EC/WorldGamePlay_part1.g.bytes",
@@ -2385,7 +2280,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldGamePlay_part2.g.bytes",
-      "previous_sha256": "557c863d0c2357fe331801ee3cd2ab55bc0aa88b30b960f077c14ae8924a35fe",
       "sha256": "557c863d0c2357fe331801ee3cd2ab55bc0aa88b30b960f077c14ae8924a35fe",
       "meta_sha256": "a387125bbe416be8f500fef9ad58c2141e861b883bf3fd040206306d034a7997",
       "original_path": "Config/EC/WorldGamePlay_part2.g.bytes",
@@ -2404,7 +2298,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldGamePlay_part3.g.bytes",
-      "previous_sha256": "04027347152e9b4bda096b2040d0506ef85e448d68a4901de45fc8324aa20501",
       "sha256": "ff270fcafb84f112b7762a7d49f38af6c983c7aa6adf10e4acdd4e60aada6058",
       "meta_sha256": "4bb9cf720a81cc42e4fe27e61747c3fccfe93647a4dd33834f8395ca0898ce16",
       "original_path": "Config/EC/WorldGamePlay_part3.g.bytes",
@@ -2423,7 +2316,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldGamePlay_part4.g.bytes",
-      "previous_sha256": "083923e922b1b63aa66df7430b0375506331f9150eedad4163c2ec29eaaf2b9e",
       "sha256": "91edf5f36cabec3959460b9ba024fb41bfe863685407bada318d1a57a5c20d00",
       "meta_sha256": "2f8870c672dd1947c2e99f3407ab1a8e059f5333b67835b69561f0e18b3ecd23",
       "original_path": "Config/EC/WorldGamePlay_part4.g.bytes",
@@ -2442,7 +2334,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldGamePlay_part5.g.bytes",
-      "previous_sha256": "4609379f7d25dc63c853c2b41ec97f6be53ef7b68b0c09db1d009de22c59efac",
       "sha256": "27c21b78b7c4b5d16bd617cfb5272d1f6aff406b980ff72ca5b07a437a5e9c7e",
       "meta_sha256": "b17a1173c4701987e4597d019d63ffce66182f30da0197dca0c5346538f728cf",
       "original_path": "Config/EC/WorldGamePlay_part5.g.bytes",
@@ -2461,7 +2352,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldMapCharacter_part1.g.bytes",
-      "previous_sha256": "8d2c0e2294aee8123f2711296e5e2b37003591b23e04dc1e1e621ba9a1afe477",
       "sha256": "8d2c0e2294aee8123f2711296e5e2b37003591b23e04dc1e1e621ba9a1afe477",
       "meta_sha256": "fb622a333f229c7187cbf8db671b4c32a12f40da3c66b593f469670ac7d0318a",
       "original_path": "Config/EC/WorldMapCharacter_part1.g.bytes",
@@ -2480,7 +2370,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldMonster_part1.g.bytes",
-      "previous_sha256": "a2346df6ee7a9f7efd0be29b48f73745be008132a4de569868b1006d4e25a26b",
       "sha256": "d3ca96c034ae85e0bb5d1b3cec186c131b3e4980d527273be43cf3384209cdd8",
       "meta_sha256": "0b7a2851afc048936842de564af0d15c789800b1120d42e878aa833be31f948c",
       "original_path": "Config/EC/WorldMonster_part1.g.bytes",
@@ -2499,7 +2388,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldMonster_part2.g.bytes",
-      "previous_sha256": "6af918553d78a19e8239c7011b5dbe9f7b02a6185ea526e20c7820e0d0d6aba9",
       "sha256": "79e39ae6087c0a87006a0aac1c36535305877fa119b1b68e93850b7f60c4b32f",
       "meta_sha256": "ad2f677c24d9a7ab9ed6af3c8898f7cd9e0dc81b8b6ba30fafe46f794fbe191e",
       "original_path": "Config/EC/WorldMonster_part2.g.bytes",
@@ -2518,7 +2406,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/WorldNPC_part3.g.bytes",
-      "previous_sha256": "0d8d71d464992419e0baea44678ad924d5cb80e9ab517e4fca68d61d8e390a00",
       "sha256": "4c091df5ba6e010da13570dcdb86c2b253383e9c597c8f204e36a98f9a0e533c",
       "meta_sha256": "d33a6ef3df6e10b2cc1c2a4e34e9e817354ac3d288920dc664a51c9581cc9726",
       "original_path": "Config/EC/WorldNPC_part3.g.bytes",
@@ -2537,7 +2424,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/equip_inlay_site.g.bytes",
-      "previous_sha256": "21299636ba7f5a84ddf1ed63100063f53cbddaaaf697de78babf5aa274a66815",
       "sha256": "47fb43a0edc31e9e30a7d286281e00146e7729d5bd54063c9d4144c43c74e396",
       "meta_sha256": "4ac08b6818f4c111d18be67bcd1ab02439e75fff6616a8e54463a021ea7df85c",
       "original_path": "Config/Luban/equip_inlay_site.g.bytes",
@@ -2556,7 +2442,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/function_limit.g.bytes",
-      "previous_sha256": "bc0d8ff7e1fc4c7919aa6c89d1bb61ff17ca140535fd8fefe7350f50f30915ab",
       "sha256": "773d7455945ad850a6ff1b9f567316c63dd04b525e5a1cc8bfc533dd23fb46e0",
       "meta_sha256": "436e22c79fa60b3abbe4b1f2217eaacbd737a702e4ad110e4ad6dcbcd212a5de",
       "original_path": "Config/Luban/function_limit.g.bytes",
@@ -2575,7 +2460,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/conditions.g.bytes",
-      "previous_sha256": "87610428d6195c06ff55291ae24423cc949df7ac25bfb8953cc3798a1aaa31e5",
       "sha256": "33153380ba779b1a207c3e140df5e51fb8ebc4f5959076997d2a060ebe5598c9",
       "meta_sha256": "2400222fe79535796832b7858c6e00e82913e5e7b28963e659700551d5fb7158",
       "original_path": "Config/Luban/conditions.g.bytes",
@@ -2594,7 +2478,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/map.g.bytes",
-      "previous_sha256": "0bc7e55e56586c0e0f8b8ba0e6c4f0f6e65ef703ff41301e808988ceed0670dd",
       "sha256": "32c57b81441bea57ee6e60c1d76e3fa19d972215e4a9654d7fb510ac3f43eb62",
       "meta_sha256": "acea55359f538bffeea2f0a935abea94b22e7202762c73e23fa4af88e5f20341",
       "original_path": "Config/Luban/Map/map.g.bytes",
@@ -2613,7 +2496,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/map_world.g.bytes",
-      "previous_sha256": "beeae896bd37221692243faae8b0c353941b0a42dac66eedb28a6314df276df4",
       "sha256": "63f8897d53bcd44896a1b76fd695eaeef356b201bf28bdfcdf98ddd4020891c3",
       "meta_sha256": "2f2ee53132bbaec19b39f356b602b53db550638b407bb92bcb393f44dd03c769",
       "original_path": "Config/Luban/Map/map_world.g.bytes",
@@ -2632,7 +2514,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/map_region.g.bytes",
-      "previous_sha256": "04525b1a307baeed8ed49e4004a855b2e0239176718ac08c912f34f2e0467bfa",
       "sha256": "14057a02e07c9df55e868d5855b92a21682ace1ba15050b47b74f9f92ea2a8ca",
       "meta_sha256": "0a1b81a1ef6ef8cf627d734ecd7c96c61e3d70a530d20204d332b93e34d55c81",
       "original_path": "Config/Luban/Map/map_region.g.bytes",
@@ -2651,7 +2532,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/entity_extend_parameter.g.bytes",
-      "previous_sha256": "b2e99626a80beb4e07669d42f0c738a5620b30683a80757679103694d85e93d4",
       "sha256": "cafd9ef9f25206638a9a701526dcd71adc3b9343a71cf2833a6e897b30330289",
       "meta_sha256": "180d39f81db84dc5f939e20758de9deb1929132381a12e4df9ecf38e78feeb54",
       "original_path": "Config/Luban/Map/entity_extend_parameter.g.bytes",
@@ -2670,7 +2550,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/ActionWorldBuilding_part1.g.bytes",
-      "previous_sha256": "13a98253a3aa0d8271d8734aea27ef4e3e815b64e40052b301a9f13c4833a135",
       "sha256": "13a98253a3aa0d8271d8734aea27ef4e3e815b64e40052b301a9f13c4833a135",
       "meta_sha256": "673ecb111f049e0c26cf6d5fa2024421f72191658f8e2ab8c6df22f533533eac",
       "original_path": "Config/EC/ActionWorldBuilding_part1.g.bytes",
@@ -2689,7 +2568,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/ActionWorldInteraction_part2.g.bytes",
-      "previous_sha256": "130630f9c026b6fdb99f26b7586dd74574527d139f90e35cfe0bf0f0cc803452",
       "sha256": "5ef6aad636b21fc17e33dd8a90247d995d0f9936fbf0ac7792e6907a9d47fe05",
       "meta_sha256": "c86baff3e91869cb914b8917e32d203235e27f74faac149a9e1c98ba18ad66d9",
       "original_path": "Config/EC/ActionWorldInteraction_part2.g.bytes",
@@ -2708,7 +2586,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/ActionWorldPuzzle_part2.g.bytes",
-      "previous_sha256": "8164e54744f046ce719f0cfdd3086a71bc4b3598cfe6402624073969e326e113",
       "sha256": "8164e54744f046ce719f0cfdd3086a71bc4b3598cfe6402624073969e326e113",
       "meta_sha256": "e818103cf74fc1832ea9bb1cd45c03fe4834ed3a5b97920908826ad584ccf7ad",
       "original_path": "Config/EC/ActionWorldPuzzle_part2.g.bytes",
@@ -2727,7 +2604,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/ActivityMusicFestivaCommon_part1.g.bytes",
-      "previous_sha256": "e909b756c83fb47d808ee2da690b7dd514a633de7f5e22774d41564e8e50eae4",
       "sha256": "e909b756c83fb47d808ee2da690b7dd514a633de7f5e22774d41564e8e50eae4",
       "meta_sha256": "b8adc56ebe14cf49cb875b5d2a4891ef00a9753f1cb0db9fa2d101a89f3ba47b",
       "original_path": "Config/EC/ActivityMusicFestivaCommon_part1.g.bytes",
@@ -2746,7 +2622,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/MapActivityAnniversary_part1.g.bytes",
-      "previous_sha256": "3439c3c2e68f27f7a857bdf863824898efb0d55185e8f2394585af75bb8aacbc",
       "sha256": "3439c3c2e68f27f7a857bdf863824898efb0d55185e8f2394585af75bb8aacbc",
       "meta_sha256": "bf00f0959bbae0c110766b1db070f468711b364b5338d10173b5fdc19e79a9f1",
       "original_path": "Config/EC/MapActivityAnniversary_part1.g.bytes",
@@ -2765,7 +2640,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/MapActivityChristmas_part1.g.bytes",
-      "previous_sha256": "aabe742f12047c0d5f54e185e18fb6819328dc9b99b7ad27dc8b881c5e782097",
       "sha256": "aabe742f12047c0d5f54e185e18fb6819328dc9b99b7ad27dc8b881c5e782097",
       "meta_sha256": "bf70d8af93777473b1560471b8ed56039d83e1ce4c7149791c6bb6f4875d155b",
       "original_path": "Config/EC/MapActivityChristmas_part1.g.bytes",
@@ -2784,7 +2658,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/MapActivityCommon_part1.g.bytes",
-      "previous_sha256": "897527abb11ab65aa80619b6d32966ed7da7d31192bfeac62b83726fa424490e",
       "sha256": "897527abb11ab65aa80619b6d32966ed7da7d31192bfeac62b83726fa424490e",
       "meta_sha256": "419e317802978077b068de1b072f908d8176da7bea79bbe0e4ae4b9628c8468f",
       "original_path": "Config/EC/MapActivityCommon_part1.g.bytes",
@@ -2803,7 +2676,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/MapActivityExplore_part1.g.bytes",
-      "previous_sha256": "41a371a76b50f1f897b3453a2d4f766101cf7361b91bd1a35d64e4f8d669e179",
       "sha256": "41a371a76b50f1f897b3453a2d4f766101cf7361b91bd1a35d64e4f8d669e179",
       "meta_sha256": "335704057637591ef1908aeb8817c3bc9130affff2bf61d6f0209e36442394d0",
       "original_path": "Config/EC/MapActivityExplore_part1.g.bytes",
@@ -2822,7 +2694,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/MapActivityHalloween_part1.g.bytes",
-      "previous_sha256": "c1320f3c3bc52bfd8a9811b4bcbb03de591a472db237e7428940d5a1a2b13aee",
       "sha256": "c1320f3c3bc52bfd8a9811b4bcbb03de591a472db237e7428940d5a1a2b13aee",
       "meta_sha256": "3e19be3c1f3bf59f76862b5c31817a12a2b5575d0afac5026c4f8085f587f8dd",
       "original_path": "Config/EC/MapActivityHalloween_part1.g.bytes",
@@ -2841,7 +2712,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/MapActivitySpring_part1.g.bytes",
-      "previous_sha256": "1dbe3121b80c683b755756c82939ce8ee56983011d9e9437a7c9bc62a8a7f294",
       "sha256": "1dbe3121b80c683b755756c82939ce8ee56983011d9e9437a7c9bc62a8a7f294",
       "meta_sha256": "8945b6c286fe3c42c24178b6a445af750e2324d02a6a19fa0e1c8793b252b976",
       "original_path": "Config/EC/MapActivitySpring_part1.g.bytes",
@@ -2860,7 +2730,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/MapHideAndSeek_part1.g.bytes",
-      "previous_sha256": "8910388ede08c36b790a547b0bc97a5a97bea99008b503e6792af413d401964b",
       "sha256": "a453f25dd635a1195dd74356bfd5327fd53af7b378f1c9d86f21b600ab266ee8",
       "meta_sha256": "d192c3f6cfda4b59fa631272858f1e947b97a66fab50d65f65d08ba598574324",
       "original_path": "Config/EC/MapHideAndSeek_part1.g.bytes",
@@ -2879,7 +2748,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/MapKitchen_part1.g.bytes",
-      "previous_sha256": "b0a27beb71155e2fcafc8fb55697e24a82630ac1f81cad3bfb1cfd80a23275b0",
       "sha256": "b0a27beb71155e2fcafc8fb55697e24a82630ac1f81cad3bfb1cfd80a23275b0",
       "meta_sha256": "2e63d60a108cdc7ccb46501f94a6be4cca9f0c4212015afe92ea2149c647a266",
       "original_path": "Config/EC/MapKitchen_part1.g.bytes",
@@ -2898,7 +2766,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/WorldBonus_part9.g.bytes",
-      "previous_sha256": "b3dc04e784b8793e0b1fb2fd5fcd44ae8c731c3712ec5e97d6fc9f19f5e10fcd",
       "sha256": "0fc66ba8ad460f653214f3f5ea95072ef11606832bb329c0c9a41bbd22c516fb",
       "meta_sha256": "cbc9075f6d510b7a1d7c02b788e2bded7f08edd18ef4e950f4b7a37d8241d3ab",
       "original_path": "Config/EC/WorldBonus_part9.g.bytes",
@@ -2917,7 +2784,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/WorldBuilding_part3.g.bytes",
-      "previous_sha256": "ad1c3842031d5011e537a1b56de55164527ad48c04e1c616142008e48e524118",
       "sha256": "ae587db5d4afc16a5004370fb5b3254b92d2d56883dd455cb9c232f66f3f23c8",
       "meta_sha256": "fabad5e75ee056efeb5fe2b32bcc06c8595e54d3fc132477c14fc4a36f1422e7",
       "original_path": "Config/EC/WorldBuilding_part3.g.bytes",
@@ -2936,7 +2802,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/WorldDoor_part3.g.bytes",
-      "previous_sha256": "40521e29c9ba3373195fa241289913b55275f2805a4eba0d7ccdc04797d99865",
       "sha256": "85b2e918129792ea4b3ea012ecd81cef25aa42e0f422477cc2f8d0e2545d0a8a",
       "meta_sha256": "57400fb05654ffb138cfa34bde09ad7d8d5d76e78619d4fa08a0f557e45d19fa",
       "original_path": "Config/EC/WorldDoor_part3.g.bytes",
@@ -2955,7 +2820,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/WorldGamePlay_part6.g.bytes",
-      "previous_sha256": "24c00b75f0bfb470d6a66f0af49bc0aff842e56044a08eeb8ae74dd9f8b207f8",
       "sha256": "7a1bfbf938d6fa1e1798add9c7a94506470f312ee1dd9eaad60ec438bd5ea067",
       "meta_sha256": "20dc711a754dde145427735298d4cf4e65b578bd72e8acaf16491cc575f27af1",
       "original_path": "Config/EC/WorldGamePlay_part6.g.bytes",
@@ -2974,7 +2838,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/WorldNPC_part4.g.bytes",
-      "previous_sha256": "61b181dbeda8b8473906d90211eb91db83236847f23406d13b6707600ee874f0",
       "sha256": "61b181dbeda8b8473906d90211eb91db83236847f23406d13b6707600ee874f0",
       "meta_sha256": "b93b36cfeb28d82cd08eee2f8fa18d07d7cd55893a54c96e3e280b5dbed5a4c5",
       "original_path": "Config/EC/WorldNPC_part4.g.bytes",
@@ -2993,7 +2856,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/WorldNPC_part5.g.bytes",
-      "previous_sha256": "58f443dfd3b971ef2534da3f2cea81fa66e65c6606fa2d96e98c4b96961133c5",
       "sha256": "f1e553460ce299f95f7d0f737adf7a429c2114c028e3b0d101c363c273a01911",
       "meta_sha256": "6cd809c132d147a932749f31f2e19341c288eeeffedd7c34347526d03d9756a3",
       "original_path": "Config/EC/WorldNPC_part5.g.bytes",
@@ -3012,7 +2874,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/item.g.bytes",
-      "previous_sha256": "da276129e605494f2392572880d2cbc0354da14c4151bea6d7dcc90a69be7888",
       "sha256": "0f777902783fc584a8043fc14a2df8fe0f07bbb3fcd3887e564657c2f17e285d",
       "meta_sha256": "e7624605b646fd8fe8b2e67d07221f1be1acee8e37e823658e44c3d1dbd9f6ed",
       "original_path": "Config/Luban/item.g.bytes",
@@ -3031,7 +2892,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/treasure_suit.g.bytes",
-      "previous_sha256": "3c92dc2d7b8c8aa8478379eac1e46cd2bac3c18e9e0f9e400af12d7f9f86750b",
       "sha256": "007631442392a89bfc7dd58251be0598a52ff0be9d0dd5e702b3c3fa9de9c778",
       "meta_sha256": "8d85c195524de28a5ed9828fa2fd08687bcc1da37b7569c3a26e78b92b01c227",
       "original_path": "Config/Luban/treasure_suit.g.bytes",
@@ -3050,7 +2910,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/equip_resonance.g.bytes",
-      "previous_sha256": "601078633d632dd995a67368e34800f4278da6d215ae10294b8c100c2ea06664",
       "sha256": "987a9f07b6bbf2ca9396e3e13d992cc17b12eba7528624316c5bbfdc3b63c128",
       "meta_sha256": "a959c58de8b4534fca304d7b895f111092d6de935f853ca08997287b93f67b7d",
       "original_path": "Config/Luban/equip_resonance.g.bytes",
@@ -3069,7 +2928,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/level_exp.g.bytes",
-      "previous_sha256": "ff43b883b8c86835de154c3772d89f69675a8171829cc93c0fb60a196e6b6cc7",
       "sha256": "bbc415412286537856bcf1292337318db162b1134c083894822cd783ca3c6436",
       "meta_sha256": "c54271d9b2bbb67242d6062f1a375c7b3227caf8df7e46b66c3d6a4623e8d9cb",
       "original_path": "Config/Luban/level_exp.g.bytes",
@@ -3088,7 +2946,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/prop_cfg.g.bytes",
-      "previous_sha256": "849cde72b0a26881cb224119dfd31b6af1d7665ec41a2635c4fad97442da046c",
       "sha256": "849cde72b0a26881cb224119dfd31b6af1d7665ec41a2635c4fad97442da046c",
       "meta_sha256": "5aab50aff44ed1bacce75811f2e1dc7cf7b92703efeb0d7318dd66273a70415c",
       "original_path": "Config/Luban/prop_cfg.g.bytes",
@@ -3107,7 +2964,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/level_prop_default_value.g.bytes",
-      "previous_sha256": "e866fc9ed6f08b9c2debb0639c7626817e45efa7451cc5b88514720d5210ef98",
       "sha256": "7e34b67eeea6d7d086506c7aed593c1709266049e47537c9ee5d3ebc3d4dc71d",
       "meta_sha256": "f12dcb25c8fd4cf8a76836d0d4befa1300cd583eac5b49df7f88129b2d47d3bc",
       "original_path": "Config/Luban/level_prop_default_value.g.bytes",
@@ -3126,7 +2982,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/role_prop_group.g.bytes",
-      "previous_sha256": "b52c3e07f08399423244cc858114098dc3712902524836fab2e8e03f681ddf13",
       "sha256": "ffdb14069a3ae89578e5b3831421b74b5dbae407f963afbcbd113c166325b53c",
       "meta_sha256": "fcd3b2d7c9c385f570a5a013d043ce543ca0535d1400b2edf7cc43f038302a6c",
       "original_path": "Config/Luban/role_prop_group.g.bytes",
@@ -3145,7 +3000,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/profession_base.g.bytes",
-      "previous_sha256": "92eba63835e3300821811c21bb9fc5cbdeb36699e12bbeb9f0c0e1dab79170a5",
       "sha256": "76d19b35a8b38dc3002f468e66eada67c57f9c02bd0228a55ea3ff79de831bb0",
       "meta_sha256": "ea9dd6c3e5e33eb599b1ea2e9bb61e4605755c756af730a403e3f2f86f03bc23",
       "original_path": "Config/Luban/profession_base.g.bytes",
@@ -3164,7 +3018,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/skill.g.bytes",
-      "previous_sha256": "5da6dd4982bdb6259e13043da7e2b7b4dc6b655beff1661b5f92f4fd65e0c81f",
       "sha256": "f25b5c0da3cd438c9b6f7d02b9e253fc053cee85ad6e298ab13a17b99b0d6ca9",
       "meta_sha256": "c731666b5f2c7e105aa732d10893474c353f3e6332dfdd342175c4f10549a194",
       "original_path": "Config/Luban/skill.g.bytes",
@@ -3183,7 +3036,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/astrological_season_config.g.bytes",
-      "previous_sha256": "c9527fc1003976bf6e4c7318c6d822eec690309507873fc0e2d3a696a974a15f",
       "sha256": "55e9b104bfc644c281b66f94f0f534c949c64ab3a70dfaa8e24e5598ba141040",
       "meta_sha256": "4f401188efe2783299e2d8e41997a50e8baa680ae32d1525d6222a16697e837d",
       "original_path": "Config/Luban/AstrologicalDestiny/astrological_season_config.g.bytes",
@@ -3202,7 +3054,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/periodic_card_pay.g.bytes",
-      "previous_sha256": "0bd7468bb83d745ca9d533dffdd6533c68eade795cfe0a7ed856c6424d94b3a1",
       "sha256": "0bd7468bb83d745ca9d533dffdd6533c68eade795cfe0a7ed856c6424d94b3a1",
       "meta_sha256": "eecb8339990f51067926a3c1244d98fa3ce3eb956205f43181b1d2ebab89369d",
       "original_path": "Config/Luban/periodic_card_pay.g.bytes",
@@ -3221,7 +3072,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/astrological_level.g.bytes",
-      "previous_sha256": "c5489a3c17fecc69bead9cc3bde91f65ba6d81f4bb080dc672991595af231b1a",
       "sha256": "3050f8e9beccb2b24fe4e88ea1f5ab87b5ce0a5dfd98a5bc7d97b85afb6ce73b",
       "meta_sha256": "039475e2d47e359a8ddf4503a967eb7c56bc36dbbea87bde13a942491408135a",
       "original_path": "Config/Luban/AstrologicalDestiny/astrological_level.g.bytes",
@@ -3240,7 +3090,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/system_level_limit.g.bytes",
-      "previous_sha256": "c082fb4985e76ffc5f751c65e7761d62b7974e322b3447fae9c1d3232ffb845b",
       "sha256": "da47878dba7786793c175a3fdfbe5685507e9a97541139bbd877066b20e19d37",
       "meta_sha256": "57a39e36dcda99b1b83bef9bacdfd9e25564598f701981e7ae026b38bf3d2737",
       "original_path": "Config/Luban/system_level_limit.g.bytes",
@@ -3259,7 +3108,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/stage.g.bytes",
-      "previous_sha256": "24eb6aa8e55d897082067b7907d785a8639c088d658811bf8da6f154970339e3",
       "sha256": "89afeea754f7c66e526931af6cc27836b20fb59b6aa7bd420ce3b83ee8c0f5c2",
       "meta_sha256": "87287e672b678de718953331b36e34f338079505c5c638c7d509dfe1ee6b0b81",
       "original_path": "Config/Luban/stage.g.bytes",
@@ -3278,7 +3126,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/stage_entry.g.bytes",
-      "previous_sha256": "c9537e69e0049bb7d50d8fe98274a8b8f6d0c101e106513568e3dd6e77a91ac9",
       "sha256": "c9537e69e0049bb7d50d8fe98274a8b8f6d0c101e106513568e3dd6e77a91ac9",
       "meta_sha256": "0ca142f38c6de939d0ef9603091a6feb87ba24e97b84386f098e8e70455b122d",
       "original_path": "Config/Luban/stage_entry.g.bytes",
@@ -3297,7 +3144,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/stage_monster.g.bytes",
-      "previous_sha256": "ab9754983d12f8f77d22efa9a8561d8c285e90f229ec342b9acfafce4cf35cea",
       "sha256": "ab9754983d12f8f77d22efa9a8561d8c285e90f229ec342b9acfafce4cf35cea",
       "meta_sha256": "5bdba3cba31d55780e54cf0e03e08425f3649f935256442a256a18a75edbe6ca",
       "original_path": "Config/Luban/stage_monster.g.bytes",
@@ -3316,7 +3162,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/stage_monster_array.g.bytes",
-      "previous_sha256": "d55afa7dc69899f769ec78e6050f4b3e575b6591f41cedaffc1068444aea3f96",
       "sha256": "d55afa7dc69899f769ec78e6050f4b3e575b6591f41cedaffc1068444aea3f96",
       "meta_sha256": "9ec683fd7df97175820e15fdac140f11eda934f8da9b6e7f44e07c5f34d1a547",
       "original_path": "Config/Luban/stage_monster_array.g.bytes",
@@ -3335,7 +3180,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/FightStageEntityLiteInfoPack.g.bytes",
-      "previous_sha256": "d31d0c39b21568928835e7441a74f8cddcc3d4d5facb5ae2ff18a4e3d9647db6",
       "sha256": "c5faa2db4ea0439795dadbeaa6aac6beca9458f890f44fc796df7aa399f2a4f5",
       "meta_sha256": "f0f24782b58df220b53e772c06986034054b9545bf1e5c3a864fe3b4b9b76f77",
       "original_path": "Config/EC/FightStageEntityLiteInfoPack.g.bytes",
@@ -3354,7 +3198,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldConfiguration/Resources/MainlineSharedWorld/Configuration/entity_grid_mover.g.bytes",
-      "previous_sha256": "276907e3a6b8fb8aaaa96ca768e51a6a4b30b401468c3a535c364ec15ce20657",
       "sha256": "276907e3a6b8fb8aaaa96ca768e51a6a4b30b401468c3a535c364ec15ce20657",
       "meta_sha256": "21f4d68019590212a8f1e084b796e001734b5b91aa8d0a1e31706732d5c61b7e",
       "original_path": "Config/Luban/EC/entity_grid_mover.g.bytes",
@@ -3373,7 +3216,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldConfiguration/Resources/MainlineSharedWorld/Configuration/map_logic_entity_tag.g.bytes",
-      "previous_sha256": "8258e30225942a9c93bcb90d555a9bab918bb83da057723aa9fe8d52b2c43c8d",
       "sha256": "84b4ddef6cc8ce8bd410ce16efba3505bf38f472a1e3c14593e3a9331569268a",
       "meta_sha256": "2987417f222265ea0c6f83bdf7bd288e789252b7850c052512f372f10e59c88b",
       "original_path": "Config/Luban/Map/map_logic_entity_tag.g.bytes",
@@ -3392,7 +3234,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldConfiguration/Resources/MainlineSharedWorld/Configuration/map_entity_condition_show.g.bytes",
-      "previous_sha256": "7f91388e17e604cf58a4db55107de14c1d53062f8bbdfa27836260cf4ad0d384",
       "sha256": "a456a2abb8543ad44a1cbe49ac39ba1fb0abe533044bb0fe0d8a304597e5ccfe",
       "meta_sha256": "a2d958a080df4c763e156bac7c494882704edf4f734ee89fa3bfdb2888783a87",
       "original_path": "Config/Luban/map_entity_condition_show.g.bytes",
@@ -3411,7 +3252,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/ActionWorldSpecial_part3.g.bytes",
-      "previous_sha256": null,
       "sha256": "de45420cd20cab2008a019d073d2417741fd4094ca45a91a98564a285dfb0151",
       "original_path": "Config/EC/ActionWorldSpecial_part3.g.bytes",
       "source": {
@@ -3434,13 +3274,11 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/ActionWorldSpecial_part3.g.bytes.meta",
-      "previous_sha256": null,
       "sha256": "6e0760a3ec3970e0df849b13ab74ae83b769093bb66a7366b28a4cc12e8cfe01",
       "format": "New required dependency TextScriptImporter metadata"
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/WorldNPC_part6.g.bytes",
-      "previous_sha256": null,
       "sha256": "7899873f88e2b85c87cdfe468af07d4805ccc32d52af58b17378c04fe9a0873d",
       "original_path": "Config/EC/WorldNPC_part6.g.bytes",
       "source": {
@@ -3469,109 +3307,93 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/EC/WorldNPC_part6.g.bytes.meta",
-      "previous_sha256": null,
       "sha256": "af0a295c351ffbc8a582ad56a3845c163d3c603fe3e5cdb872432fdc5b2794ab",
       "format": "New required dependency TextScriptImporter metadata"
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/10/catalog.json",
-      "previous_sha256": "0caec4e49584cf8142de4ff45299b0ea9ca839eb7b1fe0d62ba9bc60eb96131b",
       "sha256": "04b338bdfbae0b4744d8058d3f016c67c57010528d4f39ceed53747844346009",
       "meta_sha256": "9bb1a990a9557ec5d16388751f874b8913850cc9569890fd2044944c18eef7b8",
       "format": "Existing catalog JSON fields; hash/source bindings updated"
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/11/catalog.json",
-      "previous_sha256": "10579b7bb63a2ce010c7344c586ba5eb68331ed44a0659cebebe738e44d34c88",
       "sha256": "c6b72c74675daf0d4ed046cc15a346d2e2ef412edf682967990d4a2d5cb8835c",
       "meta_sha256": "1db34ead64f9025f7940d780c9def350e37818874901e10684d1cc6ea10abcee",
       "format": "Existing catalog JSON fields; hash/source bindings updated"
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/12/catalog.json",
-      "previous_sha256": "b75a9287e8833710fd7c50b3014024fdfc0139e9d4b239d98838777aa2398dfc",
       "sha256": "5b0603aba4232f020b9e38778b696df8fd45d8c8c62cf600e126a95af767d0a5",
       "meta_sha256": "603248b04838067d44cec4300e8727b5742ab7f6c173aa3e03f3191ed05401c6",
       "format": "Existing catalog JSON fields; hash/source bindings updated"
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/13/catalog.json",
-      "previous_sha256": "241a3e42afb92351383e5358616cac437c4d4f956cadbaa3efd6a3c658842085",
       "sha256": "e467e8feba8b08d9d24f9307e14b1b58a527c4e277cc9becbc7a5f5e0f4b4d65",
       "meta_sha256": "b0c9b0cdb560546cf4909dc098671f2c09e9d415cc316d4d06eace410a4fc644",
       "format": "Existing catalog JSON fields; hash/source bindings updated"
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/14/catalog.json",
-      "previous_sha256": "4defb849e52b12261da9abe926228c25d4b784c5d6c41d8e30589ff7c4cdb03b",
       "sha256": "9512e781e95425f18e41df02752fa4fd15094b0d6c216894adbd62e44c07325d",
       "meta_sha256": "b0404460d8b6f0dbcd25eaf60f47e07b661f25757782d0264a6c397271557d5e",
       "format": "Existing catalog JSON fields; hash/source bindings updated"
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/15/catalog.json",
-      "previous_sha256": "a6d603def73985c51d141700420818e0bf7a3342ae7d67adff8596b793d4e2a0",
       "sha256": "2e3d9fdad1121a0c29cf7f5f89ff130f7e05bebdc63508891eda9392c28a56b1",
       "meta_sha256": "46b0742daa0a19b54308583ad4f15dad6382df41b3b33642ed5fbbb7cf042fad",
       "format": "Existing catalog JSON fields; hash/source bindings updated"
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/16/catalog.json",
-      "previous_sha256": "e6d806d012d1908851ece1c223da870cb86ff517c7851028261027e4d0543bc0",
       "sha256": "c9e1e7afdc6441202f2625dec8a66701894eb760c3c8b9251b26e26048ffd855",
       "meta_sha256": "2914588006dc23d4660b8b42bcb75f77ac9aaa954e420d63e1328a54be799fc6",
       "format": "Existing catalog JSON fields; hash/source bindings updated"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/catalog.json",
-      "previous_sha256": "017f6306a5b3a541e51503861f25eb82fc01a0ba2edfee4c821a18d59ecd2ca6",
       "sha256": "a4a2dcb922005ef224577e4e4bbca0d85b9c9981997a985d45c3d7e2966c26ac",
       "meta_sha256": "6ef9679c3858dc828616a08fa718d86976f2ffe29326a2eb05b73495361c5ac0",
       "format": "Existing catalog JSON fields; hash/source bindings updated"
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/catalog.json",
-      "previous_sha256": "ba07901ed7ba3b26545156a7d88161b4405af707847797dd8a158e4e1acb67fe",
       "sha256": "3f9aac511e1934b2c4f38d829c4dd21ef87f8d7666329ad033710e90430652d4",
       "meta_sha256": "6e3da5bfcd8dc351169c6836345f0e870e8e742390e333c1229a21b2bea22c19",
       "format": "Existing JSON binding fields"
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/entities.json",
-      "previous_sha256": "586208d97e147a6626857b0e24783ecbc5f8559a11d7ecce278b7d86f7d92bc3",
       "sha256": "8d3c187ecb7e0c9510a156b9dce6d13aac39ad0cdc454f4a96005d15402de504",
       "meta_sha256": "259d5c50980c2f6969f7c1d51c2eb37b37c8f76787b688a5ab8357e3c5858359",
       "format": "Existing catalog JSON fields; hash/source bindings updated"
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedClientConfiguration/Resources/MainlineSharedWorld/ClientConfiguration/catalog.json",
-      "previous_sha256": "3d991dbf47cdd242b1184c22bb9bdc645aaf171ea4510a6a657319990f27c1bb",
       "sha256": "55925a121127788009d3ca17d8a6b32d3ecabc838ca832b11df1d283393130ec",
       "meta_sha256": "910d810a6b7fb1882a9175af97917a03d495c8843d6206683245ae29aae8c09e",
       "format": "Existing JSON binding fields"
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldConfiguration/Resources/MainlineSharedWorld/Configuration/catalog.json",
-      "previous_sha256": "67f09073e7bf922597f63bf8345b6f6688aa948e0b81ae451b346cbbcb0c1958",
       "sha256": "b3b7fc6ccba45053e66d21dfc2b3d2890f0387e408bc3050dbbc411e900474b9",
       "meta_sha256": "d3371eb2e7b578743930a30a5aece9e3851580860f72567e971fa232f5ab0c2b",
       "format": "Existing catalog JSON fields; hash/source bindings updated"
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/World/SelectedMapConfiguration/SelectedMapConfiguration.cs",
-      "previous_sha256": "170e5122ee7068393c2051779ff8c206dd60d51c3f5baeee19f438e3e057eefa",
       "sha256": "b65dba8266ff6ccfb4d08f3e0c50b8b421530560afba38033eb7f3f69739680a",
       "meta_sha256": "90645edec7b0e02d8415db6355f81fd22cd6205799eaff0d7da926cdb2fbbd14"
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/selected-readers.bytes",
-      "previous_sha256": "40d95d10f2bf73033dc6fe64c3284f61784c3a52992d4334470b4a7b2b89e8f4",
       "sha256": "4d74fac3ce91efa7c2ccd33fbf9835cbbcb2939c3a25afe321163442cf9de315",
       "meta_sha256": "105922d5a645f9ebd1cc4bed6ecfdd5f343b630e47b9f14e9cf9f3884226c998"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedConfig/Resources/Map14/SharedConfig/game_settings.g.bytes",
-      "previous_sha256": "07b8e9400e89722fa35ee8d6ac9ff693f00b24cdfd8da2ad91589673989c347e",
       "sha256": "2e1a3181062eb5a0ebe6bef3adb06ed08b45fac82dbc953a0993d6a8ce9958d8",
       "meta_sha256": "abfde49cbc1b8b74d2ce9e69ae825789e05830e462ea4b738113c02123e572a9",
       "source": {
@@ -3588,7 +3410,6 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/Payload/Luban/EC/container.g.bytes",
-      "previous_sha256": "cf7cce9ca146cccfdd779c8b7d7a8f948969660af0d9697191eda9b49a523f46",
       "sha256": "cd5b9b3f6dcaac6ee269186a40a315bd33733c3769da88e03b7d87c965afad52",
       "meta_sha256": "6e08f4e6fc72b698bdf627f82ff2010663af6504fd88057084225fd6310cf85b",
       "source": {
@@ -3605,14 +3426,12 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedWorldDataCurrent/Resources/MainlineSharedWorld/container-binding.json",
-      "previous_sha256": "164e4d96325628d4bd186d89baea25d48cb0959deb3e5c05b20f5fbfee8c6794",
       "sha256": "4f8e3862a133d97b568ba1c9e58e23c413d762879b285041b217038a91257b70",
       "meta_sha256": "eb169e34e33b1da3ee9a8e45fa0f6b2639c948e608eb9367728c8b1e5c332d42",
       "format": "Existing JSON binding fields"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedRoot/Resources/Map14/SharedRoot/container.g.bytes",
-      "previous_sha256": "985d1ff83af7698bfdb43ba2de315e3eee683e6f51786f459b6f4e5a9a461eec",
       "sha256": "cd5b9b3f6dcaac6ee269186a40a315bd33733c3769da88e03b7d87c965afad52",
       "meta_sha256": "4ca8f6fe19c7fbaf500c158207cd60fdf06058b5b8146fca5b56927aa5dac870",
       "source": {
@@ -3629,14 +3448,12 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/14/SharedRoot/Resources/Map14/SharedRoot/container-binding.json",
-      "previous_sha256": "89e9bbe4b25192e58492b568fc605afbdc0f0f23ae245c23f3fdd75c0d6a0f88",
       "sha256": "bd63867460a3377c3a5afb4934bc03d6358a2c24e144b39fbe80d3461fd7e663",
       "meta_sha256": "041ed654edab89420d992d89e80e32b3c72f05cf2b1d5bb497c7f8b766868dab",
       "format": "Existing JSON binding fields"
     },
     {
       "path": "unity/Assets/StreamingAssets/PartnerNpcShared/Config/Binary/level_prop.g.bytes",
-      "previous_sha256": "1b8e2cf7029ba8a80750f54aa35658878166d1bfbe2e206317473b43f6af3f1f",
       "sha256": "b14c8b0f7d39840ae8a32ef64f1058f2e4d2e9b539a8281811b89c697785c77d",
       "meta_sha256": "0b6e587b162ff9fa1e1cbb1880b51125aef5b2961e0c4249da6b970b643db357",
       "source": {
@@ -3650,14 +3467,12 @@
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/expected.json",
-      "previous_sha256": "556d785bf8db49a6626c17a0b977ad03f98da1b556bd94ed678322798b37bf9f",
       "sha256": "9475b9597ec64b5e0530b694d50a98c185c97e71ca1695ad11c2489b6d41e560",
       "meta_sha256": "604fdb2b49a4653e96b212266aa3ab47d3ebfef3c50a09ec6c1cfeb529a95c25",
       "format": "Existing JSON binding fields"
     },
     {
       "path": "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/placement-expected.json",
-      "previous_sha256": "8a6c51c9142059ca8f8057b8b0bf475e1b80f06ef75cb699f0c43dd8fbf0201d",
       "sha256": "8a6c51c9142059ca8f8057b8b0bf475e1b80f06ef75cb699f0c43dd8fbf0201d",
       "meta_sha256": "6742ae4b4be6064f27491ad7abceb5ff2e967dee1441d9671ba8f790fee38bc5",
       "format": "Existing JSON binding fields"
@@ -3665,44 +3480,37 @@
   ],
   "bindings": [
     {
-      "installed_path": "unity/Assets/Game/Resources/Map14/Native/shared-assembly-catalog.asset",
       "installed_sha256": "b73a0acb00338a9457101d2d0cf14dc5c833ed7be4544845cbdb5dde0e31a8a1",
-      "previous_sha256": "00cd208496e01a375db2936a9be7de5418293686eebe5f3e64939fa4323a6862",
       "meta_sha256": "60bfed44e118f821522583cb7cf51d03838238dfa0e3e31c4ffceed104bad101",
       "scope": "Only the four current original assembly SHA256/MVID fields; other runtime contracts and publisher modules retained"
     },
     {
       "installed_path": "unity/Assets/Game/Runtime/Offline/World/NativeMap14SharedEntities/MainlineSharedMapConfiguration.cs",
       "installed_sha256": "4ac6d74d14105fe0da02388d6c3c3745bea457fb5b7e112092e70ef63a4c39eb",
-      "previous_sha256": "503ef53913d390ec4fd71648215d4665af44d89142b55065c9c21e691aa17956",
       "meta_sha256": "4f5409419e243c25cb6104040f9372971fb71cd2abbe4d6fdf967483a0972537",
       "scope": "Catalog source identity only; local loader behavior preserved"
     },
     {
       "installed_path": "unity/Assets/Game/Runtime/Offline/World/NativeMap14SharedEntities/MainlineSharedClientConfiguration.cs",
       "installed_sha256": "70aa3c00e972545ad65e42f2b4860a5e80f6c9e5f4930a4218d69543bc87d744",
-      "previous_sha256": "0511a94a5b47b0b354722effe0b1e3343e306e58d295dcdcdbcb5e95a62db3fe",
       "meta_sha256": "7f92210abca41a71e3892c28515a61cc41fe87e1b6d25d1941e2ef10537647e6",
       "scope": "Catalog source identity only; local loader behavior preserved"
     },
     {
       "installed_path": "unity/Assets/Game/Runtime/Offline/World/NativeMap14SharedEntities/MainlineSharedWorldConfiguration.cs",
       "installed_sha256": "c79568cb8db770d64d528f12eee707de3688ac9bbaa159d605452392dfff62be",
-      "previous_sha256": "c5a9c584a9c1408cb938defd7ae089e4fdf2e5f01583d6337ff05a06b16c06dd",
       "meta_sha256": "c9a6360862b7b19a2c00b71caf4f0aca17a104b9ccd60434befa040dd11fb3d2",
       "scope": "Catalog source identity only; local loader behavior preserved"
     },
     {
       "installed_path": "unity/Assets/Game/Runtime/Offline/World/NativeMap14SharedEntities/NativeMap14SharedConfiguration.cs",
       "installed_sha256": "1c5a035173c83b5b3a14560f1519785fa2d689952fa38a2b5e546cd0c60409ac",
-      "previous_sha256": "e09de7e2d4e7023ccbf6cc3b3fad6914af24c38b75df1eef2ae61d8caec4f128",
       "meta_sha256": "78324814a70488d535d4f433e0910f05371a14ae273333cf38750c81cd6e4bd1",
       "scope": "Current game-settings payload identity only"
     },
     {
       "installed_path": "unity/Assets/Game/Resources/Partners/OfficialPartnerNpcRuntimeCatalog.asset",
       "installed_sha256": "0ecd35dbcf10f8b60e6c6803cbff9e010e649b7ff79e83b1f74fc85b749f5fea",
-      "previous_sha256": "53693a470c71d8ca74cd88cad12c5c6e6bfee3b8f1e2ab68ce08ac399dd05432",
       "meta_sha256": "e0300fdc06ad5c4d4cf155539e94cdf6843897273d414bf54feb700fd155ed55",
       "scope": "Shared existing FBPL property binary hash only; retained NPC modules and tables remain separately versioned"
     }
@@ -3710,1309 +3518,1091 @@
   "used_schema_comparisons": [
     {
       "type": "EcPersistentConfig",
-      "previous_serialize_sha256": "2213ac45151be017ce5c431ba2634690c60c310028c34592a0f48b92cd38c6c1",
       "current_serialize_sha256": "2213ac45151be017ce5c431ba2634690c60c310028c34592a0f48b92cd38c6c1",
       "unchanged": true
     },
     {
       "type": "EcRawEntity",
-      "previous_serialize_sha256": "579718db6a7f5c46ff5982a786fd2d55558a3efb4c331d5e20ce9514c0802243",
       "current_serialize_sha256": "579718db6a7f5c46ff5982a786fd2d55558a3efb4c331d5e20ce9514c0802243",
       "unchanged": true
     },
     {
       "type": "EcRawComponent",
-      "previous_serialize_sha256": "e3d3d70e6fe42f41b6846209085e9b8d77dce39cf58ee300eeb785a929b71d87",
       "current_serialize_sha256": "e3d3d70e6fe42f41b6846209085e9b8d77dce39cf58ee300eeb785a929b71d87",
       "unchanged": true
     },
     {
       "type": "ActionComponentInfo",
-      "previous_serialize_sha256": "2ec98f120b287f32787583874533abf4d1196e0e4f6c2dc5b51b755eb8b835a4",
       "current_serialize_sha256": "2ec98f120b287f32787583874533abf4d1196e0e4f6c2dc5b51b755eb8b835a4",
       "unchanged": true
     },
     {
       "type": "ActionTransferComponentInfo",
-      "previous_serialize_sha256": "0b854b646fa42c17414c43dbbafe7e1b24d99b1e02f45fcf844f1e9045bb8859",
       "current_serialize_sha256": "0b854b646fa42c17414c43dbbafe7e1b24d99b1e02f45fcf844f1e9045bb8859",
       "unchanged": true
     },
     {
       "type": "TimeToLiveFixedComponentInfo",
-      "previous_serialize_sha256": "eeb2e7dd73fb9ae652939c1574a7d367201bc62acd056daaf3646e165f6e18f8",
       "current_serialize_sha256": "eeb2e7dd73fb9ae652939c1574a7d367201bc62acd056daaf3646e165f6e18f8",
       "unchanged": true
     },
     {
       "type": "ActionMapControllerDisappearComponentInfo",
-      "previous_serialize_sha256": "968632920d22685047f3ee28361c0aa7baea82e6a47b4fcc71ae914bcf4f95b9",
       "current_serialize_sha256": "968632920d22685047f3ee28361c0aa7baea82e6a47b4fcc71ae914bcf4f95b9",
       "unchanged": true
     },
     {
       "type": "ActionEntityUnlockComponentInfo",
-      "previous_serialize_sha256": "8eee97933625351f6d28d10629e81a4a3c77878b6476841759122d8cfdc14b1f",
       "current_serialize_sha256": "8eee97933625351f6d28d10629e81a4a3c77878b6476841759122d8cfdc14b1f",
       "unchanged": true
     },
     {
       "type": "ActionWorldTouchInteractionComponentInfo",
-      "previous_serialize_sha256": "1b16a5257fde131d57fa1c275e56f4f5a53ec6799e5439a333f3bc326b7e4094",
       "current_serialize_sha256": "1b16a5257fde131d57fa1c275e56f4f5a53ec6799e5439a333f3bc326b7e4094",
       "unchanged": true
     },
     {
       "type": "ActionLogicTransferComponentInfo",
-      "previous_serialize_sha256": "fe75715596be9c38429a3a0731edde2bfc4a26b72dbdedc18d4d6c2e415f0ba1",
       "current_serialize_sha256": "fe75715596be9c38429a3a0731edde2bfc4a26b72dbdedc18d4d6c2e415f0ba1",
       "unchanged": true
     },
     {
       "type": "ActionMapRegionActiveComponentInfo",
-      "previous_serialize_sha256": "418280984b35f0aacd4684365fb1047fb16d7b7d6318f4395ee0e3e43c8effa4",
       "current_serialize_sha256": "418280984b35f0aacd4684365fb1047fb16d7b7d6318f4395ee0e3e43c8effa4",
       "unchanged": true
     },
     {
       "type": "ActionWorldForceInteractionComponentInfo",
-      "previous_serialize_sha256": "6ed419c640f8ec60b3a5d3ea4bf921630b8107509456154e446e5e21f081e92b",
       "current_serialize_sha256": "6ed419c640f8ec60b3a5d3ea4bf921630b8107509456154e446e5e21f081e92b",
       "unchanged": true
     },
     {
       "type": "ActionWorldStageInteractionComponentInfo",
-      "previous_serialize_sha256": "cdffdeccbc8743ae296c3238013d0fbf43aa8c30d613d6308e11d32e460ddcef",
       "current_serialize_sha256": "cdffdeccbc8743ae296c3238013d0fbf43aa8c30d613d6308e11d32e460ddcef",
       "unchanged": true
     },
     {
       "type": "ActionWorldChangeAppearanceComponentInfo",
-      "previous_serialize_sha256": "4f96e968200afe96829e711d5537cad5a7ccf42c7d75e877cb38fbe540c6bf75",
       "current_serialize_sha256": "4f96e968200afe96829e711d5537cad5a7ccf42c7d75e877cb38fbe540c6bf75",
       "unchanged": true
     },
     {
       "type": "ActionWorldModifyHpComponentInfo",
-      "previous_serialize_sha256": "df57c72308881d0b32c7e22ec63b4a48f9ba8083d6524ba5ba6c804dd0536951",
       "current_serialize_sha256": "eed9eee526508993516ce07196e2a825a19dd4478bfa25a2f10f950d992dd5b2",
       "unchanged": false
     },
     {
       "type": "ActionBulletComponentInfo",
-      "previous_serialize_sha256": "0c5059368d88d7506584255fffb35c9c243b5760f876d491264ad2a81a5fed83",
       "current_serialize_sha256": "0c5059368d88d7506584255fffb35c9c243b5760f876d491264ad2a81a5fed83",
       "unchanged": true
     },
     {
       "type": "ActionFireBulletComponentInfo",
-      "previous_serialize_sha256": "547f8471679badd9857d0c3d65e2ffac97c7f7c84ee6e606288e27be0c8c86f1",
       "current_serialize_sha256": "547f8471679badd9857d0c3d65e2ffac97c7f7c84ee6e606288e27be0c8c86f1",
       "unchanged": true
     },
     {
       "type": "ActionLockSequentialTouchTipComponentInfo",
-      "previous_serialize_sha256": "9acc62838a8c41d0072cd056ab63b9df0cab1a1d0fe8ecff9b00621f1ae8204c",
       "current_serialize_sha256": "9acc62838a8c41d0072cd056ab63b9df0cab1a1d0fe8ecff9b00621f1ae8204c",
       "unchanged": true
     },
     {
       "type": "ActionOverrideBodyGroundTypeComponentInfo",
-      "previous_serialize_sha256": "0627706dde30a6eb70cced5e81df3b07035f0b91c33933214fa8f1177faa57ad",
       "current_serialize_sha256": "0627706dde30a6eb70cced5e81df3b07035f0b91c33933214fa8f1177faa57ad",
       "unchanged": true
     },
     {
       "type": "GridTransformComponentBodyPosInfo",
-      "previous_serialize_sha256": "bd191bd6da480ec8279dd1e82dd43dade2ed2befcd51ed735be9d62baf6594eb",
       "current_serialize_sha256": "bd191bd6da480ec8279dd1e82dd43dade2ed2befcd51ed735be9d62baf6594eb",
       "unchanged": true
     },
     {
       "type": "Pos2d",
-      "previous_serialize_sha256": "1950f320084ac7eda5b6bf2c3407e635c4e8d9ebb152287e41ddf036f0d238f6",
       "current_serialize_sha256": "1950f320084ac7eda5b6bf2c3407e635c4e8d9ebb152287e41ddf036f0d238f6",
       "unchanged": true
     },
     {
       "type": "ActionStageInteractionMoveSupportComponentInfo",
-      "previous_serialize_sha256": "53e716fb26158c90785bbeb22bd04cb2bdc74d158e3ed7fa44ab3208b7c0f314",
       "current_serialize_sha256": "53e716fb26158c90785bbeb22bd04cb2bdc74d158e3ed7fa44ab3208b7c0f314",
       "unchanged": true
     },
     {
       "type": "ActionEntityWhenRegionActivateComponentInfo",
-      "previous_serialize_sha256": "20bae4f50380facc755ec765e39c0552293798bbe1065506ea218512c6def79f",
       "current_serialize_sha256": "20bae4f50380facc755ec765e39c0552293798bbe1065506ea218512c6def79f",
       "unchanged": true
     },
     {
       "type": "GridTransformComponentInfo",
-      "previous_serialize_sha256": "f02d4a9d915b08b3e322982b7faee739af87d977972bec39315ab5a351f200be",
       "current_serialize_sha256": "f02d4a9d915b08b3e322982b7faee739af87d977972bec39315ab5a351f200be",
       "unchanged": true
     },
     {
       "type": "EntityLockComponentInfo",
-      "previous_serialize_sha256": "88fbec08c10c6f8a4a00f5d8f9b79fc8ca2f953180060d6ea1920fa712eca354",
       "current_serialize_sha256": "88fbec08c10c6f8a4a00f5d8f9b79fc8ca2f953180060d6ea1920fa712eca354",
       "unchanged": true
     },
     {
       "type": "WorldStageComponentInfo",
-      "previous_serialize_sha256": "2a5a88a9f1b515568ddb5e3f4adb3eaadac416695b6bff626424cc64c40a36c0",
       "current_serialize_sha256": "2a5a88a9f1b515568ddb5e3f4adb3eaadac416695b6bff626424cc64c40a36c0",
       "unchanged": true
     },
     {
       "type": "StageStateInfo",
-      "previous_serialize_sha256": "15db4b2adb0d17e2d1d7266106f1e3451737a33062b04f5749c3e419e8172335",
       "current_serialize_sha256": "15db4b2adb0d17e2d1d7266106f1e3451737a33062b04f5749c3e419e8172335",
       "unchanged": true
     },
     {
       "type": "SubStageStateInfo",
-      "previous_serialize_sha256": "650c9ca35c5c8794e0febf9667da3e59e33f3f2cbeda88f8e224301bbfca5c7c",
       "current_serialize_sha256": "650c9ca35c5c8794e0febf9667da3e59e33f3f2cbeda88f8e224301bbfca5c7c",
       "unchanged": true
     },
     {
       "type": "StageCompCfg",
-      "previous_serialize_sha256": "301b386d201440106d8e3ea386e539b79f303ad4efbe7f316630839d736e1903",
       "current_serialize_sha256": "301b386d201440106d8e3ea386e539b79f303ad4efbe7f316630839d736e1903",
       "unchanged": true
     },
     {
       "type": "StageBehTouchComponentInfo",
-      "previous_serialize_sha256": "9e4774a67bcd946573a4c25c1f298c8955944d2e0e38ee475ebe791d52a303d9",
       "current_serialize_sha256": "9e4774a67bcd946573a4c25c1f298c8955944d2e0e38ee475ebe791d52a303d9",
       "unchanged": true
     },
     {
       "type": "StageTouchInfo",
-      "previous_serialize_sha256": "4d6173193d902338f6f455bc3967a054eb9ceebb00acc3834531c664268c1fb6",
       "current_serialize_sha256": "4d6173193d902338f6f455bc3967a054eb9ceebb00acc3834531c664268c1fb6",
       "unchanged": true
     },
     {
       "type": "StageResultAwardComponentInfo",
-      "previous_serialize_sha256": "6ef5663dfb32a7a29d735c893f825baade080a1f1ba874a5fac4907305cdf75a",
       "current_serialize_sha256": "6ef5663dfb32a7a29d735c893f825baade080a1f1ba874a5fac4907305cdf75a",
       "unchanged": true
     },
     {
       "type": "StageSingleAwardInfo",
-      "previous_serialize_sha256": "dadb783469491df554fecb3b4369b4e52ba23af285f60ad5c2ffe538f1e9602a",
       "current_serialize_sha256": "dadb783469491df554fecb3b4369b4e52ba23af285f60ad5c2ffe538f1e9602a",
       "unchanged": true
     },
     {
       "type": "VisibilityGridComponentInfo",
-      "previous_serialize_sha256": "9afb4fc3227ec34a84959dc0ab4737d33e50ca194571d64e74699dc0b070d1d0",
       "current_serialize_sha256": "9afb4fc3227ec34a84959dc0ab4737d33e50ca194571d64e74699dc0b070d1d0",
       "unchanged": true
     },
     {
       "type": "EntityLockBodyGroundTypeOverrideComponentInfo",
-      "previous_serialize_sha256": "1b509e360e69081c7ef1fd0b8dfa7bb291e07d8041065bc735398795dfc751c8",
       "current_serialize_sha256": "1b509e360e69081c7ef1fd0b8dfa7bb291e07d8041065bc735398795dfc751c8",
       "unchanged": true
     },
     {
       "type": "StageConPlayerPeriodicityInteractionComponentInfo",
-      "previous_serialize_sha256": "91642b550fa3124fb394b2378e730c923aaacbbdf43c8209bf9d4329f28ec3cb",
       "current_serialize_sha256": "91642b550fa3124fb394b2378e730c923aaacbbdf43c8209bf9d4329f28ec3cb",
       "unchanged": true
     },
     {
       "type": "StageResultPeriodicityInteractionComponentInfo",
-      "previous_serialize_sha256": "46c4f8385c4c7edbafbc57754382fc2ec58f71aae885c288fa92b7b89a90f64a",
       "current_serialize_sha256": "46c4f8385c4c7edbafbc57754382fc2ec58f71aae885c288fa92b7b89a90f64a",
       "unchanged": true
     },
     {
       "type": "WorldStageActiveComponentInfo",
-      "previous_serialize_sha256": "0aff79fe9fff4a8ac738238ccaf37c5f08234e33f1ee21c1646a52c7d9a5834b",
       "current_serialize_sha256": "0aff79fe9fff4a8ac738238ccaf37c5f08234e33f1ee21c1646a52c7d9a5834b",
       "unchanged": true
     },
     {
       "type": "StageResultAwardItemComponentInfo",
-      "previous_serialize_sha256": "9d806fb08796a163d917ae80b2aed452d26395aa9103eb981cc9806077eb51d2",
       "current_serialize_sha256": "9d806fb08796a163d917ae80b2aed452d26395aa9103eb981cc9806077eb51d2",
       "unchanged": true
     },
     {
       "type": "GridTransformComponentBodyCrossBlockedInfo",
-      "previous_serialize_sha256": "23b9a74a3f0c3e98d21ce364669cb19f18d472c590e032cddcc0d065bd1add43",
       "current_serialize_sha256": "23b9a74a3f0c3e98d21ce364669cb19f18d472c590e032cddcc0d065bd1add43",
       "unchanged": true
     },
     {
       "type": "StageResultOverrideBodyGroundTypeComponentInfo",
-      "previous_serialize_sha256": "dbd6c48432cde6c461842cb0570c7a1cd34e778eef70b7b9daa344fd7433deaf",
       "current_serialize_sha256": "dbd6c48432cde6c461842cb0570c7a1cd34e778eef70b7b9daa344fd7433deaf",
       "unchanged": true
     },
     {
       "type": "StageResultOverrideBodyGroundTypeComponentInfo.PosGroundTypeInfo",
-      "previous_serialize_sha256": "9c25c297fc4e465b26891fc0d2acfcec521c871a7c5e45f61f82b004aa4c9970",
       "current_serialize_sha256": "9c25c297fc4e465b26891fc0d2acfcec521c871a7c5e45f61f82b004aa4c9970",
       "unchanged": true
     },
     {
       "type": "StageResultOverrideBodyGroundTypeComponentInfo.OperationInfo",
-      "previous_serialize_sha256": "deb0773a463dba6d56c2e0f6f59a1340fbd1d4468ebf4874c9420bb6dc917705",
       "current_serialize_sha256": "deb0773a463dba6d56c2e0f6f59a1340fbd1d4468ebf4874c9420bb6dc917705",
       "unchanged": true
     },
     {
       "type": "StageSingleAwardItemInfo",
-      "previous_serialize_sha256": "13f6f43e75d6c2bf1b4dc13794430e4cfd2bc974e0c1ad3b72d097f5160425a4",
       "current_serialize_sha256": "13f6f43e75d6c2bf1b4dc13794430e4cfd2bc974e0c1ad3b72d097f5160425a4",
       "unchanged": true
     },
     {
       "type": "StageBehStageComponentInfo",
-      "previous_serialize_sha256": "a299c09aec6c2c5f2ccb0fc7243d4a9807108efcf69aa60820d5add5f9c03dc4",
       "current_serialize_sha256": "37a89c82b3f9414a5a3aa802e6f772244da5440d705a200d481440b79f84d987",
       "unchanged": false
     },
     {
       "type": "StageStageInfo",
-      "previous_serialize_sha256": "15fd847941ebaeed8d92d9de0a797a289eb32f206156d5ca1e71e79c3c186d87",
       "current_serialize_sha256": "15fd847941ebaeed8d92d9de0a797a289eb32f206156d5ca1e71e79c3c186d87",
       "unchanged": true
     },
     {
       "type": "StageResultExploreBossComponentInfo",
-      "previous_serialize_sha256": "4c5a928f703dd2f5b8b9daa80e3e08ca39572b2e6a3576d81da82970da018b32",
       "current_serialize_sha256": "4c5a928f703dd2f5b8b9daa80e3e08ca39572b2e6a3576d81da82970da018b32",
       "unchanged": true
     },
     {
       "type": "WorldActiveableEntityComponentInfo",
-      "previous_serialize_sha256": "c049215665af4ec87e43a8abbe44f887225b4464c8d0ce33c287e0a3567dcfbb",
       "current_serialize_sha256": "c049215665af4ec87e43a8abbe44f887225b4464c8d0ce33c287e0a3567dcfbb",
       "unchanged": true
     },
     {
       "type": "StageResultSelfStateUpdateComponentInfo",
-      "previous_serialize_sha256": "04567a5b34037537d33ea683b1addf617b564da3aac9402d9fa35236d12425df",
       "current_serialize_sha256": "04567a5b34037537d33ea683b1addf617b564da3aac9402d9fa35236d12425df",
       "unchanged": true
     },
     {
       "type": "StageResultUpdateStateInfo",
-      "previous_serialize_sha256": "cec9f983ef9bbdfbfd171c3fe0eef25449cde399f47321b2d73827a1f74d6522",
       "current_serialize_sha256": "cec9f983ef9bbdfbfd171c3fe0eef25449cde399f47321b2d73827a1f74d6522",
       "unchanged": true
     },
     {
       "type": "StageResultChangeMapComponentInfo",
-      "previous_serialize_sha256": "54ec81d58f8d4078c0c1f0741dbb2b78b77fdc0c44c270f2dc58e93cdab47c22",
       "current_serialize_sha256": "54ec81d58f8d4078c0c1f0741dbb2b78b77fdc0c44c270f2dc58e93cdab47c22",
       "unchanged": true
     },
     {
       "type": "StageConLevelComponentInfo",
-      "previous_serialize_sha256": "c2d708c8b72d9710bb15034892ff5b3767c44b0b182d115ef39384b93e8bf500",
       "current_serialize_sha256": "c2d708c8b72d9710bb15034892ff5b3767c44b0b182d115ef39384b93e8bf500",
       "unchanged": true
     },
     {
       "type": "StageConRegionProgressFullComponentInfo",
-      "previous_serialize_sha256": "507241f62a368d9074279d43c810144af9997e806f47de7d1d422cd3f3bb7f13",
       "current_serialize_sha256": "507241f62a368d9074279d43c810144af9997e806f47de7d1d422cd3f3bb7f13",
       "unchanged": true
     },
     {
       "type": "StageResultAwardWheelGachaComponentInfo",
-      "previous_serialize_sha256": "7bcdf05536bf60649a0560b9b5680fe236438a3de36798f83c5ae11b136481ef",
       "current_serialize_sha256": "7bcdf05536bf60649a0560b9b5680fe236438a3de36798f83c5ae11b136481ef",
       "unchanged": true
     },
     {
       "type": "StageConTeamConditionComponentInfo",
-      "previous_serialize_sha256": "f38b433452ba1b178b16b9f73775fd99f44d984c6b044c9742181302dc25c468",
       "current_serialize_sha256": "f38b433452ba1b178b16b9f73775fd99f44d984c6b044c9742181302dc25c468",
       "unchanged": true
     },
     {
       "type": "LoStageConPlayerConditionComponentSingleInfo",
-      "previous_serialize_sha256": "9cb2bd99254f4187709356369cea76b4c1628b8d68b04f1a53b34de274e2096d",
       "current_serialize_sha256": "9cb2bd99254f4187709356369cea76b4c1628b8d68b04f1a53b34de274e2096d",
       "unchanged": true
     },
     {
       "type": "StageBehVoidFissureComponentInfo",
-      "previous_serialize_sha256": "7bd534282626e9b00428f993dfe13c59bd5e39dcfe339473a8d11968c1959f20",
       "current_serialize_sha256": "7bd534282626e9b00428f993dfe13c59bd5e39dcfe339473a8d11968c1959f20",
       "unchanged": true
     },
     {
       "type": "StageBehStageDailyDungeonComponentInfo",
-      "previous_serialize_sha256": "8cc46a6bc2fd9be3e1482e5897b90996e7cbad17d724157bfdd3b78851bfb9d9",
       "current_serialize_sha256": "8cc46a6bc2fd9be3e1482e5897b90996e7cbad17d724157bfdd3b78851bfb9d9",
       "unchanged": true
     },
     {
       "type": "StageDailyDungeonInfo",
-      "previous_serialize_sha256": "c8cb294ea746bb89fc72ca553f0be07939012c0639ebb0d1e4250bc58582f8f1",
       "current_serialize_sha256": "c8cb294ea746bb89fc72ca553f0be07939012c0639ebb0d1e4250bc58582f8f1",
       "unchanged": true
     },
     {
       "type": "StageBehStageDailyDungeonPrivateMapComponentInfo",
-      "previous_serialize_sha256": "5e55b897dfd30e051cb9a43640669b363ab71ba466057448ae906f9ae260de00",
       "current_serialize_sha256": "5e55b897dfd30e051cb9a43640669b363ab71ba466057448ae906f9ae260de00",
       "unchanged": true
     },
     {
       "type": "StageDailyDungeonPrivateMapInfo",
-      "previous_serialize_sha256": "7283e52745af5234bb330869418041554e34c70f9f63bfc89324b9c4e87de408",
       "current_serialize_sha256": "7283e52745af5234bb330869418041554e34c70f9f63bfc89324b9c4e87de408",
       "unchanged": true
     },
     {
       "type": "EntityExtraDataComponentInfo",
-      "previous_serialize_sha256": "154007496af7a686bb593484ffd14c0f9cb7f4281953fc54baf0be1d80a90e70",
       "current_serialize_sha256": "154007496af7a686bb593484ffd14c0f9cb7f4281953fc54baf0be1d80a90e70",
       "unchanged": true
     },
     {
       "type": "StageBehStageStoneCastleComponentInfo",
-      "previous_serialize_sha256": "01b918bb3fce35c061399deaba7d0b523472ea56e88973cde1e50c0967968868",
       "current_serialize_sha256": "01b918bb3fce35c061399deaba7d0b523472ea56e88973cde1e50c0967968868",
       "unchanged": true
     },
     {
       "type": "StageStoneCastleInfo",
-      "previous_serialize_sha256": "f50bf8db41e16c8fd80bea7107626515d458a0e64f4bb9c591fa0fa4777d29cf",
       "current_serialize_sha256": "f50bf8db41e16c8fd80bea7107626515d458a0e64f4bb9c591fa0fa4777d29cf",
       "unchanged": true
     },
     {
       "type": "EntityExtraDataComponentInfoIntData",
-      "previous_serialize_sha256": "595bbc44fdfe49251904d00c03307abd5a100cd28f292deb2c1f32d6c196ae08",
       "current_serialize_sha256": "595bbc44fdfe49251904d00c03307abd5a100cd28f292deb2c1f32d6c196ae08",
       "unchanged": true
     },
     {
       "type": "EntityExtraDataComponentInfoStringData",
-      "previous_serialize_sha256": "f5cdf0f628509ef8819d73bf31239c0d441203c7d548be583efc067f9853b115",
       "current_serialize_sha256": "f5cdf0f628509ef8819d73bf31239c0d441203c7d548be583efc067f9853b115",
       "unchanged": true
     },
     {
       "type": "StageBehStageRuinComponentInfo",
-      "previous_serialize_sha256": "29b3007bdd68c45b449d55edd4923e84d69884784934b527840bb59cd6b5734d",
       "current_serialize_sha256": "29b3007bdd68c45b449d55edd4923e84d69884784934b527840bb59cd6b5734d",
       "unchanged": true
     },
     {
       "type": "StageRuinInfo",
-      "previous_serialize_sha256": "9262ce9cd04d821a8c90f8e0ebfdece930c1ffd9d0d7d459e4fcffff2ecca8f4",
       "current_serialize_sha256": "9262ce9cd04d821a8c90f8e0ebfdece930c1ffd9d0d7d459e4fcffff2ecca8f4",
       "unchanged": true
     },
     {
       "type": "StageConCombatRatingComponentInfo",
-      "previous_serialize_sha256": "cc09c9c057010f8e8dd61389eb5365bef961224598d00f00c3d2aaefbe684fcb",
       "current_serialize_sha256": "cc09c9c057010f8e8dd61389eb5365bef961224598d00f00c3d2aaefbe684fcb",
       "unchanged": true
     },
     {
       "type": "StageConPropStandardComponentInfo",
-      "previous_serialize_sha256": "8ecfc86ead75ff330a14d47939454ea1ca2850120a5fb79b19ae838969102d5b",
       "current_serialize_sha256": "8ecfc86ead75ff330a14d47939454ea1ca2850120a5fb79b19ae838969102d5b",
       "unchanged": true
     },
     {
       "type": "EntityPuzzleTerminalComponentInfo",
-      "previous_serialize_sha256": "5de1e0de2bd3c618c2008a785c2908559488757b427d1c598bae0b139c607efc",
       "current_serialize_sha256": "5de1e0de2bd3c618c2008a785c2908559488757b427d1c598bae0b139c607efc",
       "unchanged": true
     },
     {
       "type": "GridMoverComponentInfo",
-      "previous_serialize_sha256": "c3044de3bb9bdda92d916a11a74b33e30f8cf9c349396c7d085c76e793daf1dd",
       "current_serialize_sha256": "c3044de3bb9bdda92d916a11a74b33e30f8cf9c349396c7d085c76e793daf1dd",
       "unchanged": true
     },
     {
       "type": "EntityPositionOverlapDetectorComponentInfo",
-      "previous_serialize_sha256": "ee15b67ab3cf1053d88b5a289a26085668b46bd02848dbe9dd558434f8501551",
       "current_serialize_sha256": "ee15b67ab3cf1053d88b5a289a26085668b46bd02848dbe9dd558434f8501551",
       "unchanged": true
     },
     {
       "type": "StageResultFireBulletComponentInfo",
-      "previous_serialize_sha256": "2bf9b947f2f08cc9a4ea8a58067814f9863ed0ebbb3ace0aa800ce79817eee02",
       "current_serialize_sha256": "2bf9b947f2f08cc9a4ea8a58067814f9863ed0ebbb3ace0aa800ce79817eee02",
       "unchanged": true
     },
     {
       "type": "StageResultFireBulletInfo",
-      "previous_serialize_sha256": "7c8a1377ada03f56a7796728fb59ad93125b14cf22d6393a161e228e5e0a9093",
       "current_serialize_sha256": "7c8a1377ada03f56a7796728fb59ad93125b14cf22d6393a161e228e5e0a9093",
       "unchanged": true
     },
     {
       "type": "WorldBulletTargetTurnDirctionComponentInfo",
-      "previous_serialize_sha256": "8993348b522ccfdf44cb4c405d08bc8c4b485ab10da0ac07a32cc76bfce99edd",
       "current_serialize_sha256": "8993348b522ccfdf44cb4c405d08bc8c4b485ab10da0ac07a32cc76bfce99edd",
       "unchanged": true
     },
     {
       "type": "BulletTargetBodyOffset",
-      "previous_serialize_sha256": "f70046224342da105b39397d09c87155aa8c5c743ac30ce3ddc970382e0bfc67",
       "current_serialize_sha256": "f70046224342da105b39397d09c87155aa8c5c743ac30ce3ddc970382e0bfc67",
       "unchanged": true
     },
     {
       "type": "WorldBulletTargetBaseComponentInfo",
-      "previous_serialize_sha256": "ba97db8875a30604c9e7ba1cfa0016d22e8f6160e36a20cf2bed400578e15377",
       "current_serialize_sha256": "ba97db8875a30604c9e7ba1cfa0016d22e8f6160e36a20cf2bed400578e15377",
       "unchanged": true
     },
     {
       "type": "StageResultSpawnBatchComponentInfo",
-      "previous_serialize_sha256": "77ceeac1b45cd2022ba317007d4560802212c16d2d853ecc9889bdabe52eed3b",
       "current_serialize_sha256": "77ceeac1b45cd2022ba317007d4560802212c16d2d853ecc9889bdabe52eed3b",
       "unchanged": true
     },
     {
       "type": "StageSingleSpawnBatchInfo",
-      "previous_serialize_sha256": "ace8b155c620bf4c569375de35ff6f0119336e73e35e6398109c6ec9260ee3cc",
       "current_serialize_sha256": "ace8b155c620bf4c569375de35ff6f0119336e73e35e6398109c6ec9260ee3cc",
       "unchanged": true
     },
     {
       "type": "StageSingleSpawnAngleInfo",
-      "previous_serialize_sha256": "da85d8e2338e3ff931acd18b370c7e74077690ab01c2412381dc87b4ae2b7e66",
       "current_serialize_sha256": "da85d8e2338e3ff931acd18b370c7e74077690ab01c2412381dc87b4ae2b7e66",
       "unchanged": true
     },
     {
       "type": "CharacterPositionOverlapDetectorComponentInfo",
-      "previous_serialize_sha256": "0aa7c9856a556ddd51c976233baa2e69c2c7337f71f065348378325b17adc2bc",
       "current_serialize_sha256": "0aa7c9856a556ddd51c976233baa2e69c2c7337f71f065348378325b17adc2bc",
       "unchanged": true
     },
     {
       "type": "MatchThreeStoneComponentInfo",
-      "previous_serialize_sha256": "6bdcf811561a6e9c77e16512fdd02b1154c179d8048745b0ccb3c185a9fc7e3b",
       "current_serialize_sha256": "6bdcf811561a6e9c77e16512fdd02b1154c179d8048745b0ccb3c185a9fc7e3b",
       "unchanged": true
     },
     {
       "type": "StageResultModifyHpPercentComponentInfo",
-      "previous_serialize_sha256": "b6ba6733c52881e902dbf92db9879b76e2db3723d8bb0c17548c7f2e537be92a",
       "current_serialize_sha256": "b6ba6733c52881e902dbf92db9879b76e2db3723d8bb0c17548c7f2e537be92a",
       "unchanged": true
     },
     {
       "type": "StageResultAwardStatusEffectComponentInfo",
-      "previous_serialize_sha256": "504e5039610182c906589ff0940659f43b3707fd9e60e418ac85d9b6791a5c9c",
       "current_serialize_sha256": "504e5039610182c906589ff0940659f43b3707fd9e60e418ac85d9b6791a5c9c",
       "unchanged": true
     },
     {
       "type": "StageResultAwardExtraPropComponentInfo",
-      "previous_serialize_sha256": "7ad5b756d19f48465e3b1d5a6154371aa3ecdf9be530dacca17fe22443420e29",
       "current_serialize_sha256": "7ad5b756d19f48465e3b1d5a6154371aa3ecdf9be530dacca17fe22443420e29",
       "unchanged": true
     },
     {
       "type": "AwardExtraPropInfo",
-      "previous_serialize_sha256": "7df18f548eea015dd20eab048cd8d548c971c2dde86441a5b5bbc6be59d31fca",
       "current_serialize_sha256": "7df18f548eea015dd20eab048cd8d548c971c2dde86441a5b5bbc6be59d31fca",
       "unchanged": true
     },
     {
       "type": "AwardExtraProp",
-      "previous_serialize_sha256": "1bf39ec0ed4592a9b671d94a23cb8283d818a0237f45ff1051528b6d2a96697e",
       "current_serialize_sha256": "1bf39ec0ed4592a9b671d94a23cb8283d818a0237f45ff1051528b6d2a96697e",
       "unchanged": true
     },
     {
       "type": "StageResultAwardStatusEffectComponentData",
-      "previous_serialize_sha256": "cd1cb680b8689d50dfa11a7e67a91a43ab450ea9c653a9b72e0fb1bae452e01b",
       "current_serialize_sha256": "cd1cb680b8689d50dfa11a7e67a91a43ab450ea9c653a9b72e0fb1bae452e01b",
       "unchanged": true
     },
     {
       "type": "StageResultPeriodicityRandomAwardComponentInfo",
-      "previous_serialize_sha256": "2c1f0f1ae048be094745a2247c07479fee09e2e3c76efa09bfcda51560027388",
       "current_serialize_sha256": "2c1f0f1ae048be094745a2247c07479fee09e2e3c76efa09bfcda51560027388",
       "unchanged": true
     },
     {
       "type": "StageResultPlayActionComponentInfo",
-      "previous_serialize_sha256": "6017fc10acb52668ea628da696b524767166400f85dc81558049d09fe6585ecd",
       "current_serialize_sha256": "9994e005c264acfc365a9cc44e031a140516e10e4cce279585e359d3e8e4b8cf",
       "unchanged": false
     },
     {
       "type": "StageResultEntityLockTipComponentInfo",
-      "previous_serialize_sha256": "b7e4b5d44d604d0ff7c71da5a4adef49b617a949cb08bfe43821292a60e8cce7",
       "current_serialize_sha256": "b7e4b5d44d604d0ff7c71da5a4adef49b617a949cb08bfe43821292a60e8cce7",
       "unchanged": true
     },
     {
       "type": "StageResultSpawnEntityComponentInfo",
-      "previous_serialize_sha256": "a4300f79b22ceb07d86a26784ec22790f9e9e1fdbb506a3d79bcb8eb1500b118",
       "current_serialize_sha256": "a4300f79b22ceb07d86a26784ec22790f9e9e1fdbb506a3d79bcb8eb1500b118",
       "unchanged": true
     },
     {
       "type": "SpawnEntityInfo",
-      "previous_serialize_sha256": "3302adb8460aa46636b15391a473bd756c92e402db33fad9db27ed59be607350",
       "current_serialize_sha256": "3302adb8460aa46636b15391a473bd756c92e402db33fad9db27ed59be607350",
       "unchanged": true
     },
     {
       "type": "StageBehStageBattleSteleComponentInfo",
-      "previous_serialize_sha256": "6bab807f443e3563e3df26eccafdc8335637777207bd5a7682e2945a9abd29be",
       "current_serialize_sha256": "6bab807f443e3563e3df26eccafdc8335637777207bd5a7682e2945a9abd29be",
       "unchanged": true
     },
     {
       "type": "StageBattleSteleInfo",
-      "previous_serialize_sha256": "07e0c68649e7491a217baffefbc7bafe0ad7924e52411abc7eea0b912f3e22d3",
       "current_serialize_sha256": "07e0c68649e7491a217baffefbc7bafe0ad7924e52411abc7eea0b912f3e22d3",
       "unchanged": true
     },
     {
       "type": "StageResultOverrideInteractiveRangeComponentInfo",
-      "previous_serialize_sha256": "bf7e9633827d96fc8ba2cee81d55124ea314f3c9d9f19dc94e39873312a04333",
       "current_serialize_sha256": "bf7e9633827d96fc8ba2cee81d55124ea314f3c9d9f19dc94e39873312a04333",
       "unchanged": true
     },
     {
       "type": "StageResultOverrideInteractiveRangeComponentInfo.InteractiveRangeInfo",
-      "previous_serialize_sha256": "ee5aa4c9061609344b1fbdfceea775eb6c0c299db45385abb2f498d210f8f8fb",
       "current_serialize_sha256": "ee5aa4c9061609344b1fbdfceea775eb6c0c299db45385abb2f498d210f8f8fb",
       "unchanged": true
     },
     {
       "type": "StageResultOverrideInteractiveRangeComponentInfo.OperationInfo",
-      "previous_serialize_sha256": "38cecd443349fcc3e851f5bf97b1ecf04d3cda850598f9a8f0c4551b9bb0a802",
       "current_serialize_sha256": "38cecd443349fcc3e851f5bf97b1ecf04d3cda850598f9a8f0c4551b9bb0a802",
       "unchanged": true
     },
     {
       "type": "StageResultMovableEntityResetComponentInfo",
-      "previous_serialize_sha256": "57066d2d802bf2eed7c06eac82ae5a6d316f5149b5c6c94691f45f9b5a79148c",
       "current_serialize_sha256": "57066d2d802bf2eed7c06eac82ae5a6d316f5149b5c6c94691f45f9b5a79148c",
       "unchanged": true
     },
     {
       "type": "StageResultElevatorStateUpdateComponentInfo",
-      "previous_serialize_sha256": "bca71e65ff5e4a3cc4bd4107928426a08f8e0148fcf7fa60586500147d51f1cd",
       "current_serialize_sha256": "bca71e65ff5e4a3cc4bd4107928426a08f8e0148fcf7fa60586500147d51f1cd",
       "unchanged": true
     },
     {
       "type": "StageConUncoveredEntityComponentInfo",
-      "previous_serialize_sha256": "e3424451f50950bfff18b588f91f84ade9f7aa0afec6a24285f636b7dae7f6c4",
       "current_serialize_sha256": "e3424451f50950bfff18b588f91f84ade9f7aa0afec6a24285f636b7dae7f6c4",
       "unchanged": true
     },
     {
       "type": "StageConSelfStateComponentInfo",
-      "previous_serialize_sha256": "21a5cffaa49f4d5897389db7bf56decbe238b692cbb63dc5f121f0f765750c94",
       "current_serialize_sha256": "21a5cffaa49f4d5897389db7bf56decbe238b692cbb63dc5f121f0f765750c94",
       "unchanged": true
     },
     {
       "type": "StageConSelfStateInfo",
-      "previous_serialize_sha256": "387521fdde0efb79aa6ae425e004ae07f4d4a46495b5719bd991d67bd04b0e8a",
       "current_serialize_sha256": "387521fdde0efb79aa6ae425e004ae07f4d4a46495b5719bd991d67bd04b0e8a",
       "unchanged": true
     },
     {
       "type": "StageRequestEnsureComponentInfo",
-      "previous_serialize_sha256": "a42b1edb9c576e96bd9a415dd0b0ea9120091554dfeffa4078dad8b78283758f",
       "current_serialize_sha256": "a42b1edb9c576e96bd9a415dd0b0ea9120091554dfeffa4078dad8b78283758f",
       "unchanged": true
     },
     {
       "type": "StateMapStageFastForwardType",
-      "previous_serialize_sha256": null,
       "current_serialize_sha256": "3a2c730211d7f85f000fcdbe2ad8f79e43f28646e9309b29b9c977fe21637fd7",
       "unchanged": false
     },
     {
       "type": "WorldMapCharacterComponentInfo",
-      "previous_serialize_sha256": "202ec2baec7e732ec2fd2aeda96c31ef85c9143b66ff66485f55b252acce8cc9",
       "current_serialize_sha256": "202ec2baec7e732ec2fd2aeda96c31ef85c9143b66ff66485f55b252acce8cc9",
       "unchanged": true
     },
     {
       "type": "NpcFollowerControllerComponentInfo",
-      "previous_serialize_sha256": "c8d2a69627f079680f76c795cac8bb887583c5aaf4f81a503e2acd16fdfc5818",
       "current_serialize_sha256": "c8d2a69627f079680f76c795cac8bb887583c5aaf4f81a503e2acd16fdfc5818",
       "unchanged": true
     },
     {
       "type": "StageResultPushAsideComponentInfo",
-      "previous_serialize_sha256": "bcb68f5b587c15e38de7e9ae9527cd1abaf5e0a8d8993d6a727694eeeae90eb9",
       "current_serialize_sha256": "bcb68f5b587c15e38de7e9ae9527cd1abaf5e0a8d8993d6a727694eeeae90eb9",
       "unchanged": true
     },
     {
       "type": "StageResultChestMonsterQTEComponentInfo",
-      "previous_serialize_sha256": "699136cffd9f2bb53de3194cd33e848fa9dae39b569d89667876debbecce4280",
       "current_serialize_sha256": "699136cffd9f2bb53de3194cd33e848fa9dae39b569d89667876debbecce4280",
       "unchanged": true
     },
     {
       "type": "ChestMonsterQTEInfo",
-      "previous_serialize_sha256": "db534b327b5d5dfac94c8b0df04c2f5db2b388182705b44b06af6cb82cdbed52",
       "current_serialize_sha256": "db534b327b5d5dfac94c8b0df04c2f5db2b388182705b44b06af6cb82cdbed52",
       "unchanged": true
     },
     {
       "type": "StageBehStageTeamComponentInfo",
-      "previous_serialize_sha256": "8f50dbd15125ba89cb26aa27b551a4600f02715f08991138553cad8a0e015d84",
       "current_serialize_sha256": "8f50dbd15125ba89cb26aa27b551a4600f02715f08991138553cad8a0e015d84",
       "unchanged": true
     },
     {
       "type": "StageBehStageTeamComponentSingleInfo",
-      "previous_serialize_sha256": "afaff2ba7dfee04cdf383b05e9fac8eb4f9778b4af831d6514ac323103c1814e",
       "current_serialize_sha256": "afaff2ba7dfee04cdf383b05e9fac8eb4f9778b4af831d6514ac323103c1814e",
       "unchanged": true
     },
     {
       "type": "WorldNpcComponentInfo",
-      "previous_serialize_sha256": "dd70677a818bcaae5f5f3c67e47a2dcb6218d3ed22918debe00661bfc291c18a",
       "current_serialize_sha256": "dd70677a818bcaae5f5f3c67e47a2dcb6218d3ed22918debe00661bfc291c18a",
       "unchanged": true
     },
     {
       "type": "StageResultCreateShopComponentInfo",
-      "previous_serialize_sha256": "359d17e3bdca813143f089b0e51544beb3a07834344b05084d340c447f7e75c6",
       "current_serialize_sha256": "359d17e3bdca813143f089b0e51544beb3a07834344b05084d340c447f7e75c6",
       "unchanged": true
     },
     {
       "type": "LoEntityComponentInfo",
-      "previous_serialize_sha256": "178e559c529a60ad987569daf28d1b1abc5cadb36e1a69edb085f815a330c124",
       "current_serialize_sha256": "178e559c529a60ad987569daf28d1b1abc5cadb36e1a69edb085f815a330c124",
       "unchanged": true
     },
     {
       "type": "LoEntityComponentSpawnInfo",
-      "previous_serialize_sha256": "ef03115bf991cb12fb34aea439b0494ccd0d59cd2ffecf77ab71aabfc25d9a15",
       "current_serialize_sha256": "ef03115bf991cb12fb34aea439b0494ccd0d59cd2ffecf77ab71aabfc25d9a15",
       "unchanged": true
     },
     {
       "type": "LoEntityComponentSpawnSupportInfo",
-      "previous_serialize_sha256": "967ac5f84901523336131d25967675cbc5ff69738b08f9cdc71a463277fbc9b0",
       "current_serialize_sha256": "967ac5f84901523336131d25967675cbc5ff69738b08f9cdc71a463277fbc9b0",
       "unchanged": true
     },
     {
       "type": "LoGridTransformComponentInfo",
-      "previous_serialize_sha256": "e65a3cf5b60535a43be1c2cab126d0426926f41472b9cbe339638c75eb07b86b",
       "current_serialize_sha256": "e65a3cf5b60535a43be1c2cab126d0426926f41472b9cbe339638c75eb07b86b",
       "unchanged": true
     },
     {
       "type": "LoWorldStageComponentInfo",
-      "previous_serialize_sha256": "37feb68c9c22f953c0d438c7495e031027b18336103b9d2bd2eda264174dbb81",
       "current_serialize_sha256": "37feb68c9c22f953c0d438c7495e031027b18336103b9d2bd2eda264174dbb81",
       "unchanged": true
     },
     {
       "type": "LoWorldActiveableEntityComponentInfo",
-      "previous_serialize_sha256": "277b90f9d41e4363dd084156937e5bf4baa4c763a155027b4a42b586197e479a",
       "current_serialize_sha256": "277b90f9d41e4363dd084156937e5bf4baa4c763a155027b4a42b586197e479a",
       "unchanged": true
     },
     {
       "type": "LoEntityLockComponentInfo",
-      "previous_serialize_sha256": "32a95bb870bd3f2a2922ad2fbac1af88d27dd7a1241ae37eeac091b1d1a3e8db",
       "current_serialize_sha256": "32a95bb870bd3f2a2922ad2fbac1af88d27dd7a1241ae37eeac091b1d1a3e8db",
       "unchanged": true
     },
     {
       "type": "LoLevelComponentInfo",
-      "previous_serialize_sha256": "0ec093276a5d1ad6359c3f6302f7ce05371487d8f9221b640dd0f0aef3430068",
       "current_serialize_sha256": "0ec093276a5d1ad6359c3f6302f7ce05371487d8f9221b640dd0f0aef3430068",
       "unchanged": true
     },
     {
       "type": "LoStageResultAwardComponentInfo",
-      "previous_serialize_sha256": "1212a35a9b813264a2ed71f3b9d6e988c74894cbb398d20ef6a0395ea639a231",
       "current_serialize_sha256": "1212a35a9b813264a2ed71f3b9d6e988c74894cbb398d20ef6a0395ea639a231",
       "unchanged": true
     },
     {
       "type": "LoStageResultAwardItemComponentInfo",
-      "previous_serialize_sha256": "1f6a9018a186678fa1f2eaaa3fe77c059393680e47bf42adf5bbaf85ad7f33fe",
       "current_serialize_sha256": "1f6a9018a186678fa1f2eaaa3fe77c059393680e47bf42adf5bbaf85ad7f33fe",
       "unchanged": true
     },
     {
       "type": "LoStageBehStageComponentInfo",
-      "previous_serialize_sha256": "79b6258e17567f5e5422b242523c66fa82193fbd228e19a60889744693c891d7",
       "current_serialize_sha256": "79b6258e17567f5e5422b242523c66fa82193fbd228e19a60889744693c891d7",
       "unchanged": true
     },
     {
       "type": "LoEntityCampComponentInfo",
-      "previous_serialize_sha256": "ea9508f9dc08767e1a62c505582767acb818ce8807513e8f1c819b45fa081233",
       "current_serialize_sha256": "ea9508f9dc08767e1a62c505582767acb818ce8807513e8f1c819b45fa081233",
       "unchanged": true
     },
     {
       "type": "LoEntityCampMonsterComponentInfo",
-      "previous_serialize_sha256": "7bd9e4fe709f95107b830c0e797587a7749bdee25df3a211e38c624185197bb6",
       "current_serialize_sha256": "7bd9e4fe709f95107b830c0e797587a7749bdee25df3a211e38c624185197bb6",
       "unchanged": true
     },
     {
       "type": "LoEntityExtraDataComponentInfo",
-      "previous_serialize_sha256": "cd7bd27a375bfc447c18f85674249e29fc63592ca1276e2565ff0aa8364e0320",
       "current_serialize_sha256": "cd7bd27a375bfc447c18f85674249e29fc63592ca1276e2565ff0aa8364e0320",
       "unchanged": true
     },
     {
       "type": "LoStageBehRuinStageComponentInfo",
-      "previous_serialize_sha256": "a9b5cafc85f3b3ae119eb59e7b10a980c6f3b800d32f71a23fb790a1bb5156bc",
       "current_serialize_sha256": "a9b5cafc85f3b3ae119eb59e7b10a980c6f3b800d32f71a23fb790a1bb5156bc",
       "unchanged": true
     },
     {
       "type": "LoStageResultActiveWorldMapComponentInfo",
-      "previous_serialize_sha256": "6444a019c4099a855e846bacd94d55585a2b83bd5398fe7337b1fe5f1c065428",
       "current_serialize_sha256": "6444a019c4099a855e846bacd94d55585a2b83bd5398fe7337b1fe5f1c065428",
       "unchanged": true
     },
     {
       "type": "LoStageConLevelComponentInfo",
-      "previous_serialize_sha256": "e63e0b7284763640b9029d42f1ed0c41303a3bf7f1d18ccf7760ad2dbbfccc17",
       "current_serialize_sha256": "e63e0b7284763640b9029d42f1ed0c41303a3bf7f1d18ccf7760ad2dbbfccc17",
       "unchanged": true
     },
     {
       "type": "StageLevelInfo",
-      "previous_serialize_sha256": "da3507b7164fe32388dec50e0b9fed20a68c263119434c7c169bd85194b6de4f",
       "current_serialize_sha256": "da3507b7164fe32388dec50e0b9fed20a68c263119434c7c169bd85194b6de4f",
       "unchanged": true
     },
     {
       "type": "LoStageResultChangeMapComponentInfo",
-      "previous_serialize_sha256": "5d715583781b39d2a53747a0ec391a73778a39c0efc2ecb2c52d170602ad52a9",
       "current_serialize_sha256": "5d715583781b39d2a53747a0ec391a73778a39c0efc2ecb2c52d170602ad52a9",
       "unchanged": true
     },
     {
       "type": "WorldComponentInfo",
-      "previous_serialize_sha256": "19bde668990f3e125c43ea30616f34c5086e021a70c2ca4aa05400736c948b21",
       "current_serialize_sha256": "19bde668990f3e125c43ea30616f34c5086e021a70c2ca4aa05400736c948b21",
       "unchanged": true
     },
     {
       "type": "GridGroundComponentInfo",
-      "previous_serialize_sha256": "40912687cad27b12c97ed299377a982ce3e19459d9ec3764eff387e725d7159d",
       "current_serialize_sha256": "40912687cad27b12c97ed299377a982ce3e19459d9ec3764eff387e725d7159d",
       "unchanged": true
     },
     {
       "type": "GamePosInfo",
-      "previous_serialize_sha256": "a0dc5565cfa6fa0c1f2ce4e8cdd32ff95fdf56e24df370e307710c03a30557c9",
       "current_serialize_sha256": "a0dc5565cfa6fa0c1f2ce4e8cdd32ff95fdf56e24df370e307710c03a30557c9",
       "unchanged": true
     },
     {
       "type": "MapCharacterSpawnerComponentInfo",
-      "previous_serialize_sha256": "75ab5389f24661823ea121c8dbc787e8d01bb191df77d62f9482b4be7f76335a",
       "current_serialize_sha256": "75ab5389f24661823ea121c8dbc787e8d01bb191df77d62f9482b4be7f76335a",
       "unchanged": true
     },
     {
       "type": "AreaAgentComponentInfo",
-      "previous_serialize_sha256": "32c7dd02507240182a6c13f91d4987ba15ab88de488ff73fd600e262cbb32225",
       "current_serialize_sha256": "32c7dd02507240182a6c13f91d4987ba15ab88de488ff73fd600e262cbb32225",
       "unchanged": true
     },
     {
       "type": "AreaInfo",
-      "previous_serialize_sha256": "2f238f170db34eae5c3172db04184e072e3bfd5f58938645e406cd4a3487afd2",
       "current_serialize_sha256": "2f238f170db34eae5c3172db04184e072e3bfd5f58938645e406cd4a3487afd2",
       "unchanged": true
     },
     {
       "type": "GridVisibilityAgentComponentInfo",
-      "previous_serialize_sha256": "7ca3e2180d033b5ee6852c54418634e8aa33ab894671d710a12055df3397251c",
       "current_serialize_sha256": "7ca3e2180d033b5ee6852c54418634e8aa33ab894671d710a12055df3397251c",
       "unchanged": true
     },
     {
       "type": "AreaExploreSpawnerComponentInfo",
-      "previous_serialize_sha256": "e24988ee370c981054c59eed8550760262230f33cdade7a5323a8c45aae2db7a",
       "current_serialize_sha256": "e24988ee370c981054c59eed8550760262230f33cdade7a5323a8c45aae2db7a",
       "unchanged": true
     },
     {
       "type": "MapRootEntityLiteSingleInfo",
-      "previous_serialize_sha256": "0ee713e7523f422a0bc9b0818422d523e255d6a5df729d0e895f1cfd8ebf9484",
       "current_serialize_sha256": "0ee713e7523f422a0bc9b0818422d523e255d6a5df729d0e895f1cfd8ebf9484",
       "unchanged": true
     },
     {
       "type": "MapRootEntityLiteGridInfo",
-      "previous_serialize_sha256": "01a1ad9a499d7b24caec349582e83101bf7075dd9bc761576ecb7ba4e0a94f74",
       "current_serialize_sha256": "01a1ad9a499d7b24caec349582e83101bf7075dd9bc761576ecb7ba4e0a94f74",
       "unchanged": true
     },
     {
       "type": "MapRootEntityLiteAreaInfo",
-      "previous_serialize_sha256": "01887e2cd91e20275fe7dbaed9e05d3c771c022134d6fffa3c92308463ca6321",
       "current_serialize_sha256": "01887e2cd91e20275fe7dbaed9e05d3c771c022134d6fffa3c92308463ca6321",
       "unchanged": true
     },
     {
       "type": "MapInfoWrap",
-      "previous_serialize_sha256": "1851815429f1a8e004c1fa034b6b9ce1d997f23ac37165259a88817baecd09c3",
       "current_serialize_sha256": "1851815429f1a8e004c1fa034b6b9ce1d997f23ac37165259a88817baecd09c3",
       "unchanged": true
     },
     {
       "type": "MapWorldLoEntityInfoWrap",
-      "previous_serialize_sha256": "2f004fb0863a688527d97a97001730c4275fb89320153e26fca3f116164d9d49",
       "current_serialize_sha256": "2f004fb0863a688527d97a97001730c4275fb89320153e26fca3f116164d9d49",
       "unchanged": true
     },
     {
       "type": "EntityPositionInfo",
-      "previous_serialize_sha256": "aa95b39603459ec3a2eeecb598ebe9f7c17ddd69012b9d6c86bbe152df575116",
       "current_serialize_sha256": "aa95b39603459ec3a2eeecb598ebe9f7c17ddd69012b9d6c86bbe152df575116",
       "unchanged": true
     },
     {
       "type": "SpawnEntityLiteInfo",
-      "previous_serialize_sha256": "f6c6601c2d6fd8fecd74dda8fbf184034470f961ea10ebdea030112968f1ff51",
       "current_serialize_sha256": "f6c6601c2d6fd8fecd74dda8fbf184034470f961ea10ebdea030112968f1ff51",
       "unchanged": true
     },
     {
       "type": "EntityStageInfo",
-      "previous_serialize_sha256": "bcb663ddb085b1e2e5f5124bfeb59d4bff475f543316acb710b8e6dca4ee7c1e",
       "current_serialize_sha256": "bcb663ddb085b1e2e5f5124bfeb59d4bff475f543316acb710b8e6dca4ee7c1e",
       "unchanged": true
     },
     {
       "type": "LoStageBehStoneCastleStageComponentInfo",
-      "previous_serialize_sha256": "0fe4d7c070ee8c27024ffc03457176d90b023ec05208641f9ecee870bf2eed25",
       "current_serialize_sha256": "0fe4d7c070ee8c27024ffc03457176d90b023ec05208641f9ecee870bf2eed25",
       "unchanged": true
     },
     {
       "type": "LoStageConPlayerPeriodicityInteractionComponentInfo",
-      "previous_serialize_sha256": "7d3d2f22b34d7fb3342147c3dc0aa03094039b7c0e660e9642e614b4671b9031",
       "current_serialize_sha256": "7d3d2f22b34d7fb3342147c3dc0aa03094039b7c0e660e9642e614b4671b9031",
       "unchanged": true
     },
     {
       "type": "LoStageResultPeriodicityInteractionComponentInfo",
-      "previous_serialize_sha256": "1884c708324addca78821afb736a0743e7c217804af7eb669d00c056f6cb0aba",
       "current_serialize_sha256": "1884c708324addca78821afb736a0743e7c217804af7eb669d00c056f6cb0aba",
       "unchanged": true
     },
     {
       "type": "LoStageResultLoEntitySpawnComponentInfo",
-      "previous_serialize_sha256": "4920011e734c36ff3d554ee52838216c93fef3b10688611b06e8404ce49ffd4e",
       "current_serialize_sha256": "4920011e734c36ff3d554ee52838216c93fef3b10688611b06e8404ce49ffd4e",
       "unchanged": true
     },
     {
       "type": "LoStageResultStateUpdateComponentInfo",
-      "previous_serialize_sha256": "eef233ef5fa24a7eafa7b2dae00b368bb2050e0fcb1d8885769b12198cc5f54d",
       "current_serialize_sha256": "eef233ef5fa24a7eafa7b2dae00b368bb2050e0fcb1d8885769b12198cc5f54d",
       "unchanged": true
     },
     {
       "type": "LoStageResultStateUpdateComponentSingleInfo",
-      "previous_serialize_sha256": "eb73f32f7c70d1a7b2bdaa7985c41b2f1295874468de5ad260ea067ede5f5ac6",
       "current_serialize_sha256": "eb73f32f7c70d1a7b2bdaa7985c41b2f1295874468de5ad260ea067ede5f5ac6",
       "unchanged": true
     },
     {
       "type": "LoStageResultStateUpdateData",
-      "previous_serialize_sha256": "fa74d4a54bb478dfc332123e9f5604dc64dbdf7e0a3148d673befb8bc32df1ec",
       "current_serialize_sha256": "fa74d4a54bb478dfc332123e9f5604dc64dbdf7e0a3148d673befb8bc32df1ec",
       "unchanged": true
     },
     {
       "type": "LoStageConCombatRatingComponentInfo",
-      "previous_serialize_sha256": "6891d542e125da2d7e8058556b2cd55721493289e04695dd605ca478ee22f26b",
       "current_serialize_sha256": "6891d542e125da2d7e8058556b2cd55721493289e04695dd605ca478ee22f26b",
       "unchanged": true
     },
     {
       "type": "LoStageResultEntityPushedComponentInfo",
-      "previous_serialize_sha256": "efadef49578dfe6eceddefb48fe95e42c13c85a0e341306602539184be24ec51",
       "current_serialize_sha256": "efadef49578dfe6eceddefb48fe95e42c13c85a0e341306602539184be24ec51",
       "unchanged": true
     },
     {
       "type": "GridRect",
-      "previous_serialize_sha256": "4581e58e8a5c6e30fe814cb71b8739cb6bdfb0122b0c34585a15f05c679b3df9",
       "current_serialize_sha256": "4581e58e8a5c6e30fe814cb71b8739cb6bdfb0122b0c34585a15f05c679b3df9",
       "unchanged": true
     },
     {
       "type": "LoStageResultAwardWheelGachaComponentInfo",
-      "previous_serialize_sha256": "3a3ed1c3b3aad057d3b52efe48fb875516f910dc248466f212b6cd8ebb89eba3",
       "current_serialize_sha256": "3a3ed1c3b3aad057d3b52efe48fb875516f910dc248466f212b6cd8ebb89eba3",
       "unchanged": true
     },
     {
       "type": "LoStageConPropStandardComponentInfo",
-      "previous_serialize_sha256": "6a541b34b38a3ac40903c93bd6e7cfda250430b680a3cbe0cd48a7248cc374c6",
       "current_serialize_sha256": "6a541b34b38a3ac40903c93bd6e7cfda250430b680a3cbe0cd48a7248cc374c6",
       "unchanged": true
     },
     {
       "type": "LoStageBehBattleSteleStageComponentInfo",
-      "previous_serialize_sha256": "dca54ff1ead53afc36616a467c402b05962929500e3c0644f9d39667c3d56c09",
       "current_serialize_sha256": "dca54ff1ead53afc36616a467c402b05962929500e3c0644f9d39667c3d56c09",
       "unchanged": true
     },
     {
       "type": "LoStageResultAwardExtraPropComponentInfo",
-      "previous_serialize_sha256": "bac50ec90f9fa2fa159443108aba4755c57aa347fb29eb08669e44ede616b936",
       "current_serialize_sha256": "bac50ec90f9fa2fa159443108aba4755c57aa347fb29eb08669e44ede616b936",
       "unchanged": true
     },
     {
       "type": "LoStageResultAwardStatusEffectComponentInfo",
-      "previous_serialize_sha256": "044e47c86fe919812c987ed622ca88578937bc6ac33d82fed7e8f8fd215f9c6b",
       "current_serialize_sha256": "044e47c86fe919812c987ed622ca88578937bc6ac33d82fed7e8f8fd215f9c6b",
       "unchanged": true
     },
     {
       "type": "LoStageResultNotifyCompleteComponentInfo",
-      "previous_serialize_sha256": "4215ace02a8571560a97e75637df5c7c7065249da70e59f757a9e0facc23474b",
       "current_serialize_sha256": "4215ace02a8571560a97e75637df5c7c7065249da70e59f757a9e0facc23474b",
       "unchanged": true
     },
     {
       "type": "StageResultNotifyCompleteComponentSingleInfo",
-      "previous_serialize_sha256": "1f0526fb702148c2587655de63e4a0804cf91cd6eb5e71fdccc153f0d3cac3f7",
       "current_serialize_sha256": "1f0526fb702148c2587655de63e4a0804cf91cd6eb5e71fdccc153f0d3cac3f7",
       "unchanged": true
     },
     {
       "type": "StageResultNotifyCompleteComponentLoEntityInfo",
-      "previous_serialize_sha256": "430e5ac63380bf7634746ec3a7c23b8796755a1778a7444f63449a2a38b0d11f",
       "current_serialize_sha256": "430e5ac63380bf7634746ec3a7c23b8796755a1778a7444f63449a2a38b0d11f",
       "unchanged": true
     },
     {
       "type": "LoEntityPuzzleTerminalComponentInfo",
-      "previous_serialize_sha256": "d06fa679eb2d59d22eadd556c0bb9bdda87eeda8e2bf62f4473c1754a7a5ceb3",
       "current_serialize_sha256": "d06fa679eb2d59d22eadd556c0bb9bdda87eeda8e2bf62f4473c1754a7a5ceb3",
       "unchanged": true
     },
     {
       "type": "LoStageSingleAwardInfo",
-      "previous_serialize_sha256": "2a3487e1efb3bd8a0f00d3c09a80dded103407b640bfcbb09d73c83af1c28aa7",
       "current_serialize_sha256": "2a3487e1efb3bd8a0f00d3c09a80dded103407b640bfcbb09d73c83af1c28aa7",
       "unchanged": true
     },
     {
       "type": "LoStageResultTransportComponentInfo",
-      "previous_serialize_sha256": "d24d10a2dd2191420ae6e4f56647fd5ee284f9f3a2ed8f6fb1b8b74eb34c12bb",
       "current_serialize_sha256": "d24d10a2dd2191420ae6e4f56647fd5ee284f9f3a2ed8f6fb1b8b74eb34c12bb",
       "unchanged": true
     },
     {
       "type": "LoStageResultEntityLockResetComponentInfo",
-      "previous_serialize_sha256": "bc7b76ee857dd9555651b8782d45b6a51d942df4e7ba1deeab8d9600fdbda527",
       "current_serialize_sha256": "bc7b76ee857dd9555651b8782d45b6a51d942df4e7ba1deeab8d9600fdbda527",
       "unchanged": true
     },
     {
       "type": "LoGridTransformMapOverrideComponentInfo",
-      "previous_serialize_sha256": "f9c6036e9a56ac0635fc2f919db91ac92400e9e9f20f63bf9f95f508099a1591",
       "current_serialize_sha256": "f9c6036e9a56ac0635fc2f919db91ac92400e9e9f20f63bf9f95f508099a1591",
       "unchanged": true
     },
     {
       "type": "LoWorldConveyanceComponentInfo",
-      "previous_serialize_sha256": "fbf4990e0615bc5800a300b2ae5b0a9b6f0fb59cf49f323ac95fea5a023ac6c9",
       "current_serialize_sha256": "fbf4990e0615bc5800a300b2ae5b0a9b6f0fb59cf49f323ac95fea5a023ac6c9",
       "unchanged": true
     },
     {
       "type": "LoWorldConveyanceComponentSingleInfo",
-      "previous_serialize_sha256": "b5209a4eb5f1f93ce4e4d4fbe6fe390ce992059dc08ba2ea95b545e0e6c166d4",
       "current_serialize_sha256": "b5209a4eb5f1f93ce4e4d4fbe6fe390ce992059dc08ba2ea95b545e0e6c166d4",
       "unchanged": true
     },
     {
       "type": "LoStageResultEntityFireTriggerComponentInfo",
-      "previous_serialize_sha256": "d9a4ccbaad52c8e818104021d808eb5be356542274d5d15f5b3b23c5bdd90d8a",
       "current_serialize_sha256": "d9a4ccbaad52c8e818104021d808eb5be356542274d5d15f5b3b23c5bdd90d8a",
       "unchanged": true
     },
     {
       "type": "LoStageResultElevatorStateUpdateComponentInfo",
-      "previous_serialize_sha256": "4beb4d10bcfe284f2af472cd7fbfbac1729484def008ab945ca783996ffc16d0",
       "current_serialize_sha256": "4beb4d10bcfe284f2af472cd7fbfbac1729484def008ab945ca783996ffc16d0",
       "unchanged": true
     },
     {
       "type": "LoStageResultElevatorStateUpdateComponentSingleInfo",
-      "previous_serialize_sha256": "1aa843673e1f5f01c85f9b2daa458fcf6a92865940492b4945a30527e02b8981",
       "current_serialize_sha256": "1aa843673e1f5f01c85f9b2daa458fcf6a92865940492b4945a30527e02b8981",
       "unchanged": true
     },
     {
       "type": "LoStageResultElevatorStateUpdateData",
-      "previous_serialize_sha256": "b0e86a698e5a93cb23f134ca3e305beaa3b9a1d18d8f2bb5d35174820046faef",
       "current_serialize_sha256": "b0e86a698e5a93cb23f134ca3e305beaa3b9a1d18d8f2bb5d35174820046faef",
       "unchanged": true
     },
     {
       "type": "LoStageConUncoveredEntityComponentInfo",
-      "previous_serialize_sha256": "cad85f1f348a2c340878f004189ecafd043993109077ff6298127d2cf4c37fe1",
       "current_serialize_sha256": "cad85f1f348a2c340878f004189ecafd043993109077ff6298127d2cf4c37fe1",
       "unchanged": true
     },
     {
       "type": "LoStageConPlayerConditionComponentInfo",
-      "previous_serialize_sha256": "c6589ce00eb81f4cd14b327ed234c3d0c22c4f603b153ddf54fb4ee1c262d84b",
       "current_serialize_sha256": "c6589ce00eb81f4cd14b327ed234c3d0c22c4f603b153ddf54fb4ee1c262d84b",
       "unchanged": true
     },
     {
       "type": "ActionEntityBatchSpawnComponentInfo",
-      "previous_serialize_sha256": "333a8938a1b3536add55010d488d94d667b185d1fcd8e4d68f2f9de40c8b67d1",
       "current_serialize_sha256": "333a8938a1b3536add55010d488d94d667b185d1fcd8e4d68f2f9de40c8b67d1",
       "unchanged": true
     },
     {
       "type": "ActionSupportPathFogUnlockComponentInfo",
-      "previous_serialize_sha256": "c323a788b0317820e9cba92fd23680c7b27808c031e66d79942ffddc58918aed",
       "current_serialize_sha256": "c323a788b0317820e9cba92fd23680c7b27808c031e66d79942ffddc58918aed",
       "unchanged": true
     },
     {
       "type": "ActivityMusicFestivalMapCharacterComponentInfo",
-      "previous_serialize_sha256": "3d9871f4e3fc16210b0e6fd523dbfc7d50c2de336392dd8982de1f76fd304add",
       "current_serialize_sha256": "3d9871f4e3fc16210b0e6fd523dbfc7d50c2de336392dd8982de1f76fd304add",
       "unchanged": true
     },
     {
       "type": "ActivityMusicFestivalMapDanceComponentInfo",
-      "previous_serialize_sha256": "6c1792bae7c092d31165a97f49e1dec3ab7ffaaf0076e2946b9245324a4c2124",
       "current_serialize_sha256": "6c1792bae7c092d31165a97f49e1dec3ab7ffaaf0076e2946b9245324a4c2124",
       "unchanged": true
     },
     {
       "type": "ActivityMusicFestivalEventEntitySpotlightComponentInfo",
-      "previous_serialize_sha256": "fce667bf2ad3fc3358900390486e91057652ca84437b6dc5072ca0fd8e2a833c",
       "current_serialize_sha256": "fce667bf2ad3fc3358900390486e91057652ca84437b6dc5072ca0fd8e2a833c",
       "unchanged": true
     },
     {
       "type": "StageResultEntityChairComponentInfo",
-      "previous_serialize_sha256": "b962e27ab4c1f7b250f1721d7d04862042eb034ee870837589d5c91bd2b2d214",
       "current_serialize_sha256": "b962e27ab4c1f7b250f1721d7d04862042eb034ee870837589d5c91bd2b2d214",
       "unchanged": true
     },
     {
       "type": "EntityChairSeatInfo",
-      "previous_serialize_sha256": "39c5df69ff7fc88b50a020f837a430f286141f628e12df31eded283fba64a18d",
       "current_serialize_sha256": "39c5df69ff7fc88b50a020f837a430f286141f628e12df31eded283fba64a18d",
       "unchanged": true
     },
     {
       "type": "StageResultCooperateTouchComponentInfo",
-      "previous_serialize_sha256": "201b6a1ffe1b37a2a1e3b302ddd38483bb433901c14db8ca9b98a0d39a0e4a49",
       "current_serialize_sha256": "201b6a1ffe1b37a2a1e3b302ddd38483bb433901c14db8ca9b98a0d39a0e4a49",
       "unchanged": true
     },
     {
       "type": "CooperateTouchSlotBinding",
-      "previous_serialize_sha256": "91a698110fc6947850572ba4a3dece83834b5964fb0f71dbbf53523e247c3f38",
       "current_serialize_sha256": "91a698110fc6947850572ba4a3dece83834b5964fb0f71dbbf53523e247c3f38",
       "unchanged": true
     },
     {
       "type": "StageResultCooperateChestComponentInfo",
-      "previous_serialize_sha256": "2e0ae348d01fbbc3f088b4f60bac7efdf46a16d7c80a9f68da4a7071ffcc7bbc",
       "current_serialize_sha256": "2e0ae348d01fbbc3f088b4f60bac7efdf46a16d7c80a9f68da4a7071ffcc7bbc",
       "unchanged": true
     },
     {
       "type": "ActionWorldCooperateTimeDownInteractionComponentInfo",
-      "previous_serialize_sha256": "85da27544126c4f81dc96f2f5cbd0abcbcc09383b6c7cc00d5745b69fef692e1",
       "current_serialize_sha256": "85da27544126c4f81dc96f2f5cbd0abcbcc09383b6c7cc00d5745b69fef692e1",
       "unchanged": true
     },
     {
       "type": "ActionWorldCooperateResultComponentInfo",
-      "previous_serialize_sha256": "e7e62fe2e57f8a40752e510a1094f2de3229015880680ad835e188c1e9233c0b",
       "current_serialize_sha256": "e7e62fe2e57f8a40752e510a1094f2de3229015880680ad835e188c1e9233c0b",
       "unchanged": true
     },
     {
       "type": "StageResultCharacterModelOverrideComponentInfo",
-      "previous_serialize_sha256": "bfdcfd2a018d1171affe840068650ade3143ebab22cf5f2768d8acc46c633d39",
       "current_serialize_sha256": "bfdcfd2a018d1171affe840068650ade3143ebab22cf5f2768d8acc46c633d39",
       "unchanged": true
     },
     {
       "type": "ActionActivityBatchSpawnEntityComponentInfo",
-      "previous_serialize_sha256": "2ee9b9268531fa7e5a8f419e32c10136526dff062e6ec878f88725b607b6eb99",
       "current_serialize_sha256": "2ee9b9268531fa7e5a8f419e32c10136526dff062e6ec878f88725b607b6eb99",
       "unchanged": true
     },
     {
       "type": "ActionActivityBatchSpawnEntityInfo",
-      "previous_serialize_sha256": "999f40e17d872d7b8b8a98a336761926d316a4f4fa2b8f24b3a16466fc8858da",
       "current_serialize_sha256": "999f40e17d872d7b8b8a98a336761926d316a4f4fa2b8f24b3a16466fc8858da",
       "unchanged": true
     },
     {
       "type": "ActionActivityBatchSpawnEntityWeightInfoList",
-      "previous_serialize_sha256": "4e3cd02bb00b122dc4518a9291cb42f9747fc8e34588fe871828cdac3d1ec6d6",
       "current_serialize_sha256": "4e3cd02bb00b122dc4518a9291cb42f9747fc8e34588fe871828cdac3d1ec6d6",
       "unchanged": true
     },
     {
       "type": "ActionActivityBatchSpawnEntityWeightInfo",
-      "previous_serialize_sha256": "9aad156df34835b1073a4e7ed656cb6f8c211708711bdd9ccefe9359ecce4212",
       "current_serialize_sha256": "9aad156df34835b1073a4e7ed656cb6f8c211708711bdd9ccefe9359ecce4212",
       "unchanged": true
     },
     {
       "type": "HideAndSeekMapSeekerCharacterComponentInfo",
-      "previous_serialize_sha256": "a7be1b7768700cdb2918d0920bdebcdb5fef79b20ad84c859fd230e5c7af454a",
       "current_serialize_sha256": "a7be1b7768700cdb2918d0920bdebcdb5fef79b20ad84c859fd230e5c7af454a",
       "unchanged": true
     },
     {
       "type": "HideAndSeekMapHiderCharacterComponentInfo",
-      "previous_serialize_sha256": "6ce1a5ca7fc81093f4e4238eaa1f5f72a3566e956b65797ceab6be6c41afe1d7",
       "current_serialize_sha256": "6ce1a5ca7fc81093f4e4238eaa1f5f72a3566e956b65797ceab6be6c41afe1d7",
       "unchanged": true
     },
     {
       "type": "MapCharacterOverlapTouchComponentInfo",
-      "previous_serialize_sha256": "ac88c5ee8e63eb98816d18321156b7a5ae0fbe3970cd0b845743cbadd118c288",
       "current_serialize_sha256": "ac88c5ee8e63eb98816d18321156b7a5ae0fbe3970cd0b845743cbadd118c288",
       "unchanged": true
     },
     {
       "type": "StageResultHideAndSeekScoreComponentInfo",
-      "previous_serialize_sha256": "49c85ae073ab7c2700813f12005b54bbfb6410c7075d5e169032c2568ae1efbb",
       "current_serialize_sha256": "49c85ae073ab7c2700813f12005b54bbfb6410c7075d5e169032c2568ae1efbb",
       "unchanged": true
     },
     {
       "type": "ActionWorldStatusMoveSpeedComponentInfo",
-      "previous_serialize_sha256": "85f3738253929866888c0ab6fc91da25c1da601a65b66cb8d1d35e6ab9c6e1fe",
       "current_serialize_sha256": "85f3738253929866888c0ab6fc91da25c1da601a65b66cb8d1d35e6ab9c6e1fe",
       "unchanged": true
     },
     {
       "type": "ActionWorldStatusVisualComponentInfo",
-      "previous_serialize_sha256": "f1eb466e16ce29b47bfd9715a3e26e9517063a0b567f7c27e1bfbb6f5417c88c",
       "current_serialize_sha256": "f1eb466e16ce29b47bfd9715a3e26e9517063a0b567f7c27e1bfbb6f5417c88c",
       "unchanged": true
     },
     {
       "type": "ActionWorldStatusSmokeComponentInfo",
-      "previous_serialize_sha256": "addcf969711f09d6e869628abe3bb2ccf74e8bde920e645a4f9debc107ec8601",
       "current_serialize_sha256": "addcf969711f09d6e869628abe3bb2ccf74e8bde920e645a4f9debc107ec8601",
       "unchanged": true
     },
     {
       "type": "ActionWorldStatusShieldComponentInfo",
-      "previous_serialize_sha256": "031e567b495768f9ee216d392b08f33c2e145a48102856b35c65f7365ee04c97",
       "current_serialize_sha256": "031e567b495768f9ee216d392b08f33c2e145a48102856b35c65f7365ee04c97",
       "unchanged": true
     },
     {
       "type": "KitchenMapCharacterComponentInfo",
-      "previous_serialize_sha256": "ee36861301883207d4d7bc31f335a2694ca287b48dfce8dc457bc29f28a95a3d",
       "current_serialize_sha256": "ee36861301883207d4d7bc31f335a2694ca287b48dfce8dc457bc29f28a95a3d",
       "unchanged": true
     },
     {
       "type": "StageResultKitchenComponentInfo",
-      "previous_serialize_sha256": "7c332af367d085f9e5829a68bbda26ba58b6b4e69cc3e033f6014e62b44f22e0",
       "current_serialize_sha256": "7c332af367d085f9e5829a68bbda26ba58b6b4e69cc3e033f6014e62b44f22e0",
       "unchanged": true
     },
     {
       "type": "StageResultKitchenActionInfo",
-      "previous_serialize_sha256": "60f26877730f5bc4253e87788249484e657c7bdee5291e6845b8e245f168be0a",
       "current_serialize_sha256": "60f26877730f5bc4253e87788249484e657c7bdee5291e6845b8e245f168be0a",
       "unchanged": true
     },
     {
       "type": "KitchenCookerComponentInfo",
-      "previous_serialize_sha256": "91cbca7e9870def2b091e86b8af5ff5fe5fd1813a735c6e278f05c6dea683757",
       "current_serialize_sha256": "91cbca7e9870def2b091e86b8af5ff5fe5fd1813a735c6e278f05c6dea683757",
       "unchanged": true
     },
     {
       "type": "KitchenLogicRootComponentInfo",
-      "previous_serialize_sha256": "30e7a7c8005cfdc1288de3383a1b3c7963363f9afe2c8ff97b1786a1dffde1fb",
       "current_serialize_sha256": "30e7a7c8005cfdc1288de3383a1b3c7963363f9afe2c8ff97b1786a1dffde1fb",
       "unchanged": true
     },
     {
       "type": "StageResultPosVisibilityComponentInfo",
-      "previous_serialize_sha256": "4e1fa53ba0f07a7f7fa174717fb2b86d47d3a0a6ba794535457c69afd199c69e",
       "current_serialize_sha256": "4e1fa53ba0f07a7f7fa174717fb2b86d47d3a0a6ba794535457c69afd199c69e",
       "unchanged": true
     },
     {
       "type": "PatrolPathHostComponentInfo",
-      "previous_serialize_sha256": null,
       "current_serialize_sha256": "1dda5adbd80ab1819bdabb423621061a0535fbee376ba2abb4288ae92ab03622",
       "unchanged": false
     },
     {
       "type": "ViewShapeComponentInfo",
-      "previous_serialize_sha256": null,
       "current_serialize_sha256": "dd341f2b27062d6f00e30e0b9381ac1594b2cdc2b390b071d0bed91efa0c0d1f",
       "unchanged": false
     },
     {
       "type": "PatrolDriverComponentInfo",
-      "previous_serialize_sha256": null,
       "current_serialize_sha256": "7d8de30d28bbe8a25cdaf04a3461bbc0d092742ecb6009f19f7eabb8c203c57c",
       "unchanged": false
     },
     {
       "type": "ViewDetectComponentInfo",
-      "previous_serialize_sha256": null,
       "current_serialize_sha256": "c2d4fc39a006b80e9e6a3b172054c078084a0c7b0e4e148e586b0d087f8b4324",
       "unchanged": false
     },
     {
       "type": "DetectPenaltyComponentInfo",
-      "previous_serialize_sha256": null,
       "current_serialize_sha256": "e56b9c27bb9466a22b340414788f038c8c763d325e82790b8c20cc53a90f81c3",
       "unchanged": false
     },
     {
       "type": "FightStageEntityLiteInfoPack",
-      "previous_serialize_sha256": "69c27b9df244d93f528f00ee348f856dafc3ac2919795db4235febb08969e7a6",
       "current_serialize_sha256": "69c27b9df244d93f528f00ee348f856dafc3ac2919795db4235febb08969e7a6",
       "unchanged": true
     }
@@ -5021,294 +4611,252 @@
     {
       "type": "AstrologicalLevelInfo",
       "constructor": "System.Void Common.AstrologicalLevelInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "b43ddf0df48ffe7b950a3f4567f3beaf5988040329c40f0135bd059a042b4569",
       "current_sha256": "b43ddf0df48ffe7b950a3f4567f3beaf5988040329c40f0135bd059a042b4569",
       "unchanged": true
     },
     {
       "type": "AstrologicalLevelInfo",
       "constructor": "System.Void Common.AstrologicalLevelInfo::.ctor(Luban.ByteBuf,System.Collections.Generic.Dictionary`2<Common.PropType,System.Int64>[])",
-      "previous_sha256": null,
       "current_sha256": "cd2be6378d47286373f47cb4c0dda5bc29f1ad2bd42857ea344f03d7832e2d24",
       "unchanged": false
     },
     {
       "type": "AstrologicalSeasonConfig",
       "constructor": "System.Void Common.AstrologicalSeasonConfig::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "240d27c1ce7db85df7c144a1b638adfae2a23638f29f2c3f7e88194811f61d6a",
       "current_sha256": "240d27c1ce7db85df7c144a1b638adfae2a23638f29f2c3f7e88194811f61d6a",
       "unchanged": true
     },
     {
       "type": "ConditionInfo",
       "constructor": "System.Void Common.ConditionInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "3b54f9ccfe0a892fc2f452f3973548257936070bc273b91970ac2b79ff654e81",
       "current_sha256": "3b54f9ccfe0a892fc2f452f3973548257936070bc273b91970ac2b79ff654e81",
       "unchanged": true
     },
     {
       "type": "ContainerInfo",
       "constructor": "System.Void Common.ContainerInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "b349f978139276808d33b7605cb03a622ff44301907f83f59396fb99a40b8c10",
       "current_sha256": "b349f978139276808d33b7605cb03a622ff44301907f83f59396fb99a40b8c10",
       "unchanged": true
     },
     {
       "type": "EntityExtendParameterInfo",
       "constructor": "System.Void Common.EntityExtendParameterInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "60cd336a9be15f41d018586ed3472f10eb14539247d468f58cdb524923d9d754",
       "current_sha256": "a8e4deefc5f7a196737b3c2afe1ab4e6fad4d078ca25f11946675f1e979dee0c",
       "unchanged": false
     },
     {
       "type": "EntityGridMoverInfo",
       "constructor": "System.Void Common.EntityGridMoverInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "58e79a7e9b01f7611826543cce7f119d5dae111bab0d75d0dad30e201082d377",
       "current_sha256": "58e79a7e9b01f7611826543cce7f119d5dae111bab0d75d0dad30e201082d377",
       "unchanged": true
     },
     {
       "type": "EquipInlaySiteInfo",
       "constructor": "System.Void Common.EquipInlaySiteInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "b576d366e901241cd84f338f5572d62cc25b8eb25bb54c0e7027aa298e124c1f",
       "current_sha256": "b576d366e901241cd84f338f5572d62cc25b8eb25bb54c0e7027aa298e124c1f",
       "unchanged": true
     },
     {
       "type": "EquipResonanceInfo",
       "constructor": "System.Void Common.EquipResonanceInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "ed2231988cb45ec26d96709ebd0932b1cd6931603a7744ba3f18237b6dd2bd0a",
       "current_sha256": "ed2231988cb45ec26d96709ebd0932b1cd6931603a7744ba3f18237b6dd2bd0a",
       "unchanged": true
     },
     {
       "type": "EquipResonanceInfo",
       "constructor": "System.Void Common.EquipResonanceInfo::.ctor(Luban.ByteBuf,System.Collections.Generic.Dictionary`2<Common.PropType,System.Int64>[])",
-      "previous_sha256": null,
       "current_sha256": "09e456f19da805f2694894d2b725fa2f5be4c174ac08c326afed31802497b3b1",
       "unchanged": false
     },
     {
       "type": "FunctionLimitInfo",
       "constructor": "System.Void Common.FunctionLimitInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "c483dab884f7098b242d57a1be6c8a678ed8d10474280ca2765a4afe0878f078",
       "current_sha256": "c483dab884f7098b242d57a1be6c8a678ed8d10474280ca2765a4afe0878f078",
       "unchanged": true
     },
     {
       "type": "FunctionLimitInfo",
       "constructor": "System.Void Common.FunctionLimitInfo::.ctor(Luban.ByteBuf,Common.ICondition[])",
-      "previous_sha256": "461c3b620d874e54225341f5b73510b27f5dc1ca60bb45720e07e6a639316c7d",
       "current_sha256": "461c3b620d874e54225341f5b73510b27f5dc1ca60bb45720e07e6a639316c7d",
       "unchanged": true
     },
     {
       "type": "GameSettings",
       "constructor": "System.Void Common.GameSettings::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "a512472ab759c13c62f52a69c4d7ce6d34ddf11b16827e13400878e881d25f68",
       "current_sha256": "10b7db81b77d0a4a7282f2577a77de5f317e49d1fadd471c524e9edb90f5a87f",
       "unchanged": false
     },
     {
       "type": "ItemInfo",
       "constructor": "System.Void Common.ItemInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "5c4b5a0f8a45a1a170cf4f9d4d5f36488c451ff59935ce5346f9189c05d5fb4b",
       "current_sha256": "5c4b5a0f8a45a1a170cf4f9d4d5f36488c451ff59935ce5346f9189c05d5fb4b",
       "unchanged": true
     },
     {
       "type": "ItemInfo",
       "constructor": "System.Void Common.ItemInfo::.ctor(Luban.ByteBuf,System.String[],System.String[],System.Collections.Generic.Dictionary`2<System.Int32,System.Double>[],System.Collections.Generic.Dictionary`2<System.Int32,System.Int64>[])",
-      "previous_sha256": null,
       "current_sha256": "596a01833f2a2c72b39a9343d83410c2a9d57b81091f20ed5c52a03d975b7cb0",
       "unchanged": false
     },
     {
       "type": "LevelExp",
       "constructor": "System.Void Common.LevelExp::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "77e6b1164cb92fb5a57bf823c501de0d687c2b00c7717adec1db177b8944d637",
       "current_sha256": "77e6b1164cb92fb5a57bf823c501de0d687c2b00c7717adec1db177b8944d637",
       "unchanged": true
     },
     {
       "type": "LevelPropDefaultValue",
       "constructor": "System.Void Common.LevelPropDefaultValue::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "88e0253e347bcdd3f38f50cb3f11ef2e2adcc14d1cde9c69838c63a5f5224707",
       "current_sha256": "88e0253e347bcdd3f38f50cb3f11ef2e2adcc14d1cde9c69838c63a5f5224707",
       "unchanged": true
     },
     {
       "type": "LevelPropDefaultValue",
       "constructor": "System.Void Common.LevelPropDefaultValue::.ctor(Luban.ByteBuf,System.Collections.Generic.List`1<Common.PropType>[])",
-      "previous_sha256": "d8969559552bc7cb2afb43fef2a3a72bcc1c1c0a8c05a3b360d5d26e042f8c19",
       "current_sha256": "d8969559552bc7cb2afb43fef2a3a72bcc1c1c0a8c05a3b360d5d26e042f8c19",
       "unchanged": true
     },
     {
       "type": "MapEntityConditionShowInfo",
       "constructor": "System.Void Common.MapEntityConditionShowInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "79341d46858e1ac7716ab7cce92dd07ede52f2738aac32614bfe675eb89b2e54",
       "current_sha256": "79341d46858e1ac7716ab7cce92dd07ede52f2738aac32614bfe675eb89b2e54",
       "unchanged": true
     },
     {
       "type": "MapInfo",
       "constructor": "System.Void Common.MapInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "a566f7367b88ead962bc0eded42048697dd209ee72844aaca791c888950f898e",
       "current_sha256": "a566f7367b88ead962bc0eded42048697dd209ee72844aaca791c888950f898e",
       "unchanged": true
     },
     {
       "type": "MapInfo",
       "constructor": "System.Void Common.MapInfo::.ctor(Luban.ByteBuf,System.String[],System.String[],System.String[])",
-      "previous_sha256": null,
       "current_sha256": "d5b825e972600b9884c04f537090b229fa0a98369427896bb98fcc82153cb249",
       "unchanged": false
     },
     {
       "type": "MapLogicEntityTagInfo",
       "constructor": "System.Void Common.MapLogicEntityTagInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "55739570b7de906d0659ea01545122faf1014f59b71e1dae482af1ca444f150f",
       "current_sha256": "55739570b7de906d0659ea01545122faf1014f59b71e1dae482af1ca444f150f",
       "unchanged": true
     },
     {
       "type": "MapRegionInfo",
       "constructor": "System.Void Common.MapRegionInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "2eb0d74743b5dba44f55163c3a951157e4a3b12188e02e15f92807d6571aa942",
       "current_sha256": "2eb0d74743b5dba44f55163c3a951157e4a3b12188e02e15f92807d6571aa942",
       "unchanged": true
     },
     {
       "type": "MapRegionInfo",
       "constructor": "System.Void Common.MapRegionInfo::.ctor(Luban.ByteBuf,System.Collections.Generic.List`1<System.Int32>[],System.Collections.Generic.List`1<System.Int32>[],System.Collections.Generic.Dictionary`2<Common.PropType,System.Int64>[])",
-      "previous_sha256": "04cb5cd41235747aba538b9d4659bc8de669d49f04c391bf7ad835625b86b17a",
       "current_sha256": "04cb5cd41235747aba538b9d4659bc8de669d49f04c391bf7ad835625b86b17a",
       "unchanged": true
     },
     {
       "type": "MapWorldInfo",
       "constructor": "System.Void Common.MapWorldInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "59d2636195df82adb3b324a95994ac7d9462b0d940b64bb266db6fec8b6ebdff",
       "current_sha256": "3171e740154c87014c68d4b7ee3e9cbb0f0a2fbfeeccb49d80d84e51ae3e350a",
       "unchanged": false
     },
     {
       "type": "MapWorldInfo",
       "constructor": "System.Void Common.MapWorldInfo::.ctor(Luban.ByteBuf,System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.Int32>>[],System.Collections.Generic.HashSet`1<System.Int32>[])",
-      "previous_sha256": "f9a114d6881b5f8ca4c7a94c5460f59898c710ac069cb7dc80d7e78efb43c4ce",
       "current_sha256": "e5db79ec6fdf0e73a1f01c5ac9e177289e4a9f73b66ceda99ef72483d688ae22",
       "unchanged": false
     },
     {
       "type": "PeriodicCardPayInfo",
       "constructor": "System.Void Common.PeriodicCardPayInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "b023c4eb7cff29fe057f948e8a1dd443e3672f905c508baef03b7b02754feae5",
       "current_sha256": "b023c4eb7cff29fe057f948e8a1dd443e3672f905c508baef03b7b02754feae5",
       "unchanged": true
     },
     {
       "type": "ProfessionBaseInfo",
       "constructor": "System.Void Common.ProfessionBaseInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "82406c9d82047281d6cc883dd6cd71e21139972465a7546f787635b783b58e57",
       "current_sha256": "82406c9d82047281d6cc883dd6cd71e21139972465a7546f787635b783b58e57",
       "unchanged": true
     },
     {
       "type": "ProfessionBaseInfo",
       "constructor": "System.Void Common.ProfessionBaseInfo::.ctor(Luban.ByteBuf,System.Collections.Generic.Dictionary`2<Common.Sex,System.Collections.Generic.Dictionary`2<Common.SkinType,System.Int32>>[],System.Collections.Generic.Dictionary`2<Common.Sex,System.Collections.Generic.Dictionary`2<Common.SkinType,System.Int32>>[])",
-      "previous_sha256": "4b510e98d2010f7fe1c115a543ce1f2c476b4d4635eac02f220a2e5dd7993d71",
       "current_sha256": "4b510e98d2010f7fe1c115a543ce1f2c476b4d4635eac02f220a2e5dd7993d71",
       "unchanged": true
     },
     {
       "type": "PropCfgInfo",
       "constructor": "System.Void Common.PropCfgInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "737ecce911aa7304e80bbf212f1ea5fd0bba6e8e3278b522437d213b6499ca63",
       "current_sha256": "737ecce911aa7304e80bbf212f1ea5fd0bba6e8e3278b522437d213b6499ca63",
       "unchanged": true
     },
     {
       "type": "PropCfgInfo",
       "constructor": "System.Void Common.PropCfgInfo::.ctor(Luban.ByteBuf,System.String[],System.Collections.Generic.List`1<Common.PropType>[])",
-      "previous_sha256": "d2940a4e1f91ed6b39a0768adb860af5905ae10e31c95360a1e9251b2c12528c",
       "current_sha256": "d2940a4e1f91ed6b39a0768adb860af5905ae10e31c95360a1e9251b2c12528c",
       "unchanged": true
     },
     {
       "type": "RolePropGroupInfo",
       "constructor": "System.Void Common.RolePropGroupInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "f7f1ecce84d774d0baf64b99ee91591c429e3d55e6d7587e79390d1e96678044",
       "current_sha256": "f7f1ecce84d774d0baf64b99ee91591c429e3d55e6d7587e79390d1e96678044",
       "unchanged": true
     },
     {
       "type": "SkillInfo",
       "constructor": "System.Void Common.SkillInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "32b2831ace3e1e1171e8a0bc7c6ddb2bfee4466480504a949cc18b5fc592563c",
       "current_sha256": "32b2831ace3e1e1171e8a0bc7c6ddb2bfee4466480504a949cc18b5fc592563c",
       "unchanged": true
     },
     {
       "type": "SkillInfo",
       "constructor": "System.Void Common.SkillInfo::.ctor(Luban.ByteBuf,System.Collections.Generic.Dictionary`2<Common.Direction,System.Int32>[],System.Collections.Generic.List`1<System.Int32>[],System.Collections.Generic.List`1<System.Int32>[],System.Collections.Generic.List`1<Common.ESkillTag>[],System.Collections.Generic.List`1<Common.SkillSortType>[],System.Collections.Generic.Dictionary`2<Common.PropType,System.Int64>[],System.Collections.Generic.List`1<System.Int32>[],System.Collections.Generic.List`1<System.Int32>[],System.Collections.Generic.List`1<System.String>[],System.Collections.Generic.List`1<Common.HyperLinkType>[],System.Collections.Generic.List`1<System.String>[])",
-      "previous_sha256": "344a3fc3145290fab7cfe7b33503f1d0f55ce1d44cda232ed9ccb4f0650d7e98",
       "current_sha256": "344a3fc3145290fab7cfe7b33503f1d0f55ce1d44cda232ed9ccb4f0650d7e98",
       "unchanged": true
     },
     {
       "type": "StageEntry",
       "constructor": "System.Void Common.StageEntry::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "da7f76cc401edb143687f0fc9488fa1ff089c4d0b62988b40998311b9a9fb66f",
       "current_sha256": "da7f76cc401edb143687f0fc9488fa1ff089c4d0b62988b40998311b9a9fb66f",
       "unchanged": true
     },
     {
       "type": "StageInfo",
       "constructor": "System.Void Common.StageInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "23dd038c4da998a1835744fda4540473445cc29fa83c1298d973c22c63b7cbf5",
       "current_sha256": "23dd038c4da998a1835744fda4540473445cc29fa83c1298d973c22c63b7cbf5",
       "unchanged": true
     },
     {
       "type": "StageInfo",
       "constructor": "System.Void Common.StageInfo::.ctor(Luban.ByteBuf,System.String[],System.Collections.Generic.List`1<System.Int32>[],System.Collections.Generic.List`1<System.Collections.Generic.List`1<System.Int32>>[],System.Collections.Generic.List`1<System.Int32>[],System.Collections.Generic.List`1<System.Int32>[])",
-      "previous_sha256": "717952faac8489834bedf120b609b4a0a5d6675e8efbd21a53b77f62dee19df5",
       "current_sha256": "717952faac8489834bedf120b609b4a0a5d6675e8efbd21a53b77f62dee19df5",
       "unchanged": true
     },
     {
       "type": "StageMonsterArrayInfo",
       "constructor": "System.Void Common.StageMonsterArrayInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "0a1b02c3a3fc6ebde607755b0acc00f9a2497943deaf2cc49cf5d8f7db4b7f29",
       "current_sha256": "0a1b02c3a3fc6ebde607755b0acc00f9a2497943deaf2cc49cf5d8f7db4b7f29",
       "unchanged": true
     },
     {
       "type": "StageMonsters",
       "constructor": "System.Void Common.StageMonsters::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "72b44f55b315c8053245ee379ee0ed6d5441725a61d0d108c28479827047e94b",
       "current_sha256": "72b44f55b315c8053245ee379ee0ed6d5441725a61d0d108c28479827047e94b",
       "unchanged": true
     },
     {
       "type": "SystemLevelLimitInfo",
       "constructor": "System.Void Common.SystemLevelLimitInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "ef41768e085c38611ecfa6b89d1388864b750925a9fa5696db66b6e5d47dc091",
       "current_sha256": "ef41768e085c38611ecfa6b89d1388864b750925a9fa5696db66b6e5d47dc091",
       "unchanged": true
     },
     {
       "type": "TreasureSuitInfo",
       "constructor": "System.Void Common.TreasureSuitInfo::.ctor(Luban.ByteBuf)",
-      "previous_sha256": "d64819270b9761a7ee5a21bffcc8bdec7b8c04c5fdc0234fe635ccbe2415af8a",
       "current_sha256": "d64819270b9761a7ee5a21bffcc8bdec7b8c04c5fdc0234fe635ccbe2415af8a",
       "unchanged": true
     },
     {
       "type": "TreasureSuitInfo",
       "constructor": "System.Void Common.TreasureSuitInfo::.ctor(Luban.ByteBuf,System.Collections.Generic.Dictionary`2<Common.TreasureSuitPropCondition,System.Int32>[],System.Collections.Generic.List`1<System.Collections.Generic.List`1<Common.PropType>>[])",
-      "previous_sha256": "c7365b17b2b5ec034ccfa511a19e6ef525be770195fd01f309de21b071e9db79",
       "current_sha256": "c7365b17b2b5ec034ccfa511a19e6ef525be770195fd01f309de21b071e9db79",
       "unchanged": true
     }
@@ -7624,56 +7172,48 @@
       {
         "type": "AstrologicalLevelInfo",
         "constructor": "System.Void Common.AstrologicalLevelInfo::.ctor(Luban.ByteBuf,System.Collections.Generic.Dictionary`2<Common.PropType,System.Int64>[])",
-        "previous_sha256": null,
         "current_sha256": "cd2be6378d47286373f47cb4c0dda5bc29f1ad2bd42857ea344f03d7832e2d24",
         "unchanged": false
       },
       {
         "type": "EntityExtendParameterInfo",
         "constructor": "System.Void Common.EntityExtendParameterInfo::.ctor(Luban.ByteBuf)",
-        "previous_sha256": "60cd336a9be15f41d018586ed3472f10eb14539247d468f58cdb524923d9d754",
         "current_sha256": "a8e4deefc5f7a196737b3c2afe1ab4e6fad4d078ca25f11946675f1e979dee0c",
         "unchanged": false
       },
       {
         "type": "EquipResonanceInfo",
         "constructor": "System.Void Common.EquipResonanceInfo::.ctor(Luban.ByteBuf,System.Collections.Generic.Dictionary`2<Common.PropType,System.Int64>[])",
-        "previous_sha256": null,
         "current_sha256": "09e456f19da805f2694894d2b725fa2f5be4c174ac08c326afed31802497b3b1",
         "unchanged": false
       },
       {
         "type": "GameSettings",
         "constructor": "System.Void Common.GameSettings::.ctor(Luban.ByteBuf)",
-        "previous_sha256": "a512472ab759c13c62f52a69c4d7ce6d34ddf11b16827e13400878e881d25f68",
         "current_sha256": "10b7db81b77d0a4a7282f2577a77de5f317e49d1fadd471c524e9edb90f5a87f",
         "unchanged": false
       },
       {
         "type": "ItemInfo",
         "constructor": "System.Void Common.ItemInfo::.ctor(Luban.ByteBuf,System.String[],System.String[],System.Collections.Generic.Dictionary`2<System.Int32,System.Double>[],System.Collections.Generic.Dictionary`2<System.Int32,System.Int64>[])",
-        "previous_sha256": null,
         "current_sha256": "596a01833f2a2c72b39a9343d83410c2a9d57b81091f20ed5c52a03d975b7cb0",
         "unchanged": false
       },
       {
         "type": "MapInfo",
         "constructor": "System.Void Common.MapInfo::.ctor(Luban.ByteBuf,System.String[],System.String[],System.String[])",
-        "previous_sha256": null,
         "current_sha256": "d5b825e972600b9884c04f537090b229fa0a98369427896bb98fcc82153cb249",
         "unchanged": false
       },
       {
         "type": "MapWorldInfo",
         "constructor": "System.Void Common.MapWorldInfo::.ctor(Luban.ByteBuf)",
-        "previous_sha256": "59d2636195df82adb3b324a95994ac7d9462b0d940b64bb266db6fec8b6ebdff",
         "current_sha256": "3171e740154c87014c68d4b7ee3e9cbb0f0a2fbfeeccb49d80d84e51ae3e350a",
         "unchanged": false
       },
       {
         "type": "MapWorldInfo",
         "constructor": "System.Void Common.MapWorldInfo::.ctor(Luban.ByteBuf,System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.Int32>>[],System.Collections.Generic.HashSet`1<System.Int32>[])",
-        "previous_sha256": "f9a114d6881b5f8ca4c7a94c5460f59898c710ac069cb7dc80d7e78efb43c4ce",
         "current_sha256": "e5db79ec6fdf0e73a1f01c5ac9e177289e4a9f73b66ceda99ef72483d688ae22",
         "unchanged": false
       }
@@ -7753,7 +7293,6 @@
     },
     "reused_validation": {
       "path": "unity/Assets/Game/Editor/Map14/EntityAssets/OfficialMap14EntityPrefabPlayAcceptance.cs",
-      "previous_sha256": "80bf42650f34d76169c896c65079502b963222bd25ed2313e1dc0afb4251ef51",
       "sha256": "1a1116ff963e6cb3952fdd4bd4bd538024ad74a1d98d68979d886ac3a8688e72",
       "adaptation": "Reuse formal entry twice with the same isolated save slot. Simulate movement through the process-local runtime API and capture the actual camera/UI in a render texture for batch mode. Entry class 6000 is an official empty birth-point marker; check its exact binding and the active native terrain renderers instead of requiring geometry under the marker. The prior child-count assertion failed identically in the old-resource baseline."
     },

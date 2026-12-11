@@ -10,17 +10,14 @@
     ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
     ".tools/source-packages/current/native-conversion/inputs/Managed/spine-unity.dll": "400bb2920cdbc01a28118a0903aac6d948e2ec753e8f371ca3f203944a8d7570",
     ".tools/source-packages/current/native-conversion/inputs/Managed/UnityEngine.CoreModule.dll": "d9e6ca208895c1e7807809461e5e7a597b9fcf47eddea7d9419b217b367e2fd4",
-    "assets/reference/daily-challenges/activity-page-native-source-manifest.json": "fdde8fc177eba692cb5bebf011e2b5677aacf9de4a1b49bd105f2a8f59b6fe40",
     "unity/Assets/Official/DailyChallenges/UI/Activity/ActorData/e213859aac02cf67.bytes.meta": "b7cfdec435aa43c28bf5aaa6a60bdeae8b0f47f6b20b1a61739f3d6da536456f",
     "unity/Assets/Official/DailyChallenges/UI/Activity/ActorData/e213859aac02cf67.asset": "723eb1533e8b01af04038dca1bb86e7867fd3f04913fc993f2f50bc804df9c52",
     "unity/Assets/Official/DailyChallenges/UI/Activity/ActorData/4c9efe1c068b3d89.bytes.meta": "60ac93af01e8f53caed7ac39caa6511baedb64e5923a91c02806577958d51466",
     "unity/Assets/Official/DailyChallenges/UI/Activity/ActorData/4c9efe1c068b3d89.asset": "5a1f057af8a482a826770c50d726c41aa4da6d58b4b6bc065e74922b59bdb0f8",
-    "assets/reference/daily-challenges/activity-rank-native-source-manifest.json": "92cde0fee39f619cd8a96ac85ab33bd6045dc9d07f757d70e0e2a6a9102adefb",
     "unity/Assets/Official/DailyChallenges/UI/Rank/ActorData/e213859aac02cf67.bytes.meta": "1212f9876087a1909baa87039a41bbd7801bd8986d9e91c6d53d647955864f29",
     "unity/Assets/Official/DailyChallenges/UI/Rank/ActorData/e213859aac02cf67.asset": "841e5e230dd84eca557031496eb8054753dc9151346870095fea2433c94f1022",
     "unity/Assets/Official/DailyChallenges/UI/Rank/ActorData/4c9efe1c068b3d89.bytes.meta": "cab89e79b88c09e2946886a8fbf8e8892d55edb2d6aa133cfe0cc3e18d92b27e",
     "unity/Assets/Official/DailyChallenges/UI/Rank/ActorData/4c9efe1c068b3d89.asset": "c3eff6faecb563a375b928b79390eafec245a9d2b2e44ed584be6369c54ecf3e",
-    "assets/reference/home-fast-hangup-progress-native-source-manifest.json": "8fc2de9853609269668a5bedfa73c001c78c592eb0d8b22082b4056ccb5c58dc",
     "unity/Assets/Official/Home/UI/FastHangUpProgress/ActorData/09819bb8ccc67e9d.bytes.meta": "88c4b4051221dd70f7b88b5acb47b86288ad5239554fe0ece16dde232ca5e702",
     "unity/Assets/Official/Home/UI/FastHangUpProgress/ActorData/09819bb8ccc67e9d.asset": "570e0ca2081a87dfc255a07b9a5e6c72b191164d2e80711336105a3fd3e6d8e2",
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
@@ -41,11 +38,9 @@
   "outputs": [
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Activity/ActorData/e213859aac02cf67.bytes",
-      "previous_sha256": "dede8beacb4aa22e83bedb144a915e1075faeda2f7a09e90ef482eac79fee344",
       "sha256": "d7964a4be6f7b481346e8b370a831ce73f98eb29b228670d1f63b928fb3b7822",
       "meta_sha256": "b7cfdec435aa43c28bf5aaa6a60bdeae8b0f47f6b20b1a61739f3d6da536456f",
       "npc_id": 8402,
-      "consumer_manifest": "884_156692",
       "format_change": true,
       "added_schema": [
         [
@@ -21078,105 +21073,6 @@
               }
             }
           ]
-        }
-      },
-      "historical": {
-        "receipt": "assets/reference/daily-challenges/activity-page-native-source-manifest.json",
-        "installed_output_pointers": [
-          "/installed/unity~1Assets~1Official~1DailyChallenges~1UI~1Activity~1ActorData~1e213859aac02cf67.bytes"
-        ],
-        "actor": {
-          "npcId": 8402,
-          "source": "cab-ab3d3c909fcb15167d8f81dcdf082f92:5517491646269376500",
-          "scale": 0.009999999776482582,
-          "textureLoader": {
-            "path": "Assets/AppearanceAssets/Npc/npc_middle_model/npc_middle_model_TextureLoader_High.asset",
-            "fields": "8402-model/texture-loader.json"
-          },
-          "npcIds": [
-            8402
-          ],
-          "splitSource": "cab-ab3d3c909fcb15167d8f81dcdf082f92:8859905527773330599",
-          "metadata": "8402-model/metadata.json",
-          "skeleton": "8402-model/skeleton.json",
-          "binary": "8402-model/original.skel.bytes",
-          "atlas": "8402-model/original.atlas.txt",
-          "regions": "8402-model/regions.json",
-          "materials": "8402-model/materials.json",
-          "package": "8402-model/native.bytes",
-          "counts": {
-            "bones": 2315,
-            "slots": 137,
-            "skins": 171,
-            "animations": 58,
-            "ik": 8,
-            "transform": 6,
-            "path": 4,
-            "physics": 2012
-          },
-          "animationNames": [
-            "map/run_01",
-            "npc_8402/afraid_01",
-            "npc_8402/alarmed_03",
-            "npc_8402/alarmed_03X",
-            "npc_8402/angry_02",
-            "npc_8402/angry_02X",
-            "npc_8402/appear_01",
-            "npc_8402/appear_02_01",
-            "npc_8402/appear_02_02",
-            "npc_8402/ashamed_01",
-            "npc_8402/assimilate_01",
-            "npc_8402/awake_01",
-            "npc_8402/cheer_01",
-            "npc_8402/confuse_01",
-            "npc_8402/confuse_01X",
-            "npc_8402/coverface_01",
-            "npc_8402/cry_01",
-            "npc_8402/dawned_01",
-            "npc_8402/disappear_01",
-            "npc_8402/expect_01",
-            "npc_8402/expect_01X",
-            "npc_8402/fall_01_1",
-            "npc_8402/fall_01_2",
-            "npc_8402/fall_01_3",
-            "npc_8402/fly_01",
-            "npc_8402/happy_07",
-            "npc_8402/happy_07X",
-            "npc_8402/help_01",
-            "npc_8402/hot_01",
-            "npc_8402/idle_01",
-            "npc_8402/idle_02",
-            "npc_8402/idle_03",
-            "npc_8402/knock_01_1",
-            "npc_8402/knock_01_2",
-            "npc_8402/organize_01",
-            "npc_8402/panting_01",
-            "npc_8402/pose",
-            "npc_8402/praise_01",
-            "npc_8402/riding_02",
-            "npc_8402/run_01",
-            "npc_8402/run_02",
-            "npc_8402/run_03",
-            "npc_8402/sad_03",
-            "npc_8402/sad_03X",
-            "npc_8402/sad_04",
-            "npc_8402/stun_01",
-            "npc_8402/stun_04",
-            "npc_8402/stun_04X",
-            "npc_8402/take_01_1",
-            "npc_8402/take_01_2",
-            "npc_8402/think_01",
-            "npc_8402/think_01X",
-            "npc_8402/transformation_01",
-            "npc_8402/transformation_02",
-            "npc_8402/tremble_01",
-            "npc_8402/vomit_01",
-            "npc_8402/walk_01",
-            "npc_8402/walk_02"
-          ],
-          "payload_sha256": "dede8beacb4aa22e83bedb144a915e1075faeda2f7a09e90ef482eac79fee344",
-          "materials_sha256": "958a179ebd823439754b08b82866b3963deb9150daa0fa9361f2580ce17f706b",
-          "regions_sha256": "ba2ca8ff25476accd7614cc58e1be6491cf17474c162fd464e933faf69813e7a"
         }
       },
       "source_proofs": {
@@ -21188,11 +21084,9 @@
     },
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Activity/ActorData/4c9efe1c068b3d89.bytes",
-      "previous_sha256": "2d5d632566868d0f40e39fffc5c8ef42d90a205d7690f1d1fd9a2c4449602a7e",
       "sha256": "3cbbb56a3ec87eb75939f1ec70421ff62452690583773b5b9d8266fb4261a6ce",
       "meta_sha256": "60ac93af01e8f53caed7ac39caa6511baedb64e5923a91c02806577958d51466",
       "npc_id": 0,
-      "consumer_manifest": "884_156692",
       "format_change": true,
       "added_schema": [
         [
@@ -23120,53 +23014,6 @@
         },
         "split_animations": null
       },
-      "historical": {
-        "receipt": "assets/reference/daily-challenges/activity-page-native-source-manifest.json",
-        "installed_output_pointers": [
-          "/installed/unity~1Assets~1Official~1DailyChallenges~1UI~1Activity~1ActorData~14c9efe1c068b3d89.bytes"
-        ],
-        "actor": {
-          "npcId": 0,
-          "source": "cab-850243e22cfcdec5340d65a065bd3fc2:-840190709671159375",
-          "scale": 0.009999999776482582,
-          "textureLoader": {
-            "path": "Assets/AppearanceAssets/Character/pWeapon/primaryWeapon_TextureLoader_High.asset",
-            "fields": "primaryWeapon_SkeletonData/texture-loader.json"
-          },
-          "npcIds": [
-            0
-          ],
-          "splitSource": null,
-          "metadata": "primaryWeapon_SkeletonData/metadata.json",
-          "skeleton": "primaryWeapon_SkeletonData/skeleton.json",
-          "binary": "primaryWeapon_SkeletonData/original.skel.bytes",
-          "atlas": "primaryWeapon_SkeletonData/original.atlas.txt",
-          "regions": "primaryWeapon_SkeletonData/regions.json",
-          "materials": "primaryWeapon_SkeletonData/materials.json",
-          "package": "primaryWeapon_SkeletonData/native.bytes",
-          "counts": {
-            "bones": 364,
-            "slots": 17,
-            "skins": 399,
-            "animations": 6,
-            "ik": 1,
-            "transform": 1,
-            "path": 0,
-            "physics": 222
-          },
-          "animationNames": [
-            "100/100_loop",
-            "100/loop_L",
-            "100/loop_R",
-            "200/200_loop",
-            "200/loop_L",
-            "200/loop_R"
-          ],
-          "payload_sha256": "2d5d632566868d0f40e39fffc5c8ef42d90a205d7690f1d1fd9a2c4449602a7e",
-          "materials_sha256": "64b3c04621997698cbd61221f98bf31885f598d3294ba55343cee6d53737de6e",
-          "regions_sha256": "e4e6f945ed681179a5f4acb95ab5bbb453ed1896f5687f79489e487bb94d6fd9"
-        }
-      },
       "source_proofs": {
         "wrapper": {
           "path": "unity/Assets/Official/DailyChallenges/UI/Activity/ActorData/4c9efe1c068b3d89.asset",
@@ -23176,11 +23023,9 @@
     },
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Rank/ActorData/e213859aac02cf67.bytes",
-      "previous_sha256": "dede8beacb4aa22e83bedb144a915e1075faeda2f7a09e90ef482eac79fee344",
       "sha256": "d7964a4be6f7b481346e8b370a831ce73f98eb29b228670d1f63b928fb3b7822",
       "meta_sha256": "1212f9876087a1909baa87039a41bbd7801bd8986d9e91c6d53d647955864f29",
       "npc_id": 8402,
-      "consumer_manifest": "884_156692",
       "format_change": true,
       "added_schema": [
         [
@@ -44215,105 +44060,6 @@
           ]
         }
       },
-      "historical": {
-        "receipt": "assets/reference/daily-challenges/activity-rank-native-source-manifest.json",
-        "installed_output_pointers": [
-          "/installed/unity~1Assets~1Official~1DailyChallenges~1UI~1Rank~1ActorData~1e213859aac02cf67.bytes"
-        ],
-        "actor": {
-          "npcId": 8402,
-          "source": "cab-ab3d3c909fcb15167d8f81dcdf082f92:5517491646269376500",
-          "scale": 0.009999999776482582,
-          "textureLoader": {
-            "path": "Assets/AppearanceAssets/Npc/npc_middle_model/npc_middle_model_TextureLoader_High.asset",
-            "fields": "8402-model/texture-loader.json"
-          },
-          "npcIds": [
-            8402
-          ],
-          "splitSource": "cab-ab3d3c909fcb15167d8f81dcdf082f92:8859905527773330599",
-          "metadata": "8402-model/metadata.json",
-          "skeleton": "8402-model/skeleton.json",
-          "binary": "8402-model/original.skel.bytes",
-          "atlas": "8402-model/original.atlas.txt",
-          "regions": "8402-model/regions.json",
-          "materials": "8402-model/materials.json",
-          "package": "8402-model/native.bytes",
-          "counts": {
-            "bones": 2315,
-            "slots": 137,
-            "skins": 171,
-            "animations": 58,
-            "ik": 8,
-            "transform": 6,
-            "path": 4,
-            "physics": 2012
-          },
-          "animationNames": [
-            "map/run_01",
-            "npc_8402/afraid_01",
-            "npc_8402/alarmed_03",
-            "npc_8402/alarmed_03X",
-            "npc_8402/angry_02",
-            "npc_8402/angry_02X",
-            "npc_8402/appear_01",
-            "npc_8402/appear_02_01",
-            "npc_8402/appear_02_02",
-            "npc_8402/ashamed_01",
-            "npc_8402/assimilate_01",
-            "npc_8402/awake_01",
-            "npc_8402/cheer_01",
-            "npc_8402/confuse_01",
-            "npc_8402/confuse_01X",
-            "npc_8402/coverface_01",
-            "npc_8402/cry_01",
-            "npc_8402/dawned_01",
-            "npc_8402/disappear_01",
-            "npc_8402/expect_01",
-            "npc_8402/expect_01X",
-            "npc_8402/fall_01_1",
-            "npc_8402/fall_01_2",
-            "npc_8402/fall_01_3",
-            "npc_8402/fly_01",
-            "npc_8402/happy_07",
-            "npc_8402/happy_07X",
-            "npc_8402/help_01",
-            "npc_8402/hot_01",
-            "npc_8402/idle_01",
-            "npc_8402/idle_02",
-            "npc_8402/idle_03",
-            "npc_8402/knock_01_1",
-            "npc_8402/knock_01_2",
-            "npc_8402/organize_01",
-            "npc_8402/panting_01",
-            "npc_8402/pose",
-            "npc_8402/praise_01",
-            "npc_8402/riding_02",
-            "npc_8402/run_01",
-            "npc_8402/run_02",
-            "npc_8402/run_03",
-            "npc_8402/sad_03",
-            "npc_8402/sad_03X",
-            "npc_8402/sad_04",
-            "npc_8402/stun_01",
-            "npc_8402/stun_04",
-            "npc_8402/stun_04X",
-            "npc_8402/take_01_1",
-            "npc_8402/take_01_2",
-            "npc_8402/think_01",
-            "npc_8402/think_01X",
-            "npc_8402/transformation_01",
-            "npc_8402/transformation_02",
-            "npc_8402/tremble_01",
-            "npc_8402/vomit_01",
-            "npc_8402/walk_01",
-            "npc_8402/walk_02"
-          ],
-          "payload_sha256": "dede8beacb4aa22e83bedb144a915e1075faeda2f7a09e90ef482eac79fee344",
-          "materials_sha256": "958a179ebd823439754b08b82866b3963deb9150daa0fa9361f2580ce17f706b",
-          "regions_sha256": "ba2ca8ff25476accd7614cc58e1be6491cf17474c162fd464e933faf69813e7a"
-        }
-      },
       "source_proofs": {
         "wrapper": {
           "path": "unity/Assets/Official/DailyChallenges/UI/Rank/ActorData/e213859aac02cf67.asset",
@@ -44323,11 +44069,9 @@
     },
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Rank/ActorData/4c9efe1c068b3d89.bytes",
-      "previous_sha256": "2d5d632566868d0f40e39fffc5c8ef42d90a205d7690f1d1fd9a2c4449602a7e",
       "sha256": "3cbbb56a3ec87eb75939f1ec70421ff62452690583773b5b9d8266fb4261a6ce",
       "meta_sha256": "cab89e79b88c09e2946886a8fbf8e8892d55edb2d6aa133cfe0cc3e18d92b27e",
       "npc_id": 0,
-      "consumer_manifest": "884_156692",
       "format_change": true,
       "added_schema": [
         [
@@ -46255,53 +45999,6 @@
         },
         "split_animations": null
       },
-      "historical": {
-        "receipt": "assets/reference/daily-challenges/activity-rank-native-source-manifest.json",
-        "installed_output_pointers": [
-          "/installed/unity~1Assets~1Official~1DailyChallenges~1UI~1Rank~1ActorData~14c9efe1c068b3d89.bytes"
-        ],
-        "actor": {
-          "npcId": 0,
-          "source": "cab-850243e22cfcdec5340d65a065bd3fc2:-840190709671159375",
-          "scale": 0.009999999776482582,
-          "textureLoader": {
-            "path": "Assets/AppearanceAssets/Character/pWeapon/primaryWeapon_TextureLoader_High.asset",
-            "fields": "primaryWeapon_SkeletonData/texture-loader.json"
-          },
-          "npcIds": [
-            0
-          ],
-          "splitSource": null,
-          "metadata": "primaryWeapon_SkeletonData/metadata.json",
-          "skeleton": "primaryWeapon_SkeletonData/skeleton.json",
-          "binary": "primaryWeapon_SkeletonData/original.skel.bytes",
-          "atlas": "primaryWeapon_SkeletonData/original.atlas.txt",
-          "regions": "primaryWeapon_SkeletonData/regions.json",
-          "materials": "primaryWeapon_SkeletonData/materials.json",
-          "package": "primaryWeapon_SkeletonData/native.bytes",
-          "counts": {
-            "bones": 364,
-            "slots": 17,
-            "skins": 399,
-            "animations": 6,
-            "ik": 1,
-            "transform": 1,
-            "path": 0,
-            "physics": 222
-          },
-          "animationNames": [
-            "100/100_loop",
-            "100/loop_L",
-            "100/loop_R",
-            "200/200_loop",
-            "200/loop_L",
-            "200/loop_R"
-          ],
-          "payload_sha256": "2d5d632566868d0f40e39fffc5c8ef42d90a205d7690f1d1fd9a2c4449602a7e",
-          "materials_sha256": "64b3c04621997698cbd61221f98bf31885f598d3294ba55343cee6d53737de6e",
-          "regions_sha256": "e4e6f945ed681179a5f4acb95ab5bbb453ed1896f5687f79489e487bb94d6fd9"
-        }
-      },
       "source_proofs": {
         "wrapper": {
           "path": "unity/Assets/Official/DailyChallenges/UI/Rank/ActorData/4c9efe1c068b3d89.asset",
@@ -46311,11 +46008,9 @@
     },
     {
       "path": "unity/Assets/Official/Home/UI/FastHangUpProgress/ActorData/09819bb8ccc67e9d.bytes",
-      "previous_sha256": "32278ff262344d213ae51a2b5fa68ccfda3ebcaba340d82ab984a210b544a756",
       "sha256": "32278ff262344d213ae51a2b5fa68ccfda3ebcaba340d82ab984a210b544a756",
       "meta_sha256": "88c4b4051221dd70f7b88b5acb47b86288ad5239554fe0ece16dde232ca5e702",
       "npc_id": 0,
-      "consumer_manifest": "884_156692",
       "format_change": false,
       "added_schema": [],
       "removed_schema": [],
@@ -46403,35 +46098,6 @@
           "payload_sha256": "a4e192a9b255096df6d72d79a803dec6ca3dead6c68e7725ab380aa3355824e8"
         },
         "split_animations": null
-      },
-      "historical": {
-        "receipt": "assets/reference/home-fast-hangup-progress-native-source-manifest.json",
-        "installed_output_pointers": [
-          "/installed_output_sha256/unity~1Assets~1Official~1Home~1UI~1FastHangUpProgress~1ActorData~109819bb8ccc67e9d.bytes",
-          "/reused/16"
-        ],
-        "actor": {
-          "npcId": 0,
-          "source": "cab-13b88e39d7f75454aba1e674d23487b1:-5212743936781586390",
-          "scale": 0.009999999776482582,
-          "splitSource": null,
-          "metadata": "bubble_09/metadata.json",
-          "skeleton": "bubble_09/skeleton.json",
-          "binary": "bubble_09/original.skel.bytes",
-          "atlas": "bubble_09/original.atlas.txt",
-          "regions": "bubble_09/regions.json",
-          "materials": "bubble_09/materials.json",
-          "package": "bubble_09/native.bytes",
-          "animationNames": [
-            "loop"
-          ],
-          "counts": {
-            "bones": 5,
-            "slots": 3,
-            "skins": 1,
-            "animations": 1
-          }
-        }
       },
       "source_proofs": {
         "wrapper": {
@@ -48619,8 +48285,6 @@
     },
     "inputs": {
       "unity/Assets/Game/Resources/Partners/PartnerNativeDetailActorAssets.asset": "074da887f529f3b39df35b48594e17098a71ab50f22d289e2b95d3bf7b9b67b2",
-      "unity/Assets/Official/DailyChallenges/UI/Rank/Resources/DailyChallenges/Rank/Parts/pWeapon_200_G_007_UI_Integrated.prefab": "c5cdb0dc3e03d1e339ca8e1c07e1089e64c11c8274f17e1f4b0858cf50248c6d",
-      "unity/Assets/Official/DailyChallenges/UI/Rank/Resources/DailyChallenges/Rank/Parts/pWeapon_200_G_007_UI_Integrated.prefab.meta": "80b662251ad257041a64706ba9e002908b2bbbc89ce12158236923e766ac2f11",
       "unity/Assets/Official/DailyChallenges/UI/Rank/Packages/com.esotericsoftware.spine.spine-unity/Runtime/spine-unity/Materials/SkeletonGraphic-PMATexture/SkeletonGraphicMultiply_0.mat": "3d535b3158223a0baa370ea147356081faf12bf7d4a80a102a240ab0e3cf8282",
       "unity/Assets/Official/DailyChallenges/UI/Rank/Packages/com.esotericsoftware.spine.spine-unity/Runtime/spine-unity/Materials/SkeletonGraphic-PMATexture/SkeletonGraphicMultiply_0.mat.meta": "30d17f86a8cc007a64f78f6cc5dd894f8e239326839c8bfdc24cdcb8e85224db",
       "unity/Assets/Official/DailyChallenges/UI/Rank/Converted/8644487d86454cb0.shader": "145a08f7af6644906821767eb5b1fcaaedb01afb9a4bbdd88b5fbd475b2635b9",
@@ -49450,8 +49114,6 @@
       "unity/Assets/Official/DailyChallenges/UI/Rank/Converted/1af1c40921f21e99.asset.meta": "f9257cb5dbfdd37519a9eedef026f65353bf15a50d2352708131a9c5ead44ebd",
       "unity/Assets/Official/DailyChallenges/UI/Rank/Converted/109b99b6d83bcb1c.asset": "5151b20b8363a717b16fdef02decd5e4b4b32a9078a1da559359c2c127f20b1a",
       "unity/Assets/Official/DailyChallenges/UI/Rank/Converted/109b99b6d83bcb1c.asset.meta": "840b1581ae53cd796204a5a47d7975066f230b8dccbcbe653fba694290ec4790",
-      "unity/Assets/Official/DailyChallenges/UI/Rank/Resources/DailyChallenges/Rank/Parts/pWeapon_100_G_007_UI_Integrated.prefab": "92aca0f6e36dce5f455e6459b8b72f4afb65a8c1d411e1a056e92b21269973e5",
-      "unity/Assets/Official/DailyChallenges/UI/Rank/Resources/DailyChallenges/Rank/Parts/pWeapon_100_G_007_UI_Integrated.prefab.meta": "633a7d2bcbc6522613d784dc84ae2383306ba89925276358deb51b55755483fd",
       "unity/Assets/Game/Runtime/Official/ActivityRankUI/UIParticleFlipFix.cs": "bae388172248be2d6c5423dfcd314da317ca250f26c47a3fc0f996ba171fc49b",
       "unity/Assets/Game/Runtime/Official/ActivityRankUI/UIParticleFlipFix.cs.meta": "f1f35d96beb7f418115b48c38dc4c4c5117e7d0fa0c0e0049d978269f732a4e1",
       "output/validation/current-award-format-a22602f90d204dfa9dec81588c793855/award-unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Button.cs.meta": "4430ccd81a742991bc19d4d0d230d7cc8e3c928673e3d98ba1d944f27a673415",
@@ -49461,8 +49123,6 @@
       "output/validation/current-award-format-a22602f90d204dfa9dec81588c793855/award-unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Image.cs.meta": "5d5268c445723f854020175a8fdfe91d4ca7fbc62f360438d4224a3ecca32066",
       "output/validation/current-award-format-a22602f90d204dfa9dec81588c793855/award-unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Layout/HorizontalLayoutGroup.cs.meta": "6056786a4f956f0ecf2c9a50b877b43200f97b28e1f2d97aceef2e38c453a3a9",
       "output/validation/current-award-format-a22602f90d204dfa9dec81588c793855/award-unity/Library/PackageCache/com.unity.textmeshpro@3.0.6/Scripts/Runtime/TextMeshProUGUI.cs.meta": "dabd328cbb3096519a4356686931a62663f4c934771d9525260ca4d6972620fd",
-      "unity/Assets/Official/DailyChallenges/UI/Rank/NativePrefabs/74226f9ab68c9e9c.prefab": "b67d0d3d25187c4e6df21cf341b6ddb159b4dcfac6a443a87bb8071496422c0f",
-      "unity/Assets/Official/DailyChallenges/UI/Rank/NativePrefabs/74226f9ab68c9e9c.prefab.meta": "e6732fcd14e814c028e370f6cc29864566587e32dbdfbf5951358f997d17e927",
       "unity/Assets/Game/Runtime/Official/PartnersUI/Detail/UIBloomLiteSpineElement.cs": "7c084939482671f9a5b1d82733bbad127f1a8fa61e7a1ffe2e173b7be1adc5a7",
       "unity/Assets/Game/Runtime/Official/PartnersUI/Detail/UIBloomLiteSpineElement.cs.meta": "ba89971e2ceeacb7612455e5b2f00dddc6e3c141def42c98c53100a8af6a72d0",
       "unity/Assets/Official/DailyChallenges/UI/Rank/Image/UI/TeamChallenge/TeamChallenge_Atlas/ImgRanking_ThirdPlace.asset": "9db4ae8e79d18457c2dbb8e673939dee54d27c40ab6d908aab76e60dae0ef95c",
@@ -50725,8 +50385,6 @@
       "unity/Assets/Official/DailyChallenges/UI/Rank/Resources/DailyChallenges/Rank/Parts/Textures/45986691b2700ff4fb9ef6bd235b5386.asset.meta": "3553e2bb3cfae315d812bcb4bb8240fb354a46b05d3419a537f105f28db41f9b",
       "unity/Assets/Official/DailyChallenges/UI/Rank/Resources/DailyChallenges/Rank/Parts/Textures/5f4c92f09b36fd2418d950ed3eb3503f.asset": "0f3e7281ed8561362466121f1907cb4373e984c659286c5e8117ecb71e9ba944",
       "unity/Assets/Official/DailyChallenges/UI/Rank/Resources/DailyChallenges/Rank/Parts/Textures/5f4c92f09b36fd2418d950ed3eb3503f.asset.meta": "032c4e02b8ad194d93c532c691aff8b35434c90c3a37b28e0e66d45aeb266f7f",
-      "unity/Assets/Official/DailyChallenges/UI/Rank/Resources/DailyChallenges/Rank/PartAssets.asset": "d28604d7ea624fae98df4ecd463cf92ddcf02c8275ac3f5c48fa6a7f5e5e61c8",
-      "unity/Assets/Official/DailyChallenges/UI/Rank/Resources/DailyChallenges/Rank/PartAssets.asset.meta": "ea65bd7ee4b25eb6c7c183c34f9db3522759b1e02eb8353fc37f1b3f97070ac7",
       "unity/Assets/Official/DailyChallenges/UI/Rank/ActorData/aa12e5a7679c3fdc.asset": "8182de48385945f393bce7a06ac69f8e216cd9bc7fd5e632e39aa8de46b308bf",
       "unity/Assets/Official/DailyChallenges/UI/Rank/ActorData/aa12e5a7679c3fdc.asset.meta": "0d9487291c6577b9480a3e1007f96af6559c6004521b4ec655531218d46568d3",
       "unity/Assets/Official/DailyChallenges/UI/Rank/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_npc_10904.mat": "0a3d6632544c3ccda466bc6882c024974813beb881a617279ab5a5ac60aad412",
@@ -51883,8 +51541,6 @@
       "unity/Assets/Official/DailyChallenges/UI/Rank/ScriptableConfig/Modules/Appearance/AppearanceConfig.asset.meta": "f6b41f59b3e3b21c451c978c2059c3c6310f88d30fcd3ac7b9a6c53697428124",
       "unity/Assets/Game/Runtime/Official/ProfessionUI/AppearanceConfig.cs": "d6bfb98da5178171502e811fd7daa84bf1d874617281689bc36c3f8017ca33af",
       "unity/Assets/Game/Runtime/Official/ProfessionUI/AppearanceConfig.cs.meta": "d1f04b22b9f7ae97e10a347fb14e57b12972d6ef99d3b551a00ff1dc2a17b213",
-      "unity/Assets/Official/DailyChallenges/UI/Activity/Resources/DailyChallenges/Activity/Parts/pWeapon_200_G_007_UI_Integrated.prefab": "3f64e1d098792931e25b3b4269aed32377df5fa000af82762b04239af5a203dd",
-      "unity/Assets/Official/DailyChallenges/UI/Activity/Resources/DailyChallenges/Activity/Parts/pWeapon_200_G_007_UI_Integrated.prefab.meta": "9a505372db43a34b2f1921cc0a7d3355d197ed54028cb07a7751dd3e72065a9b",
       "unity/Assets/Official/DailyChallenges/UI/Activity/Materials/Spine/SkeletonGraphicHeightClip.mat": "21585ebd163446bbd57d6425335ea6f206147eba03e12ca58432f906e7191425",
       "unity/Assets/Official/DailyChallenges/UI/Activity/Materials/Spine/SkeletonGraphicHeightClip.mat.meta": "d3bc20bf76419638922c3ea0e0c6865bbaedc21656a4982d45cd9308702b24fe",
       "unity/Assets/Official/DailyChallenges/UI/Activity/Converted/4e00a32c496e3e94.shader": "c76b7919960ced11d1fc85dad263fb450fb142ef1286936e10a3496e63abbd35",
@@ -52700,10 +52356,6 @@
       "unity/Assets/Official/DailyChallenges/UI/Activity/Packages/com.esotericsoftware.spine.spine-unity/Runtime/spine-unity/Materials/SkeletonGraphic-PMATexture/SkeletonGraphicScreen_0.mat.meta": "46a80b3ea65a5d45606f4375046a11bc48dbb9098d9d7ffb7016f4511ba1713d",
       "unity/Assets/Official/DailyChallenges/UI/Activity/Converted/53081b3d6cba92b2.shader": "c8415b0873030d5313b85d066641238e45b2c1fddb41e17b93b70bfaa8c1c051",
       "unity/Assets/Official/DailyChallenges/UI/Activity/Converted/53081b3d6cba92b2.shader.meta": "64f85ea7b1cdc30a9bee59f3ccfbdff72affa0368441d9a442b36b9cfaf91b14",
-      "unity/Assets/Official/DailyChallenges/UI/Activity/Resources/DailyChallenges/Activity/Parts/pWeapon_100_G_007_UI_Integrated.prefab": "8aea6c777ad86f92737b8ac94e1996e7c65dbf6bf8aeccf9655c1a1ec57ced69",
-      "unity/Assets/Official/DailyChallenges/UI/Activity/Resources/DailyChallenges/Activity/Parts/pWeapon_100_G_007_UI_Integrated.prefab.meta": "f964755afccae5e3fa659e7d6e9709486099bf276b4851d8054c502ce32ab42d",
-      "unity/Assets/Official/DailyChallenges/UI/Activity/NativePrefabs/74226f9ab68c9e9c.prefab": "72cb026185680ba0d17bb39af1530ffd948e8fdd083773d7a4b8718d80e1f128",
-      "unity/Assets/Official/DailyChallenges/UI/Activity/NativePrefabs/74226f9ab68c9e9c.prefab.meta": "01e7287647848a9beefb627dabe5882137ac6bd42552f978009875f539be3761",
       "unity/Assets/Official/DailyChallenges/UI/Activity/Image/UI/Common/Common_Atlas/ImgLeader.asset": "cf8885be4d6243ae6c4d4d1e1e36821d88dc93c0fa4ba7d6100a24445d6ff362",
       "unity/Assets/Official/DailyChallenges/UI/Activity/Image/UI/Common/Common_Atlas/ImgLeader.asset.meta": "93006e32effbbd134b1d7aa05a591499d67c45c8326295ef3d7f96b5d298e1c2",
       "unity/Assets/Official/DailyChallenges/UI/Activity/Image/UI/TeamChallenge/TeamChallenge_Atlas/ImgBg_Ranking.asset": "fc286b0775747d748a0aa32d1a4f65c452e85a9be0ffdc8b9f37b0c5aaf40be6",
@@ -53909,8 +53561,6 @@
       "unity/Assets/Official/DailyChallenges/UI/Activity/Resources/DailyChallenges/Activity/Parts/Textures/45986691b2700ff4fb9ef6bd235b5386.asset.meta": "223443aa21e97f6833680e40c1d9c9559c1c51824c36b1f315a87b927243ef54",
       "unity/Assets/Official/DailyChallenges/UI/Activity/Resources/DailyChallenges/Activity/Parts/Textures/5f4c92f09b36fd2418d950ed3eb3503f.asset": "0f3e7281ed8561362466121f1907cb4373e984c659286c5e8117ecb71e9ba944",
       "unity/Assets/Official/DailyChallenges/UI/Activity/Resources/DailyChallenges/Activity/Parts/Textures/5f4c92f09b36fd2418d950ed3eb3503f.asset.meta": "c25769080b5feb50d16b05948731b1e53301855922e794d3c5eed2cdfd9ecd61",
-      "unity/Assets/Official/DailyChallenges/UI/Activity/Resources/DailyChallenges/Activity/PartAssets.asset": "abcb3cc0e6273581f0544d4a463028c3d5ecbdbb2f12747816d579701b135057",
-      "unity/Assets/Official/DailyChallenges/UI/Activity/Resources/DailyChallenges/Activity/PartAssets.asset.meta": "7ff8556717428d5c3f99257a772ce9bec2e7189358cf582ce926ed782f672c36",
       "unity/Assets/Official/DailyChallenges/UI/Activity/ActorData/796482ee8e4ba864.asset": "f888f8de9fc2c8aab76de85892da6754126674fe2f20f777c0c3fba847ba0e27",
       "unity/Assets/Official/DailyChallenges/UI/Activity/ActorData/796482ee8e4ba864.asset.meta": "5e6c021cb4c862001e80a11d9f08495458d1e48ed225277319467f31b50719ea",
       "unity/Assets/Official/DailyChallenges/UI/Activity/AppearanceAssets/Character/pWeapon/Materials/primaryWeapon_pWeapon_100_144.mat": "77f1207a6e66e8bdae8b53e7e841ad7c6ef3cb75045ffcfec7d376f72d087655",

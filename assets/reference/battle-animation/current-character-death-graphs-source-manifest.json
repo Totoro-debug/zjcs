@@ -1,51 +1,5 @@
 {
   "manifest": "911_156995",
-  "originals": [
-    {
-      "id": "normal",
-      "shared_dependency_bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
-      "native_export_meta": {
-        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/Playables/playable_die.prefab.meta",
-        "sha256": "f4c8b3f19136a45fffd7bd79039a4a5109fa36855498e4888e758775010c9db4"
-      },
-      "original_game_object_name": "playable_die",
-      "original_game_object_sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f",
-      "source": {
-        "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
-        "bundle_hash": "7554204e943bab5915c5e242d2408aef",
-        "path_id": "-8436422432579699079",
-        "origin": "apk_zip",
-        "manifest": "911_156995",
-        "apk_manifest": "895_156822",
-        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
-        "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
-        "raw_size": 1034,
-        "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
-      }
-    },
-    {
-      "id": "on_start",
-      "shared_dependency_bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
-      "native_export_meta": {
-        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/Playables/playable_die_onStart.prefab.meta",
-        "sha256": "ea0d818182cb28b6f35e617ec526c0f6f3b1ef0f68a86fc68279fbd1bfabaa8a"
-      },
-      "original_game_object_name": "playable_die_onStart",
-      "original_game_object_sha256": "cef7bd477e03858e4451d162701f38b2d9dd49f790e2c0b5c475c942b32f47dd",
-      "source": {
-        "bundle": "defaultpackage_share_b71c75e60bb705ce4ca629094fbd672b.bundle",
-        "bundle_hash": "c2b6c908b79bece79fd7b290a7e43a99",
-        "path_id": "-7700451267270321013",
-        "origin": "apk_zip",
-        "manifest": "911_156995",
-        "apk_manifest": "895_156822",
-        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
-        "apk_entry": "assets/yoo/DefaultPackage/c2b6c908b79bece79fd7b290a7e43a99.bundle",
-        "raw_size": 1041,
-        "raw_sha256": "ad1b2d58ecdacd1ce342f7c359f1e25e1b7b90e46464cd936d660f6861461ebe"
-      }
-    }
-  ],
   "native_input_union": {
     "input_manifest": {
       "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
@@ -98,84 +52,72 @@
   "outputs": [
     {
       "path": "unity/Assets/Game/Resources/Combat/character-death-graphs.json",
-      "previous_sha256": "8de7eb577249763d999028e26af2ee76d96210324d26b9fbd390623cd1f39ccc",
       "sha256": "c79de6e6e8d67e5bebc30132be554351fa6b256576f2f228942b62af880783c2",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Game/Resources/Combat/character-death-graphs.json.meta",
-      "previous_sha256": "c417ca4691d3ecf99538b872828e3ddef210bcd102599c6ca8c5e1b324760bc8",
       "sha256": "c417ca4691d3ecf99538b872828e3ddef210bcd102599c6ca8c5e1b324760bc8",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/CharacterDeath.meta",
-      "previous_sha256": "2af99108370dab4aa355ebf5d9294f1e2f00ebf26095bc730e10099f0d73f33c",
       "sha256": "2af99108370dab4aa355ebf5d9294f1e2f00ebf26095bc730e10099f0d73f33c",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/CharacterDeath/Resources.meta",
-      "previous_sha256": "12ddb81e3e11ac90e3d5ea8c33a5be05b4e88846e2711cc7cef1e5da4d1d8b89",
       "sha256": "12ddb81e3e11ac90e3d5ea8c33a5be05b4e88846e2711cc7cef1e5da4d1d8b89",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/CharacterDeath/Resources/Combat.meta",
-      "previous_sha256": "a0f1f461a121bcab4671e11bd1f8ee4bb3134d47afa5c797ddc78ee7ab9ed62d",
       "sha256": "a0f1f461a121bcab4671e11bd1f8ee4bb3134d47afa5c797ddc78ee7ab9ed62d",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/CharacterDeath/Resources/Combat/CharacterDeath.meta",
-      "previous_sha256": "89cfc500db82b2923c2e1d480b39cc729b2c88c71ff671ea5d3b563a37980c27",
       "sha256": "89cfc500db82b2923c2e1d480b39cc729b2c88c71ff671ea5d3b563a37980c27",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/CharacterDeath/Resources/Combat/CharacterDeath/Prefabs.meta",
-      "previous_sha256": "f9a8d7f962ec7ad2a8f83d324d12b20034bd381e8ae84e7a8be9d0ec4c3653f7",
       "sha256": "f9a8d7f962ec7ad2a8f83d324d12b20034bd381e8ae84e7a8be9d0ec4c3653f7",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/CharacterDeath/Resources/Combat/CharacterDeath/Prefabs/Playables.meta",
-      "previous_sha256": "c2dfadf5bcc43d0b7dbaa73b606025f95576262e5fe34b4612d6e2ae6a8a9fa6",
       "sha256": "c2dfadf5bcc43d0b7dbaa73b606025f95576262e5fe34b4612d6e2ae6a8a9fa6",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/CharacterDeath/Resources/Combat/CharacterDeath/Prefabs/Playables/playable_die.prefab",
-      "previous_sha256": "b4235036e0b62e6cac3c41cdd7ac26b29a4b5981c4e5095154c483b94d00435d",
       "sha256": "b4235036e0b62e6cac3c41cdd7ac26b29a4b5981c4e5095154c483b94d00435d",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/CharacterDeath/Resources/Combat/CharacterDeath/Prefabs/Playables/playable_die.prefab.meta",
-      "previous_sha256": "cc39f6fa32951a748cb85ee4b7801afee12fbce183d00ae4a4d0b3cf03adc9b7",
       "sha256": "cc39f6fa32951a748cb85ee4b7801afee12fbce183d00ae4a4d0b3cf03adc9b7",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/CharacterDeath/Resources/Combat/CharacterDeath/Prefabs/Playables/playable_die_onStart.prefab",
-      "previous_sha256": "f5df68d8e8b088821f388be58739fcb94320c6726d0bf26a1497c1ece2668c86",
       "sha256": "f5df68d8e8b088821f388be58739fcb94320c6726d0bf26a1497c1ece2668c86",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/CharacterDeath/Resources/Combat/CharacterDeath/Prefabs/Playables/playable_die_onStart.prefab.meta",
-      "previous_sha256": "cb7bdad4aaaa44a753424dd5229e5e7c4bddb0f253c8df604a8044753d5b3457",
       "sha256": "cb7bdad4aaaa44a753424dd5229e5e7c4bddb0f253c8df604a8044753d5b3457",
       "format_changed": false,
       "required_dependency": false

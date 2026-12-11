@@ -6460,7 +6460,6 @@
     "path": "unity/Assets/Official/Home/Source/furniture-unlock-stories.json",
     "sha256": "43a553f81b36a8e0acfa5e29c3e5eb33bb53c29780ff5ded131be1c3ae8398ff",
     "bytes": 53538,
-    "previous_sha256": "c85c092c173ff4a12d6be8324b036ec3c5b882e4a7708b5ab97cac5ee47418ca",
     "meta_sha256": "5707847f96bf950083d569b0b692cbb220c742e19bf416cf4f8bb4839f8ae436"
   },
   "counts": {
@@ -6472,16 +6471,11 @@
     "localization": 18
   },
   "scope": "Current source for the two existing furniture stories; native UI and audio maintain separate receipts.",
-  "historical_receipt": {
-    "path": "assets/reference/home-furniture-unlock-story-source-manifest.json",
-    "sha256": "b10ff3151988c6510f904ac8f4fe3b23dc18e943bffecdb83616ef03a4c590f1"
-  },
   "validation": {
     "scope": "Existing graphs, dialogue, options and voice bindings; isolated Unity native UI and graph execution",
     "graph": "Existing dialogue, voice-key closure and both graph branches passed",
     "input": "Current story source, dialogue fixture, existing voice events and option bindings match",
     "visual": "Native character portrait, Chinese dialogue and both choice buttons are visible in the original UI.",
-    "audio_receipt": "assets/reference/current-furniture-story-audio-source-manifest.json",
     "tools": {
       "scripts/install_current_home_furniture_stories.py": "3ab95253dc6546aa26c8c098dd6d34ebef59033b909ae18ec78e78b2e8668a50",
       "scripts/test_current_home_furniture_stories.py": "0ef3c25c1df266002395956e380891ad5510ac0cfb8f37530d500055572ea790",

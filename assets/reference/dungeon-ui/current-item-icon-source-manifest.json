@@ -89,7 +89,6 @@
   "outputs": [
     {
       "path": "unity/Assets/Game/Resources/Dungeons/UI/ItemIcon.prefab",
-      "previous": null,
       "staged": {
         "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-item-icon/staged/unity/Assets/Game/Resources/Dungeons/UI/ItemIcon.prefab",
         "sha256": "6c01d0deec6ed2c7cc5a3992f6ea5407f759d7df95d0faf704db5a94a75db72f"
@@ -97,7 +96,6 @@
     },
     {
       "path": "unity/Assets/Game/Resources/Dungeons/UI/ItemIcon.prefab.meta",
-      "previous": null,
       "staged": {
         "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-item-icon/staged/unity/Assets/Game/Resources/Dungeons/UI/ItemIcon.prefab.meta",
         "sha256": "b9a03a9fe51770319cbe3b55b094e28935ba270e6d4841ed15b33e47726c8a6a"
@@ -105,7 +103,6 @@
     },
     {
       "path": "unity/Assets/Official/Dungeons/ItemIcon/Wwise/ScriptableObjects/Event/ED37F1E2-92F1-446F-B68B-92DB8BAEF7A3_0.asset",
-      "previous": null,
       "staged": {
         "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-item-icon/staged/unity/Assets/Official/Dungeons/ItemIcon/Wwise/ScriptableObjects/Event/ED37F1E2-92F1-446F-B68B-92DB8BAEF7A3_0.asset",
         "sha256": "52f1346fdc7b2b6ae827ab92c224ae99d27c68bf43326505b4e0d5ac531f5c0d"
@@ -113,7 +110,6 @@
     },
     {
       "path": "unity/Assets/Official/Dungeons/ItemIcon/Wwise/ScriptableObjects/Event/ED37F1E2-92F1-446F-B68B-92DB8BAEF7A3_0.asset.meta",
-      "previous": null,
       "staged": {
         "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-item-icon/staged/unity/Assets/Official/Dungeons/ItemIcon/Wwise/ScriptableObjects/Event/ED37F1E2-92F1-446F-B68B-92DB8BAEF7A3_0.asset.meta",
         "sha256": "3578c88096b804b6874956e1aa67fb37bd45068181ee82e2532eac75525dc611"
@@ -2770,10 +2766,6 @@
       "sha256": "b9a03a9fe51770319cbe3b55b094e28935ba270e6d4841ed15b33e47726c8a6a"
     },
     {
-      "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
-      "sha256": "05270425ad8e74fd391f585ed4fb4b77868720fd8fd248722bea73d9f080642f"
-    },
-    {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultItemIconAdapter.cs",
       "sha256": "29fa2c46f5e236d6efe43afb3c7cba12f21b0ff5a92c311b90dafcb3b8921d98"
     },
@@ -2891,18 +2883,7 @@
           "sha256": "cc641382629f736de753613aafe309f4b2f150b70a1acfc8df3456fd3e2ad08e"
         }
       }
-    ],
-    "output": {
-      "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
-      "previous": {
-        "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
-        "sha256": "0104f5e57079862ea8112c044d0eb314bf9df583c1bccad351d89131dc275b85"
-      },
-      "staged": {
-        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-item-icon/bindings.json",
-        "sha256": "1ec919a08fc6249eb711c879ced39628ee3dbf28dfa21334d933cf93e30f4a52"
-      }
-    }
+    ]
   },
   "recovered_result_roots": {
     "source": {
@@ -3040,13 +3021,5 @@
       }
     ]
   },
-  "shared_runtime_consumers": {
-    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPanelAdapter.cs": "assets/reference/dungeon-ui/current-result-window-source-manifest.json",
-    "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.NpcAdventureBattle.cs": "assets/reference/dungeon-ui/current-node-reward-source-manifest.json",
-    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPlayerRowAdapter.cs": "assets/reference/dungeon-ui/current-result-window-source-manifest.json",
-    "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.Dungeons.cs": "assets/reference/dungeon-ui/current-probability-source-manifest.json",
-    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultItemIconAdapter.cs": "assets/reference/dungeon-ui/current-reward-catalog-source-manifest.json",
-    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultItemIconAdapter.Visuals.cs": "assets/reference/dungeon-ui/current-reward-catalog-source-manifest.json",
-    "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json": "assets/reference/dungeon-ui/current-probability-source-manifest.json"
-  }
+  "shared_runtime_consumers": {}
 }

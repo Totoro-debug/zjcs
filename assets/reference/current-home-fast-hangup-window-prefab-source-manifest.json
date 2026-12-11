@@ -2,7 +2,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/home-fast-hangup-native-source-manifest.json": "f692921f85908531ded8d2479f4a9f513931fd93e56e4044b0d812377a7eab6d",
     "unity/Assets/Official/Home/UI/FastHangUp/FurnitureFastHangUpDialog.prefab": "0560bf9f43fc39c82af4a90d72f1a6f7c0bf796964f7e1369f10d892db06b474",
     "unity/Assets/Official/Home/UI/FastHangUp/FurnitureFastHangUpDialog.prefab.meta": "6c7ecd89e91afc82c288ff56928dae4c605368e88b2297292db7b10c1325d9fc",
     ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
@@ -25,18 +24,6 @@
     "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
     "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
     "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4"
-  },
-  "historical_source": {
-    "bundle": "defaultpackage_assets_prefabs_ui_furniture.bundle",
-    "bundle_hash": "67cdb3dd55bf0d922dc6f4eefe6642d2",
-    "path_id": "305833409696956895",
-    "origin": "apk_zip",
-    "manifest": "884_156692",
-    "apk_manifest": "881_156673",
-    "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-    "apk_entry": "assets/yoo/DefaultPackage/67cdb3dd55bf0d922dc6f4eefe6642d2.bundle",
-    "raw_size": 341110,
-    "raw_sha256": "c26ea173550f195ae1edf1c3291fc3c47ae8d3773d7f3f6a56cc87ec37072acc"
   },
   "current_source": {
     "bundle": "defaultpackage_assets_prefabs_ui_furniture.bundle",
@@ -2152,40 +2139,6 @@
       "sha256": "2f119cae03241aa65ac3d80dc789682c95f1a21bf2f9d8a56baec96773cb01a4"
     }
   },
-  "historical_external": [
-    "archive:/CAB-2538855a8b209d16a9e30f95648a0b6a/CAB-2538855a8b209d16a9e30f95648a0b6a",
-    "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
-    "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-    "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-    "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
-    "archive:/CAB-e7f9beabec2f42c12744d3d750a28005/CAB-e7f9beabec2f42c12744d3d750a28005",
-    "archive:/CAB-f1e6985da900706f2fd708db42f2af2a/CAB-f1e6985da900706f2fd708db42f2af2a",
-    "archive:/CAB-ca3b0062853f1d85f69b9fc476db4e84/CAB-ca3b0062853f1d85f69b9fc476db4e84",
-    "archive:/CAB-9806202f310a581dd3f224b597febb4d/CAB-9806202f310a581dd3f224b597febb4d",
-    "archive:/CAB-3b19d27510ac9719827f2c51d7396efa/CAB-3b19d27510ac9719827f2c51d7396efa",
-    "archive:/CAB-acb89e46c0e3f584025132259703b7fd/CAB-acb89e46c0e3f584025132259703b7fd",
-    "archive:/CAB-c3302b62e74a830ef3dd1c4fceb8cf9b/CAB-c3302b62e74a830ef3dd1c4fceb8cf9b",
-    "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
-    "archive:/CAB-e68cb7ebdee8f28d1b622e6c24a687db/CAB-e68cb7ebdee8f28d1b622e6c24a687db",
-    "archive:/CAB-c037f5cb39504272a2fa71070ca18542/CAB-c037f5cb39504272a2fa71070ca18542",
-    "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-    "archive:/CAB-0837bee6db07d9ca1c996b8c443b49c0/CAB-0837bee6db07d9ca1c996b8c443b49c0",
-    "archive:/CAB-919f7bfeb57d2ef24dceebf11e1b4624/CAB-919f7bfeb57d2ef24dceebf11e1b4624",
-    "archive:/CAB-bbd295de05bf96a7bef8af1466ce6e0f/CAB-bbd295de05bf96a7bef8af1466ce6e0f",
-    "archive:/CAB-b3d4c273c014f70d0733efbc64a8d4be/CAB-b3d4c273c014f70d0733efbc64a8d4be",
-    "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc",
-    "archive:/CAB-b86334206074c05c5f108b0feabf2c88/CAB-b86334206074c05c5f108b0feabf2c88",
-    "archive:/CAB-a9693326322de2597c5328bcb6f83ae5/CAB-a9693326322de2597c5328bcb6f83ae5",
-    "archive:/CAB-a5793799a60a3d47ab715c21c5c50156/CAB-a5793799a60a3d47ab715c21c5c50156",
-    "archive:/CAB-3b85065bb3e5f09017a98fedbe937cf2/CAB-3b85065bb3e5f09017a98fedbe937cf2",
-    "archive:/CAB-3d88073744f865feec0a5d04d16415cf/CAB-3d88073744f865feec0a5d04d16415cf",
-    "archive:/CAB-13b88e39d7f75454aba1e674d23487b1/CAB-13b88e39d7f75454aba1e674d23487b1",
-    "archive:/CAB-42a14b0b6c33aaea5ab90bda9d132eab/CAB-42a14b0b6c33aaea5ab90bda9d132eab",
-    "archive:/CAB-93a9905a7bd47bfb2aa1d6b5b4bc21f4/CAB-93a9905a7bd47bfb2aa1d6b5b4bc21f4",
-    "archive:/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4",
-    "archive:/CAB-c75e73ee08e85cc2de3fa155ea413a6e/CAB-c75e73ee08e85cc2de3fa155ea413a6e",
-    "archive:/CAB-c2f7fdf449f109a79532348b6fe94235/CAB-c2f7fdf449f109a79532348b6fe94235"
-  ],
   "current_external": [
     "archive:/CAB-2538855a8b209d16a9e30f95648a0b6a/CAB-2538855a8b209d16a9e30f95648a0b6a",
     "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
@@ -2229,20 +2182,17 @@
   "removed_local_file_id": 114924050743934937,
   "output": {
     "path": "unity/Assets/Official/Home/UI/FastHangUp/FurnitureFastHangUpDialog.prefab",
-    "previous_sha256": "0560bf9f43fc39c82af4a90d72f1a6f7c0bf796964f7e1369f10d892db06b474",
     "sha256": "1d35da5f2b8ff2cd30bc668519582252101dcf9ac6937ef63a3171a4427a9655",
     "meta_sha256": "6c7ecd89e91afc82c288ff56928dae4c605368e88b2297292db7b10c1325d9fc"
   },
   "format_changed": true,
   "installed": true,
-  "historical_bundle_url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/67cdb3dd55bf0d922dc6f4eefe6642d2.bundle",
   "validation": {
     "mode": "Isolated Unity native Play Mode",
     "visual_inspected": true,
     "scope": "Native item selection, quantity controls, preview, confirmations, input, result presentation and lifecycle.",
     "limits": "Requests, rewards and confirmations use controlled ports; production profile and Windows Player are separate.",
     "fixture_sha256": "d4fa8cfc0daadf8c64122bdbcdaf7b2d6d6fd66d9a0ce277f9b8796e604e00d9",
-    "rule_receipt": "assets/reference/home-fast-hangup-current-rules-source-manifest.json",
     "rule_receipt_sha256": "ce454f9594f8215dd5a7a05756658ed3a546036b3d99ca10b2ab2c5fc6e99bba",
     "runtime_inputs": {
       "unity/Assets/Game/Runtime/Official/HomeFastHangUpUI/FurnitureFastHangUpDialog.cs": "47ce06ca3bd55aec0f36bda64df2d3bc6b11c4f151c560341b71a7d29361531d",

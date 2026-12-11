@@ -1,49 +1,5 @@
 {
   "manifest": "911_156995",
-  "originals": [
-    {
-      "id": "playable_die_1",
-      "shared_dependency_bundle": "defaultpackage_share_d6f0ff729e8d876a8892766fd99144a2.bundle",
-      "native_export_meta": {
-        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/Playables/playable_die_1.prefab.meta",
-        "sha256": "fc42a8b70e265356e3798ca868b9aaaa6749bd986a25d4aecba0f162e0fd459b"
-      },
-      "original_game_object_name": "playable_die_1",
-      "original_game_object_sha256": "1bea8d7c1d9bf62a30cd5029cf1836b26753cb4784a70e1af0244c601ee4b0aa",
-      "source": {
-        "bundle": "defaultpackage_share_d6f0ff729e8d876a8892766fd99144a2.bundle",
-        "bundle_hash": "e0be471846cb0ee4830333bb84530f97",
-        "path_id": "-7962210796830536476",
-        "origin": "apk_zip",
-        "manifest": "911_156995",
-        "apk_manifest": "895_156822",
-        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
-        "apk_entry": "assets/yoo/DefaultPackage/e0be471846cb0ee4830333bb84530f97.bundle",
-        "raw_size": 4940,
-        "raw_sha256": "3856bdbfede3444a2f94ac12fbc2e8819d6a5670f38bc1a4d60ee68fe2cfc251"
-      }
-    },
-    {
-      "id": "playable_3196_generate",
-      "shared_dependency_bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3196.bundle",
-      "native_export_meta": {
-        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/GameObject/playable_3196_generate.prefab.meta",
-        "sha256": "3688f54a8b146501ebcdfcf42a119fa08ff03061be782c00b34575d66a5fdd1d"
-      },
-      "original_game_object_name": "playable_3196_generate",
-      "original_game_object_sha256": "4ab767bc256646b863dc0defafa7d780893ec105598d139f2119e6e1e3746a9e",
-      "source": {
-        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightmonster_3196.bundle",
-        "bundle_hash": "8c419d87a71f28df48ddc91e28ac3c4a",
-        "path_id": "2211167038647078200",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/8c419d87a71f28df48ddc91e28ac3c4a.bundle",
-        "manifest": "911_156995",
-        "bundle_size": 11135,
-        "bundle_sha256": "9105800ee03f80bf2bf9680902e7e04e2e599b9413e391bda72ca2a86c691617"
-      }
-    }
-  ],
   "native_export_receipt": {
     "path": ".tools/source-packages/current/native-conversion/native-export-source-manifest.json",
     "sha256": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9"
@@ -1888,12 +1844,7 @@
     }
   ],
   "native_scripts": [],
-  "runtime_receipts": [
-    {
-      "path": "assets/reference/battle-animation/scene-player-animator-source-manifest.json",
-      "sha256": "b4df5fb5dd61a7fa98413b6d7868e7ad9a1aecd20434deb8653886331c745311"
-    }
-  ],
+  "runtime_receipts": [],
   "generator": {
     "path": "scripts/prepare_battle_summon_role_views.py",
     "sha256": "6013303b5bdfeaf1def3d77eaa65bb0bda656c4b156f5ab8a4e7a6e40ca81c8a"
@@ -2744,7 +2695,6 @@
         },
         "object_sha256": "321d6b09c09404ba43da66e484528cb1eddf00b85f74e45a68a748128bee5f42",
         "payload_sha256": "c2eb820cc52cba5be86cf98f6f91fe4628ad62e805003afecff7749502b019c1",
-        "legacy_prefix": false,
         "entities": {
           "3196": {
             "parent": 0,
@@ -2841,16 +2791,8 @@
       "sha256": "bec381c6d275bea7f21a15eebdc70bdb77f2b6a722522fd8c41423c4ffb0f2f0"
     },
     {
-      "path": "assets/reference/battle-animation/sage-rock-summon-current-animation-controllers-source-manifest.json",
-      "sha256": "4cacdc88dad9117ae7028133b9a0d027f1bf9738d1f4724c8f759440568b4619"
-    },
-    {
       "path": "assets/reference/battle-animation/sage-rock-summon-current-attachments-source-manifest.json",
       "sha256": "0de654cfd6dec81473f2e031403d8737f06dce05120987e1ff129b6265993878"
-    },
-    {
-      "path": "assets/reference/battle-animation/sage-rock-summon-current-shadow-source-manifest.json",
-      "sha256": "c7b97069590a530d2bb872230232af35d95390d6abdbb1e84fe1e53441882e0f"
     },
     {
       "path": "assets/reference/battle-animation/sage-rock-summon-current-material-bindings-source-manifest.json",
@@ -2867,35 +2809,6 @@
   },
   "summon_properties": null,
   "combat_table_sources": [],
-  "retired_outputs": {
-    "previous_receipt_sha256": "1f7f5156ada9aabccb54e6117c04464903bd072240f0d4fecea3d7df52451493",
-    "outputs": [
-      {
-        "path": "unity/Assets/Official/Combat/SageRockSummonActor/Resources/Combat/NativeMonsters/SkillActors/RockEmperor/Graphs/Effect/textures/Fx_WenLi_122.texture.asset",
-        "sha256": "9cccec5e791e90e1172221530591dff9f1efa39ccf3e32f54056c26c210bd08e"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/SageRockSummonActor/Resources/Combat/NativeMonsters/SkillActors/RockEmperor/Graphs/Effect/textures/Fx_WenLi_122.texture.asset.meta",
-        "sha256": "c5543b9abca18826425c96bb5af8a8c972fdb59d51c571c3ffa643b3253ab36a"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/SageRockSummonActor/Resources/Combat/NativeMonsters/SkillActors/RockEmperor/Shadows/Sprites/shadow-501ba794fbf1f6547a81b95c57c3a237.asset",
-        "sha256": "bb608339217e2cc70bc17bd8a402598857c8a483164ffae17b92f7c06d56bd59"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/SageRockSummonActor/Resources/Combat/NativeMonsters/SkillActors/RockEmperor/Shadows/Sprites/shadow-501ba794fbf1f6547a81b95c57c3a237.asset.meta",
-        "sha256": "4941ce5756af7d5c990c81a806817b94197a84166d2d663886160b863bd4b22f"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/SageRockSummonActor/Resources/Combat/NativeMonsters/SkillActors/RockEmperor/Shadows/Textures/shadow-887c69217f0f810418f40e4074b97b76.asset",
-        "sha256": "fa57d111ecb73946ee43acef1d6f06f93852c6847acdcd638d9c8c8a0116b2b1"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/SageRockSummonActor/Resources/Combat/NativeMonsters/SkillActors/RockEmperor/Shadows/Textures/shadow-887c69217f0f810418f40e4074b97b76.asset.meta",
-        "sha256": "e70ee14a46901b4f33e805ceee7b69f377316ff498085bc44c95b9c1a8ff867c"
-      }
-    ]
-  },
   "asset_scope": {
     "resources": "Current native actor, controller, appearance, attachments, shadow and lifecycle assets",
     "numeric_rules": "Managed by profession rule-pack migration; this asset installer does not claim current inheritance or cultivation rule verification"

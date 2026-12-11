@@ -6,18 +6,6 @@
     "path": "unity/Assets/Game/Runtime/Presentation/World/NativeMap14/OfficialMap14NativeWorldView.cs",
     "sha256": "d3246dbf4dacda9a8e6b073568e0fbbb535e01a3c5f8b87fce57267c2499ac28"
   },
-  "original_label_receipt": {
-    "path": "assets/reference/official-map/map14-label-components-code-source-manifest.json",
-    "sha256": "9568e6ed3dd48cef702b8e4a0c856cc1b5817a396b9c2e37000561748450a262"
-  },
-  "map13_label_receipt": {
-    "path": "assets/reference/official-map/map13-label-components-code-source-manifest.json",
-    "sha256": "abbf63f1b25afdf897a1c7644720f0523688ccb91c7a31e14ff1230cbdd16fe6"
-  },
-  "map13_language_receipt": {
-    "path": "assets/reference/official-map/map13-language-code-source-manifest.json",
-    "sha256": "b431099b587df6d046ed2380eac3ed64919629a501dba977cb49e1db111c3630"
-  },
   "label_context_extraction": {
     "commit": "b62fd4cca31eaee27e3a1e9c76e562fd01e9db91",
     "path": "unity/Assets/Game/Runtime/Presentation/World/NativeMap13/Map13WorldLabels.cs",
@@ -25,71 +13,7 @@
     "operation": "Extract the existing Map13 label binding into MainlineMapLabelContext. Inject local state, original data/font/colors/language files and optional region clock; copy configuration per instance, preserve original event order and address state by region ID. The Map13 production terrain caller uses this same context. Other-map checks cover state/time ports, not completed terrain or minimap integration."
   },
   "original_region_limit_code": {
-    "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/MapRegionInfo.cs",
     "sha256": "c98644f4854ff2f4c4e03b4e517d8d6799d323f6eabb7bbc6f64d281c2537a36"
-  },
-  "original_view_receipt": {
-    "path": "assets/reference/official-map/map15-world-view-source-manifest.json",
-    "sha256": "ded69296c004486957b2f445d1efaba5b86dfdb4dc4ac4cfa36105e58bde1864"
-  },
-  "current_water_equivalence": {
-    "manifest": "884_156692",
-    "assembly": {
-      "path": ".tools/source-packages/current/884_156692/official-code/managed/decoded/CustomWater.dll",
-      "sha256": "2079df13caa06ae56758042d7c3f844be32e649c3d035deb20c4c7a94862252f"
-    },
-    "code_manifest": {
-      "path": ".tools/source-packages/current/884_156692/code-manifest.json",
-      "sha256": "87e1cd87783893fc64d4b507cc286a41504b442a28ba5cdc79ed52eed9b502e4"
-    },
-    "original_migration_receipt": {
-      "path": "assets/reference/official-map/map13-native-water-code-source-manifest.json",
-      "sha256": "f277cbdf79d90c42e4ef5f6132b0dc52627ac6e441f3f17717638560a2b40acd"
-    },
-    "extraction": {
-      "bundle": "hybridclr_assets_hybridclrdata_dlls_customwater_dll.bundle",
-      "bundle_hash": "5541847680b376975c525dbc6f0de6ad",
-      "path_id": "-711126512220388104",
-      "source": {
-        "origin": "apk_zip",
-        "apk_entry": "assets/yoo/HybridCLR/5541847680b376975c525dbc6f0de6ad.bundle",
-        "manifest": "884_156692"
-      },
-      "text_asset_sha256": "c5a2dfe4466f26513e0901dca0749edd552f309094c160375b9a28a10d2a63be",
-      "decoded_sha256": "2079df13caa06ae56758042d7c3f844be32e649c3d035deb20c4c7a94862252f"
-    },
-    "installed_outputs": [
-      {
-        "path": "unity/Assets/Game/Runtime/Official/World/NativeWater/WaterController.cs",
-        "sha256": "e71867866473ee4ae57e2279c465653d7d5097f59e8bce341fece2358b322aa8",
-        "original_class": "WaterController"
-      },
-      {
-        "path": "unity/Assets/Game/Runtime/Official/World/NativeWater/PartialSubmersion.cs",
-        "sha256": "3d497b9e94959af7feaf805a50abeb513dba191899f1d2da38932b04aed3036f",
-        "original_class": "PartialSubmersion"
-      },
-      {
-        "path": "unity/Assets/Game/Runtime/Official/World/NativeWater/SeaRendererReplacement.cs",
-        "sha256": "2424ac689dbe40e350689e4282a0bf3ffd5310684efe97026059d53a4ccae27a",
-        "original_class": "SeaRendererReplacement"
-      },
-      {
-        "path": "unity/Assets/Game/Runtime/Official/World/NativeWater/FordingSpriteRenderer.cs",
-        "sha256": "a37724c54cf37b8d6fa0395686454c4b3802b6c64c4368686f7e2fc1d58ccc45",
-        "original_class": "FordingSpriteRenderer"
-      },
-      {
-        "path": "unity/Assets/Game/Runtime/Official/World/NativeWater/WaterMaskRenderer.cs",
-        "sha256": "4af4a1d1c963e8c8b181fb9e839edc18b75a88ce63493f502e50e295ffda73ff",
-        "original_class": "WaterMaskRenderer"
-      },
-      {
-        "path": "unity/Assets/Game/Runtime/Official/World/NativeWater/Zjcs.Official.World.NativeWater.asmdef",
-        "sha256": "0889aca133334529fac06f0f2db52e6a6c18a9e54026e322f35d70bc3fb37121"
-      }
-    ],
-    "scope": "CustomWater.dll is byte-identical across these two recorded inputs; the six installed migration outputs still match. This is not whole-client version equivalence."
   },
   "hashing": "UTF-8 bytes normalized to LF for installed code; original input receipts retain their own hash conventions.",
   "outputs": [

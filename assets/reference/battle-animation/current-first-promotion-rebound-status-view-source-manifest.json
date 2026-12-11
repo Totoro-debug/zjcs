@@ -3,7 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/battle-animation/first-promotion-status-assets-source-manifest.json": "cee1b517d25192ceb5ec40e7201ef5260642d7b895bca0dc980f3a4210173c7e",
     "unity/Assets/Game/Runtime/Official/EntityViews/ECViewDriver.cs.meta": "626ea46d38a919d2d9707696b2a6597398e3ff197685a71a5c849cb14e17e80b",
     "unity/Assets/Game/Runtime/Official/EntityViews/ECViewDriver.cs": "50005bf41df35ab989c891c6c04655ea04678864bbdd4b7f275d65e6c58ea5dd",
     ".tools/source-packages/cloud/DefaultPackage/a5f29f5b9356619a3ecf0e8265316c3c.bundle": "32c1b2310e433f33be71f5820361ca2e84816f7553e7583dde3210909eb7c953",
@@ -53,8 +52,6 @@
     "unity/Assets/Game/Runtime/Official/StorySounds/MyPlayableSound.cs.meta": "6d723cee29eeef93753d7323f05b8b75fd61b4640d14e54fc99713a021eb0856",
     "unity/Assets/Game/Runtime/Official/StorySounds/MyPlayableSound.cs": "d406bdb27df233456dba4c4bff0a12781e9551b733390eca621e673b8b74c83c",
     ".tools/source-packages/current/official-code/client-source/MyPlayableSound.cs": "f58057d9ca971d45618279659b27e0fd508c685065af7b3476a95d566ce788ca",
-    "assets/reference/current-existing-material-payloads-source-manifest.json": "c6981e3535d1ee8f0297e9d4534e46586a0d6856463e46d4bc53e2c1299b8cc7",
-    "assets/reference/current-existing-mesh-payloads-source-manifest.json": "67567bac0c7695bc165efbd415ae02d76d6055e6c34d50ec00c296ebac2a18b8",
     "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/FX_GuangDian_0001_2.mat": "b087d6ecb91b88081190618c360fbb30bbad29e221f1b7c436867968a446e481",
     "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/FX_GuangDian_0001_2.mat.meta": "1e7077ba700b84b9fb6c329ced5227a3fdb80d03e92b6a3fab667ff4c9092d85",
     "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/Fx_glow02_3.mat": "3aadd9f8307fd6da4c35b169c6610240421aaeddf4755ec30657aaa80d0c882b",
@@ -86,15 +83,12 @@
     "unity/Assets/Game/Runtime/Official/BattleGridItemEntities/ShieldRemainDataUpdateArgsToRunOutPlayableConverter.cs.meta": "aaee7599f09f13bfdfde085fd51b87b04a00b9f29c7e698984a5a4d7859d5e9e",
     "unity/Assets/Game/Runtime/Official/BattleGridItemEntities/MyFightStatusShieldPersistent.cs": "d201d5bbf24053381443d98af216a8d0037e56a482b8b804f88c3bb0dadcc185",
     "unity/Assets/Game/Runtime/Official/BattleGridItemEntities/MyFightStatusShieldPersistent.cs.meta": "1b6f41140369fcaa0d19291df93cdccf31c3d28ad3db19da73e0457d76a03222",
-    "assets/reference/battle-animation/current-first-promotion-shield-status-views-source-manifest.json": "c93c61400023b784e0818ba88f97c8b36e754b6819825b57cb98bb779df8b172",
-    "scripts/install_current_first_promotion_status_views.py": "ee389460eb1407593481828208fa027faf85eb8ba0f160b389227449926a2455",
-    "assets/reference/battle-animation/current-first-promotion-status-view-hierarchies-source-manifest.json": "cd799085d232497afd5652b01be773f1a596d215d7c94cd63772154a53bbf451"
+    "scripts/install_current_first_promotion_status_views.py": "ee389460eb1407593481828208fa027faf85eb8ba0f160b389227449926a2455"
   },
   "outputs": [
     {
       "path": "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Prefabs/EcEntity/Fight/FightSkill/24210/24210.prefab",
       "id": 24210,
-      "previous_sha256": "c75cadff0dbacd171b4666212a440c13d0fe48659aa59db6722b99fafa78c1f3",
       "sha256": "35d993495c678d6fccc00372935245fb473fef648427d6f0cd80384dc57d8ffa",
       "meta_sha256": "3be92c518399635e21864237640fc52fd397ecb8c826340df201451794f8327a",
       "source": {
@@ -106,11 +100,6 @@
         "manifest": "911_156995",
         "bundle_size": 4963,
         "bundle_sha256": "64db4048bf66fe07bed0b3320fe6d7d76d0b10ffa7e288cf552e97cb89f39a14"
-      },
-      "historical": {
-        "receipt": "assets/reference/battle-animation/first-promotion-status-assets-source-manifest.json",
-        "input": ".tools/source-packages/cloud/DefaultPackage/a5f29f5b9356619a3ecf0e8265316c3c.bundle",
-        "input_sha256": "32c1b2310e433f33be71f5820361ca2e84816f7553e7583dde3210909eb7c953"
       },
       "added": {
         "455216017712902840": {
@@ -1176,7 +1165,6 @@
       }
     ]
   },
-  "historical_compatible_schemas": {},
   "validation_required": true,
   "validation": {
     "completed": true,
@@ -1186,14 +1174,6 @@
       "check": "output/validation/current-partner-packet-format-54a6a9c2c0a9467691c09ccc3c430d2e/first-promotion-status-check-538c6625ad964f9d8f9f4d6dbf4882b2",
       "plan_sha256": "5b67211bc6f4f6fef42d078cea4549d7d88ffb0f772e4937c65f986220d293e9",
       "snapshot_commit": "39c5df5637e24143daf2b1e6e08e189d993123c4",
-      "originals": {
-        "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Prefabs/EcEntity/Fight/FightSkill/24210/24210.prefab": {
-          "source_before_sha256": "35d993495c678d6fccc00372935245fb473fef648427d6f0cd80384dc57d8ffa",
-          "main_previous_sha256": "c75cadff0dbacd171b4666212a440c13d0fe48659aa59db6722b99fafa78c1f3",
-          "sha256": "35d993495c678d6fccc00372935245fb473fef648427d6f0cd80384dc57d8ffa",
-          "meta_sha256": "3be92c518399635e21864237640fc52fd397ecb8c826340df201451794f8327a"
-        }
-      },
       "overlays": {
         "unity/Assets/Editor/CurrentFirstPromotionStatuses/CurrentFirstPromotionStatusCase_0.cs": "9552aacf078c3cd1162475cf5c9fe6ed290c1da5007b47be35ad0887063fb369",
         "unity/Assets/Editor/CurrentFirstPromotionStatuses/CurrentFirstPromotionStatusBatch.cs": "f093c84b891e4e86da4cee651d6503842042eb3bd29ad9000634935e698bcac6",
@@ -1232,78 +1212,49 @@
       },
       "shared_dependency_overlays": {
         "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/FX_GuangDian_0001_2.mat": {
-          "previous_sha256": "b087d6ecb91b88081190618c360fbb30bbad29e221f1b7c436867968a446e481",
           "sha256": "b087d6ecb91b88081190618c360fbb30bbad29e221f1b7c436867968a446e481"
         },
         "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/FX_GuangDian_0001_2.mat.meta": {
-          "previous_sha256": "1e7077ba700b84b9fb6c329ced5227a3fdb80d03e92b6a3fab667ff4c9092d85",
           "sha256": "1e7077ba700b84b9fb6c329ced5227a3fdb80d03e92b6a3fab667ff4c9092d85"
         },
         "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/Fx_glow02_3.mat": {
-          "previous_sha256": "3aadd9f8307fd6da4c35b169c6610240421aaeddf4755ec30657aaa80d0c882b",
           "sha256": "3aadd9f8307fd6da4c35b169c6610240421aaeddf4755ec30657aaa80d0c882b"
         },
         "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/Fx_glow02_3.mat.meta": {
-          "previous_sha256": "a0c281428e266d4fe76b807205cc62ac09cddb9d91b135f385717d01aeb8b166",
           "sha256": "a0c281428e266d4fe76b807205cc62ac09cddb9d91b135f385717d01aeb8b166"
         },
         "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/Fx_Fire_0003_2.mat": {
-          "previous_sha256": "700c4557084527daa839b0629ea29ef2faa67ec0f2b04f614c7aa3d19498d4d1",
           "sha256": "700c4557084527daa839b0629ea29ef2faa67ec0f2b04f614c7aa3d19498d4d1"
         },
         "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/Fx_Fire_0003_2.mat.meta": {
-          "previous_sha256": "cb5008163add8ca4f9140d83f16d0cae485927c2506ea6175563ec08d89c3465",
           "sha256": "cb5008163add8ca4f9140d83f16d0cae485927c2506ea6175563ec08d89c3465"
         },
         "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/Fx_Fire_0007_NB_8.mat": {
-          "previous_sha256": "6dc1187b900062b59ff603e930df009310fd65a1e314db18b85186fcce0d1549",
           "sha256": "6dc1187b900062b59ff603e930df009310fd65a1e314db18b85186fcce0d1549"
         },
         "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/Fx_Fire_0007_NB_8.mat.meta": {
-          "previous_sha256": "6630b9704cd63c65d48b0facb20a819d37e00cb219201a5a811ed37b6e1e5bfb",
           "sha256": "6630b9704cd63c65d48b0facb20a819d37e00cb219201a5a811ed37b6e1e5bfb"
         },
         "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/models/Plane01.asset": {
-          "previous_sha256": "4804a0d5faf99fc8c78fe419337fdef73f60df3e507e698c63db3e55a7f81bcf",
           "sha256": "4804a0d5faf99fc8c78fe419337fdef73f60df3e507e698c63db3e55a7f81bcf"
         },
         "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/models/Plane01.asset.meta": {
-          "previous_sha256": "1114c0d29fe5e71983ac4caaa1aa41005f80146436182f9f6f63727a131ea647",
           "sha256": "1114c0d29fe5e71983ac4caaa1aa41005f80146436182f9f6f63727a131ea647"
         },
         "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/Fx_Fire_0005_NB_5.mat": {
-          "previous_sha256": "333ef6215acd918d26a2dcd4411222d9a98b632c0536780cfdbf06dc2bae5bd0",
           "sha256": "333ef6215acd918d26a2dcd4411222d9a98b632c0536780cfdbf06dc2bae5bd0"
         },
         "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/Fx_Fire_0005_NB_5.mat.meta": {
-          "previous_sha256": "0b9a468c0733112dff1c9cd8f46812ac15eff1002252d6478751176317d2196c",
           "sha256": "0b9a468c0733112dff1c9cd8f46812ac15eff1002252d6478751176317d2196c"
         },
         "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/models/qiu_kr_0001.asset": {
-          "previous_sha256": "80c78d792c96c45cbcfce93585ad4fe4339a77521fcf50690d7e1ad0139a7fcc",
           "sha256": "80c78d792c96c45cbcfce93585ad4fe4339a77521fcf50690d7e1ad0139a7fcc"
         },
         "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/models/qiu_kr_0001.asset.meta": {
-          "previous_sha256": "44a9e40d02133c904ec7936a7f1ae17e59e599d049e3958be45e4de4d8a218a7",
           "sha256": "44a9e40d02133c904ec7936a7f1ae17e59e599d049e3958be45e4de4d8a218a7"
         }
       },
-      "retained_runtime_receipts": [
-        {
-          "path": "assets/reference/battle-animation/current-first-promotion-shield-status-views-source-manifest.json",
-          "sha256": "c93c61400023b784e0818ba88f97c8b36e754b6819825b57cb98bb779df8b172",
-          "runtime_inputs": [
-            "unity/Assets/Game/Runtime/Official/BattleGridItemEntities/ECStatusShieldPersistentUpdateEventSourceView.cs",
-            "unity/Assets/Game/Runtime/Official/BattleGridItemEntities/ECStatusShieldPersistentUpdateEventSourceView.cs.meta",
-            "unity/Assets/Game/Runtime/Official/BattleSkillPlayables/PlayPlayableByIndexHandler.cs",
-            "unity/Assets/Game/Runtime/Official/BattleSkillPlayables/PlayPlayableByIndexHandler.cs.meta",
-            "unity/Assets/Game/Runtime/Official/BattleGridItemEntities/ShieldRemainDataUpdateArgsToRunOutPlayableConverter.cs",
-            "unity/Assets/Game/Runtime/Official/BattleGridItemEntities/ShieldRemainDataUpdateArgsToRunOutPlayableConverter.cs.meta",
-            "unity/Assets/Game/Runtime/Official/BattleGridItemEntities/MyFightStatusShieldPersistent.cs",
-            "unity/Assets/Game/Runtime/Official/BattleGridItemEntities/MyFightStatusShieldPersistent.cs.meta"
-          ]
-        }
-      ],
+      "retained_runtime_receipts": [],
       "input_sha256": "668ebaab8a4cc9d699d727e618ce3faf10218a62c0553c79ba21bf88de4d7326",
       "runtime_assembly_inputs": {
         "unity/Assets/Game/Runtime/Offline/World/NativeMap14SharedEntities/Zjcs.Offline.World.NativeMap14SharedEntities.asmdef": "0b3f3ed9e468ca4186d6b79621d1371d95792fd6aa74ea2cbc7bd8864d84d973",
@@ -1464,11 +1415,9 @@
         "unity/Assets/Game/Runtime/Official/BattleGridItemEntities/ShieldRemainDataUpdateArgsToRunOutPlayableConverter.cs": "0728ba033aa5f2ed8f8c200661a90c18d0d1ee79002548ba0c2cb0730bfffdd0",
         "unity/Assets/Game/Runtime/Official/BattleGridItemEntities/ShieldRemainDataUpdateArgsToRunOutPlayableConverter.cs.meta": "aaee7599f09f13bfdfde085fd51b87b04a00b9f29c7e698984a5a4d7859d5e9e",
         "unity/Assets/Game/Runtime/Official/BattleGridItemEntities/MyFightStatusShieldPersistent.cs": "d201d5bbf24053381443d98af216a8d0037e56a482b8b804f88c3bb0dadcc185",
-        "unity/Assets/Game/Runtime/Official/BattleGridItemEntities/MyFightStatusShieldPersistent.cs.meta": "1b6f41140369fcaa0d19291df93cdccf31c3d28ad3db19da73e0457d76a03222",
-        "assets/reference/battle-animation/current-first-promotion-shield-status-views-source-manifest.json": "c93c61400023b784e0818ba88f97c8b36e754b6819825b57cb98bb779df8b172"
+        "unity/Assets/Game/Runtime/Official/BattleGridItemEntities/MyFightStatusShieldPersistent.cs.meta": "1b6f41140369fcaa0d19291df93cdccf31c3d28ad3db19da73e0457d76a03222"
       },
-      "adaptations": "Reuse the existing original status view/real playable-manager fixture with each staged prefab and class ID. Retain missing-component, declared-playable, nonempty rendering, forbid/restart and unload assertions. Keep the supplied owner active, matching normal gameplay; original attach-to-owner code can move effects outside the manager slot, so inspect both roots. Sample actual particle/sprite/mesh rendering across authored nested sequence delays, without restarting emitters. Use owned output paths and the supported URP camera render request; check exact staged asset and complete deserialized managed-reference types. Shared source snapshot and previous authenticated runtime overlays remain in use.",
-      "previous_attempt": "output/validation/current-partner-packet-format-54a6a9c2c0a9467691c09ccc3c430d2e/first-promotion-status-check-088ce74db4de414f8c2d2b4fe95b40f4"
+      "adaptations": "Reuse the existing original status view/real playable-manager fixture with each staged prefab and class ID. Retain missing-component, declared-playable, nonempty rendering, forbid/restart and unload assertions. Keep the supplied owner active, matching normal gameplay; original attach-to-owner code can move effects outside the manager slot, so inspect both roots. Sample actual particle/sprite/mesh rendering across authored nested sequence delays, without restarting emitters. Use owned output paths and the supported URP camera render request; check exact staged asset and complete deserialized managed-reference types. Shared source snapshot and previous authenticated runtime overlays remain in use."
     },
     "result": {
       "completed": true,
@@ -1518,7 +1467,6 @@
   },
   "catalog": {
     "path": "unity/Assets/Game/Resources/Combat/first-promotion-statuses.json",
-    "previous_sha256": "092219bf00de0c1bd153733705af2004142dc8a8000e90ed3f44b071b614864b",
     "sha256": "2ac0814c275138506828414e884f66250a89d6ca5e4d91e115b97e7877b201e6",
     "meta_sha256": "0b12a7d8edfc53a22f8a468245d0785750cf8726d3657f68bef1488d292c9859",
     "operation": "Record the current view manifest on migrated entries; update the catalog manifest after authenticating every existing status view. Preserve all runtime IDs/resource paths."
@@ -1528,7 +1476,6 @@
       "path": "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Prefabs/EcEntity/Fight/FightSkill/24210/playable_24210.prefab",
       "sha256": "590389f11f0891a83aa74f46dc79914a4615d7d97a5e886687d12632459a9a8e",
       "meta_sha256": "30ba2b64974c435bc0224d7c939f0aaa807d88ecbc18ac703091a2a7fbf03aef",
-      "previous_sha256": null,
       "source": {
         "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_24210.bundle",
         "bundle_hash": "e8eee404088b9c25ec21ead5440f60f2",
@@ -2365,7 +2312,6 @@
           "path": "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/FX_GuangDian_0001_2.mat",
           "sha256": "b087d6ecb91b88081190618c360fbb30bbad29e221f1b7c436867968a446e481",
           "meta_sha256": "1e7077ba700b84b9fb6c329ced5227a3fdb80d03e92b6a3fab667ff4c9092d85",
-          "receipt": "assets/reference/current-existing-material-payloads-source-manifest.json",
           "record_pointer": "/outputs/158"
         },
         {
@@ -2391,7 +2337,6 @@
           "path": "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/Fx_glow02_3.mat",
           "sha256": "3aadd9f8307fd6da4c35b169c6610240421aaeddf4755ec30657aaa80d0c882b",
           "meta_sha256": "a0c281428e266d4fe76b807205cc62ac09cddb9d91b135f385717d01aeb8b166",
-          "receipt": "assets/reference/current-existing-material-payloads-source-manifest.json",
           "record_pointer": "/outputs/143"
         },
         {
@@ -2417,7 +2362,6 @@
           "path": "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/Fx_Fire_0003_2.mat",
           "sha256": "700c4557084527daa839b0629ea29ef2faa67ec0f2b04f614c7aa3d19498d4d1",
           "meta_sha256": "cb5008163add8ca4f9140d83f16d0cae485927c2506ea6175563ec08d89c3465",
-          "receipt": "assets/reference/current-existing-material-payloads-source-manifest.json",
           "record_pointer": "/outputs/132"
         },
         {
@@ -2443,7 +2387,6 @@
           "path": "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/Fx_Fire_0007_NB_8.mat",
           "sha256": "6dc1187b900062b59ff603e930df009310fd65a1e314db18b85186fcce0d1549",
           "meta_sha256": "6630b9704cd63c65d48b0facb20a819d37e00cb219201a5a811ed37b6e1e5bfb",
-          "receipt": "assets/reference/current-existing-material-payloads-source-manifest.json",
           "record_pointer": "/outputs/134"
         },
         {
@@ -2469,7 +2412,6 @@
           "path": "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/models/Plane01.asset",
           "sha256": "4804a0d5faf99fc8c78fe419337fdef73f60df3e507e698c63db3e55a7f81bcf",
           "meta_sha256": "1114c0d29fe5e71983ac4caaa1aa41005f80146436182f9f6f63727a131ea647",
-          "receipt": "assets/reference/current-existing-mesh-payloads-source-manifest.json",
           "record_pointer": "/outputs/118"
         },
         {
@@ -2495,7 +2437,6 @@
           "path": "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/Materials/Fx_Fire_0005_NB_5.mat",
           "sha256": "333ef6215acd918d26a2dcd4411222d9a98b632c0536780cfdbf06dc2bae5bd0",
           "meta_sha256": "0b9a468c0733112dff1c9cd8f46812ac15eff1002252d6478751176317d2196c",
-          "receipt": "assets/reference/current-existing-material-payloads-source-manifest.json",
           "record_pointer": "/outputs/133"
         },
         {
@@ -2521,7 +2462,6 @@
           "path": "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Effect/models/qiu_kr_0001.asset",
           "sha256": "80c78d792c96c45cbcfce93585ad4fe4339a77521fcf50690d7e1ad0139a7fcc",
           "meta_sha256": "44a9e40d02133c904ec7936a7f1ae17e59e599d049e3958be45e4de4d8a218a7",
-          "receipt": "assets/reference/current-existing-mesh-payloads-source-manifest.json",
           "record_pointer": "/outputs/426"
         }
       ],
@@ -2743,16 +2683,6 @@
       25136,
       25160,
       60270
-    ],
-    "prior_sources": [
-      {
-        "path": "assets/reference/battle-animation/current-first-promotion-status-view-hierarchies-source-manifest.json",
-        "sha256": "cd799085d232497afd5652b01be773f1a596d215d7c94cd63772154a53bbf451"
-      },
-      {
-        "path": "assets/reference/battle-animation/current-first-promotion-shield-status-views-source-manifest.json",
-        "sha256": "c93c61400023b784e0818ba88f97c8b36e754b6819825b57cb98bb779df8b172"
-      }
     ]
   },
   "operation": "Replace only existing first-promotion status prefab hierarchies with the exact current original child view and complete managed registry. Preserve existing document IDs, GUIDs, legacy components and actual local dependency aliases, except officially removed empty fields. Require actual staged-prefab managed-reference deserialization, production view/native playable execution, forbid/restart, unload and native renderer captures before installation. Unsupported event types and changed dependency objects remain separate pending scopes; no unused asset converted."

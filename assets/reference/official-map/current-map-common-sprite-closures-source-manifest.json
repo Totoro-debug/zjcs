@@ -4,9 +4,7 @@
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
-    "assets/reference/official-map/map13-native-entity-sprites-source-manifest.json": "64a74a54d1008d942d8ecc5fe6fc9705e25d392edaec5d7f10b8d0ffe622a4c2",
     "unity/Assets/Official/World/Map/13/NativeEntitySprites/04a138f4f5946481de94bfbc.windows.bundle.bytes.meta": "b1d29f93f3ebf9fb4fc6945d3b27facda5c9bd1149b706c7df07e5029d5c3533",
-    "assets/reference/official-map/map14-native-entity-sprites-source-manifest.json": "d307a2b9d53d1f8f725edd7a35091c0028c751bf4c035b2599773ef9e969224f",
     "unity/Assets/Official/World/Map/14/NativeEntitySprites/04a138f4f5946481de94bfbc.windows.bundle.bytes.meta": "72f7b3109f5344588723bada2c42f5316901c66b0f465e0a1c452506089d3bb0",
     "scripts/stage_current_map_common_sprite_closures.py": "80efc5a20b07ce280582d8e29b2baff4e7e53f36650c5217fb3bb97d8b20acab",
     "scripts/stage_current_map_sprite_atlases.py": "239b85ca579663a643f07583e743ae7bcd08fa5b5d436c6a8762de8c8a897c90",
@@ -17,15 +15,12 @@
     "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
     "scripts/official_manifest.py": "1aae5bd86af587511466e17308719c2e6b356be4117942809c7e6ba89e2d7399",
     "scripts/official_bundle_reader.py": "29e0015bcef7317e220159e0be13aeed990f94d09397b1ac7814131dc343e477",
-    "unity/Assets/Game/Resources/Map13/Native/entity-sprite-catalog.asset.meta": "fabc6cda4d87c967c9ab6be8fec6f6e971b60d1709ee795e8f913991340c81a7",
-    "unity/Assets/Game/Resources/Map14/Native/entity-sprite-catalog.asset.meta": "4562a18a923ca2eae718461265e60f377572362abb37e145e38234f6e2220ba9",
     "scripts/install_current_map_common_sprite_closures.py": "017ce26b67eaa7e0b1ea0374b36174a8e6b2a84c173328d6f339653123814f2a",
     "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4"
   },
   "outputs": [
     {
       "path": "unity/Assets/Official/World/Map/13/NativeEntitySprites/04a138f4f5946481de94bfbc.windows.bundle.bytes",
-      "previous_sha256": "be2798b7cea67462f609aefc4e4a87246e193d3b0a615fe503ad98a7eb0a11eb",
       "sha256": "724f8e8b32afc71195621c8109a3b6c24eeddbd7a452532fe04e576dc59cd12e",
       "meta_sha256": "b1d29f93f3ebf9fb4fc6945d3b27facda5c9bd1149b706c7df07e5029d5c3533",
       "map_class_id": 13,
@@ -9283,15 +9278,10 @@
           "source_path_id": "4954452049302035775"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-entity-sprites-source-manifest.json",
-        "package_pointer": "/packages/56"
-      },
       "format": "Same complete native image class type trees, Unity version, existing texture formats/dimensions/mips and local identities; only required atlas/texture dependencies are added"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntitySprites/04a138f4f5946481de94bfbc.windows.bundle.bytes",
-      "previous_sha256": "6d60ee7ed38d4bc17a376a5e2af3367d98cc5d9665f9c858ac5ee7cd723a36bc",
       "sha256": "ddaf5ee1c64ce42f64197a6e91f6233db493f5f299af9eec719fb4cd2c768a33",
       "meta_sha256": "72f7b3109f5344588723bada2c42f5316901c66b0f465e0a1c452506089d3bb0",
       "map_class_id": 14,
@@ -18549,10 +18539,6 @@
           "source_path_id": "4954452049302035775"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-native-entity-sprites-source-manifest.json",
-        "package_pointer": "/packages/70"
-      },
       "format": "Same complete native image class type trees, Unity version, existing texture formats/dimensions/mips and local identities; only required atlas/texture dependencies are added"
     }
   ],
@@ -18560,30 +18546,24 @@
   "selection_sha256": "adc87ebd82cd2c018e1ab0261d90d9f4db4245e12b4939f92bf37c536147c2ef",
   "catalog_updates": [
     {
-      "catalog_path": "unity/Assets/Game/Resources/Map13/Native/entity-sprite-catalog.asset",
-      "previous_sha256": "bd8993a9e5a87f6645b30ca3c6d079956d5e360e88631ff93ca1893d1268e925",
       "sha256": "c3dbcd25df742f6f4048d33027b27288096a6d5c966735c4bf6c326f53d61aef",
       "meta_sha256": "fabc6cda4d87c967c9ab6be8fec6f6e971b60d1709ee795e8f913991340c81a7",
       "packages": [
         {
           "key": "04a138f4f5946481de94bfbc",
           "payload_path": "unity/Assets/Official/World/Map/13/NativeEntitySprites/04a138f4f5946481de94bfbc.windows.bundle.bytes",
-          "previous_sha256": "be2798b7cea67462f609aefc4e4a87246e193d3b0a615fe503ad98a7eb0a11eb",
           "sha256": "724f8e8b32afc71195621c8109a3b6c24eeddbd7a452532fe04e576dc59cd12e"
         }
       ],
       "scope": "Only the listed existing package hashes change. Preserve every other catalog field, original GUID and consumer compatibility tag; other packages retain their own source records."
     },
     {
-      "catalog_path": "unity/Assets/Game/Resources/Map14/Native/entity-sprite-catalog.asset",
-      "previous_sha256": "cec1dce40aae5a0947a928021714278fd056de2549b1fb69123e65f62da8b318",
       "sha256": "84cf3c79f8ee3cb5fef2c249228d0ac7dd752b26baf1ce1a25beea82f653852f",
       "meta_sha256": "4562a18a923ca2eae718461265e60f377572362abb37e145e38234f6e2220ba9",
       "packages": [
         {
           "key": "04a138f4f5946481de94bfbc",
           "payload_path": "unity/Assets/Official/World/Map/14/NativeEntitySprites/04a138f4f5946481de94bfbc.windows.bundle.bytes",
-          "previous_sha256": "6d60ee7ed38d4bc17a376a5e2af3367d98cc5d9665f9c858ac5ee7cd723a36bc",
           "sha256": "ddaf5ee1c64ce42f64197a6e91f6233db493f5f299af9eec719fb4cd2c768a33"
         }
       ],

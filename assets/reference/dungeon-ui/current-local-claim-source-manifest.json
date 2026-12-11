@@ -25,10 +25,6 @@
     "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-claim/source-manifest.json",
     "sha256": "5e8c6623c6f40f134e54182ba96603cf913b42327893d36a291d78a8c7147944"
   },
-  "shared_confirm": {
-    "path": "assets/reference/shared-confirm-source-manifest.json",
-    "sha256": "06858e6e3648630b889bcdcc6450607238dfae550c23ee7698595845791724e3"
-  },
   "installed_outputs": [
     {
       "path": "unity/Assets/Game/Runtime/Offline/DungeonSettlementUI/IDailyDungeonClaimWindows.cs",
@@ -84,7 +80,5 @@
     }
   ],
   "scope": "Local public-result claim session and activation binding use the original current claim controller and shared confirmation with the existing persistent settlement transaction. Actual configured route, inventory/count commit, live confirm-time benefit cap, durable duplicate receipt, failed inventory write, cold reopen/retry, reserved quantity, common 06:00 day boundary and rollback protection passed. Main project compiled with the existing and new claim APIs sharing one commit method. Complete native result-window activation, report/music services and full result presentation remain pending; no private-route settlement rule is changed.",
-  "shared_runtime_consumers": {
-    "unity/Assets/Game/Runtime/Presentation/Home/Zjcs.Presentation.Home.asmdef": "assets/reference/dungeon-ui/current-result-window-source-manifest.json"
-  }
+  "shared_runtime_consumers": {}
 }

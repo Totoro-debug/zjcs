@@ -1,71 +1,5 @@
 {
   "manifest": "911_156995",
-  "originals": [
-    {
-      "id": "playable_fight_pethide",
-      "shared_dependency_bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9201.bundle",
-      "native_export_meta": {
-        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/GameObject/playable_fight_pethide.prefab.meta",
-        "sha256": "e21a550336068c58f535ad64b29005167c28212460ab6f4142bd80f71a014f38"
-      },
-      "original_game_object_name": "playable_fight_pethide",
-      "original_game_object_sha256": "8001fa07cbb1353334c8c7e783e4918e0ec9ebabd8ced6c4981be8e5df3e932d",
-      "source": {
-        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9201.bundle",
-        "bundle_hash": "505caa8cf24cdaa71208ff24534e268f",
-        "path_id": "4914958389716767836",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/505caa8cf24cdaa71208ff24534e268f.bundle",
-        "manifest": "911_156995",
-        "bundle_size": 13391,
-        "bundle_sha256": "5ef2091cef1041fe6bc89649f4f18ac922c24a88969977e887aa3b7ed5104b7a"
-      }
-    },
-    {
-      "id": "playable_fight_pethide_lowlocal",
-      "shared_dependency_bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
-      "native_export_meta": {
-        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/Playables/EC/Battle/Monster/playable_fight_pethide_lowlocal.prefab.meta",
-        "sha256": "872636db335785a50fc307d4e47008b31168be8a68296f1d5fd631598c576228"
-      },
-      "original_game_object_name": "playable_fight_pethide_lowlocal",
-      "original_game_object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350",
-      "source": {
-        "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
-        "bundle_hash": "87eed181e748863ff96503df84105a14",
-        "path_id": "1301453727255208296",
-        "origin": "apk_zip",
-        "manifest": "911_156995",
-        "apk_manifest": "895_156822",
-        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
-        "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
-        "raw_size": 4218,
-        "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
-      }
-    },
-    {
-      "id": "playable_fight_pethide_Goldpet",
-      "shared_dependency_bundle": "defaultpackage_share_076f83d00e0daeec38bc046479f4475d.bundle",
-      "native_export_meta": {
-        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/Playables/EC/Battle/Monster/playable_fight_pethide_Goldpet.prefab.meta",
-        "sha256": "4d55d94e1545b6285d41da6558632612669e6683c95c0f1a671ddf4ae4ef70a7"
-      },
-      "original_game_object_name": "playable_fight_pethide_Goldpet",
-      "original_game_object_sha256": "667219a2d0f49ee3c0560a266bafa3192d51bed84e47eee33ff6b361316bebd2",
-      "source": {
-        "bundle": "defaultpackage_share_076f83d00e0daeec38bc046479f4475d.bundle",
-        "bundle_hash": "1f687489e2021790a9cba1d9a978fb9d",
-        "path_id": "2105701826456483659",
-        "origin": "apk_zip",
-        "manifest": "911_156995",
-        "apk_manifest": "895_156822",
-        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
-        "apk_entry": "assets/yoo/DefaultPackage/1f687489e2021790a9cba1d9a978fb9d.bundle",
-        "raw_size": 18046,
-        "raw_sha256": "6a7831e93d0fa8e010573a93d1ffb730af0fccf3ae7b29599cf0acb82b3036b3"
-      }
-    }
-  ],
   "native_input_union": {
     "input_manifest": {
       "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
@@ -2990,749 +2924,642 @@
   "outputs": [
     {
       "path": "unity/Assets/Game/Resources/Combat/pet-transfer-graphs.json",
-      "previous_sha256": "b7d5a192dc27208405403d30b125c7bf040fbfe5449f6b0b2a2d5346c3bbd6a7",
       "sha256": "624d7f41a663d3aeada76651d2306356384c74d6f9fafa23e089152616e14d91",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Game/Resources/Combat/pet-transfer-graphs.json.meta",
-      "previous_sha256": "ea3e057af98897c12ef825294d7422b36d7c98c70138caa0c96f6a17a4a188ab",
       "sha256": "ea3e057af98897c12ef825294d7422b36d7c98c70138caa0c96f6a17a4a188ab",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/PetTransfer_Noise_Mask_Pro_0.shader",
-      "previous_sha256": "55b5217e1a0d75ee1759d6bec966c7e90d279ee812a23a8ddae73ea68ea9539a",
       "sha256": "55b5217e1a0d75ee1759d6bec966c7e90d279ee812a23a8ddae73ea68ea9539a",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/PetTransfer_Noise_Mask_Pro_0.shader.meta",
-      "previous_sha256": "2ab684f44476e87c7bc402841a7806a26f6aa9f35eb8ef0fdad5d9c0c4412680",
       "sha256": "2ab684f44476e87c7bc402841a7806a26f6aa9f35eb8ef0fdad5d9c0c4412680",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers.meta",
-      "previous_sha256": "bfd9ac6cb2a94b31e52d17f3e1b184b67c4b46a142be06dcd4ac5e69c1a180cb",
       "sha256": "bfd9ac6cb2a94b31e52d17f3e1b184b67c4b46a142be06dcd4ac5e69c1a180cb",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources.meta",
-      "previous_sha256": "3e7da0df1f91bcdb823c199a254cdb919833a4a9db27b472b44a1a96746454d3",
       "sha256": "3e7da0df1f91bcdb823c199a254cdb919833a4a9db27b472b44a1a96746454d3",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat.meta",
-      "previous_sha256": "3ee789e8584c5bd696c89e78222bfbdaf70522d66846e687c857e7f6f00bd5c8",
       "sha256": "3ee789e8584c5bd696c89e78222bfbdaf70522d66846e687c857e7f6f00bd5c8",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers.meta",
-      "previous_sha256": "c3293d77db01840caa3a6d6a902ce45c3cb374bf782859b4dae2ed7f2d5162eb",
       "sha256": "c3293d77db01840caa3a6d6a902ce45c3cb374bf782859b4dae2ed7f2d5162eb",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect.meta",
-      "previous_sha256": "1eb4aa283a0007e71fe24bec7b2f24bc7dfaf594fb72d65c621722286c96dc4b",
       "sha256": "1eb4aa283a0007e71fe24bec7b2f24bc7dfaf594fb72d65c621722286c96dc4b",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials.meta",
-      "previous_sha256": "fd76689dc8396d36334b9741a20f48f68a3780ae7414eec6329bc1cacd956852",
       "sha256": "fd76689dc8396d36334b9741a20f48f68a3780ae7414eec6329bc1cacd956852",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/FX_CaiHon_0002_NB_5.mat",
-      "previous_sha256": "770d2c38124b66a3338d5c17176ae6191f290399bf51ae32f73861a4ee421f1d",
       "sha256": "770d2c38124b66a3338d5c17176ae6191f290399bf51ae32f73861a4ee421f1d",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/FX_CaiHon_0002_NB_5.mat.meta",
-      "previous_sha256": "5af35e5f06bb5d7a1ad50493f33e2e9f3bb682444b8ca3e0d3e73f80c2d9937b",
       "sha256": "5af35e5f06bb5d7a1ad50493f33e2e9f3bb682444b8ca3e0d3e73f80c2d9937b",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_BaoDian_07_F 3_NB_8.mat",
-      "previous_sha256": "7a939c53dda87c73d9a39da4efa9b5492f0dd5842c6e0b815d152d0ea15a6468",
       "sha256": "7a939c53dda87c73d9a39da4efa9b5492f0dd5842c6e0b815d152d0ea15a6468",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_BaoDian_07_F 3_NB_8.mat.meta",
-      "previous_sha256": "2247dcc0ea569090e4e22c832bec4cdf96df62189d76cf407a61caf0ea082351",
       "sha256": "2247dcc0ea569090e4e22c832bec4cdf96df62189d76cf407a61caf0ea082351",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_Glow_0001_2 1.mat",
-      "previous_sha256": "3692d56344d37801aecf3d845735b78dacb9160d63086d7b6ad14043d38a5202",
       "sha256": "3692d56344d37801aecf3d845735b78dacb9160d63086d7b6ad14043d38a5202",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_Glow_0001_2 1.mat.meta",
-      "previous_sha256": "e3bf145843977353e2c37d60b45bdb4acd226c1955ae37a3914836be8fb6f8c9",
       "sha256": "e3bf145843977353e2c37d60b45bdb4acd226c1955ae37a3914836be8fb6f8c9",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_GuangDian_0002_2_NB_5.mat",
-      "previous_sha256": "3e44dc4d4f4e3f9ce3701adbd3e530e14dde853794a7ce3640dbc1ccea0ec3c9",
       "sha256": "3e44dc4d4f4e3f9ce3701adbd3e530e14dde853794a7ce3640dbc1ccea0ec3c9",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_GuangDian_0002_2_NB_5.mat.meta",
-      "previous_sha256": "c6622b76e75e577525df7de93f479ba459f934dbd57e415490b5da5343edb3c6",
       "sha256": "c6622b76e75e577525df7de93f479ba459f934dbd57e415490b5da5343edb3c6",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_GuangDian_0003_5_NB_8_B.mat",
-      "previous_sha256": "618862e2a22df7c759a3e2a262b7f2c576f6a2de6588e7edac91eccdd499bebb",
       "sha256": "618862e2a22df7c759a3e2a262b7f2c576f6a2de6588e7edac91eccdd499bebb",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_GuangDian_0003_5_NB_8_B.mat.meta",
-      "previous_sha256": "0c14af0dfeb1a90e501a4466e6e1c918c189aa38547696efe327da3faf9dbcec",
       "sha256": "0c14af0dfeb1a90e501a4466e6e1c918c189aa38547696efe327da3faf9dbcec",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_GuangDian_155_13_NB_5_B.mat",
-      "previous_sha256": "b48e97ebb07ab748fd466c480bc15a5097bd3080308ef4af9f9ace728a1943b8",
       "sha256": "b48e97ebb07ab748fd466c480bc15a5097bd3080308ef4af9f9ace728a1943b8",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_GuangDian_155_13_NB_5_B.mat.meta",
-      "previous_sha256": "c66452d431e1c4302aa541a3e913fcfe77a357b5181d62d9ea368facb4ef8f21",
       "sha256": "c66452d431e1c4302aa541a3e913fcfe77a357b5181d62d9ea368facb4ef8f21",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_GuangDian_155_1_F 8F_NB_6.mat",
-      "previous_sha256": "05a2d430fa5c2e2d0db550e45975d23d92cd90392167b10b2c20c4b4cf09dcf6",
       "sha256": "05a2d430fa5c2e2d0db550e45975d23d92cd90392167b10b2c20c4b4cf09dcf6",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_GuangDian_155_1_F 8F_NB_6.mat.meta",
-      "previous_sha256": "330d547472e74e20bcdf3738e24e1d800599ede30557274aacf2f6a2ab7b696b",
       "sha256": "330d547472e74e20bcdf3738e24e1d800599ede30557274aacf2f6a2ab7b696b",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_GuangDian_155_1_F 8F_NB_8.mat",
-      "previous_sha256": "578efae8ac4dfebcc97bf8415cb4d28724fd086724ff788051418b57e0a253cd",
       "sha256": "578efae8ac4dfebcc97bf8415cb4d28724fd086724ff788051418b57e0a253cd",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_GuangDian_155_1_F 8F_NB_8.mat.meta",
-      "previous_sha256": "d1b9fb7c6f9a86c7cf1ee4cb5e57ce3111b2f542b9d4ee63242621d896a1d5e0",
       "sha256": "d1b9fb7c6f9a86c7cf1ee4cb5e57ce3111b2f542b9d4ee63242621d896a1d5e0",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_GuangDian_156_NB_3_B.mat",
-      "previous_sha256": "8543f612040254745d3ce13906a7c55450855d32bf93f85bbbef962ae26a15ac",
       "sha256": "8543f612040254745d3ce13906a7c55450855d32bf93f85bbbef962ae26a15ac",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_GuangDian_156_NB_3_B.mat.meta",
-      "previous_sha256": "3e0571370adad125c601d141045ea605ee8fcca7701471609027bd597d189433",
       "sha256": "3e0571370adad125c601d141045ea605ee8fcca7701471609027bd597d189433",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_GuangDian_68.mat",
-      "previous_sha256": "0faff22c17b97a74e34053aa57ead7a9930324eb2f98d4518524c5cf6d96cc82",
       "sha256": "0faff22c17b97a74e34053aa57ead7a9930324eb2f98d4518524c5cf6d96cc82",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_GuangDian_68.mat.meta",
-      "previous_sha256": "7f9abd4317ccc149b40581c38ec8d4ebcd2015ab65252eddea5a7dd4ffb5bba8",
       "sha256": "7f9abd4317ccc149b40581c38ec8d4ebcd2015ab65252eddea5a7dd4ffb5bba8",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_GuangDian_87_C 10_NB_3.mat",
-      "previous_sha256": "ede9560ee8200dfe3e6285059a3cef5954a95e0c1fe70bc56fe94cdd97ec923b",
       "sha256": "ede9560ee8200dfe3e6285059a3cef5954a95e0c1fe70bc56fe94cdd97ec923b",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_GuangDian_87_C 10_NB_3.mat.meta",
-      "previous_sha256": "444a3fa630d7a0112dda89256c4f6237ae2d12c4ad2e5689c31ca9329cf10bb5",
       "sha256": "444a3fa630d7a0112dda89256c4f6237ae2d12c4ad2e5689c31ca9329cf10bb5",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_Guangquan_23_F.mat",
-      "previous_sha256": "064df181151b4868d14be426a2a6786b4556464759b3b9ed8cc9b60f743d9008",
       "sha256": "064df181151b4868d14be426a2a6786b4556464759b3b9ed8cc9b60f743d9008",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_Guangquan_23_F.mat.meta",
-      "previous_sha256": "1adf24117f2203f731eed730e284b129bd8c138882837fc06d32d459d00be659",
       "sha256": "1adf24117f2203f731eed730e284b129bd8c138882837fc06d32d459d00be659",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_Star_0001 4F_NB_8_B.mat",
-      "previous_sha256": "57d95a4d5be887e1b1ff3e5417bb3949b0b9881ba19235f0262804f680749a33",
       "sha256": "57d95a4d5be887e1b1ff3e5417bb3949b0b9881ba19235f0262804f680749a33",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_Star_0001 4F_NB_8_B.mat.meta",
-      "previous_sha256": "d4d1df7c25f97bce8818e75cb6f7e1da7dc16ace39d1f3c043d2270fb70031ea",
       "sha256": "d4d1df7c25f97bce8818e75cb6f7e1da7dc16ace39d1f3c043d2270fb70031ea",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_TuoWei_0002_6_NB_8_B.mat",
-      "previous_sha256": "7b923e5167032f0441309b7998b01d4b1e8d54d5c190d8d8a25dad9d27491c01",
       "sha256": "7b923e5167032f0441309b7998b01d4b1e8d54d5c190d8d8a25dad9d27491c01",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_TuoWei_0002_6_NB_8_B.mat.meta",
-      "previous_sha256": "ccfc0c542751f8a10a11275e7c3b740767d1c5ca603100b73c9257c4babd6267",
       "sha256": "ccfc0c542751f8a10a11275e7c3b740767d1c5ca603100b73c9257c4babd6267",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_Yuan_0001_2.mat",
-      "previous_sha256": "d5a02d66a3e440d84a7f41b1c6b12b848d1924f3757ea23a2022161c1ea70d26",
       "sha256": "d5a02d66a3e440d84a7f41b1c6b12b848d1924f3757ea23a2022161c1ea70d26",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_Yuan_0001_2.mat.meta",
-      "previous_sha256": "ef364d1a9a3ac4d4881ba63ee7665b3e805eb86668bd6a3f2c08fb6328b5206b",
       "sha256": "ef364d1a9a3ac4d4881ba63ee7665b3e805eb86668bd6a3f2c08fb6328b5206b",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_Yuan_0001_4.mat",
-      "previous_sha256": "239e09c85065a6b9a34b18d54f31422f9c1e8c97ab429dd268bb8a73cc1bdfff",
       "sha256": "239e09c85065a6b9a34b18d54f31422f9c1e8c97ab429dd268bb8a73cc1bdfff",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_Yuan_0001_4.mat.meta",
-      "previous_sha256": "a0c97587311fe5182b5d75308c68b97c6c0c1066a9cd8cfadf3aca9710526948",
       "sha256": "a0c97587311fe5182b5d75308c68b97c6c0c1066a9cd8cfadf3aca9710526948",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_glow01add.mat",
-      "previous_sha256": "9b0cb4250e925a0dccbadb9139160db3cd2f43fca4b4617b6dbd488161199493",
       "sha256": "9b0cb4250e925a0dccbadb9139160db3cd2f43fca4b4617b6dbd488161199493",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_glow01add.mat.meta",
-      "previous_sha256": "526a080bdfc5ea5dbb1182ce84f1338419a934fdb8a7990bd286f07a50d86d25",
       "sha256": "526a080bdfc5ea5dbb1182ce84f1338419a934fdb8a7990bd286f07a50d86d25",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_glow02 3.mat",
-      "previous_sha256": "2d46502fd7cf381826ec6d514942acfcd85d37ee6aa24dae507451623837c30b",
       "sha256": "2d46502fd7cf381826ec6d514942acfcd85d37ee6aa24dae507451623837c30b",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_glow02 3.mat.meta",
-      "previous_sha256": "b169638162d3f3f5f964cb47e097de08bbc3ed7d573205ef3a3b1c3e1635bea4",
       "sha256": "b169638162d3f3f5f964cb47e097de08bbc3ed7d573205ef3a3b1c3e1635bea4",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_glow02.mat",
-      "previous_sha256": "eb07b59bd26732b9d74bd93d18d77943da447fce50fe814db20d8a7607d7f604",
       "sha256": "eb07b59bd26732b9d74bd93d18d77943da447fce50fe814db20d8a7607d7f604",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_glow02.mat.meta",
-      "previous_sha256": "b5b73559859df0ce942bf83b1bb31047002add621bc108cd8c7270de1ac46cb4",
       "sha256": "b5b73559859df0ce942bf83b1bb31047002add621bc108cd8c7270de1ac46cb4",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_glow02_2.mat",
-      "previous_sha256": "2c0b7fa2d7c6bb11be0f69ce08eb6510a89ab886002308771736310e51a06569",
       "sha256": "2c0b7fa2d7c6bb11be0f69ce08eb6510a89ab886002308771736310e51a06569",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/Materials/Fx_glow02_2.mat.meta",
-      "previous_sha256": "557d5d415034c28819a7b91441df92af52bf8468ff26b9446ce3998b7c8577f6",
       "sha256": "557d5d415034c28819a7b91441df92af52bf8468ff26b9446ce3998b7c8577f6",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/models.meta",
-      "previous_sha256": "d502a78c63f792f37ea9d29979939d21bf6898bcfedc98c01aac46d9a42dd656",
       "sha256": "d502a78c63f792f37ea9d29979939d21bf6898bcfedc98c01aac46d9a42dd656",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/models/Cylinder002_9.asset",
-      "previous_sha256": "a166bbcbb2a1267a08a356a35259a78ce7ba2bfb8b2bc8f383ad564364d4d587",
       "sha256": "a166bbcbb2a1267a08a356a35259a78ce7ba2bfb8b2bc8f383ad564364d4d587",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/models/Cylinder002_9.asset.meta",
-      "previous_sha256": "99f15d0180413e8a492fed03038f5eb76b4288708586627c648095d51809a2c3",
       "sha256": "99f15d0180413e8a492fed03038f5eb76b4288708586627c648095d51809a2c3",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/models/Plane01.asset",
-      "previous_sha256": "4804a0d5faf99fc8c78fe419337fdef73f60df3e507e698c63db3e55a7f81bcf",
       "sha256": "4804a0d5faf99fc8c78fe419337fdef73f60df3e507e698c63db3e55a7f81bcf",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/models/Plane01.asset.meta",
-      "previous_sha256": "357cc25cbbd91496e1320379b674ab658af83eec9e678ba91dca87a0e14c5cf8",
       "sha256": "357cc25cbbd91496e1320379b674ab658af83eec9e678ba91dca87a0e14c5cf8",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures.meta",
-      "previous_sha256": "7e148606b6e5b389d30ee5f6b1d2a86c3baa50e9428f686c582cafa1ccc126b8",
       "sha256": "7e148606b6e5b389d30ee5f6b1d2a86c3baa50e9428f686c582cafa1ccc126b8",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/FX_CaiHon_0002.texture.asset",
-      "previous_sha256": "6205af2622eb0331f43141a21361e5fc0bf8a609f8c71d26682b597b4382504d",
       "sha256": "6205af2622eb0331f43141a21361e5fc0bf8a609f8c71d26682b597b4382504d",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/FX_CaiHon_0002.texture.asset.meta",
-      "previous_sha256": "821918fbf88978b98ccaf2cbdd27d1970111370ea07b3af7074b2563e7da30d6",
       "sha256": "821918fbf88978b98ccaf2cbdd27d1970111370ea07b3af7074b2563e7da30d6",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_BaoDian_07_F.texture.asset",
-      "previous_sha256": "ee6a996210f27f0b23297f899b932915ce10e7daac9e433322a30abf0d928700",
       "sha256": "ee6a996210f27f0b23297f899b932915ce10e7daac9e433322a30abf0d928700",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_BaoDian_07_F.texture.asset.meta",
-      "previous_sha256": "871d3faa17e484096654fc956183be858f36d9a87382c35f527015e531d5f88c",
       "sha256": "871d3faa17e484096654fc956183be858f36d9a87382c35f527015e531d5f88c",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_Glow_0001.texture.asset",
-      "previous_sha256": "996eecec1507b25c19f2c263c92272aca72461244ab3e6a96cd3c48c13c18f47",
       "sha256": "996eecec1507b25c19f2c263c92272aca72461244ab3e6a96cd3c48c13c18f47",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_Glow_0001.texture.asset.meta",
-      "previous_sha256": "c9b12ddb982f42408692e8ab51e253858818f089c3d466706e9e804952937b1b",
       "sha256": "c9b12ddb982f42408692e8ab51e253858818f089c3d466706e9e804952937b1b",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_GuangDian_0002.texture.asset",
-      "previous_sha256": "e82ee0d13727901b26aac12e5b461228b36b91c673631945ddc5297a8d2a88c2",
       "sha256": "e82ee0d13727901b26aac12e5b461228b36b91c673631945ddc5297a8d2a88c2",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_GuangDian_0002.texture.asset.meta",
-      "previous_sha256": "01ba396e4d3525bc69129ad7522cd1adadceca8a0ba295f8889216a5be0aac8c",
       "sha256": "01ba396e4d3525bc69129ad7522cd1adadceca8a0ba295f8889216a5be0aac8c",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_GuangDian_0003.texture.asset",
-      "previous_sha256": "d023e1bb4d4847c00c0f1e977e9918344c68635fe29948c7e9d469a24d419f30",
       "sha256": "d023e1bb4d4847c00c0f1e977e9918344c68635fe29948c7e9d469a24d419f30",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_GuangDian_0003.texture.asset.meta",
-      "previous_sha256": "da4f992704bd2a64e86731748278efe519f8acfa5d6362d94f9d55742088cbac",
       "sha256": "da4f992704bd2a64e86731748278efe519f8acfa5d6362d94f9d55742088cbac",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_GuangDian_155_1_F.texture.asset",
-      "previous_sha256": "ff9e0cd268da7f1beab8c772674474ba6e1fb1bb1ffe0ec02c6cb0d9ba4fe248",
       "sha256": "ff9e0cd268da7f1beab8c772674474ba6e1fb1bb1ffe0ec02c6cb0d9ba4fe248",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_GuangDian_155_1_F.texture.asset.meta",
-      "previous_sha256": "e45ab2814f4d3bf4bddcd73a2f3f2b2890a2d324bce832f90a3acd27ccd0ce9a",
       "sha256": "e45ab2814f4d3bf4bddcd73a2f3f2b2890a2d324bce832f90a3acd27ccd0ce9a",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_GuangDian_155_5.texture.asset",
-      "previous_sha256": "deb95dacf77a34d8c3fb247759c6334475b927b18c79e96edf2585f3b06cbada",
       "sha256": "deb95dacf77a34d8c3fb247759c6334475b927b18c79e96edf2585f3b06cbada",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_GuangDian_155_5.texture.asset.meta",
-      "previous_sha256": "57c665dc3a8bb403ef7e688928cf87df988403b4895fae3669368e9ec276ef9b",
       "sha256": "57c665dc3a8bb403ef7e688928cf87df988403b4895fae3669368e9ec276ef9b",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_GuangDian_156.texture.asset",
-      "previous_sha256": "f98041f54f820161f750ee136d8b480a014b0796b4ca1355df226253d4cecb3b",
       "sha256": "f98041f54f820161f750ee136d8b480a014b0796b4ca1355df226253d4cecb3b",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_GuangDian_156.texture.asset.meta",
-      "previous_sha256": "1ec127ba3b4558d4a83d6d9e09b300df17cd276ccd3e73693fef81d960b331df",
       "sha256": "1ec127ba3b4558d4a83d6d9e09b300df17cd276ccd3e73693fef81d960b331df",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_GuangDian_68.texture.asset",
-      "previous_sha256": "4c30f5da0ec18204d9ed4c5c027d4ea8e3e7d2089d9b1ed1113f42d7ca389407",
       "sha256": "4c30f5da0ec18204d9ed4c5c027d4ea8e3e7d2089d9b1ed1113f42d7ca389407",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_GuangDian_68.texture.asset.meta",
-      "previous_sha256": "0ed2a7557de514c9d1b08a7955a02beea883b59bc989e4e447a180de9a13b6a8",
       "sha256": "0ed2a7557de514c9d1b08a7955a02beea883b59bc989e4e447a180de9a13b6a8",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_GuangDian_87_C.texture.asset",
-      "previous_sha256": "8a676ae40c18d357ef9dfe064ec397790d14eb431def5ab834d5334bafd46047",
       "sha256": "8a676ae40c18d357ef9dfe064ec397790d14eb431def5ab834d5334bafd46047",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_GuangDian_87_C.texture.asset.meta",
-      "previous_sha256": "e799e02273138f02f676a58bc4798b392470d18bab56182146a86621518b519d",
       "sha256": "e799e02273138f02f676a58bc4798b392470d18bab56182146a86621518b519d",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_Guangquan_23_F.texture.asset",
-      "previous_sha256": "12240bc124d538ae1edd0cc5661824a4af3f8232caf4bd77d99ba1bdf08ad352",
       "sha256": "12240bc124d538ae1edd0cc5661824a4af3f8232caf4bd77d99ba1bdf08ad352",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_Guangquan_23_F.texture.asset.meta",
-      "previous_sha256": "f138ec2e97214529ce122e62235e9440a88986bd5463b85a49860cce26f7a6d2",
       "sha256": "f138ec2e97214529ce122e62235e9440a88986bd5463b85a49860cce26f7a6d2",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_RaoDon_0002.texture.asset",
-      "previous_sha256": "9c4799155d2f15995de733f3431d31c7f533d7919869441eea510c8edbdc1291",
       "sha256": "9c4799155d2f15995de733f3431d31c7f533d7919869441eea510c8edbdc1291",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_RaoDon_0002.texture.asset.meta",
-      "previous_sha256": "741831e80856fe518338cca850f9bf880120d8a1a7df660845f8a7aeca1fb2fb",
       "sha256": "741831e80856fe518338cca850f9bf880120d8a1a7df660845f8a7aeca1fb2fb",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_Star_0001.texture.asset",
-      "previous_sha256": "d5a1f9e89b9494d0ca8a6a038ee0bb2120db29e98edf7edcec82bef840b8f6d8",
       "sha256": "d5a1f9e89b9494d0ca8a6a038ee0bb2120db29e98edf7edcec82bef840b8f6d8",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_Star_0001.texture.asset.meta",
-      "previous_sha256": "ddb500dc7b14481958cf18573be94a4da182b8d473157919ead80899c255f733",
       "sha256": "ddb500dc7b14481958cf18573be94a4da182b8d473157919ead80899c255f733",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_TuoWei_0002.texture.asset",
-      "previous_sha256": "9e17c70385390ad1487dfd6ae869bf57ec35c2d85164493c75c8502614a49c93",
       "sha256": "9e17c70385390ad1487dfd6ae869bf57ec35c2d85164493c75c8502614a49c93",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_TuoWei_0002.texture.asset.meta",
-      "previous_sha256": "3e2b3d695e2f6487579fa3f11d9725afe3a2158099cac6036941d96668dca5f4",
       "sha256": "3e2b3d695e2f6487579fa3f11d9725afe3a2158099cac6036941d96668dca5f4",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_WenLi_20_F.texture.asset",
-      "previous_sha256": "bbfb8af09b5e3cbd0ab751a72ea05be4564575f56c901f7cae47299459c4ef0b",
       "sha256": "bbfb8af09b5e3cbd0ab751a72ea05be4564575f56c901f7cae47299459c4ef0b",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_WenLi_20_F.texture.asset.meta",
-      "previous_sha256": "81b1fe008b665d1671bb0ce599fd10d2454c01cbf0a21d3bf15cb1d83269b642",
       "sha256": "81b1fe008b665d1671bb0ce599fd10d2454c01cbf0a21d3bf15cb1d83269b642",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_Yuan_0001.texture.asset",
-      "previous_sha256": "b8def75af1a447ff3ccd61ba834e31bc0545de07ee8d3369b442a3bea876d444",
       "sha256": "b8def75af1a447ff3ccd61ba834e31bc0545de07ee8d3369b442a3bea876d444",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_Yuan_0001.texture.asset.meta",
-      "previous_sha256": "7f702a41e7ea938b1ad88cfc883d941ee0ff37c8a21ed286c8a90ce65090a7d5",
       "sha256": "7f702a41e7ea938b1ad88cfc883d941ee0ff37c8a21ed286c8a90ce65090a7d5",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_glow02_0.texture.asset",
-      "previous_sha256": "f1028695d7fff76d11b1ea0aec8b6a1b956d025b4e14f3b58cfdb9f582c912fe",
       "sha256": "f1028695d7fff76d11b1ea0aec8b6a1b956d025b4e14f3b58cfdb9f582c912fe",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Effect/textures/Fx_glow02_0.texture.asset.meta",
-      "previous_sha256": "93677023d11d0211ab45f8d3ab466b46db1b8f1be1d9f2bae75cd3cf44de2c41",
       "sha256": "93677023d11d0211ab45f8d3ab466b46db1b8f1be1d9f2bae75cd3cf44de2c41",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/GameObject.meta",
-      "previous_sha256": "57102f853c67b4e1ce42f802065c8663e424e635bb8a768efc22186663fc7013",
       "sha256": "57102f853c67b4e1ce42f802065c8663e424e635bb8a768efc22186663fc7013",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/GameObject/playable_fight_pethide.prefab",
-      "previous_sha256": "5a49f9a396a35f9dc8b43f010d9158584dbcde0ceecc9c6818e8fdfd1d73dd6b",
       "sha256": "5a49f9a396a35f9dc8b43f010d9158584dbcde0ceecc9c6818e8fdfd1d73dd6b",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/GameObject/playable_fight_pethide.prefab.meta",
-      "previous_sha256": "806dacd5889d66cda3845fa65978e30f777a3b1a6810ef6ee25c47f6bdee9f1d",
       "sha256": "806dacd5889d66cda3845fa65978e30f777a3b1a6810ef6ee25c47f6bdee9f1d",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Prefabs.meta",
-      "previous_sha256": "66024f2f8bd29c82bef5666a90f9c44153cc84264c5daf36902c1956e4b33e81",
       "sha256": "66024f2f8bd29c82bef5666a90f9c44153cc84264c5daf36902c1956e4b33e81",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Prefabs/Playables.meta",
-      "previous_sha256": "77ec86f97ca74bc4ce4014c04137e3b55871b5f61aa0356949cd97e10120f72a",
       "sha256": "77ec86f97ca74bc4ce4014c04137e3b55871b5f61aa0356949cd97e10120f72a",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Prefabs/Playables/EC.meta",
-      "previous_sha256": "7e6fd1776f8c2830064b34b368124b1b8726f4033ff9fe1177a252796801f122",
       "sha256": "7e6fd1776f8c2830064b34b368124b1b8726f4033ff9fe1177a252796801f122",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Prefabs/Playables/EC/Battle.meta",
-      "previous_sha256": "fe435c56f63b94290c21981539517aef1fcf3769052bd5b31a3bb0c438108d9a",
       "sha256": "fe435c56f63b94290c21981539517aef1fcf3769052bd5b31a3bb0c438108d9a",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Prefabs/Playables/EC/Battle/Monster.meta",
-      "previous_sha256": "8df8698e2d8a2f839c270e851de3a8f35c60b661e83d3be068afed4d33046558",
       "sha256": "8df8698e2d8a2f839c270e851de3a8f35c60b661e83d3be068afed4d33046558",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Prefabs/Playables/EC/Battle/Monster/playable_fight_pethide_Goldpet.prefab",
-      "previous_sha256": "e333453432efd41b6bb135f54841f850436cc3db030f508a4c468c0e58d95f58",
       "sha256": "e333453432efd41b6bb135f54841f850436cc3db030f508a4c468c0e58d95f58",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Prefabs/Playables/EC/Battle/Monster/playable_fight_pethide_Goldpet.prefab.meta",
-      "previous_sha256": "ff1b2d3b8f3bc0ec668682daf42fa16d53e0f06c3bd8a328d94f11a3c92bd1ea",
       "sha256": "ff1b2d3b8f3bc0ec668682daf42fa16d53e0f06c3bd8a328d94f11a3c92bd1ea",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Prefabs/Playables/EC/Battle/Monster/playable_fight_pethide_lowlocal.prefab",
-      "previous_sha256": "82e8f341a8e6cf78b1ecddabc9ad245fa13ee4a838f79d014084ddbf53d7e1d0",
       "sha256": "82e8f341a8e6cf78b1ecddabc9ad245fa13ee4a838f79d014084ddbf53d7e1d0",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Prefabs/Playables/EC/Battle/Monster/playable_fight_pethide_lowlocal.prefab.meta",
-      "previous_sha256": "d177acc039da63b9999229a61ca6a62001fe63e5ae77db869d1792912107dc22",
       "sha256": "d177acc039da63b9999229a61ca6a62001fe63e5ae77db869d1792912107dc22",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Wwise.meta",
-      "previous_sha256": "90ebb89d16a176cb8d130f43a36da150801495b522e7a6747880d2337eb8dc07",
       "sha256": "90ebb89d16a176cb8d130f43a36da150801495b522e7a6747880d2337eb8dc07",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Wwise/ScriptableObjects.meta",
-      "previous_sha256": "ceb2991bee6cd49ba13024a4195d4d19af946c230f86cd1920cd2f0be8e0ca86",
       "sha256": "ceb2991bee6cd49ba13024a4195d4d19af946c230f86cd1920cd2f0be8e0ca86",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Wwise/ScriptableObjects/Event.meta",
-      "previous_sha256": "5ce4944944238510c811517117063c7ab23a459642b90a16d002ee29549c83d7",
       "sha256": "5ce4944944238510c811517117063c7ab23a459642b90a16d002ee29549c83d7",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Wwise/ScriptableObjects/Event/7FAF45CE-17E9-4F3D-93C0-234CED34F8B2.asset",
-      "previous_sha256": "e4b90d7c1672d721f469c3c819f9083a3bb1aec08e87d70a03caf547309ac08d",
       "sha256": "e4b90d7c1672d721f469c3c819f9083a3bb1aec08e87d70a03caf547309ac08d",
       "format_changed": false,
       "required_dependency": false
     },
     {
       "path": "unity/Assets/Official/Combat/PetTransfers/Resources/Combat/PetTransfers/Wwise/ScriptableObjects/Event/7FAF45CE-17E9-4F3D-93C0-234CED34F8B2.asset.meta",
-      "previous_sha256": "bb29dff57ad03b902f33478fab4d3113004733c1299d7c0f928cb3c06226b8bd",
       "sha256": "bb29dff57ad03b902f33478fab4d3113004733c1299d7c0f928cb3c06226b8bd",
       "format_changed": false,
       "required_dependency": false

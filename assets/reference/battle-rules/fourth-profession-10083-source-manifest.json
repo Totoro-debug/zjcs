@@ -112,7 +112,6 @@
         "raw_size": 6879371,
         "raw_sha256": "4ac3d96c533455cd6c1af8f2c64a3276f4fc21d95764c118f2e4c6fb2de03578"
       },
-      "legacy_prefix": false,
       "payload_sha256": "9f47dd14d3ea905062a5aaef652030029ace3534a914149d676541146896b5f3",
       "entities": {
         "11992": {
@@ -483,7 +482,6 @@
         "raw_size": 6879371,
         "raw_sha256": "4ac3d96c533455cd6c1af8f2c64a3276f4fc21d95764c118f2e4c6fb2de03578"
       },
-      "legacy_prefix": false,
       "payload_sha256": "b118c5f8f535d0e665757f530fcbb862e6b7c56078052b011e93ba8d9ff07a2f",
       "entities": {
         "10026": {
@@ -554,7 +552,6 @@
         "raw_size": 6879371,
         "raw_sha256": "4ac3d96c533455cd6c1af8f2c64a3276f4fc21d95764c118f2e4c6fb2de03578"
       },
-      "legacy_prefix": false,
       "payload_sha256": "0a62ba327bfd35a69bc52ed48cbc2bf103a677f59505e9317551008ca1cea27b",
       "entities": {
         "24378": {
@@ -786,7 +783,6 @@
         "raw_size": 6879371,
         "raw_sha256": "4ac3d96c533455cd6c1af8f2c64a3276f4fc21d95764c118f2e4c6fb2de03578"
       },
-      "legacy_prefix": false,
       "payload_sha256": "8e8e70185871882b0eb88346e8cf5021942c39f0853811783ef17d08ae8608d0",
       "entities": {
         "11990": {
@@ -2326,10 +2322,6 @@
     "count": 456,
     "sha256": "8f2fbe4b133ffd7035125fc7c75c666265265794a35a4f30296545a4b7a9c393"
   },
-  "reused_native_conversion": {
-    "path": "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json",
-    "sha256": "cdd9985436816a9e37c4c6d6788d4f95b974b016533ce9cbcfa125c61d9de069"
-  },
   "formatters": [
     {
       "path": ".tools/source-packages/current/903_156948/official-code/common-source/Common/ActionComponent.cs",
@@ -2678,12 +2670,7 @@
     "path": "scripts/prepare_third_profession_skill_sources.py",
     "sha256": "9c813af99fe228e1ec65273a815cc58eed685aa30dc381aa64c9659831bbd4e8"
   },
-  "additional_native_conversions": [
-    {
-      "path": "assets/reference/battle-animation/profession-status-assets-source-manifest.json",
-      "sha256": "a1eff5cb4c75671e724c44cc2dc2f656eda80591efbb4ac8d44785b8e1a92b3e"
-    }
-  ],
+  "additional_native_conversions": [],
   "entry_generator": {
     "path": "scripts/prepare_fourth_profession_skill_sources.py",
     "sha256": "5b2b735a98ee4f566e94117e0f78f7d916fd9b523ae07d7346f3dce29ec8d4e4"

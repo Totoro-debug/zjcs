@@ -85,7 +85,6 @@
   "outputs": [
     {
       "path": "unity/Assets/Game/Resources/Dungeons/UI/ItemAwardIcon.prefab",
-      "previous": null,
       "staged": {
         "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-item-award/staged/unity/Assets/Game/Resources/Dungeons/UI/ItemAwardIcon.prefab",
         "sha256": "0c80c991d3f54b49eb6d9c05002357a97fbbb78e438883c770a9d7f717ec11a1"
@@ -93,7 +92,6 @@
     },
     {
       "path": "unity/Assets/Game/Resources/Dungeons/UI/ItemAwardIcon.prefab.meta",
-      "previous": null,
       "staged": {
         "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-item-award/staged/unity/Assets/Game/Resources/Dungeons/UI/ItemAwardIcon.prefab.meta",
         "sha256": "2e85f7c568711d1d8087d7aa576c29a2833e4f2ea3a48314c4c7ef200f5399b1"
@@ -2726,10 +2724,6 @@
       "sha256": "2e85f7c568711d1d8087d7aa576c29a2833e4f2ea3a48314c4c7ef200f5399b1"
     },
     {
-      "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
-      "sha256": "05270425ad8e74fd391f585ed4fb4b77868720fd8fd248722bea73d9f080642f"
-    },
-    {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonUiBindingModule.cs",
       "sha256": "2eee8c1b74fb12cc19d8b26f24e874a7a265cb1ca794cfd117e325871d5ef465"
     },
@@ -2836,18 +2830,7 @@
           "sha256": "5fbc933ec6a8fd1626efaec4605104e73fe37a695c58d43941eebfd3a266dfa3"
         }
       }
-    ],
-    "output": {
-      "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
-      "previous": {
-        "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
-        "sha256": "1ec919a08fc6249eb711c879ced39628ee3dbf28dfa21334d933cf93e30f4a52"
-      },
-      "staged": {
-        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-item-award/bindings.json",
-        "sha256": "e8f0358e0a8bacba8c6e8b41976c722c0bd9ce3fe56cfd73a69ea654d9f16799"
-      }
-    }
+    ]
   },
   "recovered_result_roots": {
     "source": {
@@ -2985,13 +2968,5 @@
       }
     ]
   },
-  "shared_runtime_consumers": {
-    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPlayerRowAdapter.cs": "assets/reference/dungeon-ui/current-result-window-source-manifest.json",
-    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPanelAdapter.cs": "assets/reference/dungeon-ui/current-result-window-source-manifest.json",
-    "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.Dungeons.cs": "assets/reference/dungeon-ui/current-probability-source-manifest.json",
-    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultItemIconAdapter.cs": "assets/reference/dungeon-ui/current-reward-catalog-source-manifest.json",
-    "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json": "assets/reference/dungeon-ui/current-probability-source-manifest.json",
-    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonUiBindingModule.cs": "assets/reference/dungeon-ui/current-node-reward-source-manifest.json",
-    "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.NpcAdventureBattle.cs": "assets/reference/dungeon-ui/current-node-reward-source-manifest.json"
-  }
+  "shared_runtime_consumers": {}
 }

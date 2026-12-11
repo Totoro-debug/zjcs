@@ -1,40 +1,7 @@
 {
   "format": 1,
-  "native_manifest": "871_156598",
-  "native_source_receipt": {
-    "path": "assets/reference/official-map/map13-native-minimap-mark-dialogs-source-manifest.json",
-    "sha256": "013803703a930f3cb05100eda84f1f245a3dfb42fd7daaff1272cf7c2b96c5fe",
-    "hashLineEndings": "LF"
-  },
   "operation": "Bind complete already restored original marker dialog prefabs and sprites by their original UI addresses, plus the separately restored current 884 ScreenBlur material by its actual GUID. No prefab, texture, shader, material, animation or layout payload is rewritten. Native 871 provenance remains separate from selected 884 marker configuration and blur conversion.",
   "inputs": [
-    {
-      "path": "unity/Assets/Official/World/Map/13/NativeMiniMapMarkDialogs/Prefabs/UI/Map/MiniMap/MiniMapMarkDialog/MiniMapDisplayMarkDialog.prefab",
-      "sha256": "2a60ef379de842071b97ae6ab5cc236e2f388d2081da7b76b8ac19aba172341f"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/13/NativeMiniMapMarkDialogs/Prefabs/UI/Map/MiniMap/MiniMapMarkDialog/MiniMapDisplayMarkDialog.prefab.meta",
-      "sha256": "893f5e64ec0ec4398bb0977c293f500853645d0d89f4d533efbce96bb3555786",
-      "hashLineEndings": "LF"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/13/NativeMiniMapMarkDialogs/Prefabs/UI/Map/MiniMap/MiniMapMarkDialog/MiniMapEntryMarkDialog.prefab",
-      "sha256": "4090b15da028bdb6f327d26206a90e3079795e24d4f501a94eb577082a21bdfb"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/13/NativeMiniMapMarkDialogs/Prefabs/UI/Map/MiniMap/MiniMapMarkDialog/MiniMapEntryMarkDialog.prefab.meta",
-      "sha256": "3dd9c3b490198f0c28a0ef1a0307b20f0d1e1e5c2687a14dbf58c58554d79017",
-      "hashLineEndings": "LF"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/13/NativeMiniMapMarkDialogs/Prefabs/UI/Map/MiniMap/MiniMapMarkDialog/MiniMapWayPointMarkDialog.prefab",
-      "sha256": "55ad233926ad27943132e4770db895ec379f519cb94ce592d4d29baa681227de"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/13/NativeMiniMapMarkDialogs/Prefabs/UI/Map/MiniMap/MiniMapMarkDialog/MiniMapWayPointMarkDialog.prefab.meta",
-      "sha256": "41315c44084843902d5d475a9f15ba42591c889e0fe29a76159a3eb936dccdba",
-      "hashLineEndings": "LF"
-    },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapMarkDialogs/Image/ItemIcon/Money/Money_57_Tili.asset",
       "sha256": "348abcde187f373a59003772bbf4db85f2f1bb60db3579b43b92418b8041a44d"
@@ -225,11 +192,6 @@
       "hashLineEndings": "LF"
     }
   ],
-  "blur_source_receipt": {
-    "path": "assets/reference/partner-friendship-window-source-manifest.json",
-    "sha256": "163815d9b38da6528271cbeb4c61bb39944ca605c5f912420ba00798567128b7",
-    "hashLineEndings": "LF"
-  },
   "output": {
     "path": "unity/Assets/Game/Resources/MainlineMiniMap/mark-dialog-assets.asset",
     "sha256": "dd46500f9700c526f539c742e6f32839c8ea38315fe00977ef4c8a36b3f49484",

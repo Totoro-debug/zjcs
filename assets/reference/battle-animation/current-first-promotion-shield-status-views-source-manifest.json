@@ -3,7 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/battle-animation/first-promotion-status-assets-source-manifest.json": "cee1b517d25192ceb5ec40e7201ef5260642d7b895bca0dc980f3a4210173c7e",
     "unity/Assets/Game/Runtime/Official/EntityViews/ECViewDriver.cs.meta": "626ea46d38a919d2d9707696b2a6597398e3ff197685a71a5c849cb14e17e80b",
     "unity/Assets/Game/Runtime/Official/EntityViews/ECViewDriver.cs": "50005bf41df35ab989c891c6c04655ea04678864bbdd4b7f275d65e6c58ea5dd",
     ".tools/source-packages/cloud/DefaultPackage/24aa6b1515e21000b87c5898877850ed.bundle": "2f3028a15a7f2102ebf67a5fda3e5a1360ece847da7b3dd20db4254f0f310a8b",
@@ -65,7 +64,6 @@
     {
       "path": "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Prefabs/EcEntity/Fight/FightSkill/24175/24175.prefab",
       "id": 24175,
-      "previous_sha256": "71c7a52b2e84e9560e7c72a42bc69f5b0af4404662fa5823904d3b4826631af1",
       "sha256": "f7a765e16631d604dd3ffed13941bc4540fc8dc3f39db04015f64aa823354abb",
       "meta_sha256": "86d940fbe59ed8166f29c36e8c0c697c94c22f24c1bd8adc13fddfbfd2295fe0",
       "source": {
@@ -77,11 +75,6 @@
         "manifest": "911_156995",
         "bundle_size": 18263,
         "bundle_sha256": "5b806aff8c77578bae96857406de90f3c26f373dfe109322a4878a90d63a1ee4"
-      },
-      "historical": {
-        "receipt": "assets/reference/battle-animation/first-promotion-status-assets-source-manifest.json",
-        "input": ".tools/source-packages/cloud/DefaultPackage/24aa6b1515e21000b87c5898877850ed.bundle",
-        "input_sha256": "2f3028a15a7f2102ebf67a5fda3e5a1360ece847da7b3dd20db4254f0f310a8b"
       },
       "added": {
         "-731481788900636452": {
@@ -215,7 +208,6 @@
     {
       "path": "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Prefabs/EcEntity/Fight/FightSkill/24435/24435.prefab",
       "id": 24435,
-      "previous_sha256": "3f96fa3f12480689a8b40e4424922eeb096e53aff82595da749eebff85ea86e4",
       "sha256": "2ac5953e0735432106594d55e896c85726e1cd4bfcab2037cfb60d2e75ad4f86",
       "meta_sha256": "99d80365b1e52250f04add3b1f1b27aec4a1e931ac8ac8e12c4f5830040f7f29",
       "source": {
@@ -227,11 +219,6 @@
         "manifest": "911_156995",
         "bundle_size": 24847,
         "bundle_sha256": "06c6d11f8fc09fb5e225d89c151aa2be0cc37fd95c1906b47b1088a2e2b9f185"
-      },
-      "historical": {
-        "receipt": "assets/reference/battle-animation/first-promotion-status-assets-source-manifest.json",
-        "input": ".tools/source-packages/cloud/DefaultPackage/cdbcea31186a2eaa6d3343d815e6be12.bundle",
-        "input_sha256": "6fe1deec968e5eb018301a11a4821f7c525f32e295b5238dda0bf08aed9c4228"
       },
       "added": {
         "5126685447455573161": {
@@ -1596,7 +1583,6 @@
       }
     ]
   },
-  "historical_compatible_schemas": {},
   "validation_required": true,
   "validation": {
     "completed": true,
@@ -1606,20 +1592,6 @@
       "check": "output/validation/current-partner-packet-format-54a6a9c2c0a9467691c09ccc3c430d2e/first-promotion-status-check-55ef9af04ba145f48a7dbd446dae46af",
       "plan_sha256": "e8ce682846d1fabc7c6a51c6e6239164a790f26178a49c9735014b30257a44ee",
       "snapshot_commit": "39c5df5637e24143daf2b1e6e08e189d993123c4",
-      "originals": {
-        "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Prefabs/EcEntity/Fight/FightSkill/24175/24175.prefab": {
-          "source_before_sha256": "f7a765e16631d604dd3ffed13941bc4540fc8dc3f39db04015f64aa823354abb",
-          "main_previous_sha256": "71c7a52b2e84e9560e7c72a42bc69f5b0af4404662fa5823904d3b4826631af1",
-          "sha256": "f7a765e16631d604dd3ffed13941bc4540fc8dc3f39db04015f64aa823354abb",
-          "meta_sha256": "86d940fbe59ed8166f29c36e8c0c697c94c22f24c1bd8adc13fddfbfd2295fe0"
-        },
-        "unity/Assets/Official/Combat/FirstPromotionStatuses/Resources/Combat/FirstPromotionStatuses/Prefabs/EcEntity/Fight/FightSkill/24435/24435.prefab": {
-          "source_before_sha256": "2ac5953e0735432106594d55e896c85726e1cd4bfcab2037cfb60d2e75ad4f86",
-          "main_previous_sha256": "3f96fa3f12480689a8b40e4424922eeb096e53aff82595da749eebff85ea86e4",
-          "sha256": "2ac5953e0735432106594d55e896c85726e1cd4bfcab2037cfb60d2e75ad4f86",
-          "meta_sha256": "99d80365b1e52250f04add3b1f1b27aec4a1e931ac8ac8e12c4f5830040f7f29"
-        }
-      },
       "overlays": {
         "unity/Assets/Editor/CurrentFirstPromotionStatuses/CurrentFirstPromotionStatusCase_0.cs": "95b32f34e9a9031d99cb6ecdb8b2c1d7d4f3ba618703e4c02200f2f7fc219bac",
         "unity/Assets/Editor/CurrentFirstPromotionStatuses/CurrentFirstPromotionStatusCase_1.cs": "93f748a2df07b2c2ae6b7833860aef1eed74e78d7143518cafafa189ef05d27d",
@@ -1797,8 +1769,7 @@
         "scripts/validation_assemblies.py": "fc5afa5cc1e8b22cda126af14396598c1c024de0a2fd7e3335dede7f171b5965",
         "unity/Assets/Game/Resources/Combat/first-promotion-statuses.json": "d07f628efa3eec58b3787244666935c723e733a506356ed745fbc7d0921d374d"
       },
-      "adaptations": "Reuse the existing original status view/real playable-manager fixture with each staged prefab and class ID. Retain missing-component, declared-playable, nonempty rendering, forbid/restart and unload assertions. Keep the supplied owner active, matching normal gameplay; original attach-to-owner code can move effects outside the manager slot, so inspect both roots. Sample actual particle/sprite/mesh rendering across authored nested sequence delays, without restarting emitters. Use owned output paths and the supported URP camera render request; check exact staged asset and complete deserialized managed-reference types. Shared source snapshot and previous authenticated runtime overlays remain in use.",
-      "previous_attempt": "output/validation/current-partner-packet-format-54a6a9c2c0a9467691c09ccc3c430d2e/first-promotion-status-check-1aa151952a5344a1be60ed2da1f58102"
+      "adaptations": "Reuse the existing original status view/real playable-manager fixture with each staged prefab and class ID. Retain missing-component, declared-playable, nonempty rendering, forbid/restart and unload assertions. Keep the supplied owner active, matching normal gameplay; original attach-to-owner code can move effects outside the manager slot, so inspect both roots. Sample actual particle/sprite/mesh rendering across authored nested sequence delays, without restarting emitters. Use owned output paths and the supported URP camera render request; check exact staged asset and complete deserialized managed-reference types. Shared source snapshot and previous authenticated runtime overlays remain in use."
     },
     "result": {
       "completed": true,
@@ -1868,7 +1839,6 @@
   },
   "catalog": {
     "path": "unity/Assets/Game/Resources/Combat/first-promotion-statuses.json",
-    "previous_sha256": "d07f628efa3eec58b3787244666935c723e733a506356ed745fbc7d0921d374d",
     "sha256": "092219bf00de0c1bd153733705af2004142dc8a8000e90ed3f44b071b614864b",
     "meta_sha256": "0b12a7d8edfc53a22f8a468245d0785750cf8726d3657f68bef1488d292c9859",
     "operation": "Record the current view manifest only on migrated entries; retain the original catalog baseline for pending entries and preserve all runtime IDs/resource paths."

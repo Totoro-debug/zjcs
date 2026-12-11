@@ -2,8 +2,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/home-bottom-bar-native-source-manifest.json": "29eaeae9fda861cb7df146fda67e77aeaa5eded3ae357f6824eca85865981e58",
-    "assets/reference/current-home-tip-graph-snapshots-source-manifest.json": "c8290985766f85703d50cd53e89faceb57cc168c9cdca37f9752fa4e59c201e6",
     "unity/Assets/Official/Home/UI/BottomBar/home-bottom-tip-source-objects.json": "620fb1d32851bd6fb76eaf3f4709419618eecb09d91bf3127cdb7827f91df7e2",
     "unity/Assets/Official/Home/UI/BottomBar/home-bottom-tip-source-objects.json.meta": "1497e3b0f7edf7408fe0430e79e1ad1e4044b972e10ba92f3a154a9d7f6034db",
     "unity/Assets/Official/Home/UI/BottomBar/TipAddresses/2135f994baf247c1.asset": "30d3f714e16f5b4627b8ad76f5fbf8803e48d7bea281178b8d2d40851160dba9",
@@ -695,7 +693,6 @@
   "snapshot": {
     "path": "unity/Assets/Official/Home/UI/BottomBar/home-bottom-tip-source-objects.json",
     "sha256": "620fb1d32851bd6fb76eaf3f4709419618eecb09d91bf3127cdb7827f91df7e2",
-    "receipt": "assets/reference/current-home-tip-graph-snapshots-source-manifest.json",
     "receipt_sha256": "c8290985766f85703d50cd53e89faceb57cc168c9cdca37f9752fa4e59c201e6"
   },
   "operation": "Preserve the existing character and home selector serialization and GUIDs. Bind their exact names, graph identities, type, scope, node IDs and graph links to the current verified tip graph snapshot."

@@ -1,49 +1,5 @@
 {
   "manifest": "911_156995",
-  "originals": [
-    {
-      "id": "playable_die",
-      "shared_dependency_bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
-      "native_export_meta": {
-        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/Playables/playable_die.prefab.meta",
-        "sha256": "f4c8b3f19136a45fffd7bd79039a4a5109fa36855498e4888e758775010c9db4"
-      },
-      "original_game_object_name": "playable_die",
-      "original_game_object_sha256": "e0c2935b858e6b3f1a2db60f527436fc536eff4652811cf763d055da5efa3d7f",
-      "source": {
-        "bundle": "defaultpackage_share_e9795fd7c4579b487be421773c144668.bundle",
-        "bundle_hash": "7554204e943bab5915c5e242d2408aef",
-        "path_id": "-8436422432579699079",
-        "origin": "apk_zip",
-        "manifest": "911_156995",
-        "apk_manifest": "895_156822",
-        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
-        "apk_entry": "assets/yoo/DefaultPackage/7554204e943bab5915c5e242d2408aef.bundle",
-        "raw_size": 1034,
-        "raw_sha256": "cdbee55677ba784aeda8dfb7b1b8c06eae24cc659c59041e4211e3443082d791"
-      }
-    },
-    {
-      "id": "playable_3193_generate",
-      "shared_dependency_bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightother_4600.bundle",
-      "native_export_meta": {
-        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/GameObject/playable_3193_generate.prefab.meta",
-        "sha256": "64ee722524dec8ffc7de9ba82f9461d4327b2cf3036b525254673038874719d7"
-      },
-      "original_game_object_name": "playable_3193_generate",
-      "original_game_object_sha256": "95997fe4593fe14b4c13f1e6bea357c42eb6008975c210e9a817b1ace194cb4b",
-      "source": {
-        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightother_4600.bundle",
-        "bundle_hash": "d890bdabb2afd09521f7c65d3758b3fb",
-        "path_id": "-3205409777509536920",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d890bdabb2afd09521f7c65d3758b3fb.bundle",
-        "manifest": "911_156995",
-        "bundle_size": 11151,
-        "bundle_sha256": "e6f3bb5d124bf2c7f70910928aff384c7123e7895c90f3af44229ee7c2f9a2dd"
-      }
-    }
-  ],
   "native_export_receipt": {
     "path": ".tools/source-packages/current/native-conversion/native-export-source-manifest.json",
     "sha256": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9"
@@ -252,12 +208,7 @@
     }
   ],
   "native_scripts": [],
-  "runtime_receipts": [
-    {
-      "path": "assets/reference/battle-animation/scene-player-animator-source-manifest.json",
-      "sha256": "b4df5fb5dd61a7fa98413b6d7868e7ad9a1aecd20434deb8653886331c745311"
-    }
-  ],
+  "runtime_receipts": [],
   "generator": {
     "path": "scripts/prepare_battle_summon_role_views.py",
     "sha256": "6013303b5bdfeaf1def3d77eaa65bb0bda656c4b156f5ab8a4e7a6e40ca81c8a"
@@ -877,7 +828,6 @@
         },
         "object_sha256": "e01547eadeb2cee3c4cab2b0d38d0a1245976e1382ce1a7f20fbe755006991a5",
         "payload_sha256": "58691eabda7b5c14f3a91046964225634d40fd57a52cd4f6e0ec61961aec20c6",
-        "legacy_prefix": false,
         "entities": {
           "4600": {
             "parent": 0,
@@ -974,16 +924,8 @@
       "sha256": "2a43b0402db1bb67878342c32ea41c3ea6912e6abedf23492d4d70e33086cd23"
     },
     {
-      "path": "assets/reference/battle-animation/sage-voodoo-doll-current-animation-controllers-source-manifest.json",
-      "sha256": "d62ecc8b11ff3bd3d9df62764511a18a7c2778d6a2f63c25e1f2a8783c9e5f86"
-    },
-    {
       "path": "assets/reference/battle-animation/sage-voodoo-doll-current-attachments-source-manifest.json",
       "sha256": "a673544ccf588e274d7b0db2342e0e932a5605de59d0173b24febe783b0467a5"
-    },
-    {
-      "path": "assets/reference/battle-animation/sage-voodoo-doll-current-shadow-source-manifest.json",
-      "sha256": "8d19857782f0b769dcb91ccae83e38fd5f8c1ed62436e92d2726f5cdfb11a446"
     },
     {
       "path": "assets/reference/battle-animation/sage-voodoo-doll-current-material-bindings-source-manifest.json",
@@ -1036,27 +978,6 @@
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleSceneView.VoodooDolls.cs",
       "sha256": "fd3a35cf0e972241087784039d059b1822f4a01509ea35cd2505628c143d9fa0"
     }
-  },
-  "retired_outputs": {
-    "previous_receipt_sha256": "4dd9860bbba3afe68ec0bc0945660773721772ed1dff04e24b84d39060c85ab2",
-    "outputs": [
-      {
-        "path": "unity/Assets/Official/Combat/SageVoodooDollActor/Resources/Combat/NativeMonsters/SkillActors/VoodooDoll/Shadows/Sprites/shadow-04a95a263721b634c9637389963f9f7e.asset",
-        "sha256": "276017d88b2c261279aca04f9e49cdc457f4f0c445136bb73b08e9492acc1347"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/SageVoodooDollActor/Resources/Combat/NativeMonsters/SkillActors/VoodooDoll/Shadows/Sprites/shadow-04a95a263721b634c9637389963f9f7e.asset.meta",
-        "sha256": "d046642b4366fe57494b6f10031de11bfff3593c1a376f783ae96467d0df54a3"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/SageVoodooDollActor/Resources/Combat/NativeMonsters/SkillActors/VoodooDoll/Shadows/Textures/shadow-64f3c89b5cf756e498dc181928147904.asset",
-        "sha256": "fa57d111ecb73946ee43acef1d6f06f93852c6847acdcd638d9c8c8a0116b2b1"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/SageVoodooDollActor/Resources/Combat/NativeMonsters/SkillActors/VoodooDoll/Shadows/Textures/shadow-64f3c89b5cf756e498dc181928147904.asset.meta",
-        "sha256": "8ed126c652134f45155da84b57f55698db171ba17160c15024c7bcae977b6b8f"
-      }
-    ]
   },
   "asset_scope": {
     "resources": "Current native actor, controller, appearance, attachments, shadow and lifecycle assets",
@@ -1122,10 +1043,6 @@
       "target": {
         "path": "unity/Assets/Official/Combat/SageVoodooDollActor/OriginalSkeletonEffect.shader",
         "sha256": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea"
-      },
-      "verification": {
-        "path": "assets/reference/battle-animation/sage-rock-summon-current-role-views-source-manifest.json",
-        "sha256": "a2d0bd4409a562271ffe78bda4605f5d0f4bf4c35f8a296c99f3591852427f46"
       },
       "binding_registry": {
         "path": "unity/Assets/Game/Editor/OfficialSparseShaderVariants.cs",

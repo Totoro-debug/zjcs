@@ -3,8 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json": "1b127e4ba00f726bdab87adcd2db0c8cb51d673aecbfb882aad54ace24a48c0b",
-    "assets/reference/official-map/current-map14-unchanged-entity-prefabs-source-manifest.json": "6994776cd277312d50cbd3958888acf3216145ffe441542cc7929d346ceb2d60",
     ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     ".tools/source-packages/cloud/DefaultPackage/2732dc79fece2ceff7712c52b8830cf2.bundle": "24d800aca7ed7b337e7057d8f0c303b56bbc0111f255722c307ac2a7dc9e04a7",
     "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6502.prefab.meta": "faa7d666d6fc07cc655f13bd45f5a1bb9188251390e3920081f01d0fc3f62841",
@@ -506,32 +504,14 @@
     ".tools/source-packages/current/native-conversion/inputs/Managed/ZLogger.dll": "0fa6814f195b5bcc7923edc3d34b672a6f15a65a859c969165ece8dd70d652e9",
     ".tools/source-packages/current/native-conversion/inputs/Managed/ZString.dll": "8c66c0bd77e7003deab99a6ebaee4a9ddf2688fdc286381e371687f6434d16bd"
   },
-  "historical_input_snapshot": {
-    "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-    "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-    "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-    "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-  },
   "bundles": [
     {
-      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldgameplay_commonplay.bundle",
-      "historical_input": ".tools/source-packages/cloud/DefaultPackage/2732dc79fece2ceff7712c52b8830cf2.bundle",
-      "historical_sha256": "24d800aca7ed7b337e7057d8f0c303b56bbc0111f255722c307ac2a7dc9e04a7",
-      "historical_receipt": {
-        "snapshot": {
-          "revision": "751c61d5bd00a5e4dc1bc318cf65c38182f74207",
-          "path": "assets/reference/official-map/map14-native-entity-input-source-manifest.json",
-          "sha256": "8638a5926f1cf57942ef3e1d7af93b4fe220c78e066857f19d60a7407c84ff29",
-          "method": "Exact Git snapshot named by the binding receipt; current selection and bundle inputs are unchanged"
-        },
-        "pointer": "/inputs/419"
-      }
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldgameplay_commonplay.bundle"
     }
   ],
   "outputs": [
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6502.prefab",
-      "previous_sha256": "9f31ac82d8075e579fc7eadf864353be2014067459e1e41b585a5dcc9e89f031",
       "sha256": "9f31ac82d8075e579fc7eadf864353be2014067459e1e41b585a5dcc9e89f031",
       "meta_sha256": "faa7d666d6fc07cc655f13bd45f5a1bb9188251390e3920081f01d0fc3f62841",
       "source": {
@@ -644,46 +624,6 @@
         "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
         "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-08205fcf4ed63cb9537fffed0de34089/CAB-08205fcf4ed63cb9537fffed0de34089",
-        "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
-        "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
-        "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
-        "archive:/CAB-85567ea92ab49e5d3899c9126ebf3cc9/CAB-85567ea92ab49e5d3899c9126ebf3cc9",
-        "archive:/CAB-884dc624d612665dc63b6e335d803843/CAB-884dc624d612665dc63b6e335d803843",
-        "archive:/CAB-9872150e32ac62443befd26772811ca8/CAB-9872150e32ac62443befd26772811ca8",
-        "archive:/CAB-4d395f10380c690701ae9f37a085b623/CAB-4d395f10380c690701ae9f37a085b623",
-        "archive:/CAB-2b8ae81a3d9953fac055b4f24178b9fb/CAB-2b8ae81a3d9953fac055b4f24178b9fb",
-        "archive:/CAB-3341dde03447964d5b9214bc7b1ac2ef/CAB-3341dde03447964d5b9214bc7b1ac2ef",
-        "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
-        "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
-      ],
-      "historical_external_table": [
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-b15012a70a441a56948e512469b9cf1c/CAB-b15012a70a441a56948e512469b9cf1c",
-        "archive:/CAB-436f7f6149ac535d42bd82b3256cde4a/CAB-436f7f6149ac535d42bd82b3256cde4a",
-        "archive:/CAB-27fc2290671771228b2ebcfdb305fdec/CAB-27fc2290671771228b2ebcfdb305fdec",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d",
-        "archive:/CAB-f06aab79d6045839b7d3acaa889ac79d/CAB-f06aab79d6045839b7d3acaa889ac79d",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-23bef326149fbeb0f636881d59f9eecc/CAB-23bef326149fbeb0f636881d59f9eecc",
-        "archive:/CAB-059c1974c027bc896d38e40738fa1aa7/CAB-059c1974c027bc896d38e40738fa1aa7",
-        "archive:/CAB-bf83731e5894550948fa63834ea3f4bd/CAB-bf83731e5894550948fa63834ea3f4bd",
-        "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
-        "archive:/CAB-2e74261b21171b72669ad0a5514acc4c/CAB-2e74261b21171b72669ad0a5514acc4c",
-        "archive:/CAB-08fbd017ee450fabe1800b4b3387b0c1/CAB-08fbd017ee450fabe1800b4b3387b0c1",
-        "archive:/CAB-39e7ce8ac919e6d28eca496fcb14d62e/CAB-39e7ce8ac919e6d28eca496fcb14d62e",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-b7795d3dee9ca7e8bcf386774cba8d98/CAB-b7795d3dee9ca7e8bcf386774cba8d98",
-        "archive:/CAB-cf6a397d246f1b46347636129deb5470/CAB-cf6a397d246f1b46347636129deb5470",
-        "archive:/CAB-8d652e08d8c517285bf85333dddda4fa/CAB-8d652e08d8c517285bf85333dddda4fa",
-        "archive:/CAB-fff10ac670dc270eeea93e426d4445f1/CAB-fff10ac670dc270eeea93e426d4445f1",
-        "archive:/CAB-281f8e20a92d312b3d909e32c072b4cb/CAB-281f8e20a92d312b3d909e32c072b4cb",
-        "archive:/CAB-3d95821a1fe69d0b0c76e8ed772c82dd/CAB-3d95821a1fe69d0b0c76e8ed772c82dd",
-        "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
-        "archive:/CAB-4fce680ed1e1ba75a7c87883ff813197/CAB-4fce680ed1e1ba75a7c87883ff813197",
-        "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
         "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
         "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
@@ -811,28 +751,10 @@
           "name": "MyMapDisplay"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/35",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6502.prefab",
-          "classId": 6502,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6502.prefab",
-            "sha256": "db3d7357559dffef8bbe28c0f3e55b68bd2f6a41b2ceac5157be0da72742f91d"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6502.prefab.meta",
-            "sha256": "3131c2dc523f5687ea798f776d2c16bad16fa5294d8954557a9786005a9139dd"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6560.prefab",
-      "previous_sha256": "81f4acc8083b84fcc719b13fa1e4eb395698b06e52eabe86b4e3d1bbedf0fea7",
       "sha256": "81f4acc8083b84fcc719b13fa1e4eb395698b06e52eabe86b4e3d1bbedf0fea7",
       "meta_sha256": "d5b502c32fd1aaa43291e64149d49af9bc190a82e079ec472d29e08ef2694f39",
       "source": {
@@ -953,46 +875,6 @@
         "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
         "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-08205fcf4ed63cb9537fffed0de34089/CAB-08205fcf4ed63cb9537fffed0de34089",
-        "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
-        "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
-        "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
-        "archive:/CAB-85567ea92ab49e5d3899c9126ebf3cc9/CAB-85567ea92ab49e5d3899c9126ebf3cc9",
-        "archive:/CAB-884dc624d612665dc63b6e335d803843/CAB-884dc624d612665dc63b6e335d803843",
-        "archive:/CAB-9872150e32ac62443befd26772811ca8/CAB-9872150e32ac62443befd26772811ca8",
-        "archive:/CAB-4d395f10380c690701ae9f37a085b623/CAB-4d395f10380c690701ae9f37a085b623",
-        "archive:/CAB-2b8ae81a3d9953fac055b4f24178b9fb/CAB-2b8ae81a3d9953fac055b4f24178b9fb",
-        "archive:/CAB-3341dde03447964d5b9214bc7b1ac2ef/CAB-3341dde03447964d5b9214bc7b1ac2ef",
-        "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
-        "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
-      ],
-      "historical_external_table": [
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-b15012a70a441a56948e512469b9cf1c/CAB-b15012a70a441a56948e512469b9cf1c",
-        "archive:/CAB-436f7f6149ac535d42bd82b3256cde4a/CAB-436f7f6149ac535d42bd82b3256cde4a",
-        "archive:/CAB-27fc2290671771228b2ebcfdb305fdec/CAB-27fc2290671771228b2ebcfdb305fdec",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d",
-        "archive:/CAB-f06aab79d6045839b7d3acaa889ac79d/CAB-f06aab79d6045839b7d3acaa889ac79d",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-23bef326149fbeb0f636881d59f9eecc/CAB-23bef326149fbeb0f636881d59f9eecc",
-        "archive:/CAB-059c1974c027bc896d38e40738fa1aa7/CAB-059c1974c027bc896d38e40738fa1aa7",
-        "archive:/CAB-bf83731e5894550948fa63834ea3f4bd/CAB-bf83731e5894550948fa63834ea3f4bd",
-        "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
-        "archive:/CAB-2e74261b21171b72669ad0a5514acc4c/CAB-2e74261b21171b72669ad0a5514acc4c",
-        "archive:/CAB-08fbd017ee450fabe1800b4b3387b0c1/CAB-08fbd017ee450fabe1800b4b3387b0c1",
-        "archive:/CAB-39e7ce8ac919e6d28eca496fcb14d62e/CAB-39e7ce8ac919e6d28eca496fcb14d62e",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-b7795d3dee9ca7e8bcf386774cba8d98/CAB-b7795d3dee9ca7e8bcf386774cba8d98",
-        "archive:/CAB-cf6a397d246f1b46347636129deb5470/CAB-cf6a397d246f1b46347636129deb5470",
-        "archive:/CAB-8d652e08d8c517285bf85333dddda4fa/CAB-8d652e08d8c517285bf85333dddda4fa",
-        "archive:/CAB-fff10ac670dc270eeea93e426d4445f1/CAB-fff10ac670dc270eeea93e426d4445f1",
-        "archive:/CAB-281f8e20a92d312b3d909e32c072b4cb/CAB-281f8e20a92d312b3d909e32c072b4cb",
-        "archive:/CAB-3d95821a1fe69d0b0c76e8ed772c82dd/CAB-3d95821a1fe69d0b0c76e8ed772c82dd",
-        "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
-        "archive:/CAB-4fce680ed1e1ba75a7c87883ff813197/CAB-4fce680ed1e1ba75a7c87883ff813197",
-        "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
         "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
         "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
@@ -1143,28 +1025,10 @@
           "name": "MyEntityExtraData"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/54",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6560.prefab",
-          "classId": 6560,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6560.prefab",
-            "sha256": "4b9479342d4e259f5a39d7b5e01eb434cc78f2d9884b1ee07639a0c60e279a16"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6560.prefab.meta",
-            "sha256": "a319eaa504ac2b98a2360d4644723541ce7e007095e7e9a811066ecd96ffdba5"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6561.prefab",
-      "previous_sha256": "5ff7259e622634ae6a34940cd4d9fd9f6a14a39c1e4a211e703b7f26d8a61b5c",
       "sha256": "5ff7259e622634ae6a34940cd4d9fd9f6a14a39c1e4a211e703b7f26d8a61b5c",
       "meta_sha256": "474942ce05d9d967b4ba523310b05c888ba851498e1262e61d9980d541ccdcf9",
       "source": {
@@ -1285,46 +1149,6 @@
         "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
         "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-08205fcf4ed63cb9537fffed0de34089/CAB-08205fcf4ed63cb9537fffed0de34089",
-        "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
-        "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
-        "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
-        "archive:/CAB-85567ea92ab49e5d3899c9126ebf3cc9/CAB-85567ea92ab49e5d3899c9126ebf3cc9",
-        "archive:/CAB-884dc624d612665dc63b6e335d803843/CAB-884dc624d612665dc63b6e335d803843",
-        "archive:/CAB-9872150e32ac62443befd26772811ca8/CAB-9872150e32ac62443befd26772811ca8",
-        "archive:/CAB-4d395f10380c690701ae9f37a085b623/CAB-4d395f10380c690701ae9f37a085b623",
-        "archive:/CAB-2b8ae81a3d9953fac055b4f24178b9fb/CAB-2b8ae81a3d9953fac055b4f24178b9fb",
-        "archive:/CAB-3341dde03447964d5b9214bc7b1ac2ef/CAB-3341dde03447964d5b9214bc7b1ac2ef",
-        "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
-        "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
-      ],
-      "historical_external_table": [
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-b15012a70a441a56948e512469b9cf1c/CAB-b15012a70a441a56948e512469b9cf1c",
-        "archive:/CAB-436f7f6149ac535d42bd82b3256cde4a/CAB-436f7f6149ac535d42bd82b3256cde4a",
-        "archive:/CAB-27fc2290671771228b2ebcfdb305fdec/CAB-27fc2290671771228b2ebcfdb305fdec",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d",
-        "archive:/CAB-f06aab79d6045839b7d3acaa889ac79d/CAB-f06aab79d6045839b7d3acaa889ac79d",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-23bef326149fbeb0f636881d59f9eecc/CAB-23bef326149fbeb0f636881d59f9eecc",
-        "archive:/CAB-059c1974c027bc896d38e40738fa1aa7/CAB-059c1974c027bc896d38e40738fa1aa7",
-        "archive:/CAB-bf83731e5894550948fa63834ea3f4bd/CAB-bf83731e5894550948fa63834ea3f4bd",
-        "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
-        "archive:/CAB-2e74261b21171b72669ad0a5514acc4c/CAB-2e74261b21171b72669ad0a5514acc4c",
-        "archive:/CAB-08fbd017ee450fabe1800b4b3387b0c1/CAB-08fbd017ee450fabe1800b4b3387b0c1",
-        "archive:/CAB-39e7ce8ac919e6d28eca496fcb14d62e/CAB-39e7ce8ac919e6d28eca496fcb14d62e",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-b7795d3dee9ca7e8bcf386774cba8d98/CAB-b7795d3dee9ca7e8bcf386774cba8d98",
-        "archive:/CAB-cf6a397d246f1b46347636129deb5470/CAB-cf6a397d246f1b46347636129deb5470",
-        "archive:/CAB-8d652e08d8c517285bf85333dddda4fa/CAB-8d652e08d8c517285bf85333dddda4fa",
-        "archive:/CAB-fff10ac670dc270eeea93e426d4445f1/CAB-fff10ac670dc270eeea93e426d4445f1",
-        "archive:/CAB-281f8e20a92d312b3d909e32c072b4cb/CAB-281f8e20a92d312b3d909e32c072b4cb",
-        "archive:/CAB-3d95821a1fe69d0b0c76e8ed772c82dd/CAB-3d95821a1fe69d0b0c76e8ed772c82dd",
-        "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
-        "archive:/CAB-4fce680ed1e1ba75a7c87883ff813197/CAB-4fce680ed1e1ba75a7c87883ff813197",
-        "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
         "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
         "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
@@ -1475,28 +1299,10 @@
           "name": "MyEntityExtraData"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/55",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6561.prefab",
-          "classId": 6561,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6561.prefab",
-            "sha256": "376967ef178009757bf78d0a06fdc784091970fbe2f482bec9e956800bcb6d3d"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6561.prefab.meta",
-            "sha256": "be640abb82027604141cae9a4adf86b0e5f00ec6c757d0a1a40691a6de60bbb3"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6562.prefab",
-      "previous_sha256": "9331d365b4c1f825a16520321e943d74ab7c20beac2181197fba402e9a968103",
       "sha256": "9331d365b4c1f825a16520321e943d74ab7c20beac2181197fba402e9a968103",
       "meta_sha256": "c5eb42f45bb524a73e2c3afab5a7f2f956df2cf551945eef754aeabab8ecd9ed",
       "source": {
@@ -1617,46 +1423,6 @@
         "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
         "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-08205fcf4ed63cb9537fffed0de34089/CAB-08205fcf4ed63cb9537fffed0de34089",
-        "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
-        "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
-        "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
-        "archive:/CAB-85567ea92ab49e5d3899c9126ebf3cc9/CAB-85567ea92ab49e5d3899c9126ebf3cc9",
-        "archive:/CAB-884dc624d612665dc63b6e335d803843/CAB-884dc624d612665dc63b6e335d803843",
-        "archive:/CAB-9872150e32ac62443befd26772811ca8/CAB-9872150e32ac62443befd26772811ca8",
-        "archive:/CAB-4d395f10380c690701ae9f37a085b623/CAB-4d395f10380c690701ae9f37a085b623",
-        "archive:/CAB-2b8ae81a3d9953fac055b4f24178b9fb/CAB-2b8ae81a3d9953fac055b4f24178b9fb",
-        "archive:/CAB-3341dde03447964d5b9214bc7b1ac2ef/CAB-3341dde03447964d5b9214bc7b1ac2ef",
-        "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
-        "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
-      ],
-      "historical_external_table": [
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-b15012a70a441a56948e512469b9cf1c/CAB-b15012a70a441a56948e512469b9cf1c",
-        "archive:/CAB-436f7f6149ac535d42bd82b3256cde4a/CAB-436f7f6149ac535d42bd82b3256cde4a",
-        "archive:/CAB-27fc2290671771228b2ebcfdb305fdec/CAB-27fc2290671771228b2ebcfdb305fdec",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d",
-        "archive:/CAB-f06aab79d6045839b7d3acaa889ac79d/CAB-f06aab79d6045839b7d3acaa889ac79d",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-23bef326149fbeb0f636881d59f9eecc/CAB-23bef326149fbeb0f636881d59f9eecc",
-        "archive:/CAB-059c1974c027bc896d38e40738fa1aa7/CAB-059c1974c027bc896d38e40738fa1aa7",
-        "archive:/CAB-bf83731e5894550948fa63834ea3f4bd/CAB-bf83731e5894550948fa63834ea3f4bd",
-        "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
-        "archive:/CAB-2e74261b21171b72669ad0a5514acc4c/CAB-2e74261b21171b72669ad0a5514acc4c",
-        "archive:/CAB-08fbd017ee450fabe1800b4b3387b0c1/CAB-08fbd017ee450fabe1800b4b3387b0c1",
-        "archive:/CAB-39e7ce8ac919e6d28eca496fcb14d62e/CAB-39e7ce8ac919e6d28eca496fcb14d62e",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-b7795d3dee9ca7e8bcf386774cba8d98/CAB-b7795d3dee9ca7e8bcf386774cba8d98",
-        "archive:/CAB-cf6a397d246f1b46347636129deb5470/CAB-cf6a397d246f1b46347636129deb5470",
-        "archive:/CAB-8d652e08d8c517285bf85333dddda4fa/CAB-8d652e08d8c517285bf85333dddda4fa",
-        "archive:/CAB-fff10ac670dc270eeea93e426d4445f1/CAB-fff10ac670dc270eeea93e426d4445f1",
-        "archive:/CAB-281f8e20a92d312b3d909e32c072b4cb/CAB-281f8e20a92d312b3d909e32c072b4cb",
-        "archive:/CAB-3d95821a1fe69d0b0c76e8ed772c82dd/CAB-3d95821a1fe69d0b0c76e8ed772c82dd",
-        "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
-        "archive:/CAB-4fce680ed1e1ba75a7c87883ff813197/CAB-4fce680ed1e1ba75a7c87883ff813197",
-        "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
         "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
         "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
@@ -1807,28 +1573,10 @@
           "name": "MyEntityExtraData"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/56",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6562.prefab",
-          "classId": 6562,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6562.prefab",
-            "sha256": "587b1944a365c8c9b7150ca85d2b259816ad588146bcb558a20d28f86382180b"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6562.prefab.meta",
-            "sha256": "3746ca1e66c28e06089f05e6cca46d0dfef24564d4b6e7b09ef372be65f3246c"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6563.prefab",
-      "previous_sha256": "7ee470ce337f386bcdcb6bb0f5c5b8b5b0367b7034499c201852f6931d613b6d",
       "sha256": "7ee470ce337f386bcdcb6bb0f5c5b8b5b0367b7034499c201852f6931d613b6d",
       "meta_sha256": "6c00d7bc414bcebd8ca1c27996c67a6e755bbb769e58329a12df7d6c4e0732e5",
       "source": {
@@ -1949,46 +1697,6 @@
         "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
         "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-08205fcf4ed63cb9537fffed0de34089/CAB-08205fcf4ed63cb9537fffed0de34089",
-        "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
-        "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
-        "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
-        "archive:/CAB-85567ea92ab49e5d3899c9126ebf3cc9/CAB-85567ea92ab49e5d3899c9126ebf3cc9",
-        "archive:/CAB-884dc624d612665dc63b6e335d803843/CAB-884dc624d612665dc63b6e335d803843",
-        "archive:/CAB-9872150e32ac62443befd26772811ca8/CAB-9872150e32ac62443befd26772811ca8",
-        "archive:/CAB-4d395f10380c690701ae9f37a085b623/CAB-4d395f10380c690701ae9f37a085b623",
-        "archive:/CAB-2b8ae81a3d9953fac055b4f24178b9fb/CAB-2b8ae81a3d9953fac055b4f24178b9fb",
-        "archive:/CAB-3341dde03447964d5b9214bc7b1ac2ef/CAB-3341dde03447964d5b9214bc7b1ac2ef",
-        "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
-        "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
-      ],
-      "historical_external_table": [
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-b15012a70a441a56948e512469b9cf1c/CAB-b15012a70a441a56948e512469b9cf1c",
-        "archive:/CAB-436f7f6149ac535d42bd82b3256cde4a/CAB-436f7f6149ac535d42bd82b3256cde4a",
-        "archive:/CAB-27fc2290671771228b2ebcfdb305fdec/CAB-27fc2290671771228b2ebcfdb305fdec",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d",
-        "archive:/CAB-f06aab79d6045839b7d3acaa889ac79d/CAB-f06aab79d6045839b7d3acaa889ac79d",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-23bef326149fbeb0f636881d59f9eecc/CAB-23bef326149fbeb0f636881d59f9eecc",
-        "archive:/CAB-059c1974c027bc896d38e40738fa1aa7/CAB-059c1974c027bc896d38e40738fa1aa7",
-        "archive:/CAB-bf83731e5894550948fa63834ea3f4bd/CAB-bf83731e5894550948fa63834ea3f4bd",
-        "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
-        "archive:/CAB-2e74261b21171b72669ad0a5514acc4c/CAB-2e74261b21171b72669ad0a5514acc4c",
-        "archive:/CAB-08fbd017ee450fabe1800b4b3387b0c1/CAB-08fbd017ee450fabe1800b4b3387b0c1",
-        "archive:/CAB-39e7ce8ac919e6d28eca496fcb14d62e/CAB-39e7ce8ac919e6d28eca496fcb14d62e",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-b7795d3dee9ca7e8bcf386774cba8d98/CAB-b7795d3dee9ca7e8bcf386774cba8d98",
-        "archive:/CAB-cf6a397d246f1b46347636129deb5470/CAB-cf6a397d246f1b46347636129deb5470",
-        "archive:/CAB-8d652e08d8c517285bf85333dddda4fa/CAB-8d652e08d8c517285bf85333dddda4fa",
-        "archive:/CAB-fff10ac670dc270eeea93e426d4445f1/CAB-fff10ac670dc270eeea93e426d4445f1",
-        "archive:/CAB-281f8e20a92d312b3d909e32c072b4cb/CAB-281f8e20a92d312b3d909e32c072b4cb",
-        "archive:/CAB-3d95821a1fe69d0b0c76e8ed772c82dd/CAB-3d95821a1fe69d0b0c76e8ed772c82dd",
-        "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
-        "archive:/CAB-4fce680ed1e1ba75a7c87883ff813197/CAB-4fce680ed1e1ba75a7c87883ff813197",
-        "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
         "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
         "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
@@ -2139,28 +1847,10 @@
           "name": "MyEntityExtraData"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/57",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6563.prefab",
-          "classId": 6563,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6563.prefab",
-            "sha256": "ddf7a4e59b9696cbfeb940ae9d72f3815db36e016f4f60874f73f27950fac7ed"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6563.prefab.meta",
-            "sha256": "c8229d6505369e2bc0151f6232189ff5a6b940f17dc97ab7ed4f354424ee3c37"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6564.prefab",
-      "previous_sha256": "9f214f1289324d947bf53ef2b4445fad5beb6163f74d949838c7f57355a0935a",
       "sha256": "9f214f1289324d947bf53ef2b4445fad5beb6163f74d949838c7f57355a0935a",
       "meta_sha256": "7e8a3ef09f29e0114a366411cb8bf97c860c8bd2eafd071c01e2dc475aeff743",
       "source": {
@@ -2281,46 +1971,6 @@
         "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
         "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-08205fcf4ed63cb9537fffed0de34089/CAB-08205fcf4ed63cb9537fffed0de34089",
-        "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
-        "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
-        "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
-        "archive:/CAB-85567ea92ab49e5d3899c9126ebf3cc9/CAB-85567ea92ab49e5d3899c9126ebf3cc9",
-        "archive:/CAB-884dc624d612665dc63b6e335d803843/CAB-884dc624d612665dc63b6e335d803843",
-        "archive:/CAB-9872150e32ac62443befd26772811ca8/CAB-9872150e32ac62443befd26772811ca8",
-        "archive:/CAB-4d395f10380c690701ae9f37a085b623/CAB-4d395f10380c690701ae9f37a085b623",
-        "archive:/CAB-2b8ae81a3d9953fac055b4f24178b9fb/CAB-2b8ae81a3d9953fac055b4f24178b9fb",
-        "archive:/CAB-3341dde03447964d5b9214bc7b1ac2ef/CAB-3341dde03447964d5b9214bc7b1ac2ef",
-        "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
-        "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
-      ],
-      "historical_external_table": [
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-b15012a70a441a56948e512469b9cf1c/CAB-b15012a70a441a56948e512469b9cf1c",
-        "archive:/CAB-436f7f6149ac535d42bd82b3256cde4a/CAB-436f7f6149ac535d42bd82b3256cde4a",
-        "archive:/CAB-27fc2290671771228b2ebcfdb305fdec/CAB-27fc2290671771228b2ebcfdb305fdec",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d",
-        "archive:/CAB-f06aab79d6045839b7d3acaa889ac79d/CAB-f06aab79d6045839b7d3acaa889ac79d",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-23bef326149fbeb0f636881d59f9eecc/CAB-23bef326149fbeb0f636881d59f9eecc",
-        "archive:/CAB-059c1974c027bc896d38e40738fa1aa7/CAB-059c1974c027bc896d38e40738fa1aa7",
-        "archive:/CAB-bf83731e5894550948fa63834ea3f4bd/CAB-bf83731e5894550948fa63834ea3f4bd",
-        "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
-        "archive:/CAB-2e74261b21171b72669ad0a5514acc4c/CAB-2e74261b21171b72669ad0a5514acc4c",
-        "archive:/CAB-08fbd017ee450fabe1800b4b3387b0c1/CAB-08fbd017ee450fabe1800b4b3387b0c1",
-        "archive:/CAB-39e7ce8ac919e6d28eca496fcb14d62e/CAB-39e7ce8ac919e6d28eca496fcb14d62e",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-b7795d3dee9ca7e8bcf386774cba8d98/CAB-b7795d3dee9ca7e8bcf386774cba8d98",
-        "archive:/CAB-cf6a397d246f1b46347636129deb5470/CAB-cf6a397d246f1b46347636129deb5470",
-        "archive:/CAB-8d652e08d8c517285bf85333dddda4fa/CAB-8d652e08d8c517285bf85333dddda4fa",
-        "archive:/CAB-fff10ac670dc270eeea93e426d4445f1/CAB-fff10ac670dc270eeea93e426d4445f1",
-        "archive:/CAB-281f8e20a92d312b3d909e32c072b4cb/CAB-281f8e20a92d312b3d909e32c072b4cb",
-        "archive:/CAB-3d95821a1fe69d0b0c76e8ed772c82dd/CAB-3d95821a1fe69d0b0c76e8ed772c82dd",
-        "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
-        "archive:/CAB-4fce680ed1e1ba75a7c87883ff813197/CAB-4fce680ed1e1ba75a7c87883ff813197",
-        "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
         "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
         "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
@@ -2471,28 +2121,10 @@
           "name": "MyEntityExtraData"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/58",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6564.prefab",
-          "classId": 6564,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6564.prefab",
-            "sha256": "b150ddd59880869a3676022953c89f9eac276da17d691d5f13e329fb4e0917f1"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6564.prefab.meta",
-            "sha256": "60bf160ae3df35e4cdedc15dc05e48bf97e2caa4b103cb4b73b4651a4029a16a"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6570.prefab",
-      "previous_sha256": "0ae6d0d6066516114bfb7b6faba25421f5e9497b0a82e6fdd129c5611bad310b",
       "sha256": "0ae6d0d6066516114bfb7b6faba25421f5e9497b0a82e6fdd129c5611bad310b",
       "meta_sha256": "4fec9c46308dac66bcf53d26f1ec7881118fe0db166face31a53dbd555a03d99",
       "source": {
@@ -2617,46 +2249,6 @@
         "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
         "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-08205fcf4ed63cb9537fffed0de34089/CAB-08205fcf4ed63cb9537fffed0de34089",
-        "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
-        "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
-        "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
-        "archive:/CAB-85567ea92ab49e5d3899c9126ebf3cc9/CAB-85567ea92ab49e5d3899c9126ebf3cc9",
-        "archive:/CAB-884dc624d612665dc63b6e335d803843/CAB-884dc624d612665dc63b6e335d803843",
-        "archive:/CAB-9872150e32ac62443befd26772811ca8/CAB-9872150e32ac62443befd26772811ca8",
-        "archive:/CAB-4d395f10380c690701ae9f37a085b623/CAB-4d395f10380c690701ae9f37a085b623",
-        "archive:/CAB-2b8ae81a3d9953fac055b4f24178b9fb/CAB-2b8ae81a3d9953fac055b4f24178b9fb",
-        "archive:/CAB-3341dde03447964d5b9214bc7b1ac2ef/CAB-3341dde03447964d5b9214bc7b1ac2ef",
-        "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
-        "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
-      ],
-      "historical_external_table": [
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-b15012a70a441a56948e512469b9cf1c/CAB-b15012a70a441a56948e512469b9cf1c",
-        "archive:/CAB-436f7f6149ac535d42bd82b3256cde4a/CAB-436f7f6149ac535d42bd82b3256cde4a",
-        "archive:/CAB-27fc2290671771228b2ebcfdb305fdec/CAB-27fc2290671771228b2ebcfdb305fdec",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d",
-        "archive:/CAB-f06aab79d6045839b7d3acaa889ac79d/CAB-f06aab79d6045839b7d3acaa889ac79d",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-23bef326149fbeb0f636881d59f9eecc/CAB-23bef326149fbeb0f636881d59f9eecc",
-        "archive:/CAB-059c1974c027bc896d38e40738fa1aa7/CAB-059c1974c027bc896d38e40738fa1aa7",
-        "archive:/CAB-bf83731e5894550948fa63834ea3f4bd/CAB-bf83731e5894550948fa63834ea3f4bd",
-        "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
-        "archive:/CAB-2e74261b21171b72669ad0a5514acc4c/CAB-2e74261b21171b72669ad0a5514acc4c",
-        "archive:/CAB-08fbd017ee450fabe1800b4b3387b0c1/CAB-08fbd017ee450fabe1800b4b3387b0c1",
-        "archive:/CAB-39e7ce8ac919e6d28eca496fcb14d62e/CAB-39e7ce8ac919e6d28eca496fcb14d62e",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-b7795d3dee9ca7e8bcf386774cba8d98/CAB-b7795d3dee9ca7e8bcf386774cba8d98",
-        "archive:/CAB-cf6a397d246f1b46347636129deb5470/CAB-cf6a397d246f1b46347636129deb5470",
-        "archive:/CAB-8d652e08d8c517285bf85333dddda4fa/CAB-8d652e08d8c517285bf85333dddda4fa",
-        "archive:/CAB-fff10ac670dc270eeea93e426d4445f1/CAB-fff10ac670dc270eeea93e426d4445f1",
-        "archive:/CAB-281f8e20a92d312b3d909e32c072b4cb/CAB-281f8e20a92d312b3d909e32c072b4cb",
-        "archive:/CAB-3d95821a1fe69d0b0c76e8ed772c82dd/CAB-3d95821a1fe69d0b0c76e8ed772c82dd",
-        "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
-        "archive:/CAB-4fce680ed1e1ba75a7c87883ff813197/CAB-4fce680ed1e1ba75a7c87883ff813197",
-        "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
         "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
         "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
@@ -2815,28 +2407,10 @@
           "name": "MyEntitySource"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/59",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6570.prefab",
-          "classId": 6570,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6570.prefab",
-            "sha256": "a863f20448e8679ba7435ba40c4855d04921cbcfe1a904a49ca6d4cb4ee34ba3"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6570.prefab.meta",
-            "sha256": "af670db0476054fb9e96182e1bc16fe84b2e480f6b942bd2d09362eb3c795a45"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6571.prefab",
-      "previous_sha256": "a089567f16ce69fc93e5522589b5adb3c6a65c5d4dc92628823cc6fd5e85740f",
       "sha256": "a089567f16ce69fc93e5522589b5adb3c6a65c5d4dc92628823cc6fd5e85740f",
       "meta_sha256": "9dfc68cbd9aea60666d51d879d109f18293a1ddf4f183a948c92c604b93eb89f",
       "source": {
@@ -2961,46 +2535,6 @@
         "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
         "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-08205fcf4ed63cb9537fffed0de34089/CAB-08205fcf4ed63cb9537fffed0de34089",
-        "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
-        "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
-        "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
-        "archive:/CAB-85567ea92ab49e5d3899c9126ebf3cc9/CAB-85567ea92ab49e5d3899c9126ebf3cc9",
-        "archive:/CAB-884dc624d612665dc63b6e335d803843/CAB-884dc624d612665dc63b6e335d803843",
-        "archive:/CAB-9872150e32ac62443befd26772811ca8/CAB-9872150e32ac62443befd26772811ca8",
-        "archive:/CAB-4d395f10380c690701ae9f37a085b623/CAB-4d395f10380c690701ae9f37a085b623",
-        "archive:/CAB-2b8ae81a3d9953fac055b4f24178b9fb/CAB-2b8ae81a3d9953fac055b4f24178b9fb",
-        "archive:/CAB-3341dde03447964d5b9214bc7b1ac2ef/CAB-3341dde03447964d5b9214bc7b1ac2ef",
-        "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
-        "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
-      ],
-      "historical_external_table": [
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-b15012a70a441a56948e512469b9cf1c/CAB-b15012a70a441a56948e512469b9cf1c",
-        "archive:/CAB-436f7f6149ac535d42bd82b3256cde4a/CAB-436f7f6149ac535d42bd82b3256cde4a",
-        "archive:/CAB-27fc2290671771228b2ebcfdb305fdec/CAB-27fc2290671771228b2ebcfdb305fdec",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d",
-        "archive:/CAB-f06aab79d6045839b7d3acaa889ac79d/CAB-f06aab79d6045839b7d3acaa889ac79d",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-23bef326149fbeb0f636881d59f9eecc/CAB-23bef326149fbeb0f636881d59f9eecc",
-        "archive:/CAB-059c1974c027bc896d38e40738fa1aa7/CAB-059c1974c027bc896d38e40738fa1aa7",
-        "archive:/CAB-bf83731e5894550948fa63834ea3f4bd/CAB-bf83731e5894550948fa63834ea3f4bd",
-        "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
-        "archive:/CAB-2e74261b21171b72669ad0a5514acc4c/CAB-2e74261b21171b72669ad0a5514acc4c",
-        "archive:/CAB-08fbd017ee450fabe1800b4b3387b0c1/CAB-08fbd017ee450fabe1800b4b3387b0c1",
-        "archive:/CAB-39e7ce8ac919e6d28eca496fcb14d62e/CAB-39e7ce8ac919e6d28eca496fcb14d62e",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-b7795d3dee9ca7e8bcf386774cba8d98/CAB-b7795d3dee9ca7e8bcf386774cba8d98",
-        "archive:/CAB-cf6a397d246f1b46347636129deb5470/CAB-cf6a397d246f1b46347636129deb5470",
-        "archive:/CAB-8d652e08d8c517285bf85333dddda4fa/CAB-8d652e08d8c517285bf85333dddda4fa",
-        "archive:/CAB-fff10ac670dc270eeea93e426d4445f1/CAB-fff10ac670dc270eeea93e426d4445f1",
-        "archive:/CAB-281f8e20a92d312b3d909e32c072b4cb/CAB-281f8e20a92d312b3d909e32c072b4cb",
-        "archive:/CAB-3d95821a1fe69d0b0c76e8ed772c82dd/CAB-3d95821a1fe69d0b0c76e8ed772c82dd",
-        "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
-        "archive:/CAB-4fce680ed1e1ba75a7c87883ff813197/CAB-4fce680ed1e1ba75a7c87883ff813197",
-        "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
         "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
         "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
@@ -3159,28 +2693,10 @@
           "name": "MyEntitySource"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/60",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6571.prefab",
-          "classId": 6571,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6571.prefab",
-            "sha256": "594d790190b8f8d81f5111f50f276ec9cc8ebf20cfc55650355e1a06708498b6"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6571.prefab.meta",
-            "sha256": "dda8ecea3e2c98371d7b90d9d6c4a1c5ab1e0c60750d1d26f3180a1f6f76a584"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6572.prefab",
-      "previous_sha256": "1f0f5c56f43ef80e8190540b425f5042e9487a461d90ddcfe8e591bc65a612c9",
       "sha256": "1f0f5c56f43ef80e8190540b425f5042e9487a461d90ddcfe8e591bc65a612c9",
       "meta_sha256": "83edd4b91cfd1b74d5353a182e98f653e862a58249f04e17af87426d04397450",
       "source": {
@@ -3305,46 +2821,6 @@
         "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
         "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-08205fcf4ed63cb9537fffed0de34089/CAB-08205fcf4ed63cb9537fffed0de34089",
-        "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
-        "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
-        "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
-        "archive:/CAB-85567ea92ab49e5d3899c9126ebf3cc9/CAB-85567ea92ab49e5d3899c9126ebf3cc9",
-        "archive:/CAB-884dc624d612665dc63b6e335d803843/CAB-884dc624d612665dc63b6e335d803843",
-        "archive:/CAB-9872150e32ac62443befd26772811ca8/CAB-9872150e32ac62443befd26772811ca8",
-        "archive:/CAB-4d395f10380c690701ae9f37a085b623/CAB-4d395f10380c690701ae9f37a085b623",
-        "archive:/CAB-2b8ae81a3d9953fac055b4f24178b9fb/CAB-2b8ae81a3d9953fac055b4f24178b9fb",
-        "archive:/CAB-3341dde03447964d5b9214bc7b1ac2ef/CAB-3341dde03447964d5b9214bc7b1ac2ef",
-        "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
-        "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
-      ],
-      "historical_external_table": [
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-b15012a70a441a56948e512469b9cf1c/CAB-b15012a70a441a56948e512469b9cf1c",
-        "archive:/CAB-436f7f6149ac535d42bd82b3256cde4a/CAB-436f7f6149ac535d42bd82b3256cde4a",
-        "archive:/CAB-27fc2290671771228b2ebcfdb305fdec/CAB-27fc2290671771228b2ebcfdb305fdec",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d",
-        "archive:/CAB-f06aab79d6045839b7d3acaa889ac79d/CAB-f06aab79d6045839b7d3acaa889ac79d",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-23bef326149fbeb0f636881d59f9eecc/CAB-23bef326149fbeb0f636881d59f9eecc",
-        "archive:/CAB-059c1974c027bc896d38e40738fa1aa7/CAB-059c1974c027bc896d38e40738fa1aa7",
-        "archive:/CAB-bf83731e5894550948fa63834ea3f4bd/CAB-bf83731e5894550948fa63834ea3f4bd",
-        "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
-        "archive:/CAB-2e74261b21171b72669ad0a5514acc4c/CAB-2e74261b21171b72669ad0a5514acc4c",
-        "archive:/CAB-08fbd017ee450fabe1800b4b3387b0c1/CAB-08fbd017ee450fabe1800b4b3387b0c1",
-        "archive:/CAB-39e7ce8ac919e6d28eca496fcb14d62e/CAB-39e7ce8ac919e6d28eca496fcb14d62e",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-b7795d3dee9ca7e8bcf386774cba8d98/CAB-b7795d3dee9ca7e8bcf386774cba8d98",
-        "archive:/CAB-cf6a397d246f1b46347636129deb5470/CAB-cf6a397d246f1b46347636129deb5470",
-        "archive:/CAB-8d652e08d8c517285bf85333dddda4fa/CAB-8d652e08d8c517285bf85333dddda4fa",
-        "archive:/CAB-fff10ac670dc270eeea93e426d4445f1/CAB-fff10ac670dc270eeea93e426d4445f1",
-        "archive:/CAB-281f8e20a92d312b3d909e32c072b4cb/CAB-281f8e20a92d312b3d909e32c072b4cb",
-        "archive:/CAB-3d95821a1fe69d0b0c76e8ed772c82dd/CAB-3d95821a1fe69d0b0c76e8ed772c82dd",
-        "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
-        "archive:/CAB-4fce680ed1e1ba75a7c87883ff813197/CAB-4fce680ed1e1ba75a7c87883ff813197",
-        "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
         "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
         "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
@@ -3503,28 +2979,10 @@
           "name": "MyEntitySource"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/61",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6572.prefab",
-          "classId": 6572,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6572.prefab",
-            "sha256": "1c4721b1cdf036f6148f31290ea659a38fd32793f859ff9c582a5c0a987f0016"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6572.prefab.meta",
-            "sha256": "e35553c0d26484e7fe538d57cf6bc90e4abecc7c240699884af845a2f5b18fd3"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6573.prefab",
-      "previous_sha256": "a36dbb4ebfc9b0875be6673ef893c35ebf8724c4da9ab78cc76bb31103176fe6",
       "sha256": "a36dbb4ebfc9b0875be6673ef893c35ebf8724c4da9ab78cc76bb31103176fe6",
       "meta_sha256": "b20e01cfaa894552c914611a111f09a9f6cb06f5537b44d593206be17da55636",
       "source": {
@@ -3649,46 +3107,6 @@
         "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
         "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-08205fcf4ed63cb9537fffed0de34089/CAB-08205fcf4ed63cb9537fffed0de34089",
-        "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
-        "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
-        "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
-        "archive:/CAB-85567ea92ab49e5d3899c9126ebf3cc9/CAB-85567ea92ab49e5d3899c9126ebf3cc9",
-        "archive:/CAB-884dc624d612665dc63b6e335d803843/CAB-884dc624d612665dc63b6e335d803843",
-        "archive:/CAB-9872150e32ac62443befd26772811ca8/CAB-9872150e32ac62443befd26772811ca8",
-        "archive:/CAB-4d395f10380c690701ae9f37a085b623/CAB-4d395f10380c690701ae9f37a085b623",
-        "archive:/CAB-2b8ae81a3d9953fac055b4f24178b9fb/CAB-2b8ae81a3d9953fac055b4f24178b9fb",
-        "archive:/CAB-3341dde03447964d5b9214bc7b1ac2ef/CAB-3341dde03447964d5b9214bc7b1ac2ef",
-        "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
-        "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
-      ],
-      "historical_external_table": [
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-b15012a70a441a56948e512469b9cf1c/CAB-b15012a70a441a56948e512469b9cf1c",
-        "archive:/CAB-436f7f6149ac535d42bd82b3256cde4a/CAB-436f7f6149ac535d42bd82b3256cde4a",
-        "archive:/CAB-27fc2290671771228b2ebcfdb305fdec/CAB-27fc2290671771228b2ebcfdb305fdec",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d",
-        "archive:/CAB-f06aab79d6045839b7d3acaa889ac79d/CAB-f06aab79d6045839b7d3acaa889ac79d",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-23bef326149fbeb0f636881d59f9eecc/CAB-23bef326149fbeb0f636881d59f9eecc",
-        "archive:/CAB-059c1974c027bc896d38e40738fa1aa7/CAB-059c1974c027bc896d38e40738fa1aa7",
-        "archive:/CAB-bf83731e5894550948fa63834ea3f4bd/CAB-bf83731e5894550948fa63834ea3f4bd",
-        "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
-        "archive:/CAB-2e74261b21171b72669ad0a5514acc4c/CAB-2e74261b21171b72669ad0a5514acc4c",
-        "archive:/CAB-08fbd017ee450fabe1800b4b3387b0c1/CAB-08fbd017ee450fabe1800b4b3387b0c1",
-        "archive:/CAB-39e7ce8ac919e6d28eca496fcb14d62e/CAB-39e7ce8ac919e6d28eca496fcb14d62e",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-b7795d3dee9ca7e8bcf386774cba8d98/CAB-b7795d3dee9ca7e8bcf386774cba8d98",
-        "archive:/CAB-cf6a397d246f1b46347636129deb5470/CAB-cf6a397d246f1b46347636129deb5470",
-        "archive:/CAB-8d652e08d8c517285bf85333dddda4fa/CAB-8d652e08d8c517285bf85333dddda4fa",
-        "archive:/CAB-fff10ac670dc270eeea93e426d4445f1/CAB-fff10ac670dc270eeea93e426d4445f1",
-        "archive:/CAB-281f8e20a92d312b3d909e32c072b4cb/CAB-281f8e20a92d312b3d909e32c072b4cb",
-        "archive:/CAB-3d95821a1fe69d0b0c76e8ed772c82dd/CAB-3d95821a1fe69d0b0c76e8ed772c82dd",
-        "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
-        "archive:/CAB-4fce680ed1e1ba75a7c87883ff813197/CAB-4fce680ed1e1ba75a7c87883ff813197",
-        "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
         "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
         "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
@@ -3847,28 +3265,10 @@
           "name": "MyEntitySource"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/62",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6573.prefab",
-          "classId": 6573,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6573.prefab",
-            "sha256": "1b6aa271417916218219f3060feff483154bddce04e944ffc121b49936359f7a"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6573.prefab.meta",
-            "sha256": "eb033b93e952ff858ffdb42c58efcaddffe1fc237fd444906ed3e9ff106348e5"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6574.prefab",
-      "previous_sha256": "94e7700ae38c2dda83ddb7c05e8c28742138baba5b7ea5ae82134e5070cc836e",
       "sha256": "94e7700ae38c2dda83ddb7c05e8c28742138baba5b7ea5ae82134e5070cc836e",
       "meta_sha256": "847f91bf64f0921b03802c8eb123d11975df347595ac9706dd443d818fcc09ef",
       "source": {
@@ -3993,46 +3393,6 @@
         "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
         "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-08205fcf4ed63cb9537fffed0de34089/CAB-08205fcf4ed63cb9537fffed0de34089",
-        "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
-        "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
-        "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
-        "archive:/CAB-85567ea92ab49e5d3899c9126ebf3cc9/CAB-85567ea92ab49e5d3899c9126ebf3cc9",
-        "archive:/CAB-884dc624d612665dc63b6e335d803843/CAB-884dc624d612665dc63b6e335d803843",
-        "archive:/CAB-9872150e32ac62443befd26772811ca8/CAB-9872150e32ac62443befd26772811ca8",
-        "archive:/CAB-4d395f10380c690701ae9f37a085b623/CAB-4d395f10380c690701ae9f37a085b623",
-        "archive:/CAB-2b8ae81a3d9953fac055b4f24178b9fb/CAB-2b8ae81a3d9953fac055b4f24178b9fb",
-        "archive:/CAB-3341dde03447964d5b9214bc7b1ac2ef/CAB-3341dde03447964d5b9214bc7b1ac2ef",
-        "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
-        "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
-      ],
-      "historical_external_table": [
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-b15012a70a441a56948e512469b9cf1c/CAB-b15012a70a441a56948e512469b9cf1c",
-        "archive:/CAB-436f7f6149ac535d42bd82b3256cde4a/CAB-436f7f6149ac535d42bd82b3256cde4a",
-        "archive:/CAB-27fc2290671771228b2ebcfdb305fdec/CAB-27fc2290671771228b2ebcfdb305fdec",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d",
-        "archive:/CAB-f06aab79d6045839b7d3acaa889ac79d/CAB-f06aab79d6045839b7d3acaa889ac79d",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-23bef326149fbeb0f636881d59f9eecc/CAB-23bef326149fbeb0f636881d59f9eecc",
-        "archive:/CAB-059c1974c027bc896d38e40738fa1aa7/CAB-059c1974c027bc896d38e40738fa1aa7",
-        "archive:/CAB-bf83731e5894550948fa63834ea3f4bd/CAB-bf83731e5894550948fa63834ea3f4bd",
-        "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
-        "archive:/CAB-2e74261b21171b72669ad0a5514acc4c/CAB-2e74261b21171b72669ad0a5514acc4c",
-        "archive:/CAB-08fbd017ee450fabe1800b4b3387b0c1/CAB-08fbd017ee450fabe1800b4b3387b0c1",
-        "archive:/CAB-39e7ce8ac919e6d28eca496fcb14d62e/CAB-39e7ce8ac919e6d28eca496fcb14d62e",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-b7795d3dee9ca7e8bcf386774cba8d98/CAB-b7795d3dee9ca7e8bcf386774cba8d98",
-        "archive:/CAB-cf6a397d246f1b46347636129deb5470/CAB-cf6a397d246f1b46347636129deb5470",
-        "archive:/CAB-8d652e08d8c517285bf85333dddda4fa/CAB-8d652e08d8c517285bf85333dddda4fa",
-        "archive:/CAB-fff10ac670dc270eeea93e426d4445f1/CAB-fff10ac670dc270eeea93e426d4445f1",
-        "archive:/CAB-281f8e20a92d312b3d909e32c072b4cb/CAB-281f8e20a92d312b3d909e32c072b4cb",
-        "archive:/CAB-3d95821a1fe69d0b0c76e8ed772c82dd/CAB-3d95821a1fe69d0b0c76e8ed772c82dd",
-        "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
-        "archive:/CAB-4fce680ed1e1ba75a7c87883ff813197/CAB-4fce680ed1e1ba75a7c87883ff813197",
-        "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
         "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
         "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
@@ -4191,28 +3551,10 @@
           "name": "MyEntitySource"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/63",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6574.prefab",
-          "classId": 6574,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6574.prefab",
-            "sha256": "0fd08964b32c08233fd7caec825a321beed9540ab2e6d92620d145b32b3a7866"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6574.prefab.meta",
-            "sha256": "836ba51096377b6740a33f0a6f8544751103ffba26b4bc8565492555de09cf21"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6575.prefab",
-      "previous_sha256": "34daf4c925a765a5b0aff17707f2ca08e6a5bd6ea5fbbb5da7a163f1b4ffa869",
       "sha256": "34daf4c925a765a5b0aff17707f2ca08e6a5bd6ea5fbbb5da7a163f1b4ffa869",
       "meta_sha256": "1a26c1f9fcef4f6fde31bf264d47df43f06f9fd81026999f25598b9cfc1b0455",
       "source": {
@@ -4337,46 +3679,6 @@
         "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
         "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-08205fcf4ed63cb9537fffed0de34089/CAB-08205fcf4ed63cb9537fffed0de34089",
-        "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
-        "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
-        "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
-        "archive:/CAB-85567ea92ab49e5d3899c9126ebf3cc9/CAB-85567ea92ab49e5d3899c9126ebf3cc9",
-        "archive:/CAB-884dc624d612665dc63b6e335d803843/CAB-884dc624d612665dc63b6e335d803843",
-        "archive:/CAB-9872150e32ac62443befd26772811ca8/CAB-9872150e32ac62443befd26772811ca8",
-        "archive:/CAB-4d395f10380c690701ae9f37a085b623/CAB-4d395f10380c690701ae9f37a085b623",
-        "archive:/CAB-2b8ae81a3d9953fac055b4f24178b9fb/CAB-2b8ae81a3d9953fac055b4f24178b9fb",
-        "archive:/CAB-3341dde03447964d5b9214bc7b1ac2ef/CAB-3341dde03447964d5b9214bc7b1ac2ef",
-        "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
-        "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
-      ],
-      "historical_external_table": [
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-b15012a70a441a56948e512469b9cf1c/CAB-b15012a70a441a56948e512469b9cf1c",
-        "archive:/CAB-436f7f6149ac535d42bd82b3256cde4a/CAB-436f7f6149ac535d42bd82b3256cde4a",
-        "archive:/CAB-27fc2290671771228b2ebcfdb305fdec/CAB-27fc2290671771228b2ebcfdb305fdec",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d",
-        "archive:/CAB-f06aab79d6045839b7d3acaa889ac79d/CAB-f06aab79d6045839b7d3acaa889ac79d",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-23bef326149fbeb0f636881d59f9eecc/CAB-23bef326149fbeb0f636881d59f9eecc",
-        "archive:/CAB-059c1974c027bc896d38e40738fa1aa7/CAB-059c1974c027bc896d38e40738fa1aa7",
-        "archive:/CAB-bf83731e5894550948fa63834ea3f4bd/CAB-bf83731e5894550948fa63834ea3f4bd",
-        "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
-        "archive:/CAB-2e74261b21171b72669ad0a5514acc4c/CAB-2e74261b21171b72669ad0a5514acc4c",
-        "archive:/CAB-08fbd017ee450fabe1800b4b3387b0c1/CAB-08fbd017ee450fabe1800b4b3387b0c1",
-        "archive:/CAB-39e7ce8ac919e6d28eca496fcb14d62e/CAB-39e7ce8ac919e6d28eca496fcb14d62e",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-b7795d3dee9ca7e8bcf386774cba8d98/CAB-b7795d3dee9ca7e8bcf386774cba8d98",
-        "archive:/CAB-cf6a397d246f1b46347636129deb5470/CAB-cf6a397d246f1b46347636129deb5470",
-        "archive:/CAB-8d652e08d8c517285bf85333dddda4fa/CAB-8d652e08d8c517285bf85333dddda4fa",
-        "archive:/CAB-fff10ac670dc270eeea93e426d4445f1/CAB-fff10ac670dc270eeea93e426d4445f1",
-        "archive:/CAB-281f8e20a92d312b3d909e32c072b4cb/CAB-281f8e20a92d312b3d909e32c072b4cb",
-        "archive:/CAB-3d95821a1fe69d0b0c76e8ed772c82dd/CAB-3d95821a1fe69d0b0c76e8ed772c82dd",
-        "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
-        "archive:/CAB-4fce680ed1e1ba75a7c87883ff813197/CAB-4fce680ed1e1ba75a7c87883ff813197",
-        "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
         "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
         "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
@@ -4535,28 +3837,10 @@
           "name": "MyEntitySource"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/64",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6575.prefab",
-          "classId": 6575,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6575.prefab",
-            "sha256": "aa53260d4765d1b8bf36ed3afaa875c57ebf9c528d8d370fa4ec669a6349b95c"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6575.prefab.meta",
-            "sha256": "533ac0c554f34d38af802772d0af04f2cbc6aae908235813944c128444a2b993"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6620.prefab",
-      "previous_sha256": "de5ce0830411e6f557c6803e856be545575d844ede81132a29743ad5f5f3e33f",
       "sha256": "de5ce0830411e6f557c6803e856be545575d844ede81132a29743ad5f5f3e33f",
       "meta_sha256": "aa436da48813f5348f9ec1ba3a48fcc38c48dfe5cbbacae7a23523832956fa49",
       "source": {
@@ -4697,46 +3981,6 @@
         "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
         "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-08205fcf4ed63cb9537fffed0de34089/CAB-08205fcf4ed63cb9537fffed0de34089",
-        "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
-        "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
-        "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
-        "archive:/CAB-85567ea92ab49e5d3899c9126ebf3cc9/CAB-85567ea92ab49e5d3899c9126ebf3cc9",
-        "archive:/CAB-884dc624d612665dc63b6e335d803843/CAB-884dc624d612665dc63b6e335d803843",
-        "archive:/CAB-9872150e32ac62443befd26772811ca8/CAB-9872150e32ac62443befd26772811ca8",
-        "archive:/CAB-4d395f10380c690701ae9f37a085b623/CAB-4d395f10380c690701ae9f37a085b623",
-        "archive:/CAB-2b8ae81a3d9953fac055b4f24178b9fb/CAB-2b8ae81a3d9953fac055b4f24178b9fb",
-        "archive:/CAB-3341dde03447964d5b9214bc7b1ac2ef/CAB-3341dde03447964d5b9214bc7b1ac2ef",
-        "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
-        "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
-      ],
-      "historical_external_table": [
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-b15012a70a441a56948e512469b9cf1c/CAB-b15012a70a441a56948e512469b9cf1c",
-        "archive:/CAB-436f7f6149ac535d42bd82b3256cde4a/CAB-436f7f6149ac535d42bd82b3256cde4a",
-        "archive:/CAB-27fc2290671771228b2ebcfdb305fdec/CAB-27fc2290671771228b2ebcfdb305fdec",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d",
-        "archive:/CAB-f06aab79d6045839b7d3acaa889ac79d/CAB-f06aab79d6045839b7d3acaa889ac79d",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-23bef326149fbeb0f636881d59f9eecc/CAB-23bef326149fbeb0f636881d59f9eecc",
-        "archive:/CAB-059c1974c027bc896d38e40738fa1aa7/CAB-059c1974c027bc896d38e40738fa1aa7",
-        "archive:/CAB-bf83731e5894550948fa63834ea3f4bd/CAB-bf83731e5894550948fa63834ea3f4bd",
-        "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
-        "archive:/CAB-2e74261b21171b72669ad0a5514acc4c/CAB-2e74261b21171b72669ad0a5514acc4c",
-        "archive:/CAB-08fbd017ee450fabe1800b4b3387b0c1/CAB-08fbd017ee450fabe1800b4b3387b0c1",
-        "archive:/CAB-39e7ce8ac919e6d28eca496fcb14d62e/CAB-39e7ce8ac919e6d28eca496fcb14d62e",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-b7795d3dee9ca7e8bcf386774cba8d98/CAB-b7795d3dee9ca7e8bcf386774cba8d98",
-        "archive:/CAB-cf6a397d246f1b46347636129deb5470/CAB-cf6a397d246f1b46347636129deb5470",
-        "archive:/CAB-8d652e08d8c517285bf85333dddda4fa/CAB-8d652e08d8c517285bf85333dddda4fa",
-        "archive:/CAB-fff10ac670dc270eeea93e426d4445f1/CAB-fff10ac670dc270eeea93e426d4445f1",
-        "archive:/CAB-281f8e20a92d312b3d909e32c072b4cb/CAB-281f8e20a92d312b3d909e32c072b4cb",
-        "archive:/CAB-3d95821a1fe69d0b0c76e8ed772c82dd/CAB-3d95821a1fe69d0b0c76e8ed772c82dd",
-        "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
-        "archive:/CAB-4fce680ed1e1ba75a7c87883ff813197/CAB-4fce680ed1e1ba75a7c87883ff813197",
-        "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
         "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
         "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
@@ -4920,28 +4164,10 @@
           "name": "MyEntitySource"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/65",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6620.prefab",
-          "classId": 6620,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6620.prefab",
-            "sha256": "70620a44386a76e3fc411d4f0aed43936385ee27e8065015b2d72f1f9913fdbe"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6620.prefab.meta",
-            "sha256": "73061e84e6fe77e76d6a5521cef2183125e784a976f465d170f460aff3b4d549"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6650.prefab",
-      "previous_sha256": "28a79a7eb54e83727fc433b072a4d211289df4696bc6b67d3edc4ef14d2bdca7",
       "sha256": "28a79a7eb54e83727fc433b072a4d211289df4696bc6b67d3edc4ef14d2bdca7",
       "meta_sha256": "6a4eb9cf23ab065da231c5f6d12bb6640e1c5efab745970af3fc78834a298672",
       "source": {
@@ -5050,46 +4276,6 @@
         "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
         "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-08205fcf4ed63cb9537fffed0de34089/CAB-08205fcf4ed63cb9537fffed0de34089",
-        "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
-        "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
-        "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
-        "archive:/CAB-85567ea92ab49e5d3899c9126ebf3cc9/CAB-85567ea92ab49e5d3899c9126ebf3cc9",
-        "archive:/CAB-884dc624d612665dc63b6e335d803843/CAB-884dc624d612665dc63b6e335d803843",
-        "archive:/CAB-9872150e32ac62443befd26772811ca8/CAB-9872150e32ac62443befd26772811ca8",
-        "archive:/CAB-4d395f10380c690701ae9f37a085b623/CAB-4d395f10380c690701ae9f37a085b623",
-        "archive:/CAB-2b8ae81a3d9953fac055b4f24178b9fb/CAB-2b8ae81a3d9953fac055b4f24178b9fb",
-        "archive:/CAB-3341dde03447964d5b9214bc7b1ac2ef/CAB-3341dde03447964d5b9214bc7b1ac2ef",
-        "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
-        "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
-      ],
-      "historical_external_table": [
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-b15012a70a441a56948e512469b9cf1c/CAB-b15012a70a441a56948e512469b9cf1c",
-        "archive:/CAB-436f7f6149ac535d42bd82b3256cde4a/CAB-436f7f6149ac535d42bd82b3256cde4a",
-        "archive:/CAB-27fc2290671771228b2ebcfdb305fdec/CAB-27fc2290671771228b2ebcfdb305fdec",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d",
-        "archive:/CAB-f06aab79d6045839b7d3acaa889ac79d/CAB-f06aab79d6045839b7d3acaa889ac79d",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-23bef326149fbeb0f636881d59f9eecc/CAB-23bef326149fbeb0f636881d59f9eecc",
-        "archive:/CAB-059c1974c027bc896d38e40738fa1aa7/CAB-059c1974c027bc896d38e40738fa1aa7",
-        "archive:/CAB-bf83731e5894550948fa63834ea3f4bd/CAB-bf83731e5894550948fa63834ea3f4bd",
-        "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
-        "archive:/CAB-2e74261b21171b72669ad0a5514acc4c/CAB-2e74261b21171b72669ad0a5514acc4c",
-        "archive:/CAB-08fbd017ee450fabe1800b4b3387b0c1/CAB-08fbd017ee450fabe1800b4b3387b0c1",
-        "archive:/CAB-39e7ce8ac919e6d28eca496fcb14d62e/CAB-39e7ce8ac919e6d28eca496fcb14d62e",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-b7795d3dee9ca7e8bcf386774cba8d98/CAB-b7795d3dee9ca7e8bcf386774cba8d98",
-        "archive:/CAB-cf6a397d246f1b46347636129deb5470/CAB-cf6a397d246f1b46347636129deb5470",
-        "archive:/CAB-8d652e08d8c517285bf85333dddda4fa/CAB-8d652e08d8c517285bf85333dddda4fa",
-        "archive:/CAB-fff10ac670dc270eeea93e426d4445f1/CAB-fff10ac670dc270eeea93e426d4445f1",
-        "archive:/CAB-281f8e20a92d312b3d909e32c072b4cb/CAB-281f8e20a92d312b3d909e32c072b4cb",
-        "archive:/CAB-3d95821a1fe69d0b0c76e8ed772c82dd/CAB-3d95821a1fe69d0b0c76e8ed772c82dd",
-        "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
-        "archive:/CAB-4fce680ed1e1ba75a7c87883ff813197/CAB-4fce680ed1e1ba75a7c87883ff813197",
-        "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
         "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
         "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
@@ -5216,28 +4402,10 @@
           "name": "WorldPeriodicityInput"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/66",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6650.prefab",
-          "classId": 6650,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6650.prefab",
-            "sha256": "2602c458342ccfc4a1cba78862a0f80fddf7d924e8abe1bdd674f84544fff0ba"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6650.prefab.meta",
-            "sha256": "52f6d924893387ad0e17293e7c789f970d11fe4d9a5e8ff989af8178b1094d48"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6655.prefab",
-      "previous_sha256": "e88049561a97eb6f3b65b23dcc28b0188d747f9a6251f85f539b84100eea67a7",
       "sha256": "e88049561a97eb6f3b65b23dcc28b0188d747f9a6251f85f539b84100eea67a7",
       "meta_sha256": "0cabecdf3f627fa15ba4f16f30e22731ae0958fcbb437cc0bc52554333f64b89",
       "source": {
@@ -5346,46 +4514,6 @@
         "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
         "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-08205fcf4ed63cb9537fffed0de34089/CAB-08205fcf4ed63cb9537fffed0de34089",
-        "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
-        "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
-        "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
-        "archive:/CAB-85567ea92ab49e5d3899c9126ebf3cc9/CAB-85567ea92ab49e5d3899c9126ebf3cc9",
-        "archive:/CAB-884dc624d612665dc63b6e335d803843/CAB-884dc624d612665dc63b6e335d803843",
-        "archive:/CAB-9872150e32ac62443befd26772811ca8/CAB-9872150e32ac62443befd26772811ca8",
-        "archive:/CAB-4d395f10380c690701ae9f37a085b623/CAB-4d395f10380c690701ae9f37a085b623",
-        "archive:/CAB-2b8ae81a3d9953fac055b4f24178b9fb/CAB-2b8ae81a3d9953fac055b4f24178b9fb",
-        "archive:/CAB-3341dde03447964d5b9214bc7b1ac2ef/CAB-3341dde03447964d5b9214bc7b1ac2ef",
-        "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
-        "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
-      ],
-      "historical_external_table": [
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-b15012a70a441a56948e512469b9cf1c/CAB-b15012a70a441a56948e512469b9cf1c",
-        "archive:/CAB-436f7f6149ac535d42bd82b3256cde4a/CAB-436f7f6149ac535d42bd82b3256cde4a",
-        "archive:/CAB-27fc2290671771228b2ebcfdb305fdec/CAB-27fc2290671771228b2ebcfdb305fdec",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d",
-        "archive:/CAB-f06aab79d6045839b7d3acaa889ac79d/CAB-f06aab79d6045839b7d3acaa889ac79d",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-23bef326149fbeb0f636881d59f9eecc/CAB-23bef326149fbeb0f636881d59f9eecc",
-        "archive:/CAB-059c1974c027bc896d38e40738fa1aa7/CAB-059c1974c027bc896d38e40738fa1aa7",
-        "archive:/CAB-bf83731e5894550948fa63834ea3f4bd/CAB-bf83731e5894550948fa63834ea3f4bd",
-        "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
-        "archive:/CAB-2e74261b21171b72669ad0a5514acc4c/CAB-2e74261b21171b72669ad0a5514acc4c",
-        "archive:/CAB-08fbd017ee450fabe1800b4b3387b0c1/CAB-08fbd017ee450fabe1800b4b3387b0c1",
-        "archive:/CAB-39e7ce8ac919e6d28eca496fcb14d62e/CAB-39e7ce8ac919e6d28eca496fcb14d62e",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-b7795d3dee9ca7e8bcf386774cba8d98/CAB-b7795d3dee9ca7e8bcf386774cba8d98",
-        "archive:/CAB-cf6a397d246f1b46347636129deb5470/CAB-cf6a397d246f1b46347636129deb5470",
-        "archive:/CAB-8d652e08d8c517285bf85333dddda4fa/CAB-8d652e08d8c517285bf85333dddda4fa",
-        "archive:/CAB-fff10ac670dc270eeea93e426d4445f1/CAB-fff10ac670dc270eeea93e426d4445f1",
-        "archive:/CAB-281f8e20a92d312b3d909e32c072b4cb/CAB-281f8e20a92d312b3d909e32c072b4cb",
-        "archive:/CAB-3d95821a1fe69d0b0c76e8ed772c82dd/CAB-3d95821a1fe69d0b0c76e8ed772c82dd",
-        "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
-        "archive:/CAB-4fce680ed1e1ba75a7c87883ff813197/CAB-4fce680ed1e1ba75a7c87883ff813197",
-        "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
         "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
         "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
         "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
@@ -5512,28 +4640,10 @@
           "name": "WorldPeriodicityInput"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/67",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6655.prefab",
-          "classId": 6655,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6655.prefab",
-            "sha256": "34638cec42b8ca6ff7efaf31ea1c63553316f43921cd8eac07c24896706a93d5"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6655.prefab.meta",
-            "sha256": "fd8ce40bffb5c7bd472eff02ff903a1642924aeb6fb27c84c2daba58877e945f"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6697.prefab",
-      "previous_sha256": "1415aeb90f8a873ecb93f76acee7b7298fdfcb13ae2c654335145e31b89f02a6",
       "sha256": "1415aeb90f8a873ecb93f76acee7b7298fdfcb13ae2c654335145e31b89f02a6",
       "meta_sha256": "472a8ea812ae614942db64a8b31ac7c63937185d33e46e1882c316468c2f11a4",
       "source": {
@@ -5734,46 +4844,6 @@
         "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
         "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
       ],
-      "historical_external_table": [
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-b15012a70a441a56948e512469b9cf1c/CAB-b15012a70a441a56948e512469b9cf1c",
-        "archive:/CAB-436f7f6149ac535d42bd82b3256cde4a/CAB-436f7f6149ac535d42bd82b3256cde4a",
-        "archive:/CAB-27fc2290671771228b2ebcfdb305fdec/CAB-27fc2290671771228b2ebcfdb305fdec",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d",
-        "archive:/CAB-f06aab79d6045839b7d3acaa889ac79d/CAB-f06aab79d6045839b7d3acaa889ac79d",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-23bef326149fbeb0f636881d59f9eecc/CAB-23bef326149fbeb0f636881d59f9eecc",
-        "archive:/CAB-059c1974c027bc896d38e40738fa1aa7/CAB-059c1974c027bc896d38e40738fa1aa7",
-        "archive:/CAB-bf83731e5894550948fa63834ea3f4bd/CAB-bf83731e5894550948fa63834ea3f4bd",
-        "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
-        "archive:/CAB-2e74261b21171b72669ad0a5514acc4c/CAB-2e74261b21171b72669ad0a5514acc4c",
-        "archive:/CAB-08fbd017ee450fabe1800b4b3387b0c1/CAB-08fbd017ee450fabe1800b4b3387b0c1",
-        "archive:/CAB-39e7ce8ac919e6d28eca496fcb14d62e/CAB-39e7ce8ac919e6d28eca496fcb14d62e",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-b7795d3dee9ca7e8bcf386774cba8d98/CAB-b7795d3dee9ca7e8bcf386774cba8d98",
-        "archive:/CAB-cf6a397d246f1b46347636129deb5470/CAB-cf6a397d246f1b46347636129deb5470",
-        "archive:/CAB-8d652e08d8c517285bf85333dddda4fa/CAB-8d652e08d8c517285bf85333dddda4fa",
-        "archive:/CAB-fff10ac670dc270eeea93e426d4445f1/CAB-fff10ac670dc270eeea93e426d4445f1",
-        "archive:/CAB-281f8e20a92d312b3d909e32c072b4cb/CAB-281f8e20a92d312b3d909e32c072b4cb",
-        "archive:/CAB-3d95821a1fe69d0b0c76e8ed772c82dd/CAB-3d95821a1fe69d0b0c76e8ed772c82dd",
-        "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
-        "archive:/CAB-4fce680ed1e1ba75a7c87883ff813197/CAB-4fce680ed1e1ba75a7c87883ff813197",
-        "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
-        "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
-        "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
-        "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
-        "archive:/CAB-85567ea92ab49e5d3899c9126ebf3cc9/CAB-85567ea92ab49e5d3899c9126ebf3cc9",
-        "archive:/CAB-884dc624d612665dc63b6e335d803843/CAB-884dc624d612665dc63b6e335d803843",
-        "archive:/CAB-9872150e32ac62443befd26772811ca8/CAB-9872150e32ac62443befd26772811ca8",
-        "archive:/CAB-4d395f10380c690701ae9f37a085b623/CAB-4d395f10380c690701ae9f37a085b623",
-        "archive:/CAB-2b8ae81a3d9953fac055b4f24178b9fb/CAB-2b8ae81a3d9953fac055b4f24178b9fb",
-        "archive:/CAB-3341dde03447964d5b9214bc7b1ac2ef/CAB-3341dde03447964d5b9214bc7b1ac2ef",
-        "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
-        "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
-      ],
       "used_reference_comparison": true,
       "references": [
         {
@@ -5913,28 +4983,10 @@
           "cab": "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/70",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6697.prefab",
-          "classId": 6697,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6697.prefab",
-            "sha256": "6349b16efce4f3e1c3d4439737085c6b157c91e7a5dd4da30bf870b132cb3ff9"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6697.prefab.meta",
-            "sha256": "d4b82500a530d39b7702cd340a2750c1532f886f665c308af790a1d90d7f795b"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained"
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6698.prefab",
-      "previous_sha256": "7ed63995aa3e4b462ee8cf86683bef28d0af1e1e14e579dc6e3fb1c84b83de17",
       "sha256": "7ed63995aa3e4b462ee8cf86683bef28d0af1e1e14e579dc6e3fb1c84b83de17",
       "meta_sha256": "05668b894f1ebaf61fe29bf33756dc29062cedf81dc28d36554af1ed57749825",
       "source": {
@@ -6135,46 +5187,6 @@
         "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
         "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
       ],
-      "historical_external_table": [
-        "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
-        "archive:/CAB-1c39c726b931a96a738348bad4b8625f/CAB-1c39c726b931a96a738348bad4b8625f",
-        "archive:/CAB-b15012a70a441a56948e512469b9cf1c/CAB-b15012a70a441a56948e512469b9cf1c",
-        "archive:/CAB-436f7f6149ac535d42bd82b3256cde4a/CAB-436f7f6149ac535d42bd82b3256cde4a",
-        "archive:/CAB-27fc2290671771228b2ebcfdb305fdec/CAB-27fc2290671771228b2ebcfdb305fdec",
-        "archive:/CAB-a4948dbbfef837f4a78843af204c8064/CAB-a4948dbbfef837f4a78843af204c8064",
-        "archive:/CAB-6d38a150117d4e1ad103638319a0c85d/CAB-6d38a150117d4e1ad103638319a0c85d",
-        "archive:/CAB-f06aab79d6045839b7d3acaa889ac79d/CAB-f06aab79d6045839b7d3acaa889ac79d",
-        "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
-        "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
-        "archive:/CAB-23bef326149fbeb0f636881d59f9eecc/CAB-23bef326149fbeb0f636881d59f9eecc",
-        "archive:/CAB-059c1974c027bc896d38e40738fa1aa7/CAB-059c1974c027bc896d38e40738fa1aa7",
-        "archive:/CAB-bf83731e5894550948fa63834ea3f4bd/CAB-bf83731e5894550948fa63834ea3f4bd",
-        "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
-        "archive:/CAB-2e74261b21171b72669ad0a5514acc4c/CAB-2e74261b21171b72669ad0a5514acc4c",
-        "archive:/CAB-08fbd017ee450fabe1800b4b3387b0c1/CAB-08fbd017ee450fabe1800b4b3387b0c1",
-        "archive:/CAB-39e7ce8ac919e6d28eca496fcb14d62e/CAB-39e7ce8ac919e6d28eca496fcb14d62e",
-        "archive:/CAB-9a373e6baf859439be3108684b6c6d3a/CAB-9a373e6baf859439be3108684b6c6d3a",
-        "archive:/CAB-b7795d3dee9ca7e8bcf386774cba8d98/CAB-b7795d3dee9ca7e8bcf386774cba8d98",
-        "archive:/CAB-cf6a397d246f1b46347636129deb5470/CAB-cf6a397d246f1b46347636129deb5470",
-        "archive:/CAB-8d652e08d8c517285bf85333dddda4fa/CAB-8d652e08d8c517285bf85333dddda4fa",
-        "archive:/CAB-fff10ac670dc270eeea93e426d4445f1/CAB-fff10ac670dc270eeea93e426d4445f1",
-        "archive:/CAB-281f8e20a92d312b3d909e32c072b4cb/CAB-281f8e20a92d312b3d909e32c072b4cb",
-        "archive:/CAB-3d95821a1fe69d0b0c76e8ed772c82dd/CAB-3d95821a1fe69d0b0c76e8ed772c82dd",
-        "archive:/CAB-1aeb52be534bcb3baf3514fb930ce653/CAB-1aeb52be534bcb3baf3514fb930ce653",
-        "archive:/CAB-4fce680ed1e1ba75a7c87883ff813197/CAB-4fce680ed1e1ba75a7c87883ff813197",
-        "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e",
-        "archive:/CAB-4af313264981d8459f1431108aef3220/CAB-4af313264981d8459f1431108aef3220",
-        "archive:/CAB-49dbbfb9cb9372c8b3d9450d07c69443/CAB-49dbbfb9cb9372c8b3d9450d07c69443",
-        "archive:/CAB-72b7795d2bf5a0f84a1755b64dea2696/CAB-72b7795d2bf5a0f84a1755b64dea2696",
-        "archive:/CAB-85567ea92ab49e5d3899c9126ebf3cc9/CAB-85567ea92ab49e5d3899c9126ebf3cc9",
-        "archive:/CAB-884dc624d612665dc63b6e335d803843/CAB-884dc624d612665dc63b6e335d803843",
-        "archive:/CAB-9872150e32ac62443befd26772811ca8/CAB-9872150e32ac62443befd26772811ca8",
-        "archive:/CAB-4d395f10380c690701ae9f37a085b623/CAB-4d395f10380c690701ae9f37a085b623",
-        "archive:/CAB-2b8ae81a3d9953fac055b4f24178b9fb/CAB-2b8ae81a3d9953fac055b4f24178b9fb",
-        "archive:/CAB-3341dde03447964d5b9214bc7b1ac2ef/CAB-3341dde03447964d5b9214bc7b1ac2ef",
-        "archive:/CAB-d8a6851ee76ef1302a8afbda372b9cad/CAB-d8a6851ee76ef1302a8afbda372b9cad",
-        "archive:/CAB-867aef759a79e37b578839d466094dcb/CAB-867aef759a79e37b578839d466094dcb"
-      ],
       "used_reference_comparison": true,
       "references": [
         {
@@ -6314,32 +5326,10 @@
           "cab": "archive:/CAB-503612d59a5a0be1ad7e21ebb623894e/CAB-503612d59a5a0be1ad7e21ebb623894e"
         }
       ],
-      "historical": {
-        "receipt": "assets/reference/official-map/map14-entity-prefab-catalog-binding-source-manifest.json",
-        "pointer": "/bindings/71",
-        "binding": {
-          "originalPath": "Assets/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6698.prefab",
-          "classId": 6698,
-          "prefab": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6698.prefab",
-            "sha256": "f5d2d3c1c1c09650feb661a4ed2edcd7ed5213b169d9be0f4c1fc1b2a04350ff"
-          },
-          "meta": {
-            "path": "unity/Assets/Official/World/Map/14/NativeEntityPrefabs/Prefabs/EcEntity/MapWorld/WorldGamePlay/CommonPlay/6698.prefab.meta",
-            "sha256": "dd547a428d4e3c400814861739df7195ce6de0416b1c7b9900670343379891d8"
-          },
-          "fileID": "1709254077376921"
-        }
-      },
       "format": "Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained"
     }
   ],
   "pending": [],
-  "historical_component_snapshot": {
-    "revision": "1b7b2f28bfc098a65fab4850f03086540ed0b629",
-    "path": "unity/Assets/Official/World/Map/14/Source/native-entity-components.json",
-    "sha256": "d82f9ecd514d10ed8478591b08cf38ba3ce81311b87083493b9c3442d757f757"
-  },
   "schemas": {
     "Assembly-CSharp:MyEntity": [
       {

@@ -1,27 +1,5 @@
 {
   "manifest": "911_156995",
-  "originals": [
-    {
-      "id": 24194,
-      "shared_dependency_bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_24194.bundle",
-      "native_export_meta": {
-        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/EcEntity/Fight/FightSkill/24194/24194.prefab.meta",
-        "sha256": "e1aaa3bb64dbde1a76ab37ebce719a570b48c7015937a639c0939ad8107e9d44"
-      },
-      "original_game_object_name": "24194",
-      "original_game_object_sha256": "b14d28c0f44a4c1cc5031cbe5b14470681bfe3851f516c75a7ea293a91f95c59",
-      "source": {
-        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_24194.bundle",
-        "bundle_hash": "99143cada905484b8a0e9d4c36081b62",
-        "path_id": "8463956929183970548",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/99143cada905484b8a0e9d4c36081b62.bundle",
-        "manifest": "911_156995",
-        "bundle_size": 10191,
-        "bundle_sha256": "f5f8993b5d602475ec507bcd66ea705003118b5ddf96f6a963e9ba706f60d9ef"
-      }
-    }
-  ],
   "native_export_receipt": {
     "path": ".tools/source-packages/current/native-conversion/native-export-source-manifest.json",
     "sha256": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9"
@@ -1211,10 +1189,6 @@
       "migrated_meta": {
         "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/WwiseEventReference.cs.meta",
         "sha256": "f393e1af77160cb98a16b745897e728620a26cafe5e3033cf0c2d23196a428e3"
-      },
-      "field_bridge_receipt": {
-        "path": "assets/reference/profession-ui/audio-source-manifest.json",
-        "sha256": "dafe9206f8b491c24d3a5e7ac7ec0d2e9a2f1784a33358ca7c706060ce1f3f06"
       }
     },
     {
@@ -1230,10 +1204,6 @@
       "migrated_meta": {
         "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/AkEvent.cs.meta",
         "sha256": "0602224978b4230f77463e940af4e49e0af160211780ec17d67938c061970678"
-      },
-      "field_bridge_receipt": {
-        "path": "assets/reference/profession-ui/audio-source-manifest.json",
-        "sha256": "dafe9206f8b491c24d3a5e7ac7ec0d2e9a2f1784a33358ca7c706060ce1f3f06"
       }
     },
     {
@@ -1249,10 +1219,6 @@
       "migrated_meta": {
         "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/AkGameObj.cs.meta",
         "sha256": "ed3a32c7989f29fa666f3549d3753443504cf58db4ce17d2fcc3732df89b9cf9"
-      },
-      "field_bridge_receipt": {
-        "path": "assets/reference/profession-ui/audio-source-manifest.json",
-        "sha256": "dafe9206f8b491c24d3a5e7ac7ec0d2e9a2f1784a33358ca7c706060ce1f3f06"
       }
     },
     {
@@ -2198,16 +2164,7 @@
   ],
   "external_assets": [],
   "native_scripts": [],
-  "runtime_receipts": [
-    {
-      "path": "assets/reference/battle-animation/status-orbit-runtime-source-manifest.json",
-      "sha256": "5441d40bd2fdad97698c4d83861121026289501e1858e8061eac723203dae616"
-    },
-    {
-      "path": "assets/reference/battle-animation/status-view-runtime-source-manifest.json",
-      "sha256": "a6b159c66b253fb32b9208769ddd350cdc0ae1259937cac0822ede9a99528715"
-    }
-  ],
+  "runtime_receipts": [],
   "generator": {
     "path": "scripts/prepare_conqueror_fear_graph.py",
     "sha256": "c4fe9043ac5239b341e8297f581dbf5fc5a20ecc802502bf1b650a16c70aee96"
@@ -2493,29 +2450,6 @@
       "sha256": "9b5967c5d2a332410814d50c1712e9529decb0b2d0ab27655d8c1b4684da8efc"
     }
   ],
-  "retired_outputs": {
-    "previous_receipt_sha256": "f5623fdfd38dd8085bdf1984cf629f731ff092a0c0a0a30cf95d7a3e649b5ea2",
-    "outputs": [
-      {
-        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/FearGraph_Noise_Mask_Pro.shader",
-        "sha256": "6aef1240647c32c5e606631634dff2d8b541213f4c77492d9680a0df3ed5eef3"
-      },
-      {
-        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/FearGraph_Noise_Mask_Pro.shader.meta",
-        "sha256": "1ea97c3a0ca9f9135735522cff73f2784616346fe479ff1406f2b7bbaff5146f",
-        "recorded_sha256": "3184124555975b3ed88721f81470d5d8d5fb85fa386d910eb742a7df63ef4ffd",
-        "serialization": "Git working-tree CRLF conversion of the recorded metadata"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/FearGraphs/Resources/Combat/FearGraphs/Effect/textures/Fx_glow02.texture.asset",
-        "sha256": "f1028695d7fff76d11b1ea0aec8b6a1b956d025b4e14f3b58cfdb9f582c912fe"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/FearGraphs/Resources/Combat/FearGraphs/Effect/textures/Fx_glow02.texture.asset.meta",
-        "sha256": "b88aaa69b91bb5d38d29424a156132140c7bf8483f8e4bdb2c3a807f430a0697"
-      }
-    ]
-  },
   "format_validation": {
     "fixture": {
       "path": "scripts/fixtures/current_conqueror_graph_validation.cs",

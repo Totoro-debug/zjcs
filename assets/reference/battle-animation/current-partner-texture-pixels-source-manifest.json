@@ -3,7 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/battle-animation/current-partner-material-records-source-manifest.json": "43b202f7afab91964f6ba156ef1c03054760d6765b5a41f45255cd4612149263",
     "assets/reference/partner-native-battle-source-manifest.json": "23691e1db2699115929487dfd0a53cfab8414933887e966ce5d703f808d11873",
     "unity/Assets/Official/Combat/NativePartners/11001/materials.json": "a9b034abe0627b3ec9b3665f17a3b996ba3a45744e0f6fdba0df5d7bbbbfaed2",
     "unity/Assets/Official/Combat/NativePartners/11001/materials.json.meta": "c41965910b8c5b70e4c2b9ca990cad38b221d020784c65b4e87bff7a640febf5",
@@ -2229,6 +2228,5 @@
       "object_sha256": "dbe95175d46eb7e3a6176dcb1896baba53b23d894c8a7e842e3a2c88dce1462d"
     }
   },
-  "historical_not_referenced": [],
   "operation": "Bind only installed historical partner PNGs currently referenced by fully verified current native material records. Compare every RGBA pixel and dimensions, retain identical file bytes and importer metadata. No new texture conversion, resource expansion or runtime test is needed for this unchanged format. Unreferenced historical images remain outside this receipt."
 }

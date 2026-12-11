@@ -6,8 +6,6 @@
     "sha256": "2de3aaa13d9b92085f8fbf517c7518776f3b44a2f4177c59940a07626138df2d"
   },
   "inputs": {
-    "assets/reference/dungeon-ui/current-reward-prefab-graphs-source-manifest.json": "2dc780e88acdbf0b81cb6a4350a016dcce36f3e6a24a5ff5253ba79e7996bda9",
-    "assets/reference/dungeon-ui/current-effects-source-manifest.json": "9c22272011af2fdca4714d96ab521ba671232823800a352269aac824e59b87a5",
     "unity/Assets/Game/Resources/Dungeons/Effects/catalog.json": "afee179b86470d8834d7537f50aed8a98036b924537a743c9d1cb0c364830aeb",
     "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_drop_normal.prefab": "a9ed77e663abcdc40fdfec5f672d23813eb702a003195ec39c68b4b42505e396",
     "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_drop_normal.prefab.meta": "a34297f3d685bbfa165a5974a355736f15ee3288c979a0b7dc1f1beafde1b560",
@@ -102,7 +100,6 @@
     "command": [
       "rg",
       "-l",
-      "84f3956ad61fdf449b0a06a3d6a75f74|Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_drop_normal|55be6e3d71b41304185fd11010d97003|Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_gold|ea9b4b11115775045bb30223f19fba00|Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_orange|aea54d6b03b75574298d2216bf217e4a|Dungeons/UI/884_156692/Native/GameObject/playable_dailydungeon_reward_surprisedrop_purple",
       "unity/Assets",
       "scripts",
       "-g",

@@ -1,29 +1,5 @@
 {
   "manifest": "911_156995",
-  "originals": [
-    {
-      "id": "playable_die_1",
-      "shared_dependency_bundle": "defaultpackage_share_d6f0ff729e8d876a8892766fd99144a2.bundle",
-      "native_export_meta": {
-        "path": ".tools/source-packages/current/shared-battle-stage-actors/native-export/ExportedProject/Assets/Prefabs/Playables/playable_die_1.prefab.meta",
-        "sha256": "fa364c60ca28acf6b4191684b9369d9965c21b3c9e427bfe0b61da8bcac27cd7"
-      },
-      "original_game_object_name": "playable_die_1",
-      "original_game_object_sha256": "1bea8d7c1d9bf62a30cd5029cf1836b26753cb4784a70e1af0244c601ee4b0aa",
-      "source": {
-        "bundle": "defaultpackage_share_d6f0ff729e8d876a8892766fd99144a2.bundle",
-        "bundle_hash": "e0be471846cb0ee4830333bb84530f97",
-        "path_id": "-7962210796830536476",
-        "origin": "apk_zip",
-        "manifest": "911_156995",
-        "apk_manifest": "895_156822",
-        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
-        "apk_entry": "assets/yoo/DefaultPackage/e0be471846cb0ee4830333bb84530f97.bundle",
-        "raw_size": 4940,
-        "raw_sha256": "3856bdbfede3444a2f94ac12fbc2e8819d6a5670f38bc1a4d60ee68fe2cfc251"
-      }
-    }
-  ],
   "native_export_receipt": {
     "path": ".tools/source-packages/current/shared-battle-stage-actors/native-export-source-manifest.json",
     "sha256": "b0f7ae0ea0200246edc1c5bdce4889590316920fa0f2705f1d89867d3ba73ce6"
@@ -1863,12 +1839,7 @@
   ],
   "external_assets": [],
   "native_scripts": [],
-  "runtime_receipts": [
-    {
-      "path": "assets/reference/battle-animation/scene-player-animator-source-manifest.json",
-      "sha256": "b4df5fb5dd61a7fa98413b6d7868e7ad9a1aecd20434deb8653886331c745311"
-    }
-  ],
+  "runtime_receipts": [],
   "generator": {
     "path": "scripts/prepare_battle_summon_role_views.py",
     "sha256": "6013303b5bdfeaf1def3d77eaa65bb0bda656c4b156f5ab8a4e7a6e40ca81c8a"
@@ -2741,7 +2712,6 @@
         },
         "object_sha256": "316ab169ff20be04dbd9d138aa377d239c1fe0eb25b08de2418ca8806d788092",
         "payload_sha256": "d9ab3e5bd0d7c5fd52e7c1c33a2c01f6e7b631aec37fc725b5a743aa8dac5242",
-        "legacy_prefix": false,
         "entities": {
           "3283": {
             "parent": 0,
@@ -2840,16 +2810,8 @@
       "sha256": "bb26bcd3525b3d3e3108480d4d33dfd77c558edc3b1d79e796d23af3f8806d8b"
     },
     {
-      "path": "assets/reference/battle-animation/stage-3283-current-animation-controllers-source-manifest.json",
-      "sha256": "02b94462c3ff05b0569f1ee8ee1fe3682495adcc55152db4b90deb15de49a4a3"
-    },
-    {
       "path": "assets/reference/battle-animation/stage-3283-current-attachments-source-manifest.json",
       "sha256": "8e21fa89eccc7a33b00a048cf3b13e36c855e5282e9974e651c43ccf035944dd"
-    },
-    {
-      "path": "assets/reference/battle-animation/stage-3283-current-shadow-source-manifest.json",
-      "sha256": "f8af3e1dd052c3e7451696406302e159b2c108462afb2a6077545ad729d658fa"
     },
     {
       "path": "assets/reference/battle-animation/stage-3283-current-material-bindings-source-manifest.json",

@@ -5,18 +5,6 @@
     "path": "scripts/prepare_current_world_tip_images.py",
     "sha256": "43c0ff5d000adf62571b9727960f4ba4f5bd55da80f8446e72aa5afe972c89a0"
   },
-  "previous_hud_receipt": {
-    "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-    "sha256": "cb81f7faf8891eff81e92e9378602241462efd5efad70af54e574b2f2f4cce27"
-  },
-  "previous_world_receipt": {
-    "path": "assets/reference/battle-hud/world-tips-source-manifest.json",
-    "sha256": "2077058d2f9107db46a8d83a7e99541eb502a85c81707c8deb7ae16f673c645a"
-  },
-  "previous_status_receipt": {
-    "path": "assets/reference/battle-hud/status-item-source-manifest.json",
-    "sha256": "9e9cc23516bad86703dc035c776890f7feedf57b013e39b3fbc57be0343b5515"
-  },
   "inputs": [
     {
       "path": "unity/Assets/Official/Combat/HUD/Images/ImgActing_Bg-11315aad9d.sprite.asset",
@@ -417,7 +405,6 @@
       "key": "Sprite_0e50575f7f806d14",
       "source": {
         "file": "ImgActing_Bg-11315aad9d.png",
-        "previous_guid": "9f5d751a6c3d1c349919af4721508e77",
         "asset": {
           "address": "Assets/Image/UI/Game/ImgActing_Bg",
           "path": "Assets/Image/UI/Game/Game_Atlas/ImgActing_Bg.png",
@@ -445,17 +432,12 @@
           "guid": "27f4d3406214ec8a75ae510521475641",
           "type": 2
         }
-      },
-      "previous_alias": {
-        "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Sprite_0e50575f7f806d14.asset",
-        "sha256": "39bc79c4b8821cc2ccf841fb57d363e1691cff8059cb27a89879fc4bab505764"
       }
     },
     {
       "key": "Sprite_1a727abd2fbb3047",
       "source": {
         "file": "ImgArrow-676497dfd9.png",
-        "previous_guid": "2d925f59c86f2154b987b26ec580ad9c",
         "asset": {
           "address": "Assets/Image/UI/Game/ImgArrow",
           "path": "Assets/Image/UI/Game/Game_Atlas/ImgArrow.png",
@@ -483,10 +465,6 @@
           "guid": "e8efe47423ea484fa8ac4cff7fa0fa4c",
           "type": 2
         }
-      },
-      "previous_alias": {
-        "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Sprite_1a727abd2fbb3047.asset",
-        "sha256": "ab0b115e37fce0807ce18e1f4bb73097a34f19e2fa800cbad8069b8acb4c55c8"
       }
     }
   ],
@@ -526,30 +504,12 @@
   "adaptations": [
     "Keep existing resource keys, Sprite asset GUIDs and alias names; reuse complete current native geometry and atlas bindings."
   ],
-  "current_hud_receipt": {
-    "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-    "sha256": "02b4f681e284f18e9c9a10d55c33131c09d3bc0171b7fb8129f2ea5e20645862"
-  },
-  "consumer_receipts": [
-    {
-      "path": "assets/reference/battle-hud/world-tips-source-manifest.json",
-      "sha256": "711c136075dccbf84a66b90444b7945bf9763948c88e29e0c36d71cd919985ee"
-    },
-    {
-      "path": "assets/reference/battle-hud/status-item-source-manifest.json",
-      "sha256": "cfe60d1aac0c5132c69624540ef213f3d1fb00fba855a02eb9a9c17d14dfc430"
-    }
-  ],
+  "consumer_receipts": [],
   "dependency_receipt_updates": [
     {
       "generator": {
         "path": "scripts/prepare_current_round_title_images.py",
         "sha256": "915d250bc3fdec0ee1e1a9a96da459438d2b76849b3b17d4d63c7e82646c346b"
-      },
-      "receipt": "assets/reference/battle-hud/current-round-title-images-source-manifest.json",
-      "previous": {
-        "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-        "sha256": "ff5bc32affab16d0aec709b8e5d8ad002991ffd0bcddf25bf8a2196dfaa4e9d4"
       },
       "operation": "Only two unrelated image aliases change; all status and world-tip payloads and bindings remain identical."
     },
@@ -558,22 +518,12 @@
         "path": "scripts/prepare_current_embedded_hud_images.py",
         "sha256": "8e3e33d3610cf1afa73fdb7e24a9cb0b2298d2a5ce529c2078e20214ec693255"
       },
-      "receipt": "assets/reference/battle-hud/current-embedded-images-source-manifest.json",
-      "previous": {
-        "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-        "sha256": "e73662f7ad570ec0213432e41e4e43d0a405a2c9a5823a3675932687ad24aba3"
-      },
       "operation": "Only the declared image aliases change; all status and world-tip payloads and bindings remain identical."
     },
     {
       "generator": {
         "path": "scripts/prepare_current_number_fonts.py",
         "sha256": "726e7ac92f12fb8354bd2adfd906aeee1a5df84eae8497953423b8999764a736"
-      },
-      "receipt": "assets/reference/battle-hud/current-number-fonts-source-manifest.json",
-      "previous": {
-        "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-        "sha256": "e180fdc1351cf93cd1674ccac6e6d91214fc17df21a8a15fa90c180f81b10f11"
       },
       "operation": "Complete current bitmap fonts and independent native material/texture/shader dependencies retain existing font loading keys; old PNGs, approximate materials and unused font Sprite aliases are retired."
     }

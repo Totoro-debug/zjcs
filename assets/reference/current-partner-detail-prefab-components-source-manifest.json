@@ -3,8 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "assets/reference/partner-detail-actor-native-source-manifest.json": "b7a3692284d4af192fb464be7820ac8e36d9d360cbbd9542386e7a5e60951f41",
-    "assets/reference/current-identical-partner-detail-prefabs-source-manifest.json": "4eccd584681ee689bf41f1fe55870f0c537db3a1f74314bed8e248fce68dcc24",
     ".tools/source-packages/cloud/DefaultPackage/91e60456f155d20f7949498355be57ae.bundle": "eb03495c8b549b25cf7998596e5b4c47be856f29492d03d8441701a671d5338c",
     "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8402.prefab.meta": "c3bed46d02672373e2507563dd91c9d9f95222c0169771b68969b2e865efb6fb",
     ".tools/source-packages/cloud/DefaultPackage/90419b54d1b32f44637b8ef12e48469a.bundle": "c75f4714a31b4e0f5276aaf1983644be1dec9b9c5931cfa410420f33eb686249",
@@ -203,13 +201,11 @@
     "scripts/fixtures/current_partner_detail_prefab_format_evidence.cs": "d1d094dfc1479b1b8645563a35b4cf56757c303c9b31a4afbd5af76a65bb6ef8",
     "scripts/prepare_current_partner_detail_prefab_validation.py": "3480856eae020283057e515ae91c246128916f231d230207e046000ec76e863f",
     "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativePhysicsAnimation.cs": "1f940ef5daa4cfd003b79a722936d0f61f8992151dd6a3c06ef9c2c03343c6bd",
-    "scripts/install_current_partner_detail_prefab_components.py": "9c46d12cc46ba2a306b23e55709a7772448e1b389d0eb2e50c815f3cfc28412b",
-    "assets/reference/current-relocated-partner-prefab-materials-source-manifest.json": "fce214d9f83bc58e6090c114c51c1941988f1d2886b3f0fe35f0b4cdd0485721"
+    "scripts/install_current_partner_detail_prefab_components.py": "9c46d12cc46ba2a306b23e55709a7772448e1b389d0eb2e50c815f3cfc28412b"
   },
   "outputs": [
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8402.prefab",
-      "previous_sha256": "fd3d130e70132ee1209324865457a3862d50ee343e5563eea16e3feb4d46ed63",
       "sha256": "4ca4bd77d9840d186e295af166cfe506de402ef8eb9503f8bafcf6721d50ec94",
       "meta_sha256": "c3bed46d02672373e2507563dd91c9d9f95222c0169771b68969b2e865efb6fb",
       "name": "NpcModel_UI_8402",
@@ -290,19 +286,10 @@
           "sha256": "6cf0f5f22e2124c3e772d9d3637e8f650d976c354768dd40492b01257062b4c8"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/0"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/91e60456f155d20f7949498355be57ae.bundle",
-        "sha256": "eb03495c8b549b25cf7998596e5b4c47be856f29492d03d8441701a671d5338c"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8401.prefab",
-      "previous_sha256": "094e0b5d5e4841a9a0298816f2acf26b234600d1a9b68a77a1254ee991834f4d",
       "sha256": "c5a3d97c1d13d38cc64896faf39f3811ce3ff5f76ea5c4bc5e7f95730cb66e40",
       "meta_sha256": "81f4f171e1a1e291f50ace4637e8fb6d15205a0cb4203097145985c6f141185f",
       "name": "NpcModel_UI_8401",
@@ -383,19 +370,10 @@
           "sha256": "0e8231785f7b41e6c6096894b8b363cf617a9e7858da255d4442aa0a6c7791a4"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/1"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/90419b54d1b32f44637b8ef12e48469a.bundle",
-        "sha256": "c75f4714a31b4e0f5276aaf1983644be1dec9b9c5931cfa410420f33eb686249"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8404.prefab",
-      "previous_sha256": "1388f0e40d9e9a3507f1a6b680af8aa632f5c5671c885510e792dddfb34c0747",
       "sha256": "5dc4514ce15d0ba415d33cfd1bf69ea88a3e19ac9defe07b2e42b23449d91143",
       "meta_sha256": "7adf5c023bcb05ddd48788faf67b44e598980de9c1a159cafb53caf13523ef85",
       "name": "NpcModel_UI_8404",
@@ -476,19 +454,10 @@
           "sha256": "ce5db41cd1f67f37c08d7b41f757d0ce103ea380d24bd9512390542eda8d3193"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/2"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/010a0dc38a118d1ba0eed723a789fc11.bundle",
-        "sha256": "99438c75ee7c0fb751aa69f89e14f6ee0f7c184a3887631093721557ab78e794"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8406.prefab",
-      "previous_sha256": "24daa696a47958bc190793e46a4e0ce6daffaeb26fbc1b8fd6d1e661f7da338c",
       "sha256": "54f528f2041835f431c7337165a716e8f07cbbbf6d9c3c38ebf4cb7faa67fd6f",
       "meta_sha256": "22d38612ace32bfebb48f1a955b8d76c85d3d6c113eaa876d0e97f803712d83c",
       "name": "NpcModel_UI_8406",
@@ -569,19 +538,10 @@
           "sha256": "51056974104eba19e63de47052d4d41879afcba79c1621987805549347c06a04"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/3"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/93361fa19044968b5261efbe7d8500fc.bundle",
-        "sha256": "b9bea5257ab1cd261fa18b1baab1cb5cf341946abb708d38b723bb9c9d641dfa"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8407.prefab",
-      "previous_sha256": "3fa145e321d3c3c4432a1f621b08036e7f60f7e4ba293e2027a5a0831bd2298f",
       "sha256": "41ae92d966d5776ccb1c0857ef75b3ae45bf39de867d47e11c6ea57a101456df",
       "meta_sha256": "497b4f83ac7d86853d0c970df1fc706dbb83d9705254ca6521d0532a07d71f04",
       "name": "NpcModel_UI_8407",
@@ -662,19 +622,10 @@
           "sha256": "1e49ffee72f2de797c34c1f08707fb08fef96f33aabaaa8a98d5d07b52163e74"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/4"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/bf60ea845c8102d4d42ea68f5fdff8f0.bundle",
-        "sha256": "f271fc8b4bafc3a043feb136de7ae56370e7819ccc36a33c070c0f4692a1b7cf"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8408.prefab",
-      "previous_sha256": "9bc32ee35d3d7f4b2674c838118fb5c1203a608da52463b85558048830359f6f",
       "sha256": "3a1db4e292cd2dff81637c87ddcb26c7da4c8a2a0695e0ad5c8d8ae38ffad5f1",
       "meta_sha256": "19e463612fb13774e9d3fd9836746c41781b512d3139052e54a31e1e9fc6fa76",
       "name": "NpcModel_UI_8408",
@@ -755,19 +706,10 @@
           "sha256": "3c8b5d8ee07e5db2fac51a66ab6e10c5c7c1bb59106b9d8fdf3404d63499a7f5"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/5"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/0a6031e6be3b3455885bdf979826acaa.bundle",
-        "sha256": "d1ca80880bb419fdcef59c2d250d1bed16671d39d1b55aa20e2aa2143a07e423"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8409.prefab",
-      "previous_sha256": "89786c320268973acec0cfe786a3438884ed7b7306200ceca44e7b66a600e1f2",
       "sha256": "8c8c09c05b307b40c49c5eebba58ebed1f0e8675446be1fdc2cd91c65b426d37",
       "meta_sha256": "b368676b121a101142b8112a8ed373fa01380df7825d9f0b54f1aff75c30b2c3",
       "name": "NpcModel_UI_8409",
@@ -848,19 +790,10 @@
           "sha256": "38563289519e22de8eb87efcc138b85f5b8a2f0b790133dc2f349c290c0831de"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/6"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/1dda7858a8a39eeed8547f8edb6dadd7.bundle",
-        "sha256": "f8a05c3f441520b271d8ef158a06360fdaec887a1a3fabdf80cd8766f6113213"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8411.prefab",
-      "previous_sha256": "7757a17ff4a8f2c3e363dd6aed9991f23438caf6715348af4ac61431b6103f4a",
       "sha256": "b7e9833c555667c2ad0e64b846eb3abc89df80ff8c5bff914b6e82f244accd45",
       "meta_sha256": "5c40d6238776dbd344a60bc05a34e794c9950960901dec02c561d24388c2a4e3",
       "name": "NpcModel_UI_8411",
@@ -941,19 +874,10 @@
           "sha256": "5d1872f11f9b99a05125a5c772dc5172f2ee7cd0ae54081f2e47366ac4c37dce"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/7"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/c6a6d1c81ad6bf64d381a772a98a2c78.bundle",
-        "sha256": "22f75aa552906f3dc041408543ccb244393d16eabdcd8417cec3a2fdf9f9a26c"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8416.prefab",
-      "previous_sha256": "b566bc57b2c52aae02d267008c0d7bc7e5fd59322e0fb3b1ba17e11bb137f155",
       "sha256": "7432ba44ecff50ffe2909141e8e7aeb993e764f51617603957ebfe113934abce",
       "meta_sha256": "18d3d2cd541759e2b9146d60940a159516e4c48c58b2f5d8771a44708cdf2e06",
       "name": "NpcModel_UI_8416",
@@ -1034,19 +958,10 @@
           "sha256": "b07a6552cb77de165b24ba722a4407aebbfae10efe463f6f82d4d63ecab5a610"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/8"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/f96f232f9af6b487379ff037221d38be.bundle",
-        "sha256": "143016fd9eee32eb8028143ed627b34666589e8dd5e4f12b2632bcbce9c8ce87"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8421.prefab",
-      "previous_sha256": "52edb9d57fe820182dd21227b01cb56bc95bad89a5835b49b4208469fd366c7e",
       "sha256": "a8ea9f90f5b2cfe20f3adecd9b7211127db6700cbb456955873bf2bc6608c41b",
       "meta_sha256": "9a52f324c06efd5c3d923c74844d8f36278e7806fc7e8751e007699cc967efee",
       "name": "NpcModel_UI_8421",
@@ -1159,19 +1074,10 @@
           "sha256": "e5c058a50bc220a3c94579064bcc7f103e3179602f5232cfa650526c9b0aba46"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/9"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/53a2337725ded98cd8a35492e9065989.bundle",
-        "sha256": "f5232f20d316a3e68419a681d86aaf1afa6865056c47a9fe9880988e8f5558d4"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8422.prefab",
-      "previous_sha256": "ce4559532f7b73647c77ecf3dfdb3cec5dfcef28255d55bcd4dad468e9e31198",
       "sha256": "620adc99d027c89e146de22b94b92571b591d1055bc08bc0182a69d95cc02935",
       "meta_sha256": "ee10d0bb405d636a2a30211e3d60144cd37781297d283c7e03afabaf2880c7aa",
       "name": "NpcModel_UI_8422",
@@ -1252,19 +1158,10 @@
           "sha256": "56154b16f4c850ac2837e8cc9566bbfd2decb863e88b2ae60a5fe4b2c770de35"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/10"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/475bafcf2b28c420990c421acecdc2ef.bundle",
-        "sha256": "c770e32c9e94f282200674aa7da8d00f3f03de5d8b57bb8a6685efb9f61a1bd2"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8423.prefab",
-      "previous_sha256": "903c0bb86adc7e45cf5e1c5287fe6cdd7cc34953bb2daf04bacac144ef4991a5",
       "sha256": "f0b1b25c130f4592670e299a8962967c07db57e38ceab350d34375eb9730d49a",
       "meta_sha256": "12cf1fbb819a527ea688ba97010938c1e9471f81293d8fb97892ac9a869bf163",
       "name": "NpcModel_UI_8423",
@@ -1345,19 +1242,10 @@
           "sha256": "df25cc6764ffdbbfe1bc32d16fe6320b53d1753d113f63b44085af470c4ff601"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/11"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/646bc6f07b1f2a66bf663c9ee2cf1b5b.bundle",
-        "sha256": "26dcd8d5b3f6721dddef4440f058eab7e6bad7d9a444d5eea13256ecdbcefbba"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8424.prefab",
-      "previous_sha256": "64009f277883e9f24e9756a073504eeaad1a00469f9b008c9825045089dd2d66",
       "sha256": "9977ac9bb2bc3ec43aa348b629fa6592d88f3b5296a27138571bc0e7f62a4438",
       "meta_sha256": "d6de300e6257ad70b46d9e1290a2ca4461e79f8f3fc2e9f8f3a691653eca1bfa",
       "name": "NpcModel_UI_8424",
@@ -1438,19 +1326,10 @@
           "sha256": "35513be8ad3de2471796c444ad306ec581815d496d9b1785ee867914129f585c"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/12"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/c6f75822b6825121818b450edaed21c6.bundle",
-        "sha256": "a813c89345e3dd7a78cfa610d33708d028b675a1914965a6ed79efcc8c2251d0"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8427.prefab",
-      "previous_sha256": "653dc8b20b89906a6a2af465dfa1e8c9e28b75bca7943caabc8103c5287dc137",
       "sha256": "d9f3a023cd05fe8e64d3c2f5f605ef7956e1c2f2ea3a616b5d4b94f0fe3bd961",
       "meta_sha256": "c1c1780ad2bc444d35d069eb6d86db9b0875c3e904b70d601661f78c0106439c",
       "name": "NpcModel_UI_8427",
@@ -1531,19 +1410,10 @@
           "sha256": "819c399d549a9f703fc3cafb61e8479eb7ce6049c233c410051880653d1475bf"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/13"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/806ffb37f7067978ff351a32efb6416e.bundle",
-        "sha256": "e7355d9f52e9d6772fba26a1b4f902bdc104157da5cf46cd2fe1eceddbbae175"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8438.prefab",
-      "previous_sha256": "c1c2ff755131d30a962e2addaeafc205aed9659bc4b4186abb651c74cb1df438",
       "sha256": "ad5cf92235b4fcd2c00a5daeda240d4fd3e7f47a81b6977a5ee02abbabd1c932",
       "meta_sha256": "dafd33026166bd09ac682f820646868ec8c28a5402f086ff1a5f68d81f73bf69",
       "name": "NpcModel_UI_8438",
@@ -1624,19 +1494,10 @@
           "sha256": "30cda595bf20a924002bc8327a4397a51d96c7b9333ae7658ccf8b454d1958fb"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/14"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/6e321c72d172ef30cb529f28e1fbc2d9.bundle",
-        "sha256": "cec4392a8d91d1232699bb32156dbbd3e8b241c3f6165069cfa8690196d34d56"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8439.prefab",
-      "previous_sha256": "6fe772405c8b098aa225af756c85d9dbef71b6c3457696d5c0de98b80c02b6a4",
       "sha256": "72b9f39ec63e55c973bbfc3822a5b055be572d72d066675d748e4c97b574fc4e",
       "meta_sha256": "4a07905b0179de225c264d27dc24f079c305e32a95eb22e4e8cb270b2cdfbee6",
       "name": "NpcModel_UI_8439",
@@ -1717,19 +1578,10 @@
           "sha256": "1c3d0ff4ce913f2b44081534be77e0a8fdcf3dd5f8a87ad7988460b1d7b31e3c"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/15"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/ad81f3419926e611931784a902642300.bundle",
-        "sha256": "b54fdcc145c35d1afebd07f0f8f1a9a5a38c01b49b863ead0348d46c26c34435"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8440.prefab",
-      "previous_sha256": "a049cee9e3f6acc8c53adf272f54b43e9185aaadc8358f4fafa69775d521187c",
       "sha256": "0cfcae13a1124f72d7e1571ba5755f0ddfd5f7e5955b028f78f7845f4af898e4",
       "meta_sha256": "00705c3eb94e3b24756358692f8d50eae78bb4b21486e29a37945d2ca8984423",
       "name": "NpcModel_UI_8440",
@@ -1810,19 +1662,10 @@
           "sha256": "382f9fcbb4dd09d72da235d5dca0884a4ae0d7dbdd0f9514d9f6788b32857263"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/16"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/530a0469b63172908a823c2c4db0a1f7.bundle",
-        "sha256": "7df88908985c8f771b021a80ff2cc0e7e7703e575a7fcdb2da2db1363241180e"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8441.prefab",
-      "previous_sha256": "97823b100edacbb35fcc9f9a70732edc02d6929989e72c3be2f8ffa70311a892",
       "sha256": "de487e324e17a5c4004583beba8d904ef269829aeb90fbaac80d76665fc38a59",
       "meta_sha256": "a50a1445a54e1839e228be4d4d352133e01413479bbba41b0a9bf9efe1c8d325",
       "name": "NpcModel_UI_8441",
@@ -1903,19 +1746,10 @@
           "sha256": "053a2a0cc364f9ae34936a71acb45293af8ed35369e85a9271005da6c3b6acaf"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/17"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/52ba608420659150dbdca3f6a0087b18.bundle",
-        "sha256": "2193dd37eb7a9f8481db0591f2b736d8e4d09a97df8b6b70e3ed6d058d53d0c1"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8442.prefab",
-      "previous_sha256": "22f41bd3380a06797d42d68dfff8bf3cf6d12c8567be3f8d03fe71e0a8a44a91",
       "sha256": "56904baa630f0b76aba8f1de1877a5279aa04d3437a3c21d623c440ada7ed3db",
       "meta_sha256": "a29ea3ff7774824db9ea1172fddae033f2d9472243acd711413ce3a9d788c406",
       "name": "NpcModel_UI_8442",
@@ -1996,19 +1830,10 @@
           "sha256": "9d39358eb4fc85fb58e562141b34291af372dabb7717e2d0e88cb7b06c97c47a"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/18"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/a81d99c7ef64b07390ced5871cdc0cf6.bundle",
-        "sha256": "b9a6c984fb29fb7c5480977f6ff0416944e7055321df01d943903572d6c92d58"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8451.prefab",
-      "previous_sha256": "c9b56482fbe49695e84e23f289510e6d37565a29597bc7b9718060a70df5c688",
       "sha256": "7d1b1f17d071955c50492b578181f2d979d3aa9e526b85a0d2b0e9d1fdfa4f5e",
       "meta_sha256": "5b43566f175dc5271b8e0686f141f218c49d29cdbe8ed59923199da78c113981",
       "name": "NpcModel_UI_8451",
@@ -2089,19 +1914,10 @@
           "sha256": "803ed86cc5e13b6d5eee7b121f3781963f3ea7f8f0ad93b53b0a3c5a99d7ea64"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/19"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/395a254c8fdcfb2ac7328b2dc986ccbd.bundle",
-        "sha256": "4232e74116a635ab0429d81ef72585127b7d84e27accd84d8154667924a04fd3"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8452.prefab",
-      "previous_sha256": "77acf0b75953817a31e91a440346b19e6c6ad437ea811509598c3a65216c0378",
       "sha256": "6a79cb1f94cec5ae7edc3cdcca762413a9a9ad98a602e5b6ec6c15980cf1188a",
       "meta_sha256": "984151b7fbea9edab06752025e7a1b21ef0683c8350104829a13b30869f69bda",
       "name": "NpcModel_UI_8452",
@@ -2182,19 +1998,10 @@
           "sha256": "1d33457d54ebdc0dcce725cc273baefd9951c18df1779d2dfbed1b3e63ab3011"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/20"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/d99bd4686711f55bd1809ac44f996b0b.bundle",
-        "sha256": "4bbf11900617fa406e61974f136666553322d8be4fde461eeb28560a5c770b4d"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8453.prefab",
-      "previous_sha256": "11ae8a9f9d7a2d65b05a6521d4d646ae6a674a2df6764851ab2514432f48d959",
       "sha256": "c1b6c24e8f9678406f9684d4204683db1159a6c45c85ee70a153e4d407ad6468",
       "meta_sha256": "2657c7e0349cf625d1f184eef5306dd2fe341f86d0b487a6e78262820dfd8728",
       "name": "NpcModel_UI_8453",
@@ -2291,19 +2098,10 @@
           "sha256": "1bbdec91595f206d62a47d1987fe34e7a159757e72a5638bacf3de73b3e6a5ea"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/21"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/535cabb9f637486e84fa3fb9afe8834e.bundle",
-        "sha256": "0671a7dad6fe0739d3d50f9499fbe625c709b46ee224f7a76fcbb4cb00e8594a"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8454.prefab",
-      "previous_sha256": "58f28bf4424511ca066c6a0c1e6d2bf8465b2c4cf0c8f0050d0ba7e623a361fb",
       "sha256": "c43a67b0ce72aa17bacf5f2310566efaebaf1fc5d84e51833a940ff3610d9c51",
       "meta_sha256": "a1f61cca8470edc485bef9fb385055e46ff5a5b9d567f48103c19ec3fa69e48e",
       "name": "NpcModel_UI_8454",
@@ -2384,19 +2182,10 @@
           "sha256": "57d137c88afeab5e853b2b8cd3c06991414dc3ed8a5926c7f64bccd007dd6467"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/22"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/b4a554ed907d76aabc65b99c063eac04.bundle",
-        "sha256": "a95a4bcaf64ad988ab00aa488ae9540f11240854cb01e1e500b4b96058266551"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8455.prefab",
-      "previous_sha256": "6524ca015c208c371702dfaa8780f7f4310f02c25c05a8a06849c5fffda07e38",
       "sha256": "e9c2016d171a013cfd2351f62ec6a53824cfed80c927866b8f005cf3e39af7d2",
       "meta_sha256": "31e79ae9c2f81a2f79abd0c27a11fe846cd5ffe5604fcee6f09b13e644e0b287",
       "name": "NpcModel_UI_8455",
@@ -2477,19 +2266,10 @@
           "sha256": "32e345cc66a7d52d3777f700c144374e13fac3acbaad1d62c1e771c7b6db8d76"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/23"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/44ce8fe9687f1cb5ee51c790e079a18e.bundle",
-        "sha256": "65cf20fddbddc115092589bca925170303b0d44581a51df95ac00cdb332cd543"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10109.prefab",
-      "previous_sha256": "418d9e8a049325e629aab7b5082b541d4ecfab169916c6b1eaa539ff02bb38cd",
       "sha256": "22f2e2103f320654c863dabaedee1f391c1cd4a678cae5c3139bbbdf69ded97b",
       "meta_sha256": "3c764c0159ab2fc7b327252918bc24adc59aab5cb1a671da37d412b751e79a5b",
       "name": "NpcModel_UI_10109",
@@ -2570,19 +2350,10 @@
           "sha256": "d0da883e0e863e3021d9b8a71bf0befdd33d788d0a24b5f8a3aba639db2b227a"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/24"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/be5b3d111b77f8166e6b97785033467d.bundle",
-        "sha256": "32e8f18a134cce6d3938a07f9fd524abd659600058029a2a9876e0b2498660ea"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10110.prefab",
-      "previous_sha256": "4ce0190342f6f09a0c10ee50d37b6e8c9b115d3aed86f2eea9a9c36bb29ec548",
       "sha256": "7fa0b17076b8e39577a6ad7a59a542f7a1a208179aba30666081dd06c18f8997",
       "meta_sha256": "7ce5e402170811dfb0fa948cbd2173a87fb4519bf8495612a8897da156e74379",
       "name": "NpcModel_UI_10110",
@@ -2695,19 +2466,10 @@
           "sha256": "64b45c67d756a4e7f614a4caf7d6187183b53fd1b5aefb2dc2c376c33ba34ef9"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/25"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/1dae246b20b07f1eb2edd17aa3be1902.bundle",
-        "sha256": "7b90f6eafc29331909d82e863e39765722c3fcbcd04f52832d6f568cd3e341ed"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10111.prefab",
-      "previous_sha256": "0834290094dc56e573209495e18efe22e3c9f973e96d69a1f3b0daf1cbf349b8",
       "sha256": "0c18a8813c1c20d3fa91e797eaef03c06d1922103e9aecffc7457a91fd0d2d5e",
       "meta_sha256": "cd7ae64f8c5f5dbf77c0c2822e6004d49807b969aac364b865eeedcf73560f45",
       "name": "NpcModel_UI_10111",
@@ -2788,19 +2550,10 @@
           "sha256": "d01c73f8b62de03d33602c5c84a158d8b0d82067585cb5efcabe0e1696a0b159"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/26"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/75dc5cbd2ae15c1bb594117b56e8686c.bundle",
-        "sha256": "5266328cd2000092c32d75386d5078d4312fc1b6840bf423fff3c81454134641"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10112.prefab",
-      "previous_sha256": "ddd79724b9fcd78b19bc936087e0422a8eb5f0166ba3e04c95074edc9627b307",
       "sha256": "7d423ae658761ba648748fa09d2211d9e8b7e9b8f36f9b160f10dbd768b266a7",
       "meta_sha256": "942dd75bb03bb76fd5cd18da48588eb186617c49d3b0faad3d3d2774940a679e",
       "name": "NpcModel_UI_10112",
@@ -2881,19 +2634,10 @@
           "sha256": "2c216ada817e5c6b9b73ba27b25ef727395e943631ae2de307741ce4807ab5b0"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/27"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/6d70a43a4257fcb0c6d120fa4f9eb5e5.bundle",
-        "sha256": "f805f7b9277e993831cdfd48d1f87070c109b41b45b5267351bc41063e789bc5"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10113.prefab",
-      "previous_sha256": "24d55262df980cbc4f72605fc201ab9242ed4708b5d32ccd7990a321910d57e6",
       "sha256": "e375791050c63d35e2dc4106a7a13f032a0d1a56f70f335f48e153f8838b5989",
       "meta_sha256": "b3ed4ef54c821ced9c2e930661e3666e172115b35884005f8da90ba542d2f316",
       "name": "NpcModel_UI_10113",
@@ -2974,19 +2718,10 @@
           "sha256": "9df100cef042380bbdb191f1068c38ef783a44b77a0f46b073705f3a45c71d76"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/28"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/c9cec4816327ee215995df8c6dcef517.bundle",
-        "sha256": "9a3dac8b8e9de8f3dcd7ff421ebd2d126098182d4d359554aa1e95cb49111dca"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10114.prefab",
-      "previous_sha256": "b60bc6dace6317695981bbf8c9842cb84d2d35c3a3cd74a4a0a8cd2a2ad96878",
       "sha256": "d3b49e1e3b0bbce7f7ba10c165159ee166624c31b9dbb9cfb8890c5dbd991126",
       "meta_sha256": "77253e466d0dfbdb17083550c06e1cbf60183b9b5b707b6f208f4524eeb90c82",
       "name": "NpcModel_UI_10114",
@@ -3067,19 +2802,10 @@
           "sha256": "963e335c247be318f2e35731f40642a74e252199b1938829b04dacb13c336430"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/29"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/c01ffaf1614310b5d307bd128af32bbf.bundle",
-        "sha256": "98513e928fbb71ce6a2c1742bceefc885b3e9e8a09289edd9ffcb49f6b3a599c"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10206.prefab",
-      "previous_sha256": "ba727a3181094b6f21ff52801d2c0d41b3b92fa54a4cc53c9a1ef9568fab5353",
       "sha256": "63b1a8e1b974a83ea4442c242efd9d9691af2611d062f3f51b7d34ab70557ded",
       "meta_sha256": "96f24dc89f73ac1840f221d1cda340d70b6e72807d7e1202df41fdfd8bbc8489",
       "name": "NpcModel_UI_10206",
@@ -3160,19 +2886,10 @@
           "sha256": "2d3fe3cf9f59aefe57a83ff5ad95254a36e6168842126519f2c517143fa24426"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/30"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/91c23d1933fb476e1b2977cbda1c96b7.bundle",
-        "sha256": "89da3e97fe2fb38ced26b3f89d99f812c4ab66e80837f7159ed9e3b549912c5a"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10408.prefab",
-      "previous_sha256": "e045f0dd6f38ce94b342c52e5b3e7f1111c4a686692ab176689d57cb643727a3",
       "sha256": "9c8c3b5172a02cae5921882ee812771c6df9b467d33634b30c8d0d43704e063b",
       "meta_sha256": "4bce04a5830738c2c71fd5f1ddf43f8dcd29c58ba2fd6be13f758adac8ebf0a8",
       "name": "NpcModel_UI_10408",
@@ -3253,19 +2970,10 @@
           "sha256": "b7c50888ff7b1371f97c045e7230dfcbf787ed1274938740b84bff2213f5306e"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/31"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/6b8f37b6e83d5fa2e08fceb9b550b784.bundle",
-        "sha256": "5fc9195654697463a294056701f74ca0806b03baec5306df5353539d1c9c0590"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10409.prefab",
-      "previous_sha256": "3cfca4584965bdeae9afdd087401f8de5b23871935c535edc841d15c163cfcb5",
       "sha256": "c6125937a76060bc9f434e13e2ed92f394a1dc5b49e007c12cfdf0c1103a7d63",
       "meta_sha256": "e4868454c88e64ae012a1308c6af94eb6633822003fe991d9a4a86c0de051b75",
       "name": "NpcModel_UI_10409",
@@ -3346,19 +3054,10 @@
           "sha256": "7ab394e04381025118491fc23f433c687c75c1ad57a763c3cbd0605ccda67393"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/32"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/3b188feb0d873952b2556903b270d926.bundle",
-        "sha256": "3dcbe4ff0c3c7857c02e51567eee8530137f589a00ea081454bf35f35ba6274d"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10410.prefab",
-      "previous_sha256": "1cf72d4d013ff9a62de05c5ee63ebfd53180721596e43cf55662696956f298ff",
       "sha256": "9f8c8ab6423f64227e0d8c6b4275578b1fb67e33b7819418be3c6eab86cb52cf",
       "meta_sha256": "7580d7059683831ef0016c53daabcd01dad04396520792cf96e86d40dd9a2b50",
       "name": "NpcModel_UI_10410",
@@ -3439,19 +3138,10 @@
           "sha256": "ef289e4b194c48bf6aec83485a262c275057c7498a03e5baf438682cc25cefe2"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/33"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/f836848c607168b85e4783a0c52aba27.bundle",
-        "sha256": "858aa8e11056e815a3f383e18038998cbf725482e37a50d95b6d745abb4bfdaf"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10411.prefab",
-      "previous_sha256": "e03fb4d2b5e8c3af72ffb0029b95877fa8dfb771ed661ba921f6d448dcb73aef",
       "sha256": "2c5e1636489d32ec16315e601fefcf6890b9f06ded19f28334d25e1f07d65e7f",
       "meta_sha256": "8535bc065fd7d39b8d4852f8715b071c4a3a4fbd23a9286c29699da2d3877632",
       "name": "NpcModel_UI_10411",
@@ -3532,19 +3222,10 @@
           "sha256": "18ce2c29a543e354862ef120d45802c02bc4fba8b9ced4f4c494c72984548cc0"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/34"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/6bf9d349da77e35d0a476b38cf0dcd06.bundle",
-        "sha256": "dc848493f386c8fc5e3b69f6d7bf4b7626d952cde94e22a1290c3e906cd84ac6"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10412.prefab",
-      "previous_sha256": "178efa0e746aa6dd0b61fc34b4b434b38c60db9ce712fe72091bc5eba44d1186",
       "sha256": "d15cc4692c344f5e38e2de6d6e01242c380936bbe6e2e2d527b3241b326baa26",
       "meta_sha256": "dc92440e4fe73a1982f091984a978eab1c6c3eb985cdf1206165bf2a76afd662",
       "name": "NpcModel_UI_10412",
@@ -3625,19 +3306,10 @@
           "sha256": "0e9f3bf35a4010f5457a932f10ecd98ee95c65c1ba4f7287021b08aa27aa8d34"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/35"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/2cb40ac6a457fcf4c49db329cb1e0a80.bundle",
-        "sha256": "d61015eb38ad73d77743f34254084c461a7e298664c511c5746460fb7144de58"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10501.prefab",
-      "previous_sha256": "efd2926aa98ac8987dfacee0d62691945d17c81c81365ffc232c02209bad87d3",
       "sha256": "8ad26c64c89c69ebfbc107351525798e64be4151c8fbb03364a4692ee7ca4fd7",
       "meta_sha256": "aea1e9037c106807f06ae43f048c1e440065010ffc9e60a5ddaef47886ab783d",
       "name": "NpcModel_UI_10501",
@@ -3718,19 +3390,10 @@
           "sha256": "9f0e150f810044cb2aa0bd2efb6504ce8ac2f8c9cd5c82fe46b5a54ba498d71b"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/36"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/4b4a2b176f836b75de958e5917f34236.bundle",
-        "sha256": "5c9f4660c0f13ab4cf005656bf63259db82709d3ef0b6e71ead3844222a908cd"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10502.prefab",
-      "previous_sha256": "a1d3cd3d0677cd8b3db42f3f571a7a1317ad05225f8c716ec0b2c4203898736e",
       "sha256": "66b2fb060ef3f6f5bedf592ac4a675f196250fc74fc9544251c11b4eb65adeef",
       "meta_sha256": "a192585a094526233328aaf09a69beb1cd4cf7eb4c8d12c3cff8a15e0b841c51",
       "name": "NpcModel_UI_10502",
@@ -3811,19 +3474,10 @@
           "sha256": "9a21ac3d9c7a992266f114e80a2df1dca5d238dcbb449dd23ca70f6e8e509034"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/37"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/297295d95f2be57f6769188908ec8fd1.bundle",
-        "sha256": "c9d887282cd533f12e75c548a0b0d9de2a274e96f7ed3007840d363f89cd9e57"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10503.prefab",
-      "previous_sha256": "a78784caf2f0a8441e0a43f1d4210c0f26aefd4a2400c3749569339612c5f91d",
       "sha256": "6a7884b028a87aa63ec1e033c7134958677d97bb67d20363fdb8909d7b9dcde1",
       "meta_sha256": "af9762a4f60560db47dd8a0b7ef5e6687027986a522567a9fbd3ec2229833523",
       "name": "NpcModel_UI_10503",
@@ -3904,19 +3558,10 @@
           "sha256": "f4b5183ca4122f1f42b5be17826215462a8581b25b7ed58fc4d06ce891c12c33"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/38"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/c113f8221d97be7a7d8ad22535d08615.bundle",
-        "sha256": "33925678bee94ea163f4cf4d6e0ea63dd5d94230f77001e9511012503fbb1cfa"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10504.prefab",
-      "previous_sha256": "c7c4826cd2254062daafb620b2f145e6b7179ffc51b2eefa5fb9be7f4efb7065",
       "sha256": "2768d4bad2ac85c68ca1f25972f520d016be74e0d66eaa7e6ec938545e50fc0a",
       "meta_sha256": "86b16e0dd8c757c424bb5ea6d749159a59684617e9d8bfcf9e87c25323cbbc4a",
       "name": "NpcModel_UI_10504",
@@ -3997,19 +3642,10 @@
           "sha256": "df643b60dac690b4a91df4656356ed4409618bff9f4c8b33a01c0cbfc1627d3c"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/39"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/1fb4b726574b19d1983abce68e179226.bundle",
-        "sha256": "6f219f7811455f1b7debefd04c83fb35d5afe6e85812e391d38e032f5266c589"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10505.prefab",
-      "previous_sha256": "52ce2717ceaa1d9c36e4117b1003889dd451351a63a2c9ad84f5e5daabd03e08",
       "sha256": "87e3f2455b9151a88deed2027bd9828829a1cc78f20d518b14142ff6250e778a",
       "meta_sha256": "3bee4c2671c0e9d79a266cf67c099a310885fd09a2a665543987bd79c7bf0062",
       "name": "NpcModel_UI_10505",
@@ -4090,19 +3726,10 @@
           "sha256": "07f223f725ee6fba72793d7b588bf35bde8453fb691fa588e1225bcee3382ff7"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/40"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/e26cb47453c8b6095818fba9a27b25b9.bundle",
-        "sha256": "b4379baab5caa52d31fc7db3e2042021f00eaa7229f63999d0d5b23373e6965d"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10506.prefab",
-      "previous_sha256": "e3775ac49e001449b1f2e44fd73a997405707513db0839370339a4ac28cf00b3",
       "sha256": "b861573ff586d45699e6ec3483dff947d271f07c7ef4a8fd70f7bd84fc490ad2",
       "meta_sha256": "e33e8154b4951db8dcc9f09628d496e0f077c999c74f1135adc191f1312a9c33",
       "name": "NpcModel_UI_10506",
@@ -4183,19 +3810,10 @@
           "sha256": "fc72e38182b07e2d1fe7c408cfed9fc60d9c1d09001befd8d6f350f1478c4a5c"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/41"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/a8dbddb12e9d0ae2216c6eea15941f3a.bundle",
-        "sha256": "e48800fab6a0fb2f8827963122aeccbecd810632f5eb7ef4834b0d9d86ed3a42"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10507.prefab",
-      "previous_sha256": "d299a078027fde7de166984fa917623dbb5fa7b099d70ca05c4f9400f33da66a",
       "sha256": "479591579647b91d6666522ec3a90c6253459a924bc04f15cbf7251654b1d728",
       "meta_sha256": "a75947a5151896d725a445433b9777036447a0b97a669d7d33fd31ff57e2e70e",
       "name": "NpcModel_UI_10507",
@@ -4276,19 +3894,10 @@
           "sha256": "0eac5cb4df40b7315d588c2317017654cf38d2540a1b497431a2f2cfaa1f50b3"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/42"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/7297fd02d5cd8e077c0f902286229aeb.bundle",
-        "sha256": "894757e107b6911289bde3db69fa3a19850d3b76131b25febbd1ef1e794a7252"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10601.prefab",
-      "previous_sha256": "543f046557f7ca14f0efcd042c452257142fe1f73788002d36f4f3bead74f383",
       "sha256": "7f0aeb9982a87829b9fbb4d6b4c58154b7912c40f3f9387bbbb5a14cce817256",
       "meta_sha256": "02a3a41315f80fe035e50fa5e4c9fd90a07554f9d26e2b3a579ad5080dd784fd",
       "name": "NpcModel_UI_10601",
@@ -4369,19 +3978,10 @@
           "sha256": "7513da41b38d12f27c568e57ebc36b346115bb0568412f611adb463b7af04553"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/43"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/d3f1d84cf6b8f994affd9d8f6ced8753.bundle",
-        "sha256": "1909ffbe215ee8ac623b078bdb50f2862cf0e8dfc1d49d1588493df22a7c8846"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10602.prefab",
-      "previous_sha256": "1c74e3d40d66265892ebd8d8cc35e396ece5ae9b1e126839d599ece25b222aa8",
       "sha256": "ce43cbda1d74e266e9f952e117c51f8c4d77301a2e6d94d406cd253f4f05ea8a",
       "meta_sha256": "6fc414639df43ad25b9b37ad4ccf641966c9b9cd50bebfad6174f4fc2c28c90b",
       "name": "NpcModel_UI_10602",
@@ -4462,19 +4062,10 @@
           "sha256": "6bcea720208b2f6322f37223037e63caedc6cce6cd243825f5636553b9867323"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/44"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/a6d04db12fa1deb853db56933f2df1b9.bundle",
-        "sha256": "4fb752094aaa321bb5534d2854b6d5a4c0c8c5d59c6c3f99e2c98f177c9323db"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10603.prefab",
-      "previous_sha256": "1bcc7b4842714cacf0ece691bf4c63f16461c1c691176c85825c07dd9ab18e2e",
       "sha256": "dadf840b552e0e3d7e46c00add1b94fbf638ba5d3db49db7e4a122c34b969a1a",
       "meta_sha256": "b19e7c56507bd8127de3abd984b98c15a8a57ce5f9fab60c2f36ff507e0a33e2",
       "name": "NpcModel_UI_10603",
@@ -4555,19 +4146,10 @@
           "sha256": "fd7cc97300132c4a4700066c2e73bd46053f8f76bb7edb54185547efb58d81f7"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/45"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/15d26d7b7a88f4477910c4f5dd6c3b2e.bundle",
-        "sha256": "875865ec81c44ee02b296a8abfe5cf327afb59e4c1158305e53b8299cca8b43d"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10604.prefab",
-      "previous_sha256": "1479ac4bc28c7e85739199f08a6a197eb8c9466f5c45b1837a4ae38f74357dcc",
       "sha256": "d7f40c5528b848f2fe539557414bf9a514b1d7a196e2fce070fba8651b820c91",
       "meta_sha256": "53ac1abf1832c1f781f688cfde75f48e4b2a8082121881f04822888caf2e617a",
       "name": "NpcModel_UI_10604",
@@ -4648,19 +4230,10 @@
           "sha256": "1ecf05be1f4c434a542dd39514be6f261c86c156a0be87bdc368906755d0af29"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/46"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/511a9b8ce7874fef33aa05fbf80cf003.bundle",
-        "sha256": "96afd7f89c8865a8591e13569a478e23e7550d229de7c64ee96f6d19ed5a542a"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10605.prefab",
-      "previous_sha256": "6c489a6e880551390babdee54bc10c6bcb0f0eb7284087dc071b7f38c48f1032",
       "sha256": "b8cd43a67bd0d8dcb14a72636c8a8099f9dfb7962513118f1dc36d7f7307e90f",
       "meta_sha256": "83c16590d0f47b03f8b55ae80db198ef034c6eddc3a8f29a40e509632b5e4e42",
       "name": "NpcModel_UI_10605",
@@ -4741,19 +4314,10 @@
           "sha256": "8a507f4f3ad444d08aab194263bc311b4f68043ff714ebf6945dbd7ef281e388"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/47"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/fd4d781a0573b7df120eab5608e03d49.bundle",
-        "sha256": "3f1dc83e03ccf56e979d7d7e50d0248d5f6b325ac7744602d3868bded7619892"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10606.prefab",
-      "previous_sha256": "453ee8358dcb8e4a85cdb71687fbc77165d0cdd280c048be852000023733dd52",
       "sha256": "13279ba2764460e0bc25527a324ebcc9ce1e7ebc3a2617c21044664c431b9bf6",
       "meta_sha256": "fb6f11afc77e594e3991e88cbc140d66991e3b1e93abd9e20f45cfcbca3eb280",
       "name": "NpcModel_UI_10606",
@@ -4834,19 +4398,10 @@
           "sha256": "d6d2204e952e273bc194f2e2012c2fdad3b08806e634a2fe81be5be9428aedee"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/48"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/5a65ef95f22797d4e3a1a42f8177d50a.bundle",
-        "sha256": "36153e4b5db339200b4a430e5717d90a2c1094d967b4bd1a8b3b205b153c8153"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10607.prefab",
-      "previous_sha256": "2a0f12debb067174ea960435a5037107b65476d43b971c087410c65314ad8ddb",
       "sha256": "c6f669be129fd0eb9bd4a7d90f3381416f12ccd59f7c6338f2cb708c38dfb078",
       "meta_sha256": "8775b4a7c38dd667ae4f5b4ec1c4a19402af030e1dac3924e3e7c3051fe77f64",
       "name": "NpcModel_UI_10607",
@@ -4927,19 +4482,10 @@
           "sha256": "cf6e671146a3e811a7f81838037e2ea52c7892bd304614d6c2eb4b2268dcb79e"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/49"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/778669d3a3f73bc7680eacc7f0c097f7.bundle",
-        "sha256": "8186ddc9815ffec11d2fd2c0f244f9858d6bbb4ed5fe6ac7fb559d3683f94e56"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10608.prefab",
-      "previous_sha256": "eccebd1ed040445ac98827f5b264c2cb398ac87a68375104e7439bd65625bba0",
       "sha256": "4350fdb90727130a2511d5f6c782da142e828470d74c3eb2a48a37cbfdc81ba5",
       "meta_sha256": "c0ffcd7aa3b4f9eec0886d5f3712d179b68915351cd5da2117a0815363a8e307",
       "name": "NpcModel_UI_10608",
@@ -5020,19 +4566,10 @@
           "sha256": "f252501a814c60b518638f7eb86b4662d42bc1eb227e42621cb763809b388fd6"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/50"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/42a5d65a4a56a4b26a8ace6e021fb1d0.bundle",
-        "sha256": "9960a5b93fd5cc00cce8c67c68ff84099d472ec3e02f72bdf3fffc5183829e6e"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10701.prefab",
-      "previous_sha256": "690aafca346e41952a4a949ecf1d5c900dfa11d86a83124042c59c23e471b483",
       "sha256": "89b98141a0a92f190324c6d2be316d580bd772491fdec76112f2422083cb5cea",
       "meta_sha256": "03cc452fad6044c26ebbafbc8f458deba33207dcd65952c323f7b24cb8452ec1",
       "name": "NpcModel_UI_10701",
@@ -5113,19 +4650,10 @@
           "sha256": "37a017ba945e6c59551db13b236a129495177d6306b07cafa02cf90ad23bdd13"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/52"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/6bdc1198dcc15b459ca3308139999f36.bundle",
-        "sha256": "ca30d015e50f32deaa63b6469f7709511ca66e69321b291b7e4fec80336a8295"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10702.prefab",
-      "previous_sha256": "896d730777f1de59ba45b60ff375168e6b0e7c5322026c32bb90cdd86a3ddd98",
       "sha256": "ca9f959e0a74adb0ac08b6fab3b2e3e184f5e799ed1fad819a280d8041de7fd4",
       "meta_sha256": "e51f0899df093799b5ce0ffd9548abf2eca28a924cdbc3139b37f6041c0020d2",
       "name": "NpcModel_UI_10702",
@@ -5206,19 +4734,10 @@
           "sha256": "293a8583c3112813fdd3ea1077f371d26fa6d5c7f6e7d811ac46b9e55df34046"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/53"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/e2444017d86dc56504afcc7fa80972e2.bundle",
-        "sha256": "645690ac02e553cc9c933e0dfa1345295cfddd76e2a21f8a8664629d6203d8e1"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10703.prefab",
-      "previous_sha256": "7e878fe841037abedc4fcc6ee55765f07167929de7285b389e5e53eb8e0dbaf0",
       "sha256": "0485cf0d12c5b36c8c53ad6b21633622d1218e7cc42674059a9031775481e031",
       "meta_sha256": "25156a4f29833ed0ae449a24b57b8628bca6a299b9faa1774952497a1e1e1322",
       "name": "NpcModel_UI_10703",
@@ -5299,19 +4818,10 @@
           "sha256": "c58fe62d3d628295c31efccdc62dcd14a5fc5349642f7738fa6eda39e91561eb"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/54"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/cfbc0a53c642858bbeb5e389988d4fdf.bundle",
-        "sha256": "44d5aee24f4331373d844d3249630453ed7f8396b0a9fb3ddcdd39b1b517c13f"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10704.prefab",
-      "previous_sha256": "6e2898a0ab5aeba6bd00f894be16b05373a047e4cda5625240a56a3d32670ee3",
       "sha256": "9c76b33e185be090bd899b2d188b31f68f39d95961c7e7b8367a1aacbc4fa550",
       "meta_sha256": "2facaee8489e575fa6c564358aa6483db085d51897a8494472996fb58366d388",
       "name": "NpcModel_UI_10704",
@@ -5392,19 +4902,10 @@
           "sha256": "c322d1dba840cc1302299c9400e95b28e1999775078fc000da6fd8044167a337"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/55"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/66204540c388a3cccaed0c69a8148bc5.bundle",
-        "sha256": "e5989448536d307358c4510b3096051a15869ee612bd7b8c2e67a6a960e4d4c3"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10705.prefab",
-      "previous_sha256": "25383fd9109e84bc9016ed84c587b749202a76dd92a2f881463bae79a491a37a",
       "sha256": "a6c57ffa92a355678ebcfaffd1992f962f74f7c6f65e352e99248b5777215439",
       "meta_sha256": "6ba82e25b634a0d5f85d98c593575e0df070b4b3bea5baca12bc0cfb6680e6de",
       "name": "NpcModel_UI_10705",
@@ -5485,19 +4986,10 @@
           "sha256": "6398e0f65a943910bf143da3b06fd33601c43007619d27b8f9f2794f93df25a3"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/56"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/bafb9bfeba8462bf2fd96d07572fa28b.bundle",
-        "sha256": "4cec00384be9091e2153398586177e6d83cebef6805fcf74eb6172b22b753c41"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10706.prefab",
-      "previous_sha256": "5f8832dc443d1ad798e5bcddca3173b3cb22791e82c917502ca01077c3e4809a",
       "sha256": "af7d37f104b04f1ab8fb721b81ee3b3667f79dc70dee0c1610f0fec7e4fe0c1a",
       "meta_sha256": "407a02518ca7aa52c785a713274463617d0d29ae04c5fca4d0d33d492af570dd",
       "name": "NpcModel_UI_10706",
@@ -5578,19 +5070,10 @@
           "sha256": "5404ba0e622c639dd7f7e4a5db7e1a9a9e31db87a4f7753c16eb32780d098d07"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/57"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/3ec9acd1126ea96c57de0f2ab3263642.bundle",
-        "sha256": "58ae1842614b37c5352fe1520c8f029250d52fb4bb6899119a46bb144d7331c9"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10707.prefab",
-      "previous_sha256": "7be5714493628b700215f9bad437ba67ed6985db385eb2eb817dcf737c959479",
       "sha256": "f735853404861b36c7314a34d86ad5b015a3971ae8bdc038bf9801e9d4b20523",
       "meta_sha256": "47f527fd9fbd9592d538fa3b925ffd4ba49d03f625a6f47cdeb7fa013b95ace4",
       "name": "NpcModel_UI_10707",
@@ -5671,19 +5154,10 @@
           "sha256": "285fb59db033708c942fa6b505991fca64662fb3e074677da5c2a5b3959b9e58"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/58"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/6cc9195e8c3dfa4ea5188c75408de0dd.bundle",
-        "sha256": "e4907b5421eed54c15121a180c2fa685a7c636a6e2683f37e74d4c1a1f1aa5ac"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10708.prefab",
-      "previous_sha256": "87ba7c0aceadd851c93f68ba13542af153999f0e82a52b50d5c0bc2b613c53c8",
       "sha256": "cd2dfd531d601845a03a0cce30886e4c25cf4146e6828c1453093c73f111fd7f",
       "meta_sha256": "3a159d4efd448cab7b4c5989d1808bc7a34613688cb00dbc3522fa4ab1bf6825",
       "name": "NpcModel_UI_10708",
@@ -5744,19 +5218,10 @@
           "sha256": "774ade84769e130e18bbaeff5791b7f6cc1cc20fc359b51bbf7ebc73b2b8bc2f"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/59"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/3ba32b2158ba66a7c312fec3cba7dae9.bundle",
-        "sha256": "86d7eab9e0cb9cbce557ce1de7fff493bac3e873636ea45ee3a232233173a1ac"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10709.prefab",
-      "previous_sha256": "4a2ba7d3ebf9bc35cbe0a35c58b7edad54e6643764151086567fd7d9ce36334a",
       "sha256": "5d78845f3dd39cc7975a2e47d0b485f35d2719cb7a7d7a3326031d5e7525c207",
       "meta_sha256": "3b17f71a5a2745b8f0fca9c5745ea7bd4f4f00f04c3151b231b79a7f1aa963ef",
       "name": "NpcModel_UI_10709",
@@ -5837,19 +5302,10 @@
           "sha256": "1149a5ff7416c72bf4e1a91522b7dc05cf1525060be9a4e4d8fe16c33df15c27"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/60"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/2cfb9e5aabec46a2d03e66e9aed044fd.bundle",
-        "sha256": "c2e8cdb49bf16a14e064a3cce7934271590fadf27ab4794b54bda5f470e8c528"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10801.prefab",
-      "previous_sha256": "1a11c32d424048ea454b74070e6086185d924a7431d11ba71777d6b3f26509fe",
       "sha256": "8049d008299e8ea1988ba74410c936f2ba7eb75c51110502617995c285d6312d",
       "meta_sha256": "8f408827198e1ea76a270fb1709537c3ae1feca341708549f19106f79699a9cc",
       "name": "NpcModel_UI_10801",
@@ -5910,19 +5366,10 @@
           "sha256": "8e0f8524c463a90209b57fc762d93edcb7a39ddd289fe5c37ccce379fb509591"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/61"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/3924033fa13c94addd3e438eeb1b9e8e.bundle",
-        "sha256": "c47f619540d9b6a82a2f166b3cd326f0d1e0b1993f86df7e5c8fbe2747e91453"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10802.prefab",
-      "previous_sha256": "9355a43f1c414675a69ea6d9adb03bd3ea6ab3ac8cca2a447f98202b2030a9c3",
       "sha256": "c16831b7322e73687a8e97b081f2a569cc6bcadede62e252611f75456bad6327",
       "meta_sha256": "c39f1caf40bdc033705f332288474d443d8832b9c17b37d5e7315f7a797e96e9",
       "name": "NpcModel_UI_10802",
@@ -6003,19 +5450,10 @@
           "sha256": "e185d0f62840ceaccf5c5b810ec66319eb60940a51ce761fbaea316b8d0de526"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/62"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/5dcb054b29d2897381e7777d84265968.bundle",
-        "sha256": "7727fb6fe720f876b7e65cb5d493f35c2c248813cd62bd67cd5bc3d6f13a01a7"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10803.prefab",
-      "previous_sha256": "3de83c80edcf2516e5a922c2309644bbedc44f36ad168d80f1812cc7ff30783e",
       "sha256": "c730f23b1c465b6de5611976004409967236c73c670cfd0ed344ca56dafad425",
       "meta_sha256": "3cb730377daf5298f8e1c0d4873214739812f6fbe0e9b05b50745edf552ef33e",
       "name": "NpcModel_UI_10803",
@@ -6096,19 +5534,10 @@
           "sha256": "4c69e7313cc2c91e7e6e32b7f1f534efb9c9be68b8fe6774c8af815042938326"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/63"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/fe182811add156b2fef93175f4c45973.bundle",
-        "sha256": "a3a759ab219af64ecd917096e4c9931a07fc9500eebd593674a639a9b8a1f75f"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10804.prefab",
-      "previous_sha256": "d93f23516274676797d603adb44c9de276ed26a687f6ece78d121c1057e87026",
       "sha256": "da9d51e97e492949ab5b13026f18611892e6b394257a5d407c2bfbbc8c3c4ff3",
       "meta_sha256": "3131fdc3de5059cea97c57585d774b6d1616dafbb472b86ec02fc4ea503c5cd1",
       "name": "NpcModel_UI_10804",
@@ -6189,19 +5618,10 @@
           "sha256": "5aeb39aeab00d5cf624f29dd9374bf439103d716f98561fcd37628bf4bf8bbbf"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/64"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/c2f08d054638c7dce93804b74e698016.bundle",
-        "sha256": "d0b4f7bbf2a8281d65cfe4924b41ba99f10557f8051043968c8f4a36268bd1b4"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10805.prefab",
-      "previous_sha256": "119ba2d5adac6224e6da7310315908eeb0b854adbd47ecbd0305966a474dda33",
       "sha256": "3a62352a09321ef7be5b844f702f449922cfeb12dcacd291367ca681bdc1bb13",
       "meta_sha256": "56d9da2e814cc6a32f120f40fc56491b59fbf1f6f4d66a8733deccc461dac80c",
       "name": "NpcModel_UI_10805",
@@ -6282,19 +5702,10 @@
           "sha256": "3d4ed58b634e1536ae8ae4e0a972f9b0ef670adb4f10416bc414371f67c1cdec"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/65"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/0147d2d5877cd69f3841680ae7dfa1a0.bundle",
-        "sha256": "72783d2449fda4c2b5050ed547c1572e54912d8d9c3b4e230b8f39e7fdc0d44c"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10806.prefab",
-      "previous_sha256": "2c783b30bc77b5f3d0201f9918b280cf850d1960287db80b8a4657f3c65d4ddd",
       "sha256": "717aa3c3fe794203c11a61cccf9f5a755b65b3d64b315f7673c6ecf24ea3c059",
       "meta_sha256": "bc3141af71e90d424c8f2024ae4428507412ba7f26ffcfe5704f0b3e4a5d383f",
       "name": "NpcModel_UI_10806",
@@ -6375,19 +5786,10 @@
           "sha256": "de6fcc6d5a4b99b732ff590e2da4fd3aa54f99fa250b9700b25c07fc44b7a3e0"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/66"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/5727d76b163cd8ee0c1e9093e38b25e0.bundle",
-        "sha256": "229e503015ebc17a6857cd06066a1e9c72395667fc970e8040a6042d8d037fe8"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8470.prefab",
-      "previous_sha256": "581e235378f0b70384fe470beed156e016c45ac6b334877cbec763e7f0a52f5c",
       "sha256": "497e26550325f635a37080ad90ac10b686de1f13af7dfdb68fe00195f8bdecc5",
       "meta_sha256": "717de21b91f0dcbd2825b4f01a78017086bdfcf92c7ad022d472893e6eae3c26",
       "name": "NpcModel_UI_8470",
@@ -6468,19 +5870,10 @@
           "sha256": "4cabeb76f607811c46e4f3beeaf2058c381b25f957e93fa31c9faaf5408ae13d"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/67"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/f0f0ffa654d80597f52dd128cac05ecc.bundle",
-        "sha256": "bafe1ec48d2cfb1f4f4732a1bc597359801b06ed3a6c0c20904c33bb10417928"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8471.prefab",
-      "previous_sha256": "acd8ba76cc6eff4951b4e6bc3f613316e8dcc377b578d6498256d038acbe24f1",
       "sha256": "becd9dafaee1099eeac50ca740d6678db085e7351c002e1fdf77dd3691b73409",
       "meta_sha256": "0797bb9a44a82147a862f729e346daf941e3ec0df3e1cdf19b1beff9b5a911b1",
       "name": "NpcModel_UI_8471",
@@ -6561,19 +5954,10 @@
           "sha256": "8e434f26d0363e173e8cb84bd25593f6fb1e11f93a115c61afe665bf5e1ae7c1"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/68"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/24123bef93e419dc124500d2981af154.bundle",
-        "sha256": "5fb89c5ecd3b28624e2e9535d61968d3c572c007a79fbf703e4e09e06ebebad4"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8472.prefab",
-      "previous_sha256": "45fafccbf382c0923c1f32189e0f0b20a8ced2fe71c0a68c8f5346f68c55136e",
       "sha256": "b5edc71cddb74879699ad001b5780508ffff88fa3d2727b8f343a7d2839f003f",
       "meta_sha256": "066286cd1209ab87817a6e4cac14d96c2588eeb5b8ab3e09872f10124534d302",
       "name": "NpcModel_UI_8472",
@@ -6654,19 +6038,10 @@
           "sha256": "d9389e4a8485f87c2f891e5d6554dbf1da755e01c157a2c2ee12a6e30dd0c1af"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/69"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/e5b4bc7aca012b7a1f1b384d3aa015dc.bundle",
-        "sha256": "ec9105e70459dda5e5d9790cf7ff8b68c47ee050d33c8fb54b41c040dc085617"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8473.prefab",
-      "previous_sha256": "77eecc3a8ac7f1fb664648ac701a374eba2a5139bfc401355fa374999bf7b9f3",
       "sha256": "505246a8d94c00311e6f65008454d537cfc6dce2af3531a879a574336a609cb3",
       "meta_sha256": "a7ab420fe310afae98cb27584a31e2ab18ab8a1ab5b057af313972a24119bd94",
       "name": "NpcModel_UI_8473",
@@ -6747,19 +6122,10 @@
           "sha256": "5ebff1003ba073eb91dcb9619bfb0f8a4a0a673699edc9366d233cae9b646ab5"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/70"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/545a53ba31d0c501873e32534e3cb521.bundle",
-        "sha256": "c11f8f7722c6b37555826e375c49e47e239ecc68667a1734d1e818812d13e7c8"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11005.prefab",
-      "previous_sha256": "fea2ff40ce8fea48e0b8aa7ce7f82b1f03b403b4e6314a6f38b81b0fabb68ef6",
       "sha256": "b22a20e9fe11012c10b0adb97155bc7ae710a428ed84673df2031912715add86",
       "meta_sha256": "ba47e41dc59e87991d3a12af759e5d240d6938793fdd57543879cac48b1628ac",
       "name": "NpcModel_UI_11005",
@@ -6860,19 +6226,10 @@
           "sha256": "cfcaf3814434b6bc4fe46185c7118384e4463fca027629ae2edd7a3936048936"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/71"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/5ee0700f67cd0a1b5f0acff8faaeb297.bundle",
-        "sha256": "7835b4f0821510db192b3171c19becc8076bbf60f702ded8db00ebdad473b976"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11006.prefab",
-      "previous_sha256": "feaeae537d246823b654e251d91c87de5ac03400547daacf789d123ddedf4049",
       "sha256": "7c839d033aaa269c47108df775f281ac51aedb7919c70903ebd3e0e9e96362e9",
       "meta_sha256": "9245056b3301cf1522014e2005e9490c8d70185ee36a7dba132930a8d835cff9",
       "name": "NpcModel_UI_11006",
@@ -6949,19 +6306,10 @@
           "sha256": "9cb10bf62c2d3dfbe17227895d791bf582b68787b012e9b46bacc16246bf6e46"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/72"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/75086b9e47f40d5b09c4144903ba03e7.bundle",
-        "sha256": "7e4da6f1de79cf257b590cd691407c5b01ffbe5345847e381c43d74911f8d4c4"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11007.prefab",
-      "previous_sha256": "b97f27ea913430e3359362b8fc95bd1486a570d2d7f3ce46b30ead410be3f64d",
       "sha256": "df1f1c79cf089a888cb72258452d2745dd02a04d6657dfa38531b2829e4b73d5",
       "meta_sha256": "826210727e605576d3cf9f59eb30400f7d3675f16511ac2c17b940528fd8b1a4",
       "name": "NpcModel_UI_11007",
@@ -7038,19 +6386,10 @@
           "sha256": "97f03c81b972650d2efc95ff9472c4daa077b6163fcb0e1f6a72ab44dcf69d39"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/73"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/b876a66d2f551da2da5c6591c47d0a8a.bundle",
-        "sha256": "d498ebf7fd8ca6487b3287f63bf8e4a4f2d9315ea51daa8d0eb3b8f358a46d60"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11008.prefab",
-      "previous_sha256": "c234961b49f65758c5d38884670e7eeb1f83b776a57f7b27c5e8e5095f0134ab",
       "sha256": "b3e7897c6e05c1c52a3f2d65cd2a4f141843b5d467cfa32783505e42e13b6476",
       "meta_sha256": "c1d66c47ccf5d632155812d618ab097096fe6879a1111130659717fa1c6507bd",
       "name": "NpcModel_UI_11008",
@@ -7111,19 +6450,10 @@
           "sha256": "bad8b2f339a15d7eb76c7fce5033e7736d8ee513b86324642e6ee64d9f5c8fe6"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/74"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/6b1a131465a3d0dcb0f4bd9f0d863b79.bundle",
-        "sha256": "ec9882dcca05330e9e7173cff825b9b5385d6ce2c5620d482d8596c44b5dded7"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11009.prefab",
-      "previous_sha256": "4654da7db702496a8a82794e2a42fcb2bdbc705e964942fee6192ae147079fb7",
       "sha256": "1cf83d58ebd0820d7e79c37619415f60caac3d09610e290f85f0d720cc4db5d9",
       "meta_sha256": "a55af1ab3460facfc6ecc8889da20ed92e2d492bed91ca110d77e48f6a3e58e8",
       "name": "NpcModel_UI_11009",
@@ -7184,19 +6514,10 @@
           "sha256": "972c927a13cec3d1f1af522695f7dda5e53e00eea8a3f1c8190522954b02d5a5"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/75"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/e2d4d942ede27bbfd0c49e51e6b84595.bundle",
-        "sha256": "304bd0b9335d235b53831651d9b6a1e49c653c9061fcad4cab03f49479d40d01"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11010.prefab",
-      "previous_sha256": "a44457951370c6c28e8b8f52cc511d1e138f9d4cdb54864e22fe4b12d2bd0b42",
       "sha256": "ffde1135185162eff385c1810bab8494a3accf1990569f05f387d962e0784356",
       "meta_sha256": "b11b740b7289eb72b4c7be44f80b9d53d1a93b3e53905d04e5a9776ef3291ec7",
       "name": "NpcModel_UI_11010",
@@ -7257,19 +6578,10 @@
           "sha256": "f7bc742527112b8013661136a804d99a68dec9f3f39fc2d5c1a4425a99eb9fc6"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/76"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/e3f1fb87d61f76844ed1ec8ab5be6552.bundle",
-        "sha256": "fd282f1bdf9e8b837c03ef3eb725ada5ab256ba39a1cf49b201984a241750d6d"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11011.prefab",
-      "previous_sha256": "faa4843459b75c25a8f31491430042c251ffce6aa16c7d81c5ec4e4ea4e28ad8",
       "sha256": "1f26708bf26ac90d2b3eb06f442c5c4306ce17d746e4785294a5bae9ee7b3bb9",
       "meta_sha256": "24a4fe32064bedd55aa9d6533f8fce56e8cd21fdd43e450affd13799673e935c",
       "name": "NpcModel_UI_11011",
@@ -7350,19 +6662,10 @@
           "sha256": "5a65d316dd8e7b81fc252ea625a5b184241dda4254b6b9cea7801c78c72438b2"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/77"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/1516ab5c43af5e8d04ac69a132b57576.bundle",
-        "sha256": "3672c4e5f70e00ed0d461fbedf321dda3bc2541edc76d1a43d8bf10be1430869"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11012.prefab",
-      "previous_sha256": "06326b376b6940e47e7eed118836de19e8400de6ca1b070465fd6b78143bf5d0",
       "sha256": "7791b20c0aed1828cd20de40909ec5e24f3b6ec5eaf4ed907293af1271a4b99e",
       "meta_sha256": "4915fd78ca250f4f8e44d49fedea67189b9bf9a37e70fc172ab1838681054d55",
       "name": "NpcModel_UI_11012",
@@ -7443,19 +6746,10 @@
           "sha256": "82fc75089166f5fb9c67e9810531594a284a701d600962b0a9be7e228b8cdc77"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/78"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/3609473200ec52a586aa5691b01617ce.bundle",
-        "sha256": "b8d157100572ed7c976b0e80e6ef1e815f4dc4476578ba4ffc7d6e5397ffb755"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11013.prefab",
-      "previous_sha256": "e540af56340b3a69afa50509b38dd44ce8a7cfd9f74149bbd0ebce0c5d0a0949",
       "sha256": "e3f682b81a0ba0c29b3ce384f77c5d38ca81dcd01893384a78a4be2668a84540",
       "meta_sha256": "1841675424d9410f37fce3cc05e7ad3d71ff1c777b150eae86b3d82c83b0c7f5",
       "name": "NpcModel_UI_11013",
@@ -7536,19 +6830,10 @@
           "sha256": "e9c29d37af028e30aafe025714f21130eeba2f5f093d9b2804617698459c3fb0"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/79"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/c8c5871c3d609bc457a0d7cee738cddd.bundle",
-        "sha256": "896eb4951705f933d70ec854a527b879c72826fc236dfe84621c6c21cb5d85a8"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11014.prefab",
-      "previous_sha256": "726fa4192a505f6967149d21c48312735fbffcc44145dfe849f3da1bb83d0485",
       "sha256": "dae588c515b45319a18fbcaa81787e77cd3b5058f669d198f7195f2fadc1bf40",
       "meta_sha256": "1669898760b493ea730a5dee1ec38a9cfbadff6526550fd166a68b9347d0460d",
       "name": "NpcModel_UI_11014",
@@ -7629,19 +6914,10 @@
           "sha256": "22dfac9ffa624d0039cdcc8f89167da5a68b4f9d4da595ea0e764328465a76bd"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/80"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/143dcf106fe32b387328963076dc619b.bundle",
-        "sha256": "8ef14e999fa48fa83b6f143455b4ed0297aa0cba60b90211bc497291de1fd025"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11024.prefab",
-      "previous_sha256": "ef4eab5d041540e684f473cb8527ae611d65f3407b8da5d508ef7cc094baa38e",
       "sha256": "dcadd15522ee763f7217a7e781124e2e3e0e222ca341f9c21f05c12f66e4a21d",
       "meta_sha256": "cb97689ba7b295946c101306b0a61134739b7a0a2cf885dd3909b0a9dfcf9a9e",
       "name": "NpcModel_UI_11024",
@@ -7702,19 +6978,10 @@
           "sha256": "ada5b771c88280188b66dc61024bfc1de000f732628fa92f25912d3b024f99fb"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/81"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/641ffe38e9fdfde8c64a9d2da097a61f.bundle",
-        "sha256": "061e4989fbd71373740fee0be299fa219af27ce8be7d97240c098a10952fbb43"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11025.prefab",
-      "previous_sha256": "e69689056f0ddd0bd94b23eb3563fe7939e7c9a2570440f9b7a6519d4b966fa5",
       "sha256": "0046aeb3fd277ce70ebfdaeb62d77f8216d57de75936951e53c9ad5d84585068",
       "meta_sha256": "a15dd6c1bc4bdb05d018471a9fe839726dfa9c4a9f6756e474403ef5bd6029b9",
       "name": "NpcModel_UI_11025",
@@ -7775,19 +7042,10 @@
           "sha256": "5bbe63307a374339b785ef3f562e3693c6c92a234ceb2573012501e73d5f9353"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/82"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/2fc975601a63d83f688cc35798333139.bundle",
-        "sha256": "a735ce2e20f2b4f7df591eaae12b82b1b8a664ddc8d2306ae060e26f7b0865dc"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11026.prefab",
-      "previous_sha256": "aec66fe4ac47c605f509d4e0670cfcb1077d03012a10a8b9b18282eb967cc17e",
       "sha256": "93dbed4cc4f6cdf4a8f0d73118655576a38009c3973761026f2070de409d0451",
       "meta_sha256": "ea1be77012ef079bf8d2c3f0896af507aee19daef626bdb0f0a13fa1a382a645",
       "name": "NpcModel_UI_11026",
@@ -7848,19 +7106,10 @@
           "sha256": "abc82be9ea0435af75b9c67fdf56f2202fe94d71fae374e414fb866da9ccb8e6"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/83"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/b3a9826aeb29d3e733bca90274a51f40.bundle",
-        "sha256": "2edfe97b95dd550f1cc6dc23b12c06ddec4f4a876cf3d1436e56770bf69afd1d"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11027.prefab",
-      "previous_sha256": "f8854738d34612d34bf7325a7afaa9e763abcfb68b374660f7a8cab0742b8935",
       "sha256": "0076c033f7da4e3ab3154236190bc7e56104ad21a6bae57c45ca135555f6f076",
       "meta_sha256": "b3418c30ec8829248dc27fd1f31a67c68cb189203a6a3db8f76dc5f7fc6ff877",
       "name": "NpcModel_UI_11027",
@@ -7921,19 +7170,10 @@
           "sha256": "5e60f907296f31bb01293b6d225b315980280f5f7b46a458c9d209ea31fd1b3f"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/84"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/fc93c7236d88226f596afd330579aa26.bundle",
-        "sha256": "6bc53425c5c568b76efe640c00ea58986ac0a4a98be6536378e5a224844d8a45"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11033.prefab",
-      "previous_sha256": "3074aa68a2e26ad59b34c947815d1eeedf89179366a23b03fb57a2fdc692004f",
       "sha256": "4f4ddd9ddf8db22c84d4304a9cedb308b67917a873d024f5a2d681f6c174bcfe",
       "meta_sha256": "0b578e285852cbc63688163021dbf2a99328fb0e8a12a26757e872ddaa4b8267",
       "name": "NpcModel_UI_11033",
@@ -8010,19 +7250,10 @@
           "sha256": "c5efba242978fb3b829eea5f756d06f9ae8e44667b0312660b6c22f60224eb8b"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/85"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/034e15d099bdef0be8a30a409b8c33ef.bundle",
-        "sha256": "a94c07d6b0f919a196e800ca19f54fb236b1974ec6d08ce74d304028e7a33595"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11038.prefab",
-      "previous_sha256": "5ea371038a9e7ce2d24c1dcb49a37dc4422aa8b7083d15cd3d68d5dd44eda8be",
       "sha256": "38b75ef5ebfff8e57fcd71f713cd2f30d0652e473d662d20ae3b9f2bcf49b300",
       "meta_sha256": "853e1739adc2bbec1f654b9adf57377465e67d5f697a7c58947be27cbbd21fe9",
       "name": "NpcModel_UI_11038",
@@ -8083,19 +7314,10 @@
           "sha256": "032f35c2e8ebf25a9937db550509dfdfc53a8257ebd68c8ed940348c65aa813f"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/86"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/9bcb0d7358ec731c54e1d8f53ed08669.bundle",
-        "sha256": "d1ffd9ece74278c1f9c3167de501ffc8c52d381a499b9fd165e81bddb76a8878"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11039.prefab",
-      "previous_sha256": "356d6d61de4d8b1a0b5d27495223c95d58ef4f4a0f8c26129a6c12d67c6ba069",
       "sha256": "ab29de401d9524f4e2c98c6e98245e6ffe93388cf604c58e679877a89c7f7159",
       "meta_sha256": "e05c8be18e93c1045b44c4f4ce97a01bc407ff22a355c38af5492885c7e1b8d0",
       "name": "NpcModel_UI_11039",
@@ -8156,19 +7378,10 @@
           "sha256": "2b0bd01e9808d6eda088a7d312b283f20470740d06801f690cb8a316d511dd46"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/87"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/97f292263e81515c21c65044d611030c.bundle",
-        "sha256": "333cd97f61e9f8d2709a02bfd0caded66dca12d5aa20d3db20a60f3d9e4cf753"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11040.prefab",
-      "previous_sha256": "d80243428ab431a717fdf68b8b5281c75866d026ecb86bbc659657620a906641",
       "sha256": "dbb94ad8a69ea68a5a65705efdeec5997d0eebd0d799de040ca3469aa703fe86",
       "meta_sha256": "ac24069826f06a6e4654f2699e491356a10c8823fa1c28d28fc61e9ee2590835",
       "name": "NpcModel_UI_11040",
@@ -8229,19 +7442,10 @@
           "sha256": "cffe747cb63a02400fdd08e4a65a853018e981fb55ad76dc0868dc6309e140fe"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/88"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/52f22765d82a0971912cb8706bffd276.bundle",
-        "sha256": "bfa30d45643b0fd3fa40fc360d68a23c766359d3c37dee61177631c992013862"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11041.prefab",
-      "previous_sha256": "c9a50c729631565a71ad74d7bc8f396d02fe24f6fe736c4f304ce66b65171d3a",
       "sha256": "d9283c3107521ab65b643dd508b2a4d65c4fab9f6a0ad2ca935a300beb512d40",
       "meta_sha256": "b750c0b7cdac97e1b4c23447a24b085646b0c2a4342a7ae84f4d0057436a9276",
       "name": "NpcModel_UI_11041",
@@ -8302,19 +7506,10 @@
           "sha256": "2f1eeb48c3796973be589da09afd985423c28635fdd58c32bae774c394f9173f"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/89"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/079307372954e34708cb68509dbb7a79.bundle",
-        "sha256": "6368a42ea01c2bd151e4e80e1d0b299aa30db8b3ee878a75910f6cf8b9789a10"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11042.prefab",
-      "previous_sha256": "4514256f6008d60850980557d0f18cd832bc2ed165434ee2a3b581828fa5a676",
       "sha256": "f6583ad3d0fdc2f1245d53994176fcb7a7c2adadf8baaccdba5c38cd467e7dfb",
       "meta_sha256": "9a2435b8716646b24bb68509fabb49126e1283ee037830111f1661afb0acb80d",
       "name": "NpcModel_UI_11042",
@@ -8375,19 +7570,10 @@
           "sha256": "448f1506339c6d4ac5a30ca0f8cb8f7c935019606f69dba982f1781baa68dee7"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/90"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/a87e2e9c692d63143678e60bbc4f8221.bundle",
-        "sha256": "e9982931a32a9f7943e1b2aa9be61d5e4a86d661e3f2bd913f47fcd5a6048c95"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     },
     {
       "path": "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcDetailLiveItem_10113.prefab",
-      "previous_sha256": "25570817df075ad7b1a1730c18e9009d74b381b0aa855eb5b8fe355cb4939ab7",
       "sha256": "6e93676f8e2871077862f2cd442d61bb0e8e1e17b28ef0ef5b2d9d241f2b9f3f",
       "meta_sha256": "bd25312b94f6ee5f3abf1cad1ce2c4d4c9b809a8e467396b1c2d56da198795f5",
       "name": "NpcDetailLiveItem_10113",
@@ -8856,19 +8042,10 @@
           "sha256": "f350fa3362879615524a463fed632eb1aae8bce72b0eda528498f2827e297383"
         }
       },
-      "historical": {
-        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
-        "template_pointer": "/template_selection/103"
-      },
-      "historical_native_input": {
-        "path": ".tools/source-packages/cloud/DefaultPackage/f165857a52a4ceb0e3f003ec97368140.bundle",
-        "sha256": "ba8f9538512e02ea881fb688000586f16f84874766094fdce04e3babf6bebc65"
-      },
       "format": "Current original hierarchy removes one obsolete Bloom component; local IDs/GUIDs, bootstraps and every other native field/reference remain unchanged. Actual Unity verification required."
     }
   ],
   "other_prefab_bindings": {
-    "receipt": "assets/reference/current-relocated-partner-prefab-materials-source-manifest.json",
     "sha256": "fce214d9f83bc58e6090c114c51c1941988f1d2886b3f0fe35f0b4cdd0485721",
     "paths": [
       "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcDetailLiveItem_10505.prefab",
@@ -12525,479 +11702,17 @@
       "check": "output/validation/current-partner-packet-format-54a6a9c2c0a9467691c09ccc3c430d2e/partner-prefab-check-e00d25d26cb74edaa4ddaeb65ef4dd3a",
       "plan_sha256": "65b544d9314641bf74825b72aec2b94f54f658e5ca3d12dd8c6cc5f36a0433aa",
       "snapshot_commit": "39c5df5637e24143daf2b1e6e08e189d993123c4",
-      "originals": {
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8402.prefab": {
-          "previous_sha256": "fd3d130e70132ee1209324865457a3862d50ee343e5563eea16e3feb4d46ed63",
-          "sha256": "4ca4bd77d9840d186e295af166cfe506de402ef8eb9503f8bafcf6721d50ec94",
-          "meta_sha256": "c3bed46d02672373e2507563dd91c9d9f95222c0169771b68969b2e865efb6fb"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8401.prefab": {
-          "previous_sha256": "094e0b5d5e4841a9a0298816f2acf26b234600d1a9b68a77a1254ee991834f4d",
-          "sha256": "c5a3d97c1d13d38cc64896faf39f3811ce3ff5f76ea5c4bc5e7f95730cb66e40",
-          "meta_sha256": "81f4f171e1a1e291f50ace4637e8fb6d15205a0cb4203097145985c6f141185f"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8404.prefab": {
-          "previous_sha256": "1388f0e40d9e9a3507f1a6b680af8aa632f5c5671c885510e792dddfb34c0747",
-          "sha256": "5dc4514ce15d0ba415d33cfd1bf69ea88a3e19ac9defe07b2e42b23449d91143",
-          "meta_sha256": "7adf5c023bcb05ddd48788faf67b44e598980de9c1a159cafb53caf13523ef85"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8406.prefab": {
-          "previous_sha256": "24daa696a47958bc190793e46a4e0ce6daffaeb26fbc1b8fd6d1e661f7da338c",
-          "sha256": "54f528f2041835f431c7337165a716e8f07cbbbf6d9c3c38ebf4cb7faa67fd6f",
-          "meta_sha256": "22d38612ace32bfebb48f1a955b8d76c85d3d6c113eaa876d0e97f803712d83c"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8407.prefab": {
-          "previous_sha256": "3fa145e321d3c3c4432a1f621b08036e7f60f7e4ba293e2027a5a0831bd2298f",
-          "sha256": "41ae92d966d5776ccb1c0857ef75b3ae45bf39de867d47e11c6ea57a101456df",
-          "meta_sha256": "497b4f83ac7d86853d0c970df1fc706dbb83d9705254ca6521d0532a07d71f04"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8408.prefab": {
-          "previous_sha256": "9bc32ee35d3d7f4b2674c838118fb5c1203a608da52463b85558048830359f6f",
-          "sha256": "3a1db4e292cd2dff81637c87ddcb26c7da4c8a2a0695e0ad5c8d8ae38ffad5f1",
-          "meta_sha256": "19e463612fb13774e9d3fd9836746c41781b512d3139052e54a31e1e9fc6fa76"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8409.prefab": {
-          "previous_sha256": "89786c320268973acec0cfe786a3438884ed7b7306200ceca44e7b66a600e1f2",
-          "sha256": "8c8c09c05b307b40c49c5eebba58ebed1f0e8675446be1fdc2cd91c65b426d37",
-          "meta_sha256": "b368676b121a101142b8112a8ed373fa01380df7825d9f0b54f1aff75c30b2c3"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8411.prefab": {
-          "previous_sha256": "7757a17ff4a8f2c3e363dd6aed9991f23438caf6715348af4ac61431b6103f4a",
-          "sha256": "b7e9833c555667c2ad0e64b846eb3abc89df80ff8c5bff914b6e82f244accd45",
-          "meta_sha256": "5c40d6238776dbd344a60bc05a34e794c9950960901dec02c561d24388c2a4e3"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8416.prefab": {
-          "previous_sha256": "b566bc57b2c52aae02d267008c0d7bc7e5fd59322e0fb3b1ba17e11bb137f155",
-          "sha256": "7432ba44ecff50ffe2909141e8e7aeb993e764f51617603957ebfe113934abce",
-          "meta_sha256": "18d3d2cd541759e2b9146d60940a159516e4c48c58b2f5d8771a44708cdf2e06"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8421.prefab": {
-          "previous_sha256": "52edb9d57fe820182dd21227b01cb56bc95bad89a5835b49b4208469fd366c7e",
-          "sha256": "a8ea9f90f5b2cfe20f3adecd9b7211127db6700cbb456955873bf2bc6608c41b",
-          "meta_sha256": "9a52f324c06efd5c3d923c74844d8f36278e7806fc7e8751e007699cc967efee"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8422.prefab": {
-          "previous_sha256": "ce4559532f7b73647c77ecf3dfdb3cec5dfcef28255d55bcd4dad468e9e31198",
-          "sha256": "620adc99d027c89e146de22b94b92571b591d1055bc08bc0182a69d95cc02935",
-          "meta_sha256": "ee10d0bb405d636a2a30211e3d60144cd37781297d283c7e03afabaf2880c7aa"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8423.prefab": {
-          "previous_sha256": "903c0bb86adc7e45cf5e1c5287fe6cdd7cc34953bb2daf04bacac144ef4991a5",
-          "sha256": "f0b1b25c130f4592670e299a8962967c07db57e38ceab350d34375eb9730d49a",
-          "meta_sha256": "12cf1fbb819a527ea688ba97010938c1e9471f81293d8fb97892ac9a869bf163"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8424.prefab": {
-          "previous_sha256": "64009f277883e9f24e9756a073504eeaad1a00469f9b008c9825045089dd2d66",
-          "sha256": "9977ac9bb2bc3ec43aa348b629fa6592d88f3b5296a27138571bc0e7f62a4438",
-          "meta_sha256": "d6de300e6257ad70b46d9e1290a2ca4461e79f8f3fc2e9f8f3a691653eca1bfa"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8427.prefab": {
-          "previous_sha256": "653dc8b20b89906a6a2af465dfa1e8c9e28b75bca7943caabc8103c5287dc137",
-          "sha256": "d9f3a023cd05fe8e64d3c2f5f605ef7956e1c2f2ea3a616b5d4b94f0fe3bd961",
-          "meta_sha256": "c1c1780ad2bc444d35d069eb6d86db9b0875c3e904b70d601661f78c0106439c"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8438.prefab": {
-          "previous_sha256": "c1c2ff755131d30a962e2addaeafc205aed9659bc4b4186abb651c74cb1df438",
-          "sha256": "ad5cf92235b4fcd2c00a5daeda240d4fd3e7f47a81b6977a5ee02abbabd1c932",
-          "meta_sha256": "dafd33026166bd09ac682f820646868ec8c28a5402f086ff1a5f68d81f73bf69"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8439.prefab": {
-          "previous_sha256": "6fe772405c8b098aa225af756c85d9dbef71b6c3457696d5c0de98b80c02b6a4",
-          "sha256": "72b9f39ec63e55c973bbfc3822a5b055be572d72d066675d748e4c97b574fc4e",
-          "meta_sha256": "4a07905b0179de225c264d27dc24f079c305e32a95eb22e4e8cb270b2cdfbee6"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8440.prefab": {
-          "previous_sha256": "a049cee9e3f6acc8c53adf272f54b43e9185aaadc8358f4fafa69775d521187c",
-          "sha256": "0cfcae13a1124f72d7e1571ba5755f0ddfd5f7e5955b028f78f7845f4af898e4",
-          "meta_sha256": "00705c3eb94e3b24756358692f8d50eae78bb4b21486e29a37945d2ca8984423"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8441.prefab": {
-          "previous_sha256": "97823b100edacbb35fcc9f9a70732edc02d6929989e72c3be2f8ffa70311a892",
-          "sha256": "de487e324e17a5c4004583beba8d904ef269829aeb90fbaac80d76665fc38a59",
-          "meta_sha256": "a50a1445a54e1839e228be4d4d352133e01413479bbba41b0a9bf9efe1c8d325"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8442.prefab": {
-          "previous_sha256": "22f41bd3380a06797d42d68dfff8bf3cf6d12c8567be3f8d03fe71e0a8a44a91",
-          "sha256": "56904baa630f0b76aba8f1de1877a5279aa04d3437a3c21d623c440ada7ed3db",
-          "meta_sha256": "a29ea3ff7774824db9ea1172fddae033f2d9472243acd711413ce3a9d788c406"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8451.prefab": {
-          "previous_sha256": "c9b56482fbe49695e84e23f289510e6d37565a29597bc7b9718060a70df5c688",
-          "sha256": "7d1b1f17d071955c50492b578181f2d979d3aa9e526b85a0d2b0e9d1fdfa4f5e",
-          "meta_sha256": "5b43566f175dc5271b8e0686f141f218c49d29cdbe8ed59923199da78c113981"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8452.prefab": {
-          "previous_sha256": "77acf0b75953817a31e91a440346b19e6c6ad437ea811509598c3a65216c0378",
-          "sha256": "6a79cb1f94cec5ae7edc3cdcca762413a9a9ad98a602e5b6ec6c15980cf1188a",
-          "meta_sha256": "984151b7fbea9edab06752025e7a1b21ef0683c8350104829a13b30869f69bda"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8453.prefab": {
-          "previous_sha256": "11ae8a9f9d7a2d65b05a6521d4d646ae6a674a2df6764851ab2514432f48d959",
-          "sha256": "c1b6c24e8f9678406f9684d4204683db1159a6c45c85ee70a153e4d407ad6468",
-          "meta_sha256": "2657c7e0349cf625d1f184eef5306dd2fe341f86d0b487a6e78262820dfd8728"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8454.prefab": {
-          "previous_sha256": "58f28bf4424511ca066c6a0c1e6d2bf8465b2c4cf0c8f0050d0ba7e623a361fb",
-          "sha256": "c43a67b0ce72aa17bacf5f2310566efaebaf1fc5d84e51833a940ff3610d9c51",
-          "meta_sha256": "a1f61cca8470edc485bef9fb385055e46ff5a5b9d567f48103c19ec3fa69e48e"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8455.prefab": {
-          "previous_sha256": "6524ca015c208c371702dfaa8780f7f4310f02c25c05a8a06849c5fffda07e38",
-          "sha256": "e9c2016d171a013cfd2351f62ec6a53824cfed80c927866b8f005cf3e39af7d2",
-          "meta_sha256": "31e79ae9c2f81a2f79abd0c27a11fe846cd5ffe5604fcee6f09b13e644e0b287"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10109.prefab": {
-          "previous_sha256": "418d9e8a049325e629aab7b5082b541d4ecfab169916c6b1eaa539ff02bb38cd",
-          "sha256": "22f2e2103f320654c863dabaedee1f391c1cd4a678cae5c3139bbbdf69ded97b",
-          "meta_sha256": "3c764c0159ab2fc7b327252918bc24adc59aab5cb1a671da37d412b751e79a5b"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10110.prefab": {
-          "previous_sha256": "4ce0190342f6f09a0c10ee50d37b6e8c9b115d3aed86f2eea9a9c36bb29ec548",
-          "sha256": "7fa0b17076b8e39577a6ad7a59a542f7a1a208179aba30666081dd06c18f8997",
-          "meta_sha256": "7ce5e402170811dfb0fa948cbd2173a87fb4519bf8495612a8897da156e74379"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10111.prefab": {
-          "previous_sha256": "0834290094dc56e573209495e18efe22e3c9f973e96d69a1f3b0daf1cbf349b8",
-          "sha256": "0c18a8813c1c20d3fa91e797eaef03c06d1922103e9aecffc7457a91fd0d2d5e",
-          "meta_sha256": "cd7ae64f8c5f5dbf77c0c2822e6004d49807b969aac364b865eeedcf73560f45"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10112.prefab": {
-          "previous_sha256": "ddd79724b9fcd78b19bc936087e0422a8eb5f0166ba3e04c95074edc9627b307",
-          "sha256": "7d423ae658761ba648748fa09d2211d9e8b7e9b8f36f9b160f10dbd768b266a7",
-          "meta_sha256": "942dd75bb03bb76fd5cd18da48588eb186617c49d3b0faad3d3d2774940a679e"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10113.prefab": {
-          "previous_sha256": "24d55262df980cbc4f72605fc201ab9242ed4708b5d32ccd7990a321910d57e6",
-          "sha256": "e375791050c63d35e2dc4106a7a13f032a0d1a56f70f335f48e153f8838b5989",
-          "meta_sha256": "b3ed4ef54c821ced9c2e930661e3666e172115b35884005f8da90ba542d2f316"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10114.prefab": {
-          "previous_sha256": "b60bc6dace6317695981bbf8c9842cb84d2d35c3a3cd74a4a0a8cd2a2ad96878",
-          "sha256": "d3b49e1e3b0bbce7f7ba10c165159ee166624c31b9dbb9cfb8890c5dbd991126",
-          "meta_sha256": "77253e466d0dfbdb17083550c06e1cbf60183b9b5b707b6f208f4524eeb90c82"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10206.prefab": {
-          "previous_sha256": "ba727a3181094b6f21ff52801d2c0d41b3b92fa54a4cc53c9a1ef9568fab5353",
-          "sha256": "63b1a8e1b974a83ea4442c242efd9d9691af2611d062f3f51b7d34ab70557ded",
-          "meta_sha256": "96f24dc89f73ac1840f221d1cda340d70b6e72807d7e1202df41fdfd8bbc8489"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10408.prefab": {
-          "previous_sha256": "e045f0dd6f38ce94b342c52e5b3e7f1111c4a686692ab176689d57cb643727a3",
-          "sha256": "9c8c3b5172a02cae5921882ee812771c6df9b467d33634b30c8d0d43704e063b",
-          "meta_sha256": "4bce04a5830738c2c71fd5f1ddf43f8dcd29c58ba2fd6be13f758adac8ebf0a8"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10409.prefab": {
-          "previous_sha256": "3cfca4584965bdeae9afdd087401f8de5b23871935c535edc841d15c163cfcb5",
-          "sha256": "c6125937a76060bc9f434e13e2ed92f394a1dc5b49e007c12cfdf0c1103a7d63",
-          "meta_sha256": "e4868454c88e64ae012a1308c6af94eb6633822003fe991d9a4a86c0de051b75"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10410.prefab": {
-          "previous_sha256": "1cf72d4d013ff9a62de05c5ee63ebfd53180721596e43cf55662696956f298ff",
-          "sha256": "9f8c8ab6423f64227e0d8c6b4275578b1fb67e33b7819418be3c6eab86cb52cf",
-          "meta_sha256": "7580d7059683831ef0016c53daabcd01dad04396520792cf96e86d40dd9a2b50"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10411.prefab": {
-          "previous_sha256": "e03fb4d2b5e8c3af72ffb0029b95877fa8dfb771ed661ba921f6d448dcb73aef",
-          "sha256": "2c5e1636489d32ec16315e601fefcf6890b9f06ded19f28334d25e1f07d65e7f",
-          "meta_sha256": "8535bc065fd7d39b8d4852f8715b071c4a3a4fbd23a9286c29699da2d3877632"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10412.prefab": {
-          "previous_sha256": "178efa0e746aa6dd0b61fc34b4b434b38c60db9ce712fe72091bc5eba44d1186",
-          "sha256": "d15cc4692c344f5e38e2de6d6e01242c380936bbe6e2e2d527b3241b326baa26",
-          "meta_sha256": "dc92440e4fe73a1982f091984a978eab1c6c3eb985cdf1206165bf2a76afd662"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10501.prefab": {
-          "previous_sha256": "efd2926aa98ac8987dfacee0d62691945d17c81c81365ffc232c02209bad87d3",
-          "sha256": "8ad26c64c89c69ebfbc107351525798e64be4151c8fbb03364a4692ee7ca4fd7",
-          "meta_sha256": "aea1e9037c106807f06ae43f048c1e440065010ffc9e60a5ddaef47886ab783d"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10502.prefab": {
-          "previous_sha256": "a1d3cd3d0677cd8b3db42f3f571a7a1317ad05225f8c716ec0b2c4203898736e",
-          "sha256": "66b2fb060ef3f6f5bedf592ac4a675f196250fc74fc9544251c11b4eb65adeef",
-          "meta_sha256": "a192585a094526233328aaf09a69beb1cd4cf7eb4c8d12c3cff8a15e0b841c51"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10503.prefab": {
-          "previous_sha256": "a78784caf2f0a8441e0a43f1d4210c0f26aefd4a2400c3749569339612c5f91d",
-          "sha256": "6a7884b028a87aa63ec1e033c7134958677d97bb67d20363fdb8909d7b9dcde1",
-          "meta_sha256": "af9762a4f60560db47dd8a0b7ef5e6687027986a522567a9fbd3ec2229833523"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10504.prefab": {
-          "previous_sha256": "c7c4826cd2254062daafb620b2f145e6b7179ffc51b2eefa5fb9be7f4efb7065",
-          "sha256": "2768d4bad2ac85c68ca1f25972f520d016be74e0d66eaa7e6ec938545e50fc0a",
-          "meta_sha256": "86b16e0dd8c757c424bb5ea6d749159a59684617e9d8bfcf9e87c25323cbbc4a"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10505.prefab": {
-          "previous_sha256": "52ce2717ceaa1d9c36e4117b1003889dd451351a63a2c9ad84f5e5daabd03e08",
-          "sha256": "87e3f2455b9151a88deed2027bd9828829a1cc78f20d518b14142ff6250e778a",
-          "meta_sha256": "3bee4c2671c0e9d79a266cf67c099a310885fd09a2a665543987bd79c7bf0062"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10506.prefab": {
-          "previous_sha256": "e3775ac49e001449b1f2e44fd73a997405707513db0839370339a4ac28cf00b3",
-          "sha256": "b861573ff586d45699e6ec3483dff947d271f07c7ef4a8fd70f7bd84fc490ad2",
-          "meta_sha256": "e33e8154b4951db8dcc9f09628d496e0f077c999c74f1135adc191f1312a9c33"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10507.prefab": {
-          "previous_sha256": "d299a078027fde7de166984fa917623dbb5fa7b099d70ca05c4f9400f33da66a",
-          "sha256": "479591579647b91d6666522ec3a90c6253459a924bc04f15cbf7251654b1d728",
-          "meta_sha256": "a75947a5151896d725a445433b9777036447a0b97a669d7d33fd31ff57e2e70e"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10601.prefab": {
-          "previous_sha256": "543f046557f7ca14f0efcd042c452257142fe1f73788002d36f4f3bead74f383",
-          "sha256": "7f0aeb9982a87829b9fbb4d6b4c58154b7912c40f3f9387bbbb5a14cce817256",
-          "meta_sha256": "02a3a41315f80fe035e50fa5e4c9fd90a07554f9d26e2b3a579ad5080dd784fd"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10602.prefab": {
-          "previous_sha256": "1c74e3d40d66265892ebd8d8cc35e396ece5ae9b1e126839d599ece25b222aa8",
-          "sha256": "ce43cbda1d74e266e9f952e117c51f8c4d77301a2e6d94d406cd253f4f05ea8a",
-          "meta_sha256": "6fc414639df43ad25b9b37ad4ccf641966c9b9cd50bebfad6174f4fc2c28c90b"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10603.prefab": {
-          "previous_sha256": "1bcc7b4842714cacf0ece691bf4c63f16461c1c691176c85825c07dd9ab18e2e",
-          "sha256": "dadf840b552e0e3d7e46c00add1b94fbf638ba5d3db49db7e4a122c34b969a1a",
-          "meta_sha256": "b19e7c56507bd8127de3abd984b98c15a8a57ce5f9fab60c2f36ff507e0a33e2"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10604.prefab": {
-          "previous_sha256": "1479ac4bc28c7e85739199f08a6a197eb8c9466f5c45b1837a4ae38f74357dcc",
-          "sha256": "d7f40c5528b848f2fe539557414bf9a514b1d7a196e2fce070fba8651b820c91",
-          "meta_sha256": "53ac1abf1832c1f781f688cfde75f48e4b2a8082121881f04822888caf2e617a"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10605.prefab": {
-          "previous_sha256": "6c489a6e880551390babdee54bc10c6bcb0f0eb7284087dc071b7f38c48f1032",
-          "sha256": "b8cd43a67bd0d8dcb14a72636c8a8099f9dfb7962513118f1dc36d7f7307e90f",
-          "meta_sha256": "83c16590d0f47b03f8b55ae80db198ef034c6eddc3a8f29a40e509632b5e4e42"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10606.prefab": {
-          "previous_sha256": "453ee8358dcb8e4a85cdb71687fbc77165d0cdd280c048be852000023733dd52",
-          "sha256": "13279ba2764460e0bc25527a324ebcc9ce1e7ebc3a2617c21044664c431b9bf6",
-          "meta_sha256": "fb6f11afc77e594e3991e88cbc140d66991e3b1e93abd9e20f45cfcbca3eb280"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10607.prefab": {
-          "previous_sha256": "2a0f12debb067174ea960435a5037107b65476d43b971c087410c65314ad8ddb",
-          "sha256": "c6f669be129fd0eb9bd4a7d90f3381416f12ccd59f7c6338f2cb708c38dfb078",
-          "meta_sha256": "8775b4a7c38dd667ae4f5b4ec1c4a19402af030e1dac3924e3e7c3051fe77f64"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10608.prefab": {
-          "previous_sha256": "eccebd1ed040445ac98827f5b264c2cb398ac87a68375104e7439bd65625bba0",
-          "sha256": "4350fdb90727130a2511d5f6c782da142e828470d74c3eb2a48a37cbfdc81ba5",
-          "meta_sha256": "c0ffcd7aa3b4f9eec0886d5f3712d179b68915351cd5da2117a0815363a8e307"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10701.prefab": {
-          "previous_sha256": "690aafca346e41952a4a949ecf1d5c900dfa11d86a83124042c59c23e471b483",
-          "sha256": "89b98141a0a92f190324c6d2be316d580bd772491fdec76112f2422083cb5cea",
-          "meta_sha256": "03cc452fad6044c26ebbafbc8f458deba33207dcd65952c323f7b24cb8452ec1"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10702.prefab": {
-          "previous_sha256": "896d730777f1de59ba45b60ff375168e6b0e7c5322026c32bb90cdd86a3ddd98",
-          "sha256": "ca9f959e0a74adb0ac08b6fab3b2e3e184f5e799ed1fad819a280d8041de7fd4",
-          "meta_sha256": "e51f0899df093799b5ce0ffd9548abf2eca28a924cdbc3139b37f6041c0020d2"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10703.prefab": {
-          "previous_sha256": "7e878fe841037abedc4fcc6ee55765f07167929de7285b389e5e53eb8e0dbaf0",
-          "sha256": "0485cf0d12c5b36c8c53ad6b21633622d1218e7cc42674059a9031775481e031",
-          "meta_sha256": "25156a4f29833ed0ae449a24b57b8628bca6a299b9faa1774952497a1e1e1322"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10704.prefab": {
-          "previous_sha256": "6e2898a0ab5aeba6bd00f894be16b05373a047e4cda5625240a56a3d32670ee3",
-          "sha256": "9c76b33e185be090bd899b2d188b31f68f39d95961c7e7b8367a1aacbc4fa550",
-          "meta_sha256": "2facaee8489e575fa6c564358aa6483db085d51897a8494472996fb58366d388"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10705.prefab": {
-          "previous_sha256": "25383fd9109e84bc9016ed84c587b749202a76dd92a2f881463bae79a491a37a",
-          "sha256": "a6c57ffa92a355678ebcfaffd1992f962f74f7c6f65e352e99248b5777215439",
-          "meta_sha256": "6ba82e25b634a0d5f85d98c593575e0df070b4b3bea5baca12bc0cfb6680e6de"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10706.prefab": {
-          "previous_sha256": "5f8832dc443d1ad798e5bcddca3173b3cb22791e82c917502ca01077c3e4809a",
-          "sha256": "af7d37f104b04f1ab8fb721b81ee3b3667f79dc70dee0c1610f0fec7e4fe0c1a",
-          "meta_sha256": "407a02518ca7aa52c785a713274463617d0d29ae04c5fca4d0d33d492af570dd"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10707.prefab": {
-          "previous_sha256": "7be5714493628b700215f9bad437ba67ed6985db385eb2eb817dcf737c959479",
-          "sha256": "f735853404861b36c7314a34d86ad5b015a3971ae8bdc038bf9801e9d4b20523",
-          "meta_sha256": "47f527fd9fbd9592d538fa3b925ffd4ba49d03f625a6f47cdeb7fa013b95ace4"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10708.prefab": {
-          "previous_sha256": "87ba7c0aceadd851c93f68ba13542af153999f0e82a52b50d5c0bc2b613c53c8",
-          "sha256": "cd2dfd531d601845a03a0cce30886e4c25cf4146e6828c1453093c73f111fd7f",
-          "meta_sha256": "3a159d4efd448cab7b4c5989d1808bc7a34613688cb00dbc3522fa4ab1bf6825"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10709.prefab": {
-          "previous_sha256": "4a2ba7d3ebf9bc35cbe0a35c58b7edad54e6643764151086567fd7d9ce36334a",
-          "sha256": "5d78845f3dd39cc7975a2e47d0b485f35d2719cb7a7d7a3326031d5e7525c207",
-          "meta_sha256": "3b17f71a5a2745b8f0fca9c5745ea7bd4f4f00f04c3151b231b79a7f1aa963ef"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10801.prefab": {
-          "previous_sha256": "1a11c32d424048ea454b74070e6086185d924a7431d11ba71777d6b3f26509fe",
-          "sha256": "8049d008299e8ea1988ba74410c936f2ba7eb75c51110502617995c285d6312d",
-          "meta_sha256": "8f408827198e1ea76a270fb1709537c3ae1feca341708549f19106f79699a9cc"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10802.prefab": {
-          "previous_sha256": "9355a43f1c414675a69ea6d9adb03bd3ea6ab3ac8cca2a447f98202b2030a9c3",
-          "sha256": "c16831b7322e73687a8e97b081f2a569cc6bcadede62e252611f75456bad6327",
-          "meta_sha256": "c39f1caf40bdc033705f332288474d443d8832b9c17b37d5e7315f7a797e96e9"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10803.prefab": {
-          "previous_sha256": "3de83c80edcf2516e5a922c2309644bbedc44f36ad168d80f1812cc7ff30783e",
-          "sha256": "c730f23b1c465b6de5611976004409967236c73c670cfd0ed344ca56dafad425",
-          "meta_sha256": "3cb730377daf5298f8e1c0d4873214739812f6fbe0e9b05b50745edf552ef33e"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10804.prefab": {
-          "previous_sha256": "d93f23516274676797d603adb44c9de276ed26a687f6ece78d121c1057e87026",
-          "sha256": "da9d51e97e492949ab5b13026f18611892e6b394257a5d407c2bfbbc8c3c4ff3",
-          "meta_sha256": "3131fdc3de5059cea97c57585d774b6d1616dafbb472b86ec02fc4ea503c5cd1"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10805.prefab": {
-          "previous_sha256": "119ba2d5adac6224e6da7310315908eeb0b854adbd47ecbd0305966a474dda33",
-          "sha256": "3a62352a09321ef7be5b844f702f449922cfeb12dcacd291367ca681bdc1bb13",
-          "meta_sha256": "56d9da2e814cc6a32f120f40fc56491b59fbf1f6f4d66a8733deccc461dac80c"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_10806.prefab": {
-          "previous_sha256": "2c783b30bc77b5f3d0201f9918b280cf850d1960287db80b8a4657f3c65d4ddd",
-          "sha256": "717aa3c3fe794203c11a61cccf9f5a755b65b3d64b315f7673c6ecf24ea3c059",
-          "meta_sha256": "bc3141af71e90d424c8f2024ae4428507412ba7f26ffcfe5704f0b3e4a5d383f"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8470.prefab": {
-          "previous_sha256": "581e235378f0b70384fe470beed156e016c45ac6b334877cbec763e7f0a52f5c",
-          "sha256": "497e26550325f635a37080ad90ac10b686de1f13af7dfdb68fe00195f8bdecc5",
-          "meta_sha256": "717de21b91f0dcbd2825b4f01a78017086bdfcf92c7ad022d472893e6eae3c26"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8471.prefab": {
-          "previous_sha256": "acd8ba76cc6eff4951b4e6bc3f613316e8dcc377b578d6498256d038acbe24f1",
-          "sha256": "becd9dafaee1099eeac50ca740d6678db085e7351c002e1fdf77dd3691b73409",
-          "meta_sha256": "0797bb9a44a82147a862f729e346daf941e3ec0df3e1cdf19b1beff9b5a911b1"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8472.prefab": {
-          "previous_sha256": "45fafccbf382c0923c1f32189e0f0b20a8ced2fe71c0a68c8f5346f68c55136e",
-          "sha256": "b5edc71cddb74879699ad001b5780508ffff88fa3d2727b8f343a7d2839f003f",
-          "meta_sha256": "066286cd1209ab87817a6e4cac14d96c2588eeb5b8ab3e09872f10124534d302"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_8473.prefab": {
-          "previous_sha256": "77eecc3a8ac7f1fb664648ac701a374eba2a5139bfc401355fa374999bf7b9f3",
-          "sha256": "505246a8d94c00311e6f65008454d537cfc6dce2af3531a879a574336a609cb3",
-          "meta_sha256": "a7ab420fe310afae98cb27584a31e2ab18ab8a1ab5b057af313972a24119bd94"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11005.prefab": {
-          "previous_sha256": "fea2ff40ce8fea48e0b8aa7ce7f82b1f03b403b4e6314a6f38b81b0fabb68ef6",
-          "sha256": "b22a20e9fe11012c10b0adb97155bc7ae710a428ed84673df2031912715add86",
-          "meta_sha256": "ba47e41dc59e87991d3a12af759e5d240d6938793fdd57543879cac48b1628ac"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11006.prefab": {
-          "previous_sha256": "feaeae537d246823b654e251d91c87de5ac03400547daacf789d123ddedf4049",
-          "sha256": "7c839d033aaa269c47108df775f281ac51aedb7919c70903ebd3e0e9e96362e9",
-          "meta_sha256": "9245056b3301cf1522014e2005e9490c8d70185ee36a7dba132930a8d835cff9"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11007.prefab": {
-          "previous_sha256": "b97f27ea913430e3359362b8fc95bd1486a570d2d7f3ce46b30ead410be3f64d",
-          "sha256": "df1f1c79cf089a888cb72258452d2745dd02a04d6657dfa38531b2829e4b73d5",
-          "meta_sha256": "826210727e605576d3cf9f59eb30400f7d3675f16511ac2c17b940528fd8b1a4"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11008.prefab": {
-          "previous_sha256": "c234961b49f65758c5d38884670e7eeb1f83b776a57f7b27c5e8e5095f0134ab",
-          "sha256": "b3e7897c6e05c1c52a3f2d65cd2a4f141843b5d467cfa32783505e42e13b6476",
-          "meta_sha256": "c1d66c47ccf5d632155812d618ab097096fe6879a1111130659717fa1c6507bd"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11009.prefab": {
-          "previous_sha256": "4654da7db702496a8a82794e2a42fcb2bdbc705e964942fee6192ae147079fb7",
-          "sha256": "1cf83d58ebd0820d7e79c37619415f60caac3d09610e290f85f0d720cc4db5d9",
-          "meta_sha256": "a55af1ab3460facfc6ecc8889da20ed92e2d492bed91ca110d77e48f6a3e58e8"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11010.prefab": {
-          "previous_sha256": "a44457951370c6c28e8b8f52cc511d1e138f9d4cdb54864e22fe4b12d2bd0b42",
-          "sha256": "ffde1135185162eff385c1810bab8494a3accf1990569f05f387d962e0784356",
-          "meta_sha256": "b11b740b7289eb72b4c7be44f80b9d53d1a93b3e53905d04e5a9776ef3291ec7"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11011.prefab": {
-          "previous_sha256": "faa4843459b75c25a8f31491430042c251ffce6aa16c7d81c5ec4e4ea4e28ad8",
-          "sha256": "1f26708bf26ac90d2b3eb06f442c5c4306ce17d746e4785294a5bae9ee7b3bb9",
-          "meta_sha256": "24a4fe32064bedd55aa9d6533f8fce56e8cd21fdd43e450affd13799673e935c"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11012.prefab": {
-          "previous_sha256": "06326b376b6940e47e7eed118836de19e8400de6ca1b070465fd6b78143bf5d0",
-          "sha256": "7791b20c0aed1828cd20de40909ec5e24f3b6ec5eaf4ed907293af1271a4b99e",
-          "meta_sha256": "4915fd78ca250f4f8e44d49fedea67189b9bf9a37e70fc172ab1838681054d55"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11013.prefab": {
-          "previous_sha256": "e540af56340b3a69afa50509b38dd44ce8a7cfd9f74149bbd0ebce0c5d0a0949",
-          "sha256": "e3f682b81a0ba0c29b3ce384f77c5d38ca81dcd01893384a78a4be2668a84540",
-          "meta_sha256": "1841675424d9410f37fce3cc05e7ad3d71ff1c777b150eae86b3d82c83b0c7f5"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11014.prefab": {
-          "previous_sha256": "726fa4192a505f6967149d21c48312735fbffcc44145dfe849f3da1bb83d0485",
-          "sha256": "dae588c515b45319a18fbcaa81787e77cd3b5058f669d198f7195f2fadc1bf40",
-          "meta_sha256": "1669898760b493ea730a5dee1ec38a9cfbadff6526550fd166a68b9347d0460d"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11024.prefab": {
-          "previous_sha256": "ef4eab5d041540e684f473cb8527ae611d65f3407b8da5d508ef7cc094baa38e",
-          "sha256": "dcadd15522ee763f7217a7e781124e2e3e0e222ca341f9c21f05c12f66e4a21d",
-          "meta_sha256": "cb97689ba7b295946c101306b0a61134739b7a0a2cf885dd3909b0a9dfcf9a9e"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11025.prefab": {
-          "previous_sha256": "e69689056f0ddd0bd94b23eb3563fe7939e7c9a2570440f9b7a6519d4b966fa5",
-          "sha256": "0046aeb3fd277ce70ebfdaeb62d77f8216d57de75936951e53c9ad5d84585068",
-          "meta_sha256": "a15dd6c1bc4bdb05d018471a9fe839726dfa9c4a9f6756e474403ef5bd6029b9"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11026.prefab": {
-          "previous_sha256": "aec66fe4ac47c605f509d4e0670cfcb1077d03012a10a8b9b18282eb967cc17e",
-          "sha256": "93dbed4cc4f6cdf4a8f0d73118655576a38009c3973761026f2070de409d0451",
-          "meta_sha256": "ea1be77012ef079bf8d2c3f0896af507aee19daef626bdb0f0a13fa1a382a645"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11027.prefab": {
-          "previous_sha256": "f8854738d34612d34bf7325a7afaa9e763abcfb68b374660f7a8cab0742b8935",
-          "sha256": "0076c033f7da4e3ab3154236190bc7e56104ad21a6bae57c45ca135555f6f076",
-          "meta_sha256": "b3418c30ec8829248dc27fd1f31a67c68cb189203a6a3db8f76dc5f7fc6ff877"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11033.prefab": {
-          "previous_sha256": "3074aa68a2e26ad59b34c947815d1eeedf89179366a23b03fb57a2fdc692004f",
-          "sha256": "4f4ddd9ddf8db22c84d4304a9cedb308b67917a873d024f5a2d681f6c174bcfe",
-          "meta_sha256": "0b578e285852cbc63688163021dbf2a99328fb0e8a12a26757e872ddaa4b8267"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11038.prefab": {
-          "previous_sha256": "5ea371038a9e7ce2d24c1dcb49a37dc4422aa8b7083d15cd3d68d5dd44eda8be",
-          "sha256": "38b75ef5ebfff8e57fcd71f713cd2f30d0652e473d662d20ae3b9f2bcf49b300",
-          "meta_sha256": "853e1739adc2bbec1f654b9adf57377465e67d5f697a7c58947be27cbbd21fe9"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11039.prefab": {
-          "previous_sha256": "356d6d61de4d8b1a0b5d27495223c95d58ef4f4a0f8c26129a6c12d67c6ba069",
-          "sha256": "ab29de401d9524f4e2c98c6e98245e6ffe93388cf604c58e679877a89c7f7159",
-          "meta_sha256": "e05c8be18e93c1045b44c4f4ce97a01bc407ff22a355c38af5492885c7e1b8d0"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11040.prefab": {
-          "previous_sha256": "d80243428ab431a717fdf68b8b5281c75866d026ecb86bbc659657620a906641",
-          "sha256": "dbb94ad8a69ea68a5a65705efdeec5997d0eebd0d799de040ca3469aa703fe86",
-          "meta_sha256": "ac24069826f06a6e4654f2699e491356a10c8823fa1c28d28fc61e9ee2590835"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11041.prefab": {
-          "previous_sha256": "c9a50c729631565a71ad74d7bc8f396d02fe24f6fe736c4f304ce66b65171d3a",
-          "sha256": "d9283c3107521ab65b643dd508b2a4d65c4fab9f6a0ad2ca935a300beb512d40",
-          "meta_sha256": "b750c0b7cdac97e1b4c23447a24b085646b0c2a4342a7ae84f4d0057436a9276"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcModel_UI_11042.prefab": {
-          "previous_sha256": "4514256f6008d60850980557d0f18cd832bc2ed165434ee2a3b581828fa5a676",
-          "sha256": "f6583ad3d0fdc2f1245d53994176fcb7a7c2adadf8baaccdba5c38cd467e7dfb",
-          "meta_sha256": "9a2435b8716646b24bb68509fabb49126e1283ee037830111f1661afb0acb80d"
-        },
-        "unity/Assets/Official/Partners/Resources/PartnerDetailActors/NpcDetailLiveItem_10113.prefab": {
-          "previous_sha256": "25570817df075ad7b1a1730c18e9009d74b381b0aa855eb5b8fe355cb4939ab7",
-          "sha256": "6e93676f8e2871077862f2cd442d61bb0e8e1e17b28ef0ef5b2d9d241f2b9f3f",
-          "meta_sha256": "bd25312b94f6ee5f3abf1cad1ce2c4d4c9b809a8e467396b1c2d56da198795f5"
-        }
-      },
       "overlays": {
         "unity/Assets/Editor/CurrentPartnerDetailPrefabFormatValidation.cs": "433a6c5a64fe7d67bc2df23a774b4486cebbc8ca639f121c73e98ac7e9b70ba6",
         "unity/Assets/Editor/CurrentPartnerDetailPrefabFormatEvidence.cs": "d1d094dfc1479b1b8645563a35b4cf56757c303c9b31a4afbd5af76a65bb6ef8"
       },
-      "previous_overlay_sha256": "ab3dc232e3833155f4d98980df91ba5d3a05ac2dec061dbcb7b9db197e3e53e7",
       "input_sha256": "f4ece80fc06a0978541e6d035c680c699fc151f795e29ad5ac3b02c31b952f65",
       "fixture_inputs": {
         "scripts/fixtures/partner_all_detail_actor_render_validation.cs": "c3361377080a853facd9b254938cbf8a1fa3743115df870c3fd271ee5977e462",
         "scripts/fixtures/current_partner_detail_prefab_format_evidence.cs": "d1d094dfc1479b1b8645563a35b4cf56757c303c9b31a4afbd5af76a65bb6ef8",
         "scripts/prepare_current_partner_detail_prefab_validation.py": "3480856eae020283057e515ae91c246128916f231d230207e046000ec76e863f"
       },
-      "adaptations": "Remove foreground GameView sizing and physical-screen assertion; retain fixed camera render target, original mesh/animation/loader/release/live-click assertions; add exact staged prefab and removed component coverage; frame live screenshots using only a temporary synthetic parent offset and restore the original host position before actual pointer hit-testing; no original prefab transform edits; write captures to separate owned directory.",
-      "previous_attempt": {
-        "path": "output/validation/current-partner-packet-format-54a6a9c2c0a9467691c09ccc3c430d2e/partner-prefab-check-f3a46cfd4b544b67afdab896f0e7bb9b",
-        "exit_code": 1
-      }
+      "adaptations": "Remove foreground GameView sizing and physical-screen assertion; retain fixed camera render target, original mesh/animation/loader/release/live-click assertions; add exact staged prefab and removed component coverage; frame live screenshots using only a temporary synthetic parent offset and restore the original host position before actual pointer hit-testing; no original prefab transform edits; write captures to separate owned directory."
     },
     "result": {
       "completed": true,

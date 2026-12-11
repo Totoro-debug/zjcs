@@ -3,10 +3,6 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium SDF.asset.meta": "227acd1fbbffbd0ac4eadb3390dfdd0d552670e247455e39c91e440c049d7b00",
-    "assets/reference/current-material-dependency-aliases-source-manifest.json": "d28a35c3890e001faff40ac97114930db7b4ac6e201ec14f2a163f5c851f1cfa",
-    "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium Atlas Material.mat": "30f8ef2d77a101aae7b5e95ff4fbee425b38f0207574bff19b4040f12b2a8f96",
-    "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium Atlas Material.mat.meta": "b5c178bcb2352fe19f64e16c40e16a8d8b4794b45a678e1e48de88e2d50633d5",
     "unity/Assets/Official/Home/StorageBox/Native/Converted/3d622c0e10f20cde.asset": "5999ad9a3cbc44aeadeaa0a7648fa34e3d38456a6554a19658b9d37acd7f33b0",
     "unity/Assets/Official/Home/StorageBox/Native/Converted/3d622c0e10f20cde.asset.meta": "241251c31b73d056b202c06fe36e18716d4890baa23b049e0f49db02ecd9e5f4",
     "unity/Library/PackageCache/com.unity.textmeshpro@3.0.6/Scripts/Runtime/TMP_FontAsset.cs": "4944761e316e6c3e6053507283f4c1b310dd47312830346ef7efc4715ac403af",
@@ -31,8 +27,6 @@
   },
   "outputs": [
     {
-      "path": "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium SDF.asset",
-      "previous_sha256": "5684d5e3490c1bebfa05c951dc0bb746babc2d56cb91c775232d82889d23ecdc",
       "sha256": "1c31d15bb5e86b25cb85db8c66ec6ea11b9cd9cf6fdf327980f72192133daec1",
       "meta_sha256": "227acd1fbbffbd0ac4eadb3390dfdd0d552670e247455e39c91e440c049d7b00",
       "guid": "22ddbb0779e99b5498ec4cc1f3a005e9",
@@ -47,17 +41,11 @@
         "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
       },
       "object_sha256": "330c55d759bc348731e22e0653a7c7f47e6db1ad6f173408febfd489a0610e04",
-      "material_path": "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium Atlas Material.mat",
       "atlas_path": "unity/Assets/Official/Home/StorageBox/Native/Converted/3d622c0e10f20cde.asset",
       "native_glyphs": 0,
       "native_characters": 0,
       "font_field_format_changed": false,
       "validation_required": true,
-      "previous_atlas_pointer": {
-        "fileID": 2800000,
-        "guid": "a6e5e9679b5562d4a9252faab173376b",
-        "type": 3
-      },
       "atlas_pointer": {
         "fileID": 2800000,
         "guid": "10349e440352cc1a7ae490a5b5b41e5f",
@@ -67,10 +55,6 @@
         "fileID": 11500000,
         "guid": "71c1514a6bd24e1e882cebbe1904ce04",
         "type": 3
-      },
-      "historical": {
-        "git_commit": "6cbefb303175bbc87a602e8fda428b9f0a242588",
-        "sha256": "5684d5e3490c1bebfa05c951dc0bb746babc2d56cb91c775232d82889d23ecdc"
       }
     }
   ],
@@ -1680,7 +1664,6 @@
       "bundle_size": 409847,
       "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
     },
-    "receipt": "assets/reference/current-existing-material-payloads-source-manifest.json",
     "record_pointer": "/outputs/2/references/1",
     "retained_texture": false,
     "class_id": 28,
@@ -1689,14 +1672,10 @@
     "object_sha256": "6295b4a24c869d3c849a91bfc8e5653b2df4630d7b21f23faeeeda39b555c20c",
     "reused": true
   },
-  "retained_previous_outputs": {},
   "operation": "Replace the installed legacy font with all current native initial fields. Preserve its GUID, object ID and current native-owned Material; use the exact existing native atlas already referenced by that Material. Remap the legacy font DLL script to the installed TMP_FontAsset. Validate the PNG-to-native atlas change before installation; convert no additional fonts or textures.",
   "validation": {
     "status": "passed",
     "inputs": {
-      "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium SDF.asset.meta": "227acd1fbbffbd0ac4eadb3390dfdd0d552670e247455e39c91e440c049d7b00",
-      "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium Atlas Material.mat": "30f8ef2d77a101aae7b5e95ff4fbee425b38f0207574bff19b4040f12b2a8f96",
-      "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium Atlas Material.mat.meta": "b5c178bcb2352fe19f64e16c40e16a8d8b4794b45a678e1e48de88e2d50633d5",
       "unity/Assets/Official/Home/StorageBox/Native/Converted/3d622c0e10f20cde.asset": "5999ad9a3cbc44aeadeaa0a7648fa34e3d38456a6554a19658b9d37acd7f33b0",
       "unity/Assets/Official/Home/StorageBox/Native/Converted/3d622c0e10f20cde.asset.meta": "241251c31b73d056b202c06fe36e18716d4890baa23b049e0f49db02ecd9e5f4",
       "unity/Assets/Official/Combat/ArenaResult/Converted/f2e1ff40e17239bc.shader": "6175d73864092e26c113b2a49d5379d8b72dd5f0e5e413765530ff0b1f1268dd",
@@ -1715,10 +1694,6 @@
       "unity/Assets/Game/Resources/Dungeons/UI/Current/DailyDungeonPersonalBestGrade.prefab": "a82b92d62938bdc4a8c0c3ebee652b0c17f78604a41dd7fa483c348562b495bf",
       "scripts/fixtures/current_dungeon_font_validation.cs": "fe8ad0e6b4fad0f9e57cf8caef15e6afb1c0dbe448ff4ecae1d4b81edd24256e",
       "scripts/prepare_current_dungeon_font_validation.py": "8b78a34818b0a0879daeb66c5a345bcda11ab68181b5c8253550bc4bf81f6404",
-      "output/validation/current-award-format-a22602f90d204dfa9dec81588c793855/award-unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium SDF.asset": "1c31d15bb5e86b25cb85db8c66ec6ea11b9cd9cf6fdf327980f72192133daec1",
-      "output/validation/current-award-format-a22602f90d204dfa9dec81588c793855/award-unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium SDF.asset.meta": "227acd1fbbffbd0ac4eadb3390dfdd0d552670e247455e39c91e440c049d7b00",
-      "output/validation/current-award-format-a22602f90d204dfa9dec81588c793855/award-unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium Atlas Material.mat": "30f8ef2d77a101aae7b5e95ff4fbee425b38f0207574bff19b4040f12b2a8f96",
-      "output/validation/current-award-format-a22602f90d204dfa9dec81588c793855/award-unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium Atlas Material.mat.meta": "b5c178bcb2352fe19f64e16c40e16a8d8b4794b45a678e1e48de88e2d50633d5",
       "output/validation/current-award-format-a22602f90d204dfa9dec81588c793855/award-unity/Assets/Official/Home/StorageBox/Native/Converted/3d622c0e10f20cde.asset": "5999ad9a3cbc44aeadeaa0a7648fa34e3d38456a6554a19658b9d37acd7f33b0",
       "output/validation/current-award-format-a22602f90d204dfa9dec81588c793855/award-unity/Assets/Official/Home/StorageBox/Native/Converted/3d622c0e10f20cde.asset.meta": "241251c31b73d056b202c06fe36e18716d4890baa23b049e0f49db02ecd9e5f4",
       "output/validation/current-award-format-a22602f90d204dfa9dec81588c793855/award-unity/Assets/Official/Combat/ArenaResult/Converted/f2e1ff40e17239bc.shader": "6175d73864092e26c113b2a49d5379d8b72dd5f0e5e413765530ff0b1f1268dd",
@@ -1752,10 +1727,5 @@
     },
     "checks": "Actual typed TMP_FontAsset import, current empty dynamic initial cache and 0x0 Alpha8 atlas, exact shared current Material/atlas instance; two original affected prefab TMP components, actual dungeon binary-language lookup, production WorldMultiLanguageText font replacement and repeat refresh, visible non-substituted glyph geometry and actual camera render; source font ownership/cache remain unchanged."
   },
-  "retired_previous_outputs": {
-    "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium Atlas.png": "ddf5bd7d02e726a06b3bef5420c87d57c4da164e0da4f5767f810def704c63b0",
-    "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium Atlas.png.meta": "3250b4ab6a89296b429f7855b462ae3d4c15591e7a9955404bcf875cedcdbc0e"
-  },
-  "previous_output_references": {},
   "retirement_scope": "Verified old-only payloads and metadata; retained external reference roots and their full candidate dependency closure."
 }

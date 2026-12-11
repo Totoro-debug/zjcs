@@ -2,10 +2,6 @@
   "operation": "Restore pinned public DryIoc for original client injection, LiteDB for PlayerDataWrap/IMongoObj identities, R3 for original player state observers and the unchanged APK cloneable assembly for original monster formations. Preserve original application IL; use publisher packages and licenses.",
   "inputs": [
     {
-      "path": "unity/Assets/Official/World/Map/14/SharedRuntime/Framework.Core.bytes",
-      "sha256": "173f184c175401b2451c8f53fd4cece168c0499403489d8c3c4cdcaa834f9794"
-    },
-    {
       "path": "unity/Assets/Official/World/Map/14/SharedRuntime/Framework.FirstPass.Runtime.bytes",
       "sha256": "fe49d4ce3611fbd7f9a2fe73fdd0986253b9f44517eb1044e717d901dd2caabe"
     },
@@ -18,64 +14,38 @@
       "sha256": "b7a06533689af01f4e40071e7b3d3ac34be7da289fc6289e0e853d4c88832777"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/code-manifest.json",
       "sha256": "87e1cd87783893fc64d4b507cc286a41504b442a28ba5cdc79ed52eed9b502e4"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/managed/decoded/GFrameCore.Extensions.Cloneable.dll",
       "sha256": "ca192aac91b530e725ecc56d15399cfc0acdbb5a90c86ac8ad23557956704c12"
     }
   ],
-  "original_cloneable": {
-    "manifest": "884_156692",
-    "extraction": {
-      "bundle": "hybridclr_assets_hybridclrdata_dlls_gframecore_extensions_cloneable_dll.bundle",
-      "bundle_hash": "9e2e18bb7ac91e8b5da38de2f7243855",
-      "path_id": "7358072109420933046",
-      "source": {
-        "origin": "apk_zip",
-        "apk_entry": "assets/yoo/HybridCLR/9e2e18bb7ac91e8b5da38de2f7243855.bundle",
-        "manifest": "884_156692"
-      },
-      "text_asset_sha256": "ac4b322bbbaf4d41048ea138e98970a89a1c915a87cb6f288992882841eb8591",
-      "decoded_sha256": "ca192aac91b530e725ecc56d15399cfc0acdbb5a90c86ac8ad23557956704c12"
-    }
-  },
   "code_inputs": [
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/client-source/UtilsHandlerBinder.cs",
       "sha256": "fbaed264cec52eba448b0b22ac1446d0a36c60fc9834b125bebe742d525ac586"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/MeManager.cs",
       "sha256": "6fb729ace8c5a79c59d58ec4333a6aa8aa3706ca5fe27be857aca4e8627504c9"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/Player.cs",
       "sha256": "e0b324d6cf965e194cc517c176e8fae80f16dda7019e42d705ed6ae7d44da611"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/PlayerDataWrap.cs",
       "sha256": "2a38af89dfe4de827f6fdf9c24627bed8cf91bc61c0f400f5558bd4a9f96339b"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/PlayerPlayStateHandler.cs",
       "sha256": "e38401d41f5545f107879e2d070679876acbefeabd66b1d0c93343a7adb49251"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/PlayerPlayFightStateObserver.cs",
       "sha256": "ad292f91669449426ee1724040fb7ffcc90c4e7b25b45fed7f89dd47ff3ae882"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/BattleFormula.cs",
       "sha256": "c3cc659319bed428ebac076b027832d9010a7589d824756fa4d10e0e7e713273"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/Formula.cs",
       "sha256": "ab9fbc796367c78a25d18941bb58fab29e654ccc08228cc248b3422f21436b76"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/TimeManager.cs",
       "sha256": "d3da79879de9847353415d3ff1c8c304af144d2829d5636951d905249b25fa85"
     }
   ],
@@ -246,22 +216,6 @@
   ],
   "outputs": [
     {
-      "path": "unity/Assets/Official/World/Map/14/SharedRuntime/DryIoc.bytes",
-      "sha256": "4f6f68263291b5f37fa9563329419e9811ca85bb54958b1cc4ad349cd17041db"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/14/SharedRuntime/DryIoc.bytes.meta",
-      "sha256": "51504c47536d2de769c4f56a5405f576ee9055e25d0e1aa86af3baea5bbecb43"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/14/SharedRuntime/DryIoc-license.txt",
-      "sha256": "65441d6109f52747d57bd022ee5f0de8f0362f4506f1a5b94c17cc3f578bac49"
-    },
-    {
-      "path": "unity/Assets/Official/World/Map/14/SharedRuntime/DryIoc-license.txt.meta",
-      "sha256": "33db0c665f09e0cb6fbaa843e323f279d8cd17e1834352cf6431134b600f85e2"
-    },
-    {
       "path": "unity/Assets/Official/World/Map/14/SharedRuntime/LiteDB.bytes",
       "sha256": "cb20227a771e862fe98301d1407a2eaab26b032e54c1c429c1a8fbed6d1d4c7e"
     },
@@ -302,10 +256,6 @@
       "sha256": "d5c400f5d608f8e9dcea7f553907efeae4dbe1ba24e7f0b982cc89104ee5b35a"
     }
   ],
-  "binding": {
-    "path": "unity/Assets/Game/Resources/Map14/Native/shared-assembly-catalog.asset",
-    "sha256": "00cd208496e01a375db2936a9be7de5418293686eebe5f3e64939fa4323a6862"
-  },
   "tools": [
     {
       "path": "scripts/prepare_mainline_shared_client_dependencies.py",

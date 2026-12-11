@@ -4,8 +4,6 @@
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
     "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
-    "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json": "0e69b81760268f6d56f749b62d10f78cfad30ad63d7c92ff724fe18a5f6e20be",
-    "assets/reference/official-map/current-minimap-tiles-source-manifest.json": "84c7a1da207eedda452191f1ccd4e0f6a12a88283b3447ecefe9a992c10eca22",
     ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
     ".tools/source-packages/current/native-conversion/inputs/Managed/Ak.Wwise.Api.WAAPI.dll": "dfd070e5dc170ffe996e9b6f3152a5e8f32c91a3140507fef64ef33317c54325",
     ".tools/source-packages/current/native-conversion/inputs/Managed/AK.Wwise.Unity.API.dll": "344029c4da41e1f7194ca68d5df698aaa17f870bf856be860e7de5a3059b8d0b",
@@ -639,14 +637,6 @@
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/ScriptableConfig/Modules/MapCommon/MiniMapSettings.asset",
       "sha256": "86614a89381f790ea53e87ba199cbd9d25027fb36aaa1763efc3be7a4a09fa2e",
       "meta_sha256": "994ec26339ad40e3d17842fe0f4737549efc12345f26ab3184b75bf816865304",
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/ScriptableConfig/Modules/MapCommon/MiniMapSettings.asset",
-          "sha256": "86614a89381f790ea53e87ba199cbd9d25027fb36aaa1763efc3be7a4a09fa2e",
-          "meta_sha256": "994ec26339ad40e3d17842fe0f4737549efc12345f26ab3184b75bf816865304"
-        }
-      },
       "source": {
         "bundle": "defaultpackage_assets_scriptableconfig_modules_mapcommon.bundle",
         "bundle_hash": "0f2b70a6d62c3727d071108845681b86",
@@ -6852,14 +6842,6 @@
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Prefabs/Map/Common/MiniMap/MinimapDashedLine.prefab",
       "sha256": "aeec9867caa1c11ef706956704ebd268b0b371678339f16ad906abe323b9ae93",
       "meta_sha256": "dc92aae0b98cb4c00e805043049fb732c174e3d698193d22e94e3a5aa982a778",
-      "historical": {
-        "receipt": "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json",
-        "output": {
-          "path": "unity/Assets/Official/World/Map/13/NativeMiniMapSettings/Prefabs/Map/Common/MiniMap/MinimapDashedLine.prefab",
-          "sha256": "aeec9867caa1c11ef706956704ebd268b0b371678339f16ad906abe323b9ae93",
-          "meta_sha256": "dc92aae0b98cb4c00e805043049fb732c174e3d698193d22e94e3a5aa982a778"
-        }
-      },
       "source": {
         "bundle": "defaultpackage_assets_prefabs_map_common_minimap.bundle",
         "bundle_hash": "bb60a35b88da8f691fb1cb43566589ad",
@@ -6894,23 +6876,6 @@
           "type": "MonoBehaviour",
           "sha256": "8ceb9b78fb64ae4c009b97193f567cec20bb41c8c51cdf1494c93040f250c3c4"
         }
-      },
-      "historical_bundle": {
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/bb60a35b88da8f691fb1cb43566589ad.bundle",
-        "manifest": "871_156598",
-        "size": 4847,
-        "sha256": "ce129ae387e067d9100ab851bb6fd03dd7f06e9df42b1ef6b30089f4943fc31e",
-        "source_manifest": "854_156383",
-        "name": "defaultpackage_assets_prefabs_map_common_minimap.bundle",
-        "raw_size": 4847,
-        "raw_md5": "bb60a35b88da8f691fb1cb43566589ad",
-        "raw_sha256": "ce129ae387e067d9100ab851bb6fd03dd7f06e9df42b1ef6b30089f4943fc31e",
-        "decoded_size": 4847,
-        "decoded_sha256": "ce129ae387e067d9100ab851bb6fd03dd7f06e9df42b1ef6b30089f4943fc31e",
-        "decoding": "none",
-        "output": "defaultpackage_assets_prefabs_map_common_minimap.bundle",
-        "converter_input_sha256": "c62af5bd6de46adf59445d2489758165145c35200b0541668cdf430bf6913294"
       },
       "installed_managed_field_layouts_checked": 1,
       "format": "Complete latest-APK bundle equals original MD5, SHA256 and size; current hierarchy and managed layouts parsed; original prefab and metadata retained"

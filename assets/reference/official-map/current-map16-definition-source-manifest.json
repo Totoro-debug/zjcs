@@ -1186,55 +1186,6 @@
     "scripts/install_current_map16_configuration.py": "b45d52eee66d9090decdec5a0798019cf7f0000cce378afadd58c0a144eef06a",
     "scripts/prepare_unity_map16_entity_catalog.py": "a5d5b71f9dd0581c3877c787cae4243f74f902905879231801d23be324845c50"
   },
-  "historical_inputs": {
-    "receipt": "assets/reference/official-map/map16-definition-source-manifest.json",
-    "sha256": "fc1424fa3e8027af66ff0743350709d7cc76936e367bd1f3300364437d9c993b",
-    "outputs": [
-      {
-        "path": "unity/Assets/Official/World/Map/16/Source/navigation.json",
-        "previous_sha256": "79e4c6038c0fd57a55d418cf498462f28cf6965a941eba9843cc10cf60f1dba9",
-        "sha256": "79e4c6038c0fd57a55d418cf498462f28cf6965a941eba9843cc10cf60f1dba9",
-        "equal_values": true,
-        "staged": "navigation.json"
-      },
-      {
-        "path": "unity/Assets/Official/World/Map/16/Source/placement.json",
-        "previous_sha256": "0363896cb87f40394163fffeeed3a5f203be3f2f8bf8c2bd8d1f7127e1ace898",
-        "sha256": "0363896cb87f40394163fffeeed3a5f203be3f2f8bf8c2bd8d1f7127e1ace898",
-        "equal_values": false,
-        "staged": "placement.json"
-      },
-      {
-        "path": "unity/Assets/Official/World/Map/16/Source/entities.json",
-        "previous_sha256": "831f97690e132ed73c7422f80ebc22fc8a39d677720ba4cf6d2c3eb6b32b5797",
-        "sha256": "5a5cea121e5b7641946315f1ff27682e63de5cb27240c869ebce8489c01c23a5",
-        "equal_values": false,
-        "staged": "entities.json"
-      },
-      {
-        "path": "unity/Assets/Official/World/Map/16/Source/templates.json",
-        "previous_sha256": "b6d03cea1f16065086561d332a1170ee173b3e1ac19c5ed1dc13c1a98ae83376",
-        "sha256": "bd38387931b8dd370eabeb60df75024b65fcf04d5d3bb891b1e24b7c92236fa5",
-        "equal_values": false,
-        "staged": "templates.json"
-      },
-      {
-        "path": "unity/Assets/Official/World/Map/16/Source/tables.json",
-        "previous_sha256": "632a63ca1c6bbfbb1ea9638ce7d8c4cac2ead4dde9464ded185bf499b3911b02",
-        "sha256": "f235d7e9b5ee6d5eb71675097b719d1e1ee7a4f833b3a8632182c98ee1222141",
-        "equal_values": false,
-        "staged": "tables.json"
-      }
-    ],
-    "runtime_source_references": [
-      {
-        "path": "assets/reference/official-map/map16-definition-source-manifest.json",
-        "revision": "c0bcf8d89a28e77f8d70f39f0d09a786f1aa20b3",
-        "sha256": "ca490cf4032841a750f2493e51af82585f407b4411175fbd15d9b9034d7e2f02",
-        "current_receipt_sha256": "fc1424fa3e8027af66ff0743350709d7cc76936e367bd1f3300364437d9c993b"
-      }
-    ]
-  },
   "outputs": [
     {
       "path": "unity/Assets/Official/World/Map/16/Source/navigation.json",
@@ -1266,31 +1217,26 @@
     {
       "path": "unity/Assets/Official/World/Map/16/Source/navigation.json",
       "format_changed": false,
-      "previous_schema_sha256": "8a2919945a4dabf8c7be6dc84dd116a6f72f05420941c727720c4cc18e6e27f9",
       "current_schema_sha256": "8a2919945a4dabf8c7be6dc84dd116a6f72f05420941c727720c4cc18e6e27f9"
     },
     {
       "path": "unity/Assets/Official/World/Map/16/Source/placement.json",
       "format_changed": false,
-      "previous_schema_sha256": "79a3f44a0a06c69a085630402def44437307f3e1811811e973c1bad6cfcc0a5d",
       "current_schema_sha256": "79a3f44a0a06c69a085630402def44437307f3e1811811e973c1bad6cfcc0a5d"
     },
     {
       "path": "unity/Assets/Official/World/Map/16/Source/entities.json",
       "format_changed": false,
-      "previous_schema_sha256": "507c22252f9e0308c31e3e9def59ee18e18733d4215a391a1a97e923122203d0",
       "current_schema_sha256": "507c22252f9e0308c31e3e9def59ee18e18733d4215a391a1a97e923122203d0"
     },
     {
       "path": "unity/Assets/Official/World/Map/16/Source/templates.json",
       "format_changed": true,
-      "previous_schema_sha256": "23e04c9f28ef2c15326316e83ad20467372e35316c780017aea5dae9b4a8f688",
       "current_schema_sha256": "20920e1f49de928be25fe415c60d6e7a267860ea6e40f011b73f2c9ee42f9680"
     },
     {
       "path": "unity/Assets/Official/World/Map/16/Source/tables.json",
       "format_changed": false,
-      "previous_schema_sha256": "b6dd5009b0cca7e1244073621d3bb4c6603553323d26980b7afbfc0012f96d15",
       "current_schema_sha256": "b6dd5009b0cca7e1244073621d3bb4c6603553323d26980b7afbfc0012f96d15"
     }
   ],
@@ -1304,6 +1250,5 @@
     "unity/Assets/Official/World/Map/16/source-manifest.json.meta": "75760e2f5a2cf721cdd0da3b32115458635fcd21096a314a9e12a4ec4d8028ec"
   },
   "validation_required": true,
-  "validation_receipt": "assets/reference/official-map/current-map16-configuration-validation-source-manifest.json",
   "operation": "Replace only the installed map16 navigation, placement, entity, template and table projections. Keep identical navigation bytes and all resource metadata. Record the added template fast-forward field as a format change requiring validation. Nullable strings and existing optional list values retain their declared types. No new art, prefab or map selection is converted."
 }

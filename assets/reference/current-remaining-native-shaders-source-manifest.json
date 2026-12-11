@@ -50,30 +50,6 @@
       "sha256": "10f0b09a274ea14ffd090b80d0395c633e32e8be18d8a224eb749009163c8f1b"
     },
     {
-      "path": "assets/reference/battle-rules/summon-models-source-manifest.json",
-      "sha256": "6b343db8762ef12fe665f76b7072018930e53c622bd3e030612809119c3ea39d"
-    },
-    {
-      "path": "assets/reference/profession-ui/weapon-resources-source-manifest.json",
-      "sha256": "691e9cbe972191df4c5fd1237f0cc36c95548cd398b02b29baccadb4e2020ab3"
-    },
-    {
-      "path": "assets/reference/official-map/popup-effects-source-manifest.json",
-      "sha256": "c38847b0e90008d5d625b63892cf9a11a52004da2221250ff6926c04000fdd86"
-    },
-    {
-      "path": "assets/reference/partner-friendship-window-source-manifest.json",
-      "sha256": "2dab78446c18bd3fc0c7ebf446a2c41d83a1bf8bd9e8191b9785ee48b2564662"
-    },
-    {
-      "path": "assets/reference/official-map/map11-light-shaders-source-manifest.json",
-      "sha256": "14267ac182b76b410b5572dd8eb1100256ee20e584a54e0a454661a08ef89082"
-    },
-    {
-      "path": "assets/reference/official-map/map13-light-shader-source-manifest.json",
-      "sha256": "f40e2adb3c5718572b266bd8f03685da1fd1f586c14c13d688f88e696bb1b31c"
-    },
-    {
       "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
       "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
     }
@@ -100,7 +76,6 @@
     {
       "path": "unity/Assets/Game/Runtime/Official/Combat/Shaders/OfficialSummonSkeletonEffect2D.shader",
       "type": "Shader",
-      "previous_sha256": "1d27934a1892cded082edcc6b8aad1095ec27550238ab133d45d757c65c4e916",
       "sha256": "3f66040f333d9685cf514c822e391cc8498e7bfbbb8c0f91548cc13e7e6169d9",
       "meta_sha256": "e8d3518dee767a1a1def0a8d286cdf84ebcbdae65a7d645ce25f93984f4ee1bc",
       "source": {
@@ -118,7 +93,6 @@
       "name": "Universal Render Pipeline/Spine/SkeletonEffect-2D",
       "native_name": "Zjcs/Official/Combat/Summon/SkeletonEffect2D",
       "native_fallback": "Off",
-      "historical_receipt": "assets/reference/battle-rules/summon-models-source-manifest.json",
       "identity_binding": "Explicit native source/output record",
       "converted_path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Assets/Shaders/b29a473e62738eead13653b36769455d26786718ce89594fb7c40dba0d56a85f.shader",
       "converted_sha256": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea",
@@ -130,7 +104,6 @@
     {
       "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/SpineSkeletonGraphicHeightClip.shader",
       "type": "Shader",
-      "previous_sha256": "c3791cbc7ccdddefaa6f0c424e5c5150d0ee681fd0506391af1c22c94842e2bb",
       "sha256": "079872282d592a60d2e9bf17a8cfd32af7763ff7cbda3648f705eac7821af912",
       "meta_sha256": "5745ba477c7e3b03ff5d5196ac3cd4a25f66ce447eb1e4653a3fa06c62dee228",
       "source": {
@@ -148,7 +121,6 @@
       "name": "Spine/SkeletonGraphicHeightClip",
       "native_name": "Zjcs/Official/World/Map13/Profession/SkeletonGraphicHeightClip",
       "native_fallback": "Off",
-      "historical_receipt": "assets/reference/profession-ui/weapon-resources-source-manifest.json",
       "identity_binding": "Explicit native source/output record",
       "converted_path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Assets/Shaders/4e00a32c496e3e94153d6898a46e123f60cdcd4c4a6aac90eafdd3dc50f68d48.shader",
       "converted_sha256": "c76b7919960ced11d1fc85dad263fb450fb142ef1286936e10a3496e63abbd35",
@@ -160,7 +132,6 @@
     {
       "path": "unity/Assets/Game/Runtime/Presentation/World/Shaders/ScreenBlur.shader",
       "type": "Shader",
-      "previous_sha256": "b690f962e335b2676ff82fdfd7d40397d4192a566ab00233fc46b16c8c9e5ab6",
       "sha256": "0fb146f3a90afb66bc949e615388a2f3fbfd1cb442e3d0ce02929b3613b79909",
       "meta_sha256": "99719b258f86c8eb13be0c90f4a02ca7757b4fa6f80b854edbc14262b155e0de",
       "source": {
@@ -178,7 +149,6 @@
       "name": "CustomRenderTexture/ScreenBlur",
       "native_name": "Zjcs/Official/UI/ScreenBlur",
       "native_fallback": "",
-      "historical_receipt": "assets/reference/official-map/popup-effects-source-manifest.json",
       "identity_binding": "Explicit native source/output record",
       "converted_path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Assets/Shaders/8b1000a27c858a88e90481238649b33c1ec1fc9503c4e73aede05aaa5bcb6dfa.shader",
       "converted_sha256": "940c5ade438aadc69daca1f2e1f75a3481269bfd0a59fa056ad5b4d68c1174c5",
@@ -190,7 +160,6 @@
     {
       "path": "unity/Assets/Official/Partners/UI/FriendshipWindow/PartnerScreenBlur.shader",
       "type": "Shader",
-      "previous_sha256": "06bc329111b8645e2b85b0f904330bcef0c429d3efbc99746123dc00a8d298a5",
       "sha256": "1cb92fe6366d91c40849d245005f315762b363267dc3cc19bfd0b2bb9fc154ea",
       "meta_sha256": "5f2f2d93b564fb154b8adaa0cd0131bf3641d594fc9d9b6e77d65dfe97b901b2",
       "source": {
@@ -208,7 +177,6 @@
       "name": "CustomRenderTexture/ScreenBlur",
       "native_name": "Zjcs/Official/Partners/ScreenBlur",
       "native_fallback": "",
-      "historical_receipt": "assets/reference/partner-friendship-window-source-manifest.json",
       "identity_binding": "Explicit native source/output record",
       "converted_path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Assets/Shaders/8b1000a27c858a88e90481238649b33c1ec1fc9503c4e73aede05aaa5bcb6dfa.shader",
       "converted_sha256": "940c5ade438aadc69daca1f2e1f75a3481269bfd0a59fa056ad5b4d68c1174c5",
@@ -220,7 +188,6 @@
     {
       "path": "unity/Assets/Game/Runtime/Presentation/World/Shaders/RegionLight2D.shader",
       "type": "Shader",
-      "previous_sha256": "e171c241a9febc2fe8e2d696b6b0683453a48350f07d56274a920fdf60a593b3",
       "sha256": "9f864c687fcf9adbe1f0ad0bbcb3fd86af1135c3fbcf90ea7ba77a09ed803b1f",
       "meta_sha256": "ef00961431e6047dd7b537a21078991a0103d766aa7a545725d1b837b0f8cfcc",
       "source": {
@@ -238,7 +205,6 @@
       "name": "Hidden/Light2D-Shape",
       "native_name": "Zjcs/Official/World/RegionLight2D",
       "native_fallback": "",
-      "historical_receipt": "assets/reference/official-map/map11-light-shaders-source-manifest.json",
       "identity_binding": "Explicit native source/output record",
       "converted_path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Assets/Shaders/d65865934744ecc68cada4e5be235ddbb52f03dd1a4df7c1f4a4ef53e2adcecb.shader",
       "converted_sha256": "28bfa8a969e2b6ec633f57dc4543e41d3ef43cf6b3d21a497f4400977d0c0de3",
@@ -250,7 +216,6 @@
     {
       "path": "unity/Assets/Game/Runtime/Official/World/NativeWater/Shaders/LightShape.shader",
       "type": "Shader",
-      "previous_sha256": "e005c12544d9e8c1249d54e67d523121ad8ad2fa6ecc1f88d0c72a0d5966f617",
       "sha256": "6c78af9ce51c03df31e50ba378839fe9159fed1bca8c6f1db14a0b4c22e9f495",
       "meta_sha256": "dbafc6e547df179c61bc7aeb09e05e587adaa39b9ee91319ee703b74bc675993",
       "source": {
@@ -268,7 +233,6 @@
       "name": "Hidden/Light2D-Shape",
       "native_name": "Zjcs/Official/World/Map13/LightShape",
       "native_fallback": "Off",
-      "historical_receipt": "assets/reference/official-map/map13-light-shader-source-manifest.json",
       "identity_binding": "Explicit native source/output record",
       "converted_path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Assets/Shaders/d65865934744ecc68cada4e5be235ddbb52f03dd1a4df7c1f4a4ef53e2adcecb.shader",
       "converted_sha256": "28bfa8a969e2b6ec633f57dc4543e41d3ef43cf6b3d21a497f4400977d0c0de3",
@@ -281,98 +245,67 @@
   "pending": [
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/HudCapsuleBorderFlow.shader",
-      "owners": [
-        "assets/reference/battle-hud/materials-source-manifest.json"
-      ],
+      "owners": [],
       "reason": "Recover original shader mapping",
       "matches": 0
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/HudEffectSequeue.shader",
-      "owners": [
-        "assets/reference/battle-hud/materials-source-manifest.json"
-      ],
+      "owners": [],
       "reason": "Recover original shader mapping",
       "matches": 0
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/TimelineParticleMainTex.shader",
-      "owners": [
-        "assets/reference/battle-hud/timeline-particles-source-manifest.json",
-        "assets/reference/battle-hud/timeline-source-manifest.json"
-      ],
+      "owners": [],
       "reason": "Recover original shader mapping",
       "matches": 0
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/TimelineEffectDistort.shader",
-      "owners": [
-        "assets/reference/battle-hud/timeline-source-manifest.json"
-      ],
+      "owners": [],
       "reason": "Recover original shader mapping",
       "matches": 0
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/TimelineSprite.shader",
-      "owners": [
-        "assets/reference/battle-hud/timeline-source-manifest.json"
-      ],
+      "owners": [],
       "reason": "Recover original shader mapping",
       "matches": 0
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/TimelineSpriteZWrite.shader",
-      "owners": [
-        "assets/reference/battle-hud/timeline-source-manifest.json"
-      ],
+      "owners": [],
       "reason": "Recover original shader mapping",
       "matches": 0
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/UI/Map14HandInGray.shader",
-      "owners": [
-        "assets/reference/official-map/map14-handin-ui-source-manifest.json",
-        "assets/reference/dungeon-ui/884_156692/daily-dungeon-leaderboard-source-manifest.json",
-        "assets/reference/dungeon-ui/daily-dungeon-leaderboard-source-manifest.json",
-        "assets/reference/official-map/mainline-handin-ui-source-manifest.json"
-      ],
+      "owners": [],
       "reason": "Recover original shader mapping",
       "matches": 0
     },
     {
       "path": "unity/Assets/Official/Dungeons/Shaders/UIEffect/UIEffectDistort.shader",
-      "owners": [
-        "assets/reference/dungeon-ui/884_156692/prefab-binding-source-manifest.json",
-        "assets/reference/dungeon-ui/prefab-binding-source-manifest.json"
-      ],
+      "owners": [],
       "reason": "Recover original shader mapping",
       "matches": 0
     },
     {
       "path": "unity/Assets/Game/Runtime/Offline/World/Map12/BuildingPreview.shader",
-      "owners": [
-        "assets/reference/official-map/map12-building-preview-source-manifest.json"
-      ],
+      "owners": [],
       "reason": "Recover original shader mapping",
       "matches": 0
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/World/NativeWater/Shaders/Pipeline/OriginalBokehDepthOfField.shader",
-      "owners": [
-        "assets/reference/official-map/map12-shared-environment-source-manifest.json",
-        "assets/reference/official-map/map14-shared-environment-source-manifest.json",
-        "assets/reference/official-map/map13-native-pipeline-source-manifest.json"
-      ],
+      "owners": [],
       "reason": "Recover original shader mapping",
       "matches": 0
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/World/NativeWater/Shaders/Pipeline/OriginalFinalPost.shader",
-      "owners": [
-        "assets/reference/official-map/map12-shared-environment-source-manifest.json",
-        "assets/reference/official-map/map14-shared-environment-source-manifest.json",
-        "assets/reference/official-map/map13-native-pipeline-source-manifest.json"
-      ],
+      "owners": [],
       "reason": "Recover original shader mapping",
       "matches": 0
     }
@@ -386,6 +319,5 @@
     "working_before_sha256": "f129f80decc424d306b2bbf5f8df956357aeae64cb4f84134c1c0f3f093b129d",
     "working_after_sha256": "f129f80decc424d306b2bbf5f8df956357aeae64cb4f84134c1c0f3f093b129d"
   },
-  "destination": "assets/reference/current-remaining-native-shaders-source-manifest.json",
   "operation": "Refresh only selected existing shader files from the complete current Windows conversion. Preserve program container formats, load names, fallback declarations, paths and metadata GUIDs; update exact build program domains. Same-format direct replacement requires no runtime validation. Unresolved priority hints are outside the completed output scope."
 }

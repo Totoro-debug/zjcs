@@ -60,10 +60,6 @@
   "outputs": [
     {
       "path": "unity/Assets/Game/Resources/Dungeons/UI/DailyDungeonEndPaneAwardlItem.prefab",
-      "previous": {
-        "path": "unity/Assets/Game/Resources/Dungeons/UI/DailyDungeonEndPaneAwardlItem.prefab",
-        "sha256": "d5c45da0dae5193ab67489885b52f444c27a238a9470cf25bfbe38e7e6d9e00e"
-      },
       "staged": {
         "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-reward-slot/staged/unity/Assets/Game/Resources/Dungeons/UI/DailyDungeonEndPaneAwardlItem.prefab",
         "sha256": "81eee272d85e0c88b6d544f77d8d1f0824544d07f53c2d18c9e33a90dddd7758"
@@ -71,10 +67,6 @@
     },
     {
       "path": "unity/Assets/Game/Resources/Dungeons/UI/DailyDungeonEndPaneAwardlItem.prefab.meta",
-      "previous": {
-        "path": "unity/Assets/Game/Resources/Dungeons/UI/DailyDungeonEndPaneAwardlItem.prefab.meta",
-        "sha256": "89eeb868d972ee9ab5ae8da20e03e7aba966c9b697e3cd95bb50f016f8277904"
-      },
       "staged": {
         "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-reward-slot/staged/unity/Assets/Game/Resources/Dungeons/UI/DailyDungeonEndPaneAwardlItem.prefab.meta",
         "sha256": "89eeb868d972ee9ab5ae8da20e03e7aba966c9b697e3cd95bb50f016f8277904"
@@ -82,7 +74,6 @@
     },
     {
       "path": "unity/Assets/Official/Dungeons/RewardSlot/Prefabs/UI/DailyDungeon/DailyDungeonEndPaneAwardlItem_Show.anim",
-      "previous": null,
       "staged": {
         "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-reward-slot/staged/unity/Assets/Official/Dungeons/RewardSlot/Prefabs/UI/DailyDungeon/DailyDungeonEndPaneAwardlItem_Show.anim",
         "sha256": "afdd3ccdbf582c528202d5e3dcad7586eac62860c57dbd720f6617ad9905bb94"
@@ -90,7 +81,6 @@
     },
     {
       "path": "unity/Assets/Official/Dungeons/RewardSlot/Prefabs/UI/DailyDungeon/DailyDungeonEndPaneAwardlItem_Show.anim.meta",
-      "previous": null,
       "staged": {
         "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-reward-slot/staged/unity/Assets/Official/Dungeons/RewardSlot/Prefabs/UI/DailyDungeon/DailyDungeonEndPaneAwardlItem_Show.anim.meta",
         "sha256": "dbfc3d165415531196ad67921958ec3a5ee2b4e209bf01e0169b4b2e4d87457b"
@@ -2734,10 +2724,6 @@
       "sha256": "dbfc3d165415531196ad67921958ec3a5ee2b4e209bf01e0169b4b2e4d87457b"
     },
     {
-      "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
-      "sha256": "05270425ad8e74fd391f585ed4fb4b77868720fd8fd248722bea73d9f080642f"
-    },
-    {
       "path": "unity/Assets/Official/Dungeons/RewardSlot.meta",
       "sha256": "fc747b9ce948d1509ff8411573004eaa4944e00fda37a2fda7a24e3285a0499f"
     },
@@ -2809,21 +2795,7 @@
       "path": "scripts/prepare_dungeon_ui_bindings.py",
       "sha256": "a1fb1594e4c9ec9bd1c996df52719d6ea6e44f12529eae05e0988991a7d6f7b4"
     },
-    "images": [],
-    "output": {
-      "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
-      "previous": {
-        "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
-        "sha256": "c29ad29c9bbbcbb01f0da65f3e09477baa308153da670fe09aa5ffe81c8932ff"
-      },
-      "staged": {
-        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-reward-slot/bindings.json",
-        "sha256": "c2a19c2226452e140ea04b761bb765ef0bd05796cfc7f1ab45df386ddf5549d3"
-      }
-    }
+    "images": []
   },
-  "shared_runtime_consumers": {
-    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPlayerRowAdapter.cs": "assets/reference/dungeon-ui/current-result-window-source-manifest.json",
-    "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json": "assets/reference/dungeon-ui/current-probability-source-manifest.json"
-  }
+  "shared_runtime_consumers": {}
 }

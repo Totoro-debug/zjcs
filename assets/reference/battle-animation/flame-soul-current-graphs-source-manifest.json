@@ -1,27 +1,5 @@
 {
   "manifest": "911_156995",
-  "originals": [
-    {
-      "id": 24386,
-      "shared_dependency_bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_24386.bundle",
-      "native_export_meta": {
-        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/EcEntity/Fight/FightSkill/24386/24386.prefab.meta",
-        "sha256": "0f0dc9b0c0d5741350a3aaf081d52b6dfe1cdf7262830e9c34034fa11fe03342"
-      },
-      "original_game_object_name": "24386",
-      "original_game_object_sha256": "bba434d4f97bb742c10454e86c8a0b58ae7e475d60f5086b3e53b7fdd3ae6972",
-      "source": {
-        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightskill_24386.bundle",
-        "bundle_hash": "b843248e47dd132cd4e6437652e2e2f1",
-        "path_id": "-3582880098795817502",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b843248e47dd132cd4e6437652e2e2f1.bundle",
-        "manifest": "911_156995",
-        "bundle_size": 40519,
-        "bundle_sha256": "d58932ca174288e4324172354102fab604c927b4be12e21167edf430d9bf7b2d"
-      }
-    }
-  ],
   "native_export_receipt": {
     "path": ".tools/source-packages/current/native-conversion/native-export-source-manifest.json",
     "sha256": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9"
@@ -3995,10 +3973,6 @@
       "migrated_meta": {
         "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/WwiseEventReference.cs.meta",
         "sha256": "f393e1af77160cb98a16b745897e728620a26cafe5e3033cf0c2d23196a428e3"
-      },
-      "field_bridge_receipt": {
-        "path": "assets/reference/profession-ui/audio-source-manifest.json",
-        "sha256": "dafe9206f8b491c24d3a5e7ac7ec0d2e9a2f1784a33358ca7c706060ce1f3f06"
       }
     },
     {
@@ -4014,10 +3988,6 @@
       "migrated_meta": {
         "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/AkEvent.cs.meta",
         "sha256": "0602224978b4230f77463e940af4e49e0af160211780ec17d67938c061970678"
-      },
-      "field_bridge_receipt": {
-        "path": "assets/reference/profession-ui/audio-source-manifest.json",
-        "sha256": "dafe9206f8b491c24d3a5e7ac7ec0d2e9a2f1784a33358ca7c706060ce1f3f06"
       }
     },
     {
@@ -4033,10 +4003,6 @@
       "migrated_meta": {
         "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/AkGameObj.cs.meta",
         "sha256": "ed3a32c7989f29fa666f3549d3753443504cf58db4ce17d2fcc3732df89b9cf9"
-      },
-      "field_bridge_receipt": {
-        "path": "assets/reference/profession-ui/audio-source-manifest.json",
-        "sha256": "dafe9206f8b491c24d3a5e7ac7ec0d2e9a2f1784a33358ca7c706060ce1f3f06"
       }
     },
     {
@@ -5017,16 +4983,7 @@
     }
   ],
   "native_scripts": [],
-  "runtime_receipts": [
-    {
-      "path": "assets/reference/battle-animation/status-orbit-runtime-source-manifest.json",
-      "sha256": "5441d40bd2fdad97698c4d83861121026289501e1858e8061eac723203dae616"
-    },
-    {
-      "path": "assets/reference/battle-animation/status-view-runtime-source-manifest.json",
-      "sha256": "a6b159c66b253fb32b9208769ddd350cdc0ae1259937cac0822ede9a99528715"
-    }
-  ],
+  "runtime_receipts": [],
   "generator": {
     "path": "scripts/prepare_flame_soul_graphs.py",
     "sha256": "9af81e05ef3b5fab4fad413a91b8871db46daa6e42e9b68f5a76e876e02fd523"
@@ -5981,75 +5938,6 @@
       "sha256": "9b5967c5d2a332410814d50c1712e9529decb0b2d0ab27655d8c1b4684da8efc"
     }
   ],
-  "retired_outputs": {
-    "previous_receipt_sha256": "10304cb297ab1d05fbd938b0f8fd9d890851098a41a0438f5b7f0273512ead59",
-    "outputs": [
-      {
-        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/FlameSoulGraph_Noise_Mask_Pro.shader",
-        "sha256": "79d859b175231ff0ab78efbb851caf4bee9fd09b323ad8587f405a268d822b75"
-      },
-      {
-        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/FlameSoulGraph_Noise_Mask_Pro.shader.meta",
-        "sha256": "f8c05990672afd3db19207480d3a8bb8a53a89e93d7f0254529bd08a54e1ac77"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/FlameSoulGraphs/Resources/Combat/FlameSoulGraphs/Effect/models/Cone001.asset",
-        "sha256": "b6b51db30ab40df02b17211fb410991a5e4b8374e905168c3229536c51702dc3"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/FlameSoulGraphs/Resources/Combat/FlameSoulGraphs/Effect/models/Cone001.asset.meta",
-        "sha256": "1ee4e369f1b5cafed653961e70c18aecc64d482c08c8522bb9132b2d31dc0070"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/FlameSoulGraphs/Resources/Combat/FlameSoulGraphs/Effect/models/Plane001.asset",
-        "sha256": "411ed3052f096b8527b686ff76ef8dcdc95d56b10a5f4b043d0444083743ab4c"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/FlameSoulGraphs/Resources/Combat/FlameSoulGraphs/Effect/models/Plane001.asset.meta",
-        "sha256": "1cc57c067294311cedbe687c3bd92e5239170ca38476f5df9ece7cb03fae8312"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/FlameSoulGraphs/Resources/Combat/FlameSoulGraphs/Effect/models/Plane001_0.asset",
-        "sha256": "a6f6a19598d001123f49312031424338772da84d371fa7c1096144fad3d9ee6c"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/FlameSoulGraphs/Resources/Combat/FlameSoulGraphs/Effect/models/Plane001_0.asset.meta",
-        "sha256": "0666e05924481db332c154afb138b36e2e26f978f03d7be2bdbfda55a55ddab5"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/FlameSoulGraphs/Resources/Combat/FlameSoulGraphs/Effect/models/Plane001_1.asset",
-        "sha256": "e406bdfd1847d287d36c1b55c16cc581d0febf52c79b80ff32454e692daa32bf"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/FlameSoulGraphs/Resources/Combat/FlameSoulGraphs/Effect/models/Plane001_1.asset.meta",
-        "sha256": "5d3bffb504ce98b5097b680e1e15fc0bcffe18b813ce02f5e49d75892f966a93"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/FlameSoulGraphs/Resources/Combat/FlameSoulGraphs/Effect/models/Sphere001.asset",
-        "sha256": "bb16786b76750c7181ad32305819afa88db23546dc24500fadf15d5e55bffda2"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/FlameSoulGraphs/Resources/Combat/FlameSoulGraphs/Effect/models/Sphere001.asset.meta",
-        "sha256": "ad29e27e4f665f96f46d2b1913629e62b31bf250112adf22d737fe9a4f3de1f7"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/FlameSoulGraphs/Resources/Combat/FlameSoulGraphs/Effect/textures/Fx_glow02.texture.asset",
-        "sha256": "f1028695d7fff76d11b1ea0aec8b6a1b956d025b4e14f3b58cfdb9f582c912fe"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/FlameSoulGraphs/Resources/Combat/FlameSoulGraphs/Effect/textures/Fx_glow02.texture.asset.meta",
-        "sha256": "125b30961aeb92584dfba1973d8e46256313d2721e59629e05d6ca6fb99240aa"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/FlameSoulGraphs/Resources/Combat/FlameSoulGraphs/Effect/textures/Fx_RaoDon_0003.texture.asset",
-        "sha256": "07be3d12c73faa67531e8546de0bc673b2f2fa66aa99d323a9d09df9ad00618f"
-      },
-      {
-        "path": "unity/Assets/Official/Combat/FlameSoulGraphs/Resources/Combat/FlameSoulGraphs/Effect/textures/Fx_RaoDon_0003.texture.asset.meta",
-        "sha256": "96b06cb302f807fcc217cb76dfeba9d2ed2e2347d18d41b58ae7cd2b1ee842a7"
-      }
-    ]
-  },
   "format_validation": {
     "mode": "Unity Editor PlayMode; current EC view registry, production native playable scope and offscreen D3D11 rendering",
     "preparation": {
@@ -6111,10 +5999,6 @@
     "helper": {
       "path": "scripts/current_battle_native_skill_graphs.py",
       "sha256": "ea9f9d5a4e59adf547a529710c5081f5b6f0ba3973c7670a0f163d075685def7"
-    },
-    "reference_receipt": {
-      "path": "assets/reference/battle-animation/conqueror-current-graphs-source-manifest.json",
-      "sha256": "0f5ad38f3a43d6d639134bfdbe45e3b2364224d276bcb64c4735673aada6f3d1"
     }
   }
 }
