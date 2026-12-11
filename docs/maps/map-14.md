@@ -20,6 +20,8 @@
 
 水魔 StoryShow05 的既有 Timeline 图按[当前原生来源](../../assets/reference/official-map/current-map14-suimo-storyshow05-source-manifest.json)核对；独立轨道、片段资产及包含动画和脚本对象的完整本地引用图按[当前轨道来源](../../assets/reference/official-map/current-map14-suimo-tracks-source-manifest.json)维护。完整原始对象字节、类型化字段及实际引用目标一致时保留轨道顺序、剪辑时序、资源 GUID 和对象编号；外部依赖载荷、演员、音频及剧情接入分别维护来源。
 
+水魔 StoryShow 的既有演出预制体、Timeline 及加载目录按[当前演出图来源](../../assets/reference/official-map/current-map14-suimo-performance-graphs-source-manifest.json)维护；完整官方包及本地转换载荷相同时保留粒子、层级、轨道、时序和资源身份，目录继续直接引用同一预制体根对象。外部材质、纹理、演员、音频和脚本实现分别维护来源。
+
 英雄雕像既有激活控制器按[当前控制器来源](../../assets/reference/official-map/current-map14-hero-statue-controller-source-manifest.json)维护完整状态、过渡、参数及实际动作引用；保留本地载荷和资源身份，雕像预制体层级与玩法分别维护来源。
 
 环境蝴蝶既有动画控制器按[当前完整控制器来源](../../assets/reference/current-remaining-flat-controllers-source-manifest.json)维护原生状态、播放参数及实际片段引用；完整导出字段一致时保留文件、对象编号和 GUID，蝴蝶预制体及骨骼实现分别维护来源。
