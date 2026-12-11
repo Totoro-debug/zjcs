@@ -56,6 +56,8 @@
 
 地图装备穿戴引导的[当前执行顺序](../../assets/reference/official-map/story-equipment-wear-guide-source-manifest.json)已独立迁移：逐个检查原配置装备位、空槽及可穿戴物品，等待真实列表、首件物品、比较窗及关闭通知，结束或取消时释放监听、滚动限制与遮罩。原生 `PlayerDetailInfoPanel` 与宅邸 `CharacterPanel` 是不同窗口；地图详情窗口、原遮罩配置及该执行模块尚待联合接入，`EmptySlotWearEquip` 仍未完成。
 
+地图技能换位引导的[当前拖动条件与回调顺序](../../assets/reference/official-map/story-skill-drag-guide-source-manifest.json)按原空内容／无可交换双槽分支处理，只在正式换位成功事件后继续；拖动开始停止提示，换位失败重播提示。该执行模块与当前 `CharacterSkillPanel` 的原生拖动提示、地图技能窗口尚待接线，`EmptySlotWearSkill` 仍未完成。
+
 首战后的自动剧情沿[当前共享调度接入](../../assets/reference/official-map/island-story-dispatch-source-manifest.json)检查原图入口、次数和等待条件；优先级相同时保留配置顺序。界面条件查询实际注册对象及其自身激活状态，装备与技能条件复用各自公共服务；家园专属操作仍由家园场景承接，不因条件接通而视为完整引导已经完成。
 
 `ClickFangBei` 与 `UnlockMonument` 的物件状态条件按[当前标签解析来源](../../assets/reference/official-map/story-entity-state-condition-source-manifest.json)核对标签所属地图与当前实体，再读取共用关卡状态存档。无效标签或旧实体 ID 保留官方地图零的行为，不回退匹配当前地图中的同号实体。完整剧情演出与事件调度仍须联合验证。

@@ -1,0 +1,20 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "verified_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/MapSkillDragGuideNode.cs": "2db9dbe2546892d387dce57f969c9e5e7897223fe9cd8004d7d7cc18c2590114",
+    ".tools/source-packages/current/official-code/client-source/DragGuideNode.cs": "f3c9acd264d8bd6fe1b7613ed03d065dc0d2ab0f4231e6b03b5e347abd577f11",
+    ".tools/source-packages/current/official-code/client-source/CharacterPanelSkillContent.cs": "423c980e81af982670d39acda51a63363fb75c5995aa2a1d055b6682fd70b663",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "unity/Assets/Game/Runtime/Presentation/Character/CharacterSkillPanel.cs": "3472796ac19c8207b5b6f3f8bef112500feaebbdbe3259107fec923ae876137c",
+    "unity/Assets/Game/Runtime/Presentation/Character/CharacterSkillPanel.StoryNodes.cs": "8517217a0d26d5c2085825704535829dd8176148b5f456215c32026b6359b40f",
+    "unity/Assets/Game/Runtime/Presentation/Character/SkillSlotDrag.cs": "d3549bf31bde2bb5ced744f5c5beda638c0adb5d54973c4bd0f62dfd612bb357"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Offline/Story/StorySkillDragGuide.cs": "5633eb83e77bde010a0ca7b7d5fd01ede885ebaee9d632a6e79f25cf425da963",
+    "scripts/fixtures/story_skill_drag_guide_validation.cs": "9c9934a473ebf955efb37b262e55d47c5a1927fc6ee41561940641b8f2aefd74"
+  },
+  "operation": "Retain source no-op branches for missing skill content or first two exchangeable items; bind actual same-type slot references and drag-start/success/failure events; stop/restart the original guide on drag outcomes; advance only on successful exchange and release masks, guide and listeners on end/cancel. The story adapter for current map CharacterSkillPanel has not yet been connected."
+}

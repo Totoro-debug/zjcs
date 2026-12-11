@@ -23,6 +23,7 @@ static class StoryModuleHarness
         StoryMapClickWaitValidation.Check();
         StoryEntityClickWaitValidation.Check();
         StoryEquipmentWearGuideValidation.Check();
+        StorySkillDragGuideValidation.Check();
         StoryNearestEntityValidation.Check();
         var module = Create();
         var root = new Graph();
