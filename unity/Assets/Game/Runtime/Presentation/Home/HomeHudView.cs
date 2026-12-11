@@ -1137,6 +1137,13 @@ namespace Zjcs.Presentation.Home
                             attachmentRenderer.Create("item", awardGrid, null);
                             attachmentRenderer.SetSprite("/ItemIconDefault/Content/mask/icon", itemIcon);
                             attachmentRenderer.SetText("/ItemIconDefault/Content/BgCountText/CountText", Format(attachment.Count));
+                            int itemId = attachment.ItemId;
+                            Button itemButton = attachmentRenderer.Find<Button>("/ItemIconDefault");
+                            if (itemButton != null) itemButton.onClick.AddListener(() =>
+                            {
+                                OfflineHomeBedAwards itemDetails = GetBedAwards();
+                                itemDetails.PopupInfoDialog(itemDetails.GetItemInfo(itemId), null, 0, null);
+                            });
                         }
                     }
                 }
