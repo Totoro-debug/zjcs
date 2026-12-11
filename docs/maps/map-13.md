@@ -30,6 +30,8 @@
 
 既有界面渐隐动画按[当前完整片段来源](../../assets/reference/official-map/current-map13-fade-clips-source-manifest.json)同步官方曲线、采样率和播放模式，保留原有序列化布局与资源引用身份。
 
+小地图标记窗口的既有共用按钮空闲片段按[当前空闲动画来源](../../assets/reference/current-existing-common-normal-clips-source-manifest.json)同步完整曲线、绑定和循环配置，保留片段格式及原有资源身份；窗口层级与其他动画分别维护来源。
+
 ## 自定义实现
 
 - 通过山之国对应战斗碑后记录本图解锁。剧情跟随者去重保存，离开节点可清空，使用原官方模型。
