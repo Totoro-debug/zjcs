@@ -20,6 +20,8 @@
 
 角色纹理原加载目录按[当前页面来源](../../assets/reference/profession-ui/current-character-texture-catalog-source-manifest.json)保留已有页面，高清主纹理、染色纹理和占位图分别取当前原生加载器的实际引用。新版男女 `map` 页面及其占位图各自独立，原共用绑定拆为对应的四份完整当前纹理；只转换这些原已使用页面，保留其他共用素材、目录字段格式及原目录 GUID，同格式直接替换。
 
+职业界面原音效目录按[当前事件绑定](../../assets/reference/profession-ui/current-audio-catalog-source-manifest.json)关联当前已接入的原生播放图及 PCM 素材，保留事件顺序、AudioClip 引用、目录字段格式和 GUID；同格式直接替换，不新增音效。
+
 既有界面音效按[当前音频来源](../../assets/reference/current-standalone-ui-audio-source-manifest.json)保留 GUID 与导入格式，媒体位置及增益取自当前原生播放图；共用处理约定见[官方来源](../../assets/reference/SOURCES.md)。
 
 职业界面已有的等级提示与选中循环片段按[当前原生片段](../../assets/reference/current-existing-ui-clip-weights-source-manifest.json)维护完整曲线权重，沿用原有字段格式、播放参数与资源身份。
