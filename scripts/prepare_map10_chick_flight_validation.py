@@ -11,7 +11,16 @@ from prepare_map10_saving_chick_validation import prepare as prepare_rescue
 def prepare(work, resume_profile):
     prepare_rescue(work, resume_profile)
     folder = work / 'world-unity/Assets/Editor/OpeningIslandEntryValidation'
-    shutil.copy2(ROOT / 'scripts/fixtures/map10_chick_flight_validation.cs', folder / 'Map10ChickFlightValidation.cs')
+    source = ROOT / 'scripts/fixtures/map10_chick_flight_validation.cs'
+    duplicate = folder / 'Map10ChickFlightValidation.cs'
+    if duplicate.is_file():
+        if duplicate.is_symlink() or duplicate.read_bytes() != source.read_bytes():
+            raise ValueError('Preserve a different staged chick-flight fixture')
+        duplicate.unlink()
+        duplicate_meta = Path(str(duplicate) + '.meta')
+        if duplicate_meta.is_file() and not duplicate_meta.is_symlink():
+            duplicate_meta.unlink()
+    shutil.copy2(source, folder / 'map10_chick_flight_validation.cs')
     assembly = folder / 'OpeningIslandEntryValidation.asmdef'
     definition = json.loads(assembly.read_bytes())
     definition['references'] = sorted(set(definition['references']) | {'Zjcs.Official.EntityContainers'})
