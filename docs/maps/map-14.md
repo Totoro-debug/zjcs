@@ -16,6 +16,8 @@
 
 既有实体 Timeline、轨道及录制动画中，所属完整官方包与当前输入相同的文件按[当前相同演出来源](../../assets/reference/official-map/current-map14-unchanged-entity-timelines-source-manifest.json)维护。每份文件的全部子资源须对应原生转换记录，保留轨道顺序、时序、曲线、GUID、对象编号及脚本别名；外部依赖载荷、演员、文本、目录和脚本实现分别维护来源，变化包中的演出另行迁移。
 
+变化包中保留的水魔录制片段按[当前完整片段来源](../../assets/reference/official-map/current-map14-recorded-clip-source-manifest.json)维护；原生片段及实际引用的相机脚本对象完整内容一致时沿用既有曲线、脚本投影及资源身份，所属 Timeline 和脚本实现分别维护来源。
+
 已由当前 PCM 承接且无引用的旧 Vorbis 副本按[退役绑定](../../assets/reference/official-map/current-obsolete-map14-audio-source-manifest.json)清理，历史转换凭据保留原身份。
 
 既有路障界面音效的当前播放图与增益见[独立界面音效来源](../../assets/reference/current-standalone-ui-audio-source-manifest.json)，保留原有 WAV、GUID 与导入设置。
