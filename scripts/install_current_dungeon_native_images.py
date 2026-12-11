@@ -58,7 +58,7 @@ def install(work):
             raise ValueError('Reject changes outside current native Sprite pointers')
     for row in deletions:
         path = (ROOT / row['path']).resolve()
-        if not path.is_relative_to((ROOT / 'unity/Assets/Official/Dungeons/884_156692').resolve()):
+        if not path.is_relative_to((ROOT / 'unity/Assets/Official/Dungeons/Native').resolve()):
             raise ValueError('Retirement escaped the explicitly selected legacy tree')
         if row['path'] in dirty or identity(path) != row:
             raise ValueError('Preserve changed legacy image: ' + row['path'])

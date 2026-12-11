@@ -202,7 +202,7 @@ def build(*, metadata_only=False):
     if names - source_sprites.keys():
         raise ValueError("Unresolved original reward sprites: " + str(sorted(names - source_sprites.keys())))
 
-    payload_root = ROOT / "unity/Assets/Official/Dungeons/884_156692/RewardIcons"
+    payload_root = ROOT / "unity/Assets/Official/Dungeons/Native/RewardIcons"
     payload_root.mkdir(parents=True, exist_ok=True)
     ensure_folder_meta(payload_root)
     cache, sprites, outputs = SpriteCache(apk), {}, []

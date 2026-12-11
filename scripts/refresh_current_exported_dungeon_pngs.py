@@ -45,7 +45,7 @@ def refresh(work):
         locations = {r['path']: r for r in read_asset_manifest(source.manifest_bytes('DefaultPackage', apk.archive))}
         for row in selected:
             path = row['path']
-            assert path.startswith('unity/Assets/Official/Dungeons/884_156692/') and path.endswith('.png')
+            assert path.startswith('unity/Assets/Official/Dungeons/Native/') and path.endswith('.png')
             assert row['history']['receipt'] == HISTORY
             original = pointer(historical, row['history']['pointer'])
             assert original['path'] == path and original['source'].endswith('.png')

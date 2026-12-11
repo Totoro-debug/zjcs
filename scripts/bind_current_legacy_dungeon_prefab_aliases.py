@@ -107,7 +107,7 @@ def bind(work):
         assert apk.native_union_identity['path'] == inventory_path
         assert apk.native_union_identity['sha256'] == sha(inventory_raw)
         for relative in NAMES:
-            path = 'unity/Assets/Official/Dungeons/884_156692/' + relative
+            path = 'unity/Assets/Official/Dungeons/Native/' + relative
             raw, meta = read(path), read(path + '.meta')
             current = exported(relative)
             old = documents(raw.decode('utf-8-sig').replace('\r\n', '\n'))

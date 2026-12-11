@@ -19,7 +19,7 @@ from refresh_current_weapon_meshes import documents, same_native_fields
 from replace_current_native_images import serialization_format
 
 
-BASE = 'unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/'
+BASE = 'unity/Assets/Official/Dungeons/Native/TextMesh Pro/Assets/Fonts & Materials/'
 FONT = BASE + 'GenJyuuGothic-P-Medium SDF.asset'
 MATERIAL = BASE + 'GenJyuuGothic-P-Medium SDF Material.mat'
 ATLAS = BASE + 'GenJyuuGothic-P-Medium SDF Atlas.texture.asset'

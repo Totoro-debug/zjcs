@@ -20,7 +20,7 @@ from refresh_current_home_tip_source_objects import sha, encode
 from replace_current_native_images import serialization_format
 from stage_current_npc_skeleton_data import schema_inputs
 
-BASE = 'unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/'
+BASE = 'unity/Assets/Official/Dungeons/Native/TextMesh Pro/Assets/Fonts & Materials/'
 FONT = BASE + 'MPLUSRounded1c-Medium SDF.asset'
 PNG = BASE + 'MPLUSRounded1c-Medium Atlas.png'
 MATERIAL = BASE + 'MPLUSRounded1c-Medium Atlas Material.mat'

@@ -15,7 +15,7 @@ from official_source import ROOT, OfficialSource
 
 HISTORY = 'assets/reference/dungeon-ui/884_156692/source-manifest.json'
 RECEIPT = 'assets/reference/dungeon-ui/current-existing-npc-placeholders-source-manifest.json'
-PREFIX = 'unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/Atlas/Placeholder/'
+PREFIX = 'unity/Assets/Official/Dungeons/Native/AppearanceAssets/Npc/npc_middle_model/Atlas/Placeholder/'
 NAMES = ('map_placeholder.png', 'npc_10904_placeholder.png', 'npc_8402_placeholder.png')
 
 

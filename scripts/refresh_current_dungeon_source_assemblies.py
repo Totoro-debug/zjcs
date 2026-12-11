@@ -15,7 +15,7 @@ from refresh_current_battle_bgm_assets import sha, encode
 
 
 HISTORY = 'assets/reference/dungeon-ui/884_156692/source-manifest.json'
-PREFIX = 'unity/Assets/Official/Dungeons/884_156692/Plugins/'
+PREFIX = 'unity/Assets/Official/Dungeons/Native/Plugins/'
 RECEIPT = 'assets/reference/dungeon-ui/current-source-assemblies-source-manifest.json'
 REFERENCES = 'assets/reference/current-wwise-reference-assets-source-manifest.json'
 

@@ -6,6 +6,8 @@
 
 日常副本和竞技场的部分既有控件已核对当前原生对象及引用，内容一致的控件保留现有资源身份。[来源凭据](../../../assets/reference/dungeon-ui/current-identical-prefab-graphs-source-manifest.json)
 
+已有当前来源的副本原生依赖使用稳定的 `Dungeons/Native` 目录，旧版本目录名已移除，载荷、导入设置与 GUID 保持一致；当前输入及安装输出见[原生目录来源](../../../assets/reference/dungeon-ui/current-native-resource-directory-source-manifest.json)。旧载荷清理后的其他资源继续从当前来源接入，不由目录迁移视为完成。
+
 既有副本页签的动画覆盖控制器按[当前覆盖来源](../../../assets/reference/current-tab-override-controllers-source-manifest.json)维护，片段键的对象身份沿[素材共用约定](../../asset-management.md#目录与版本管理)。
 
 日常副本入口条目的既有布局和无匹配状态绑定按当前来源维护；游记主页面的入口布局、状态与文本按[当前来源](../../../assets/reference/dungeon-ui/current-travel-entry-layout-source-manifest.json)维护。同一目录中的其他界面分别核对来源。

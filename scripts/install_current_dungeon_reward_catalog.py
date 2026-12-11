@@ -42,7 +42,7 @@ def inputs(work):
 
 
 def preflight(work,proof):
-    if OLD.resolve()!=ROOT/'unity/Assets/Official/Dungeons/884_156692/RewardIcons' or not OLD.resolve().is_relative_to(ROOT/'unity/Assets'):
+    if OLD.resolve()!=ROOT/'unity/Assets/Official/Dungeons/Native/RewardIcons' or not OLD.resolve().is_relative_to(ROOT/'unity/Assets'):
         raise ValueError('Unexpected old icon deletion root')
     known={row['path']:row for row in proof['retire']};actual={p.relative_to(ROOT).as_posix()for p in OLD.rglob('*')if p.is_file()}
     if Path(str(OLD)+'.meta').is_file():actual.add(Path(str(OLD)+'.meta').relative_to(ROOT).as_posix())

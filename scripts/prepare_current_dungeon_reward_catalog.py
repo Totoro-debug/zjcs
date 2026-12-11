@@ -14,7 +14,7 @@ from prepare_partner_card_native import guid
 
 CATALOG=ROOT/'unity/Assets/Game/Resources/Dungeons/DailyDungeonRewardAssetCatalog.asset'
 SCRIPT=ROOT/'unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonRewardAssetCatalog.cs'
-OLD=ROOT/'unity/Assets/Official/Dungeons/884_156692/RewardIcons'
+OLD=ROOT/'unity/Assets/Official/Dungeons/Native/RewardIcons'
 
 
 class RewardImages(HudSprites):

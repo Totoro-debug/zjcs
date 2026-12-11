@@ -11,6 +11,7 @@
 - 已完成的一次性历史转换脚本及其调用入口可以退役；仍被其他工具使用的解析、校验函数独立保留。已退役版本的记录、载荷和转换目录从工作区清理，历史生成器及原始内容通过 Git 查询，不改写既有哈希以冒充当前输入，不另存旧载荷或代码副本。
 - 新版运行资源沿用不含版本名的通用目录，替换时保留已有 GUID 和加载入口。原始输入目录见[官方来源](../assets/reference/SOURCES.md)。
 - 已安装的地下城 UI、旅行笔记和相关 shader 使用 `Current` 稳定目录及文件名；`assets/reference/dungeon-ui/current-runtime-resource-layout-source-manifest.json` 记录本次仅移动路径、保留 GUID 和格式不变的 911_156995 来源凭据。
+- 副本已有当前来源的原生素材使用 `Official/Dungeons/Native` 稳定目录，目录替换保留完整载荷、导入设置和 GUID；来源见[当前原生目录](../assets/reference/dungeon-ui/current-native-resource-directory-source-manifest.json)，共用引用通过资源身份关联。
 - 资源配置同步来源时，运行时加载器按资源结构、内容摘要和实际引用检查，不以版本号或代表某版资源的常量限定加载。导入工具从仓库来源配置解析输入目录，不按版本号拼接路径；当前来源凭据只记录实际当前输入和已接入输出。
 - 动画覆盖控制器的原片段键必须指向基础控制器实际使用的同一个 Unity 对象。基础控制器改用共享片段时，同步覆盖键；同名、同内容但 GUID 不同的副本不能充当该键。既有页签的替换范围见[当前覆盖控制器来源](../assets/reference/current-tab-override-controllers-source-manifest.json)。
 - 同一来源的代码、数据和模块缓存只保留一个完整目录，调用方直接引用该目录，不在外层另存副本或建立目录别名。原始输入与转换结果保持各自身份，去重前逐文件核实内容并同步引用，不能仅按目录名合并。

@@ -12,7 +12,7 @@ from prepare_current_partner_native import documents,script_id
 HISTORY='assets/reference/dungeon-ui/884_156692/source-manifest.json'
 BASE='unity/Assets/Game/Resources/Dungeons/UI/884_156692/'
 NAMES=('ArenaAwardPanel','ArenaSeasonUpdateDialog','DailyDungeonBattleDataPanel')
-SCRIPT='unity/Assets/Official/Dungeons/884_156692/Plugins/ApkSource.Assembly-CSharp.dll.meta'
+SCRIPT='unity/Assets/Official/Dungeons/Native/Plugins/ApkSource.Assembly-CSharp.dll.meta'
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def stage(work):
     work=work.resolve();assert work.parent==(ROOT/'output/validation').resolve();marker=json.loads((work/'.zjcs-validation.json').read_text(encoding='utf-8-sig'));assert marker['format']==1 and Path(marker['repository']).resolve()==ROOT

@@ -21,7 +21,7 @@ from refresh_current_weapon_meshes import same_native_fields
 from replace_current_native_images import serialization_format
 from stage_current_npc_skeleton_data import schema_inputs
 
-BASE = 'unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/'
+BASE = 'unity/Assets/Official/Dungeons/Native/AppearanceAssets/Npc/npc_middle_model/'
 RECEIPT = 'assets/reference/dungeon-ui/current-middle-source-carriers-source-manifest.json'
 PLAN = 'middle-source-plan.json'
 SELECTION = 'output/validation/current-priority-884-41b052df3487433a86571b3705753c32/inventory/resource-source-selection.json'

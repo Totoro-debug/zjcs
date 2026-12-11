@@ -11,7 +11,7 @@ from prepare_current_battle_hud import identity, work_directory
 
 
 SOURCE = ROOT / 'assets/reference/dungeon-ui/current-images-source-manifest.json'
-LEGACY = ROOT / 'unity/Assets/Official/Dungeons/884_156692'
+LEGACY = ROOT / 'unity/Assets/Official/Dungeons/Native'
 KEY = re.compile(r'm_RenderDataKey:\s*\{?([0-9a-f]{32}):')
 NAME = re.compile(r'(?m)^  m_Name: (.+)$')
 GUID = re.compile(r'(?m)^guid: ([0-9a-f]{32})$')
