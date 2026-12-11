@@ -8,6 +8,8 @@
 
 维护职业、晋升及自由转职；技能详见[技能目录](skills.md)。
 
+既有男女角色骨骼包按[当前骨骼来源](../../assets/reference/profession-ui/current-player-skeleton-packets-source-manifest.json)替换完整骨骼、图集区域及原有动作范围，保留本地资源路径和 GUID。官方当前分段动画中已不存在的 `home/eat_03` 不保留旧载荷，其余新版未使用动作不主动接入。杯子骨骼增加的缩放与剪切物理参数由共用独立解算器处理；格式变化的 Unity 导入、全部既有动画采样、皮肤初始化、物理及身体网格渲染见[格式接入凭据](../../assets/reference/profession-ui/current-player-skeleton-format-source-manifest.json)。完整角色装配、界面和存档流程分别维护。
+
 既有界面音效按[当前音频来源](../../assets/reference/current-standalone-ui-audio-source-manifest.json)保留 GUID 与导入格式，媒体位置及增益取自当前原生播放图；共用处理约定见[官方来源](../../assets/reference/SOURCES.md)。
 
 职业界面已有的等级提示与选中循环片段按[当前原生片段](../../assets/reference/current-existing-ui-clip-weights-source-manifest.json)维护完整曲线权重，沿用原有字段格式、播放参数与资源身份。
