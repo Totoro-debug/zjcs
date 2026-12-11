@@ -1,0 +1,101 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "native_inputs": {
+    "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
+    "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+  },
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
+      "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+    },
+    {
+      "path": "scripts/convert_official_skeletons.py",
+      "sha256": "0fb0a8a61ff0d8405789aa8ca79c62a39c193ac9506029fe2e4afb65765c4ca6"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeButterflies/home_butterfly_SkeletonData.skeleton-source.txt",
+      "sha256": "a384f646acecfaee002d609a02ecb9c1f716fe28f6ab65946f8c259ece3ffe41",
+      "meta_sha256": "a52ab784977775adcfed83027150a1f92c65b9ae4a5305c5d0b3f20a7d766adc",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_home_home_butterfly.bundle",
+        "bundle_hash": "57a1262163b47e81310d4dc97d5e3f66",
+        "path_id": "3889175217734607657",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/57a1262163b47e81310d4dc97d5e3f66.bundle",
+        "raw_size": 83030,
+        "raw_sha256": "8983abcc8458d0a7606fb9ba1bb7e92ef5297b2cdf5ae5eafadcb2c48be8e711"
+      },
+      "object_sha256": "7c6ef32c8d132e43b1221abcbe256fe347b5a2a27c8612272f883ce32e77c6ec",
+      "raw_sha256": "ce762ac112649f6b3819354a2978ccb4a00aeb72cb781f87943284477c2a773c",
+      "format": "Same decoded skeleton JSON field/type layout and existing animation selection; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeButterflies/home_butterfly_SkeletonData.atlas-source.txt",
+      "sha256": "143241da3b1a1144865bf32c28f87e3d8a2f003077d077dec4ddbb6ef68e6349",
+      "meta_sha256": "208f1159d217cdcfc891efe3b2559f0771e75cdbded7e70e702d8b786ed6e067",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_home_home_butterfly.bundle",
+        "bundle_hash": "57a1262163b47e81310d4dc97d5e3f66",
+        "path_id": "2700414990135308357",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/57a1262163b47e81310d4dc97d5e3f66.bundle",
+        "raw_size": 83030,
+        "raw_sha256": "8983abcc8458d0a7606fb9ba1bb7e92ef5297b2cdf5ae5eafadcb2c48be8e711"
+      },
+      "object_sha256": "20e639b290b9d3452f391d3a1297645805465e48c2ce89b3744bdedfa2091f0a",
+      "raw_sha256": "143241da3b1a1144865bf32c28f87e3d8a2f003077d077dec4ddbb6ef68e6349",
+      "format": "Same UTF-8 atlas text format and page/region data; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeButterflies/Effect_Butterfly_SkeletonData.skeleton-source.txt",
+      "sha256": "252048aa7be4fa1bda89334e29382cffee7a98deafcc08cf4bb83bef768dbb0b",
+      "meta_sha256": "221c5492d8a3220401136865fdbf97dddb6ca1dcc2d1b5c29425e6394d9ca409",
+      "source": {
+        "bundle": "defaultpackage_share_59d476a8ec81fca5d04ff10b20762f4c.bundle",
+        "bundle_hash": "518aa50cb7a66bb431cb6548566bac89",
+        "path_id": "-6949632952589879654",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/518aa50cb7a66bb431cb6548566bac89.bundle",
+        "raw_size": 21324,
+        "raw_sha256": "bf19436ceb888d0bf93d3cd615463591f0eb3f767d5540c75409c0fe9f643f6e"
+      },
+      "object_sha256": "97dd3c75102600b67f88152bc8fd2c6960b112ab4b735b5e4919f431931f9796",
+      "raw_sha256": "df8648ae5af9b192ef35dca51b12c103a458d37590a210cd7ab72f1581667527",
+      "format": "Same decoded skeleton JSON field/type layout and existing animation selection; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeButterflies/Effect_Butterfly_SkeletonData.atlas-source.txt",
+      "sha256": "28c0eeebc371ccd4750ba475e0cb5fdbdfa38cdc05f12b598c6dc84bd26c113a",
+      "meta_sha256": "17ceef9edbec002afb917ab1a7ee808c7ffe2d72fb69bbcf07a0244609f12a63",
+      "source": {
+        "bundle": "defaultpackage_share_59d476a8ec81fca5d04ff10b20762f4c.bundle",
+        "bundle_hash": "518aa50cb7a66bb431cb6548566bac89",
+        "path_id": "4518037222550064363",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/518aa50cb7a66bb431cb6548566bac89.bundle",
+        "raw_size": 21324,
+        "raw_sha256": "bf19436ceb888d0bf93d3cd615463591f0eb3f767d5540c75409c0fe9f643f6e"
+      },
+      "object_sha256": "c2f9615cc1418cee6313865e1112fe8b0c4de1057207a4c29e085cef0867f7f5",
+      "raw_sha256": "28c0eeebc371ccd4750ba475e0cb5fdbdfa38cdc05f12b598c6dc84bd26c113a",
+      "format": "Same UTF-8 atlas text format and page/region data; direct replacement"
+    }
+  ],
+  "operation": "Reinstall only the selected existing skeleton and atlas text resources from current complete native inputs; preserve the existing model and animation selection. Runtime definitions, renderer, texture and material references are maintained separately"
+}
