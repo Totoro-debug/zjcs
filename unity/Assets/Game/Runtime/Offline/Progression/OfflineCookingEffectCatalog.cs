@@ -12,7 +12,7 @@ namespace Zjcs.Offline.Progression
 {
     public sealed class OfflineCookingEffectCatalog
     {
-        public const string Manifest = null;
+        public const string Manifest = "911_156995";
         [Serializable] private sealed class Hashes { public string Manifest, EffectsSha256, SkillPropertiesSha256; }
         [Serializable] private sealed class Scope { public int Id; public string ConditionJson; }
         [Serializable] private sealed class Property { public int Id; public long Value; }
