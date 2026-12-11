@@ -1,8 +1,10 @@
-param([Parameter(Mandatory)][string]$Workspace, [Parameter(Mandatory)][string]$ResumeProfile)
+param([Parameter(Mandatory)][string]$Workspace, [string]$ResumeProfile)
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'unity_isolated_desktop.ps1')
 $work = [IO.Path]::GetFullPath($Workspace)
-python (Join-Path $PSScriptRoot 'prepare_map10_chick_flight_validation.py') --workspace $work --resume-profile ([IO.Path]::GetFullPath($ResumeProfile))
+$prepare = @((Join-Path $PSScriptRoot 'prepare_map10_chick_flight_validation.py'), '--workspace', $work)
+if ($ResumeProfile) { $prepare += @('--resume-profile', [IO.Path]::GetFullPath($ResumeProfile)) }
+python @prepare
 if ($LASTEXITCODE -ne 0) { throw 'Original island flight staging failed.' }
 $log = Join-Path $work ('map10-chick-flights-' + [guid]::NewGuid().ToString('N') + '.log')
 $launch = Start-UnityOnIsolatedDesktop -Workspace $work -Editor 'D:/Tool/Unity/Editor/Unity.exe' -ArgumentList @(

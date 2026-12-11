@@ -31,16 +31,21 @@ def prepare(work, resume_profile):
     if text.count(marker) != 1:
         raise ValueError('Review the changed rescue prefix')
     text = text.replace(marker, marker + '\n                    yield return Map10ChickFlightValidation.Check(runtime);')
-    marker = 'else Map10SavingChickValidation.VerifyRestored(runtime);'
+    if resume_profile is not None:
+        marker = 'else Map10SavingChickValidation.VerifyRestored(runtime);'
+        replacement = 'else { Map10SavingChickValidation.VerifyRestored(runtime); Map10ChickFlightValidation.VerifyRestored(runtime); }'
+    else:
+        marker = 'Map10SavingChickValidation.VerifyRestored(reopened);'
+        replacement = marker + '\n            Map10ChickFlightValidation.VerifyRestored(reopened);'
     if text.count(marker) != 1:
         raise ValueError('Review the changed cold-reopen boundary')
-    text = text.replace(marker, 'else { Map10SavingChickValidation.VerifyRestored(runtime); Map10ChickFlightValidation.VerifyRestored(runtime); }')
+    text = text.replace(marker, replacement)
     entry.write_text(text, 'utf8', newline='\n')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workspace', required=True, type=Path)
-    parser.add_argument('--resume-profile', required=True, type=Path)
+    parser.add_argument('--resume-profile', type=Path)
     args = parser.parse_args()
-    prepare(args.workspace.resolve(), args.resume_profile.resolve())
+    prepare(args.workspace.resolve(), args.resume_profile.resolve() if args.resume_profile else None)
