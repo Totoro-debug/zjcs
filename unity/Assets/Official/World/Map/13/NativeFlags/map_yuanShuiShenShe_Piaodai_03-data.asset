@@ -1,0 +1,553 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a498d060085d5947917c37f1dbc94e8, type: 3}
+  m_Name: map_yuanShuiShenShe_Piaodai_03
+  m_EditorClassIdentifier:
+  Scale: 0.009999999776482582
+  Duration: 2.6666667
+  Bones:
+  - Name: root
+    Parent: -1
+    Position: {x: 0.0, y: 0.0}
+    Rotation: 0.0
+  - Name: bone
+    Parent: 0
+    Position: {x: 0.0, y: 0.0}
+    Rotation: 0.0
+  - Name: bone2
+    Parent: 1
+    Position: {x: -0.16825489699840546, y: 217.7928466796875}
+    Rotation: 0.0
+  - Name: bone3
+    Parent: 2
+    Position: {x: -19.891876220703125, y: -6.46063232421875}
+    Rotation: -90.00000762939453
+  - Name: bone4
+    Parent: 3
+    Position: {x: 29.345993041992188, y: 1.9073486328125e-06}
+    Rotation: 1.9801975668087834e-06
+  - Name: bone5
+    Parent: 4
+    Position: {x: 55.18794250488281, y: -1.9073486328125e-06}
+    Rotation: 0.0
+  - Name: bone6
+    Parent: 5
+    Position: {x: 35.03997039794922, y: 0.0}
+    Rotation: 1.0050595998764038
+  - Name: bone7
+    Parent: 6
+    Position: {x: 24.969833374023438, y: 0.0}
+    Rotation: -1.0050569772720337
+  - Name: bone8
+    Parent: 7
+    Position: {x: 21.899982452392578, y: -1.9073486328125e-06}
+    Rotation: 0.0
+  - Name: bone9
+    Parent: 2
+    Position: {x: 20.020950317382812, y: -6.46063232421875}
+    Rotation: -90.00000762939453
+  - Name: bone10
+    Parent: 9
+    Position: {x: 29.345993041992188, y: 1.9073486328125e-06}
+    Rotation: 1.9801975668087834e-06
+  - Name: bone11
+    Parent: 10
+    Position: {x: 55.18794250488281, y: -1.9073486328125e-06}
+    Rotation: 0.0
+  - Name: bone12
+    Parent: 11
+    Position: {x: 35.03997039794922, y: 0.0}
+    Rotation: 1.0050595998764038
+  - Name: bone13
+    Parent: 12
+    Position: {x: 24.969833374023438, y: 0.0}
+    Rotation: -1.0050569772720337
+  - Name: bone14
+    Parent: 13
+    Position: {x: 21.899982452392578, y: -1.9073486328125e-06}
+    Rotation: 0.0
+  Vertices:
+  - {First: 0, Count: 4}
+  - {First: 4, Count: 4}
+  - {First: 8, Count: 4}
+  - {First: 12, Count: 4}
+  - {First: 16, Count: 4}
+  - {First: 20, Count: 4}
+  - {First: 24, Count: 3}
+  - {First: 27, Count: 3}
+  - {First: 30, Count: 4}
+  - {First: 34, Count: 3}
+  - {First: 37, Count: 3}
+  - {First: 40, Count: 3}
+  - {First: 43, Count: 3}
+  - {First: 46, Count: 3}
+  - {First: 49, Count: 4}
+  - {First: 53, Count: 3}
+  - {First: 56, Count: 3}
+  - {First: 59, Count: 4}
+  - {First: 63, Count: 4}
+  - {First: 67, Count: 4}
+  - {First: 71, Count: 4}
+  - {First: 75, Count: 4}
+  - {First: 79, Count: 4}
+  - {First: 83, Count: 4}
+  - {First: 87, Count: 2}
+  - {First: 89, Count: 2}
+  - {First: 91, Count: 4}
+  Influences:
+  - Bone: 8
+    Position: {x: 19.00119972229004, y: 48.53702163696289}
+    Weight: 0.2109600007534027
+  - Bone: 12
+    Position: {x: 66.01600646972656, y: 7.905429840087891}
+    Weight: 0.1080700010061264
+  - Bone: 13
+    Position: {x: 40.901180267333984, y: 8.624190330505371}
+    Weight: 0.1923999935388565
+  - Bone: 14
+    Position: {x: 19.00119972229004, y: 8.624190330505371}
+    Weight: 0.4885700047016144
+  - Bone: 7
+    Position: {x: 40.901180267333984, y: 20.037019729614258}
+    Weight: 0.11994999647140503
+  - Bone: 8
+    Position: {x: 19.00119972229004, y: 20.037019729614258}
+    Weight: 0.3763299882411957
+  - Bone: 13
+    Position: {x: 40.901180267333984, y: -19.875810623168945}
+    Weight: 0.09375999867916107
+  - Bone: 14
+    Position: {x: 19.00119972229004, y: -19.875810623168945}
+    Weight: 0.4099699854850769
+  - Bone: 6
+    Position: {x: 65.71629333496094, y: -9.179109573364258}
+    Weight: 0.10068999975919724
+  - Bone: 7
+    Position: {x: 40.901180267333984, y: -8.462980270385742}
+    Weight: 0.22832000255584717
+  - Bone: 8
+    Position: {x: 19.00119972229004, y: -8.462980270385742}
+    Weight: 0.4468599855899811
+  - Bone: 14
+    Position: {x: 19.00119972229004, y: -48.37580871582031}
+    Weight: 0.22412000596523285
+  - Bone: 5
+    Position: {x: 77.15715026855469, y: -8.02499008178711}
+    Weight: 0.10694999992847443
+  - Bone: 6
+    Position: {x: 41.969940185546875, y: -8.762519836425781}
+    Weight: 0.22419999539852142
+  - Bone: 7
+    Position: {x: 17.15118980407715, y: -8.462980270385742}
+    Weight: 0.3566100001335144
+  - Bone: 8
+    Position: {x: -4.748799800872803, y: -8.462980270385742}
+    Weight: 0.3122299909591675
+  - Bone: 5
+    Position: {x: 53.40715026855469, y: -8.02499008178711}
+    Weight: 0.2996000051498413
+  - Bone: 6
+    Position: {x: 18.223590850830078, y: -8.345930099487305}
+    Weight: 0.3285500109195709
+  - Bone: 7
+    Position: {x: -6.598820209503174, y: -8.462980270385742}
+    Weight: 0.24262000620365143
+  - Bone: 8
+    Position: {x: -28.49880027770996, y: -8.462980270385742}
+    Weight: 0.1292400062084198
+  - Bone: 4
+    Position: {x: 84.8450927734375, y: -8.024999618530273}
+    Weight: 0.15018999576568604
+  - Bone: 5
+    Position: {x: 29.657150268554688, y: -8.024999618530273}
+    Weight: 0.49079999327659607
+  - Bone: 6
+    Position: {x: -5.522749900817871, y: -7.92933988571167}
+    Weight: 0.2337699979543686
+  - Bone: 7
+    Position: {x: -30.348819732666016, y: -8.462980270385742}
+    Weight: 0.1252399981021881
+  - Bone: 4
+    Position: {x: 61.095088958740234, y: -8.024999618530273}
+    Weight: 0.3943299949169159
+  - Bone: 5
+    Position: {x: 5.907149791717529, y: -8.024999618530273}
+    Weight: 0.48330000042915344
+  - Bone: 6
+    Position: {x: -29.269100189208984, y: -7.512750148773193}
+    Weight: 0.12236999720335007
+  - Bone: 3
+    Position: {x: 66.69109344482422, y: -8.02499008178711}
+    Weight: 0.11202000081539154
+  - Bone: 4
+    Position: {x: 37.345088958740234, y: -8.024999618530273}
+    Weight: 0.599839985370636
+  - Bone: 5
+    Position: {x: -17.842849731445312, y: -8.024999618530273}
+    Weight: 0.2881399989128113
+  - Bone: 3
+    Position: {x: 42.94108963012695, y: -8.024999618530273}
+    Weight: 0.22175000607967377
+  - Bone: 4
+    Position: {x: 13.59508991241455, y: -8.024999618530273}
+    Weight: 0.5749800205230713
+  - Bone: 5
+    Position: {x: -41.59284973144531, y: -8.024999618530273}
+    Weight: 0.09216000139713287
+  - Bone: 2
+    Position: {x: -27.916879653930664, y: -49.40171813964844}
+    Weight: 0.11111000180244446
+  - Bone: 3
+    Position: {x: 19.191089630126953, y: -8.024999618530273}
+    Weight: 0.3326199948787689
+  - Bone: 4
+    Position: {x: -10.15491008758545, y: -8.024999618530273}
+    Weight: 0.33403998613357544
+  - Bone: 2
+    Position: {x: -27.916879653930664, y: -25.65172004699707}
+    Weight: 0.3333300054073334
+  - Bone: 3
+    Position: {x: -4.558909893035889, y: -8.024999618530273}
+    Weight: 0.22175000607967377
+  - Bone: 4
+    Position: {x: -33.904911041259766, y: -8.024999618530273}
+    Weight: 0.1115799993276596
+  - Bone: 2
+    Position: {x: -27.916879653930664, y: -1.9017200469970703}
+    Weight: 0.666670024394989
+  - Bone: 3
+    Position: {x: -4.558909893035889, y: 20.475000381469727}
+    Weight: 0.11096999794244766
+  - Bone: 9
+    Position: {x: -4.558909893035889, y: -19.437829971313477}
+    Weight: 0.11060000211000443
+  - Bone: 2
+    Position: {x: 0.5831199884414673, y: -1.9017000198364258}
+    Weight: 0.7784299850463867
+  - Bone: 9
+    Position: {x: -4.558909893035889, y: 9.062170028686523}
+    Weight: 0.22101999819278717
+  - Bone: 10
+    Position: {x: -33.904911041259766, y: 9.062170028686523}
+    Weight: 0.11231999844312668
+  - Bone: 2
+    Position: {x: 29.083120346069336, y: -1.9017200469970703}
+    Weight: 0.666670024394989
+  - Bone: 9
+    Position: {x: 19.191089630126953, y: 9.062179565429688}
+    Weight: 0.3315199911594391
+  - Bone: 10
+    Position: {x: -10.15491008758545, y: 9.062170028686523}
+    Weight: 0.3351399898529053
+  - Bone: 2
+    Position: {x: 29.083120346069336, y: -25.65172004699707}
+    Weight: 0.3333300054073334
+  - Bone: 9
+    Position: {x: 42.94110107421875, y: 9.062179565429688}
+    Weight: 0.22101999819278717
+  - Bone: 10
+    Position: {x: 13.595109939575195, y: 9.062170028686523}
+    Weight: 0.563040018081665
+  - Bone: 11
+    Position: {x: -41.592830657958984, y: 9.062179565429688}
+    Weight: 0.1048400029540062
+  - Bone: 2
+    Position: {x: 29.083120346069336, y: -49.401729583740234}
+    Weight: 0.11111000180244446
+  - Bone: 9
+    Position: {x: 66.69110107421875, y: 9.062179565429688}
+    Weight: 0.11246000230312347
+  - Bone: 10
+    Position: {x: 37.34511184692383, y: 9.062170028686523}
+    Weight: 0.5787699818611145
+  - Bone: 11
+    Position: {x: -17.842830657958984, y: 9.062179565429688}
+    Weight: 0.30877000093460083
+  - Bone: 10
+    Position: {x: 61.095088958740234, y: 9.062170028686523}
+    Weight: 0.353659987449646
+  - Bone: 11
+    Position: {x: 5.907149791717529, y: 9.062179565429688}
+    Weight: 0.5041099786758423
+  - Bone: 12
+    Position: {x: -28.969379425048828, y: 9.571789741516113}
+    Weight: 0.14223000407218933
+  - Bone: 10
+    Position: {x: 84.8450927734375, y: 9.062170028686523}
+    Weight: 0.12599000334739685
+  - Bone: 11
+    Position: {x: 29.657150268554688, y: 9.062179565429688}
+    Weight: 0.5001099705696106
+  - Bone: 12
+    Position: {x: -5.223030090332031, y: 9.155200004577637}
+    Weight: 0.2708800137042999
+  - Bone: 13
+    Position: {x: -30.348819732666016, y: 8.624190330505371}
+    Weight: 0.10301999747753143
+  - Bone: 11
+    Position: {x: 53.40713882446289, y: 9.062179565429688}
+    Weight: 0.2941499948501587
+  - Bone: 12
+    Position: {x: 18.523300170898438, y: 8.73861026763916}
+    Weight: 0.35760000348091125
+  - Bone: 13
+    Position: {x: -6.598830223083496, y: 8.624190330505371}
+    Weight: 0.19923999905586243
+  - Bone: 14
+    Position: {x: -28.498809814453125, y: 8.624190330505371}
+    Weight: 0.14901000261306763
+  - Bone: 11
+    Position: {x: 77.15715026855469, y: 9.062179565429688}
+    Weight: 0.09911999851465225
+  - Bone: 12
+    Position: {x: 42.26966094970703, y: 8.322030067443848}
+    Weight: 0.24438999593257904
+  - Bone: 13
+    Position: {x: 17.151180267333984, y: 8.624190330505371}
+    Weight: 0.3032299876213074
+  - Bone: 14
+    Position: {x: -4.748799800872803, y: 8.624199867248535}
+    Weight: 0.3532699942588806
+  - Bone: 7
+    Position: {x: 17.151180267333984, y: 20.037019729614258}
+    Weight: 0.4046500027179718
+  - Bone: 8
+    Position: {x: -4.748799800872803, y: 20.037019729614258}
+    Weight: 0.1130400002002716
+  - Bone: 13
+    Position: {x: 17.151180267333984, y: -19.875810623168945}
+    Weight: 0.3089599907398224
+  - Bone: 14
+    Position: {x: -4.748799800872803, y: -19.875810623168945}
+    Weight: 0.17333999276161194
+  - Bone: 6
+    Position: {x: 18.723499298095703, y: 20.14967918395996}
+    Weight: 0.3333300054073334
+  - Bone: 7
+    Position: {x: -6.598820209503174, y: 20.037019729614258}
+    Weight: 0.16241000592708588
+  - Bone: 12
+    Position: {x: 18.02341079711914, y: -19.756999969482422}
+    Weight: 0.39632999897003174
+  - Bone: 13
+    Position: {x: -6.598820209503174, y: -19.875810623168945}
+    Weight: 0.10792999714612961
+  - Bone: 5
+    Position: {x: 29.657150268554688, y: 20.475000381469727}
+    Weight: 0.32881999015808105
+  - Bone: 6
+    Position: {x: -5.0228400230407715, y: 20.56627082824707}
+    Weight: 0.14836999773979187
+  - Bone: 11
+    Position: {x: 29.657150268554688, y: -19.437820434570312}
+    Weight: 0.35964998602867126
+  - Bone: 12
+    Position: {x: -5.722939968109131, y: -19.340410232543945}
+    Weight: 0.16315999627113342
+  - Bone: 4
+    Position: {x: 61.095088958740234, y: 20.475000381469727}
+    Weight: 0.17027999460697174
+  - Bone: 5
+    Position: {x: 5.907149791717529, y: 20.475000381469727}
+    Weight: 0.3080500066280365
+  - Bone: 10
+    Position: {x: 61.095088958740234, y: -19.437829971313477}
+    Weight: 0.10034000128507614
+  - Bone: 11
+    Position: {x: 5.907149791717529, y: -19.437820434570312}
+    Weight: 0.4213300049304962
+  - Bone: 4
+    Position: {x: 37.345088958740234, y: 20.475000381469727}
+    Weight: 0.5019800066947937
+  - Bone: 10
+    Position: {x: 37.345088958740234, y: -19.437829971313477}
+    Weight: 0.4980199933052063
+  - Bone: 4
+    Position: {x: 13.59508991241455, y: 20.475000381469727}
+    Weight: 0.489980012178421
+  - Bone: 10
+    Position: {x: 13.59508991241455, y: -19.437829971313477}
+    Weight: 0.5100200176239014
+  - Bone: 3
+    Position: {x: 19.191089630126953, y: 20.475000381469727}
+    Weight: 0.4252299964427948
+  - Bone: 4
+    Position: {x: -10.15491008758545, y: 20.475000381469727}
+    Weight: 0.062300000339746475
+  - Bone: 9
+    Position: {x: 19.191089630126953, y: -19.437820434570312}
+    Weight: 0.4480699896812439
+  - Bone: 10
+    Position: {x: -10.15491008758545, y: -19.437829971313477}
+    Weight: 0.064410001039505
+  UV:
+  - {x: 0.921875, y: 0.020408162847161293}
+  - {x: 0.4765625, y: 0.020408162847161293}
+  - {x: 0.03125, y: 0.020408162847161293}
+  - {x: 0.03125, y: 0.14158163964748383}
+  - {x: 0.03125, y: 0.2627550959587097}
+  - {x: 0.03125, y: 0.3839285671710968}
+  - {x: 0.03125, y: 0.5051020383834839}
+  - {x: 0.03125, y: 0.6262755393981934}
+  - {x: 0.03125, y: 0.7474489808082581}
+  - {x: 0.03125, y: 0.8686224222183228}
+  - {x: 0.03125, y: 0.9897959232330322}
+  - {x: 0.4765625, y: 0.9897959232330322}
+  - {x: 0.921875, y: 0.9897959232330322}
+  - {x: 0.921875, y: 0.8686224222183228}
+  - {x: 0.921875, y: 0.7474489808082581}
+  - {x: 0.921875, y: 0.6262755393981934}
+  - {x: 0.921875, y: 0.5051020383834839}
+  - {x: 0.921875, y: 0.3839285671710968}
+  - {x: 0.921875, y: 0.2627550959587097}
+  - {x: 0.921875, y: 0.14158163964748383}
+  - {x: 0.4765625, y: 0.14158163964748383}
+  - {x: 0.4765625, y: 0.2627550959587097}
+  - {x: 0.4765625, y: 0.3839285671710968}
+  - {x: 0.4765625, y: 0.5051020383834839}
+  - {x: 0.4765625, y: 0.6262755393981934}
+  - {x: 0.4765625, y: 0.7474489808082581}
+  - {x: 0.4765625, y: 0.8686224222183228}
+  Triangles: 1a0000000b0000000c000000090000000a0000000b0000001a000000090000000b00000000000000010000001300000001000000140000001300000013000000140000001200000014000000150000001200000012000000150000001100000015000000160000001100000011000000160000001000000016000000170000001000000010000000170000000f00000017000000180000000f0000000f000000180000000e00000018000000190000000e0000000e000000190000000d000000190000001a0000000d0000000d0000001a0000000c00000001000000020000001400000002000000030000001400000014000000030000001500000003000000040000001500000015000000040000001600000004000000050000001600000016000000050000001700000005000000060000001700000017000000060000001800000006000000070000001800000018000000070000001900000007000000080000001900000019000000080000001a00000008000000090000001a000000
+  Material: {fileID: 2100000, guid: 0636dfe1fe1ee31723bc1d86402d2abb, type: 2}
+  Controller: {fileID: 9100000, guid: 8be549115c1b1eb419fbb2ad7a8ff243, type: 2}
+  Clip: {fileID: 7400000, guid: 4fb126296aef69e4c95d87bac7e25b42, type: 2}
+  RotationTracks:
+  - Bone: 3
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - {serializedVersion: 3, time: 0, value: -91.414505, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+      - {serializedVersion: 3, time: 1.3333334, value: -89.41048, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.3333335}
+      - {serializedVersion: 3, time: 2.6666667, value: -91.414505, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3333333, outWeight: 0.33333334}
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  - Bone: 4
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - {serializedVersion: 3, time: 0, value: -3.1399891, inSlope: 0, outSlope: -7.461058, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.3422226}
+      - {serializedVersion: 3, time: 0.33333334, value: -4.6254787, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3288887, outWeight: 0.3333334}
+      - {serializedVersion: 3, time: 1.6666667, value: 4.6588345, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333337, outWeight: 0.33481503}
+      - {serializedVersion: 3, time: 2.6666667, value: -3.1399891, inSlope: -7.867989, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3303702, outWeight: 0.33333334}
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  - Bone: 5
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - {serializedVersion: 3, time: 0, value: 0.016678572, inSlope: 0, outSlope: -10.23825, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33777773}
+      - {serializedVersion: 3, time: 0.6666667, value: -4.6254807, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33111113, outWeight: 0.33333346}
+      - {serializedVersion: 3, time: 2, value: 4.6588326, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3333333, outWeight: 0.33555576}
+      - {serializedVersion: 3, time: 2.6666667, value: 0.016678572, inSlope: -10.65611, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3288885, outWeight: 0.33333334}
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  - Bone: 6
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - {serializedVersion: 3, time: 0, value: 4.406733, inSlope: 0, outSlope: -11.551812, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33629662}
+      - {serializedVersion: 3, time: 1, value: -7.1457734, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3318519, outWeight: 0.33333346}
+      - {serializedVersion: 3, time: 2.3333335, value: 6.607206, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333337, outWeight: 0.33777747}
+      - {serializedVersion: 3, time: 2.6666667, value: 4.406733, inSlope: -12.187634, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.32444438, outWeight: 0.33333334}
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  - Bone: 7
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - {serializedVersion: 3, time: 0, value: 6.7924166, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333358}
+      - {serializedVersion: 3, time: 1.3333334, value: -9.21055, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3333334, outWeight: 0.3333334}
+      - {serializedVersion: 3, time: 2.6666667, value: 6.7924166, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3333333, outWeight: 0.33333334}
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  - Bone: 8
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - {serializedVersion: 3, time: 0, value: 8.763562, inSlope: 0, outSlope: 19.00703, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.3422226}
+      - {serializedVersion: 3, time: 0.33333334, value: 12.547842, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3288887, outWeight: 0.33333358}
+      - {serializedVersion: 3, time: 1.6666667, value: -11.103919, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333337, outWeight: 0.3348148}
+      - {serializedVersion: 3, time: 2.6666667, value: 8.763562, inSlope: 20.043678, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3303702, outWeight: 0.33333334}
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  - Bone: 9
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - {serializedVersion: 3, time: 0, value: -91.87707, inSlope: 0, outSlope: -3.2314444, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.3422226}
+      - {serializedVersion: 3, time: 0.33333334, value: -92.52045, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3288887, outWeight: 0.3333334}
+      - {serializedVersion: 3, time: 1.6666667, value: -88.49934, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333337, outWeight: 0.33481503}
+      - {serializedVersion: 3, time: 2.6666667, value: -91.87707, inSlope: -3.4076893, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3303702, outWeight: 0.33333334}
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  - Bone: 10
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - {serializedVersion: 3, time: 0, value: 0.016680552, inSlope: 0, outSlope: -10.23825, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33777773}
+      - {serializedVersion: 3, time: 0.6666667, value: -4.6254787, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33111113, outWeight: 0.33333346}
+      - {serializedVersion: 3, time: 2, value: 4.6588345, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3333333, outWeight: 0.33555576}
+      - {serializedVersion: 3, time: 2.6666667, value: 0.016680552, inSlope: -10.65611, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3288885, outWeight: 0.33333334}
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  - Bone: 11
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - {serializedVersion: 3, time: 0, value: 3.1733453, inSlope: 0, outSlope: -7.798358, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33629662}
+      - {serializedVersion: 3, time: 1, value: -4.6254807, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3318519, outWeight: 0.33333346}
+      - {serializedVersion: 3, time: 2.3333335, value: 4.6588326, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333337, outWeight: 0.33777747}
+      - {serializedVersion: 3, time: 2.6666667, value: 3.1733453, inSlope: -8.227583, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.32444438, outWeight: 0.33333334}
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  - Bone: 12
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - {serializedVersion: 3, time: 0, value: 8.035814, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333358}
+      - {serializedVersion: 3, time: 1.3333334, value: -4.7791753, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3333334, outWeight: 0.3333334}
+      - {serializedVersion: 3, time: 2.6666667, value: 8.035814, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3333333, outWeight: 0.33333334}
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  - Bone: 13
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - {serializedVersion: 3, time: 0, value: 5.978476, inSlope: 0, outSlope: 15.000325, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.3422226}
+      - {serializedVersion: 3, time: 0.33333334, value: 8.965029, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3288887, outWeight: 0.33333358}
+      - {serializedVersion: 3, time: 1.6666667, value: -9.700924, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333337, outWeight: 0.3348148}
+      - {serializedVersion: 3, time: 2.6666667, value: 5.978476, inSlope: 15.818458, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3303702, outWeight: 0.33333334}
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  - Bone: 14
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - {serializedVersion: 3, time: 0, value: -0.16197276, inSlope: 0, outSlope: 28.584408, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33777773}
+      - {serializedVersion: 3, time: 0.6666667, value: 12.79858, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33111113, outWeight: 0.33333364}
+      - {serializedVersion: 3, time: 2, value: -13.122509, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.3333333, outWeight: 0.33555576}
+      - {serializedVersion: 3, time: 2.6666667, value: -0.16197276, inSlope: 29.751007, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.32888886, outWeight: 0.33333334}
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
