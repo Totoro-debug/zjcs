@@ -1,0 +1,42 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "format_changed": false,
+  "generator_sha256": "45815576d56fa13d1e04379384c7e8b6723d45e9c297c831fc8fc835fa11452d",
+  "native_union": {
+    "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
+    "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+  },
+  "historical_receipt": {
+    "path": "assets/reference/official-map/map11-world-monsters-source-manifest.json",
+    "sha256": "dc02de147203159a539ec158d1cd04dc15a965d5255b0773285e1c60fd15efa2"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/11/Resources/Map11/Textures/MonsterShadow.png",
+      "previous_sha256": "d99038e52422e5299c1c7ebf2434dd88f12cc4645bf23aa3d8604c2316bdd610",
+      "sha256": "d99038e52422e5299c1c7ebf2434dd88f12cc4645bf23aa3d8604c2316bdd610",
+      "meta_sha256": "3b0b0a0aba03ae8e79b8036c050d48eefb0129acf5961611a46066fe17ef0fbb",
+      "source": {
+        "bundle": "defaultpackage_share_8133ca011e754cbd65529825da08ddc4.bundle",
+        "bundle_hash": "c9953fe436882fe25d61636a4f435b8d",
+        "path_id": "-1641328942650294471",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/c9953fe436882fe25d61636a4f435b8d.bundle",
+        "raw_size": 25912,
+        "raw_sha256": "404f3f44313a49c7aa7494c9c0e9cda7aa8fc4e0af0baab5941f3e85f06483b9"
+      },
+      "object_sha256": "ad70f13c82f55f772d92f750edcba2bcf37638901f4e433f0fcfc91213032be2",
+      "pixels_sha256": "e65eca3a30cfce61729796b6cc635223e8ad26a51a34831f687041527427516e",
+      "size": [
+        717,
+        272
+      ],
+      "mode": "RGBA"
+    }
+  ],
+  "operation": "Replace only the installed monster shadow PNG from its recorded bundle and native Texture2D identity. Preserve PNG dimensions, channels, importer, GUID and loading path. Identical pixels retain installed bytes. Prefab, animation and shadow-follow rules have separate provenance."
+}
