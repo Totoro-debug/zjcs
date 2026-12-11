@@ -135,6 +135,7 @@ namespace Zjcs.Offline.Home
     public sealed class OfflineHomeMail
     {
         public long Id;
+        public long CreateUnixSeconds;
         public long ExpireUnixSeconds;
         public int Status;
         public string Sender;
@@ -443,7 +444,10 @@ namespace Zjcs.Offline.Home
         {
             if (!IsValidMail(mail) || Save.Mail.Any(value => value.Id == mail.Id)) return false;
             OfflineHomeSave next = Clone(Save);
-            next.Mail.Add(CloneMail(mail));
+            OfflineHomeMail stored = CloneMail(mail);
+            if (stored.CreateUnixSeconds <= 0)
+                stored.CreateUnixSeconds = Math.Max(Save.LastLocalUnixSeconds, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+            next.Mail.Add(stored);
             return Commit(next);
         }
 

@@ -1003,7 +1003,9 @@ namespace Zjcs.Presentation.Home
                     HomeUiRenderer rowRenderer = Renderer();
                     GameObject row = rowRenderer.Create("mail_row", content, null);
                     rowRenderer.SetTextByName("Mail_Title", mail.Subject);
-                    rowRenderer.SetTextByName("DateText", string.Empty);
+                    rowRenderer.SetTextByName("DateText", mail.CreateUnixSeconds > 0
+                        ? DateTimeOffset.FromUnixTimeSeconds(mail.CreateUnixSeconds).ToLocalTime().ToString("yyyy-MM-dd")
+                        : string.Empty);
                     rowRenderer.SetActiveByName("MailUnReadImage", mail.Status == 0);
                     rowRenderer.SetActiveByName("MailReadImage", mail.Status != 0);
                     rowRenderer.SetActiveByName("RewardContent", mail.Attachments.Count > 0);
@@ -1108,18 +1110,30 @@ namespace Zjcs.Presentation.Home
             host.Session.MarkMailRead(mailId);
             OpenDialog("mail_content", (renderer, panel) =>
             {
-                renderer.SetTextByName("TitleText", mail.Subject);
-                renderer.SetTextByName("TextFrom", mail.Sender);
-                renderer.SetTextByName("TextTime", string.Empty);
-                renderer.SetTextByName("TextArticleTitle", string.Empty);
-                renderer.SetTextByName("TextArticle", mail.Body);
+                bool hasAttachments = mail.Attachments.Count > 0;
+                string contentPath = hasAttachments
+                    ? "/MailContentDialog/BgDialog1/Content/Content/MailContentGiveItem"
+                    : "/MailContentDialog/BgDialog1/Content/Content/MailContent";
+                string date = mail.CreateUnixSeconds > 0
+                    ? DateTimeOffset.FromUnixTimeSeconds(mail.CreateUnixSeconds).ToLocalTime().ToString("yyyy-MM-dd")
+                    : string.Empty;
+                renderer.SetText("/MailContentDialog/BgDialog1/BgImg/BgTitle/TitleText", mail.Subject);
+                renderer.SetText(contentPath + "/Info/From/TextFrom", mail.Sender);
+                renderer.SetText(contentPath + "/Info/Time/TextTime", date);
+                renderer.SetText(contentPath + "/TextContent/ScrollRect/Viewport/Content/TextArticleTitle", mail.Subject);
+                renderer.SetText(contentPath + "/TextContent/ScrollRect/Viewport/Content/TextArticle", mail.Body);
+                renderer.SetActiveByName("MailContent", !hasAttachments);
+                renderer.SetActiveByName("MailContentGiveItem", hasAttachments);
+                renderer.SetActiveByName("PickUpBtn", hasAttachments && mail.Status < 2);
                 Button confirm = FirstButton(renderer, "ComfirmBtn");
-                if (confirm != null) confirm.onClick.AddListener(() =>
+                if (confirm != null) confirm.onClick.AddListener(CloseDialog);
+                Button pickup = FirstButton(renderer, "PickUpBtn");
+                if (pickup != null) pickup.onClick.AddListener(() =>
                 {
-                    if (mail.Attachments.Count > 0)
-                        host.Session.CollectMailAttachments(mail.Id,
-                            "home:mail:" + mail.Id + ":" + Guid.NewGuid().ToString("N"));
-                    host.DrainHomeInventory();
+                    bool collected = host.Session.CollectMailAttachments(mail.Id,
+                        "home:mail:" + mail.Id + ":" + Guid.NewGuid().ToString("N"));
+                    if (collected) host.DrainHomeInventory();
+                    Notify(collected ? "邮件附件已领取" : "邮件附件无法领取");
                     CloseDialog();
                     ShowMail();
                 });
