@@ -14,6 +14,8 @@
 
 已安装的格子迷雾子树按[当前完整原生图来源](../../assets/reference/official-map/current-mainline-fog-prefabs-source-manifest.json)维护；对象字节、完整层级和实际外部引用目标一致时，沿用已有父级脱离适配、预制体载荷和资源标识。共享素材与可见性执行规则分别维护来源。
 
+山之国、泽之国与龙之国既有区域激活动画按[当前区域动画来源](../../assets/reference/official-map/current-map-region-active-clips-source-manifest.json)维护；完整官方包及已安装原生载荷一致时保留曲线、片段设置、脚本别名、GUID 和对象编号。环境层级、照明组件及脚本实现分别维护来源。
+
 地图 10 至 14 的既有小地图区域目录按[当前目录来源](../../assets/reference/official-map/current-minimap-region-catalogs-source-manifest.json)维护，区域 ID、资源地址和预制体对象引用逐项对应当前输入，沿用原有目录内容及 GUID。
 
 既有小地图标记的逻辑路径和预制体引用按[当前标记目录来源](../../assets/reference/official-map/current-minimap-marker-catalog-source-manifest.json)维护，保留已接入范围和资源身份。
