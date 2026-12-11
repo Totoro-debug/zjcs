@@ -11,6 +11,7 @@ namespace Zjcs.Presentation.World
         private const string CatalogPath = "Map15/Group/group-catalog";
         private readonly Dictionary<int, MapReference> maps = new Dictionary<int, MapReference>();
         private readonly Dictionary<int, EntityTemplate> templates = new Dictionary<int, EntityTemplate>();
+        public string Manifest { get; private set; }
 
         [Serializable] public sealed class GroupFile
         {
@@ -83,14 +84,15 @@ namespace Zjcs.Presentation.World
 
         private OfficialMap15GroupDataCatalog(GroupFile group, TemplateFile templateFile)
         {
-            if (group == null || group.manifest != Manifest || group.mapGroupId != 15
+            if (group == null || string.IsNullOrEmpty(group.manifest) || group.mapGroupId != 15
                 || group.maps == null || group.maps.Length != 60 || group.counts == null
                 || group.counts.regions != 118 || group.counts.placements != 2899
                 || group.counts.templates != 82 || group.counts.components != 23291)
                 throw new InvalidDataException("Official Map15 group catalog is incomplete or stale.");
-            if (templateFile == null || templateFile.manifest != Manifest || templateFile.templates == null
+            if (templateFile == null || templateFile.manifest != group.manifest || templateFile.templates == null
                 || templateFile.templates.Length != group.counts.templates)
                 throw new InvalidDataException("Official Map15 entity templates are incomplete or stale.");
+            Manifest = group.manifest;
 
             foreach (MapReference map in group.maps)
             {
