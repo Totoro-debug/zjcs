@@ -18,7 +18,7 @@
 
 变化包中保留的水魔录制片段按[当前完整片段来源](../../assets/reference/official-map/current-map14-recorded-clip-source-manifest.json)维护；所属 Timeline 与其可达完整对象图的当前类型化字段及引用路径一致时，沿用既有时序、曲线、脚本投影及资源身份，演员绑定和脚本实现分别维护来源。
 
-水魔 StoryShow05 的既有 Timeline 图按[当前原生来源](../../assets/reference/official-map/current-map14-suimo-storyshow05-source-manifest.json)核对；25 个可达对象的类型化字段及外部依赖路径与原图一致，保留序列化轨道顺序、剪辑时序、资源 GUID 和对象编号。动画演员、音频播放及剧情接入按各自来源维护。
+水魔 StoryShow05 的既有 Timeline 图按[当前原生来源](../../assets/reference/official-map/current-map14-suimo-storyshow05-source-manifest.json)核对；独立轨道、片段资产及包含动画和脚本对象的完整本地引用图按[当前轨道来源](../../assets/reference/official-map/current-map14-suimo-tracks-source-manifest.json)维护。完整原始对象字节、类型化字段及实际引用目标一致时保留轨道顺序、剪辑时序、资源 GUID 和对象编号；外部依赖载荷、演员、音频及剧情接入分别维护来源。
 
 已由当前 PCM 承接且无引用的旧 Vorbis 副本按[退役绑定](../../assets/reference/official-map/current-obsolete-map14-audio-source-manifest.json)清理，历史转换凭据保留原身份。
 
