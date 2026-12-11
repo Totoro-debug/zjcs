@@ -16,7 +16,7 @@
 
 既有弹窗与组队音效的当前媒体选择与增益另见[界面音效来源](../../assets/reference/current-standalone-ui-audio-source-manifest.json)，保留原有 WAV、GUID 与导入设置。
 
-地形分块、瓦片及关联精灵、纹理使用 `911_156995` 对应 APK 和资源，来源见[地形资源清单](../../assets/reference/official-map/map12-native-terrain-source-manifest.json)。
+地形分块、瓦片及关联精灵、纹理使用 `911_156995` 对应 APK 和资源，来源见[地形资源清单](../../assets/reference/official-map/map12-native-terrain-source-manifest.json)；既有地形目录的完整引用凭据见[当前地形目录绑定](../../assets/reference/official-map/current-map12-native-terrain-catalog-source-manifest.json)。
 
 部分既有场景、环境与区域标签纹理按相同来源直接替换，保留原有序列化布局、GUID 与加载路径；具体范围见[纹理补充绑定](../../assets/reference/current-editor-texture-assets-source-manifest.json)的本地图输出，不代表整张地图的其余原生资源已全部替换。
 
