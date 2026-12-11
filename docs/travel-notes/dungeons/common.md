@@ -6,6 +6,8 @@
 
 日常副本和竞技场的部分既有控件已核对当前原生对象及引用，内容一致的控件保留现有资源身份。[来源凭据](../../../assets/reference/dungeon-ui/current-identical-prefab-graphs-source-manifest.json)
 
+既有副本页签的动画覆盖控制器按[当前覆盖来源](../../../assets/reference/current-tab-override-controllers-source-manifest.json)维护，片段键的对象身份沿[素材共用约定](../../asset-management.md#目录与版本管理)。
+
 日常副本入口条目的既有布局和无匹配状态绑定按[当前来源](../../../assets/reference/dungeon-ui/current-entry-item-layout-source-manifest.json)维护；游记主页面的入口布局、状态与文本按[当前来源](../../../assets/reference/dungeon-ui/current-travel-entry-layout-source-manifest.json)维护。同一目录中的其他界面分别核对来源。
 
 - 公开副本入口跟随世界地图区域的公开状态。难度页签显示、解锁和进入使用各自的条件。各副本页保留官方条件，服务器阶位和开放天数按单机约定处理。[离线开放条件](../../common/offline-access.md)

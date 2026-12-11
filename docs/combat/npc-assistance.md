@@ -16,6 +16,8 @@
 
 组队下拉框的既有控制器和空闲片段按[当前下拉控件来源](../../assets/reference/npc-assistance/current-team-dropdown-controller-source-manifest.json)维护；完整状态机与当前共用控制器一致，三个动作分别对应现有当前片段，保留原目录、GUID、对象编号及导入设置。窗口层级及交互字段分别维护来源。
 
+组队页签的既有动画覆盖控制器按[当前覆盖来源](../../assets/reference/current-tab-override-controllers-source-manifest.json)维护，片段键的对象身份沿[素材共用约定](../asset-management.md#目录与版本管理)。
+
 现有 NPC 属性计算采用当前 APK 与 `911_156995` 的原生运行库和既有 Luban 表，见[属性运行库来源](../../assets/reference/current-partner-npc-runtime-source-manifest.json)。保留已有隔离程序集身份、路径及 GUID，与地图运行库共存；共用属性二进制引用[地图共享资源](../../assets/reference/official-map/current-shared-map-resources-source-manifest.json)，不另存旧版本副本。
 
 既有助战条件、伙伴、等级、职业、邀请及技能规则按[当前规则来源](../../assets/reference/current-npc-assistance-rules-source-manifest.json)同步，保留原 JSON 格式和既有条目。

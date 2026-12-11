@@ -10,6 +10,8 @@
 
 战报页签的既有原生开关动画按[当前动画来源](../../assets/reference/battle-hud/current-report-tab-animations-source-manifest.json)维护。完整官方包与历史转换输入一致时沿用原载荷和导入绑定，同步来源配置；战报界面层级及控制脚本分别维护来源。
 
+战报页签的既有动画覆盖控制器按[当前覆盖来源](../../assets/reference/current-tab-override-controllers-source-manifest.json)维护，片段键的对象身份沿[素材共用约定](../asset-management.md#目录与版本管理)。
+
 战报下拉控件的既有空闲片段与控制器按[当前动画来源](../../assets/reference/battle-hud/current-report-dropdown-animations-source-manifest.json)维护；完整原生对象与既有转换输入相同时保留状态转换、曲线、资源身份和导入设置。显示、隐藏片段沿用[当前下拉动画来源](../../assets/reference/current-dropdown-motion-clips-source-manifest.json)，条目层级及交互绑定分别维护来源。
 
 战报保留的共享图集与旋钮 PNG 按[当前图片来源](../../assets/reference/battle-hud/current-report-remaining-pngs-source-manifest.json)同步完整像素及采样配置；沿用原尺寸、RGBA 通道、GUID 与加载路径，精灵几何及界面层级分别维护来源。
