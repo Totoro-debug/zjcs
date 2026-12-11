@@ -12,6 +12,8 @@
 
 已有 NPC 外观、动作和显隐演出预制体按[当前预制体来源](../../assets/reference/official-map/current-map14-npc-playable-prefabs-source-manifest.json)接入完整官方层级、粒子与托管字段，保留本地脚本映射、对象编号和 GUID；同格式直接替换，其余演员资源及剧情配置分别维护。
 
+三类演出的原加载目录按[当前目录来源](../../assets/reference/official-map/current-map14-npc-loading-catalogs-source-manifest.json)将当前官方 GUID 关联到对应完整预制体根对象，保留原加载键、目录格式和资源身份；只包含已有条目。
+
 显示查询使用的完整逻辑实体标签表按[当前原始表来源](../../assets/reference/official-map/current-map14-entity-tags-source-manifest.json)替换，原生 Luban 字段布局、GUID 与加载路径保持一致。地图表和区域表按[当前显示数据来源](../../assets/reference/official-map/current-map14-display-tables-source-manifest.json)迁移新版字段及字符串池，加载目录同步完整来源与内容摘要。格式变化经过 Unity 导入、编译、Play Mode 全表字段对照及原生查询作用域重建检查；地图实体放置、画面和战斗流程分别维护验证范围。
 
 既有对白、背景音乐与实体 Timeline 音频的版本及来源绑定见[当前音频清单](../../assets/reference/official-map/current-existing-map-audio-source-manifest.json)，共用处理约定见[官方来源](../../assets/reference/SOURCES.md)。

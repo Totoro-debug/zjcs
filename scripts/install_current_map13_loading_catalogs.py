@@ -30,10 +30,10 @@ def guid(raw):
     return re.search(rb'(?m)^guid: ([a-f0-9]{32})', raw)[1].decode()
 
 
-def stage(work, removal_path):
+def stage(work, removal_path, targets=TARGETS, receipt=RECEIPT):
     assert work.parent == (ROOT / 'output/validation').resolve()
     work.mkdir(exist_ok=True)
-    assert not (ROOT / RECEIPT).exists()
+    assert not (ROOT / receipt).exists()
     source = OfficialSource()
     removal = json.loads(removal_path.read_bytes())
     assert removal['manifest'] == source.version
@@ -58,8 +58,8 @@ def stage(work, removal_path):
         routes = read_asset_manifest(apk_manifest) + read_asset_manifest(manifest)
         by_guid = {r['guid']: r for r in routes if r['guid']}
         by_path = {r['path'].casefold(): r for r in routes}
-        for name, receipt_path in TARGETS.items():
-            path = 'unity/Assets/Game/Resources/Map13/Native/' + name + '.asset'
+        for name, receipt_path in targets.items():
+            path = name if name.startswith('unity/') else 'unity/Assets/Game/Resources/Map13/Native/' + name + '.asset'
             assert deleted[path]['kind'] == 'obsolete_payload'
             assert not (ROOT / path).exists() and not (ROOT / (path + '.meta')).exists()
             old = historical(removal['head'], path)
@@ -67,7 +67,7 @@ def stage(work, removal_path):
                 old = old.replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
             assert sha(old) == deleted[path]['sha256'], path
             meta = clean_yaml(historical(removal['head'], path + '.meta'))
-            docs = documents(old.decode('utf-8-sig'))
+            docs = documents(old.decode('utf-8-sig').replace('\r\n','\n'))
             local_id, = docs
             value = docs[local_id]['MonoBehaviour']
             assert value['m_Script'] == dict(fileID=11500000, guid=script_guid, type=3)
@@ -105,7 +105,7 @@ def stage(work, removal_path):
                     native, = matches.values()
                     route = dict(path=address + '.prefab', bundle=bundle, origin='current native bundle container')
                 assert native.type.name == 'GameObject' and native_match(row, native, apk), route
-                local_docs = documents(raw.decode('utf-8-sig'))
+                local_docs = documents(raw.decode('utf-8-sig').replace('\r\n','\n'))
                 root = local_docs[previous['Asset']['fileID']]['GameObject']
                 assert root['m_Name'] == native.peek_name()
                 object_row, = [r for r in row['objects'] if r['local_file_id'] == previous['Asset']['fileID']]
@@ -114,7 +114,7 @@ def stage(work, removal_path):
                 bindings.append(dict(OfficialPath=address, Asset=deepcopy(previous['Asset'])))
                 sources.append(dict(address=address, route=route, source=apk.provenance(native),
                     object_sha256=sha(native.get_raw_data()), path=row['path'], sha256=row['sha256'], receipt=receipt_path))
-            assert len(bindings) == len(proof['outputs'])
+            assert len(bindings) == len({(r['Asset']['guid'],r['Asset']['fileID']) for r in bindings})
             value['Bindings'] = bindings
             payload = (f'%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &{local_id}\n' +
                 yaml.dump(dict(MonoBehaviour=value), Dumper=Dumper, sort_keys=False, allow_unicode=True, width=1000000)).encode()
@@ -122,10 +122,10 @@ def stage(work, removal_path):
             staged[path], staged[path + '.meta'] = payload, meta
             outputs.append(dict(path=path, sha256=sha(payload), meta_sha256=sha(meta), bindings=sources,
                 format='Same existing local address-to-asset catalog fields and loading GUIDs; direct replacement'))
-    staged[RECEIPT] = encode(dict(manifest=source.version, apk_sha256=source.apk_sha256, native_inputs=union,
+    staged[receipt] = encode(dict(manifest=source.version, apk_sha256=source.apk_sha256, native_inputs=union,
         asset_manifest_sha256=sha(manifest), inputs=[dict(path=p, sha256=h) for p, h in sorted(inputs.items())], outputs=outputs,
         apk_asset_manifest=dict(entry=apk_manifest_entry, sha256=sha(apk_manifest)),
-        operation='Rebuild only two existing loading catalogs; resolve each existing official path or GUID through current official manifests or native bundle containers, and bind the exact current native root to its authenticated installed prefab'))
+        operation='Rebuild only selected existing loading catalogs; resolve each existing official path or GUID through current official manifests or native bundle containers, and bind the exact current native root to its authenticated installed prefab'))
     for path, raw in staged.items():
         target = work / 'staged' / path
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -139,8 +139,10 @@ if __name__ == '__main__':
     parser.add_argument('action', choices=('stage', 'install'))
     parser.add_argument('--work', required=True, type=Path)
     parser.add_argument('--removal-plan', type=Path)
+    parser.add_argument('--receipt', default=RECEIPT)
+    parser.add_argument('--catalog', action='append', default=[], metavar='EXISTING_PATH=CURRENT_PREFAB_RECEIPT')
     args = parser.parse_args()
     if args.action == 'stage':
-        stage(args.work.resolve(), args.removal_plan.resolve())
+        stage(args.work.resolve(), args.removal_plan.resolve(), dict(item.split('=',1) for item in args.catalog) or TARGETS,args.receipt)
     else:
         install(args.work.resolve())
