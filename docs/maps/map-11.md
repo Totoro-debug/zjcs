@@ -14,6 +14,8 @@
 
 既有怪物阴影图片按[当前原生纹理来源](../../assets/reference/official-map/current-map11-shadow-image-source-manifest.json)同步，保留 PNG 尺寸、通道、导入设置及加载身份；预制体、动画与骨骼跟随规则分别维护来源。
 
+探寻详情的预览与历史页签动画按[当前完整动画来源](../../assets/reference/official-map/current-map11-exploration-tabs-source-manifest.json)维护；完整原生动画与已认证的当前转换载荷一致时沿用原文件、GUID 和原生控件适配，同步已有导出配置中的动画来源，不扩展未使用动画。
+
 ## 自定义实现
 
 - 失落女神像在对应地区探索度达到 100% 后激活，每座首次激活统一增加床经验收益与小推车金币收益各 1%，不叠加原表其他资源奖励。普通女神激活不使用地区珍宝预览作奖励；遗失女神探寻另见[命运探寻](../travel-notes/world-exploration.md)。
