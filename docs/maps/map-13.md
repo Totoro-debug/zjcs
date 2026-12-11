@@ -30,6 +30,8 @@
 
 旗帜已有 GLSL 文本另按[当前旗帜程序来源](../../assets/reference/official-map/current-flag-shader-texts-source-manifest.json)维护，逐项匹配当前着色器的子着色器、通道及关键字，只替换原来使用的程序，保持 GLSL 版本、阶段文本格式和 GUID；Windows 着色器资产分别维护来源。
 
+原有 LightShape 源码文本按[当前内置程序来源](../../assets/reference/official-map/current-lightshape-shader-texts-source-manifest.json)从最新配置 APK 的内置着色器接入，先按实际图形 API 及 GPU 类型筛选可执行程序，再匹配原关键字选择；保持文本格式与 GUID，同格式直接替换。
+
 运行用的既有实体、水体与管线着色器另按[当前 Windows 着色器来源](../../assets/reference/official-map/current-map-native-shaders-source-manifest.json)替换，保留加载名称、GUID 和原生回退绑定；共用目录配置与构建程序域同步维护。
 
 天空盒的三种太阳效果保留原始互斥程序及顺序。共用转换模块仅将完整、同作用域的互斥域声明为关键字组；程序正文、参数和元数据保持一致。构建检查按声明组选项计算组合数，同时核对原始程序选择条件。
