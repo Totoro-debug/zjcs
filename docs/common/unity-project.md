@@ -12,7 +12,7 @@
 
 工程与依赖版本由工程配置和现有启动工具确定，文档不重复登记。启动、存档选择和创角分别见[启动页](../startup/startup.md)、[设置与存档](../settings/settings-and-save.md)和[角色创建](../character/character-creation.md)。
 
-共享兼容库原有版权声明按[当前发布者来源](../../assets/reference/official-map/current-shared-license-texts-source-manifest.json)从完整发布者包或其固定源码取回，保留原文、文本格式及 GUID；只恢复原已使用声明，库载荷、运行绑定及其当前来源分别维护。
+共享兼容库原有版权声明按[当前发布者来源](../../assets/reference/official-map/current-shared-license-texts-source-manifest.json)从完整发布者包或其固定源码取回，保留原文、文本格式及 GUID；只恢复原已使用声明，库载荷、运行绑定及其当前来源分别维护。序列化依赖的[完整发布者版权声明](../../assets/reference/official-map/current-serialization-license-source-manifest.json)也从其发布包取回，保持原有 TextAsset 身份与 GUID，保留发布者换行。
 
 已有发布者兼容库的 TextAsset 二进制按[完整发布者包来源](../../assets/reference/official-map/current-publisher-runtime-bytes-source-manifest.json)取回原已使用的框架构建，保留完整托管映像字节、PE/CLI 格式、导入方式及 GUID；同格式直接替换，不新增其他框架构建。游戏专属适配程序集和本地加载目录另行迁移。
 
