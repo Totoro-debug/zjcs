@@ -26,6 +26,8 @@
 
 英雄雕像既有激活控制器按[当前控制器来源](../../assets/reference/official-map/current-map14-hero-statue-controller-source-manifest.json)维护完整状态、过渡、参数及实际动作引用；保留本地载荷和资源身份，雕像预制体层级与玩法分别维护来源。
 
+雕像既有激活和消失演出预制体按[当前演出来源](../../assets/reference/official-map/current-map14-statue-prefabs-source-manifest.json)接入完整官方层级、粒子和组件字段，保留本地脚本映射、GUID 及对象编号，同格式直接替换；雕像实体预制体的变化另行处理。
+
 环境蝴蝶既有动画控制器按[当前完整控制器来源](../../assets/reference/current-remaining-flat-controllers-source-manifest.json)维护原生状态、播放参数及实际片段引用；完整导出字段一致时保留文件、对象编号和 GUID，蝴蝶预制体及骨骼实现分别维护来源。
 
 已由当前 PCM 承接且无引用的旧 Vorbis 副本按[退役绑定](../../assets/reference/official-map/current-obsolete-map14-audio-source-manifest.json)清理，历史转换凭据保留原身份。
