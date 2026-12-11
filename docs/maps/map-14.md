@@ -40,7 +40,7 @@
 
 交物界面复用的既有 Ogg 音效按[当前共享音频来源](../../assets/reference/official-map/current-handin-shared-audio-source-manifest.json)替换，保留编码格式、声道、采样率、码率及原有资源身份，并同步交物与商城目录中的对应文件哈希。
 
-地形分块、瓦片及关联精灵、纹理使用 `911_156995` 对应 APK 和资源，来源见[地形资源清单](../../assets/reference/official-map/map14-native-terrain-source-manifest.json)。
+既有原生地块按[共用地块接入约定](common-modules.md#区域地图)使用当前 APK 与资源；地形分块、场景及纹理分别维护来源。
 
 实体纹理采用相同来源，保留完整 mip 链、原始采样设置及本地资源引用，见[实体纹理清单](../../assets/reference/official-map/map14-native-entity-textures-source-manifest.json)。
 
