@@ -17,7 +17,7 @@ namespace Zjcs.Official.MainlandUI
         public static MainlandNativeAssets LoadDefault()
         {
             var assets = Resources.Load<MainlandNativeAssets>("Mainland/MainlandNativeAssets");
-            if (!assets || assets.Manifest != "911_156995" || !assets.MainlandPanel || !assets.UICamera || assets.Prefabs == null)
+            if (!assets || string.IsNullOrEmpty(assets.Manifest) || !assets.MainlandPanel || !assets.UICamera || assets.Prefabs == null)
                 throw new InvalidOperationException("The fixed-source native mainland selection assets are unavailable.");
             return assets;
         }

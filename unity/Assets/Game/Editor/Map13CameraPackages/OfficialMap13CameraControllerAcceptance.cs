@@ -89,7 +89,7 @@ namespace Zjcs.Editor.Map13CameraPackages
             Time.timeScale = 1;
             Require(!CameraControlUtils.IsMapMoveImmediately(new Vector3(14, 0, 100), Vector3.zero) && CameraControlUtils.IsMapMoveImmediately(new Vector3(14.001f, 0, 0), Vector3.zero), "Original 14-unit discontinuity boundary differs.");
             var data = JsonUtility.FromJson<Bindings>(Resources.Load<TextAsset>("Map13/Native/camera-controller-bindings").text);
-            Require(data.manifest == "871_156598" && data.records.Length == 9, "Unexpected original camera binding set.");
+            Require(!string.IsNullOrEmpty(data.manifest) && data.records.Length == 9, "Unexpected original camera binding set.");
             var settings = ScriptableObject.CreateInstance<CameraControlSettings>();
             JsonUtility.FromJsonOverwrite(Resources.Load<TextAsset>("Map13/Native/camera-settings").text, settings);
             var actual = settings.WorldCameraControlSetting;

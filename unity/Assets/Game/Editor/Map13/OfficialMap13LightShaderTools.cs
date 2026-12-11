@@ -28,7 +28,7 @@ namespace Zjcs.Editor.Map13
             bool isolated = project.Replace('\\', '/').Contains("/.tools/");
             string root = isolated ? Path.GetFullPath("../../..") : Path.GetFullPath("..");
             string receiptPath = Path.Combine(root, isolated
-                ? ".tools/map13-native-cache-871_156598/light-shader-source-manifest.json"
+                ? ".tools/map13-native-cache-current/light-shader-source-manifest.json"
                 : "assets/reference/official-map/map13-light-shader-source-manifest.json");
             var receipt = JsonUtility.FromJson<Receipt>(File.ReadAllText(receiptPath));
             if (receipt?.programs?.Length != 32) throw new InvalidDataException("Original shape-light variant closure changed.");

@@ -64,7 +64,7 @@ namespace Zjcs.Editor
                 var lvl = common.RegionLevels.ReadLevel(r);
                 var cfg = configByRegion[r];
                 Require(lvl.Level == cfg.Level && lvl.SubRank == cfg.SubRank,
-                    $"Region 11:{r} level/subrank matches 911_156995: {lvl.Level}/{lvl.SubRank} vs {cfg.Level}/{cfg.SubRank}");
+                    $"Region 11:{r} level/subrank matches current source: {lvl.Level}/{lvl.SubRank} vs {cfg.Level}/{cfg.SubRank}");
                 Require(allRegions[r].Areas != null && allRegions[r].Areas.Count > 0,
                     $"Region 11:{r} owns valid map areas");
             }

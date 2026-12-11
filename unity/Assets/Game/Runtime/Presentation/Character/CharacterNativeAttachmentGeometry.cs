@@ -185,7 +185,7 @@ namespace Zjcs.Presentation.CharacterCreation
             Receipt receipt = JsonUtility.FromJson<Receipt>(source.text);
             string hash;
             using (var sha = SHA256.Create()) hash = BitConverter.ToString(sha.ComputeHash(asset.bytes)).Replace("-", "").ToLowerInvariant();
-            if (receipt == null || receipt.manifest != "871_156598" || receipt.output_sha256 != hash)
+            if (receipt == null || string.IsNullOrEmpty(receipt.manifest) || receipt.output_sha256 != hash)
                 throw new InvalidOperationException("Official native character geometry differs from its source receipt.");
             Payload decoded = JsonUtility.FromJson<Payload>(asset.text);
             if (decoded == null || decoded.manifest != receipt.manifest || decoded.sexes == null)

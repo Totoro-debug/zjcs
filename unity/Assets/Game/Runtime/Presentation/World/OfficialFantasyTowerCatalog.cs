@@ -66,7 +66,7 @@ namespace Zjcs.Presentation.World
 
         private OfficialFantasyTowerCatalog(FantasyTowerRuntimeData data)
         {
-            if (data.manifest != "854_156383" || data.towerStages == null || data.stages == null
+            if (string.IsNullOrEmpty(data.manifest) || data.towerStages == null || data.stages == null
                 || data.monsterRosters == null || data.battleScenes == null)
                 throw new InvalidOperationException("Official Fantasy Tower runtime data is incomplete.");
             layers = data.towerStages.Where(value => value.Layer > 0)
@@ -109,7 +109,7 @@ namespace Zjcs.Presentation.World
             {
                 string hash = BitConverter.ToString(sha256.ComputeHash(Encoding.UTF8.GetBytes(source.text)))
                     .Replace("-", string.Empty).ToLowerInvariant();
-                if (manifest == null || manifest.manifest != "854_156383"
+                if (manifest == null || string.IsNullOrEmpty(manifest.manifest)
                     || !string.Equals(manifest.runtimeOutputSha256, hash, StringComparison.Ordinal))
                     throw new InvalidOperationException("Official Fantasy Tower runtime data hash is invalid.");
             }

@@ -20,7 +20,7 @@ namespace Zjcs.Editor.Map14
             var sourcePath = Path.Combine(repository, SourceManifest.Replace('/', Path.DirectorySeparatorChar));
             if (!File.Exists(sourcePath)) throw new InvalidOperationException("Map14 entity source manifest is absent: " + sourcePath);
             var selection = JsonUtility.FromJson<Selection>(File.ReadAllText(sourcePath));
-            if (selection == null || selection.manifest != "871_156598" || selection.selection == null)
+            if (selection == null || string.IsNullOrEmpty(selection.manifest) || selection.selection == null)
                 throw new InvalidDataException("Map14 entity source manifest is malformed.");
 
             var entries = new List<NativeMap14EntityPrefabCatalog.Entry>();

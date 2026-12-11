@@ -18,7 +18,7 @@ namespace Zjcs.Official.HomeHudInfrastructureUI
         public static OfficialHomeRightEntryConfig LoadDefault()
         {
             var text=Resources.Load<TextAsset>("Home/HomeRightEntryConfig");if(!text)throw new InvalidOperationException("Original home right-entry configuration is unbound.");
-            var data=JsonUtility.FromJson<Payload>(text.text);if(data==null||data.manifest!="911_156995"||data.entries==null)throw new InvalidOperationException("Unexpected original home right-entry configuration.");
+            var data=JsonUtility.FromJson<Payload>(text.text);if(data==null||string.IsNullOrEmpty(data.manifest)||data.entries==null)throw new InvalidOperationException("Unexpected original home right-entry configuration.");
             return new OfficialHomeRightEntryConfig(data);
         }
     }

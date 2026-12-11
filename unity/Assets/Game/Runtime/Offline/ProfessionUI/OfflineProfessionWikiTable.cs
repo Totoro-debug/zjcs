@@ -15,7 +15,7 @@ namespace Zjcs.Offline.ProfessionUI
         {
             if (originalTable == null) throw new ArgumentNullException(nameof(originalTable));
             Payload data = JsonUtility.FromJson<Payload>(originalTable.text);
-            if (data == null || data.manifest != "871_156598" || data.clientRegion != 0 || data.rows == null)
+            if (data == null || string.IsNullOrEmpty(data.manifest) || data.clientRegion != 0 || data.rows == null)
                 throw new InvalidOperationException("Original profession wiki table/region is invalid.");
             foreach (Row row in data.rows)
             {

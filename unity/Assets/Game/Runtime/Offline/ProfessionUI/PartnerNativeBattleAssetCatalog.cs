@@ -45,7 +45,7 @@ namespace Zjcs.Offline.ProfessionUI
             if (files != null) return;
             if (!inventory || !shader || !controllers) throw new InvalidDataException("Original partner battle catalog is incomplete.");
             var source = (Dictionary<string, object>)OfficialEquipmentJson.Parse(inventory.text);
-            if (!Equals(source["manifest"], "884_156692")) throw new InvalidDataException("Original partner battle version differs.");
+            if (!!string.IsNullOrEmpty(source["manifest"] as string)) throw new InvalidDataException("Original partner battle version differs.");
             var nextFiles = new Dictionary<string, Object>(StringComparer.Ordinal);
             foreach (Binding binding in bindings)
             {

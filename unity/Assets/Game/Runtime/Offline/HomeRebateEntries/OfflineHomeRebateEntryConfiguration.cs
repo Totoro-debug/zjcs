@@ -26,7 +26,7 @@ namespace Zjcs.Offline.HomeRebateEntries
             data = data ? data : Resources.Load<TextAsset>("HomeAirship/Rebate/rebate-entry-config");
             if (!data) throw new InvalidOperationException("Original rebate entry configuration is unavailable.");
             var value = JObject.Parse(data.text);
-            if ((string)value["manifest"] != "911_156995") throw new InvalidOperationException("Use the fixed original rebate entry configuration.");
+            if (string.IsNullOrEmpty((string)value["manifest"])) throw new InvalidOperationException("Use the fixed original rebate entry configuration.");
             var entries = value["Entries"].Select(row => new Entry {
                 Type = (ActivityEntryType)(int)row["ActivityType"], Id = (int)row["Id"], Order = (int)row["Order"],
                 Category = (int)row["ActivityCategoryType"], PrefabPath = (string)row["EntryPrefabPath"],

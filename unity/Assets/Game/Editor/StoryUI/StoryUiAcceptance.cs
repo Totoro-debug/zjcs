@@ -80,7 +80,7 @@ namespace Zjcs.Editor.StoryUI
                 root = new GameObject("Story UI contract scope", typeof(RectTransform));
                 root.GetComponent<RectTransform>().sizeDelta = new Vector2(1080, 1920);
                 root.SetActive(false);
-                GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/884_156692/DailyDungeonDialogPrivateMap");
+                GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/Current/DailyDungeonDialogPrivateMap");
                 Require(prefab, "native private dungeon prefab is packaged");
                 GameObject window = UnityEngine.Object.Instantiate(prefab, root.transform);
                 var binding = new NativeStoryUiBindings(root.transform);

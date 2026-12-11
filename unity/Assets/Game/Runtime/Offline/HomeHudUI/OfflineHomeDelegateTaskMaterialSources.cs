@@ -24,7 +24,7 @@ namespace Zjcs.Offline.HomeHudUI
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             var data = JObject.Parse(json ?? throw new ArgumentNullException(nameof(json)));
-            if ((string)data["manifest"] != "911_156995"
+            if (string.IsNullOrEmpty((string)data["manifest"])
                 || !data["offlineExcludedSources"].Values<string>().SequenceEqual(new[] { "TradingPost" }))
                 throw new FormatException("Review the selected delegate material-source policy.");
             MapFunctionType = (int)data["mapFunctionType"];

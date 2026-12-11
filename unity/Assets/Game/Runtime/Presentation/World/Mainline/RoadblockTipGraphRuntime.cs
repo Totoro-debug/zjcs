@@ -29,7 +29,7 @@ namespace Zjcs.Presentation.World
         public RoadblockTipGraphRuntime(TipDotNodeKey key, Func<bool> propertyCheck, Func<int> stageState)
         {
             var data = JsonUtility.FromJson<Data>(Resources.Load<TextAsset>("Map14/UI/roadblock-tip-graph").text);
-            if (data.manifest != "911_156995") throw new InvalidOperationException("Unverified ElementDoor graph.");
+            if (string.IsNullOrEmpty(data.manifest)) throw new InvalidOperationException("Unverified ElementDoor graph.");
             var propKey = new TipDotNodeKey(key.GraphName, "1", key.InstanceInfo);
             var stageKey = new TipDotNodeKey(key.GraphName, "2", key.InstanceInfo);
             root = new TipDotCommonNode { NodeKey = key, PresetData = data.root,

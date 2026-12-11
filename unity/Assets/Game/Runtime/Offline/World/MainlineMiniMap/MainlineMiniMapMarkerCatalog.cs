@@ -24,7 +24,7 @@ namespace Zjcs.Offline.World.MainlineMiniMap
         {
             if (!configuration || !assets) throw new ArgumentNullException("Original marker data and native assets are required.");
             var source = Newtonsoft.Json.JsonConvert.DeserializeObject<Data>(configuration.text);
-            if (source?.Manifest != "911_156995" || source.Maps == null || source.Extensions == null || source.Displays == null
+            if (string.IsNullOrEmpty(source?.Manifest) || source.Maps == null || source.Extensions == null || source.Displays == null
                 || source.Maps.Any(row => row == null || row.MapClassId <= 0 || row.EntityClasses == null)
                 || source.Extensions.Any(row => row == null || row.EntityClassId <= 0)
                 || source.Displays.Any(row => row == null))

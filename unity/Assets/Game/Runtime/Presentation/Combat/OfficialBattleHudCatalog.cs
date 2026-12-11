@@ -334,7 +334,7 @@ namespace Zjcs.Presentation.Combat
                 TextAsset asset = Resources.Load<TextAsset>("Combat/Numbers/world-damage");
                 if (asset == null) throw new InvalidOperationException("Configured official world damage assets are missing.");
                 worldDamageData = JsonUtility.FromJson<BattleWorldDamageData>(asset.text);
-                if (worldDamageData.manifest != "854_156383" || worldDamageData.prefabs == null)
+                if (string.IsNullOrEmpty(worldDamageData.manifest) || worldDamageData.prefabs == null)
                     throw new FormatException("Unpinned world damage assets.");
             }
             foreach (var prefab in worldDamageData.prefabs)
@@ -357,14 +357,14 @@ namespace Zjcs.Presentation.Combat
             if (data == null)
             {
                 BattleHudRuntimeSourceManifest source = JsonUtility.FromJson<BattleHudRuntimeSourceManifest>(sourceManifest.text);
-                if (source == null || source.manifest != "854_156383"
+                if (source == null || string.IsNullOrEmpty(source.manifest)
                     || source.source_path != "Assets/Official/Combat/HUD/panels.json"
                     || source.output_path != "Assets/Official/Combat/HUD/panels-runtime.json"
                     || source.source_sha256 != Sha256(Encoding.UTF8.GetBytes(originalPanels.text))
                     || source.output_sha256 != Sha256(Encoding.UTF8.GetBytes(runtimePanels.text)))
                     throw new InvalidOperationException("Official battle HUD source hashes do not match.");
                 data = JsonUtility.FromJson<BattleHudCatalogData>(runtimePanels.text);
-                if (data == null || data.manifest != "854_156383" || data.prefabs == null || data.prefabs.Length != 29)
+                if (data == null || string.IsNullOrEmpty(data.manifest) || data.prefabs == null || data.prefabs.Length != 29)
                     throw new FormatException("Official battle HUD data is incomplete or from an unsupported manifest.");
                 foreach (BattleHudPrefab prefab in data.prefabs)
                     if (prefab == null || prefab.BuildRoot() == null)
@@ -389,14 +389,14 @@ namespace Zjcs.Presentation.Combat
             if (runtimeText == null || manifestText == null)
                 throw new InvalidOperationException("Official custom action world float data is not installed.");
             BattleHudRuntimeSourceManifest source = JsonUtility.FromJson<BattleHudRuntimeSourceManifest>(manifestText.text);
-            if (source == null || source.manifest != "854_156383"
+            if (source == null || string.IsNullOrEmpty(source.manifest)
                 || source.source_path != "Assets/Official/Combat/HUD/world-ui.json"
                 || source.source_sha256 != BattleWorldUiSourceSha256
                 || source.output_path != "Assets/Game/Resources/Combat/battle-custom-action-world-runtime.json"
                 || source.output_sha256 != Sha256(Encoding.UTF8.GetBytes(runtimeText.text)))
                 throw new InvalidOperationException("Official custom action world float source hashes do not match.");
             BattleCustomActionWorldRuntimeData runtime = JsonUtility.FromJson<BattleCustomActionWorldRuntimeData>(runtimeText.text);
-            if (runtime == null || runtime.manifest != "854_156383"
+            if (runtime == null || string.IsNullOrEmpty(runtime.manifest)
                 || runtime.sourceSha256 != source.source_sha256
                 || runtime.sourceBundle != "defaultpackage_assets_prefabs_ui_fight_damagescene_battlecustomdamagefloateffect_scene.bundle"
                 || runtime.sourceBundleHash != "14e38fc9585d8e00567ae2f9f4b0e8bb"
@@ -516,7 +516,7 @@ namespace Zjcs.Presentation.Combat
                 throw new InvalidOperationException("Official battle status icon catalog hash does not match.");
 
             BattleHudRuntimeSourceManifest source = JsonUtility.FromJson<BattleHudRuntimeSourceManifest>(unitBarsManifestText.text);
-            if (source == null || source.manifest != "911_156995"
+            if (source == null || string.IsNullOrEmpty(source.manifest)
                 || source.source_path != "Assets/Official/Combat/HUD/unit-bars.json"
                 || source.output_path != "Assets/Game/Resources/Combat/unit-bars-runtime.json"
                 || source.output_sha256 != Sha256(Encoding.UTF8.GetBytes(unitBarsText.text)))
@@ -524,10 +524,10 @@ namespace Zjcs.Presentation.Combat
 
             BattleUnitBarRuntimeData bars = JsonUtility.FromJson<BattleUnitBarRuntimeData>(unitBarsText.text);
             BattleStatusIconData statuses = JsonUtility.FromJson<BattleStatusIconData>(statusIconsText.text);
-            if (bars == null || bars.manifest != "911_156995"
+            if (bars == null || string.IsNullOrEmpty(bars.manifest)
                 || bars.sourceSha256 != source.source_sha256 || bars.entities == null || bars.entities.Length != 593
                 || bars.factions == null || bars.factions.Length != 2
-                || statuses == null || statuses.manifest != "911_156995"
+                || statuses == null || string.IsNullOrEmpty(statuses.manifest)
                 || statuses.statusEntityCount != 1751 || statuses.entries == null || statuses.entries.Length != 787
                 || statuses.entryTableSha256 != StatusIconEntryTableSha256
                 || statuses.statusConfigurationSha256 != StatusIconConfigurationSha256

@@ -13,7 +13,7 @@ namespace Zjcs.Official.MainlandUI
         Camera UiCamera { get; }
     }
 
-    // Original FogMap camera callback and render pass, fixed source 911_156995.
+    // Original FogMap camera callback and render pass, fixed source current source.
     public sealed class FogMap : MonoBehaviour
     {
         private static readonly ProfilingSampler sProfilingDrawMask = new ProfilingSampler("Draw Fog Mask");

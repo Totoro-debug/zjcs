@@ -19,7 +19,7 @@ namespace Zjcs.Editor.Map13Skeletons
         [Serializable] private sealed class Binary { public string sha256; }
         [Serializable] private sealed class Proof
         {
-            public string manifest = "871_156598", unity_version, graphics_api;
+            public string manifest = null, unity_version, graphics_api;
             public string source_sha256, binary_sha256, cases_sha256, acceptance_sha256, loader_sha256;
             public int controllers, clips, states, parameters, nonzero_transitions;
             public string coverage = "Original native Windows controller/clip loading, state clocks and nonzero transition execution; no map/prefab, pointer, visual or save acceptance.";

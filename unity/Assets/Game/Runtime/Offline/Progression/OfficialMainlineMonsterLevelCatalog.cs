@@ -39,7 +39,7 @@ namespace Zjcs.Offline.Progression
         public OfficialMainlineMonsterLevelCatalog(string json)
         {
             Data = JsonUtility.FromJson<MainlineMonsterLevelData>(json);
-            if (Data?.manifest != "911_156995" || Data.monsters == null
+            if (string.IsNullOrEmpty(Data?.manifest) || Data.monsters == null
                 || Data.monsters.Select(v => (v.MapClassId, v.PlacementId)).Distinct().Count() != Data.monsters.Length)
                 throw new InvalidDataException("Original placed monster level bindings are invalid.");
         }

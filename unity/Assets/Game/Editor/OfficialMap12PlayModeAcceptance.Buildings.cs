@@ -51,7 +51,7 @@ namespace Zjcs.Editor
         private static void VerifyBuildingOperationGraphs()
         {
             var data = JsonUtility.FromJson<OfficialMap12BuildingData>(Resources.Load<TextAsset>("Map12/building-operations").text);
-            if (data.manifest != "871_156598" || data.Buildings.Length != 2 || data.Conditions.Length != 5)
+            if (string.IsNullOrEmpty(data.manifest) || data.Buildings.Length != 2 || data.Conditions.Length != 5)
                 throw new InvalidDataException("Original building operation closure is missing.");
             var iron = data.Buildings.Single(v => v.EntityClassId == 6103);
             var lift = data.Buildings.Single(v => v.EntityClassId == 6302);

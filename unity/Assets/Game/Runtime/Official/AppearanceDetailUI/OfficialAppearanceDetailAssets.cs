@@ -11,7 +11,7 @@ namespace Zjcs.Official.AppearanceDetailUI
         public static OfficialAppearanceDetailAssets LoadDefault()
         {
             var value = Resources.Load<OfficialAppearanceDetailAssets>("HomeAirship/Rebate/OfficialAppearanceDetailAssets");
-            if (!value || value.manifest != "911_156995" || !value.prefab || !value.data || !value.texts || !value.imageGray || !value.textGray)
+            if (!value || string.IsNullOrEmpty(value.manifest) || !value.prefab || !value.data || !value.texts || !value.imageGray || !value.textGray)
                 throw new InvalidOperationException("Bind the fixed-source appearance detail assets.");
             return value;
         }

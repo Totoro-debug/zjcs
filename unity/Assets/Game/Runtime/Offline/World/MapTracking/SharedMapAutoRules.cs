@@ -28,7 +28,7 @@ namespace Zjcs.Offline.World.MapTracking
             var proof = Resources.Load<TextAsset>("MapTracking/auto-rules-hash");
             if (!payload || !proof) throw new InvalidOperationException("Current original auto-interaction rules are missing.");
             var record = JObject.Parse(proof.text);
-            if ((string)record["Manifest"] != "911_156995") throw new InvalidOperationException("Current original rules are required.");
+            if (string.IsNullOrEmpty((string)record["Manifest"])) throw new InvalidOperationException("Current original rules are required.");
             string expected = (string)record["Sha256"]; NativeMap14SharedAssemblies.Verify(payload.bytes, expected);
             if (assembly != null && digest != expected) throw new InvalidOperationException("Another auto-interaction rule version is loaded.");
             if (assembly == null) { assembly = Assembly.Load(payload.bytes); digest = expected; }

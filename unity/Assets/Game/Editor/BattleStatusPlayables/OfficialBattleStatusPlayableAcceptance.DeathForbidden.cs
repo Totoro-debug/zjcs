@@ -31,9 +31,9 @@ namespace Zjcs.Editor
             private IEnumerator DeathForbiddenSteps()
             {
                 string skills = DeathRule("skill-rules"), battle = DeathRule("battle-rules"), rules = DeathRule("rules");
-                var catalog = FightOfficialCombatCatalog.Load(skills, DeathHash(skills), "854_156383",
-                    battle, DeathHash(battle), "854_156383");
-                var formula = catalog.CreateDamageFormula(rules, DeathHash(rules), "854_156383");
+                var catalog = FightOfficialCombatCatalog.Load(skills, DeathHash(skills), null,
+                    battle, DeathHash(battle), null);
+                var formula = catalog.CreateDamageFormula(rules, DeathHash(rules), null);
                 var agent = sourceA.GetComponent<MyFightStatusAgent>();
                 var text = Resources.Load<TextAsset>("Combat/status-orbits");
                 var entry = JsonUtility.FromJson<OrbitCatalog>(text.text).graphs.Single(value => value.id == 24477);

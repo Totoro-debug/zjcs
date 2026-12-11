@@ -1,6 +1,6 @@
 namespace Zjcs.Official.MapCharacterExtenders
 {
-// Complete selected 911_156995 source with explicit existing-world boundaries.
+// Complete selected current source source with explicit existing-world boundaries.
 using Object = UnityEngine.Object;
 using Zjcs.Official.EntityViews;
 using Zjcs.Official.EntityTransformViews;

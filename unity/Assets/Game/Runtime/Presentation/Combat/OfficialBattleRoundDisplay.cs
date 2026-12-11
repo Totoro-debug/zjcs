@@ -54,7 +54,7 @@ namespace Zjcs.Presentation.Combat
     public static class OfficialBattleRoundTextFormatter
     {
         // GameProgressUI wraps only the current round with GlobalColors.LightRed.
-        // This is the fixed 854_156383 GlobalColors asset's Light theme Red value.
+        // This is the fixed current source GlobalColors asset's Light theme Red value.
         private const string LightRedHtmlColor = "#F75237FF";
 
         public static string Format(string textFormat, OfficialBattleRoundDisplay display, int countDown)

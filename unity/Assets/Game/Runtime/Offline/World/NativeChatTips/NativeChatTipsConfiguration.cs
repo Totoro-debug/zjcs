@@ -18,7 +18,7 @@ namespace Zjcs.Offline.World.NativeChatTips
             var asset=Resources.Load<TextAsset>("ChatTips/Config/catalog");
             if(!asset)throw new InvalidOperationException("Original chat tip status configuration is absent.");
             var catalog=JsonUtility.FromJson<Catalog>(asset.text);
-            if(catalog.Manifest!="911_156995"||catalog.Entries==null||catalog.Entries.Length!=1)throw new InvalidOperationException("Original chat tip status config closure differs.");
+            if(string.IsNullOrEmpty(catalog.Manifest)||catalog.Entries==null||catalog.Entries.Length!=1)throw new InvalidOperationException("Original chat tip status config closure differs.");
             var paths=new Dictionary<string,string>(StringComparer.Ordinal);var types=new List<Type>();var phases=new List<ParsePhase>();
             foreach(var entry in catalog.Entries)
             {

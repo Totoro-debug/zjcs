@@ -44,7 +44,7 @@ namespace Zjcs.Offline.HomeUI
             rows = configuration.Rows("conditions").ToDictionary(row => Convert.ToInt32(row["ClassId"]),
                 row => (Dictionary<string, object>)row["Condition"]);
             var data = JsonUtility.FromJson<Data>(noticeConfiguration);
-            if (data == null || data.manifest != "911_156995" || data.sortOrder == null || data.texts == null)
+            if (data == null || string.IsNullOrEmpty(data.manifest) || data.sortOrder == null || data.texts == null)
                 throw new FormatException("Selected original home notice configuration is unavailable.");
             Settings = new HomeNoticeSettings(data.sortOrder.Select(value => (ConditionType)value));
             texts = data.texts.ToDictionary(row => row.key, row => row.value);

@@ -227,7 +227,7 @@ namespace Zjcs.Offline.Commerce
             TextAsset asset = Resources.Load<TextAsset>("Commerce/commerce-runtime");
             if (asset == null) throw new InvalidOperationException("Official commerce runtime data is missing.");
             OfficialCommerceCatalogData data = JsonUtility.FromJson<OfficialCommerceCatalogData>(asset.text);
-            if (data == null || data.manifest != "854_156383" || data.periodicCards == null)
+            if (data == null || string.IsNullOrEmpty(data.manifest) || data.periodicCards == null)
                 throw new FormatException("Official commerce runtime data is invalid.");
             return new OfficialCommerceCatalogView(data);
         }

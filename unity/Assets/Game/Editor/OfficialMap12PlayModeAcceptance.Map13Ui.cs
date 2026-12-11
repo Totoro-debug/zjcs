@@ -23,7 +23,7 @@ namespace Zjcs.Editor
             var text = Resources.Load<TextAsset>("Map13/UI/catalog");
             if (!text) throw new InvalidDataException("The original Map13 UI catalog was not packaged.");
             var data = JsonUtility.FromJson<OfficialMap11UiData>(text.text);
-            if (data.manifest != "871_156598" || data.mapClassId != 13 || data.panels.Length != 68 || data.sprites.Length != 931)
+            if (string.IsNullOrEmpty(data.manifest) || data.mapClassId != 13 || data.panels.Length != 68 || data.sprites.Length != 931)
                 throw new InvalidDataException("Map13 UI differs from the selected official source.");
             int nodes = 0;
             foreach (var panel in data.panels)

@@ -35,7 +35,7 @@ namespace Zjcs.Offline.Progression
             PetGachaRuntimeCatalog catalog = JsonUtility.FromJson<PetGachaRuntimeCatalog>(json ?? string.Empty);
             if (catalog == null) throw new FormatException("The official pet gacha catalog is empty.");
             if (catalog.Shop == null || catalog.Shop.Goods == null) catalog.Shop = catalog.PetShop;
-            if (catalog == null || catalog.Manifest != "854_156383" || catalog.Gacha == null
+            if (catalog == null || string.IsNullOrEmpty(catalog.Manifest) || catalog.Gacha == null
                 || catalog.Chest == null || catalog.RewardRules == null || catalog.RandomRewards == null
                 || catalog.PetProfiles == null || catalog.Items == null || catalog.Entries == null
                 || catalog.QualityBackgrounds == null
@@ -43,7 +43,7 @@ namespace Zjcs.Offline.Progression
                 || catalog.Shop == null || catalog.Settings == null)
             {
                 var missing = new List<string>();
-                if (catalog.Manifest != "854_156383") missing.Add("Manifest");
+                if (string.IsNullOrEmpty(catalog.Manifest)) missing.Add("Manifest");
                 if (catalog.Gacha == null) missing.Add("Gacha");
                 if (catalog.Chest == null) missing.Add("Chest");
                 if (catalog.RewardRules == null) missing.Add("RewardRules");

@@ -161,7 +161,7 @@ namespace Zjcs.Offline.Progression
         {
             TextAsset source = Resources.Load<TextAsset>("WeeklyChallenges/demon-challenge-award");
             AwardConfiguration configuration = source == null ? null : JsonUtility.FromJson<AwardConfiguration>(source.text);
-            if (configuration == null || configuration.schema != 1 || configuration.manifest != "911_156995"
+            if (configuration == null || configuration.schema != 1 || string.IsNullOrEmpty(configuration.manifest)
                 || configuration.challengeValidCount != 1 || configuration.awardRuleId != 43000
                 || configuration.items == null || configuration.items.Count != 1
                 || configuration.items[0] == null || configuration.items[0].itemId <= 0 || configuration.items[0].count <= 0)

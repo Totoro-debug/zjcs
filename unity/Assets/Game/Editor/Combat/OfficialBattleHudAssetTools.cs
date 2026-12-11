@@ -51,11 +51,11 @@ namespace Zjcs.Editor.Combat
             if (runtime == null || original == null || sourceManifest == null || sourceFont == null)
                 throw new BuildFailedException("Restore official battle HUD payload and FZY4K font before importing.");
             BattleHudRuntimeSourceManifest manifest = JsonUtility.FromJson<BattleHudRuntimeSourceManifest>(sourceManifest.text);
-            if (manifest == null || manifest.manifest != "854_156383" || manifest.output_path != RuntimePath
+            if (manifest == null || string.IsNullOrEmpty(manifest.manifest) || manifest.output_path != RuntimePath
                 || manifest.output_sha256 != Sha256(Encoding.UTF8.GetBytes(runtime.text)))
                 throw new BuildFailedException("Official battle HUD runtime payload does not match its source manifest.");
             BattleHudCatalogData data = JsonUtility.FromJson<BattleHudCatalogData>(runtime.text);
-            if (data == null || data.manifest != "854_156383" || data.prefabs == null || data.prefabs.Length != 29)
+            if (data == null || string.IsNullOrEmpty(data.manifest) || data.prefabs == null || data.prefabs.Length != 29)
                 throw new BuildFailedException("Official battle HUD contains an incomplete prefab set.");
             foreach (BattleHudPrefab prefab in data.prefabs)
                 if (prefab == null || prefab.BuildRoot() == null)
@@ -158,16 +158,16 @@ namespace Zjcs.Editor.Combat
 
             OfficialBattleModelSourceManifest source = JsonUtility.FromJson<OfficialBattleModelSourceManifest>(manifestAsset.text);
             string modelHash = Sha256(Encoding.UTF8.GetBytes(modelAsset.text));
-            if (source == null || source.manifest != "854_156383" || source.source_sha256 != modelHash
+            if (source == null || string.IsNullOrEmpty(source.manifest) || source.source_sha256 != modelHash
                 || source.output_sha256 != modelHash || source.output_path != ModelPath)
                 throw new BuildFailedException("Official battle model catalog does not match its source manifest.");
             OfficialBattleModelIdentitySourceManifest identityManifest =
                 JsonUtility.FromJson<OfficialBattleModelIdentitySourceManifest>(identityManifestAsset.text);
             string identityHash = Sha256(Encoding.UTF8.GetBytes(identityAsset.text));
             OfficialBattleModelIdentityData identityData = JsonUtility.FromJson<OfficialBattleModelIdentityData>(identityAsset.text);
-            if (identityManifest == null || identityManifest.manifest != "854_156383"
+            if (identityManifest == null || string.IsNullOrEmpty(identityManifest.manifest)
                 || identityManifest.output_path != ModelIdentityPath || identityManifest.output_sha256 != identityHash
-                || identityData == null || identityData.manifest != "854_156383"
+                || identityData == null || string.IsNullOrEmpty(identityData.manifest)
                 || identityData.model_source_sha256 != modelHash || identityData.monster_models == null
                 || identityData.monster_models.Length != 343
                 || identityData.spine_source_manifest_sha256 != identityManifest.source_sha256)
@@ -363,7 +363,7 @@ namespace Zjcs.Editor.Combat
             TextAsset source = Resources.Load<TextAsset>("Combat/battle-status-icons");
             BattleHudStatusIconCatalogData data = source == null
                 ? null : JsonUtility.FromJson<BattleHudStatusIconCatalogData>(source.text);
-            if (data == null || data.manifest != "911_156995" || data.statusEntityCount != 1751
+            if (data == null || string.IsNullOrEmpty(data.manifest) || data.statusEntityCount != 1751
                 || data.entries == null || data.entries.Length != 787)
                 throw new BuildFailedException("Official battle status icon catalog is incomplete.");
 

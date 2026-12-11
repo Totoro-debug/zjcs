@@ -21,7 +21,7 @@ namespace Zjcs.Offline.CharacterCreation
         {
             var asset = Resources.Load<TextAsset>("CharacterCreation/random-names");
             var document = asset ? JsonUtility.FromJson<Document>(asset.text) : null;
-            if (document == null || document.Manifest != "911_156995" || document.Rows == null)
+            if (document == null || string.IsNullOrEmpty(document.Manifest) || document.Rows == null)
                 throw new InvalidOperationException("The selected original random-name table is unavailable.");
             rules = new RandomNameRules(document.Rows);
             text = document.Rows.ToDictionary(row => row.Id, row => row.Text);

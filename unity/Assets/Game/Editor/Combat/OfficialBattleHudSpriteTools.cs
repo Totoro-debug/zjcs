@@ -58,7 +58,7 @@ namespace Zjcs.Editor.Combat
             }).ToArray();
             File.WriteAllText(ReceiptPath, JsonUtility.ToJson(new SourceReceipt
             {
-                manifest = "854_156383", runtime_prefab_sha256 = Sha(File.ReadAllBytes("Assets/Official/Combat/HUD/panels-runtime.json")),
+                manifest = null, runtime_prefab_sha256 = Sha(File.ReadAllBytes("Assets/Official/Combat/HUD/panels-runtime.json")),
                 prefab_source_manifest_sha256 = Sha(File.ReadAllBytes("../assets/reference/battle-hud/source-manifest.json")),
                 importer_sha256 = Sha(File.ReadAllBytes("Assets/Game/Editor/Combat/OfficialBattleHudSpriteTools.cs")),
                 sprite_count = outputs.Length, sprites = outputs

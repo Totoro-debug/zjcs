@@ -57,7 +57,7 @@ namespace Zjcs.Presentation.World
             {
                 this.runtime = runtime;
                 catalog = Resources.Load<OfficialMainlineFastKillTipCatalog>("World/Mainline/fast-kill-tip");
-                if (!catalog || catalog.Manifest != "911_156995" || !catalog.Prefab || !catalog.FastKillPrefab)
+                if (!catalog || string.IsNullOrEmpty(catalog.Manifest) || !catalog.Prefab || !catalog.FastKillPrefab)
                     throw new InvalidOperationException("Original mainline fast-kill tip catalog is absent.");
                 runtime.GetMainlinePlayableScope();
                 templates = new GameObject("OriginalRadarTemplates");

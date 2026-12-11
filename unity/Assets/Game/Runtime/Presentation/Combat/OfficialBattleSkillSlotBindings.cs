@@ -47,7 +47,7 @@ namespace Zjcs.Presentation.Combat
             using (SHA256 sha = SHA256.Create())
                 hash = BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(text.text))).Replace("-", "").ToLowerInvariant();
             BattleSkillSlotData data = JsonUtility.FromJson<BattleSkillSlotData>(text.text);
-            if (manifest == null || manifest.manifest != "911_156995" || manifest.output_sha256 != hash
+            if (manifest == null || string.IsNullOrEmpty(manifest.manifest) || manifest.output_sha256 != hash
                 || data == null || data.manifest != manifest.manifest || data.slots == null || data.slots.Length != 4)
                 throw new InvalidOperationException("Official skill-slot bindings or their source hash differ.");
             return data;

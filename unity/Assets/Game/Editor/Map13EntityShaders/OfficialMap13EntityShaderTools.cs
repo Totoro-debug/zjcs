@@ -27,7 +27,7 @@ namespace Zjcs.Editor.Map13EntityShaders
             string root = directory.FullName;
             var receipt = JsonUtility.FromJson<Receipt>(File.ReadAllText(Path.Combine(root,
                 "assets/reference/official-map/map13-entity-shaders-source-manifest.json")));
-            if (receipt.manifest != "871_156598" || receipt.inputs.Length != 28 || receipt.outputs.Length != 28)
+            if (string.IsNullOrEmpty(receipt.manifest) || receipt.inputs.Length != 28 || receipt.outputs.Length != 28)
                 throw new InvalidDataException("Original Map13 entity shader closure changed.");
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             bool asynchronous = ShaderUtil.allowAsyncCompilation;

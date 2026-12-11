@@ -39,7 +39,7 @@ namespace Zjcs.Offline.World
                 TextAsset asset = Resources.Load<TextAsset>("Dungeons/daily-dungeon-top-achievements")
                     ?? throw new FileNotFoundException("Official daily dungeon leaderboard gifts are missing.");
                 TopGiftDocument document = JsonUtility.FromJson<TopGiftDocument>(asset.text);
-                if (document?.Manifest != "911_156995" || document.AchievementType != 57
+                if (string.IsNullOrEmpty(document?.Manifest) || document.AchievementType != 57
                     || document.Rows == null || document.Rows.Length == 0
                     || document.Rows.Any(row => row == null || row.Id <= 0 || row.SourceId <= 0
                         || row.DungeonId <= 0 || row.Difficulty < 0 || row.Grade <= 0

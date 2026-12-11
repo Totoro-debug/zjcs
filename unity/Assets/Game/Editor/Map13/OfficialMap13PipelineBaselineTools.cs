@@ -45,7 +45,7 @@ namespace Zjcs.Editor.Map13
         {
             string root = Path.GetFullPath(".").Replace('\\', '/').Contains("/.tools/") ? Path.GetFullPath("../../..") : Path.GetFullPath("..");
             string path = Path.Combine(root, "unity/Assets/Official/World/Map/13/Source/native-pipeline-baseline-cases.json");
-            string cache = Path.Combine(root, ".tools/map13-native-cache-871_156598/baseline-shader-comparison");
+            string cache = Path.Combine(root, ".tools/map13-native-cache-current/baseline-shader-comparison");
             Directory.CreateDirectory(cache);
             var cases = JsonUtility.FromJson<Cases>(File.ReadAllText(path));
             if (cases.color_space != 1) throw new InvalidDataException("Original APK linear shader convention differs.");

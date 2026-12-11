@@ -31,7 +31,7 @@ namespace Zjcs.Editor
             using (var algorithm = SHA256.Create())
                 hash = string.Concat(algorithm.ComputeHash(File.ReadAllBytes(path)).Select(value => value.ToString("x2")));
             var required = new[] { "WorldCanvas", "TalkDialog", "OptionTalkDialog", "PublicTopBar", "MoneyUI", "TaskListItem" };
-            if (data == null || data.manifest != "911_156995" || data.mapClassId != 10
+            if (data == null || string.IsNullOrEmpty(data.manifest) || data.mapClassId != 10
                 || receipt == null || receipt.manifest != data.manifest || receipt.mapClassId != 10
                 || receipt.output == null || receipt.output.path != Path.GetFileName(path) || receipt.output.sha256 != hash
                 || data.panels == null || data.sprites == null || receipt.output.panels != data.panels.Length

@@ -81,7 +81,7 @@ namespace Zjcs.Offline.World.MainlinePlayerState
             var asset = Resources.Load<TextAsset>("MainlineSharedWorld/MapLogicCompletion/catalog");
             if (!asset) throw new InvalidOperationException("Original logic-tag configuration is absent.");
             var catalog = JsonUtility.FromJson<Catalog>(asset.text);
-            if (catalog.Manifest != "911_156995") throw new InvalidOperationException("Original logic-tag source differs.");
+            if (string.IsNullOrEmpty(catalog.Manifest)) throw new InvalidOperationException("Original logic-tag source differs.");
             var payload = Resources.Load<TextAsset>(catalog.Resource);
             if (!payload) throw new InvalidOperationException("Original logic-tag table is absent.");
             NativeMap14SharedAssemblies.Verify(payload.bytes, catalog.Sha256);

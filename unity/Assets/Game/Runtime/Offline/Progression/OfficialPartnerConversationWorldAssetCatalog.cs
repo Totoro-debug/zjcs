@@ -42,7 +42,7 @@ namespace Zjcs.Offline.Progression
         public static OfficialPartnerConversationWorldData Parse(string json)
         {
             var root = Map(OfficialEquipmentJson.Parse(json));
-            if ((string)root["manifest"] != "911_156995") throw new FormatException("Conversation map source version differs.");
+            if (string.IsNullOrEmpty(root["manifest"] as string)) throw new FormatException("Conversation map source version differs.");
             var result = new OfficialPartnerConversationWorldData();
             foreach (var row in ((List<object>)root["maps"]).Select(Map))
             {

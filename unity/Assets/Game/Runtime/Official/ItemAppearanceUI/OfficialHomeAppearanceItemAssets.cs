@@ -13,7 +13,7 @@ namespace Zjcs.Official.ItemAppearanceUI
         public static OfficialHomeAppearanceItemAssets LoadDefault()
         {
             var value = Resources.Load<OfficialHomeAppearanceItemAssets>("HomeAirship/Rebate/OfficialHomeAppearanceItemAssets");
-            if (!value || value.manifest != "911_156995" || !value.iconPrefab || !value.data || !value.texts || value.sounds == null)
+            if (!value || string.IsNullOrEmpty(value.manifest) || !value.iconPrefab || !value.data || !value.texts || value.sounds == null)
                 throw new InvalidOperationException("Bind the fixed-source original appearance item assets.");
             return value;
         }

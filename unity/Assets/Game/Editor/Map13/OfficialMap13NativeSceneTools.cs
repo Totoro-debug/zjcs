@@ -36,7 +36,7 @@ namespace Zjcs.Editor.Map13
         [Serializable] private sealed class SceneBindingReceipt
         {
             public int mapClassId = 13;
-            public string manifest = "871_156598";
+            public string manifest = null;
             public AssetOutput[] imported;
             public AssetOutput catalog;
             public string converter_receipt_sha256, validator_sha256;
@@ -112,7 +112,7 @@ namespace Zjcs.Editor.Map13
             var bindingReceipt = new SceneBindingReceipt { imported = receipt.outputs.Select(o => Record(o.path.Substring("unity/".Length))).ToArray(),
                 catalog = Record(catalogPath), converter_receipt_sha256 = Hash(File.ReadAllBytes(receiptPath)),
                 validator_sha256 = Hash(File.ReadAllBytes("Assets/Game/Editor/Map13/OfficialMap13NativeSceneTools.cs")) };
-            File.WriteAllText(Path.Combine(root, isolated ? ".tools/map13-native-cache-871_156598/native-scene-binding-source-manifest.json"
+            File.WriteAllText(Path.Combine(root, isolated ? ".tools/map13-native-cache-current/native-scene-binding-source-manifest.json"
                 : "assets/reference/official-map/map13-native-scene-binding-source-manifest.json"), JsonUtility.ToJson(bindingReceipt, true) + "\n", new UTF8Encoding(false));
             Debug.Log("Map13 original bare prefab imported and bound: 228 new native assets, 93 terrain assets reused, 7 textures with complete original mips, no missing scripts, 202 local resource paths. Original pipeline, partition scenes, rendering and gameplay remain unverified.");
         }
@@ -176,7 +176,7 @@ namespace Zjcs.Editor.Map13
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             string project = Path.GetFullPath(".").Replace('\\', '/');
             string root = Path.GetFullPath(project.Contains("/.tools/") ? "../../.." : "..");
-            string cache = Path.Combine(root, ".tools/map13-native-cache-871_156598");
+            string cache = Path.Combine(root, ".tools/map13-native-cache-current");
             var known = JsonUtility.FromJson<Bindings>(File.ReadAllText(Path.Combine(cache, "script-bindings.json")))
                 .scripts.ToDictionary(item => item.original_type);
             foreach (string guid in AssetDatabase.FindAssets("t:MonoScript"))

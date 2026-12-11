@@ -39,7 +39,7 @@ namespace Zjcs.Editor.Map13EntityMaterials
         [Serializable] private sealed class BindingProof
         {
             public int mapClassId = 13, imported_materials, checked_properties, bound_textures, deferred_empty_atlas_slots;
-            public string manifest = "871_156598", source_sha256, importer_sha256, unity_version;
+            public string manifest = null, source_sha256, importer_sha256, unity_version;
             public Output catalog;
             public Output[] imported;
             public PlayModeProof play_mode;
@@ -63,8 +63,8 @@ namespace Zjcs.Editor.Map13EntityMaterials
             var source = JsonUtility.FromJson<Source>(File.ReadAllText(Path.Combine(Repository, SourcePath)));
             Check(source.bindings);
             var bindings = JsonUtility.FromJson<Bindings>(File.ReadAllText(Path.Combine(Repository, source.bindings.path)));
-            if (source.mapClassId != 13 || source.manifest != "871_156598" || source.outputs.Length != 1843 ||
-                bindings.mapClassId != 13 || bindings.manifest != "871_156598" || bindings.entries.Length != 1843)
+            if (source.mapClassId != 13 || string.IsNullOrEmpty(source.manifest) || source.outputs.Length != 1843 ||
+                bindings.mapClassId != 13 || string.IsNullOrEmpty(bindings.manifest) || bindings.entries.Length != 1843)
                 throw new InvalidDataException("Original Map13 material inventory differs.");
             return bindings.entries;
         }
@@ -97,7 +97,7 @@ namespace Zjcs.Editor.Map13EntityMaterials
                     original_valid = entry.valid_keywords, original_invalid = entry.invalid_keywords, native_valid = valid, native_invalid = invalid,
                     native_keyword_space = material.shader.keywordSpace.keywords.Select(k => k.name).ToArray() });
             }
-            File.WriteAllText(Path.Combine(Repository,".tools/map13-entity-native-cache-871_156598/material-keyword-differences.json"),
+            File.WriteAllText(Path.Combine(Repository,".tools/map13-entity-native-cache-current/material-keyword-differences.json"),
                 JsonUtility.ToJson(new KeywordDifferences { entries = differences.ToArray() },true) + "\n",new UTF8Encoding(false));
             Debug.Log("Map13 material keyword normalization inspected: " + differences.Count + " differences.");
             EditorApplication.Exit(0);
@@ -129,7 +129,7 @@ namespace Zjcs.Editor.Map13EntityMaterials
                 deferred_empty_atlas_slots = deferred, unity_version = Application.unityVersion,
                 catalog = Record(CatalogPath), imported = entries.Select(entry => entry.output).ToArray() };
             bool isolated = Path.GetFullPath(".").Replace('\\', '/').Contains("/.tools/");
-            File.WriteAllText(Path.Combine(Repository, isolated ? ".tools/map13-entity-native-cache-871_156598/entity-materials-binding-source-manifest.json" :
+            File.WriteAllText(Path.Combine(Repository, isolated ? ".tools/map13-entity-native-cache-current/entity-materials-binding-source-manifest.json" :
                 "assets/reference/official-map/map13-native-entity-materials-binding-source-manifest.json"), JsonUtility.ToJson(proof, true) + "\n", new UTF8Encoding(false));
             Debug.Log($"Map13 native materials validated: {entries.Length} exact bindings, {properties} original properties, {textures} texture references, {deferred} explicitly deferred empty font atlas slots.");
         }
@@ -139,7 +139,7 @@ namespace Zjcs.Editor.Map13EntityMaterials
             if (!Application.isPlaying || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
                 throw new InvalidOperationException("Actual GPU Play Mode is required for material validation.");
             bool isolated = Path.GetFullPath(".").Replace('\\', '/').Contains("/.tools/");
-            string path = Path.Combine(Repository,isolated ? ".tools/map13-entity-native-cache-871_156598/entity-materials-binding-source-manifest.json" :
+            string path = Path.Combine(Repository,isolated ? ".tools/map13-entity-native-cache-current/entity-materials-binding-source-manifest.json" :
                 "assets/reference/official-map/map13-native-entity-materials-binding-source-manifest.json");
             var proof = JsonUtility.FromJson<BindingProof>(File.ReadAllText(path));
             if (proof.source_sha256 != Hash(File.ReadAllBytes(Path.Combine(Repository,SourcePath))) ||

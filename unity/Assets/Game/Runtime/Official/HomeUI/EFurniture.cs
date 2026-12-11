@@ -1,6 +1,6 @@
 namespace Zjcs.Official.HomeUI
 {
-    // Common/EFurniture.cs, selected official client 884_156692.
+    // Common/EFurniture.cs, selected official client current source.
     public enum EFurniture
     {
         Bed = 0, Desk = 1, DiningTable = 2, Danlu = 3, FruitTree = 4,

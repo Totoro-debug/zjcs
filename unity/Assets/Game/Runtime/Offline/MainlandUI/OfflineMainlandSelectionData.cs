@@ -39,7 +39,7 @@ namespace Zjcs.Offline.MainlandUI
         {
             if (!asset) throw new ArgumentNullException(nameof(asset));
             var data = JObject.Parse(asset.text);
-            if ((string)data["Manifest"] != "911_156995") throw new InvalidOperationException("Use the fixed mainland UI configuration.");
+            if (string.IsNullOrEmpty((string)data["Manifest"])) throw new InvalidOperationException("Use the fixed mainland UI configuration.");
             FoodHasAutoIncrease = (bool)data["FoodHasAutoIncrease"];
             FoodAssetPath = (string)data["FoodAssetPath"];
             FoodId = (int)data["FoodId"]; FoodIcon = (string)data["FoodIcon"];

@@ -20,7 +20,7 @@ namespace Zjcs.Editor.Map14
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             var proof = JsonUtility.FromJson<SourceReceipt>(File.ReadAllText(ProofPath));
-            if (proof.mapClassId != 14 || proof.manifest != "871_156598") throw new InvalidDataException("Original butterfly proof identity differs.");
+            if (proof.mapClassId != 14 || string.IsNullOrEmpty(proof.manifest)) throw new InvalidDataException("Original butterfly proof identity differs.");
             foreach (var record in proof.outputs.Concat(proof.shaders.Select(s => new Record { path = s.path, sha256 = s.sha256 })))
             {
                 string path = "../" + record.path;
@@ -73,7 +73,7 @@ namespace Zjcs.Editor.Map14
                 "Assets/Game/Runtime/Offline/World/NativeMap14/NativeMap14ButterflyMesh.cs",
                 "Assets/Game/Editor/Map14/OfficialMap14ButterflyTools.cs"
             }) outputs.Add(FileRecord(path));
-            var binding = new BindingReceipt { mapClassId = 14, manifest = "871_156598", source = FileRecord(ProofPath), outputs = outputs.ToArray() };
+            var binding = new BindingReceipt { mapClassId = 14, manifest = null, source = FileRecord(ProofPath), outputs = outputs.ToArray() };
             File.WriteAllText("../assets/reference/official-map/map14-native-butterflies-binding-source-manifest.json", JsonUtility.ToJson(binding, true) + "\n");
             ExportEnvironmentBindings();
             var tools = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("Zjcs.Editor.ProjectTools")).Single(t => t != null);
@@ -82,7 +82,7 @@ namespace Zjcs.Editor.Map14
 
         private static void ExportEnvironmentBindings()
         {
-            const string path = "../.tools/map14-native-cache-871_156598/scene-script-bindings.json";
+            const string path = "../.tools/map14-native-cache-current/scene-script-bindings.json";
             var bindings = JsonUtility.FromJson<Bindings>(File.ReadAllText(path)).scripts.ToDictionary(b => b.original_type);
             var names = new HashSet<string> { "CullingGroupWrapper", "MapEffect", "MapLight", "MapRegionLight", "PartialSubmersion" };
             foreach (string guid in AssetDatabase.FindAssets("t:MonoScript"))

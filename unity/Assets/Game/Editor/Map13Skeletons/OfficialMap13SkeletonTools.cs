@@ -22,7 +22,7 @@ namespace Zjcs.Editor.Map13Skeletons
         [Serializable] private sealed class Catalog { public Model[] models; public NativeMap13SkeletonCatalog.Profile[] renderers; }
         [Serializable] private sealed class Proof
         {
-            public string manifest = "871_156598", source_sha256, importer_sha256, runtime_sha256, unity_version;
+            public string manifest = null, source_sha256, importer_sha256, runtime_sha256, unity_version;
             public int models, renderer_profiles, bones, animations, curves;
             public Output[] outputs;
             public Execution play_mode;

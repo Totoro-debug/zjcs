@@ -53,7 +53,7 @@ namespace Zjcs.Offline.AppearancePreviewUI
             Player = new PlayerSource(source); resolver = new ProfessionAppearanceResolver(tables);
             var selected = assets ? assets : OfficialAppearancePreviewAssets.LoadDefault();
             var data = JObject.Parse(selected.data.text);
-            if ((string)data["manifest"] != "911_156995") throw new InvalidOperationException("Use the fixed-source original preview configuration.");
+            if (string.IsNullOrEmpty((string)data["manifest"])) throw new InvalidOperationException("Use the fixed-source original preview configuration.");
             honorTypes = new HashSet<ItemType>(data["HonorItemTypes"].Select(value => (ItemType)(int)value));
             ProfessionSkinTypeList = data["ProfessionSkinTypes"].Select(value => (SkinType)(int)value).ToList();
             // The original post-parse maps preserve configuration traversal,

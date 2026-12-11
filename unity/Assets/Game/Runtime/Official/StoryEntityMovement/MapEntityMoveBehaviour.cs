@@ -1,4 +1,4 @@
-// Original 911_156995 story movement body; see current-island-story-movement source receipt.
+// Original current source story movement body; see current-island-story-movement source receipt.
 using System;
 using System.Collections.Generic;
 using Object = UnityEngine.Object;

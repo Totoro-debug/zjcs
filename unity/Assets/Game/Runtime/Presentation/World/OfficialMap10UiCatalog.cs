@@ -239,7 +239,7 @@ namespace Zjcs.Presentation.World
             {
                 OfficialMap10UiPayload parsed = JsonUtility.FromJson<OfficialMap10UiPayload>(panelData.text);
                 OfficialMap10UiSourceManifest manifest = JsonUtility.FromJson<OfficialMap10UiSourceManifest>(sourceManifest.text);
-                if (parsed == null || parsed.manifest != "854_156383" || parsed.mapClassId != 10
+                if (parsed == null || string.IsNullOrEmpty(parsed.manifest) || parsed.mapClassId != 10
                     || parsed.panels == null || parsed.panels.Length != 14 || parsed.sprites == null
                     || sprites.Length != parsed.sprites.Length
                     || manifest == null || manifest.manifest != parsed.manifest || manifest.mapClassId != 10
@@ -285,7 +285,7 @@ namespace Zjcs.Presentation.World
             var asset = Resources.Load<TextAsset>("World/current-world-canvas-graphics");
             if (!asset) throw new InvalidDataException("Current original WorldCanvas graphic flags are missing.");
             var data = JsonUtility.FromJson<WorldGraphicFlags>(asset.text);
-            if (data == null || data.Manifest != "911_156995" || data.Panel != "WorldCanvas" || data.Entries == null)
+            if (data == null || string.IsNullOrEmpty(data.Manifest) || data.Panel != "WorldCanvas" || data.Entries == null)
                 throw new InvalidDataException("Current original WorldCanvas graphic source differs.");
             var flags = new Dictionary<string, WorldGraphicFlag>(StringComparer.Ordinal);
             foreach (var entry in data.Entries)

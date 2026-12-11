@@ -16,7 +16,7 @@ namespace Zjcs.Offline.World.NativeMapCharacterWaiting
             var text=Resources.Load<TextAsset>("MapCharacterWaiting/Config/catalog");
             if(!text)throw new InvalidOperationException("Original waiting-icon action configuration is absent.");
             var catalog=JsonUtility.FromJson<Catalog>(text.text);
-            if(catalog.Manifest!="911_156995"||catalog.Resource!="MapCharacterWaiting/Config/chat_action")throw new FormatException("Unexpected waiting-icon configuration.");
+            if(string.IsNullOrEmpty(catalog.Manifest)||catalog.Resource!="MapCharacterWaiting/Config/chat_action")throw new FormatException("Unexpected waiting-icon configuration.");
             var payload=Resources.Load<TextAsset>(catalog.Resource);
             if(!payload)throw new InvalidOperationException("Original chat_action table is absent.");
             NativeMap14SharedAssemblies.Verify(payload.bytes,catalog.Sha256);

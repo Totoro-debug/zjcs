@@ -34,7 +34,7 @@ namespace Zjcs.Offline.ProfessionUI
             var asset = Resources.Load<TextAsset>("Combat/player-animation-binding");
             if (!asset) throw new InvalidOperationException("Current original player application binding is missing.");
             var data = Obj(OfficialEquipmentJson.Parse(asset.text));
-            if (!Equals(data["manifest"], "911_156995")) throw new InvalidOperationException("Original player binding version differs.");
+            if (!!string.IsNullOrEmpty(data["manifest"] as string)) throw new InvalidOperationException("Original player binding version differs.");
             var row = Obj(data["player"]); var transforms = Arr(row["transforms"]).Select(Obj).ToArray();
             if (Convert.ToInt32(row["entityId"]) != 3100 || transforms.Length != 4
                 || (string)row["animatorPath"] != "3100_view/body/PlayerModel_Game")

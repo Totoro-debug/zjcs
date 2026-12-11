@@ -50,7 +50,7 @@ namespace Zjcs.Offline.Progression
         public OfficialMapGatheringCatalog(string json)
         {
             Data = JsonUtility.FromJson<OfficialMapGatheringData>(json);
-            if (Data?.manifest != "911_156995" || Data.sites == null || Data.rewards == null || Data.templates == null || Data.groups == null || Data.maps == null
+            if (string.IsNullOrEmpty(Data?.manifest) || Data.sites == null || Data.rewards == null || Data.templates == null || Data.groups == null || Data.maps == null
                 || Data.sites.Select(v => (v.MapClassId, v.PlacementId)).Distinct().Count() != Data.sites.Length
                 || Data.rewards.Select(v => (v.MapClassId, v.Rule.Id)).Distinct().Count() != Data.rewards.Length
                 || Data.templates.Select(v => (v.MapClassId, v.EntityClassId)).Distinct().Count() != Data.templates.Length

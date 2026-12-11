@@ -1,4 +1,4 @@
-Shader "Zjcs/Official/Dungeons/SpineSkeletonGraphic_884_156692" {
+Shader "Zjcs/Official/Dungeons/SpineSkeletonGraphic" {
 Properties {
 
 _MainTex ("Sprite Texture", 2D) = "white" { }

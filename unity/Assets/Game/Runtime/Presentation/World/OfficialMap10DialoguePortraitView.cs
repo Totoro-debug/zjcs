@@ -40,7 +40,7 @@ namespace Zjcs.Presentation.World
             TextAsset dataAsset = Resources.Load<TextAsset>("Map" + mapClassId + "/dialogue-portraits");
             Map10RuntimeDialogPortraitData data = dataAsset == null ? null
                 : JsonUtility.FromJson<Map10RuntimeDialogPortraitData>(dataAsset.text);
-            if (data == null || data.manifest != (mapClassId == 12 ? "871_156598" : (mapClassId == 10 || mapClassId == 11) ? "911_156995" : "854_156383") || data.mapClassId != mapClassId
+            if (data == null || data.manifest != (mapClassId == 12 ? null : (mapClassId == 10 || mapClassId == 11) ? null : null) || data.mapClassId != mapClassId
                 || data.portraits == null || data.speakerStyle == null
                 || data.speakerStyle.left == null || data.speakerStyle.right == null || data.icons == null)
                 throw new InvalidDataException("Official Map10 dialogue portrait data is missing or malformed.");

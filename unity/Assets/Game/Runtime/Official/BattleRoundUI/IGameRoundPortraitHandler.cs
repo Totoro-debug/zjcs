@@ -1,4 +1,4 @@
-// Official client 884_156692; original request/handler control flow.
+// Official client current source; original request/handler control flow.
 using Zjcs.Official.ProfessionUI;
 using Zjcs.Official.WorldUI;
 using Zjcs.Official.BattleRoundUI.DynamicTexture2DAtlas;

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Zjcs.Official.PlayerHealth
 {
     // Common.Player.HpPercent / CanAutoAddHpInFight, FormulaHandler.GetHangUpHpAddSpeed
-    // and TimeManager.CalcElapsedSecond from the selected 884_156692 client.
+    // and TimeManager.CalcElapsedSecond from the selected current source client.
     public static class PlayerHealthRules
     {
         public static double GetHangUpHpAddSpeed(double hpAdd, double hpAddPercent)

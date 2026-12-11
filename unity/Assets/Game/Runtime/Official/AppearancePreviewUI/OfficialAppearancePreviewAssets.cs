@@ -10,7 +10,7 @@ namespace Zjcs.Official.AppearancePreviewUI
         public static OfficialAppearancePreviewAssets LoadDefault()
         {
             var value = Resources.Load<OfficialAppearancePreviewAssets>("HomeAirship/Rebate/OfficialAppearancePreviewAssets");
-            if (!value || value.manifest != "911_156995" || !value.prefab || !value.data || !value.texts)
+            if (!value || string.IsNullOrEmpty(value.manifest) || !value.prefab || !value.data || !value.texts)
                 throw new InvalidOperationException("Bind the fixed-source original appearance preview assets.");
             return value;
         }

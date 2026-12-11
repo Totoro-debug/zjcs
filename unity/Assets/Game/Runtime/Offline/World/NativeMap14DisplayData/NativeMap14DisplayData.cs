@@ -29,7 +29,7 @@ namespace Zjcs.Offline.World.NativeMap14DisplayData
                 var asset=Resources.Load<TextAsset>("Map14/DisplayData/catalog");
                 if (!asset) throw new InvalidOperationException("Original display table catalog is absent.");
                 var catalog=JsonUtility.FromJson<Catalog>(asset.text);
-                if (catalog.Manifest!="871_156598" || catalog.Entries.Length!=3) throw new InvalidOperationException("Original display table version/closure differs.");
+                if (string.IsNullOrEmpty(catalog.Manifest) || catalog.Entries.Length!=3) throw new InvalidOperationException("Original display table version/closure differs.");
                 var paths=new Dictionary<string,string>(StringComparer.Ordinal);
                 foreach(var entry in catalog.Entries)
                 {

@@ -181,10 +181,10 @@ namespace Zjcs.Editor.ProfessionUI
         private static void Initialize()
         {
             initialized = true;
-            fixture = JsonUtility.FromJson<Fixture>(File.ReadAllText(Path.Combine(Repository, ".tools/source-packages/current/871_156598/profession-ui/typed/item-icon-fixture.json")));
+            fixture = JsonUtility.FromJson<Fixture>(File.ReadAllText(Path.Combine(Repository, ".tools/source-packages/current/profession-ui/typed/item-icon-fixture.json")));
             Require(fixture.items.Length == 4, "four actual source reward definitions");
             var catalog = Object.Instantiate(AssetDatabase.LoadAssetAtPath<OfflineProfessionImageCatalog>(fixture.catalog));
-            var fontFixture = JsonUtility.FromJson<FontFixture>(File.ReadAllText(Path.Combine(Repository, ".tools/source-packages/current/871_156598/profession-ui/typed/font-service-fixture.json")));
+            var fontFixture = JsonUtility.FromJson<FontFixture>(File.ReadAllText(Path.Combine(Repository, ".tools/source-packages/current/profession-ui/typed/font-service-fixture.json")));
             var fontEntries = catalog.Entries.ToList();
             var fontCatalog = AssetDatabase.LoadAssetAtPath<OfflineProfessionImageCatalog>(fontFixture.resource_catalog);
             fontEntries.AddRange(fontCatalog.Entries);

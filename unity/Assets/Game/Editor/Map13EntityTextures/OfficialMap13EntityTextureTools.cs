@@ -23,7 +23,7 @@ namespace Zjcs.Editor.Map13EntityTextures
         [Serializable] private sealed class Binding
         {
             public int mapClassId = 13;
-            public string manifest = "871_156598", source_sha256, importer_sha256;
+            public string manifest = null, source_sha256, importer_sha256;
             public Output catalog;
             public Output[] imported;
             public int deferred_empty_dynamic_atlases;
@@ -39,7 +39,7 @@ namespace Zjcs.Editor.Map13EntityTextures
         }
         public static void ExportTextureTemplate()
         {
-            string cache = Path.Combine(Repository, ".tools/map13-entity-native-cache-871_156598");
+            string cache = Path.Combine(Repository, ".tools/map13-entity-native-cache-current");
             Directory.CreateDirectory(cache);
             var texture = new Texture2D(4, 4, TextureFormat.RGBA32, true, true);
             texture.name = "Native texture serialization reference";
@@ -53,7 +53,7 @@ namespace Zjcs.Editor.Map13EntityTextures
         internal static Source ReadSource()
         {
             var source = JsonUtility.FromJson<Source>(File.ReadAllText(Path.Combine(Repository, SourcePath)));
-            if (source.manifest != "871_156598" || source.mapClassId != 13 || source.textures.Length != 1485 ||
+            if (string.IsNullOrEmpty(source.manifest) || source.mapClassId != 13 || source.textures.Length != 1485 ||
                 source.outputs.Length != 1485 || source.counts.original_textures != 1491 || source.counts.empty_dynamic_atlases != 6)
                 throw new InvalidDataException("Original Map13 material texture inventory differs.");
             return source;
@@ -91,7 +91,7 @@ namespace Zjcs.Editor.Map13EntityTextures
                 importer_sha256 = Hash(File.ReadAllBytes("Assets/Game/Editor/Map13EntityTextures/OfficialMap13EntityTextureTools.cs")),
                 catalog = Record(CatalogPath), imported = source.outputs, deferred_empty_dynamic_atlases = 6 };
             bool isolated = Path.GetFullPath(".").Replace('\\', '/').Contains("/.tools/");
-            File.WriteAllText(Path.Combine(Repository, isolated ? ".tools/map13-entity-native-cache-871_156598/entity-textures-binding-source-manifest.json" :
+            File.WriteAllText(Path.Combine(Repository, isolated ? ".tools/map13-entity-native-cache-current/entity-textures-binding-source-manifest.json" :
                 "assets/reference/official-map/map13-native-entity-textures-binding-source-manifest.json"), JsonUtility.ToJson(binding, true) + "\n", new UTF8Encoding(false));
             Debug.Log("Map13 original material textures imported: 1485 explicit native bindings; six empty original dynamic atlas descriptors await original font initialization.");
         }

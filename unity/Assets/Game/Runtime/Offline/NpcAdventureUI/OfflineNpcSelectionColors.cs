@@ -17,7 +17,7 @@ namespace Zjcs.Offline.NpcAdventureUI
         {
             if(!configuration)throw new ArgumentNullException(nameof(configuration));
             var source=JsonUtility.FromJson<Envelope>(configuration.text);
-            if(source==null || source.manifest!="911_156995" || source.colors?.TextColorConfig?.TextColorLists==null)
+            if(source==null || string.IsNullOrEmpty(source.manifest) || source.colors?.TextColorConfig?.TextColorLists==null)
                 throw new InvalidOperationException("Bind the current native item color configuration.");
             data=source.colors;
         }

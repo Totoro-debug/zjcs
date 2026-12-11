@@ -24,7 +24,7 @@ namespace Zjcs.Editor.Map14EntityTextures
             if (root == null) throw new InvalidDataException("Official Map14 material repository was not found.");
             string repository = root.FullName;
             Receipt source = JsonUtility.FromJson<Receipt>(File.ReadAllText(Path.Combine(repository, ReceiptPath)));
-            if (source.mapClassId != 14 || source.manifest != "871_156598" || source.materials.Length != 2034)
+            if (source.mapClassId != 14 || string.IsNullOrEmpty(source.manifest) || source.materials.Length != 2034)
                 throw new InvalidDataException("Official Map14 native material closure changed.");
 
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);

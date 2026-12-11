@@ -17,7 +17,7 @@ namespace Zjcs.Editor.Map13
         [Serializable] private sealed class Binding
         {
             public int mapClassId = 13, prefabs = 183;
-            public string manifest = "871_156598", source_sha256, importer_sha256;
+            public string manifest = null, source_sha256, importer_sha256;
             public Output[] imported;
             public Output catalog;
         }
@@ -77,7 +77,7 @@ namespace Zjcs.Editor.Map13
             var binding = new Binding { imported = source.outputs.Select(p => Record(p.path.Substring(6))).ToArray(), catalog = Record(catalogPath),
                 source_sha256 = Hash(File.ReadAllBytes(sourcePath)), importer_sha256 = Hash(File.ReadAllBytes("Assets/Game/Editor/Map13/OfficialMap13EnvironmentSceneTools.cs")) };
             bool isolated = Path.GetFullPath(".").Replace('\\', '/').Contains("/.tools/");
-            File.WriteAllText(Path.Combine(root, isolated ? ".tools/map13-native-cache-871_156598/native-flag-scene-binding-source-manifest.json" :
+            File.WriteAllText(Path.Combine(root, isolated ? ".tools/map13-native-cache-current/native-flag-scene-binding-source-manifest.json" :
                 "assets/reference/official-map/map13-native-environment-scene-binding-source-manifest.json"), JsonUtility.ToJson(binding, true) + "\n", new UTF8Encoding(false));
             Debug.Log("Map13 original environment partition bound: " + source.outputs.Length + " native assets and 183 original non-label partition prefabs with explicit migrated script/material references and no missing scripts. Actual full-partition lifecycle and rendering remain unverified.");
         }

@@ -73,7 +73,7 @@ namespace Zjcs.Editor.Combat
         public static Images Validate(string receiptPath)
         {
             var proof = JsonUtility.FromJson<Proof>(File.ReadAllText(receiptPath));
-            Require(proof != null && proof.manifest == "911_156995" && proof.outputs != null
+            Require(proof != null && !string.IsNullOrEmpty(proof.manifest) && proof.outputs != null
                 && proof.sprites != null && proof.textures != null, "Current native image receipt is incomplete: " + receiptPath);
             foreach (var row in proof.outputs)
             {

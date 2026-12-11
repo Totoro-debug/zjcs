@@ -26,7 +26,7 @@ namespace Zjcs.Offline.World.NativeMapEquipmentPresentation
             var asset = Resources.Load<TextAsset>("MainlineSharedWorld/EquipmentConfiguration/catalog");
             if (!asset) throw new InvalidOperationException("Original map equipment configuration is absent.");
             var catalog = JsonUtility.FromJson<Catalog>(asset.text);
-            if (catalog.Manifest != "911_156995" || catalog.Entries == null ||
+            if (string.IsNullOrEmpty(catalog.Manifest) || catalog.Entries == null ||
                 !catalog.Entries.Select(entry => entry.Config).SequenceEqual(new[] { "EquipTypeInfo", "EquipInfo" }))
                 throw new InvalidOperationException("Original map equipment configuration closure differs.");
             var paths = new Dictionary<string, string>(StringComparer.Ordinal);

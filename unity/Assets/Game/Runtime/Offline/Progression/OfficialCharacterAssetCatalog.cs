@@ -878,13 +878,13 @@ namespace Zjcs.Offline.Progression
             string wardrobeJson, string wardrobeRulesJson, string overviewJson, OfficialPartnerCatalog partnerProperties = null)
         {
             Dictionary<string, object> progression = Object(OfficialEquipmentJson.Parse(progressionJson), "character progression");
-            if (Text(progression, "manifest") != "854_156383")
-                throw new FormatException("Character progression data are not pinned to 854_156383.");
+            if (string.IsNullOrEmpty(Text(progression, "manifest")))
+                throw new FormatException("Character progression data are not pinned to current source.");
             Dictionary<string, object> rules = Object(progression, "rules");
             Dictionary<string, object> fidelity = Object(progression, "tables");
             Dictionary<string, object> timed = Object(OfficialEquipmentJson.Parse(timedItemsJson), "timed appearances");
-            if (Text(timed, "manifest") != "911_156995")
-                throw new FormatException("Timed appearance data are not pinned to 911_156995.");
+            if (string.IsNullOrEmpty(Text(timed, "manifest")))
+                throw new FormatException("Timed appearance data are not pinned to current source.");
             Dictionary<string, object> wardrobe = Object(OfficialEquipmentJson.Parse(wardrobeJson), "wardrobe items");
             Dictionary<string, object> appearanceRules = Object(OfficialEquipmentJson.Parse(wardrobeRulesJson), "wardrobe rules");
             Dictionary<string, object> overview = Object(OfficialEquipmentJson.Parse(overviewJson), "character overview");

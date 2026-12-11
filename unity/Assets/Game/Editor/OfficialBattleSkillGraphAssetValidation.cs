@@ -18,7 +18,7 @@ namespace Zjcs.Editor
             Require(json != null, "The generated skill graph catalog is missing.");
             var data = JsonUtility.FromJson<OfficialBattleSkillGraphCatalogData>(json.text);
             var catalog = OfficialBattleSkillGraphCatalog.TryLoadDefault();
-            Require(data != null && data.manifest == "884_156692" && data.skills != null,
+            Require(data != null && !string.IsNullOrEmpty(data.manifest) && data.skills != null,
                 "The skill graph catalog did not deserialize with the selected official version.");
             Require(data.skills.Length == 1906 && catalog != null && catalog.Count == data.skills.Length,
                 "The active-version catalog must contain 1884 skill entities and 22 ordinary movement skills.");

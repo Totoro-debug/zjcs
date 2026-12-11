@@ -19,7 +19,7 @@ namespace Zjcs.Presentation.World
             if (map11GateCatalog == null)
             {
                 map11GateCatalog = Resources.Load<OfficialMap11GateCatalog>("Map11/Native/gate-display-catalog");
-                if (map11GateCatalog == null || map11GateCatalog.manifest != "911_156995")
+                if (map11GateCatalog == null || string.IsNullOrEmpty(map11GateCatalog.manifest))
                     throw new InvalidOperationException("Verified Map 11 gate display catalog is absent.");
             }
             return map11GateCatalog;

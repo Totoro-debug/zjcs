@@ -26,7 +26,7 @@ namespace Zjcs.Editor.ProfessionUI
     {
         private const string Active = "Zjcs.ProfessionUpgradePanel.Active";
         private const string Native = "Assets/Official/ProfessionUI/Native/";
-        private static string Cache => Path.Combine(ProfessionValidationWorkspace.Repository, ".tools/source-packages/current/871_156598/profession-ui/typed");
+        private static string Cache => Path.Combine(ProfessionValidationWorkspace.Repository, ".tools/source-packages/current/profession-ui/typed");
         [Serializable] private sealed class FontFixture { public string config_asset, resource_catalog; }
         [Serializable] private sealed class LanguageFonts { public string DefaultRegion; public RegionFonts RegionFontAssetDict; public LanguageFontKeys FontAssetDict; }
         [Serializable] private sealed class RegionFonts { public RegionFont CN; }

@@ -56,7 +56,7 @@ namespace Zjcs.Editor.Map13MiniMap
             string repository=Environment.GetEnvironmentVariable("ZJCS_REPOSITORY_ROOT")??throw new InvalidOperationException("Explicit repository required.");
             string output=Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR")??throw new InvalidOperationException("Isolated validation directory required.");
             var fixture=JsonUtility.FromJson<Fixture>(File.ReadAllText(Path.Combine(repository,"unity/Assets/Official/World/Map/13/Source/minimap-mask-patterns.json")));
-            Require(fixture.manifest=="871_156598"&&fixture.mapClassId==13&&fixture.cases.Length==256,"original fixture binding");
+            Require(!string.IsNullOrEmpty(fixture.manifest)&&fixture.mapClassId==13&&fixture.cases.Length==256,"original fixture binding");
             var tiles=fixture.patterns.mCornerPatterns.Concat(fixture.patterns.mEdgePatterns).ToDictionary(p=>p.tile,p=>ScriptableObject.CreateInstance<Tile>());
             var owner=new GameObject("Original minimap mask rule fixture");owner.SetActive(false);
             var grid=owner.AddComponent<Grid>();

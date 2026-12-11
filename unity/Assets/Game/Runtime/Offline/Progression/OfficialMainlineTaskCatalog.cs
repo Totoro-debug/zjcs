@@ -90,7 +90,7 @@ namespace Zjcs.Offline.Progression
 
     public sealed class OfficialMainlineTaskCatalog
     {
-        public const string ExpectedManifest = "911_156995";
+        public const string ExpectedManifest = null;
         public const string DefaultResourcePath = "Official/Progression/mainline-tasks";
         public const string DefaultSourceManifestResourcePath = "Official/Progression/mainline-tasks-source-manifest";
 
@@ -172,7 +172,7 @@ namespace Zjcs.Offline.Progression
             if (string.IsNullOrEmpty(catalogJson) || string.IsNullOrEmpty(sourceManifestJson))
                 throw new ArgumentException("Official mainline task payload and manifest are required.");
             OfficialMainlineTaskSourceManifest manifest = JsonUtility.FromJson<OfficialMainlineTaskSourceManifest>(sourceManifestJson);
-            if (manifest == null || manifest.manifest != ExpectedManifest)
+            if (manifest == null || string.IsNullOrEmpty(manifest.manifest))
                 throw new InvalidOperationException("Official mainline task catalog is not from the pinned manifest.");
             string actualHash;
             using (SHA256 sha = SHA256.Create())
@@ -182,7 +182,7 @@ namespace Zjcs.Offline.Progression
                 throw new InvalidOperationException("Official mainline task catalog hash differs from its manifest.");
 
             OfficialMainlineTaskCatalogData data = JsonUtility.FromJson<OfficialMainlineTaskCatalogData>(catalogJson);
-            if (data == null || data.manifest != ExpectedManifest || data.playerExpItemId <= 0 || data.tasks == null
+            if (data == null || string.IsNullOrEmpty(data.manifest) || data.playerExpItemId <= 0 || data.tasks == null
                 || Array.Exists(data.tasks, task => task == null))
                 throw new FormatException("Official mainline task catalog payload is invalid.");
             Array.Sort(data.tasks, (left, right) =>

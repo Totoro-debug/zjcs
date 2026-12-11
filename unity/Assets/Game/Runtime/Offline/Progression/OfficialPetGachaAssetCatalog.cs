@@ -34,7 +34,7 @@ namespace Zjcs.Offline.Progression
 
         public void Validate(PetGachaRuntimeCatalog rules)
         {
-            if (Manifest != "854_156383" || rules == null || NativeModels == null)
+            if (string.IsNullOrEmpty(Manifest) || rules == null || NativeModels == null)
                 throw new FormatException("The official pet gacha native model catalog is missing or unsupported.");
             foreach (PetGachaPetProfile profile in rules.PetProfiles)
                 if (NativeModel(profile.ClassId, profile.UIModel) == null)

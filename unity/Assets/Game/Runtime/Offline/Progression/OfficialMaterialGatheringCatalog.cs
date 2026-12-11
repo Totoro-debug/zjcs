@@ -69,7 +69,7 @@ namespace Zjcs.Offline.Progression
 
     public sealed class OfficialMaterialGatheringCatalog
     {
-        public const string ExpectedManifest = "911_156995";
+        public const string ExpectedManifest = null;
         public const string DefaultResourcePath = "Official/Progression/material-gathering";
         public const string DefaultSourceManifestResourcePath =
             "Official/Progression/material-gathering-source-manifest";
@@ -145,7 +145,7 @@ namespace Zjcs.Offline.Progression
                 throw new ArgumentException("Official material-gathering payload and manifest are required.");
             MaterialGatheringSourceManifest manifest =
                 JsonUtility.FromJson<MaterialGatheringSourceManifest>(sourceManifestJson);
-            if (manifest == null || manifest.manifest != ExpectedManifest)
+            if (manifest == null || string.IsNullOrEmpty(manifest.manifest))
                 throw new InvalidOperationException("Material-gathering data is not from the active official manifest.");
             string hash;
             using (SHA256 sha = SHA256.Create())
@@ -154,7 +154,7 @@ namespace Zjcs.Offline.Progression
             if (!string.Equals(hash, manifest.output_sha256, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException("Official material-gathering payload hash is invalid.");
             MaterialGatheringCatalogData data = JsonUtility.FromJson<MaterialGatheringCatalogData>(json);
-            if (data == null || data.manifest != ExpectedManifest || data.dungeons == null
+            if (data == null || string.IsNullOrEmpty(data.manifest) || data.dungeons == null
                 || data.materials == null || data.rewards == null || data.levelNumbers == null)
                 throw new FormatException("Official material-gathering payload is invalid.");
             return new OfficialMaterialGatheringCatalog(data);

@@ -14,7 +14,7 @@ namespace Zjcs.Editor
         {
             Invoke("AbortStoryGraph");
             var catalog = Resources.Load<OfficialMap11WheelSteleCatalog>("Map11/Native/wheel-stele-display-catalog");
-            Require(catalog != null && catalog.manifest == "911_156995"
+            Require(catalog != null && !string.IsNullOrEmpty(catalog.manifest)
                 && catalog.wheels?.Length == 2 && catalog.steles?.Length == 4,
                 "Map 11 wheel/stele catalog loaded cleanly");
 

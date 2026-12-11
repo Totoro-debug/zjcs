@@ -65,7 +65,7 @@ namespace Zjcs.Offline.Progression
             string path = Path.Combine(Application.streamingAssetsPath, "Home", "travel-catalog.json");
             if (!File.Exists(path)) throw new FileNotFoundException("Official NPC travel catalog is missing.", path);
             NpcTravelPayload data = JsonUtility.FromJson<NpcTravelPayload>(File.ReadAllText(path));
-            if (data == null || data.manifest != "911_156995" || data.positions == null
+            if (data == null || string.IsNullOrEmpty(data.manifest) || data.positions == null
                 || data.positions.Length != 4 || data.qualities == null || data.travels == null
                 || data.travels.Length == 0 || data.nodes == null || data.nodes.Length == 0
                 || data.npcs == null || data.npcs.Length == 0

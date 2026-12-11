@@ -16,7 +16,7 @@ namespace Zjcs.Presentation.World
             if (map11WheelSteleCatalog == null)
             {
                 map11WheelSteleCatalog = Resources.Load<OfficialMap11WheelSteleCatalog>("Map11/Native/wheel-stele-display-catalog");
-                if (map11WheelSteleCatalog == null || map11WheelSteleCatalog.manifest != "911_156995")
+                if (map11WheelSteleCatalog == null || string.IsNullOrEmpty(map11WheelSteleCatalog.manifest))
                     throw new InvalidOperationException("Verified Map 11 wheel/stele display catalog is absent.");
             }
             return map11WheelSteleCatalog;

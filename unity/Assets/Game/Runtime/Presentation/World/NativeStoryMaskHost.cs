@@ -22,7 +22,7 @@ namespace Zjcs.Presentation.World
             {
                 var asset = Resources.Load<TextAsset>("StoryUI/initial-mask-hints");
                 var data = asset ? JsonUtility.FromJson<HintDocument>(asset.text) : null;
-                if (data == null || data.Manifest != "911_156995" || data.Entries == null)
+                if (data == null || string.IsNullOrEmpty(data.Manifest) || data.Entries == null)
                     throw new InvalidOperationException("Selected original onboarding mask hints are unavailable.");
                 initialHints = data.Entries.ToDictionary(entry => entry.Key, entry => entry.Text);
             }

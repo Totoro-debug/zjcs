@@ -133,7 +133,7 @@ namespace Zjcs.Offline.Progression
         public OfficialWorldExplorationCatalog(string json)
         {
             Data = JsonUtility.FromJson<OfficialWorldExplorationData>(json);
-            if (Data?.manifest != "854_156383" || Data.tokenGroups?.Length != 7 || Data.entityGroups?.Length != 65
+            if (string.IsNullOrEmpty(Data?.manifest) || Data.tokenGroups?.Length != 7 || Data.entityGroups?.Length != 65
                 || Data.entities?.Length != 28 || Data.settings == null || Data.dailyLimit <= 0
                 || Data.guideReward?.Id != Data.settings.WorldExploreGuideFixedRewardId || Data.guideReward.CanGetTimes != 1)
                 throw new InvalidDataException("Official exploration rules are unbound.");

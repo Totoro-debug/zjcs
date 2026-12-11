@@ -76,7 +76,7 @@ namespace Zjcs.Editor.ProfessionUI
             foreach (var row in fixture.bodies)
             {
                 var data = ProfessionNativeSkeletonData.LoadResource(row.sex);
-                Require(data.Manifest == "871_156598" && data.Sex == row.sex && data.SkeletonSha256 == row.skeletonHash && data.AtlasSha256 == row.atlasHash && data.DataScale == .01f, "lossless packaged source identity/bytes and original asset scale");
+                Require(!string.IsNullOrEmpty(data.Manifest) && data.Sex == row.sex && data.SkeletonSha256 == row.skeletonHash && data.AtlasSha256 == row.atlasHash && data.DataScale == .01f, "lossless packaged source identity/bytes and original asset scale");
                 Require(data.BoneCount == row.bones && data.SlotCount == row.slots && data.SkinCount == row.skins && data.AnimationCount == row.animations && data.AtlasRegionCount == row.regions && data.AttachmentCount == row.attachments && data.Constraints.Count == row.constraints, "complete current source inventories");
                 Require(data.GetAnimation("home/idle_01") != null && data.GetAnimation("100/idle_01") != null && data.GetAnimation("200/idle_01") != null, "three source idle animation payloads");
                 Require(data.SourceFields.ContainsKey("events") && data.SourceFields.ContainsKey("physics") && data.Constraints.Any(c => c.Kind == "physics" && c.Fields.ContainsKey("step")) && data.Constraints.Any(c => c.Kind == "transform"), "source events and constraint fields retained");

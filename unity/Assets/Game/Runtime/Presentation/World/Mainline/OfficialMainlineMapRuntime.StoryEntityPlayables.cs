@@ -9,7 +9,7 @@ namespace Zjcs.Presentation.World
 {
     public sealed partial class OfficialMainlineMapRuntime
     {
-        // EntityPlayableSupporterViewNode.DoRun / ExecuteOption, 911_156995.
+        // EntityPlayableSupporterViewNode.DoRun / ExecuteOption, current source.
         // List order and repeated references are observable: Refresh stops the
         // current state playable before starting its loop again.
         private void RunStoryEntityPlayableSupporter(Map10RuntimeStory graph, Map10RuntimeStoryNode node)

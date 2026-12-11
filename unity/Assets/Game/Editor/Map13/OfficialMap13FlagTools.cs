@@ -38,7 +38,7 @@ namespace Zjcs.Editor.Map13
         [Serializable] private sealed class Bindings
         {
             public int mapClassId = 13;
-            public string manifest = "871_156598", source_receipt_sha256, importer_sha256;
+            public string manifest = null, source_receipt_sha256, importer_sha256;
             public Output[] outputs;
         }
         public const string NativePath = "Assets/Official/World/Map/13/NativeFlags/";
@@ -127,7 +127,7 @@ namespace Zjcs.Editor.Map13
                 meta_sha256 = Hash(File.ReadAllBytes(p + ".meta")) }).ToArray(), source_receipt_sha256 = Hash(File.ReadAllBytes(Path.Combine(Repository,
                 "assets/reference/official-map/map13-native-flags-source-manifest.json"))), importer_sha256 = Hash(File.ReadAllBytes("Assets/Game/Editor/Map13/OfficialMap13FlagTools.cs")) };
             bool isolated = Path.GetFullPath(".").Replace('\\', '/').Contains("/.tools/");
-            File.WriteAllText(Path.Combine(Repository, isolated ? ".tools/map13-native-cache-871_156598/native-flags-binding-source-manifest.json" :
+            File.WriteAllText(Path.Combine(Repository, isolated ? ".tools/map13-native-cache-current/native-flags-binding-source-manifest.json" :
                 "assets/reference/official-map/map13-native-flags-binding-source-manifest.json"), JsonUtility.ToJson(receipt, true) + "\n", new UTF8Encoding(false));
             ValidateShader();
             Debug.Log("Map13 native flag data, weighted Unity bone curves and unchanged original loop controllers bound: 3 models, 23 bones, 51 weighted vertices. Scene-instance binding and visual animation remain unverified.");

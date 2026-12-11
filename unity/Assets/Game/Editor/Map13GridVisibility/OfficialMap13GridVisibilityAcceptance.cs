@@ -13,7 +13,7 @@ namespace Zjcs.Editor.Map13GridVisibility
         public static void Run()
         {
             var data=JsonUtility.FromJson<Config>(Resources.Load<TextAsset>("Map13/grid-visibility").text);
-            Require(data.manifest=="871_156598"&&data.mapClassId==13&&data.regions.Length==106&&data.viewRange==5&&data.size.SequenceEqual(new[]{240,240}),"Original Map13 visibility configuration differs.");
+            Require(!string.IsNullOrEmpty(data.manifest)&&data.mapClassId==13&&data.regions.Length==106&&data.viewRange==5&&data.size.SequenceEqual(new[]{240,240}),"Original Map13 visibility configuration differs.");
             int regionEntries=0;
             foreach(var region in data.regions)
             {

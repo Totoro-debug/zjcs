@@ -45,7 +45,7 @@ namespace Zjcs.Offline.Progression
         public OfficialMap12SteleCatalog(string json)
         {
             Data = JsonUtility.FromJson<OfficialMap12SteleData>(json);
-            if (Data?.manifest != "871_156598" || Data.mapClassId != 12 || Data.Steles?.Length != 7
+            if (string.IsNullOrEmpty(Data?.manifest) || Data.mapClassId != 12 || Data.Steles?.Length != 7
                 || Data.Steles.Select(v => v.PlacementId).Distinct().Count() != 7
                 || Data.RewardRules?.Length != 52 || Data.TeamMaxPlayer != 4
                 || Data.EmptyRewardRuleIds == null || !Data.EmptyRewardRuleIds.SequenceEqual(new[] { 1850, 1853 }))

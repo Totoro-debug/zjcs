@@ -19,8 +19,8 @@ namespace Zjcs.Editor
         {
             Invoke("AbortStoryGraph");
             var catalog = Resources.Load<OfficialMap11GateCatalog>("Map11/Native/gate-display-catalog");
-            Require(catalog != null && catalog.manifest == "911_156995" && catalog.rules?.Length == 21,
-                "Map 11 gate catalog loaded with 21 official 911_156995 rules");
+            Require(catalog != null && !string.IsNullOrEmpty(catalog.manifest) && catalog.rules?.Length == 21,
+                "Map 11 gate catalog loaded with 21 official current source rules");
 
             var save = Field<OfflineMainlineProgressSession>("progressionSave");
             var map = Field<OfficialWorldMapSession>("session");

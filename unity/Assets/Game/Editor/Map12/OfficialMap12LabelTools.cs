@@ -34,7 +34,7 @@ namespace Zjcs.Editor.Map12
                 return new ScriptBinding { original_type = type.Name, script_asset = AssetDatabase.GetAssetPath(script),
                     script_guid = guid, script_file_id = fileId };
             }).ToArray();
-            File.WriteAllText(Path.Combine(OfficialMap12EnvironmentSceneTools.Repository, ".tools/map12-native-cache-871_156598/label-script-bindings.json"),
+            File.WriteAllText(Path.Combine(OfficialMap12EnvironmentSceneTools.Repository, ".tools/map12-native-cache-current/label-script-bindings.json"),
                 JsonUtility.ToJson(new Bindings { scripts = bindings }, true) + "\n", new UTF8Encoding(false));
             Debug.Log("Map12 original label MonoScript bindings exported: " + bindings.Length);
         }

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Zjcs.Official.ProfessionUI
 {
-    // Migrated from the official 884_156692 application, replacing SDK/framework calls with ports.
+    // Migrated from the official current source application, replacing SDK/framework calls with ports.
     public class AppearanceRendererPartHandler : AppearancePartHandler
     {
         [SerializeField] protected Component mSkeletonRenderer;

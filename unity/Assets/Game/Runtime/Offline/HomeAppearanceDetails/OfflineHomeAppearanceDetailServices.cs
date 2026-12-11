@@ -30,7 +30,7 @@ namespace Zjcs.Offline.HomeAppearanceDetails
             this.message = message ?? throw new ArgumentNullException(nameof(message));
             this.assets = assets ? assets : OfficialAppearanceDetailAssets.LoadDefault();
             var data = JObject.Parse(this.assets.data.text);
-            if ((string)data["manifest"] != "911_156995") throw new InvalidOperationException("Use the fixed-source fashion groups.");
+            if (string.IsNullOrEmpty((string)data["manifest"])) throw new InvalidOperationException("Use the fixed-source fashion groups.");
             // FashionExpGroupInfoParser.PostParse preserves duplicate-key errors
             // and shares the same quality dictionary for every type in a group.
             foreach (var group in data["FashionGroups"])

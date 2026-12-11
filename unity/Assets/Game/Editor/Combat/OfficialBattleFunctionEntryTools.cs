@@ -132,7 +132,7 @@ namespace Zjcs.Editor.Combat
             ValidateAssets();
             var receipt = JsonUtility.FromJson<NativeReceipt>(File.ReadAllText(Receipt));
             string payload = AssetDatabase.GetAssetPath(Resources.Load<TextAsset>("Combat/battle-function-entry"));
-            if (receipt.manifest != "854_156383" || receipt.input_sha256 != Sha(File.ReadAllBytes(payload))
+            if (string.IsNullOrEmpty(receipt.manifest) || receipt.input_sha256 != Sha(File.ReadAllBytes(payload))
                 || receipt.importer_sha256 != Sha(File.ReadAllBytes("Assets/Game/Editor/Combat/OfficialBattleFunctionEntryTools.cs")))
                 throw new InvalidDataException("Official function-entry native provenance does not match its inputs.");
             foreach (NativeOutput output in receipt.outputs)

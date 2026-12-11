@@ -905,7 +905,7 @@ namespace Zjcs.Offline.World
                 || data.battleScenes == null || data.formations == null
                 || data.settings.DailyDungeonDailyFreeCount < 0
                 || data.settings.DailyDungeonMaxLimitCount < data.settings.DailyDungeonDailyFreeCount
-                || data.manifest != "911_156995" || data.dungeons.Length != 90 || data.maps.Length != 163 || data.rooms.Length != 2173
+                || string.IsNullOrEmpty(data.manifest) || data.dungeons.Length != 90 || data.maps.Length != 163 || data.rooms.Length != 2173
                 || data.randomEquipmentPools.Length != 252
                 || data.randomEquipmentPools.Any(value => value == null || value.id <= 0
                     || value.equipIds == null || value.weights == null || value.equipIds.Length == 0

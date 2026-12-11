@@ -8,7 +8,7 @@ namespace Zjcs.Presentation.Home
     public sealed class DailyDungeonRewardAssetCatalog : ScriptableObject,
         IDailyDungeonRewardItemMetadataAdapter
     {
-        private const string ExpectedManifest = "911_156995";
+        private const string ExpectedManifest = null;
         private static readonly Dictionary<string, int> ExpectedDetailDialogCounts = new Dictionary<string, int>
         {
             ["EquipDetailDialog"] = 1014,

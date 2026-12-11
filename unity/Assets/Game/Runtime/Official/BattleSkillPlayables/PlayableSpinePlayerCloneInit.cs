@@ -1,7 +1,7 @@
 using UnityEngine;
 using Zjcs.Official.CombatAppearance;
 
-// Original 884_156692 player-clone initialization and release order.
+// Original current source player-clone initialization and release order.
 public class PlayableSpinePlayerCloneInit : PlayableSpineCloneInit
 {
     public AppearanceCharacter AppearanceCharacter;

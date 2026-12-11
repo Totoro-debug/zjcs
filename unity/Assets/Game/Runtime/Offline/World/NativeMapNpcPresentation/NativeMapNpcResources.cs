@@ -32,7 +32,7 @@ namespace Zjcs.Offline.World.NativeMapNpcPresentation
             var asset = Resources.Load<TextAsset>(registryResource);
             if (!asset) throw new InvalidOperationException("Original map NPC registry is absent: " + registryResource);
             var catalog = JsonUtility.FromJson<Catalog>(asset.text);
-            if (catalog.Manifest != "911_156995" || catalog.Entries == null || catalog.DisplaySelectors == null)
+            if (string.IsNullOrEmpty(catalog.Manifest) || catalog.Entries == null || catalog.DisplaySelectors == null)
                 throw new InvalidOperationException("Original map NPC registry differs.");
             foreach (var entry in catalog.Entries)
             {

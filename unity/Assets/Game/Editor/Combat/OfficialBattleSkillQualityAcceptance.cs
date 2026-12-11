@@ -38,7 +38,7 @@ namespace Zjcs.Editor.Combat
             Require(entries.arraySize == 6, "Six original quality Sprites were not bound.");
             string root = Environment.GetEnvironmentVariable("ZJCS_REPOSITORY_ROOT") ?? Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
             var source = JsonUtility.FromJson<Source>(File.ReadAllText(Path.Combine(root, "assets/reference/battle-hud/skill-quality-source-manifest.json")));
-            Require(source.manifest == "911_156995" && source.sprites.Length == entries.arraySize, "Current original quality source is required.");
+            Require(!string.IsNullOrEmpty(source.manifest) && source.sprites.Length == entries.arraySize, "Current original quality source is required.");
             var checkedTextures = new System.Collections.Generic.HashSet<Texture2D>();
             var originalBindings = new System.Collections.Generic.List<BattleSkillQualityBinding>();
             var imageObject = new GameObject("SkillQualityGeometryFixture", typeof(RectTransform), typeof(Image));

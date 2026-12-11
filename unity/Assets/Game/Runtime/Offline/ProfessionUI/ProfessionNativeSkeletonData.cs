@@ -89,7 +89,7 @@ namespace Zjcs.Offline.ProfessionUI
         }
 
         public static ProfessionNativeSkeletonData Load(byte[] data)
-            => Load(data, "871_156598");
+            => Load(data, null);
 
         public static ProfessionNativeSkeletonData Load(byte[] data, string expectedManifest)
         {

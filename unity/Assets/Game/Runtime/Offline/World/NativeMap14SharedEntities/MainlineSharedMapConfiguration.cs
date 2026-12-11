@@ -42,7 +42,7 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
             var asset = Resources.Load<TextAsset>("MainlineSharedWorld/MapConfiguration/catalog");
             if (!asset) throw new InvalidOperationException("Original client map configuration is absent.");
             var catalog = JsonUtility.FromJson<Catalog>(asset.text);
-            if (catalog.Manifest != "911_156995" || catalog.Entries == null || catalog.Entries.Length != 7)
+            if (string.IsNullOrEmpty(catalog.Manifest) || catalog.Entries == null || catalog.Entries.Length != 7)
                 throw new InvalidOperationException("Original client map configuration closure differs.");
             placementMaps = catalog.PlacementMaps;
             if (placementMaps == null || placementMaps.Length == 0

@@ -15,7 +15,7 @@ namespace Zjcs.Presentation.World.NativeMap12
             InitializePartition(12, camera, assets.Pipeline, assets.Terrain, assets.Scene, assets.Environment, assets.Labels,
                 root =>
                 {
-                    var data = MainlineRegionGridData.Load<Map12LabelData>("Map12/Native/region-label-data", 12, "911_156995", 99);
+                    var data = MainlineRegionGridData.Load<Map12LabelData>("Map12/Native/region-label-data", 12, null, 99);
                     BindWorld(root, assets.EnvironmentData, state, data, data.ReadRegions(data.regions, row => row.ClassId, row => row.Region),
                         () => new Map12WorldLabels(state, data, assets.Font), progressBeforeActivation: false,
                         bindRootLabels: false);

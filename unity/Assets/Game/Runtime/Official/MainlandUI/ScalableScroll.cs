@@ -1,4 +1,4 @@
-// Fixed source 911_156995; source math, serialized fields and update order retained.
+// Fixed source current source; source math, serialized fields and update order retained.
 using System;
 using System.Collections.Generic;
 using UnityEngine;

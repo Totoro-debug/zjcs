@@ -52,7 +52,7 @@ namespace Zjcs.Offline.Progression
         public static OfflineItemSourceCatalog Parse(string json)
         {
             var data = JObject.Parse(json);
-            if (data.Value<string>("Manifest") != "911_156995" || !(data["Items"] is JArray rows)
+            if (string.IsNullOrEmpty(data.Value<string>("Manifest")) || !(data["Items"] is JArray rows)
                 || !(data["Texts"] is JObject texts) || !(data["Regions"] is JArray regions))
                 throw new FormatException("Invalid original item source configuration.");
             return new OfflineItemSourceCatalog(data.Value<string>("Manifest"), rows, texts, regions);

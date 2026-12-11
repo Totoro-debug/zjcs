@@ -16,7 +16,7 @@ namespace Zjcs.Offline.CookingUI
         public OfflineCookingFormulaSources(string json)
         {
             var data = JsonUtility.FromJson<Data>(json);
-            if (data == null || data.Manifest != "911_156995" || data.Sources == null
+            if (data == null || string.IsNullOrEmpty(data.Manifest) || data.Sources == null
                 || data.Sources.Any(row => row == null || row.Rows == null
                     || row.Rows.Any(source => source == null || source.Type != (int)ItemSourceType.DelegateTask)))
                 throw new InvalidOperationException("Bind the complete current original formula sources.");

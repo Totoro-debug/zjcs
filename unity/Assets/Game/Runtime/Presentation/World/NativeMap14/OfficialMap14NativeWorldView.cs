@@ -42,7 +42,7 @@ namespace Zjcs.Presentation.World.NativeMap14
             InitializePartition(14, camera, shared.Pipeline, terrain, scene, environmentCatalog, labelCatalog,
                 root =>
                 {
-                    var data = MainlineRegionGridData.Load<Map14LabelData>("Map14/Native/region-label-data", 14, "911_156995", 111);
+                    var data = MainlineRegionGridData.Load<Map14LabelData>("Map14/Native/region-label-data", 14, null, 111);
                     BindWorld(root, shared.EnvironmentData, state, data, data.ReadRegions(data.regions, row => row.ClassId, row => row.Region),
                         () => new MainlineWorldLabels(data, state, shared.Font), progressBeforeActivation: true);
                 });

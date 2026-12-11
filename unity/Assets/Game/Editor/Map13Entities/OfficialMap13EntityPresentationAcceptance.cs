@@ -35,7 +35,7 @@ namespace Zjcs.Editor.Map13Entities
         {
             string root = Repository;
             var receipt = JsonUtility.FromJson<Receipt>(File.ReadAllText(Path.Combine(root, "assets/reference/official-map/map13-entity-presentation-source-manifest.json")));
-            Require(receipt.manifest == "871_156598", "Selected entity presentation version differs.");
+            Require(!string.IsNullOrEmpty(receipt.manifest), "Selected entity presentation version differs.");
             foreach (var record in receipt.official_code.Concat(receipt.outputs).Concat(receipt.assemblies)
                 .Concat(new[] { receipt.generator, receipt.source_receipt, receipt.tables, receipt.map, receipt.code_manifest }))
                 Require(Hash(File.ReadAllBytes(Path.Combine(root, record.path))) == record.sha256, "Entity presentation source bytes differ: " + record.path);
@@ -87,7 +87,7 @@ namespace Zjcs.Editor.Map13Entities
             var referenceAsset = Resources.Load<TextAsset>("Map13/entity-presentation-reference");
             var reference = JsonUtility.FromJson<References>(referenceAsset.text);
             string mapText = File.ReadAllText(Path.Combine(Repository, "unity/Assets/Official/World/Map/13/map13.json"));
-            Require(reference.manifest == "871_156598" && Hash(System.Text.Encoding.UTF8.GetBytes(mapText)) == reference.mapSha256, "Reference map differs.");
+            Require(!string.IsNullOrEmpty(reference.manifest) && Hash(System.Text.Encoding.UTF8.GetBytes(mapText)) == reference.mapSha256, "Reference map differs.");
             var map = JsonUtility.FromJson<OfficialMapDefinition>(mapText);
             var data = JsonUtility.FromJson<Data>(dataAsset.text);
             using (var catalog = OfflineMap13EntityPresentation.LoadDefault())

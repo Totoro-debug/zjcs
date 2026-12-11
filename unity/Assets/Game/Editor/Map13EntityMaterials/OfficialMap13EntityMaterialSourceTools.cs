@@ -18,7 +18,7 @@ namespace Zjcs.Editor.Map13EntityMaterials
         [Serializable] private sealed class Template
         {
             public int mapClassId = 13;
-            public string manifest = "871_156598", unity_version, template_path, template_sha256;
+            public string manifest = null, unity_version, template_path, template_sha256;
             public EngineBinding[] engine_shaders;
         }
         public static void ExportTemplateAndEngineBindings()
@@ -26,7 +26,7 @@ namespace Zjcs.Editor.Map13EntityMaterials
             var root = new DirectoryInfo(Application.dataPath);
             while (root != null && !File.Exists(Path.Combine(root.FullName, "official-source.json"))) root = root.Parent;
             if (root == null) throw new InvalidDataException("Official Map13 repository was not found.");
-            string cache = Path.Combine(root.FullName, ".tools/map13-entity-native-cache-871_156598");
+            string cache = Path.Combine(root.FullName, ".tools/map13-entity-native-cache-current");
             Directory.CreateDirectory(cache);
             string path = Path.Combine(cache, "native-material-template.asset");
             var shader = Shader.Find("Sprites/Default");
@@ -49,7 +49,7 @@ namespace Zjcs.Editor.Map13EntityMaterials
             string hash;
             using (var sha = SHA256.Create()) hash = BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(path))).Replace("-", "").ToLowerInvariant();
             var receipt = new Template { unity_version = Application.unityVersion,
-                template_path = ".tools/map13-entity-native-cache-871_156598/native-material-template.asset", template_sha256 = hash, engine_shaders = bindings };
+                template_path = ".tools/map13-entity-native-cache-current/native-material-template.asset", template_sha256 = hash, engine_shaders = bindings };
             File.WriteAllText(Path.Combine(cache, "native-material-template-source.json"), JsonUtility.ToJson(receipt, true) + "\n", new UTF8Encoding(false));
             Debug.Log("Map13 actual Unity material serialization template and two original engine shader identities exported.");
             EditorApplication.Exit(0);
@@ -59,7 +59,7 @@ namespace Zjcs.Editor.Map13EntityMaterials
             var root = new DirectoryInfo(Application.dataPath);
             while (root != null && !File.Exists(Path.Combine(root.FullName, "official-source.json"))) root = root.Parent;
             if (root == null) throw new InvalidDataException("Map13 source repository was not found.");
-            string path = Path.Combine(root.FullName, ".tools/map13-entity-native-cache-871_156598/native-nonfinite-material-template.asset");
+            string path = Path.Combine(root.FullName, ".tools/map13-entity-native-cache-current/native-nonfinite-material-template.asset");
             var material = new Material(Shader.Find("Sprites/Default"));
             material.SetColor("_Color", new Color(-0.0f, float.PositiveInfinity, float.NegativeInfinity, 1));
             material.mainTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Official/World/Map/13/NativeEntityTextures/092ba36b6fe3c090e7c0b35cbea6732e/1801756418716178170.texture.asset");

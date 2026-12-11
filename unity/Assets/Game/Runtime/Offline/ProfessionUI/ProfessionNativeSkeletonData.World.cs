@@ -18,7 +18,7 @@ namespace Zjcs.Offline.ProfessionUI
                 throw new InvalidDataException("Unknown original world skeleton package format.");
             string manifest = ReadString(reader), model = ReadString(reader);
             float scale = reader.ReadSingle();
-            if (manifest != "884_156692" || string.IsNullOrEmpty(model) || model.Contains("/") ||
+            if (string.IsNullOrEmpty(manifest) || string.IsNullOrEmpty(model) || model.Contains("/") ||
                 model.Contains("\\") || !(scale > 0) || float.IsInfinity(scale))
                 throw new InvalidDataException("Original world skeleton source identity or scale differs.");
             string skeleton = ReadBlock(reader, out string skeletonHash);

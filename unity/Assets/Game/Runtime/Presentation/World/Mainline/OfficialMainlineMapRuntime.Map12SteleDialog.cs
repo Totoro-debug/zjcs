@@ -28,7 +28,7 @@ namespace Zjcs.Presentation.World
             if (map12SteleDialog != null) return;
             OfficialMap12Stele stele = FindMap12Stele(entity);
             Map12LabelData labels = MainlineRegionGridData.Load<Map12LabelData>(
-                "Map12/Native/region-label-data", 12, "911_156995", 99);
+                "Map12/Native/region-label-data", 12, null, 99);
             OfficialMap11UiAssets assets = Resources.Load<OfficialMap11UiAssets>(NativeUiResource("DynamicItems"));
             GameObject prefab = Resources.Load<GameObject>(NativeUiResource("BattleSteleWorldStageDialog"));
             if (assets == null || prefab == null)

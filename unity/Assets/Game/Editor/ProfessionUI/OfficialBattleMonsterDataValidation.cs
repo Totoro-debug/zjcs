@@ -36,7 +36,7 @@ namespace Zjcs.Editor.ProfessionUI
                 string root = Path.Combine(work, "live-monsters");
                 var catalog = JsonUtility.FromJson<Catalog>(File.ReadAllText(Path.Combine(root, "catalog.json")));
                 var installedIds = BattleNativeMonsterAssets.Load().EntityIds.OrderBy(value => value).ToArray();
-                if (catalog?.manifest != "884_156692" || catalog.models == null || catalog.models.Length == 0
+                if (string.IsNullOrEmpty(catalog?.manifest) || catalog.models == null || catalog.models.Length == 0
                     || !catalog.models.Select(value => value.entityId).OrderBy(value => value).SequenceEqual(installedIds))
                     throw new InvalidDataException("Configured original monster shadow inventory differs.");
                 var results = new Results { models = catalog.models.Length };

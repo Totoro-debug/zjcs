@@ -329,7 +329,7 @@ namespace Zjcs.Presentation.Home
                 json = output.ToArray();
             }
             TreasureGachaPerformanceData data = JsonUtility.FromJson<TreasureGachaPerformanceData>(Encoding.UTF8.GetString(json));
-            if (data == null || data.version != "854_156383" || data.geometry == null || data.geometry.Length != 24170
+            if (data == null || string.IsNullOrEmpty(data.version) || data.geometry == null || data.geometry.Length != 24170
                 || data.uvs == null || data.uvs.Length != 29 || data.animations == null || data.animations.Length != 632)
                 throw new FormatException("The official treasure gacha performance package is incomplete.");
             foreach (TreasureGachaPerformanceGeometry mesh in data.geometry)

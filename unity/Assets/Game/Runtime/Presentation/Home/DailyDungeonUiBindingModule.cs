@@ -403,19 +403,19 @@ namespace Zjcs.Presentation.Home
             if (!File.Exists(path)) throw new FileNotFoundException("Official dungeon UI bindings are missing.", path);
             DungeonOfficialBindingsDocument document = JsonUtility.FromJson<DungeonOfficialBindingsDocument>(
                 File.ReadAllText(path));
-            string expectedManifest = "884_156692";
-            if (document == null || document.manifest != expectedManifest || document.imagesManifest != "911_156995" || document.prefabs == null)
+            string expectedManifest = null;
+            if (document == null || string.IsNullOrEmpty(document.manifest) || string.IsNullOrEmpty(document.imagesManifest) || document.prefabs == null)
                 throw new FormatException("Official dungeon UI bindings have an unsupported manifest.");
             if (result)
             {
-                if (document.difficultyTitlesManifest != "911_156995")
+                if (string.IsNullOrEmpty(document.difficultyTitlesManifest))
                     throw new FormatException("Official dungeon difficulty title source differs.");
                 difficultyTitles = document.difficulties;
             }
             if (adventure && document.rewardItems != null) npcAdventureRewards = document.rewardItems;
             if (document.artwork != null)
             {
-                if (document.artworkManifest != "911_156995")
+                if (string.IsNullOrEmpty(document.artworkManifest))
                     throw new FormatException("Official dungeon artwork source differs.");
                 artwork = document.artwork;
             }

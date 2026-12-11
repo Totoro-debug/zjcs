@@ -50,7 +50,7 @@ namespace Zjcs.Offline.World
 
     public sealed class DailyDungeonAchievementRules
     {
-        private const string ExpectedManifest = "911_156995";
+        private const string ExpectedManifest = null;
         private readonly DailyDungeonAchievementMilestone[] milestones;
 
         private DailyDungeonAchievementRules(DailyDungeonAchievementMilestone[] values)

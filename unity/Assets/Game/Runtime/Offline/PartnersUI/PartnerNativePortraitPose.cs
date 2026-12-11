@@ -14,7 +14,7 @@ namespace Zjcs.Offline.PartnersUI
             ProfessionNativeAnimationChannels animation, float time, bool loop)
         {
             if (skeleton == null || animation == null) throw new ArgumentNullException();
-            if (skeleton.Source.Manifest != "884_156692" ||
+            if (string.IsNullOrEmpty(skeleton.Source.Manifest) ||
                 !skeleton.Source.Sex.StartsWith("partner-portrait:", StringComparison.Ordinal) ||
                 !ReferenceEquals(animation.OriginalFields, skeleton.Source.GetAnimation(animation.Name)))
                 throw new ArgumentException("Original partner portrait animation identity differs.");

@@ -281,7 +281,7 @@ namespace Zjcs.Offline.Home
 
     /// <summary>
     /// The staged official home tables plus the lookups the runtime needs.
-    /// All values come from the fixed ``854_156383`` client.
+    /// All values come from the fixed ``current source`` client.
     /// </summary>
     public sealed partial class OfficialHomeRules
     {

@@ -97,7 +97,7 @@ namespace Zjcs.Editor.Map14
                     int classId=6570+i;var path="Assets/Official/World/Map/14/NativeHeroStatues/Prefabs/Map/Map_14/EntityDisplays/WorldGamePlay/"+classId+"_14_view.prefab";
                     var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(path);Require(prefab,"native display did not import: "+classId);
                     Require(prefab.GetComponentsInChildren<Transform>(true).All(t=>GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject)==0),"native display has missing scripts");
-                    var roots=Resources.Load<NativeMap14StatueEntityCatalog>("Map14/Native/statue-entity-catalog");Require(roots && roots.Manifest=="871_156598" && roots.Entries.Length==4,"original entity root catalog differs");
+                    var roots=Resources.Load<NativeMap14StatueEntityCatalog>("Map14/Native/statue-entity-catalog");Require(roots && !string.IsNullOrEmpty(roots.Manifest) && roots.Entries.Length==4,"original entity root catalog differs");
                     var original=roots.Entries.Single(e=>e.ClassId==classId).Prefab;Require(original,"original entity root did not import");
                     var source=UnityEngine.Object.Instantiate(original,staging.transform,false);source.name=original.name;source.SetActive(false);source.transform.SetParent(null,false);
                     Require(source.GetComponentsInChildren<Transform>(true).Length==1 && source.GetComponents<MonoBehaviour>().Length==18 && source.GetComponents<MonoBehaviour>().All(c=>c),"original entity root hierarchy/component binding differs");

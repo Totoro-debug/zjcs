@@ -44,7 +44,7 @@ namespace Zjcs.Offline.Progression
             this.limited = limited ?? throw new ArgumentNullException(nameof(limited));
             this.report = report ?? throw new ArgumentNullException(nameof(report));
             var data = JObject.Parse(json);
-            if (data.Value<string>("Manifest") != "911_156995") throw new FormatException("Wrong original map-source input.");
+            if (string.IsNullOrEmpty(data.Value<string>("Manifest"))) throw new FormatException("Wrong original map-source input.");
             maps = data["Maps"].Cast<JObject>().ToDictionary(row => row.Value<int>("ClassId"));
             mapOrders = data["MapOrders"].ToDictionary(row => row.Value<int>("ClassId"), row => row.Value<int>("Order"));
             verifiedItems = new HashSet<int>(data["VerifiedItemIds"].Values<int>());

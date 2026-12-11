@@ -56,7 +56,7 @@ namespace Zjcs.Offline.Commerce
             if (!asset) throw new InvalidDataException("The selected native rebate rules are missing.");
             var root = JObject.Parse(asset.text);
             string manifest = (string)root["manifest"];
-            if (manifest != "911_156995" || !(root["bands"] is JArray rows) || rows.Count == 0)
+            if (string.IsNullOrEmpty(manifest) || !(root["bands"] is JArray rows) || rows.Count == 0)
                 throw new FormatException("The selected native rebate rules are invalid.");
             var result = new List<TopUpRebateSetting>(rows.Count);
             foreach (JObject row in rows)

@@ -1,4 +1,4 @@
-// Fixed official source 911_156995; original appearance detail controller.
+// Fixed official source current source; original appearance detail controller.
 using System;
 using System.Collections.Generic;
 using UnityEngine;

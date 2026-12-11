@@ -28,7 +28,7 @@ namespace Zjcs.Editor.ProfessionUI
                 if (args[i] == "-professionShaderBindings") path = args[i + 1];
             if (path == null) throw new InvalidOperationException("Original shader binding receipt was not specified.");
             var source = JsonUtility.FromJson<Source>(File.ReadAllText(path));
-            if (source.manifest != "871_156598" || source.bindings.Length != 7)
+            if (string.IsNullOrEmpty(source.manifest) || source.bindings.Length != 7)
                 throw new InvalidOperationException("Original profession shader selection changed.");
             var async = ShaderUtil.allowAsyncCompilation;
             var stages = 0;

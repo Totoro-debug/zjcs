@@ -5,7 +5,7 @@ using Object = UnityEngine.Object;
 
 namespace Zjcs.Official.ProfessionUI
 {
-    // Official 884_156692 CharacterPartEntryProvider application lifecycle.
+    // Official current source CharacterPartEntryProvider application lifecycle.
     // Framework loading/DI/scene subscriptions are explicit native ports;
     // path caching, LIFO reuse, timers, counts and release order remain here.
     public sealed class CharacterPartEntryProvider : ICharacterPartEntryProvider, IDisposable

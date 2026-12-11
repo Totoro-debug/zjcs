@@ -1,4 +1,4 @@
-// Complete selected original 911_156995 class; explicit shared-state and resource boundaries.
+// Complete selected original current source class; explicit shared-state and resource boundaries.
 namespace Zjcs.Official.CharacterHonorPlayables
 {
 using Object=UnityEngine.Object;

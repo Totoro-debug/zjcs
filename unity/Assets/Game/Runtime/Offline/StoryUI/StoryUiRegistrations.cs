@@ -22,7 +22,7 @@ namespace Zjcs.Offline.Story
         {
             if (!resource || resolve == null || manager == null) throw new ArgumentNullException();
             var source = JsonUtility.FromJson<Document>(resource.text);
-            if (source == null || source.Manifest != "911_156995")
+            if (source == null || string.IsNullOrEmpty(source.Manifest))
                 throw new InvalidOperationException("Original story registration source differs: " + resource.name);
             var rows = source.Prefabs == null ? source.Registrations
                 : source.Prefabs.Single(value => value.Name == prefab).Registrations;

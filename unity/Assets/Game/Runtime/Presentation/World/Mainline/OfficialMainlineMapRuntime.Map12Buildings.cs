@@ -47,7 +47,7 @@ namespace Zjcs.Presentation.World
             if (mapClassId != 12 || map12Buildings != null) return;
             var source = Resources.Load<TextAsset>(MapResource("building-operations"));
             map12Buildings = source == null ? null : JsonUtility.FromJson<OfficialMap12BuildingData>(source.text);
-            if (map12Buildings?.manifest != "871_156598" || map12Buildings.Buildings?.Length != 2
+            if (string.IsNullOrEmpty(map12Buildings?.manifest) || map12Buildings.Buildings?.Length != 2
                 || map12Buildings.Conditions?.Length != 5 || map12Buildings.MountLiftAwards?.Length != 2)
                 throw new InvalidDataException("Original Map12 building operations are missing.");
         }

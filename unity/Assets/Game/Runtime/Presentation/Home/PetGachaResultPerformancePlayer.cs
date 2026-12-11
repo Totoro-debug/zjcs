@@ -156,7 +156,7 @@ namespace Zjcs.Presentation.Home
             if (!File.Exists(performancePath) || !File.Exists(effectsPath))
                 throw new FileNotFoundException("Official Pet Gacha performance data is missing.");
             performance = JsonUtility.FromJson<PetGachaPerformanceData>(File.ReadAllText(performancePath));
-            if (performance == null || performance.manifest != "854_156383" || performance.reward == null
+            if (performance == null || string.IsNullOrEmpty(performance.manifest) || performance.reward == null
                 || performance.single == null || performance.ten == null || performance.hundred == null)
                 throw new FormatException("Official Pet Gacha performance data is incomplete.");
             Dictionary<string, object> effectRoot = OpeningJson.Object(

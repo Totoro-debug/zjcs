@@ -19,7 +19,7 @@ namespace Zjcs.Editor.ProfessionUI
         {
             ProfessionValidationWorkspace.AssertIsolatedProject();
             var root = ProfessionValidationWorkspace.Repository;
-            var fixture = JsonUtility.FromJson<Fixture>(File.ReadAllText(Path.Combine(root, ".tools/source-packages/current/871_156598/profession-ui/typed/native-textures-fixture.json")));
+            var fixture = JsonUtility.FromJson<Fixture>(File.ReadAllText(Path.Combine(root, ".tools/source-packages/current/profession-ui/typed/native-textures-fixture.json")));
             Require(fixture.textures.Length == 4 && SystemInfo.supportsAsyncGPUReadback, "four native textures and GPU readback support");
             foreach (var e in fixture.textures)
             {

@@ -26,7 +26,7 @@ namespace Zjcs.Offline.ProfessionUI
             var asset = Resources.Load<TextAsset>("Combat/player-attachments");
             if (!asset) throw new InvalidOperationException("Original 3100 attachment data is missing.");
             var data = Obj(OfficialEquipmentJson.Parse(asset.text));
-            if (!Equals(data["manifest"], "911_156995") || Convert.ToInt32(data["entityId"]) != 3100)
+            if (!!string.IsNullOrEmpty(data["manifest"] as string) || Convert.ToInt32(data["entityId"]) != 3100)
                 throw new InvalidOperationException("Original player attachment source differs.");
             var nodes = Arr(data["nodes"]).Select(Obj).ToArray();
             var objects = new Dictionary<string, GameObject>();

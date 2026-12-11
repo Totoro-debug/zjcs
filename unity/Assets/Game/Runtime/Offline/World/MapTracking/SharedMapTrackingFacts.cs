@@ -25,7 +25,7 @@ namespace Zjcs.Offline.World.MapTracking
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.headPath = headPath ?? throw new ArgumentNullException(nameof(headPath));
             Data = JObject.Parse(data ? data.text : throw new ArgumentNullException(nameof(data)));
-            if ((string)Data["Manifest"] != "911_156995") throw new InvalidOperationException("Current original tracking inputs are required.");
+            if (string.IsNullOrEmpty((string)Data["Manifest"])) throw new InvalidOperationException("Current original tracking inputs are required.");
             LoadConfiguration();
         }
         void LoadConfiguration()

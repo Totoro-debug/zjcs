@@ -22,7 +22,7 @@ namespace Zjcs.Offline.World
 
         public OfflineMap13WaterSession(Map13WaterDefinition definition, Map13WaterState[] saved = null)
         {
-            if (definition == null || definition.MapClassId != 13 || definition.Manifest != "871_156598")
+            if (definition == null || definition.MapClassId != 13 || string.IsNullOrEmpty(definition.Manifest))
                 throw new InvalidDataException("Water rules must belong to the selected Map13 source.");
             rules = definition.Rules.ToDictionary(rule => rule.PlacementId);
             terminals = definition.Terminals.ToDictionary(terminal => terminal.PlacementId);

@@ -201,7 +201,7 @@ namespace Zjcs.Presentation.World
         private static void RestoreLegacyDialogueLayout(GameObject panel)
         {
             // The legacy panel payload omitted SafeArea and decoded TMP wrapping
-            // incorrectly. Fields verified against 911_156995; see the dialogue
+            // incorrectly. Fields verified against current source; see the dialogue
             // layout source manifest. Preserve the original child rectangles.
             var safe = panel.transform.Find("Content").gameObject
                 .AddComponent<Zjcs.Official.WorldUI.WorldSafeArea>();

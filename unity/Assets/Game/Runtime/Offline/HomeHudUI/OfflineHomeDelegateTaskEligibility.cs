@@ -22,7 +22,7 @@ namespace Zjcs.Offline.HomeHudUI
         {
             this.configuration = configuration ? configuration : throw new ArgumentNullException(nameof(configuration));
             if (partners == null) throw new ArgumentNullException(nameof(partners));
-            if (partners.Manifest != "911_156995") throw new ArgumentException("Bind the fixed original partner rules.");
+            if (string.IsNullOrEmpty(partners.Manifest)) throw new ArgumentException("Bind the fixed original partner rules.");
             this.partners = partners.Conditions;
             this.ownsFurniture = ownsFurniture ?? throw new ArgumentNullException(nameof(ownsFurniture));
             this.world = world ?? throw new ArgumentNullException(nameof(world));

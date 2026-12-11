@@ -125,7 +125,7 @@ namespace Zjcs.Editor.Map14
             {
                 this.environment = environment;
                 data = JsonUtility.FromJson<Labels.Map14LabelData>(Resources.Load<TextAsset>("Map14/Native/region-label-data").text);
-                if (data.manifest != "911_156995" || data.regions.Length != 111) throw new InvalidDataException("Original label configuration is not bound.");
+                if (string.IsNullOrEmpty(data.manifest) || data.regions.Length != 111) throw new InvalidDataException("Original label configuration is not bound.");
                 fontInstance = new Zjcs.Offline.World.NativeMap14Labels.Map14LabelFontInstance(
                     AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Official/World/Map/13/NativeText/FZY4K-Dynamic.asset"));
                 font = fontInstance.Font;

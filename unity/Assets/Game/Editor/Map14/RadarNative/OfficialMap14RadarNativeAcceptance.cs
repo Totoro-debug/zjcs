@@ -99,7 +99,7 @@ namespace Zjcs.Editor.Map14
         private static IEnumerator Steps()
         {
             var catalog=Resources.Load<NativeMap14RadarTipCatalog>("Map14/Native/radar-tips-catalog");
-            Require(catalog && catalog.Manifest=="871_156598" && catalog.StageCostTip,"original radar catalog is absent");
+            Require(catalog && !string.IsNullOrEmpty(catalog.Manifest) && catalog.StageCostTip,"original radar catalog is absent");
             var spriteCatalog=Resources.Load<NativeMap14EntitySpriteCatalog>("Map14/Native/entity-sprite-catalog");
             using(var sprites=new NativeMap14EntitySpriteLibrary(spriteCatalog))
             using(var fonts=new Map14LabelFontInstance(catalog.StageCostTip.GetComponentInChildren<TextMeshPro>(true).font))

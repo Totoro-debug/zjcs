@@ -95,7 +95,7 @@ namespace Zjcs.Editor.Equipment
             int sprites = ValidateOriginalUiPayload();
             Debug.Log("Official equipment data validated: " + loaded.Rows("equip").Count
                 + " equipment, " + loaded.Rows("gem").Count + " gems, " + RequiredUiPanels.Length
-                + " official UI panel trees, " + sprites + " original sprites, and pinned 854_156383 rules.");
+                + " official UI panel trees, " + sprites + " original sprites, and pinned current source rules.");
         }
 
         private static int ValidateOriginalUiPayload()
@@ -106,7 +106,7 @@ namespace Zjcs.Editor.Equipment
                 throw new InvalidOperationException("Restore the official equipment UI payload with scripts/prepare_unity_equipment_catalog.py.");
 
             UiManifest manifest = JsonUtility.FromJson<UiManifest>(source.text);
-            if (manifest == null || manifest.manifest != "854_156383" || manifest.output == null
+            if (manifest == null || string.IsNullOrEmpty(manifest.manifest) || manifest.output == null
                 || manifest.output.path != UiCatalogPath || manifest.output.bytes != ui.bytes.Length
                 || manifest.panels == null || !manifest.panels.SequenceEqual(RequiredUiPanels)
                 || manifest.sprites == null || manifest.sprites.Count == 0

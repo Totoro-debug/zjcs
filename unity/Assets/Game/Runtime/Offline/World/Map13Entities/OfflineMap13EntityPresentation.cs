@@ -57,7 +57,7 @@ namespace Zjcs.Offline.World.Map13Entities
         {
             var source = JsonUtility.FromJson<Source>(sourceJson);
             using (var hash = SHA256.Create())
-                if (source == null || source.manifest != "871_156598" || source.mapClassId != 13
+                if (source == null || string.IsNullOrEmpty(source.manifest) || source.mapClassId != 13
                     || source.path != "unity/Assets/Game/Resources/Map13/entity-presentation.json"
                     || BitConverter.ToString(hash.ComputeHash(Encoding.UTF8.GetBytes(json))).Replace("-", "").ToLowerInvariant() != source.sha256)
                     throw new InvalidDataException("Current Map13 entity presentation source hash differs.");

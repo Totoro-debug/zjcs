@@ -1,4 +1,4 @@
-// Selected original 911_156995 implementation; explicit configuration and logging boundaries.
+// Selected original current source implementation; explicit configuration and logging boundaries.
 using System;
 using System.IO;
 using System.Linq;

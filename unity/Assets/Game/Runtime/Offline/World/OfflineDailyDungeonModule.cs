@@ -53,7 +53,7 @@ namespace Zjcs.Offline.World
             if (asset == null)
                 throw new FileNotFoundException("Daily dungeon private route configuration is missing.");
             DailyDungeonPrivateRouteDocument document = JsonUtility.FromJson<DailyDungeonPrivateRouteDocument>(asset.text);
-            if (document == null || document.manifest != "911_156995"
+            if (document == null || string.IsNullOrEmpty(document.manifest)
                 || document.privateDifficulty < 0 || document.routes == null
                 || document.routes.Any(value => value == null || value.dungeonId <= 0
                     || value.difficulty < 0 || value.requiredBattleRoomId <= 0 || value.terminalRoomType < 0))
@@ -130,7 +130,7 @@ namespace Zjcs.Offline.World
             TextAsset source = Resources.Load<TextAsset>("Dungeons/daily-dungeon-leaderboards")
                 ?? throw new InvalidDataException("Official daily dungeon leaderboard configuration is missing.");
             LeaderboardConfiguration configuration = JsonUtility.FromJson<LeaderboardConfiguration>(source.text);
-            if (configuration == null || configuration.manifest != "911_156995" || configuration.levels == null)
+            if (configuration == null || string.IsNullOrEmpty(configuration.manifest) || configuration.levels == null)
                 throw new InvalidDataException("Official daily dungeon leaderboard configuration is invalid.");
             leaderboardGrades = configuration.levels.ToDictionary(value => (value.dungeonId, value.difficulty),
                 value => value.grades ?? Array.Empty<int>());

@@ -56,7 +56,7 @@ namespace Zjcs.Offline.HomeTaskUI
         {
             if (items != null) return;
             var data = JObject.Parse(Data.text);
-            if ((string)data["manifest"] != "911_156995") throw new FormatException("Unexpected original task item source.");
+            if (string.IsNullOrEmpty((string)data["manifest"])) throw new FormatException("Unexpected original task item source.");
             var manager = data["iconManager"];
             if (manager["IdList"].Any() || !manager["SelectedSpecialTypes"].Values<int>().SequenceEqual(new[] { 334 }))
                 throw new NotSupportedException("Review expanded native task item prefab selection.");

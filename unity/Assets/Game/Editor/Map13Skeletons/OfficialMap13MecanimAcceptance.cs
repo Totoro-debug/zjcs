@@ -16,7 +16,7 @@ namespace Zjcs.Editor.Map13Skeletons
         [Serializable] private sealed class Binary { public string sha256; }
         [Serializable] private sealed class Proof
         {
-            public string manifest = "871_156598", unity_version, graphics_api, native_source_sha256, skeleton_bindings_sha256;
+            public string manifest = null, unity_version, graphics_api, native_source_sha256, skeleton_bindings_sha256;
             public string adapter_sha256, geometry_sha256, acceptance_sha256;
             public int original_profiles, state_samples, matrix_fields, transitions, transition_samples, unique_visual_transitions;
             public string public_semantics = "https://us.esotericsoftware.com/spine-unity-main-components-4.2";

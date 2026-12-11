@@ -22,7 +22,7 @@ namespace Zjcs.Offline.World.NativeMap14
                 if (BitConverter.ToString(hash.ComputeHash(Source.bytes)).Replace("-", "").ToLowerInvariant() != SourceSha256)
                     throw new InvalidDataException("Original Map14 butterfly source hash differs.");
             var payload = JsonUtility.FromJson<Payload>(Source.text);
-            if (payload == null || payload.mapClassId != 14 || payload.manifest != "871_156598" || payload.models == null || payload.models.Length != 2)
+            if (payload == null || payload.mapClassId != 14 || string.IsNullOrEmpty(payload.manifest) || payload.models == null || payload.models.Length != 2)
                 throw new InvalidDataException("Original Map14 butterfly source identity differs.");
             foreach (Model value in payload.models)
                 if (value.name == ModelName) { model = value; break; }

@@ -1,4 +1,4 @@
-// Fixed official source 911_156995; original appearance icon state/count behavior.
+// Fixed official source current source; original appearance icon state/count behavior.
 using System;
 using UnityEngine;
 using Zjcs.Official.ProfessionUI;

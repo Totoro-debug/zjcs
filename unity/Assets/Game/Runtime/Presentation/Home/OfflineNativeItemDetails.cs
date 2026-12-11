@@ -70,7 +70,7 @@ namespace Zjcs.Presentation.Home
             var asset = Resources.Load<TextAsset>(resource);
             var data = asset ? JsonUtility.FromJson<Data>(asset.text) : null;
             var ui = JsonUtility.FromJson<UiRules>(Assets.Rules.text);
-            if (data == null || data.manifest != "911_156995" || ui.manifest != data.manifest
+            if (data == null || string.IsNullOrEmpty(data.manifest) || ui.manifest != data.manifest
                 || data.Items == null || data.Texts == null || data.VerifiedSourceFreeItems == null
                 || data.VerifiedSources == null || data.VerifiedSources.Any(row => row == null || row.Rows == null)
                 || ui.global_colors?.QualityColorConfig == null)

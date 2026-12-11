@@ -328,12 +328,13 @@ namespace Zjcs.Presentation.World
             string path = Path.Combine(Application.streamingAssetsPath, "Dungeons", "UI", "official-bindings.json");
             if (!File.Exists(path)) throw new FileNotFoundException("Official dungeon UI bindings are missing.", path);
             Document document = LoadDocument();
-            Prefab binding = document?.manifest == "884_156692" && document.imagesManifest == "911_156995"
+            Prefab binding = document != null && !string.IsNullOrEmpty(document.manifest)
+                && !string.IsNullOrEmpty(document.imagesManifest)
                 ? document.prefabs?.FirstOrDefault(value => value.name == prefabName) : null;
             if (binding?.transforms == null || binding.images == null || binding.texts == null)
                 throw new InvalidDataException("Official dungeon UI bindings are incomplete: " + prefabName);
 
-            if ((prefabName == "DailyDungeonGradeItem" || prefabName == "DailyDungeonBigMapRoomItem" || prefabName == "DailyDungeonBigMapDialog") && binding.manifest != "911_156995")
+            if ((prefabName == "DailyDungeonGradeItem" || prefabName == "DailyDungeonBigMapRoomItem" || prefabName == "DailyDungeonBigMapDialog") && string.IsNullOrEmpty(binding.manifest))
                 throw new InvalidDataException("Current native dungeon grade bindings are missing.");
 
             TMP_FontAsset dungeonFont = null;
@@ -441,7 +442,9 @@ namespace Zjcs.Presentation.World
             if (cachedDocument != null) return cachedDocument;
             string path = Path.Combine(Application.streamingAssetsPath, "Dungeons", "UI", "official-bindings.json");
             Document document = JsonUtility.FromJson<Document>(File.ReadAllText(path));
-            if (document?.manifest != "884_156692" || document.imagesManifest != "911_156995" || document.routeStylesManifest != "911_156995") throw new InvalidDataException("Official dungeon binding version mismatch.");
+            if (document == null || string.IsNullOrEmpty(document.manifest)
+                || string.IsNullOrEmpty(document.imagesManifest) || string.IsNullOrEmpty(document.routeStylesManifest))
+                throw new InvalidDataException("Official dungeon binding source metadata is missing.");
             cachedDocument = document;
             return document;
         }
@@ -621,7 +624,7 @@ namespace Zjcs.Presentation.World
                 scroll.inertia = item.inertia;
                 scroll.decelerationRate = item.decelerationRate;
                 scroll.scrollSensitivity = item.scrollSensitivity;
-                var prefab = Resources.Load<GameObject>((item.prefab == "DailyDungeonBigMapRoomItem" ? "Dungeons/UI/" : "Dungeons/UI/884_156692/") + item.prefab);
+                var prefab = Resources.Load<GameObject>((item.prefab == "DailyDungeonBigMapRoomItem" ? "Dungeons/UI/" : "Dungeons/UI/Current/") + item.prefab);
                 if (prefab == null) throw new InvalidDataException("Official dungeon scroll prefab is missing: " + item.prefab);
                 scroll.DefaultPrefabSource = new LoopScrollSinglePrefabSource { Prefab = prefab };
                 scroll.enabled = item.enabled;

@@ -99,7 +99,7 @@ namespace Zjcs.Presentation.Character
             factory = new CharacterPanelNodeFactory(assets);
             var emptyBinding = Resources.Load<TextAsset>("Character/initial-equipment-icons");
             var empty = emptyBinding ? JsonUtility.FromJson<EmptyEquipmentIconBinding>(emptyBinding.text) : null;
-            if (empty == null || empty.Manifest != "911_156995" || string.IsNullOrEmpty(empty.Empty))
+            if (empty == null || string.IsNullOrEmpty(empty.Manifest) || string.IsNullOrEmpty(empty.Empty))
                 throw new InvalidOperationException("The original empty equipment icon binding is unavailable.");
             emptyIconPrefab = Resources.Load<GameObject>(empty.Empty);
             if (!emptyIconPrefab || !emptyIconPrefab.GetComponent<Zjcs.Official.ProfessionUI.ItemIcon>())

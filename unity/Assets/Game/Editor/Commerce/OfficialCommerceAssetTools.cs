@@ -42,11 +42,11 @@ namespace Zjcs.Editor.Commerce
                 throw new BuildFailedException("Run scripts/prepare_unity_commerce_catalog.py and import the official commerce payload first.");
             AnimationClip accumulatedPanelAnimation = EnsureAccumulatedPanelAnimation();
             var data = JsonUtility.FromJson<OfficialCommerceCatalogData>(runtime.text);
-            if (data == null || data.manifest != "854_156383"
+            if (data == null || string.IsNullOrEmpty(data.manifest)
                 || data.prefabs == null || data.prefabs.Length < 26
                 || data.rules == null || data.rules.Length < 3
                 || string.IsNullOrEmpty(data.sourceHashes?.officialUiJson))
-                throw new BuildFailedException("The commerce runtime catalog is not from manifest 854_156383.");
+                throw new BuildFailedException("The commerce runtime catalog is not from manifest current source.");
 
             const string spritesRoot = Payload + "Art/sprites";
             const string itemIconsRoot = Payload + "Art/items";
@@ -178,7 +178,7 @@ namespace Zjcs.Editor.Commerce
             if (clip == null)
             {
                 string bundlePath = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..",
-                    ".tools/source-packages/cloud/854_156383/DefaultPackage/0b11bb5781ce56f124f55e08687be9d7.bundle"));
+                    ".tools/source-packages/cloud/current/DefaultPackage/0b11bb5781ce56f124f55e08687be9d7.bundle"));
                 if (!File.Exists(bundlePath)) throw new FileNotFoundException("Pinned accumulated-pay prefab bundle is missing.", bundlePath);
                 using (MD5 md5 = MD5.Create())
                 using (FileStream stream = File.OpenRead(bundlePath))

@@ -97,7 +97,7 @@ namespace Zjcs.Editor
             string path = SourceRoot + "/map" + activeMapId + (activeMapId == 10 ? "-native-ui.json" : "-ui.json");
             OfficialMap11UiData data = JsonUtility.FromJson<OfficialMap11UiData>(File.ReadAllText(path));
             if (activeMapId == 10) ValidateCurrentIslandUi(path, data);
-            else if (data.manifest != (activeMapId == 11 ? "854_156383" : "871_156598")
+            else if (data.manifest != (activeMapId == 11 ? null : null)
                 || data.mapClassId != activeMapId || data.panels.Length != (activeMapId == 11 ? 66 : activeMapId == 12 ? 72 : 68))
                 throw new InvalidDataException("Official map UI data is incomplete: " + activeMapId);
             Directory.CreateDirectory(ResourceRoot);

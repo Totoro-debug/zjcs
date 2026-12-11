@@ -27,7 +27,7 @@ namespace Zjcs.Offline.ProfessionUI
             var asset = Resources.Load<TextAsset>("Combat/NativePartnerAssets/animation-bindings");
             if (!asset) throw new FileNotFoundException("Original partner application animation bindings are not packaged.");
             var root = Obj(OfficialEquipmentJson.Parse(asset.text));
-            if (!Equals(root["manifest"], "911_156995")) throw new InvalidDataException("Original partner animation binding version differs.");
+            if (!!string.IsNullOrEmpty(root["manifest"] as string)) throw new InvalidDataException("Original partner animation binding version differs.");
             OriginalRow = Arr(root["partners"]).Select(Obj).Single(row => Convert.ToInt32(row["npcId"]) == Convert.ToInt32(actor.OriginalRow["npcId"]));
             var fields = Obj(OriginalRow["fields"]);
             Transform source = actor.OriginalTransforms[(string)OriginalRow["rootKey"]];

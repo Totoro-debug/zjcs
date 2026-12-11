@@ -97,7 +97,7 @@ namespace Zjcs.Presentation.World
             {
                 TextAsset entityRules = Resources.Load<TextAsset>("Map10/entity-rules");
                 var rules = entityRules == null ? null : JsonUtility.FromJson<Map10RuntimeStoryData>(entityRules.text);
-                if (rules == null || rules.manifest != "911_156995" || rules.mapClassId != 10
+                if (rules == null || string.IsNullOrEmpty(rules.manifest) || rules.mapClassId != 10
                     || rules.entityTemplates == null || rules.entityTemplates.Length == 0)
                     throw new InvalidDataException("Current island entity rules are missing or malformed.");
                 storyDataValue.entityTemplates = rules.entityTemplates;

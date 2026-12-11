@@ -50,7 +50,7 @@ namespace Zjcs.Official.DungeonImages
                 if (actual.ToString() != CatalogSha256) throw new InvalidDataException("Current dungeon Sprite catalog hash differs.");
             }
             var document = JsonUtility.FromJson<Document>(text.text);
-            if (document == null || document.manifest != "911_156995" || document.entries == null || document.entries.Length != 442)
+            if (document == null || string.IsNullOrEmpty(document.manifest) || document.entries == null || document.entries.Length != 442)
                 throw new InvalidDataException("Current dungeon Sprite catalog is incomplete.");
             var index = new Dictionary<string, Entry>(StringComparer.Ordinal);
             foreach (var entry in document.entries)

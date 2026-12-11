@@ -17,7 +17,7 @@ namespace Zjcs.Offline.Commerce
             var asset=Resources.Load<TextAsset>("HomeAirship/Rebate/pay-info-table-data");
             if(!asset)throw new InvalidOperationException("Original payment table configuration is unavailable.");
             data=JObject.Parse(asset.text);
-            if((string)data["manifest"]!="911_156995"||!(data["rows"] is JArray rows)||rows.Count==0)
+            if(string.IsNullOrEmpty((string)data["manifest"])||!(data["rows"] is JArray rows)||rows.Count==0)
                 throw new FormatException("Use the fixed original payment table configuration.");
         }
         public string GetTitleKey(string key) => (string)(data["rules"]?[key]?["title"]

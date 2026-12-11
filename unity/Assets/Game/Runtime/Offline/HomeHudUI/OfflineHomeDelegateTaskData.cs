@@ -39,7 +39,7 @@ namespace Zjcs.Offline.HomeHudUI
 
         OfflineHomeDelegateTaskData(JObject data)
         {
-            if ((string)data["manifest"] != "911_156995")
+            if (string.IsNullOrEmpty((string)data["manifest"]))
                 throw new FormatException("Review delegate definitions for the selected source.");
             var rows = ((JArray)data["tasks"]).Cast<JObject>().ToArray();
             if (rows.Length == 0) throw new FormatException("Original delegate definitions are empty.");

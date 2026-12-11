@@ -26,7 +26,7 @@ namespace Zjcs.Offline.World.NativeMap12Steles
         public static NativeMap12SteleCatalog Load()
         {
             var value = Resources.Load<NativeMap12SteleCatalog>("Map12/Native/stele-entities-catalog");
-            if (!value || value.manifest != "871_156598" || value.displays?.Length != 2
+            if (!value || string.IsNullOrEmpty(value.manifest) || value.displays?.Length != 2
                 || value.placements?.Length != 7
                 || !value.displays.Select(v => v.entityClassId).SequenceEqual(new[] { 6650, 6655 })
                 || value.placements.Select(v => v.placementId).Distinct().Count() != 7

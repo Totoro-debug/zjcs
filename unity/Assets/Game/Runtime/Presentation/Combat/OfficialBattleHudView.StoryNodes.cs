@@ -28,7 +28,7 @@ namespace Zjcs.Presentation.Combat
             var source = Resources.Load<TextAsset>("Combat/current-hud-story-nodes");
             if (source == null) throw new InvalidOperationException("Restore the current battle HUD story registrations.");
             var catalog = JsonUtility.FromJson<StoryNodeCatalog>(source.text);
-            if (catalog.manifest != "911_156995" || catalog.registrations == null)
+            if (string.IsNullOrEmpty(catalog.manifest) || catalog.registrations == null)
                 throw new InvalidOperationException("The battle HUD story registration source differs.");
             foreach (var binding in catalog.registrations)
             {

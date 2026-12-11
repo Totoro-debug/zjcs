@@ -33,7 +33,7 @@ namespace Zjcs.Offline.Progression
         public static TreasureGachaRuntimeCatalog Parse(string json)
         {
             TreasureGachaRuntimeCatalog catalog = JsonUtility.FromJson<TreasureGachaRuntimeCatalog>(json ?? string.Empty);
-            if (catalog == null || catalog.Manifest != "854_156383" || catalog.Gachas == null || catalog.Gachas.Length != 9
+            if (catalog == null || string.IsNullOrEmpty(catalog.Manifest) || catalog.Gachas == null || catalog.Gachas.Length != 9
                 || catalog.Chests == null || catalog.Chests.Length != 9 || catalog.RewardRules == null
                 || catalog.RandomRewards == null || catalog.Series == null || catalog.Series.Length != 17
                 || catalog.Conditions == null || catalog.Items == null || catalog.Treasures == null

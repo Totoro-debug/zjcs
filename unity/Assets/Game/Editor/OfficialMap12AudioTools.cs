@@ -21,7 +21,7 @@ namespace Zjcs.Editor
         [Serializable] private sealed class Receipt
         {
             public int mapClassId = 12;
-            public string manifest = "911_156995";
+            public string manifest = null;
             public FileRecord[] sources, adapters;
             public Clip[] clips;
         }

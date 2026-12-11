@@ -16,7 +16,7 @@ namespace Zjcs.Presentation.World.NativeMap13
             InitializePartition(13, camera, assets.Pipeline, assets.Terrain, assets.Scene, assets.Environment, assets.Labels,
                 root =>
                 {
-                    var data = MainlineRegionGridData.Load<Map13LabelData>("Map13/Native/region-label-data", 13, "911_156995", 106);
+                    var data = MainlineRegionGridData.Load<Map13LabelData>("Map13/Native/region-label-data", 13, null, 106);
                     BindWorld(root, assets.EnvironmentData, state, data, data.ReadRegions(data.regions, row => row.ClassId, row => row.Region),
                         () => new MainlineMapLabelContext(data, state, GroundRoot,
                             Resources.Load<CombatRatingConfig>("Map13/Native/combat-rating-config"), assets.Font,

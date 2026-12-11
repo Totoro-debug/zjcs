@@ -1,4 +1,4 @@
-Shader "Zjcs/Official/Dungeons/UIEffectDistort_884_156692" {
+Shader "Zjcs/Official/Dungeons/UIEffectDistort" {
 Properties {
 
 _Brightness ("Brightness", Float) = 1.0

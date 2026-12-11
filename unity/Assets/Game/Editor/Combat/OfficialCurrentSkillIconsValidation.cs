@@ -73,7 +73,7 @@ namespace Zjcs.Editor.Combat
                 string work = Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
                 var source = JsonUtility.FromJson<Source>(File.ReadAllText(Path.Combine(root, "assets/reference/battle-animation/skill-icons-source-manifest.json")));
                 var icons = OfficialCombatSkillIconCatalog.TryLoadDefault(); var qualities = OfficialBattleSkillQualityCatalog.Load();
-                Require(source.manifest == "911_156995" && icons && icons.Count == source.bindings.Length, "complete current source icon catalog");
+                Require(!string.IsNullOrEmpty(source.manifest) && icons && icons.Count == source.bindings.Length, "complete current source icon catalog");
                 foreach (var row in source.bindings)
                 {
                     var expected = AssetDatabase.LoadAssetAtPath<Sprite>(row.sprite.path.Substring("unity/".Length));

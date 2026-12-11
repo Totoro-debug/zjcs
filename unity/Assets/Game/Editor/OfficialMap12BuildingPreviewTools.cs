@@ -38,7 +38,7 @@ namespace Zjcs.Editor
         {
             AssetDatabase.Refresh();
             Payload data = JsonUtility.FromJson<Payload>(File.ReadAllText(Source + "/preview.json"));
-            if (data.manifest != "871_156598" || data.mapClassId != 12 || data.models.Length != 3)
+            if (string.IsNullOrEmpty(data.manifest) || data.mapClassId != 12 || data.models.Length != 3)
                 throw new InvalidDataException("Original lift dialog geometry is incomplete.");
             Shader shader = Shader.Find("Zjcs/Official/World/Map12/BuildingPreview");
             if (shader == null || ShaderUtil.ShaderHasError(shader)) throw new InvalidDataException("Original building UI shader did not compile.");

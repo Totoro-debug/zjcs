@@ -68,7 +68,7 @@ namespace Zjcs.Offline.Cooking
 
     public sealed class OfficialCookingCatalog
     {
-        public const string ExpectedManifest = "911_156995";
+        public const string ExpectedManifest = null;
         public const string DefaultRelativePath = "Cooking/cooking.json";
 
         private readonly Dictionary<int, OfficialCookingRecipe> recipes;

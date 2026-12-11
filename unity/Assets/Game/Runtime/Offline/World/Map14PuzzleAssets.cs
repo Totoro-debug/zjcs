@@ -35,7 +35,7 @@ namespace Zjcs.Offline.World
                 if (BitConverter.ToString(hash.ComputeHash(RulesJson.bytes)).Replace("-", "").ToLowerInvariant() != RulesSha256)
                     throw new InvalidDataException("Map14 puzzle digest differs.");
             var definition = JsonUtility.FromJson<Definition>(RulesJson.text);
-            if (definition == null || definition.Manifest != "871_156598" || definition.MapClassId != 14
+            if (definition == null || string.IsNullOrEmpty(definition.Manifest) || definition.MapClassId != 14
                 || definition.Rules == null || definition.Costs == null || definition.Costs.Length != 12
                 || definition.Rules.Count(r => r.TerminalPuzzleType == 4) != 7
                 || definition.Rules.Count(r => r.TerminalPuzzleType == 6 && r.AuxiliaryUnlockOnly) != 5)

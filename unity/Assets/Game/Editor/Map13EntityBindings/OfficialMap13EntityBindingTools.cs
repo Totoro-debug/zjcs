@@ -37,7 +37,7 @@ namespace Zjcs.Editor.Map13EntityBindings
             {
                 ShaderUtil.allowAsyncCompilation = false;
                 var source = JsonUtility.FromJson<Source>(File.ReadAllText(SourcePath));
-                if (source.manifest != "871_156598" || source.bindings.Length != 21)
+                if (string.IsNullOrEmpty(source.manifest) || source.bindings.Length != 21)
                     throw new InvalidOperationException("Unexpected original entity shader selection.");
                 var entries = source.bindings.Select(binding =>
                 {

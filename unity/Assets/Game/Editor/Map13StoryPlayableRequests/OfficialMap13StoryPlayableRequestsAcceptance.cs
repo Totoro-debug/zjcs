@@ -46,8 +46,8 @@ namespace Zjcs.Editor.Map13StoryPlayableRequests
                 Environment.SetEnvironmentVariable("ZJCS_BATTLE_INPUT_AUTOMATION", "1");
                 Require(Path.GetFullPath(Output).Replace('\\','/').Contains("/output/validation/"),"named isolated validation workspace");
                 AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-                LoadPlayableAssets(13, "871_156598");
-                MainlineStoryPlayableAssets map16Playables = LoadPlayableAssets(16, "884_156692");
+                LoadPlayableAssets(13, null);
+                MainlineStoryPlayableAssets map16Playables = LoadPlayableAssets(16, null);
                 Require(map16Playables.Count == 2, "two native Map16 playables");
                 Map10RuntimeStoryData map16Data = JsonUtility.FromJson<Map10RuntimeStoryData>(
                     Resources.Load<TextAsset>("Map16/stories").text);
@@ -100,7 +100,7 @@ namespace Zjcs.Editor.Map13StoryPlayableRequests
             var cameraObject=new GameObject("Original Map13 request camera");cameraObject.tag="MainCamera";var camera=cameraObject.AddComponent<Camera>();camera.orthographic=true;camera.orthographicSize=12;camera.transform.position=new Vector3(4.5f,74.5f,-500);camera.farClipPlane=1000;cameraObject.AddComponent<UniversalAdditionalCameraData>().SetRenderer(0);
             var root=new GameObject("Original Map13 request ground");var world=OfficialMap13NativeWorldView.Create(root.transform,camera,new State());
             float deadline=Time.realtimeSinceStartup+120;while(!world.IsReady&&Time.realtimeSinceStartup<deadline)yield return null;Require(world.IsReady,"original ground readiness");
-            var assets=LoadPlayableAssets(13,"871_156598");Require(assets.Count==12,"twelve native assets");
+            var assets=LoadPlayableAssets(13,null);Require(assets.Count==12,"twelve native assets");
             var data=JsonUtility.FromJson<Map10RuntimeStoryData>(Resources.Load<TextAsset>("Map13/stories").text);
             var sound=new SoundProbe();var previousSound=OfficialWwiseEvent.Host;OfficialWwiseEvent.Host=sound;
             int requests=0,inputs=0,waits=0,stageStops=0;bool captured=false;

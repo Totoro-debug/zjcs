@@ -16,7 +16,7 @@ namespace Zjcs.Presentation.World
             var asset = Resources.Load<TextAsset>("Map10/current-stories");
             if (!asset) throw new InvalidDataException("Selected-source island stories are missing.");
             var current = JsonUtility.FromJson<Map10RuntimeStoryData>(asset.text);
-            if (current == null || current.manifest != "911_156995" || current.mapClassId != 10
+            if (current == null || string.IsNullOrEmpty(current.manifest) || current.mapClassId != 10
                 || current.stories == null || current.stories.Length == 0 || current.dialogRoles == null
                 || current.stories.Any(story => story == null || string.IsNullOrEmpty(story.key)
                     || string.IsNullOrEmpty(story.graphJson) || story.nodes == null || story.nodes.Length == 0

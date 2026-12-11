@@ -120,7 +120,7 @@ namespace Zjcs.Offline.ProfessionUI
         private void ReadPartnerClips(ProfessionNativeAppearanceSkeleton skeleton)
         {
             if (skeleton == null) throw new ArgumentNullException(nameof(skeleton));
-            if (skeleton.Source.Manifest != "884_156692" ||
+            if (string.IsNullOrEmpty(skeleton.Source.Manifest) ||
                 !skeleton.Source.Sex.StartsWith("partner-battle:", StringComparison.Ordinal))
                 throw new NotSupportedException("Verify the original partner battle blend-tree source before sampling.");
             animator.GetCurrentAnimatorClipInfo(0, clips);
@@ -185,7 +185,7 @@ namespace Zjcs.Offline.ProfessionUI
         private static bool IsStaticOriginalPartnerMotion(ProfessionNativeAppearanceSkeleton skeleton,
             AnimationClip clip, ProfessionNativeAnimationChannels animation)
         {
-            if (skeleton.Source.Manifest != "884_156692" || skeleton.Source.Sex != "partner-battle:11033"
+            if (string.IsNullOrEmpty(skeleton.Source.Manifest) || skeleton.Source.Sex != "partner-battle:11033"
                 || clip.name != "200/die_02" || clip.length != 0
                 || Mathf.Abs(animation.Duration - .3333333432674408f) > .000001f
                 || animation.OriginalFields.ContainsKey("events")) return false;

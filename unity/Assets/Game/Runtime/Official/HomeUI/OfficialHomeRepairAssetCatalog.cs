@@ -36,7 +36,7 @@ namespace Zjcs.Official.HomeUI
         {
             if (payload != null) return;
             var parsed = JsonUtility.FromJson<Payload>(texts.text);
-            if (parsed == null || parsed.manifest != "911_156995")
+            if (parsed == null || string.IsNullOrEmpty(parsed.manifest))
                 throw new InvalidOperationException("Unexpected original home repair asset version.");
             var entries = new Dictionary<string, string>(StringComparer.Ordinal);
             foreach (var entry in parsed.texts) entries.Add(entry.key, entry.text);

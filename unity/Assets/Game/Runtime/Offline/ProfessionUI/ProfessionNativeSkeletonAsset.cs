@@ -15,7 +15,7 @@ namespace Zjcs.Offline.ProfessionUI
             public float[] duration;
         }
         [SerializeField] private string sourcePath, sourceGuid, sex;
-        [SerializeField] private string sourceManifest = "871_156598";
+        [SerializeField] private string sourceManifest = null;
         [SerializeField] private TextAsset payload, originalMetadata;
         private ProfessionNativeSkeletonData data;
         private Settings settings;

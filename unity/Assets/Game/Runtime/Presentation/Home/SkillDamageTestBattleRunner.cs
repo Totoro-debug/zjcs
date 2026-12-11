@@ -29,7 +29,7 @@ namespace Zjcs.Presentation.Home
             host = runtime ?? throw new ArgumentNullException(nameof(runtime));
             request = settings ?? throw new ArgumentNullException(nameof(settings));
             var data = Map10RuntimeBattleData.Parse(request.BattleRuntimeJson);
-            if (data == null || (data.manifest != "854_156383" && data.manifest != "884_156692"))
+            if (data == null || (string.IsNullOrEmpty(data.manifest) && string.IsNullOrEmpty(data.manifest)))
                 throw new InvalidOperationException("Original battle data is absent.");
             Map10RuntimeStage stage = data.stages.Single(value => value.Id == request.StageId);
             Map10RuntimeRoster roster = data.monsterRosters.Single(value => value.StageId == request.StageId);

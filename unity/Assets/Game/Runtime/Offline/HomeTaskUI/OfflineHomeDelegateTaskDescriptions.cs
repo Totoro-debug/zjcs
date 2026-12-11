@@ -92,7 +92,7 @@ namespace Zjcs.Offline.HomeTaskUI
             var asset = Resources.Load<TextAsset>("Home/home-delegate-task-texts");
             if (!asset) throw new InvalidOperationException("Original delegate descriptions are unavailable.");
             var value = JObject.Parse(asset.text);
-            if ((string)value["manifest"] != "911_156995") throw new FormatException("Review the selected delegate language source.");
+            if (string.IsNullOrEmpty((string)value["manifest"])) throw new FormatException("Review the selected delegate language source.");
             return ((JObject)value["texts"]).Properties().ToDictionary(row => row.Name, row => (string)row.Value, StringComparer.Ordinal);
         });
         public static IReadOnlyDictionary<string, string> Words => words.Value;

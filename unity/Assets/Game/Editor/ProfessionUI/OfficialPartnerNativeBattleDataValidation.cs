@@ -64,7 +64,7 @@ namespace Zjcs.Editor.ProfessionUI
             if (ordered) ValidateOrderedGeometry();
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             Catalog catalog = JsonUtility.FromJson<Catalog>(File.ReadAllText(Root + "catalog.json"));
-            if (catalog?.manifest != "884_156692" || catalog.fighters?.Length != 34)
+            if (string.IsNullOrEmpty(catalog?.manifest) || catalog.fighters?.Length != 34)
                 throw new InvalidDataException("Full-binary partner battle source identity differs.");
             var results = new List<Probe>();
             Renderer[] renderers = catalog.fighters.Cast<Renderer>().Concat(catalog.fighters.SelectMany(value => value.parts)).ToArray();

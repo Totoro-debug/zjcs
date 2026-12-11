@@ -154,7 +154,7 @@ namespace Zjcs.Presentation.Cooking
             string path = Path.Combine(Application.streamingAssetsPath, "Cooking/ui.json");
             if (!File.Exists(path)) throw new FileNotFoundException("Official Cooking UI payload is missing.", path);
             data = JsonUtility.FromJson<CookingUiData>(File.ReadAllText(path));
-            if (data == null || data.manifest != "911_156995" || data.panel?.nodes == null || data.itemRow?.nodes == null)
+            if (data == null || string.IsNullOrEmpty(data.manifest) || data.panel?.nodes == null || data.itemRow?.nodes == null)
                 throw new InvalidDataException("Official Cooking UI payload is invalid or unsupported.");
             selectedCountFormat = data.panel.nodes.FirstOrDefault(node => node.path.EndsWith(
                 "/CountSelector/SelectedCountTxt", StringComparison.Ordinal))?.text?.value;

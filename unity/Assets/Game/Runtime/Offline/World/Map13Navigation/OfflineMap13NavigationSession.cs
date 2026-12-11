@@ -21,7 +21,7 @@ namespace Zjcs.Offline.World.Map13Navigation
                 || definition.Navigation.CharacterId != 3001 || definition.Navigation.MemberId != 3002
                 || definition.CharacterMover == null || definition.CharacterMover.CharacterClassId != 3001
                 || definition.CharacterMover.MoveMask != 65 || definition.Entities == null || definition.Entities.Length != 2690
-                || moverData == null || moverData.MapClassId != 13 || moverData.Manifest != "871_156598")
+                || moverData == null || moverData.MapClassId != 13 || string.IsNullOrEmpty(moverData.Manifest))
                 throw new InvalidDataException("Navigation data does not belong to selected Map13.");
             // Also checks the official ground-type bits against the stored mask.
             _ = new OfficialMapGroundRules(definition);

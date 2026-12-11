@@ -83,7 +83,7 @@ namespace Zjcs.Offline.HomeAirshipUI
         {
             this.windows = windows ?? throw new ArgumentNullException(nameof(windows));
             this.manager = manager ?? throw new ArgumentNullException(nameof(manager));
-            if (!assets || assets.Manifest != "911_156995") throw new ArgumentException("Use the selected native introduction assets.", nameof(assets));
+            if (!assets || string.IsNullOrEmpty(assets.Manifest)) throw new ArgumentException("Use the selected native introduction assets.", nameof(assets));
             pages = assets.Pages.ToDictionary(value => value.ActivityId);
             if (pages.Any(value => !value.Value.Prefab || !value.Value.Images || !value.Value.Appearance))
                 throw new InvalidOperationException("A native introduction has unresolved dependencies.");

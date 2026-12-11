@@ -19,7 +19,7 @@ namespace Zjcs.Editor
         private static readonly Dictionary<string, int> originalPrograms = new Dictionary<string, int>
         {
             ["Assets/Game/Runtime/Official/ProfessionUI/SpineSkeletonGraphicHeightClip.shader"] = 16,
-            ["Assets/Game/Runtime/Official/Dungeons/Spine/SpineSkeletonGraphic_884_156692.shader"] = 6,
+            ["Assets/Game/Runtime/Official/Dungeons/Spine/SpineSkeletonGraphic.shader"] = 6,
             ["Assets/Game/Resources/Treasure/NativePromote/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Combat/RoundUI/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Game/Runtime/Official/World/NativeWater/Shaders/EnvironmentNoise.shader"] = 272,

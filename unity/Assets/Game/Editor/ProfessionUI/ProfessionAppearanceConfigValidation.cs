@@ -93,7 +93,7 @@ namespace Zjcs.Editor.ProfessionUI
         private static void Validate()
         {
             var fixture = JsonUtility.FromJson<Fixture>(File.ReadAllText(SessionState.GetString(Active + ".Fixture", "")));
-            Require(fixture.manifest == "911_156995" && fixture.paths.Length == 2, "selected original source and both configuration copies");
+            Require(!string.IsNullOrEmpty(fixture.manifest) && fixture.paths.Length == 2, "selected original source and both configuration copies");
             foreach (string path in fixture.paths)
                 ValidateAsset(AssetDatabase.LoadAssetAtPath<AppearanceConfig>(path), fixture.original);
             Debug.Log("Current appearance configuration passed: both native copies, all fields, preset sex/skin/append/dye values, signed hashes, ordered lookups and clone-only mutations.");

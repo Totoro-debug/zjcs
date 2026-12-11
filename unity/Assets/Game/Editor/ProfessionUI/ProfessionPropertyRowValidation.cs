@@ -34,7 +34,7 @@ namespace Zjcs.Editor.ProfessionUI
     {
         private const string Active = "Zjcs.ProfessionPropertyRow.Active";
         private const string Native = "Assets/Official/ProfessionUI/Native/";
-        private static string Cache => Path.Combine(ProfessionValidationWorkspace.Repository, ".tools/source-packages/current/871_156598/profession-ui/typed");
+        private static string Cache => Path.Combine(ProfessionValidationWorkspace.Repository, ".tools/source-packages/current/profession-ui/typed");
         [Serializable] private sealed class Fixture { public string config, catalog; public ExpectedSprite[] sprites; public ExpectedTexture[] textures; }
         [Serializable] private sealed class SourceRect { public float x, y, width, height; }
         [Serializable] private sealed class ExpectedSprite

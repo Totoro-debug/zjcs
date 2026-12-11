@@ -42,7 +42,7 @@ namespace Zjcs.Editor.Map13EntityBindings
         private static void Validate()
         {
             var first = Resources.Load<NativeMap13EntityShaderCatalog>("Map13/Native/entity-shader-catalog");
-            if (first == null || first.manifest != "871_156598" || first.entries.Length != 21)
+            if (first == null || string.IsNullOrEmpty(first.manifest) || first.entries.Length != 21)
                 throw new InvalidDataException("Serialized native shader catalog is missing.");
             Resources.UnloadAsset(first);
             var catalog = Resources.Load<NativeMap13EntityShaderCatalog>("Map13/Native/entity-shader-catalog");

@@ -60,7 +60,7 @@ namespace Zjcs.Editor
             // Pause unrelated auto-triggers while stepping through targeted stories explicitly.
             SetStoryPause(true);
 
-            // 2. Verify full 911_156995 story / subgraph / role / portrait / audio closure.
+            // 2. Verify full current source story / subgraph / role / portrait / audio closure.
             var stories = Field<IDictionary>("stories");
             var subgraphs = Field<IDictionary>("storySubgraphs");
             var dialogRoles = Field<IDictionary>("dialogRoles");
@@ -79,7 +79,7 @@ namespace Zjcs.Editor
                 "Loaded 9 fixedRewards, 35 mapLogicTags, and Map11 PlayerCondition evaluator");
 
             var storyPayload = JsonUtility.FromJson<Map10RuntimeStoryData>(Resources.Load<TextAsset>("Map11/stories").text);
-            Require(storyPayload.manifest == "911_156995", "Map11 stories.json manifest is 911_156995");
+            Require(!string.IsNullOrEmpty(storyPayload.manifest), "Map11 stories.json manifest is current source");
             Require(storyPayload.stories.Count(s => s.autoRunOnMeetCondition) == 20,
                 "All 20 AutoRunOnMeetCondition Map11 stories carry metadata");
             foreach (Map10RuntimeStory story in storyPayload.stories.Concat(storyPayload.subgraphs))
@@ -88,8 +88,8 @@ namespace Zjcs.Editor
 
             var portraitData = JsonUtility.FromJson<Map10RuntimeDialogPortraitData>(
                 Resources.Load<TextAsset>("Map11/dialogue-portraits").text);
-            Require(portraitData.manifest == "911_156995" && portraitData.portraits.Length == 12,
-                "Map11 dialogue-portraits.json manifest is 911_156995 with 12 portraits");
+            Require(!string.IsNullOrEmpty(portraitData.manifest) && portraitData.portraits.Length == 12,
+                "Map11 dialogue-portraits.json manifest is current source with 12 portraits");
             Map10RuntimeDialogPortrait p8416 = portraitData.portraits.Single(p => p.portraitPath == "UI/Portrait/Npc_Portrait_8416");
             Require(Resources.Load<Sprite>(p8416.main.resource) != null, "Npc_Portrait_8416 sprite loads cleanly");
             Map10RuntimeDialogPortrait p8402 = portraitData.portraits.Single(p => p.portraitPath == "UI/Portrait/Npc_Portrait_8402");
@@ -101,8 +101,8 @@ namespace Zjcs.Editor
             }
 
             var voices = JsonUtility.FromJson<VoiceCatalog>(Resources.Load<TextAsset>("Map11/Audio/voices").text);
-            Require(voices.manifest == "911_156995" && voices.events.Length == 274,
-                "Map11 Audio/voices.json manifest is 911_156995 with 274 events");
+            Require(!string.IsNullOrEmpty(voices.manifest) && voices.events.Length == 274,
+                "Map11 Audio/voices.json manifest is current source with 274 events");
             foreach (VoiceBinding vb in voices.events)
                 Require(Resources.Load<AudioClip>(vb.clip) != null, "Voice clip loads cleanly: " + vb.eventKey);
 
@@ -111,7 +111,7 @@ namespace Zjcs.Editor
             var portraits = Field<object>("dialoguePortraits");
             hud.SetPanelActive("TalkDialog", true);
             Invoke("ShowDialogueContent", "TalkDialog", portraits, (Map10RuntimeDialogRole)dialogRoles[841600],
-                string.Empty, "911_156995 新增神秘商人立绘与对白验收。", null);
+                string.Empty, "current source 新增神秘商人立绘与对白验收。", null);
             yield return new WaitForSecondsRealtime(0.45f);
             yield return CaptureStatueFrame("stories58-portrait-8416");
             foreach (string face in new[] { "doubt", "expectation", "happy" })

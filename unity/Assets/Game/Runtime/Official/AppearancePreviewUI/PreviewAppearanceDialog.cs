@@ -1,4 +1,4 @@
-// Fixed official source 911_156995; generic appearance preview.
+// Fixed official source current source; generic appearance preview.
 using System;
 using System.Collections.Generic;
 using UnityEngine;

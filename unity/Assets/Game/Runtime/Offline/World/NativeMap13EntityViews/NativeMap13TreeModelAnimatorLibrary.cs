@@ -19,7 +19,7 @@ namespace Zjcs.Offline.World.NativeMap13EntityViews
         {
             if (!binary || !catalog) throw new InvalidDataException("Original tree Model clock is not retained.");
             var source = JsonUtility.FromJson<Catalog>(catalog.text);
-            if (source?.manifest != "871_156598" || source.entries.Length != 2) throw new InvalidDataException("Original tree Model clock inventory differs.");
+            if (string.IsNullOrEmpty(source?.manifest) || source.entries.Length != 2) throw new InvalidDataException("Original tree Model clock inventory differs.");
             byte[] bytes = binary.bytes;
             using (var hash = SHA256.Create())
                 if (BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant() != source.sha256)

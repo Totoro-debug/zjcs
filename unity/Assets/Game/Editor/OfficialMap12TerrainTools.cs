@@ -43,7 +43,7 @@ namespace Zjcs.Editor
         [Serializable] private sealed class ImportReceipt
         {
             public int mapClassId = 12;
-            public string manifest = "871_156598";
+            public string manifest = null;
             public string converter_receipt_sha256;
             public string validator_sha256;
             public Output[] imported;
@@ -198,7 +198,7 @@ namespace Zjcs.Editor
             }
             Type tile = Type.GetType("UnityEngine.Tilemaps.Tile, UnityEngine.TilemapModule", true);
             bindings.Add(Bind("UnityEngine.Tilemaps.Tile", tile));
-            string output = Path.GetFullPath("../.tools/map12-native-cache-871_156598/script-bindings.json");
+            string output = Path.GetFullPath("../.tools/map12-native-cache-current/script-bindings.json");
             File.WriteAllText(output, JsonUtility.ToJson(new Bindings { scripts = bindings.ToArray() }, true) + "\n");
             Debug.Log("Map12 terrain script bindings resolved against actual Unity MonoScripts: " + bindings.Count);
             ProjectTools.Validate();

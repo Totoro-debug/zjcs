@@ -26,7 +26,7 @@ namespace Zjcs.Presentation.Home
             if (source != null) return;
             string path = Path.Combine(Application.streamingAssetsPath, "TowerPush/audio/audio.json");
             AudioMap map = JsonUtility.FromJson<AudioMap>(File.ReadAllText(path));
-            if (map == null || map.manifest != "854_156383" || map.events == null)
+            if (map == null || string.IsNullOrEmpty(map.manifest) || map.events == null)
                 throw new InvalidDataException("Official Fantasy Tower audio mapping is invalid.");
             foreach (Event entry in map.events)
             {

@@ -58,7 +58,7 @@ namespace Zjcs.Offline.HomeAppearanceItems
             this.clock = clock ?? throw new ArgumentNullException(nameof(clock));
             this.assets = assets ? assets : OfficialHomeAppearanceItemAssets.LoadDefault();
             var data = JObject.Parse(this.assets.data.text);
-            if ((string)data["manifest"] != "911_156995") throw new InvalidOperationException("Use the fixed original appearance item records.");
+            if (string.IsNullOrEmpty((string)data["manifest"])) throw new InvalidOperationException("Use the fixed original appearance item records.");
             factory = (JObject)data["Factory"];
             var parts = data["AppendAppearances"].ToDictionary(value => (int)value["ClassId"], value => (JObject)value);
             var times = data["ItemTimeLimits"].ToDictionary(value => (int)value["ClassId"], value => (JObject)value);

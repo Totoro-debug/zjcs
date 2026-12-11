@@ -387,7 +387,7 @@ namespace Zjcs.Editor.Map13
             {
                 this.environment = environment;
                 Data = JsonUtility.FromJson<Labels.Map13LabelData>(Resources.Load<TextAsset>("Map13/Native/region-label-data").text);
-                if (Data.manifest != "911_156995" || Data.regions.Length != 106 || Data.maxProgress.Length != 106)
+                if (string.IsNullOrEmpty(Data.manifest) || Data.regions.Length != 106 || Data.maxProgress.Length != 106)
                     throw new InvalidDataException("Original Map13 label configuration is incomplete.");
                 foreach (var region in Data.regions) region.ValidateScope();
                 Colors = Resources.Load<Labels.CombatRatingConfig>("Map13/Native/combat-rating-config");

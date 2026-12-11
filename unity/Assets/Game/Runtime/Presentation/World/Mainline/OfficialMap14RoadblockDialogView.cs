@@ -27,7 +27,7 @@ namespace Zjcs.Presentation.World
             if (loaded != null) return loaded;
             var asset = Resources.Load<TextAsset>("Map14/UI/roadblock-texts");
             var data = asset == null ? null : JsonUtility.FromJson<OfficialRoadblockUiData>(asset.text);
-            if ((data?.manifest != "884_156692" && data?.manifest != "911_156995")
+            if (string.IsNullOrEmpty(data?.manifest)
                 || data.texts == null || data.conditionColors == null || data.mask == null)
                 throw new InvalidOperationException("Pinned roadblock localization and colors are missing.");
             data.lookup = data.texts.ToDictionary(t => t.key, t => t.value);

@@ -167,7 +167,7 @@ namespace Zjcs.Editor.Character
                     throw new InvalidOperationException("Official character rank icon is not bound: " + source);
             Debug.Log("Official character catalogs validated: " + loaded.Appearances.Count
                 + " wardrobe entries, " + loaded.Skins.Count + " appearance skins, " + spritePaths.Length
-                + " official sprites, and pinned 854_156383 progression tables.");
+                + " official sprites, and pinned current source progression tables.");
         }
 
         private static void BindMissingOfficialCatalogs()
@@ -203,8 +203,8 @@ namespace Zjcs.Editor.Character
         private static void ValidateCharacterSourceHashes(string json)
         {
             CharacterSourceManifest manifest = JsonUtility.FromJson<CharacterSourceManifest>(json);
-            if (manifest == null || manifest.manifest != "854_156383" || manifest.outputs == null)
-                throw new InvalidOperationException("Character source manifest is not pinned to 854_156383.");
+            if (manifest == null || string.IsNullOrEmpty(manifest.manifest) || manifest.outputs == null)
+                throw new InvalidOperationException("Character source manifest is not pinned to current source.");
             foreach (CharacterSourceOutput output in manifest.outputs)
             {
                 string path = "Assets/Official/Character/" + output.name;

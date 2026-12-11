@@ -51,7 +51,7 @@ namespace Zjcs.Editor.Map14
         [Serializable] private sealed class SceneBindingReceipt
         {
             public int mapClassId = 14;
-            public string manifest = "871_156598";
+            public string manifest = null;
             public AssetOutput[] imported;
             public AssetOutput catalog;
             public string converter_receipt_sha256, validator_sha256;
@@ -119,7 +119,7 @@ namespace Zjcs.Editor.Map14
             var bindingReceipt = new SceneBindingReceipt { imported = receipt.outputs.Select(o => Record(o.path.Substring("unity/".Length))).ToArray(),
                 catalog = Record(catalogPath), converter_receipt_sha256 = Hash(File.ReadAllBytes(receiptPath)),
                 validator_sha256 = Hash(File.ReadAllBytes("Assets/Game/Editor/Map14/OfficialMap14NativeSceneTools.cs")) };
-            File.WriteAllText(Path.Combine(root, isolated ? ".tools/map14-native-cache-871_156598/native-scene-binding-source-manifest.json"
+            File.WriteAllText(Path.Combine(root, isolated ? ".tools/map14-native-cache-current/native-scene-binding-source-manifest.json"
                 : "assets/reference/official-map/map14-native-scene-binding-source-manifest.json"), JsonUtility.ToJson(bindingReceipt, true) + "\n", new UTF8Encoding(false));
             Debug.Log("Map14 original bare prefab imported and bound: 270 new native assets, 102 terrain assets reused, 10 textures with complete original mips, no missing scripts, 242 local resource paths. Original pipeline, partition scenes, rendering and gameplay remain unverified.");
         }
@@ -142,7 +142,7 @@ namespace Zjcs.Editor.Map14
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             string project = Path.GetFullPath(".").Replace('\\', '/');
             string root = Path.GetFullPath(project.Contains("/.tools/") ? "../../.." : "..");
-            string cache = Path.Combine(root, ".tools/map14-native-cache-871_156598");
+            string cache = Path.Combine(root, ".tools/map14-native-cache-current");
             var known = JsonUtility.FromJson<Bindings>(File.ReadAllText(Path.Combine(cache, "script-bindings.json")))
                 .scripts.ToDictionary(item => item.original_type);
             var lightHost = new GameObject("Native component identity reference");

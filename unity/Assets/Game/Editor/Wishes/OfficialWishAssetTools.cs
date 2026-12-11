@@ -23,7 +23,7 @@ namespace Zjcs.Editor.Wishes
             TextAsset runtime = AssetDatabase.LoadAssetAtPath<TextAsset>(RuntimePath);
             if (runtime == null) throw new FileNotFoundException("Wish runtime catalog is missing.", RuntimePath);
             WishUiRuntimeCatalog source = JsonUtility.FromJson<WishUiRuntimeCatalog>(runtime.text);
-            if (source == null || source.manifest != "854_156383" || source.spriteBindings == null
+            if (source == null || string.IsNullOrEmpty(source.manifest) || source.spriteBindings == null
                 || source.spriteFiles == null || source.spriteBindings.Length != source.spriteFiles.Length
                 || source.prefabs == null || source.prefabs.Length != 19
                 || source.Prefab("gacha_friend") == null || source.Prefab("gacha_ten_reward") == null

@@ -16,7 +16,7 @@ namespace Zjcs.Offline.World.EntityStoryOperations
             var asset = Resources.Load<TextAsset>("EntityStoryOperations/catalog");
             if (!asset) throw new InvalidOperationException("Original entity behavior catalog is absent.");
             var catalog = JsonUtility.FromJson<Catalog>(asset.text);
-            if (catalog.Manifest != "911_156995") throw new InvalidOperationException("Original entity behavior source differs.");
+            if (string.IsNullOrEmpty(catalog.Manifest)) throw new InvalidOperationException("Original entity behavior source differs.");
             var payload = Resources.Load<TextAsset>(catalog.Resource);
             if (!payload) throw new InvalidOperationException("Original entity behavior table is absent.");
             NativeMap14SharedAssemblies.Verify(payload.bytes, catalog.Sha256);

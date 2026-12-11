@@ -8,7 +8,7 @@ namespace Zjcs.Presentation.World
 {
     public sealed class OfficialMap13StoryCatalog
     {
-        public const string Manifest = "871_156598";
+        public const string Manifest = null;
         [Serializable] private sealed class MapActivationFields { public int MapClassId; }
         [Serializable] private sealed class AloneWorldFields { public int MapAloneWorldClassId; }
         [Serializable] private sealed class NpcFollowerFields { public int[] NpcClassIds; }

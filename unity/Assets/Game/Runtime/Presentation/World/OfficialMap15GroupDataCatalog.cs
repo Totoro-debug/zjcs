@@ -8,7 +8,6 @@ namespace Zjcs.Presentation.World
 {
     public sealed class OfficialMap15GroupDataCatalog
     {
-        private const string Manifest = "854_156383";
         private const string CatalogPath = "Map15/Group/group-catalog";
         private readonly Dictionary<int, MapReference> maps = new Dictionary<int, MapReference>();
         private readonly Dictionary<int, EntityTemplate> templates = new Dictionary<int, EntityTemplate>();

@@ -59,7 +59,7 @@ namespace Zjcs.Presentation.World
     public sealed class OfficialNpcAdventureBattleCatalog
     {
         public const int AuthorizedNodeCount = 720;
-        private const string ExpectedManifest = "911_156995";
+        private const string ExpectedManifest = null;
         private const string ResourcePath = "NpcAdventure/battle-stages";
         private readonly Dictionary<int, Map10RuntimeStage> stages;
         private readonly Dictionary<int, Map10RuntimeRoster> rosters;

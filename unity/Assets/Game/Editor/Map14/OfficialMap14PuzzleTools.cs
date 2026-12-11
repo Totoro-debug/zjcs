@@ -34,7 +34,7 @@ namespace Zjcs.Editor.Map14
             Invoke("Zjcs.Editor.ProjectTools");
             var proof = new BindingReceipt
             {
-                mapClassId = 14, manifest = "871_156598",
+                mapClassId = 14, manifest = null,
                 sourceProof = FileRecord("../assets/reference/official-map/map14-puzzles-source-manifest.json"),
                 outputs = new[] { FileRecord(JsonPath), FileRecord(CatalogPath), FileRecord("Assets/Game/Runtime/Offline/World/Map14PuzzleAssets.cs"),
                     FileRecord("Assets/Game/Runtime/Offline/World/OfflineMapPuzzleSession.cs"), FileRecord("Assets/Game/Editor/Map14/OfficialMap14PuzzleTools.cs"),

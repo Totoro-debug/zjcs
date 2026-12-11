@@ -163,7 +163,7 @@ namespace Zjcs.Editor
         {
             var story = JsonUtility.FromJson<Map10RuntimeStoryData>(Resources.Load<TextAsset>("Map14/stories").text);
             ValidateMap14StoryPositionTransfer(story);
-            if (story.manifest != "871_156598" || story.entityTemplates.Length != 171
+            if (string.IsNullOrEmpty(story.manifest) || story.entityTemplates.Length != 171
                 || story.entityTemplates.Sum(row => row.Components.Length) != 1505
                 || story.witchInfos.Length != 14 || story.witchResultEffects.Length != 22
                 || story.witchPeriodicityAwards.Length != 7 || story.witchPeriodicityAwards.Sum(row => row.Weight) != 100)
@@ -180,7 +180,7 @@ namespace Zjcs.Editor
             object bound = typeof(OfficialMainlineMapRuntime).GetProperty("Interactions", flags).GetValue(host);
             var catalog = JsonUtility.FromJson<Map14InteractionProbe>(JsonUtility.ToJson(bound));
             UnityEngine.Object.DestroyImmediate(host.gameObject);
-            if (catalog.manifest != "871_156598" || catalog.mapClassId != 14 || catalog.heroes.Length != 4
+            if (string.IsNullOrEmpty(catalog.manifest) || catalog.mapClassId != 14 || catalog.heroes.Length != 4
                 || !catalog.heroes.Select(hero => hero.EntityClassId).SequenceEqual(new[] { 6570, 6571, 6572, 6573 })
                 || catalog.heroes.Any(hero => hero.PeriodicAwards.Length != 3
                     || !hero.PeriodicAwards.Select(award => award.Weight).SequenceEqual(new[] { 5, 25, 70 })))

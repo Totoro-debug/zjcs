@@ -6,7 +6,7 @@ namespace Zjcs.Presentation.Combat
 {
     public sealed class OfficialBattleSkillPlayableCatalog
     {
-        private const string Manifest = "854_156383";
+        private const string Manifest = null;
         private const string ResourcePath = "Combat/skill-playables";
         private const string ClipResourcePrefix = "Combat/SkillAnimations/";
 

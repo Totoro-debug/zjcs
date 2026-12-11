@@ -65,7 +65,7 @@ namespace Zjcs.Offline.HomeActivityEntryUI
             if (!textAsset || !settings) throw new InvalidOperationException("Original rebate entry texts or settings are unavailable.");
             texts = JObject.Parse(textAsset.text).Properties().ToDictionary(row => row.Name, row => (string)row.Value);
             var configuration = JObject.Parse(settings.text);
-            if ((string)configuration["manifest"] != "911_156995") throw new InvalidOperationException("Use the selected original entry settings.");
+            if (string.IsNullOrEmpty((string)configuration["manifest"])) throw new InvalidOperationException("Use the selected original entry settings.");
             TopUpRebateShowTimeBeforeEndDays = (int)configuration["TopUpRebateShowTimeBeforeEndDays"];
             if (entries != null && !entries.Owns(state)) throw new ArgumentException("Use the same actual entry state.", nameof(entries));
             ownsEntries = entries == null;

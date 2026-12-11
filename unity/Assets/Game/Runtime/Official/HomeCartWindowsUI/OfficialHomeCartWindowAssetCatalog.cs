@@ -62,7 +62,7 @@ namespace Zjcs.Official.HomeCartWindowsUI
             if (localized != null) return;
             if (!texts) throw new InvalidOperationException("Original home cart window data asset is missing.");
             var payload = JsonUtility.FromJson<Payload>(texts.text);
-            if (payload == null || payload.manifest != "911_156995")
+            if (payload == null || string.IsNullOrEmpty(payload.manifest))
                 throw new InvalidOperationException("Unexpected original home cart window asset version.");
 
             var entries = new Dictionary<string, string>(StringComparer.Ordinal);

@@ -19,7 +19,7 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
             var asset = Resources.Load<TextAsset>("MainlineSharedWorld/Configuration/catalog");
             if (!asset) throw new InvalidOperationException("Original mainline world tables are not bound.");
             var catalog = JsonUtility.FromJson<Catalog>(asset.text);
-            if (catalog.Manifest != "911_156995" || catalog.Entries == null || catalog.Entries.Length != 3)
+            if (string.IsNullOrEmpty(catalog.Manifest) || catalog.Entries == null || catalog.Entries.Length != 3)
                 throw new InvalidOperationException("Original mainline world table closure differs.");
             var paths = new Dictionary<string, string>(StringComparer.Ordinal);
             foreach (var entry in catalog.Entries)

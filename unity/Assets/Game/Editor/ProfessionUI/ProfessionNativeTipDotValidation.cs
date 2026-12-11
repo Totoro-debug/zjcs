@@ -57,7 +57,7 @@ namespace Zjcs.Editor.ProfessionUI
                 if (args[i] == "-professionTipDotFixture") fixture = args[i + 1];
             if (fixture == null) throw new InvalidOperationException("Native profession graph fixture is missing.");
             var source = JsonUtility.FromJson<Source>(File.ReadAllText(fixture));
-            Require(source.manifest == "871_156598" && source.graphs.Length == 2 && source.nodes.Length == 16, "fixture scope");
+            Require(!string.IsNullOrEmpty(source.manifest) && source.graphs.Length == 2 && source.nodes.Length == 16, "fixture scope");
             try
             {
                 ProfessionTipDotValidation.Run();

@@ -63,7 +63,7 @@ namespace Zjcs.Presentation.Home
         private void OpenTravelNotes()
         {
             if (travelNotesRoot != null) return;
-            GameObject prefab = Resources.Load<GameObject>("Travel/884_156692/TravelNotesPanel");
+            GameObject prefab = Resources.Load<GameObject>("Travel/Current/TravelNotesPanel");
             if (prefab == null) throw new InvalidOperationException("Official TravelNotesPanel is missing.");
             travelNotesRoot = UnityEngine.Object.Instantiate(prefab, canvas.transform, false);
             travelNotesRoot.name = "TravelNotesPanel";
@@ -379,7 +379,7 @@ namespace Zjcs.Presentation.Home
             if (travelNotesRoot != null) UnityEngine.Object.Destroy(travelNotesRoot);
             travelNotesRoot = null;
             if (dailyDungeonRoot != null) UnityEngine.Object.Destroy(dailyDungeonRoot);
-            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/884_156692/DailyDungeonEntryPanel");
+            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/Current/DailyDungeonEntryPanel");
             if (prefab == null) throw new InvalidOperationException("Official daily dungeon entry panel is missing.");
             dailyDungeonRoot = UnityEngine.Object.Instantiate(prefab, canvas.transform, false);
             dailyDungeonRoot.name = "DailyDungeonEntryPanel";
@@ -434,7 +434,7 @@ namespace Zjcs.Presentation.Home
                 "SelectContent/ScrollRect/Viewport/Content");
             if (list == null) return;
             foreach (Transform child in list) UnityEngine.Object.Destroy(child.gameObject);
-            GameObject itemPrefab = Resources.Load<GameObject>("Dungeons/UI/884_156692/DailyDungeonEntryPanelItem");
+            GameObject itemPrefab = Resources.Load<GameObject>("Dungeons/UI/Current/DailyDungeonEntryPanelItem");
             if (itemPrefab == null) throw new InvalidOperationException("Official daily dungeon list item is missing.");
             foreach (DailyDungeonEntryModel dungeon in page?.Entries
                 ?? Array.Empty<DailyDungeonEntryModel>())
@@ -586,7 +586,7 @@ namespace Zjcs.Presentation.Home
         {
             if (!IsArenaUnlocked()) return;
             CloseDungeonPages();
-            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/884_156692/ArenaPanel");
+            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/Current/ArenaPanel");
             if (prefab == null) throw new InvalidOperationException("Official arena panel is missing.");
             arenaRoot = UnityEngine.Object.Instantiate(prefab, canvas.transform, false);
             arenaRoot.name = "ArenaPanel";
@@ -807,7 +807,7 @@ namespace Zjcs.Presentation.Home
             selectedDifficulty = requestedDifficulty ?? host.DailyDungeons.DefaultDifficulty(dungeonId);
             if (selectedDifficulty < 0) selectedDifficulty = 0;
             if (dailyDungeonDialogRoot != null) UnityEngine.Object.Destroy(dailyDungeonDialogRoot);
-            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/884_156692/DailyDungeonDialog");
+            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/Current/DailyDungeonDialog");
             if (prefab == null) throw new InvalidOperationException("Official daily dungeon detail panel is missing.");
             dailyDungeonDialogRoot = UnityEngine.Object.Instantiate(prefab, canvas.transform, false);
             dailyDungeonDialogRoot.name = "DailyDungeonDialog";
@@ -833,7 +833,7 @@ namespace Zjcs.Presentation.Home
                 selectedDungeonId, selectedDifficulty);
             if (level?.SupportsLeaderboard != true) return;
             GameObject prefab = Resources.Load<GameObject>(
-                "Dungeons/UI/884_156692/Native/Prefabs/UI/DailyDungeon/DailyDungeonTopPanel");
+                "Dungeons/UI/Current/Native/Prefabs/UI/DailyDungeon/DailyDungeonTopPanel");
             if (prefab == null) throw new InvalidOperationException("Official daily dungeon leaderboard panel is missing.");
             dailyDungeonLeaderboardRoot = UnityEngine.Object.Instantiate(prefab, canvas.transform, false);
             dailyDungeonLeaderboardRoot.name = "DailyDungeonTopPanel";

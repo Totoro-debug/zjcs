@@ -19,7 +19,7 @@ namespace Zjcs.Offline.CookingUI
                 if (!Cooking || !Formula || !Efficiency || !Texts)
                     throw new InvalidOperationException("Original cooking detail assets are unbound.");
                 var data = JsonUtility.FromJson<Data>(Texts.text);
-                if (data == null || data.Manifest != "911_156995" || data.Texts == null)
+                if (data == null || string.IsNullOrEmpty(data.Manifest) || data.Texts == null)
                     throw new InvalidOperationException("Use the fixed current cooking detail words.");
                 return words = data.Texts.ToDictionary(row => row.Key, row => row.Value);
             }

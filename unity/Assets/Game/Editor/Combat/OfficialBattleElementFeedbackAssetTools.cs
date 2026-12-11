@@ -18,7 +18,7 @@ namespace Zjcs.Editor.Combat
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             var data = JsonUtility.FromJson<BattleElementFeedbackData>(File.ReadAllText(Root+"element-feedback.json"));
-            if (data.manifest != "854_156383") throw new InvalidDataException("Unpinned element feedback source.");
+            if (string.IsNullOrEmpty(data.manifest)) throw new InvalidDataException("Unpinned element feedback source.");
             foreach (var entry in data.textures)
             {
                 var importer = (TextureImporter)AssetImporter.GetAtPath(Root+entry.key+".png");

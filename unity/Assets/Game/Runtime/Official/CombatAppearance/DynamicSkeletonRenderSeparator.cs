@@ -4,7 +4,7 @@ using Zjcs.Official.ProfessionUI;
 
 namespace Zjcs.Official.CombatAppearance
 {
-// Original 884_156692 application pool, ordering and visibility decisions.
+// Original current source application pool, ordering and visibility decisions.
 [ExecuteAlways]
 public class DynamicSkeletonRenderSeparator : MonoBehaviour, IProfessionAppearancePartSeparator
 {

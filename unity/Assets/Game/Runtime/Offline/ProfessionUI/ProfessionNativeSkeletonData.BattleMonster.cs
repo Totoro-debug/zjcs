@@ -8,7 +8,7 @@ namespace Zjcs.Offline.ProfessionUI
     public sealed partial class ProfessionNativeSkeletonData
     {
         public static ProfessionNativeSkeletonData LoadBattleMonster(byte[] data, int entityId,
-            string expectedManifest = "884_156692")
+            string expectedManifest = null)
         {
             if (data == null) throw new ArgumentNullException(nameof(data));
             if (entityId <= 0) throw new ArgumentOutOfRangeException(nameof(entityId));

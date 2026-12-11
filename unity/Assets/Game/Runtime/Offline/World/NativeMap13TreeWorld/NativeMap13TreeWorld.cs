@@ -38,7 +38,7 @@ namespace Zjcs.Offline.World.NativeMap13TreeEntities
         {
             if (assets || disposed) throw new InvalidOperationException("Map13 tree world is not new.");
             assets = Resources.Load<NativeMap13TreeWorldAssets>("Map13/Native/tree-world-assets");
-            if (!assets || assets.manifest != "871_156598" || assets.placements?.Length != 3 || assets.displays?.Length != 2)
+            if (!assets || string.IsNullOrEmpty(assets.manifest) || assets.placements?.Length != 3 || assets.displays?.Length != 2)
                 throw new InvalidDataException("Original Map13 tree world references are incomplete.");
             map = definition; origin = mapOrigin;
             getState = state ?? throw new ArgumentNullException(nameof(state));

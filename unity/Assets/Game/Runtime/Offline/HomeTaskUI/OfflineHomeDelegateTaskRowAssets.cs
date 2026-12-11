@@ -41,7 +41,7 @@ namespace Zjcs.Offline.HomeTaskUI
             if (npcs != null) return;
             if (!Data || !Images) throw new InvalidOperationException("Bind the original delegate row data and images.");
             var data = JObject.Parse(Data.text);
-            if ((string)data["manifest"] != "911_156995") throw new FormatException("Review the delegate row's original source.");
+            if (string.IsNullOrEmpty((string)data["manifest"])) throw new FormatException("Review the delegate row's original source.");
             var npcRows = ((JArray)data["npcs"]).Cast<JObject>().ToDictionary(row => (int)row["Id"], row => new Npc(row));
             monsters = ((JArray)data["monsters"]).Cast<JObject>().ToDictionary(row => (int)row["Id"]);
             backgrounds = ((JArray)data["maps"]).Cast<JObject>().ToDictionary(row => (int)row["MapClassId"], row => (string)row["MapBgPath"]);

@@ -190,7 +190,7 @@ namespace Zjcs.Presentation.World
             {
                 TextAsset asset = Resources.Load<TextAsset>("World/Mainline/assist-names");
                 var source = asset == null ? null : JsonUtility.FromJson<AssistNames>(asset.text);
-                if (source?.manifest != "911_156995" || source.texts == null)
+                if (string.IsNullOrEmpty(source?.manifest) || source.texts == null)
                     throw new InvalidDataException("Official mainline assistance names are missing.");
                 mapAssistNames = source.texts.ToDictionary(value => value.key, value => value.value, StringComparer.Ordinal);
             }

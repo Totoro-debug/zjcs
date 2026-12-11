@@ -27,7 +27,7 @@ namespace Zjcs.Editor
             AssetDatabase.Refresh();
             string raw = File.ReadAllText(Map11GateSourcePath);
             var data = JsonUtility.FromJson<OfficialMap11UiData>(raw);
-            if (data == null || data.manifest != "911_156995" || data.mapClassId != 11
+            if (data == null || string.IsNullOrEmpty(data.manifest) || data.mapClassId != 11
                 || data.panels == null || data.panels.Length == 0
                 || data.components == null || data.sprites == null)
                 throw new InvalidDataException("Pinned official Map 11 gate UI payload is incomplete.");

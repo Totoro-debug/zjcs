@@ -10,19 +10,19 @@ namespace Zjcs.Editor.Home
 {
     public static class DailyDungeonDistortShaderAcceptance
     {
-        private const string ShaderPath = "Assets/Game/Runtime/Official/WorldUI/UIEffectDistort_884_156692.shader";
+        private const string ShaderPath = "Assets/Game/Runtime/Official/WorldUI/UIEffectDistort.shader";
         private const string AdditiveShaderPath = "Assets/Game/Runtime/Official/Dungeons/UI/EffectAdditive.shader";
-        private const string SpineDefaultShaderPath = "Assets/Game/Runtime/Official/Dungeons/Spine/SpineSkeletonGraphic_884_156692.shader";
-        private const string SpineDyeShaderPath = "Assets/Game/Runtime/Official/Dungeons/Spine/SpineSkeletonGraphicDye_884_156692.shader";
-        private const string MaterialRoot = "Assets/Game/Resources/Dungeons/UI/884_156692/Materials/";
+        private const string SpineDefaultShaderPath = "Assets/Game/Runtime/Official/Dungeons/Spine/SpineSkeletonGraphic.shader";
+        private const string SpineDyeShaderPath = "Assets/Game/Runtime/Official/Dungeons/Spine/SpineSkeletonGraphicDye.shader";
+        private const string MaterialRoot = "Assets/Game/Resources/Dungeons/UI/Current/Materials/";
         private static readonly string[] MaterialNames = { "GameMatch_Circle2", "GameMatch_Circle3" };
         private const string AdditiveMaterialPath = MaterialRoot + "UIImgAdd.mat";
         private const string AdditiveRuntimeMaterialPath = MaterialRoot + "UIImgAdd_Official.mat";
         private const string SpineMaterialRoot = MaterialRoot + "Spine/";
         private const string SpineDefaultMaterialPath = SpineMaterialRoot + "SkeletonGraphicDefault.mat";
         private const string SpineDyeMaterialPath = SpineMaterialRoot + "SkeletonGraphicDye.mat";
-        private const string EntryPrefabPath = "Assets/Game/Resources/Dungeons/UI/884_156692/DailyDungeonEntryPanel.prefab";
-        private const string DailyDungeonPrefabRoot = "Assets/Game/Resources/Dungeons/UI/884_156692/";
+        private const string EntryPrefabPath = "Assets/Game/Resources/Dungeons/UI/Current/DailyDungeonEntryPanel.prefab";
+        private const string DailyDungeonPrefabRoot = "Assets/Game/Resources/Dungeons/UI/Current/";
 
         [MenuItem("Zjcs/Dungeons/Validate Daily Dungeon Distort Shader")]
         public static void Run()
@@ -44,9 +44,9 @@ namespace Zjcs.Editor.Home
             ValidateWindowsShader(AdditiveShaderPath, AdditiveMaterialPath, "UI/EffectAdditive");
             ValidateWindowsShader(AdditiveShaderPath, AdditiveRuntimeMaterialPath, "UI/EffectAdditive runtime material");
             ValidateWindowsShader(SpineDefaultShaderPath, SpineDefaultMaterialPath,
-                "Zjcs/Official/Dungeons/SpineSkeletonGraphic_884_156692");
+                "Zjcs/Official/Dungeons/SpineSkeletonGraphic");
             ValidateWindowsShader(SpineDyeShaderPath, SpineDyeMaterialPath,
-                "Zjcs/Official/Dungeons/SpineSkeletonGraphicDye_884_156692");
+                "Zjcs/Official/Dungeons/SpineSkeletonGraphicDye");
 
             AssetDatabase.ImportAsset(ShaderPath, ImportAssetOptions.ForceSynchronousImport);
             Shader shader = AssetDatabase.LoadAssetAtPath<Shader>(ShaderPath);

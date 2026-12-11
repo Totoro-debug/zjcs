@@ -73,7 +73,7 @@ namespace Zjcs.Presentation.Home
             }
             if (npcAdventureSelectRoot != null) return;
             GameObject prefab = Resources.Load<GameObject>(
-                "Dungeons/UI/884_156692/NpcAdventureSelectNpcDialog");
+                "Dungeons/UI/Current/NpcAdventureSelectNpcDialog");
             if (prefab == null) throw new InvalidOperationException("官方羁绊冒险伙伴选择窗口缺失。");
             npcAdventureSelectRoot = UnityEngine.Object.Instantiate(prefab, canvas.transform, false);
             DungeonUiBindings.Apply(npcAdventureSelectRoot, "NpcAdventureSelectNpcDialog");
@@ -206,7 +206,7 @@ namespace Zjcs.Presentation.Home
             Transform slot = Find(npcAdventureSelectRoot.transform, "Slot");
             if (slot == null) throw new InvalidOperationException("官方羁绊冒险伙伴列表槽位缺失。");
             GameObject prefab = Resources.Load<GameObject>(
-                "Dungeons/UI/884_156692/NpcAdventureSelectNpcItem");
+                "Dungeons/UI/Current/NpcAdventureSelectNpcItem");
             if (prefab == null) throw new InvalidOperationException("官方羁绊冒险伙伴条目缺失。");
             foreach (int npcId in CandidateNpcIds())
             {
@@ -310,7 +310,7 @@ namespace Zjcs.Presentation.Home
         {
             CloseNpcAdventureBattleResult();
             GameObject prefab = Resources.Load<GameObject>(
-                "Dungeons/UI/884_156692/GameEndPanelNpcAdventure");
+                "Dungeons/UI/Current/GameEndPanelNpcAdventure");
             if (prefab == null) throw new InvalidOperationException("官方羁绊冒险结算窗口缺失。");
             npcAdventureResultRoot = UnityEngine.Object.Instantiate(prefab, canvas.transform, false);
             DungeonUiBindings.Apply(npcAdventureResultRoot, "GameEndPanelNpcAdventure");

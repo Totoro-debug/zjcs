@@ -192,7 +192,7 @@ namespace Zjcs.Editor.ProfessionUI
         private static Func<Transform, GameObject, Transform, bool, GameObject> previousPool;
         private static Func<string, string> previousLanguage;
         private static object detailProvider;
-        private static string Cache => Path.Combine(ProfessionValidationWorkspace.Repository, ".tools/source-packages/current/871_156598/profession-ui/typed");
+        private static string Cache => Path.Combine(ProfessionValidationWorkspace.Repository, ".tools/source-packages/current/profession-ui/typed");
         static ProfessionSkillInfoValidation()
         {
             EditorApplication.update += Update;

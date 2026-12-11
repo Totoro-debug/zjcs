@@ -69,7 +69,7 @@ namespace Zjcs.Offline.CookingUI
             if (!Panel || !Row || !DefaultIconPrefab || !IconConfig || !AttachmentConfig || !Images || !Configuration
                 || ItemTypes == null || ItemOverrides == null) throw new InvalidOperationException("Original cooking resource bindings are incomplete.");
             var parsed = JsonUtility.FromJson<CookingViewData>(Configuration.text);
-            if (parsed == null || parsed.Manifest != "911_156995" || parsed.Items == null || parsed.Texts == null || parsed.Effects == null)
+            if (parsed == null || string.IsNullOrEmpty(parsed.Manifest) || parsed.Items == null || parsed.Texts == null || parsed.Effects == null)
                 throw new InvalidOperationException("Original cooking item/view inputs are incomplete.");
             items = parsed.Items.ToDictionary(value => value.ClassId);
             texts = parsed.Texts.ToDictionary(value => value.Key, value => value.Value);

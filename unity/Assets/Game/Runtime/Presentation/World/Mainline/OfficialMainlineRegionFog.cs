@@ -76,7 +76,7 @@ namespace Zjcs.Presentation.World
             isPublic = publicRegion ?? throw new ArgumentNullException(nameof(publicRegion));
             var source = Resources.Load<TextAsset>(profile.Resource("Fog/region-lights"));
             data = source == null ? null : JsonUtility.FromJson<Data>(source.text);
-            if (data?.manifest != (profile.MapClassId == 12 ? "871_156598" : "854_156383")
+            if (data?.manifest != (profile.MapClassId == 12 ? null : null)
                 || !profile.HasRegionFog || data.regions?.Length != profile.RegionShadowCount)
                 throw new InvalidDataException("Native region shadows are unbound for Map" + profile.MapClassId);
             var template = Resources.Load<Material>("World/Mainline/RegionLight2D");

@@ -43,7 +43,7 @@ namespace Zjcs.Editor.ProfessionUI
         {
             AssertIsolatedProject();
             if (Path.GetFileName(name) != name) throw new ArgumentException("Expected fixture filename.", nameof(name));
-            return Path.Combine(Repository, ".tools", "source-packages", "current", "871_156598", "profession-ui", "typed", name);
+            return Path.Combine(Repository, ".tools", "source-packages", "current", null, "profession-ui", "typed", name);
         }
 
         private static string RequiredPath(string variable)

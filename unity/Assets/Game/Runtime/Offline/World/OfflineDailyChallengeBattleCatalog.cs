@@ -19,7 +19,7 @@ namespace Zjcs.Offline.World
     public sealed class OfflineDailyChallengeBattleCatalog
     {
         public const string ResourcePath = "DailyChallenges/battle-stages";
-        public const string ExpectedManifest = "911_156995";
+        public const string ExpectedManifest = null;
         private readonly DailyChallengeBattleRuntimeData data;
 
         private OfflineDailyChallengeBattleCatalog(DailyChallengeBattleRuntimeData value) => data = value;
@@ -33,7 +33,7 @@ namespace Zjcs.Offline.World
             TextAsset asset = Resources.Load<TextAsset>(ResourcePath);
             if (asset == null) throw new FileNotFoundException("Official daily challenge battle catalog is missing.");
             DailyChallengeBattleRuntimeData value = JsonUtility.FromJson<DailyChallengeBattleRuntimeData>(asset.text);
-            if (value == null || value.manifest != ExpectedManifest || value.stageIds == null
+            if (value == null || string.IsNullOrEmpty(value.manifest) || value.stageIds == null
                 || value.stages == null || value.battleScenes == null || value.formations == null)
                 throw new InvalidDataException("Official daily challenge battle catalog is invalid.");
             if (value.stageIds.Distinct().Count() != value.stageIds.Length

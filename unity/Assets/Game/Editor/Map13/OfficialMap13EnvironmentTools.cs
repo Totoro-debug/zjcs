@@ -14,7 +14,7 @@ namespace Zjcs.Editor.Map13
         [Serializable] private sealed class BindingReceipt
         {
             public int mapClassId = 13;
-            public string manifest = "871_156598";
+            public string manifest = null;
             public FileRecord source, output, validator;
         }
 
@@ -47,7 +47,7 @@ namespace Zjcs.Editor.Map13
             var receipt = new BindingReceipt { source = Record(source), output = Record(ConfigPath),
                 validator = Record("Assets/Game/Editor/Map13/OfficialMap13EnvironmentTools.cs") };
             string receiptPath = Path.Combine(root, isolated
-                ? ".tools/map13-native-cache-871_156598/environment-binding-source-manifest.json"
+                ? ".tools/map13-native-cache-current/environment-binding-source-manifest.json"
                 : "assets/reference/official-map/map13-environment-binding-source-manifest.json");
             File.WriteAllText(receiptPath, JsonUtility.ToJson(receipt, true) + "\n", new System.Text.UTF8Encoding(false));
             Debug.Log("Map13 original environment configuration bound: delay 0.5s, disappearance 1s, light fade 2s. Scene rendering remains unverified.");

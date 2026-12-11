@@ -1,4 +1,4 @@
-// Fixed source 911_156995; source math, serialized fields and update order retained.
+// Fixed source current source; source math, serialized fields and update order retained.
 using UnityEngine;
 using Object = UnityEngine.Object;
 namespace Zjcs.Official.MainlandUI

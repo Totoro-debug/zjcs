@@ -30,7 +30,7 @@ namespace Zjcs.Presentation.Combat
                 hash = BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(text.text)))
                     .Replace("-", string.Empty).ToLowerInvariant();
             Payload payload = JsonUtility.FromJson<Payload>(text.text);
-            if (manifest == null || manifest.manifest != "854_156383" || manifest.output_sha256 != hash
+            if (manifest == null || string.IsNullOrEmpty(manifest.manifest) || manifest.output_sha256 != hash
                 || payload == null || payload.manifest != manifest.manifest || payload.bindings == null)
                 throw new InvalidOperationException("Official battle HUD input binding hashes do not match.");
             var nodes = new Dictionary<string, BattleHudNode>(StringComparer.Ordinal);

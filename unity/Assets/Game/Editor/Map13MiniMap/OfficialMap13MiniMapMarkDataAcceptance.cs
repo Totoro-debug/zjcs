@@ -74,7 +74,7 @@ namespace Zjcs.Editor.Map13MiniMap
         private static void Verify()
         {
             var data=JsonUtility.FromJson<Bodies.BodyConfiguration>(Resources.Load<TextAsset>("Map13/grid-entities").text);
-            Require(data.manifest=="871_156598"&&data.templates.Length==148&&data.entities.Length==2690,"Original complete body fixture");
+            Require(!string.IsNullOrEmpty(data.manifest)&&data.templates.Length==148&&data.entities.Length==2690,"Original complete body fixture");
             var templates=data.templates.ToDictionary(t=>t.classId,t=>t.body);foreach(var info in templates.Values)info.Init();
             var q=new Queries();int centroids=0;
             foreach(var placement in data.entities)

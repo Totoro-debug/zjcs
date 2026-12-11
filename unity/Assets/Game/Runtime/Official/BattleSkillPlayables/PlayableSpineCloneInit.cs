@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Original 884_156692 PlayableSpineCloneInit.
+// Original current source PlayableSpineCloneInit.
 public abstract class PlayableSpineCloneInit : MonoBehaviour
 {
     public abstract void Init(Component skeletonRenderer);

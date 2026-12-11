@@ -21,7 +21,7 @@ namespace Zjcs.Official.EquipmentUI
         public static EquipmentIconAssets LoadDefault()
         {
             var value = Resources.Load<EquipmentIconAssets>("Equipment/EquipmentIconAssets");
-            if (!value || value.Manifest != "911_156995" || !value.Equipment || !value.MiniGem
+            if (!value || string.IsNullOrEmpty(value.Manifest) || !value.Equipment || !value.MiniGem
                 || !value.ItemConfig || !value.Attachments || value.AttachmentAssets == null
                 || value.AttachmentAssets.Length == 0)
                 throw new InvalidOperationException("Current original equipment icon assets are unbound.");

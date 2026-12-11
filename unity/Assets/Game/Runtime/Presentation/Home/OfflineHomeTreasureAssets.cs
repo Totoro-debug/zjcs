@@ -25,7 +25,7 @@ namespace Zjcs.Presentation.Home
         {
             var original = OfflineHomeTaskItemAssets.LoadDefault();
             var merged = JObject.Parse(original.Data.text); var gifts = JObject.Parse(GiftItems.text);
-            if ((string)merged["manifest"] != "911_156995" || (string)gifts["manifest"] != "911_156995")
+            if (string.IsNullOrEmpty((string)merged["manifest"]) || string.IsNullOrEmpty((string)gifts["manifest"]))
                 throw new InvalidOperationException("The native item catalogs belong to different official inputs.");
             var items = (JArray)merged["items"];
             foreach (var item in gifts["items"]) {

@@ -57,7 +57,7 @@ namespace Zjcs.Presentation.World
             TextAsset localizationSource = Resources.Load<TextAsset>(HandInResourceRoot + "/catalog");
             HandInLocalization localization = localizationSource == null ? null
                 : JsonUtility.FromJson<HandInLocalization>(localizationSource.text);
-            if (localization == null || localization.manifest != "911_156995"
+            if (localization == null || string.IsNullOrEmpty(localization.manifest)
                 || localization.mapClassId != 0 || localization.texts == null)
                 throw new InvalidDataException("Pinned official hand-in UI localization is missing.");
             string UiText(string key)

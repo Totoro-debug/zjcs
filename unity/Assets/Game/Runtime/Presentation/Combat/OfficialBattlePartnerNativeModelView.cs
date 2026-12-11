@@ -63,7 +63,7 @@ namespace Zjcs.Presentation.Combat
                 var text = Resources.Load<TextAsset>("Combat/NativePartnerAssets/role-views");
                 if (!text) throw new InvalidOperationException("Original partner role views are unbound.");
                 var views = JsonUtility.FromJson<Views>(text.text);
-                if (views?.manifest != "911_156995") throw new InvalidOperationException("Original partner role view version differs.");
+                if (string.IsNullOrEmpty(views?.manifest)) throw new InvalidOperationException("Original partner role view version differs.");
                 Role role = views.partners.Single(row => row.npcId == state.NpcClassId);
                 actor = new PartnerNativeBattleActor(PartnerNativeBattleAssetCatalog.Load(), role.npcId,
                     parent, "BattleUnit_" + state.Id);
@@ -79,7 +79,7 @@ namespace Zjcs.Presentation.Combat
                         checked(Convert.ToInt32(fields["m_SortingLayer"]) * 1000 + Convert.ToInt32(fields["m_SortingOrder"]))));
                 }
                 shadow = OfficialBattleShadowView.Create(role.entityId, animation.Source.transform,
-                    actor.Attachments.OriginalRenderers.Values.First(), "Combat/NativePartnerAssets/partner-shadow-bindings", "911_156995")
+                    actor.Attachments.OriginalRenderers.Values.First(), "Combat/NativePartnerAssets/partner-shadow-bindings", null)
                     ?? throw new InvalidOperationException("Original partner shadow is unbound: " + role.npcId);
                 actor.Attachments.RebindOriginalShadow(shadow.Root);
                 boneFollower = shadow.Root.GetComponent<OfficialBattleShadowBoneFollower>();

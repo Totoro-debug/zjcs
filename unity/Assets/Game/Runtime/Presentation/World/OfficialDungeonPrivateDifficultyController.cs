@@ -43,7 +43,7 @@ namespace Zjcs.Presentation.World
             if (source != null) throw new InvalidOperationException("Private difficulty content was already initialized.");
             string path = Path.Combine(Application.streamingAssetsPath, "Dungeons", "UI", "map12-private-difficulty-current.json");
             source = JsonUtility.FromJson<Binding>(File.ReadAllText(path));
-            if (source?.manifest != "911_156995" || source.dungeonId != 21 || source.tabs?.Length != 5)
+            if (string.IsNullOrEmpty(source?.manifest) || source.dungeonId != 21 || source.tabs?.Length != 5)
                 throw new InvalidDataException("Original private difficulty references are missing.");
             module = localModule ?? throw new ArgumentNullException(nameof(localModule));
             info = module.FindDungeon(source.dungeonId);

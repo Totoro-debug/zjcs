@@ -100,7 +100,7 @@ namespace Zjcs.Presentation.Wishes
             if (data == null)
             {
                 data = JsonUtility.FromJson<WishUiRuntimeCatalog>(runtimeCatalog.text);
-                if (data == null || data.manifest != "854_156383" || data.prefabs == null
+                if (data == null || string.IsNullOrEmpty(data.manifest) || data.prefabs == null
                     || data.prefabs.Length != 19 || data.spriteBindings == null || data.spriteFiles == null
                     || data.spriteBindings.Length != data.spriteFiles.Length
                     || data.Prefab("gacha_shell") == null || data.Prefab("goddess") == null

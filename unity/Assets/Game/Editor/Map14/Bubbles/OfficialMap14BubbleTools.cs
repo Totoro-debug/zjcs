@@ -40,7 +40,7 @@ namespace Zjcs.Editor.Map14
             AssetDatabase.Refresh();
             string raw = File.ReadAllText(Source);
             var data = JsonUtility.FromJson<OfficialMap11UiData>(raw);
-            if (data.manifest != "871_156598" || data.panels.Length != 1 || data.panels[0].nodes.Length != 10 || data.sprites.Length != 2)
+            if (string.IsNullOrEmpty(data.manifest) || data.panels.Length != 1 || data.panels[0].nodes.Length != 10 || data.sprites.Length != 2)
                 throw new InvalidDataException("Original BubbleDialog source is incomplete.");
             var document = (Dictionary<string, object>)OfficialEquipmentJson.Parse(raw, true);
             var records = (List<object>)document["nativeComponents"];

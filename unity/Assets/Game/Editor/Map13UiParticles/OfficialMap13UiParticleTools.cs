@@ -57,7 +57,7 @@ namespace Zjcs.Editor.Map13UiParticles
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             var data = JsonUtility.FromJson<Source>(File.ReadAllText(SourcePath));
-            if (data.manifest != "911_156995" || data.mapClassId != 13 || data.carriers.Length != 80
+            if (string.IsNullOrEmpty(data.manifest) || data.mapClassId != 13 || data.carriers.Length != 80
                 || data.coffee.Length != 32 || data.coffee.Sum(c => c.particles.Length) != 80)
                 throw new InvalidDataException("Original Map13 UI particle closure differs.");
             int particles = 0, coffees = 0;

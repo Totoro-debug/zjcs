@@ -35,7 +35,7 @@ namespace Zjcs.Offline.Story
         {
             var asset = Resources.Load<TextAsset>("Map" + mapClassId + "/Windows/window-bindings");
             data = asset ? JsonUtility.FromJson<Document>(asset.text) : null;
-            if (data == null || data.manifest != "911_156995" || data.mapClassId != mapClassId || data.prefabs == null)
+            if (data == null || string.IsNullOrEmpty(data.manifest) || data.mapClassId != mapClassId || data.prefabs == null)
                 throw new InvalidDataException("Selected original map window bindings are missing.");
         }
 

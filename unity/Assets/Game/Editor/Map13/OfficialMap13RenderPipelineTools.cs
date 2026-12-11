@@ -48,7 +48,7 @@ namespace Zjcs.Editor.Map13
         [Serializable] private sealed class BindingReceipt
         {
             public int mapClassId = 13, original_fields, dependency_count;
-            public string manifest = "871_156598", converter_receipt_sha256, texture_receipt_sha256, validator_sha256;
+            public string manifest = null, converter_receipt_sha256, texture_receipt_sha256, validator_sha256;
             public Output[] imported;
             public Output catalog;
         }
@@ -156,7 +156,7 @@ namespace Zjcs.Editor.Map13
                 imported = receipt.outputs.Concat(textures.outputs.Select(t => new Output { path = t.path })).Select(o => Record(Local(o.path))).ToArray(),
                 catalog = Record(catalogPath), converter_receipt_sha256 = Hash(File.ReadAllBytes(receiptPath)), texture_receipt_sha256 = Hash(File.ReadAllBytes(texturePath)),
                 validator_sha256 = Hash(File.ReadAllBytes("Assets/Game/Editor/Map13/OfficialMap13RenderPipelineTools.cs")) };
-            File.WriteAllText(Path.Combine(root, isolated ? ".tools/map13-native-cache-871_156598/native-pipeline-binding-source-manifest.json" :
+            File.WriteAllText(Path.Combine(root, isolated ? ".tools/map13-native-cache-current/native-pipeline-binding-source-manifest.json" :
                 "assets/reference/official-map/map13-native-pipeline-binding-source-manifest.json"), JsonUtility.ToJson(binding, true) + "\n", new UTF8Encoding(false));
             Debug.Log("Map13 native render pipeline imported: " + count + " original fields, 4 pipeline objects, 47 unchanged textures, 81 explicit local dependencies. Graphics activation and full scene rendering remain unverified.");
         }
@@ -170,7 +170,7 @@ namespace Zjcs.Editor.Map13
         public static void ExportTemplates()
         {
             string root = Path.GetFullPath(".").Replace('\\', '/').Contains("/.tools/") ? Path.GetFullPath("../../..") : Path.GetFullPath("..");
-            string cache = Path.Combine(root, ".tools/map13-native-cache-871_156598/native-pipeline-templates");
+            string cache = Path.Combine(root, ".tools/map13-native-cache-current/native-pipeline-templates");
             Directory.CreateDirectory(cache);
             var renderer = ScriptableObject.CreateInstance<Renderer2DData>();
             var pipeline = UniversalRenderPipelineAsset.Create(renderer);

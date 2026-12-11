@@ -22,7 +22,7 @@ namespace Zjcs.Offline.Progression
         {
             if (bindCondition == null) throw new ArgumentNullException(nameof(bindCondition));
             var payload = Map(OfficialEquipmentJson.Parse(json));
-            if ((string)payload["manifest"] != "884_156692") throw new FormatException("Selected conversation version differs.");
+            if (string.IsNullOrEmpty(payload["manifest"] as string)) throw new FormatException("Selected conversation version differs.");
             var nodes = new Dictionary<(int, int), PartnerConversationNode>();
             IPartnerConversationCondition Condition(object value)
             {

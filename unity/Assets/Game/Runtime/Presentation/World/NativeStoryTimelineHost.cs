@@ -40,7 +40,7 @@ namespace Zjcs.Presentation.World
             var source = Resources.Load<TextAsset>("StoryUI/Timeline/bindings");
             if (!source) throw new InvalidOperationException("Original story Timeline resource bindings are absent.");
             config = JsonUtility.FromJson<Configuration>(source.text);
-            if (config.manifest != "911_156995") throw new InvalidOperationException("Original story Timeline source version differs.");
+            if (string.IsNullOrEmpty(config.manifest)) throw new InvalidOperationException("Original story Timeline source version differs.");
             brain = camera.GetComponent<CinemachineBrain>();
             ownedBrain = !brain;
             if (ownedBrain) brain = camera.gameObject.AddComponent<CinemachineBrain>();

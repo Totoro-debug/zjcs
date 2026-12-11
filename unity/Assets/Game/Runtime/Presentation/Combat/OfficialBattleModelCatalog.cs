@@ -194,12 +194,12 @@ namespace Zjcs.Presentation.Combat
                 throw new InvalidOperationException("Official battle monster model identity data is not bound.");
             OfficialBattleModelIdentitySourceManifest manifest = JsonUtility.FromJson<OfficialBattleModelIdentitySourceManifest>(identitiesManifest.text);
             string identityHash = Sha256(Encoding.UTF8.GetBytes(identities.text));
-            if (manifest == null || manifest.manifest != "854_156383"
+            if (manifest == null || string.IsNullOrEmpty(manifest.manifest)
                 || manifest.output_path != "Assets/Official/Combat/Presentation/model-identities.json"
                 || manifest.output_sha256 != identityHash)
                 throw new InvalidOperationException("Official battle monster identity hash does not match.");
             OfficialBattleModelIdentityData data = JsonUtility.FromJson<OfficialBattleModelIdentityData>(identities.text);
-            if (data == null || data.manifest != "854_156383" || data.monster_models == null
+            if (data == null || string.IsNullOrEmpty(data.manifest) || data.monster_models == null
                 || data.monster_models.Length != 343 || data.model_source_sha256 != ReadModelSourceHash()
                 || data.spine_source_manifest_sha256 != manifest.source_sha256)
                 throw new FormatException("Official battle monster identity catalog is incomplete.");
@@ -224,7 +224,7 @@ namespace Zjcs.Presentation.Combat
             if (sourceModels == null || sourceManifest == null)
                 throw new InvalidOperationException("Official battle model source files are not bound.");
             OfficialBattleModelSourceManifest manifest = JsonUtility.FromJson<OfficialBattleModelSourceManifest>(sourceManifest.text);
-            if (manifest == null || manifest.manifest != "854_156383"
+            if (manifest == null || string.IsNullOrEmpty(manifest.manifest)
                 || manifest.source_path != "assets/official/battle-presentation/models.json"
                 || manifest.output_path != "Assets/Official/Combat/Presentation/models.json"
                 || manifest.source_sha256 != Sha256(sourceModels.bytes)

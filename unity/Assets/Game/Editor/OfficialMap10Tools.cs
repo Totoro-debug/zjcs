@@ -126,7 +126,7 @@ namespace Zjcs.Editor
             if (File.Exists(manifestPath))
             {
                 PrefabManifest previous = JsonUtility.FromJson<PrefabManifest>(File.ReadAllText(manifestPath));
-                if (previous == null || previous.format != 1 || previous.manifest != "854_156383"
+                if (previous == null || previous.format != 1 || string.IsNullOrEmpty(previous.manifest)
                     || previous.mapClassId != 10 || !File.Exists(groundPath) || !File.Exists(miniMapPath)
                     || previous.inputs == null || previous.inputs.Length != inputs.Length
                     || previous.outputs == null || previous.outputs.Length != 2
@@ -159,7 +159,7 @@ namespace Zjcs.Editor
             var prefabManifest = new PrefabManifest
             {
                 format = 1,
-                manifest = "854_156383",
+                manifest = null,
                 mapClassId = 10,
                 unityVersion = Application.unityVersion,
                 inputs = inputs,

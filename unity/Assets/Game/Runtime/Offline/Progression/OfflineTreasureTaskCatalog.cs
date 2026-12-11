@@ -27,7 +27,7 @@ namespace Zjcs.Offline.Progression
         {
             var payload = JObject.Parse(json);
             if (!(payload["Treasures"] is JArray rows) || !(payload["Forest"] is JArray forest)
-                || payload.Value<string>("Manifest") != "911_156995")
+                || string.IsNullOrEmpty(payload.Value<string>("Manifest")))
                 throw new FormatException("Invalid original treasure task configuration.");
             return new OfflineTreasureTaskCatalog(payload.Value<string>("Manifest"), rows,
                 new WorldStageTypeForestInfoParser(forest.ToObject<WorldStageTypeForestInfo[]>()));

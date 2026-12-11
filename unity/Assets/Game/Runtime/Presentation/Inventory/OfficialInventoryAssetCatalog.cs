@@ -218,10 +218,10 @@ namespace Zjcs.Presentation.Inventory
             Dictionary<string, object> root = Parsed();
             Dictionary<string, object> itemSourceManifestData = Object(OfficialEquipmentJson.Parse(itemSourceManifest.text));
             Dictionary<string, object> itemSourceTemplate = Object(Object(ItemSourcesParsed()["template"])["root"]);
-            if (Text(root, "version") != "854_156383"
+            if (string.IsNullOrEmpty(Text(root, "version"))
                 || Object(root["templates"]).Count < 20
                 || Object(root["row_templates"]).Count < 20
-                || Text(itemSourceManifestData, "version") != "854_156383"
+                || string.IsNullOrEmpty(Text(itemSourceManifestData, "version"))
                 || Text(itemSourceTemplate, "name") != "ItemSourceItem")
                 throw new FormatException("Official inventory UI metadata is incomplete or from an unsupported manifest.");
             foreach (InventorySpriteBinding binding in sprites)

@@ -16,7 +16,7 @@ namespace Zjcs.Editor.Map13
         [Serializable] private sealed class Binding
         {
             public int mapClassId = 13, prefabs = 88;
-            public string manifest = "871_156598", source_sha256, importer_sha256;
+            public string manifest = null, source_sha256, importer_sha256;
             public string component_code_source_sha256;
             public Output[] imported;
             public Output[] component_sources;
@@ -102,7 +102,7 @@ namespace Zjcs.Editor.Map13
                 component_code_source_sha256 = Hash(File.ReadAllBytes(codePath)), component_sources = codeSource.outputs,
                 source_sha256 = Hash(File.ReadAllBytes(sourcePath)), importer_sha256 = Hash(File.ReadAllBytes("Assets/Game/Editor/Map13/OfficialMap13RegionLabelTools.Binding.cs")) };
             bool isolated = Path.GetFullPath(".").Replace('\\', '/').Contains("/.tools/");
-            File.WriteAllText(Path.Combine(root, isolated ? ".tools/map13-native-cache-871_156598/native-region-labels-binding-source-manifest.json" :
+            File.WriteAllText(Path.Combine(root, isolated ? ".tools/map13-native-cache-current/native-region-labels-binding-source-manifest.json" :
                 "assets/reference/official-map/map13-native-region-labels-binding-source-manifest.json"), JsonUtility.ToJson(binding, true) + "\n", new UTF8Encoding(false));
             Debug.Log("Map13 original region-label partition bound: " + source.outputs.Length + " native assets and 88 original label partition prefabs with explicit migrated script/material references and no missing scripts. Full-partition execution/rendering are checked separately by OfficialMap13RegionLabelAcceptance.");
         }

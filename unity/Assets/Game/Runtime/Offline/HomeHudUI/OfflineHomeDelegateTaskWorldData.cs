@@ -19,7 +19,7 @@ namespace Zjcs.Offline.HomeHudUI
         public OfflineHomeDelegateTaskWorldData(string json)
         {
             var data = JObject.Parse(json ?? throw new ArgumentNullException(nameof(json)));
-            if ((string)data["manifest"] != "911_156995") throw new FormatException("Review the original delegate world source.");
+            if (string.IsNullOrEmpty((string)data["manifest"])) throw new FormatException("Review the original delegate world source.");
             publicDefaults = ((JArray)data["worldMaps"]).Cast<JObject>().ToDictionary(row => (int)row["ClassId"], row => (bool)row["IsDefaultPublicMap"]);
             mapOrders = ((JArray)data["worldMaps"]).Cast<JObject>().ToDictionary(row => (int)row["ClassId"], row => (int)row["Order"]);
             var regions = ((JArray)data["worldRegions"]).Cast<JObject>().ToArray();

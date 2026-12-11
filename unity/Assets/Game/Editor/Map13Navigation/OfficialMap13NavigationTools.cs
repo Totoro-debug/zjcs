@@ -19,7 +19,7 @@ namespace Zjcs.Editor.Map13Navigation
         [Serializable] private sealed class BindingReceipt
         {
             public int mapClassId = 13;
-            public string manifest = "871_156598";
+            public string manifest = null;
             public string source_receipt_sha256;
             public string catalog_path;
             public string catalog_sha256;

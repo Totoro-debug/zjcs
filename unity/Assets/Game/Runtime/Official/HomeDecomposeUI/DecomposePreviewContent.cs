@@ -1,4 +1,4 @@
-// Fixed official source 911_156995; original furnace decompose controller.
+// Fixed official source current source; original furnace decompose controller.
 using System;
 using System.Collections.Generic;
 using System.Linq;

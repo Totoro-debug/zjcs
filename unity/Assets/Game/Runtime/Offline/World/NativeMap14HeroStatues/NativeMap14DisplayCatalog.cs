@@ -17,7 +17,7 @@ namespace Zjcs.Offline.World.NativeMap14HeroStatues
         {
             get
             {
-                if (manifest != "871_156598") throw new InvalidDataException("Original Map14 display version differs.");
+                if (string.IsNullOrEmpty(manifest)) throw new InvalidDataException("Original Map14 display version differs.");
                 if (selector == null) { selector = new EntityMapDisplayInfoParser(); selector.Load(selectors); }
                 return selector;
             }

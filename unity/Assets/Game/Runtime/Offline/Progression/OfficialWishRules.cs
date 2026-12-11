@@ -30,7 +30,7 @@ namespace Zjcs.Offline.Progression
         public static WishRuntimeCatalog Parse(string json)
         {
             WishRuntimeCatalog catalog = JsonUtility.FromJson<WishRuntimeCatalog>(json ?? string.Empty);
-            if (catalog == null || catalog.manifest != "854_156383" || catalog.gachas == null
+            if (catalog == null || string.IsNullOrEmpty(catalog.manifest) || catalog.gachas == null
                 || catalog.gachas.Length != 3 || catalog.chests == null || catalog.chests.Length != 3
                 || catalog.rewardRules == null || catalog.items == null || catalog.skills == null
                 || catalog.professions == null || catalog.achievements == null || catalog.shops == null

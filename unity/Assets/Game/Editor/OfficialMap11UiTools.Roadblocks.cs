@@ -21,7 +21,7 @@ namespace Zjcs.Editor
             if (!AssetDatabase.IsValidFolder(animations)) AssetDatabase.CreateFolder(destination, "RoadblockAnimations");
             string raw = File.ReadAllText("Assets/Official/World/Map/14/UI/Roadblock/roadblock-ui.json");
             var data = JsonUtility.FromJson<OfficialMap11UiData>(raw);
-            if (data.manifest != "884_156692" || data.mapClassId != 14 || data.panels.Length != 9
+            if (string.IsNullOrEmpty(data.manifest) || data.mapClassId != 14 || data.panels.Length != 9
                 || data.panels.Where(p => p.key.StartsWith("Roadblock")).Sum(p => p.nodes.Length) != 254)
                 throw new InvalidDataException("Pinned roadblock hierarchy differs.");
             var document = (Dictionary<string, object>)OfficialEquipmentJson.Parse(raw, true);
@@ -208,7 +208,7 @@ namespace Zjcs.Editor
             const string assetPath = "Assets/Game/Resources/Map14/Native/roadblock-display-catalog.asset";
             var catalog = AssetDatabase.LoadAssetAtPath<OfficialRoadblockDisplayCatalog>(assetPath);
             if (!catalog) { catalog = ScriptableObject.CreateInstance<OfficialRoadblockDisplayCatalog>(); AssetDatabase.CreateAsset(catalog, assetPath); }
-            catalog.manifest = "884_156692";
+            catalog.manifest = null;
             catalog.activationSound = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Official/World/Map/14/UI/Roadblock/Map_Entity_Activate_ElementDoor.wav")
                 ?? throw new InvalidDataException("Verified roadblock activation sound is absent.");
             catalog.entries = new[] { 8625, 8626, 8634, 8637, 8633 }.Select(id => new OfficialRoadblockDisplayCatalog.Entry {

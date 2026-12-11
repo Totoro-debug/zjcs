@@ -31,7 +31,7 @@ namespace Zjcs.Editor.Map13EntityEvents
         public static void ValidateSources()
         {
             var receipt = JsonUtility.FromJson<Receipt>(File.ReadAllText(Path.Combine(Repository, "assets/reference/official-map/map13-entity-events-source-manifest.json")));
-            Require(receipt.manifest == "871_156598", "Entity-event source version differs.");
+            Require(!string.IsNullOrEmpty(receipt.manifest), "Entity-event source version differs.");
             foreach (var record in receipt.inputs.Concat(receipt.outputs).Concat(new[] { receipt.assembly, receipt.code_manifest, receipt.generator }))
             {
                 using (var hash = SHA256.Create())

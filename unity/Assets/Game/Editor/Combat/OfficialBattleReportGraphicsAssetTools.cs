@@ -17,7 +17,7 @@ namespace Zjcs.Editor.Combat
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             var data = JsonUtility.FromJson<BattleElementFeedbackData>(File.ReadAllText(Root + "report-graphics.json"));
-            if (data.manifest != "854_156383") throw new InvalidDataException("Unpinned report graphics source.");
+            if (string.IsNullOrEmpty(data.manifest)) throw new InvalidDataException("Unpinned report graphics source.");
             foreach (var entry in data.textures)
             {
                 if (entry.width == 0 && entry.height == 0) continue;

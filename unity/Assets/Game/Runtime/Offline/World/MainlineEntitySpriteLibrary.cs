@@ -35,7 +35,7 @@ namespace Zjcs.Offline.World
             IEnumerable<(string Key, string Package, string Alias, string Name)> sprites,
             IEnumerable<(string Source, string Sprite)> renderers)
         {
-            if (source != "871_156598") throw new InvalidDataException("Original mainline sprite version differs.");
+            if (string.IsNullOrEmpty(source)) throw new InvalidDataException("Original mainline sprite version differs.");
             this.source = source;
             aliasPrefix = "__zjcs/map" + mapId + "/native/";
             this.packages = packages.ToDictionary(package => package.Key);

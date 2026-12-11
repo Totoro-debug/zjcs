@@ -24,7 +24,7 @@ namespace Zjcs.Editor.Map13CameraPackages
         public static void BuildAndValidate()
         {
             var source = JsonUtility.FromJson<Source>(File.ReadAllText(SourcePath));
-            Require(source.manifest == "871_156598" && source.objects.Length == 2, "Original camera Volume selection differs.");
+            Require(!string.IsNullOrEmpty(source.manifest) && source.objects.Length == 2, "Original camera Volume selection differs.");
             AssetDatabase.ImportAsset(source.assetPath, ImportAssetOptions.ForceSynchronousImport);
             var assets = AssetDatabase.LoadAllAssetsAtPath(source.assetPath);
             var catalog = Resources.Load<NativeMap13AssetCatalog>(source.catalogResource);

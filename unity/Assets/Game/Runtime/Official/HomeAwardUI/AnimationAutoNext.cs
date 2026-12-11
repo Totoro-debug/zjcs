@@ -1,4 +1,4 @@
-// Migrated from the selected official 884_156692 client/common source.
+// Migrated from the selected official current source client/common source.
 using System;
 using System.Collections.Generic;
 using System.Threading;

@@ -36,7 +36,7 @@ namespace Zjcs.Presentation.World
 
         private StoryHandleProxy NativeNpcStoryProxy()
         {
-            nativeNpcPlayableAssets ??= RegisteredStoryPlayableAssets.Load("Map10/Native/NpcPlayables/registry", "911_156995");
+            nativeNpcPlayableAssets ??= RegisteredStoryPlayableAssets.Load("Map10/Native/NpcPlayables/registry", null);
             var proxy = new StoryHandleProxy { RegisterProxyLookup = nativeNpcPlayableAssets.GetRegisterProxy };
             proxy.BindMyPlayableManager(new Zjcs.Official.StoryPlayableManager.ActivePlayableManagerInfo
                 { MyPlayableManager = GetMainlinePlayableScope().Manager });

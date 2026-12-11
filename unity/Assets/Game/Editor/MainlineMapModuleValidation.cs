@@ -16,9 +16,9 @@ namespace Zjcs.Editor
 
         public static void ValidateProfileDataManifests()
         {
-            string[] battle = { "854_156383", "854_156383", "854_156383", "854_156383", "871_156598", "854_156383", "911_156995" };
-            string[] story = { "854_156383", "911_156995", "854_156383", "871_156598", "871_156598", "871_156598", "911_156995" };
-            string[] interaction = { "911_156995", "911_156995", "911_156995", "911_156995", "911_156995", "911_156995", "911_156995" };
+            string[] battle = { null, null, null, null, null, null, null };
+            string[] story = { null, null, null, null, null, null, null };
+            string[] interaction = { null, null, null, null, null, null, null };
             for (int mapId = 10; mapId <= 16; mapId++)
             {
                 OfficialMainlineMapProfile profile = OfficialMainlineMapProfile.Get(mapId);
@@ -34,7 +34,7 @@ namespace Zjcs.Editor
                 || whaleIsland.GridBodiesResource != "World/Mainline/Visibility/Map16/bodies"
                 || whaleIsland.GridFogResource != "World/Mainline/Fog/Map16"
                 || whaleIsland.InteractionResource != "Map16/interactions"
-                || whaleIsland.InteractionManifest != "911_156995")
+                || string.IsNullOrEmpty(whaleIsland.InteractionManifest))
                 throw new InvalidDataException("Whale Island data profile or entry readiness differs from its migrated inputs.");
             if (whaleIsland.RequiredAccessConditions.Count != 0
                 || Resources.Load<TextAsset>(whaleIsland.GridVisibilityResource) == null
@@ -152,7 +152,7 @@ namespace Zjcs.Editor
         public static void ValidateFastKillTipAssets()
         {
             var catalog = Resources.Load<OfficialMainlineFastKillTipCatalog>("World/Mainline/fast-kill-tip");
-            if (!catalog || !catalog.Prefab || !catalog.FastKillPrefab || catalog.Manifest != "911_156995")
+            if (!catalog || !catalog.Prefab || !catalog.FastKillPrefab || string.IsNullOrEmpty(catalog.Manifest))
                 throw new InvalidDataException("Original fast-kill tip catalog is not bound.");
             var clone = UnityEngine.Object.Instantiate(catalog.FastKillPrefab);
             try

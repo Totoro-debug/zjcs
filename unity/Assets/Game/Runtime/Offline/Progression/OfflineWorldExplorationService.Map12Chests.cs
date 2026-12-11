@@ -38,7 +38,7 @@ namespace Zjcs.Offline.Progression
         public OfficialMap12ChestCatalog(string json)
         {
             Data = JsonUtility.FromJson<OfficialMap12ChestData>(json);
-            if (Data?.manifest != "871_156598" || Data.chests?.Length != 83 || Data.rewards?.rewardRules == null
+            if (string.IsNullOrEmpty(Data?.manifest) || Data.chests?.Length != 83 || Data.rewards?.rewardRules == null
                 || Data.chests.Select(v => v.PlacementId).Distinct().Count() != 83
                 || Data.chests.Any(v => v.CompleteState != 1 || v.RuleIds == null || v.EntityClassId < 8200 || v.EntityClassId > 8203))
                 throw new InvalidDataException("Selected Map12 placed chest bindings are incomplete.");

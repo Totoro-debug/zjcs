@@ -97,7 +97,7 @@ namespace Zjcs.Presentation.Combat
                 {
                     OfficialBattleNativeModelCatalogData catalog =
                         JsonUtility.FromJson<OfficialBattleNativeModelCatalogData>(reader.ReadToEnd());
-                    if (catalog == null || catalog.manifest != "854_156383" || catalog.models == null
+                    if (catalog == null || string.IsNullOrEmpty(catalog.manifest) || catalog.models == null
                         || catalog.models.Length == 0)
                         throw new InvalidDataException("Official native battle model catalog is malformed.");
                     BuildIndex(catalog.models);

@@ -83,7 +83,7 @@ namespace Zjcs.Presentation.Commerce
             if (data == null)
             {
                 data = JsonUtility.FromJson<OfficialCommerceCatalogData>(runtimeCatalog.text);
-                if (data == null || data.manifest != "854_156383" || data.settings == null
+                if (data == null || string.IsNullOrEmpty(data.manifest) || data.settings == null
                     || data.moneyCosts == null || data.moneyCosts.Length != 43
                     || data.directPay == null || data.directPay.Length != 6
                     || data.dailyGroups == null || data.dailyGroups.Length != 4

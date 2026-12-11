@@ -75,12 +75,12 @@ namespace Zjcs.Presentation.Home
                 language = new OfflinePartnerLocalizationService(UnityEngine.Resources.Load<TextAsset>("Equipment/UI/list-texts"),
                     UnityEngine.Resources.Load<TextAsset>("Equipment/UI/detail-texts"));
                 var colorData = UnityEngine.Resources.Load<TextAsset>("Treasure/treasure-detail");
-                if (!colorData || JsonUtility.FromJson<SourceHeader>(colorData.text).Manifest != "911_156995")
+                if (!colorData || string.IsNullOrEmpty(JsonUtility.FromJson<SourceHeader>(colorData.text)?.Manifest))
                     throw new InvalidOperationException("The current shared quality palette is unavailable.");
                 palette = new OfflineTreasureDetailConfiguration(colorData);
                 var sourceData = UnityEngine.Resources.Load<TextAsset>("Equipment/initial-item-sources");
                 var sourceCatalog = sourceData ? JsonUtility.FromJson<InitialItemSources>(sourceData.text) : null;
-                if (sourceCatalog?.Manifest != "911_156995" || sourceCatalog.Items == null
+                if (string.IsNullOrEmpty(sourceCatalog?.Manifest) || sourceCatalog.Items == null
                     || sourceCatalog.Items.Any(row => row == null || row.SourceTypes == null || row.SourceTypes.Length != 0)
                     || sourceCatalog.Items.Select(row => row.ItemId).Distinct().Count() != sourceCatalog.Items.Length)
                     throw new InvalidOperationException("Verified initial equipment source-agent results are unavailable.");

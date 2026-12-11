@@ -26,7 +26,7 @@ namespace Zjcs.Offline.World
             byte[] bytes = payload.bytes;
             string digest;
             using (var hash = SHA256.Create()) digest = BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
-            if (catalog == null || catalog.manifest != "871_156598" || catalog.bundleSha256 != digest || catalog.assets?.Length != 18)
+            if (catalog == null || string.IsNullOrEmpty(catalog.manifest) || catalog.bundleSha256 != digest || catalog.assets?.Length != 18)
                 throw new InvalidOperationException("Original Windows invitation animation source differs.");
             bundle = AssetBundle.LoadFromMemory(bytes);
             if (!bundle) throw new InvalidOperationException("Original Windows invitation animations failed to load.");

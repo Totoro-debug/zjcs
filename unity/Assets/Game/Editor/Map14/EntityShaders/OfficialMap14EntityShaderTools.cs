@@ -21,7 +21,7 @@ namespace Zjcs.Editor.Map14EntityShaders
         [Serializable] private sealed class BindingReceipt
         {
             public int mapClassId = 14, original_pass_variants, compiled_stages;
-            public string manifest = "871_156598", source_sha256, validator_sha256;
+            public string manifest = null, source_sha256, validator_sha256;
             public NativeBinding[] bindings;
         }
 
@@ -40,7 +40,7 @@ namespace Zjcs.Editor.Map14EntityShaders
             string root = directory.FullName;
             var receipt = JsonUtility.FromJson<Receipt>(File.ReadAllText(Path.Combine(root,
                 "assets/reference/official-map/map14-entity-shaders-source-manifest.json")));
-            if (receipt.manifest != "871_156598" || receipt.mapClassId != 14 || receipt.inputs.Length != 34 || receipt.outputs.Length != 34)
+            if (string.IsNullOrEmpty(receipt.manifest) || receipt.mapClassId != 14 || receipt.inputs.Length != 34 || receipt.outputs.Length != 34)
                 throw new InvalidDataException("Original Map14 entity shader closure changed.");
             if (receipt.counts.native_shader_objects != 34 || receipt.counts.engine_shader_objects != 2 ||
                 receipt.counts.original_pass_variants != 2208 || receipt.inputs.Sum(input => input.programs.Length) != 2208)
@@ -108,7 +108,7 @@ namespace Zjcs.Editor.Map14EntityShaders
                 source_sha256 = Hash(File.ReadAllBytes(Path.Combine(root, "assets/reference/official-map/map14-entity-shaders-source-manifest.json"))),
                 validator_sha256 = Hash(File.ReadAllBytes("Assets/Game/Editor/Map14/EntityShaders/OfficialMap14EntityShaderTools.cs")) };
             bool isolated = Path.GetFullPath(".").Replace('\\', '/').Contains("/.tools/");
-            File.WriteAllText(Path.Combine(root, isolated ? ".tools/map14-entity-native-cache-871_156598/entity-shaders-binding-source-manifest.json" :
+            File.WriteAllText(Path.Combine(root, isolated ? ".tools/map14-entity-native-cache-current/entity-shaders-binding-source-manifest.json" :
                 "assets/reference/official-map/map14-entity-shaders-binding-source-manifest.json"), JsonUtility.ToJson(binding, true) + "\n", new UTF8Encoding(false));
             Debug.Log("Map14 entity shaders passed: " + families + " identical original shader objects, " + count +
                 " original pass variants, " + count * 2 + " Windows D3D stages and two exact-name engine shader bindings. " +

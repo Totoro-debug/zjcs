@@ -44,7 +44,7 @@ namespace Zjcs.Presentation.World
         {
             if (roadblockDisplayServices == null) return;
             var catalog = Resources.Load<OfficialRoadblockDisplayCatalog>("Map14/Native/roadblock-display-catalog");
-            if (!catalog || catalog.manifest != "884_156692" || catalog.entries?.Length != 5)
+            if (!catalog || string.IsNullOrEmpty(catalog.manifest) || catalog.entries?.Length != 5)
                 throw new InvalidOperationException("Verified roadblock native display catalog is absent.");
             var originals = new Dictionary<int, object>();
             foreach (object original in ((IDictionary)NativeMap14SharedPrefabs.Get(mainlineSharedWorld.Root.Container, "EntityDict")).Values)

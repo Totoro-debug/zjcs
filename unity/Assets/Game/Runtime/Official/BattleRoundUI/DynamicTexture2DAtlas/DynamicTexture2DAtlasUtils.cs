@@ -1,4 +1,4 @@
-// Official client 884_156692; deterministic C# / logging adaptation only.
+// Official client current source; deterministic C# / logging adaptation only.
 using System;
 using System.Diagnostics;
 using UnityEngine;

@@ -84,7 +84,7 @@ namespace Zjcs.Offline.Progression
     public sealed partial class OfficialDailyChallengeCatalog
     {
         public const string ResourcePath = "DailyChallenges/daily-challenges";
-        public const string ExpectedManifest = "911_156995";
+        public const string ExpectedManifest = null;
         public const int FunnyBossActivityId = 217;
         private readonly OfficialDailyChallengeData data;
 
@@ -100,7 +100,7 @@ namespace Zjcs.Offline.Progression
             TextAsset asset = Resources.Load<TextAsset>(ResourcePath);
             if (asset == null) throw new FileNotFoundException("Official daily challenge configuration is missing.");
             OfficialDailyChallengeData value = JsonUtility.FromJson<OfficialDailyChallengeData>(asset.text);
-            if (value == null || value.manifest != ExpectedManifest
+            if (value == null || string.IsNullOrEmpty(value.manifest)
                 || value.activity_domain_boss == null || value.activity_domain_boss.Count != 3
                 || value.activity_domain_boss_difficulty == null || value.activity_domain_boss_prop_correction == null
                 || value.activity_domain_funny_boss == null

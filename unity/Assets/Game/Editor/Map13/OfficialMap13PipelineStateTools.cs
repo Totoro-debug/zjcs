@@ -27,7 +27,7 @@ namespace Zjcs.Editor.Map13
         {
             string root = Path.GetFullPath(".").Replace('\\', '/').Contains("/.tools/") ? Path.GetFullPath("../../..") : Path.GetFullPath("..");
             var source = JsonUtility.FromJson<Cases>(File.ReadAllText(Path.Combine(root, "unity/Assets/Official/World/Map/13/Source/native-pipeline-baseline-cases.json")));
-            string output = Path.Combine(root, ".tools/map13-native-cache-871_156598/baseline-shader-state-bundle");
+            string output = Path.Combine(root, ".tools/map13-native-cache-current/baseline-shader-state-bundle");
             Directory.CreateDirectory(output);
             var previousPipeline = GraphicsSettings.defaultRenderPipeline;
             var previousQuality = QualitySettings.renderPipeline;

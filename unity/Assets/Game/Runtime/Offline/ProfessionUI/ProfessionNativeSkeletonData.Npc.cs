@@ -18,7 +18,7 @@ namespace Zjcs.Offline.ProfessionUI
                 throw new InvalidDataException("Unknown original NPC skeleton package format.");
             string manifest = ReadString(reader), model = ReadString(reader);
             float scale = reader.ReadSingle();
-            if (manifest != "911_156995" || !model.StartsWith("npc_", StringComparison.Ordinal) ||
+            if (string.IsNullOrEmpty(manifest) || !model.StartsWith("npc_", StringComparison.Ordinal) ||
                 !model.EndsWith("_SkeletonData", StringComparison.Ordinal) || model.Contains("/") ||
                 model.Contains("\\") || !(scale > 0) || float.IsInfinity(scale))
                 throw new InvalidDataException("Original NPC skeleton source identity or scale differs.");

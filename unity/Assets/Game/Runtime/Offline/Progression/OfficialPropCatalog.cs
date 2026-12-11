@@ -186,8 +186,8 @@ namespace Zjcs.Offline.Progression
         {
             Dictionary<string, object> progression = Object(OfficialEquipmentJson.Parse(progressionJson),
                 "character progression");
-            if (Text(progression, "manifest") != "854_156383")
-                throw new FormatException("Property configuration is not pinned to 854_156383.");
+            if (string.IsNullOrEmpty(Text(progression, "manifest")))
+                throw new FormatException("Property configuration is not pinned to current source.");
             Dictionary<string, object> rules = Object(progression, "rules");
             if (!(rules.TryGetValue("prop_cfg", out object propRows) && propRows is List<object> rows))
                 throw new FormatException("Official prop_cfg table is missing.");

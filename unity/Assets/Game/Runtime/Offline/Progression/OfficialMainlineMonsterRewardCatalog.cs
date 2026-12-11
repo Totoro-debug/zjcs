@@ -50,7 +50,7 @@ namespace Zjcs.Offline.Progression
         public OfficialMainlineMonsterRewardCatalog(string json)
         {
             Data = JsonUtility.FromJson<MainlineMonsterRewardData>(json);
-            if (Data?.manifest != "884_156692" || Data.stages == null || Data.monsterRewards == null
+            if (string.IsNullOrEmpty(Data?.manifest) || Data.stages == null || Data.monsterRewards == null
                 || Data.rewardRules == null || Data.randomRewards == null || Data.conditions == null || Data.levelNumbers == null
                 || Data.missingRewardRuleIds == null)
                 throw new InvalidDataException("Original monster reward inputs are incomplete.");

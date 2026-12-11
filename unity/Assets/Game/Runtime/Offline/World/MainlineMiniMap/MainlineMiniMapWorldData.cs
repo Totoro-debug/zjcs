@@ -22,7 +22,7 @@ namespace Zjcs.Offline.World.MainlineMiniMap
             if (definitions == null || !regionDisplays || !entityData)
                 throw new ArgumentNullException("Original worlds, region displays and marker entity inputs are required.");
             var displayData = JsonUtility.FromJson<DisplayData>(regionDisplays.text);
-            if (displayData?.Manifest != "911_156995" || displayData.Displays == null)
+            if (string.IsNullOrEmpty(displayData?.Manifest) || displayData.Displays == null)
                 throw new InvalidDataException("Original minimap region-display configuration is missing.");
             foreach (var definition in definitions)
             {
@@ -31,7 +31,7 @@ namespace Zjcs.Offline.World.MainlineMiniMap
             }
             if (worlds.Count == 0) throw new InvalidDataException("At least one original world is required.");
             var transportData = Newtonsoft.Json.JsonConvert.DeserializeObject<EntityData>(entityData.text);
-            if (transportData?.Manifest != "911_156995" || transportData.Transports == null
+            if (string.IsNullOrEmpty(transportData?.Manifest) || transportData.Transports == null
                 || transportData.Areas == null || transportData.EntityTags == null)
                 throw new InvalidDataException("Original minimap marker entity configuration is missing.");
             foreach (var row in transportData.Areas)

@@ -23,7 +23,7 @@ namespace Zjcs.Editor.Map14EntityTextures
         [Serializable] private sealed class Binding
         {
             public int mapClassId = 14;
-            public string manifest = "871_156598", source_sha256, importer_sha256;
+            public string manifest = null, source_sha256, importer_sha256;
             public Output catalog;
             public Output[] imported;
             public int deferred_empty_dynamic_atlases;
@@ -40,7 +40,7 @@ namespace Zjcs.Editor.Map14EntityTextures
         internal static Source ReadSource()
         {
             var source = JsonUtility.FromJson<Source>(File.ReadAllText(Path.Combine(Repository, SourcePath)));
-            if (source.manifest != "871_156598" || source.mapClassId != 14 || source.textures.Length != 1644 ||
+            if (string.IsNullOrEmpty(source.manifest) || source.mapClassId != 14 || source.textures.Length != 1644 ||
                 source.outputs.Length != 1644 || source.counts.original_textures != 1650 || source.counts.empty_dynamic_atlases != 6)
                 throw new InvalidDataException("Original Map14 material texture inventory differs.");
             return source;
@@ -78,7 +78,7 @@ namespace Zjcs.Editor.Map14EntityTextures
                 importer_sha256 = Hash(File.ReadAllBytes("Assets/Game/Editor/Map14/EntityTextures/OfficialMap14EntityTextureTools.cs")),
                 catalog = Record(CatalogPath), imported = source.outputs, deferred_empty_dynamic_atlases = 6 };
             bool isolated = Path.GetFullPath(".").Replace('\\', '/').Contains("/.tools/");
-            File.WriteAllText(Path.Combine(Repository, isolated ? ".tools/map14-entity-native-cache-871_156598/entity-textures-binding-source-manifest.json" :
+            File.WriteAllText(Path.Combine(Repository, isolated ? ".tools/map14-entity-native-cache-current/entity-textures-binding-source-manifest.json" :
                 "assets/reference/official-map/map14-native-entity-textures-binding-source-manifest.json"), JsonUtility.ToJson(binding, true) + "\n", new UTF8Encoding(false));
             Debug.Log("Map14 original material textures imported: 1644 explicit native bindings; six empty original dynamic atlas descriptors await original font initialization.");
         }

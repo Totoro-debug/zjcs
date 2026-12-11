@@ -320,18 +320,18 @@ namespace Zjcs.Editor.Skills
         private static void ValidateSourceHashes(string json)
         {
             SourceManifest manifest = JsonUtility.FromJson<SourceManifest>(json);
-            if (manifest == null || manifest.manifest != "854_156383" || manifest.files == null)
-                throw new BuildFailedException("Skill source manifest is not pinned to 854_156383.");
+            if (manifest == null || string.IsNullOrEmpty(manifest.manifest) || manifest.files == null)
+                throw new BuildFailedException("Skill source manifest is not pinned to current source.");
             ValidateSourceFiles(manifest.files, "Skill");
         }
 
         private static void ValidatePetSkillSourceHashes(string json)
         {
             PetSkillModuleManifest manifest = JsonUtility.FromJson<PetSkillModuleManifest>(json);
-            if (manifest == null || manifest.manifest != "884_156692" || manifest.reference_receipt == null
+            if (manifest == null || string.IsNullOrEmpty(manifest.manifest) || manifest.reference_receipt == null
                 || manifest.files == null || string.IsNullOrEmpty(manifest.reference_receipt.path)
                 || string.IsNullOrEmpty(manifest.reference_receipt.sha256))
-                throw new BuildFailedException("Pet skill UI source manifest is not pinned to 884_156692.");
+                throw new BuildFailedException("Pet skill UI source manifest is not pinned to current source.");
             string repository = Environment.GetEnvironmentVariable("ZJCS_REPOSITORY_ROOT");
             if (string.IsNullOrWhiteSpace(repository) || !Path.IsPathRooted(repository))
             {

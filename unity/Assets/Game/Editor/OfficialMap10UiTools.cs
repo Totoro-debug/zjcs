@@ -28,7 +28,7 @@ namespace Zjcs.Editor
                 throw new BuildFailedException("Run scripts/prepare_unity_map10_ui.py before binding Map10 UI assets.");
 
             OfficialMap10UiPayload payload = JsonUtility.FromJson<OfficialMap10UiPayload>(panelData.text);
-            if (payload == null || payload.manifest != "854_156383" || payload.mapClassId != 10
+            if (payload == null || string.IsNullOrEmpty(payload.manifest) || payload.mapClassId != 10
                 || payload.sprites == null || payload.sprites.Length == 0)
                 throw new BuildFailedException("Official Map10 UI payload is malformed.");
 

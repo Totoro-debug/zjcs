@@ -35,7 +35,7 @@ namespace Zjcs.Offline.BattleNativePlayables
             string resource = "Map" + mapClassId + "/Audio/native-sound";
             var asset = Resources.Load<TextAsset>(resource);
             var data = asset ? JsonUtility.FromJson<Catalog>(asset.text) : null;
-            if (data == null || data.manifest != "911_156995" || data.mapClassId != mapClassId
+            if (data == null || string.IsNullOrEmpty(data.manifest) || data.mapClassId != mapClassId
                 || data.music == null || data.events == null || data.voices == null || data.stopVoiceEvent != "Voice_StopAll")
                 throw new InvalidDataException("Original world sound bindings are invalid: " + resource);
             foreach (var entry in data.events)

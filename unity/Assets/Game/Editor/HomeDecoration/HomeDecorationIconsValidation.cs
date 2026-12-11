@@ -47,7 +47,7 @@ public static class HomeDecorationIconsValidation
                 "Only the owning isolated project");
             string stage = Path.GetFullPath(Environment.GetEnvironmentVariable("ZJCS_DECORATION_NATIVE_STAGE"));
             var proof = JObject.Parse(File.ReadAllText(Path.Combine(stage, "source-manifest.json")));
-            Require((string)proof["manifest"] == "911_156995", "The fixed official source");
+            Require((string)proof["manifest"] == null, "The fixed official source");
             foreach (var output in proof["outputs"]) {
                 string relative = (string)output["path"];
                 Require(relative.StartsWith("unity/Assets/", StringComparison.Ordinal), "Only declared Unity assets");

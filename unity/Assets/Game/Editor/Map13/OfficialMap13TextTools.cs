@@ -21,7 +21,7 @@ namespace Zjcs.Editor.Map13
         [Serializable] private sealed class Binding
         {
             public int mapClassId = 13, shaderVariants = 128;
-            public string manifest = "871_156598", font_source_sha256, shader_source_sha256, importer_sha256;
+            public string manifest = null, font_source_sha256, shader_source_sha256, importer_sha256;
             public Output[] imported;
             public Output catalog;
         }
@@ -94,7 +94,7 @@ namespace Zjcs.Editor.Map13
                 font_source_sha256 = Hash(File.ReadAllBytes(fontReceipt)), shader_source_sha256 = Hash(File.ReadAllBytes(shaderReceipt)),
                 importer_sha256 = Hash(File.ReadAllBytes("Assets/Game/Editor/Map13/OfficialMap13TextTools.cs")) };
             bool isolated = Path.GetFullPath(".").Replace('\\', '/').Contains("/.tools/");
-            File.WriteAllText(Path.Combine(root, isolated ? ".tools/map13-native-cache-871_156598/native-text-binding-source-manifest.json" :
+            File.WriteAllText(Path.Combine(root, isolated ? ".tools/map13-native-cache-current/native-text-binding-source-manifest.json" :
                 "assets/reference/official-map/map13-native-text-binding-source-manifest.json"), JsonUtility.ToJson(binding, true) + "\n", new UTF8Encoding(false));
             Debug.Log("Map13 native text font/atlas/material/source font explicit bindings passed; all 128 original text variants compiled for Windows in both GPU stages. World label/effect runtime integration remains incomplete.");
         }

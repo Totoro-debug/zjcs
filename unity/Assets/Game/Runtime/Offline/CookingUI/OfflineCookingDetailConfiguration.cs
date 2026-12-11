@@ -38,7 +38,7 @@ namespace Zjcs.Offline.CookingUI
         public IReadOnlyDictionary<string, string> Texts { get; }
         private OfflineCookingDetailConfiguration(Data data)
         {
-            if (data == null || data.Manifest != "911_156995" || data.Items == null || data.Scopes == null
+            if (data == null || string.IsNullOrEmpty(data.Manifest) || data.Items == null || data.Scopes == null
                 || data.Entries == null || data.Rules == null || data.Texts == null)
                 throw new InvalidOperationException("Bind current original cooking detail metadata.");
             CookingBuffCommonEntryId = data.CookingBuffCommonEntryId;

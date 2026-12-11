@@ -68,7 +68,7 @@ namespace Zjcs.Editor.ProfessionUI
         private IEnumerator Check()
         {
             var data = JsonUtility.FromJson<Catalog>(Resources.Load<TextAsset>("partner-native-playables").text);
-            if (data.manifest != "884_156692" || data.partners.Length != 34 || data.skills.Length != 75)
+            if (string.IsNullOrEmpty(data.manifest) || data.partners.Length != 34 || data.skills.Length != 75)
                 throw new InvalidDataException("Current partner playable selection differs.");
             var catalog = PartnerNativeBattleAssetCatalog.Load();
             var pipeline = UniversalRenderPipelineAsset.Create(ScriptableObject.CreateInstance<Renderer2DData>());

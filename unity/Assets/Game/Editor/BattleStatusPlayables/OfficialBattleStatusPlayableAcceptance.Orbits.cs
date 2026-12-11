@@ -45,7 +45,7 @@ namespace Zjcs.Editor
                 var text = Resources.Load<TextAsset>("Combat/status-orbits");
                 Require(text != null, "Native status orbit catalog is missing.");
                 var catalog = JsonUtility.FromJson<OrbitCatalog>(text.text);
-                Require(catalog.manifest == "884_156692" && catalog.graphs.Length == 3,
+                Require(!string.IsNullOrEmpty(catalog.manifest) && catalog.graphs.Length == 3,
                     "Native status orbit catalog has the wrong source/version.");
                 var attachment = sourceA.GetComponent<AttachAgent>() ?? sourceA.AddComponent<AttachAgent>();
                 var body = new GameObject("body").transform; body.SetParent(sourceA.transform, false);

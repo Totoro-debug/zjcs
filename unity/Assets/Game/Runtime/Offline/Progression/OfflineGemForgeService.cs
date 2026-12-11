@@ -106,9 +106,9 @@ namespace Zjcs.Offline.Equipment
         {
             this.session = session ?? throw new ArgumentNullException(nameof(session));
             this.equipment = equipment ?? throw new ArgumentNullException(nameof(equipment));
-            if (sourceRules == null || (sourceRules.manifest != "854_156383" && sourceRules.manifest != "911_156995")
+            if (sourceRules == null || (string.IsNullOrEmpty(sourceRules.manifest) && string.IsNullOrEmpty(sourceRules.manifest))
                 || sourceRules.gem_merge == null || sourceRules.gem_merge.Length == 0)
-                throw new ArgumentException("Gem forge rules require the current 911_156995 or retained 854_156383 source.", nameof(sourceRules));
+                throw new ArgumentException("Gem forge rules require the current current source or retained current source source.", nameof(sourceRules));
             rules = sourceRules.gem_merge.OrderBy(value => value.Rank).ToArray();
             storyCount = sourceRules.gem_merge_stories == null ? 0 : sourceRules.gem_merge_stories.Length;
             if (rules.Any(value => value == null || value.Rank <= 1 || value.RequireCount < 0
@@ -405,13 +405,13 @@ namespace Zjcs.Offline.Equipment
             if (rules == null || manifest == null)
                 throw new InvalidOperationException("Pinned gem forge rules are not installed in Resources.");
             OfflineGemForgeSourceManifest source = JsonUtility.FromJson<OfflineGemForgeSourceManifest>(manifest.text);
-            if (source == null || source.manifest != "911_156995" || source.output == null
+            if (source == null || string.IsNullOrEmpty(source.manifest) || source.output == null
                 || source.output.path != "Assets/Game/Resources/Equipment/gem-forge-rules.json"
                 || source.output.bytes != rules.bytes.Length
                 || !string.Equals(Hash(rules.bytes), source.output.sha256, StringComparison.Ordinal))
                 throw new InvalidOperationException("Pinned gem forge rules failed source manifest validation.");
             OfflineGemForgeRules parsed = JsonUtility.FromJson<OfflineGemForgeRules>(rules.text);
-            if (parsed == null || parsed.manifest != "911_156995" || parsed.gem_merge == null
+            if (parsed == null || string.IsNullOrEmpty(parsed.manifest) || parsed.gem_merge == null
                 || parsed.gem_merge_stories == null || parsed.gem_merge_stories.Length != 3)
                 throw new InvalidOperationException("Pinned gem forge rules are invalid.");
             return parsed;

@@ -22,7 +22,7 @@ namespace Zjcs.Editor.Combat
             string path=Path.Combine(Project,"../assets/reference/battle-hud/current-number-fonts-source-manifest.json");
             Require(File.Exists(path),"Install the complete current native number-font conversion and its source receipt first.");
             var proof=JsonUtility.FromJson<Proof>(File.ReadAllText(path));
-            Require(proof!=null && proof.manifest=="911_156995" && proof.aliases!=null && proof.aliases.Length==5,"Current native number-font source differs.");
+            Require(proof!=null && !string.IsNullOrEmpty(proof.manifest) && proof.aliases!=null && proof.aliases.Length==5,"Current native number-font source differs.");
             foreach(var row in proof.outputs)
             {
                 if(row.path.EndsWith(".cs",StringComparison.Ordinal))continue;

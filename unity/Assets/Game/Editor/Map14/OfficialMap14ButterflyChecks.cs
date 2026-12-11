@@ -20,7 +20,7 @@ namespace Zjcs.Editor.Map14
         {
             if (!Application.isPlaying) throw new InvalidOperationException("Native butterfly checks require Play Mode.");
             var source = JsonUtility.FromJson<Source>(File.ReadAllText(OfficialMap14ButterflyTools.Folder + "reference-checks.json"));
-            if (source.mapClassId != 14 || source.manifest != "871_156598") throw new InvalidDataException("Butterfly reference identity differs.");
+            if (source.mapClassId != 14 || string.IsNullOrEmpty(source.manifest)) throw new InvalidDataException("Butterfly reference identity differs.");
             int samples = 0, points = 0;
             foreach (var model in source.models)
             {
