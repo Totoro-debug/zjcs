@@ -201,6 +201,7 @@ public static class OpeningIslandEntryValidation
             failure = message;
             // Unity runs yielded child iterators outside this runner's MoveNext
             // catch. Their assertion failures must terminate this owned process.
+            Debug.LogError("OPENING_ISLAND_VALIDATION_ABORTED: " + message + "\n" + stack);
             SessionState.SetBool(Active, false);
             EditorApplication.Exit(1);
         }

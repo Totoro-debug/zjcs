@@ -159,7 +159,7 @@ namespace Zjcs.Presentation.World
             private void ReleaseNativeFullMiniMap()
             {
                 bool wasOpen = fullMiniMapPanel != null;
-                bool native = host.hud.ui.NativeWindows != null;
+                bool native = host.hud?.ui?.NativeWindows != null;
                 if (wasOpen && !native)
                 {
                     fullMiniMapPanel.SetActive(false);
@@ -170,7 +170,7 @@ namespace Zjcs.Presentation.World
                 fullMiniMapController = null;
                 RestoreCurrentNativeMiniMap();
                 RefreshNativeMiniMapMarkScale();
-                if (wasOpen && !native) host.hud.ui?.SetPanelActive("WorldCanvas", true);
+                if (wasOpen && !native) host.hud?.ui?.SetPanelActive("WorldCanvas", true);
             }
         }
     }
