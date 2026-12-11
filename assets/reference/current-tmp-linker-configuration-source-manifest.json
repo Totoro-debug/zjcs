@@ -1,0 +1,31 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/NativeText/NativeTmpMaterialAccess.cs",
+      "sha256": "96cdb52e2b24efa1209be197d0d5559fb6f3580252927c7d6eea98061d311966"
+    },
+    {
+      "path": "unity/Library/PackageCache/com.unity.textmeshpro@3.0.6/Scripts/Runtime/TMP_Text.cs",
+      "sha256": "2cfcb00a4464c48ca87d05c692c752087a2a8a96944d54b83606d7762f0c7806"
+    },
+    {
+      "path": "unity/Packages/manifest.json",
+      "sha256": "28a905793cdc5ac6d64a24c0447ad9e93536e5de1920d1a0e2b1fe5931200d7a"
+    },
+    {
+      "path": "unity/Packages/packages-lock.json",
+      "sha256": "af895faff5b15e031d227f46c65dc9e4508a95e00da69cbb51e104520758dcbc"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/NativeText/link.xml",
+      "sha256": "673baade094aa2c29fe06977c07f8d055d39d9ff734f56faff4b552a80dd444a",
+      "meta_sha256": "b5ee62de48bb8be807340c26c37767ea566dd3aad5ed54aedbe92805235b05c4",
+      "format": "Same local Unity linker XML configuration and field selection; direct replacement"
+    }
+  ],
+  "operation": "Rebuild only the existing local linker field-preservation configuration from the current bridge reflection target and installed TMP field declaration. This is a local build configuration, not an official content payload or source-version selector."
+}

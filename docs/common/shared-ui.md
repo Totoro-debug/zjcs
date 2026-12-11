@@ -24,6 +24,8 @@
 
 文字中的命名渐变沿用原生 TMP 查找；[预设颜色与模式](../../assets/reference/current-text-gradients-source-manifest.json)取自固定来源，原始文字标签保持不变。赛季介绍页使用的原生渐变已接入，并通过实际文字解析及画面验证。
 
+TMP 材质脏标记的跨程序集访问沿用已有文本适配器；其[链接器配置](../../assets/reference/current-tmp-linker-configuration-source-manifest.json)按当前反射目标及已安装 TMP 字段声明维护，只保留原来使用的字段，保持原 XML 格式。
+
 既有 PNG 的图片目录随载荷同步更新哈希、边框等元数据，保留各目录原有的裁剪尺寸与锚点约定；裁剪后的图片尺寸不与完整 Sprite 矩形混用。范围见[图片配置绑定](../../assets/reference/current-png-bindings-source-manifest.json)及其[补充绑定](../../assets/reference/current-png-binding-additions-source-manifest.json)，具体页面的其他字段仍由所属模块维护。
 
 较早迁入的地图及主城图片沿用同一约定，当前载荷及配套目录分别见[既有图片来源](../../assets/reference/current-remaining-pngs-source-manifest.json)和[配套图片配置](../../assets/reference/current-remaining-png-bindings-source-manifest.json)。
