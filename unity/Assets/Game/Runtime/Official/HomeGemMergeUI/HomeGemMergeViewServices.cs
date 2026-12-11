@@ -27,7 +27,25 @@ namespace Zjcs.Official.HomeGemMergeUI
     public sealed class HomeGemMergeRule
     {
         public int AllRequireCount, NeedMaterialRank;
+        public long CostMoney;
         public bool IsHighRankMerge;
+    }
+    public sealed class HomeGemMergeStack
+    {
+        public IHomeGemMergeItemInfo Info;
+        public long Count;
+    }
+    public interface IHomeGemMergeEquipmentPlayer
+    {
+        IReadOnlyCollection<HomeGemMergeStack> FindGemItems();
+        IEnumerable<KeyValuePair<EquipPos, object>> EquipManager { get; }
+        IEnumerable<KeyValuePair<int, int>> GetInaidGemData(object equipment);
+    }
+    public interface IHomeGemMergeCatalog
+    {
+        int MaxRank { get; }
+        int LowRankGemRankLimit { get; }
+        HomeGemMergeRule Get(int rank);
     }
     // The owner supplies actual ordered gems, current tables and shared icons.
     // These client controls do not create inventory or perform merge transactions.

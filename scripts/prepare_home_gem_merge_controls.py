@@ -11,10 +11,11 @@ from prepare_pet_score_chest_preview import original_method
 
 DEST = ROOT/'unity/Assets/Game/Runtime/Official/HomeGemMergeUI'
 RECEIPT = ROOT/'assets/reference/home-gem-merge-controls-source-manifest.json'
-NAMES = ('GemMergePanelListPanel', 'GemMergePanelListPanelItem', 'GemMergePanelCenterItem')
+NAMES = ('GemMergePanelListPanel', 'GemMergePanelListPanelItem', 'GemMergePanelCenterItem', 'GemMergePanel')
 HEADER = '''// Fixed official source 911_156995; original gem merge controls.
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -28,6 +29,16 @@ using GemPartInfo = Zjcs.Official.HomeGemMergeUI.HomeGemMergePartInfo;
 using GemType = System.Int32;
 using Rank = System.Int32;
 using Object = UnityEngine.Object;
+using MultiLanguageText = Zjcs.Official.WorldUI.WorldMultiLanguageText;
+using PlayerCostMoneyContent = Zjcs.Official.HomeCurrencyWindowsUI.PlayerCostMoneyContent;
+using AwardData = Zjcs.Official.HomeAwardUI.AwardData;
+using PlayerMergeGemRequest = Zjcs.Official.HomeGemMergeUI.HomeGemMergeRequest;
+using PlayerAwardMsg = Zjcs.Official.HomeGemMergeUI.HomeGemMergeAward;
+using PlayerItemDataWrap = Zjcs.Official.HomeGemMergeUI.HomeGemMergeStack;
+using Player = Zjcs.Official.HomeGemMergeUI.IHomeGemMergeEquipmentPlayer;
+using PlayerEquip = System.Object;
+using GemMergeInfoParser = Zjcs.Official.HomeGemMergeUI.IHomeGemMergeCatalog;
+using NavigateResult = Zjcs.Official.HomeGemMergeUI.HomeGemMergeNavigateResult;
 namespace Zjcs.Official.HomeGemMergeUI {
 '''
 INJECT = '''
@@ -43,9 +54,11 @@ def sha(raw): return hashlib.sha256(raw).hexdigest()
 
 def adapt(name, original):
     text = clean(original).replace('StateSwitcher<', 'WorldStateSwitcher<')
-    text = re.sub(r'private (?:IGemMergeManager|IItemIconManager) \w+ \{ get; set; \}', '', text)
+    text = re.sub(r'private (?:IGemMergeManager|IItemIconManager|INavigateManager) \w+ \{ get; set; \}', '', text)
     at = text.index('\n{', text.index('public class ')) + 2
-    text = text[:at] + INJECT + text[at:]
+    injection=INJECT.replace('IHomeGemMergeViewServices','IHomeGemMergePanelServices') if name=='GemMergePanel' else INJECT
+    text = text[:at] + injection + text[at:]
+    if name=='GemMergePanel': text=panel_leaves(text)
     # Only logging implementation changes; original branches and return values remain.
     text = re.sub(r'GLoggerErrorInterpolatedStringHandler message = .*?Log.Error\(ref message,[^;]+;',
         lambda match: 'Services.ReportError('+re.search(r'message.AppendLiteral\(("[^"]+")\)', match[0])[1]+');', text, flags=re.S)
@@ -53,6 +66,15 @@ def adapt(name, original):
     text = text.replace('GemMergeManager.', 'Services.').replace('ItemIconManager.', 'Services.')
     text = text.replace('Parsers.Instance.GemMergeInfoParser.Get(', 'Services.GetMergeRule(')
     text = text.replace('Parsers.Instance.GemMergeInfoParser.LowRankGemRankLimit', 'Services.LowRankGemRankLimit')
+    text = text.replace('Parsers.Instance.GemMergeInfoParser.HighRankGemMinRank', 'Services.HighRankGemMinRank')
+    text = text.replace('Parsers.Instance.GemMergeInfoParser;', 'Services.Catalog;')
+    text = text.replace('Parsers.Instance.GemPartInfoParser.Get(', 'Services.GetGemPartInfo(')
+    text = text.replace('Parsers.Instance.ItemInfoParser.Get(', 'Services.GetItemInfo(')
+    text = text.replace('Parsers.GameSettings.MoneyId', 'Services.MoneyId')
+    text = text.replace('MeManager.MainPlayer.FindItemsByType(ItemType.Gem)', 'Services.Player.FindGemItems()')
+    text = text.replace('MeManager.MainPlayer.IsFunctionLimit(FunctionType.MergeAllGem)', 'Services.MergeAllLimited')
+    text = text.replace('EquipPromoteUtils.CanJumpEuiqpInlayPanel()', 'Services.CanJumpEquipmentInlay')
+    text = text.replace('MeManager.MainPlayer', 'Services.Player')
     text = text.replace('Parsers.Instance.GemMergeInfoParser.IsGemMergeMaterial(', 'Services.IsGemMergeMaterial(')
     text = text.replace('Parsers.Instance.GemPartInfoParser.GetItemId(', 'Services.GetItemId(')
     text = text.replace('Parsers.Instance.PlayerSubRankInfoParser.Get(PlanesInfoUtils.PlanesRank.GetHighSubRank()).GemLevelLimit', 'Services.GemLevelLimit')
@@ -62,9 +84,49 @@ def adapt(name, original):
     text, count = re.subn(r'WindowManager.Instance.Popup\(\(ConfirmDialog dialog\) =>\s*\{\s*dialog.Init\(text, \(\) =>\s*\{\s*DoSelect\(\);\s*\}\);\s*\}\);',
         'Services.Confirm(text, () => { DoSelect(); });', text)
     if name == 'GemMergePanelListPanelItem' and count != 1: raise ValueError('Original gem confirmation changed')
-    for token in ('Parsers.', 'Formula.', 'Framework.', 'PlanesInfoUtils.', 'WindowManager.', 'LanguageManager.', 'GLogger', '[Inject]'):
+    for token in ('Parsers.', 'Formula.', 'Framework.', 'PlanesInfoUtils.', 'WindowManager.', 'LanguageManager.', 'GLogger', '[Inject]', 'ServiceProxyBase', 'AwardManager.', 'NavigateManager.', 'MeManager.'):
         if token in text: raise ValueError('Unbound gem controller leaf: '+token)
     return (HEADER+'\n'.join(line.rstrip() for line in text.splitlines())+'\n}\n').encode()
+
+def replace_method(text,signature,body):
+    return text.replace(original_method(text,signature),body)
+
+def panel_leaves(text):
+    text=text.replace('AwardManager.Instance.RegisterHandler(', 'Services.RegisterAwardHandler(').replace('AwardManager.Instance.RemoveHandler(', 'Services.RemoveAwardHandler(')
+    text=text.replace('AwardManager.Instance != null','Services.AwardManagerAvailable')
+    text=text.replace('msg.SourceData.SourceOperate != SourceOperate.GemMerge','!msg.IsGemMerge')
+    text=text.replace('Formula.Instance.SortAward(', 'Services.SortAwards(')
+    text=text.replace('GemMergeManager.Gems.Count','Services.GemCount')
+    text=text.replace('BroadcastManager.ShowErrText(1135, null, false)','Services.ShowError(1135)')
+    start=text.index('ServiceProxyBase<PlayerServiceProxyImpl>.Instance.OperPlayerMergeAllGem()')
+    end=text.index('\n\t}',start)
+    text=text[:start]+'''Services.MergeAll(() =>
+        {
+            StateSwitcher.SetState(0);
+            Services.ShowAwards(mAwardData, false, icon => icon.SetBottomName().SetClickPopupInfoDialog().HideText());
+        });'''+text[end:]
+    start=text.index('ServiceProxyBase<PlayerServiceProxyImpl>.Instance.OperPlayerMergeGem(req)')
+    end=text.index('\n\t}',start)
+    text=text[:start]+'''Services.Merge(req, () =>
+        {
+            StateSwitcher.SetState(0);
+            Services.ShowAwards(mAwardData, true, icon => {
+                icon.SetBottomName().SetClickPopupInfoDialog().HideText();
+                icon.ShowInlaid(req.MainGemData.EquipPos, req.MainGemData.IsEquiped);
+            });
+        });'''+text[end:]
+    text=replace_method(text,'private void OnNpcGoBtnClick()', '''private void OnNpcGoBtnClick()
+    {
+        int map = Services.FurnaceMapClassId;
+        int entityClass = Services.FurnaceEntityClassId;
+        var entities = Services.GetFurnaceEntityIds(map, entityClass).ToList();
+        _ = Services.Player;
+        if (entities.Count == 0) Services.ReportError("没有配置宝石熔炉NPC");
+        else Services.Navigate(map, entities[0], NavigateCallBack);
+    }''')
+    text=text.replace('ret.TipMsg.IsTxtVaildForNavigate()', 'Services.IsValidNavigationTip(ret.TipMsg)')
+    text=text.replace('NavigateUtils.BroadcastTipMsg(', 'Services.BroadcastNavigationTip(')
+    return text
 
 def prepare(check=False):
     source = OfficialSource()
@@ -75,8 +137,11 @@ def prepare(check=False):
     inputs[Path(__file__).relative_to(ROOT).as_posix()] = sha(Path(__file__).read_bytes())
     outputs = {DEST/(name+'.cs'): adapt(name, path.read_text('utf-8-sig')) for name,path in originals.items()}
     outputs[DEST/template.name] = template.read_bytes()
+    panel_template=template.with_name('IHomeGemMergePanelServices.cs')
+    outputs[DEST/panel_template.name]=panel_template.read_bytes()
+    inputs[panel_template.relative_to(ROOT).as_posix()]=sha(panel_template.read_bytes())
     outputs[DEST/'Zjcs.Official.HomeGemMergeUI.asmdef'] = (json.dumps(dict(name='Zjcs.Official.HomeGemMergeUI',autoReferenced=False,
-        references=['Zjcs.Official.ProfessionUI','Zjcs.Official.WorldUI','Zjcs.Official.EquipmentUI','Unity.ugui']),indent=2)+'\n').encode()
+        references=['Zjcs.Official.ProfessionUI','Zjcs.Official.WorldUI','Zjcs.Official.EquipmentUI','Zjcs.Official.HomeCurrencyWindowsUI','Zjcs.Official.HomeAwardUI','Unity.ugui']),indent=2)+'\n').encode()
     prior = json.loads(RECEIPT.read_bytes()).get('outputs',{}) if RECEIPT.exists() else {}
     for path,raw in list(outputs.items()):
         if check:
@@ -92,10 +157,10 @@ def prepare(check=False):
     folder_meta=Path(str(DEST)+'.meta')
     if not check: folder_meta.write_bytes(folder_meta.read_bytes().replace(b'\r\n',b'\n'))
     outputs[folder_meta]=folder_meta.read_bytes()
-    for path in (ROOT/'scripts/test_home_gem_merge_controls.ps1',ROOT/'scripts/fixtures/home_gem_merge_controls_validation.cs'):
+    for path in (ROOT/'scripts/test_home_gem_merge_controls.ps1',ROOT/'scripts/fixtures/home_gem_merge_controls_validation.cs',ROOT/'scripts/fixtures/home_gem_merge_panel_validation.cs'):
         inputs[path.relative_to(ROOT).as_posix()]=sha(path.read_bytes())
     record=dict(manifest=source.version,inputs=inputs,outputs={p.relative_to(ROOT).as_posix():sha(raw) for p,raw in outputs.items()},
-        scope='Complete original gem selection list, recycled item and center controllers. Actual role services, native assets, transactions and full furnace flow remain separate.')
+        scope='Complete original gem selection, center and low-rank merge panel controllers, including batch cost calculation, request/award completion and furnace navigation dispatch. Actual role services, native assets, transactions and full furnace flow remain separate.')
     raw=(json.dumps(record,ensure_ascii=False,indent=2)+'\n').encode()
     if check:
         if RECEIPT.read_bytes()!=raw: raise ValueError('Gem controller provenance differs')
@@ -143,6 +208,28 @@ public sealed class OriginalGemSelection {
 '''
     reference_header=HEADER.replace('using Zjcs.Official.EquipmentUI;\n','').replace('namespace Zjcs.Official.HomeGemMergeUI {','using Zjcs.Official.HomeGemMergeUI;\n')
     (work/'OriginalGemSelection.cs').write_text(reference_header+body+methods+slots+'\n}\n','utf8')
+    panel=(code/'GemMergePanel.cs');source.verify_code_files([panel])
+    cost=original_method(panel.read_text('utf-8-sig'),'private long CalcMergeAllGemCost()')
+    reference='''
+public sealed class OriginalGemCost {
+    sealed class GemCountRecord {public long UnlaidCount,InlaidCount;}
+    readonly IHomeGemMergePanelServices services;
+    public OriginalGemCost(IHomeGemMergePanelServices value){services=value;}
+    sealed class PlayerOwner {public IHomeGemMergeEquipmentPlayer MainPlayer;}
+    PlayerOwner MeManager=>new PlayerOwner{MainPlayer=services.Player};
+    enum ItemType {Gem}
+    sealed class PartParser {public IHomeGemMergePanelServices Owner;public HomeGemMergePartInfo Get(int id)=>Owner.GetGemPartInfo(id);}
+    sealed class ItemParser {public IHomeGemMergePanelServices Owner;public IHomeGemMergeItemInfo Get(int id)=>Owner.GetItemInfo(id);}
+    sealed class ParserOwner {
+        public IHomeGemMergeCatalog GemMergeInfoParser;public PartParser GemPartInfoParser;public ItemParser ItemInfoParser;
+        public ParserOwner Instance=>this;
+    }
+    ParserOwner Parsers=>new ParserOwner{GemMergeInfoParser=services.Catalog,GemPartInfoParser=new PartParser{Owner=services},ItemInfoParser=new ItemParser{Owner=services}};
+    public long Cost()=>CalcMergeAllGemCost();
+'''
+    # Original query adapter; the complete arithmetic and traversal below remain verbatim.
+    cost_header=reference_header+'\nstatic class OriginalGemCostPlayerQuery {\npublic static IReadOnlyCollection<HomeGemMergeStack> FindItemsByType(this IHomeGemMergeEquipmentPlayer player,object type)=>player.FindGemItems();\n}\n'
+    (work/'OriginalGemCost.cs').write_text(cost_header+reference+cost+'\n}\n','utf8')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');parser.add_argument('--oracle',type=Path)

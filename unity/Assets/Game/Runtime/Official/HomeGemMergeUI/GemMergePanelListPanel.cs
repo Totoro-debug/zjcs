@@ -1,6 +1,7 @@
 // Fixed official source 911_156995; original gem merge controls.
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -14,6 +15,16 @@ using GemPartInfo = Zjcs.Official.HomeGemMergeUI.HomeGemMergePartInfo;
 using GemType = System.Int32;
 using Rank = System.Int32;
 using Object = UnityEngine.Object;
+using MultiLanguageText = Zjcs.Official.WorldUI.WorldMultiLanguageText;
+using PlayerCostMoneyContent = Zjcs.Official.HomeCurrencyWindowsUI.PlayerCostMoneyContent;
+using AwardData = Zjcs.Official.HomeAwardUI.AwardData;
+using PlayerMergeGemRequest = Zjcs.Official.HomeGemMergeUI.HomeGemMergeRequest;
+using PlayerAwardMsg = Zjcs.Official.HomeGemMergeUI.HomeGemMergeAward;
+using PlayerItemDataWrap = Zjcs.Official.HomeGemMergeUI.HomeGemMergeStack;
+using Player = Zjcs.Official.HomeGemMergeUI.IHomeGemMergeEquipmentPlayer;
+using PlayerEquip = System.Object;
+using GemMergeInfoParser = Zjcs.Official.HomeGemMergeUI.IHomeGemMergeCatalog;
+using NavigateResult = Zjcs.Official.HomeGemMergeUI.HomeGemMergeNavigateResult;
 namespace Zjcs.Official.HomeGemMergeUI {
 
 public class GemMergePanelListPanel : UIBase, LoopScrollDataSource

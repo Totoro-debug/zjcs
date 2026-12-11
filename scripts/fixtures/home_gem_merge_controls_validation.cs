@@ -6,7 +6,7 @@ using UnityEngine;
 using Zjcs.Official.HomeGemMergeUI;
 using Zjcs.Official.ProfessionUI;
 
-public static class HomeGemMergeControlsValidation
+public static partial class HomeGemMergeControlsValidation
 {
     static int checks,errors;
     static void Log(string message,string stack,LogType type){if(type==LogType.Error||type==LogType.Exception||type==LogType.Assert)errors++;}
@@ -18,11 +18,11 @@ public static class HomeGemMergeControlsValidation
         public HomeGemMergePartInfo PartInfo{get;set;} = new HomeGemMergePartInfo();
         public string Icon=>"";public string IconEffect=>"";public Quality Quality=>default;public bool CanOverlap=>false;public object GetFakeIcon()=>null;
     }
-    sealed class Services:IHomeGemMergeViewServices {
+    class Services:IHomeGemMergeViewServices {
         public HomeGemMergeItemData Main;public HomeGemMergeRule Rule=new HomeGemMergeRule();public bool Maximum;
         public UnityEngine.Events.UnityEvent OnRefreshGemList{get;}=new UnityEngine.Events.UnityEvent();
         public List<HomeGemMergeItemData> GetSortedGemListByRank(int rank)=>new List<HomeGemMergeItemData>();
-        public HomeGemMergeItemData GetGemDataByIndex(int index)=>Main;
+        public virtual HomeGemMergeItemData GetGemDataByIndex(int index)=>Main;
         public HomeGemMergeRule GetMergeRule(int rank)=>Rule;
         public int GetItemId(int type,int playerRank,int rank)=>77;
         public int LowRankGemRankLimit=>8;public int GemLevelLimit=>10;
@@ -87,6 +87,7 @@ public static class HomeGemMergeControlsValidation
             }
             foreach(string status in new[]{"(Unselected, 0)","(Selected, 0)","(Locked, 1)","(Locked, 3)","(Locked, 5)","(Locked, 6)","(Locked, 7)","(Locked, 8)","(Full, 2)","(MaxRank, 4)"})
                 Require(statuses.Contains(status),"Exercise original status "+status);
+            PanelChecks(root);
             UnityEngine.Object.DestroyImmediate(root);Require(errors==0,"Original control checks and cleanup produce no Unity errors.");
             Application.logMessageReceived-=Log;Debug.Log("HOME_GEM_MERGE_CONTROLS_PASSED: "+checks);EditorApplication.Exit(0);
         }catch(Exception error){if(root)UnityEngine.Object.DestroyImmediate(root);Application.logMessageReceived-=Log;Debug.LogException(error);EditorApplication.Exit(1);}

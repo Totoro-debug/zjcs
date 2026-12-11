@@ -21,8 +21,10 @@ from validation_assemblies import stage_runtime_modules
 stage_runtime_modules(project,root/'unity/Assets/Game/Runtime',{'Zjcs.Official.HomeGemMergeUI'},allowed_external={'Unity.TextMeshPro','Unity.ugui','Unity.Newtonsoft.Json','UniTask','Cinemachine','Unity.RenderPipelines.Core.Runtime','Unity.RenderPipelines.Universal.Runtime','Unity.Timeline','UnityEngine.UI'})
 fixture=project/'Assets/Editor/HomeGemMergeValidation';fixture.mkdir(parents=True,exist_ok=True)
 shutil.copy2(root/'scripts/fixtures/home_gem_merge_controls_validation.cs',fixture/'HomeGemMergeControlsValidation.cs')
+shutil.copy2(root/'scripts/fixtures/home_gem_merge_panel_validation.cs',fixture/'HomeGemMergePanelValidation.cs')
 shutil.copy2(work/'OriginalGemSelection.cs',fixture/'OriginalGemSelection.cs')
-(fixture/'Validation.asmdef').write_text(json.dumps(dict(name='HomeGemMergeControlsValidation',includePlatforms=['Editor'],references=['Zjcs.Official.HomeGemMergeUI','Zjcs.Official.ProfessionUI','Zjcs.Official.WorldUI','Unity.ugui'])))
+shutil.copy2(work/'OriginalGemCost.cs',fixture/'OriginalGemCost.cs')
+(fixture/'Validation.asmdef').write_text(json.dumps(dict(name='HomeGemMergeControlsValidation',includePlatforms=['Editor'],references=['Zjcs.Official.HomeGemMergeUI','Zjcs.Official.ProfessionUI','Zjcs.Official.WorldUI','Zjcs.Official.HomeCurrencyWindowsUI','Zjcs.Official.HomeAwardUI','Unity.ugui'])))
 (work/'staged-source.json').write_text(json.dumps({p.relative_to(project).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in (project/'Assets').rglob('*') if p.is_file()},indent=2))
 '@ | python - $repository $project $work
 if($LASTEXITCODE -ne 0){throw 'Gem controls staging failed.'}
