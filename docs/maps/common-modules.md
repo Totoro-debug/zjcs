@@ -12,6 +12,8 @@
 
 三张地图既有主场景预制体按[当前场景来源](../../assets/reference/official-map/current-map-bare-prefabs-source-manifest.json)重新接入，保留完整层级、字段、对象编号、GUID 和已安装的本地引用。外部素材须具备当前来源凭据；字段结构相同的预制体直接替换，场景扩展与运行规则分别维护。
 
+既有小地图标记、资源点和区域显示预制体按[当前原生预制体来源](../../assets/reference/official-map/current-minimap-native-prefabs-source-manifest.json)接入完整官方层级及组件字段，保留 GUID、对象编号、既有脚本与托管类型映射；外部素材关联已有当前来源。格式一致时直接替换，具体范围以输出凭据为准；窗口、筛选器及变化项分别维护来源。
+
 ## 区域等级
 
 区域内容等级读取 `Level`，位阶读取 `SubRank`；它们与人物等级、区域进入门槛分别维护，不互相替代。

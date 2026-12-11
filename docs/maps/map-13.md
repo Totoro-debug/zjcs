@@ -8,6 +8,8 @@
 
 既有地图交互配置按[当前官方来源](../../assets/reference/official-map/current-map13-interactions-source-manifest.json)同步，保留原有 JSON 格式及资源身份。
 
+既有小地图标记、资源点及区域显示的原生预制体按[地图共用接入约定](common-modules.md#区域地图)维护当前来源，沿用已有资源身份及完整字段结构；其余窗口和变化项分别迁移。
+
 既有旗帜循环动画、时钟片段及控制器按[当前动画来源配置](../../assets/reference/official-map/current-map13-flag-animations-source-manifest.json)维护。完整官方资源包和骨骼输入一致时沿用已核实的解码配置、Unity 原生动画载荷及 GUID；纹理、着色器、网格与场景实例分别维护来源。
 
 既有原生地块按[共用地块接入约定](common-modules.md#区域地图)使用当前 APK 与资源；地形分块、场景及纹理分别维护来源。
