@@ -1,4 +1,4 @@
-"""Reinstall previously used minimap prefabs from current complete native fields."""
+"""Reinstall selected, previously used prefabs from current complete native fields."""
 import argparse
 from copy import deepcopy
 import json
@@ -24,7 +24,7 @@ GROUPS=('NativeMiniMapMarks','NativeMiniMapResourcePoints','NativeMiniMapDescrip
         'NativeMiniMapFilter','NativeMiniMapMarkDialogs','NativeMiniMapWindows')
 
 
-def stage(work,removal_path,selection_path,receipt=RECEIPT,only_names=None):
+def stage(work,removal_path,selection_path,receipt=RECEIPT,only_names=None,groups=GROUPS):
     assert work.parent==(ROOT/'output/validation').resolve()
     work.mkdir(exist_ok=True)
     assert not (ROOT/receipt).exists()
@@ -32,7 +32,7 @@ def stage(work,removal_path,selection_path,receipt=RECEIPT,only_names=None):
     removal=json.loads(removal_path.read_bytes());selection=json.loads(selection_path.read_bytes())
     assert removal['manifest']==selection['manifest']==source.version
     targets=[r for r in removal['removal'] if r['kind']=='obsolete_payload' and r['path'].endswith('.prefab')
-             and any('/'+name+'/' in r['path'] for name in GROUPS) and not (ROOT/r['path']).exists()]
+             and any('/'+name+'/' in r['path'] for name in groups) and not (ROOT/r['path']).exists()]
     if only_names:targets=[r for r in targets if Path(r['path']).stem in only_names]
     inputs,outputs,pending,staged={ },[],[],{}
     def read(path):
@@ -108,7 +108,7 @@ def stage(work,removal_path,selection_path,receipt=RECEIPT,only_names=None):
         recovery.outputs=[];recovery.proof={'prefabs':[]};recovery.bundle='';recovery.objects=[]
         union=apk.native_union_identity
         for target in targets:
-            path=target['path'];group=next(g for g in GROUPS if '/'+g+'/' in path)
+            path=target['path'];group=next(g for g in groups if '/'+g+'/' in path)
             relative=path.split('/'+group+'/',1)[1]
             try:
                 assert not (ROOT/(path+'.meta')).exists(),path
@@ -120,6 +120,14 @@ def stage(work,removal_path,selection_path,receipt=RECEIPT,only_names=None):
                 if Path(relative).name=='ResourcePointManager.prefab':
                     relative='Prefabs/Map/Map_13/MiniMap/MiniMap_13.prefab'
                     subtree_name='MiniMapResourcePointManager'
+                if 'ExportedProject/Assets/'+relative not in verified:
+                    # Some existing local directories flattened the official
+                    # path. Resolve only a unique authenticated native export;
+                    # the complete object/field comparison below still applies.
+                    matches=[name for name in verified if name.startswith('ExportedProject/Assets/')
+                             and Path(name).name==Path(relative).name]
+                    assert len(matches)==1,('Native export path is missing or ambiguous',relative,matches)
+                    relative=matches[0].removeprefix('ExportedProject/Assets/')
                 for suffix in ('','.meta'):
                     name='ExportedProject/Assets/'+relative+suffix
                     assert sha(read((cache/'native-export'/name).relative_to(ROOT).as_posix()))==verified[name]
@@ -226,7 +234,7 @@ def stage(work,removal_path,selection_path,receipt=RECEIPT,only_names=None):
     staged[receipt]=encode(dict(manifest=source.version,apk_sha256=source.apk_sha256,native_inputs=union,
         inputs=[dict(path=p,sha256=h) for p,h in sorted(inputs.items())],dependencies=dependencies,
         managed_type_bindings=list(managed_types.values()),outputs=outputs,
-        operation='Reinstall only previously used minimap prefabs with complete current fields and existing reference identities'))
+        operation='Reinstall only selected previously used prefabs with complete current fields and existing reference identities'))
     for path,raw in staged.items():
         dest=work/'staged'/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
     (work/'install-plan.json').write_bytes(encode(dict(inputs=inputs,outputs={p:sha(v) for p,v in staged.items()})))
@@ -239,6 +247,7 @@ if __name__=='__main__':
     parser.add_argument('--work',required=True,type=Path);parser.add_argument('--removal-plan',type=Path);parser.add_argument('--selection',type=Path)
     parser.add_argument('--receipt',default=RECEIPT)
     parser.add_argument('--only-name',action='append')
+    parser.add_argument('--group',action='append',help='Existing asset directory containing the native export-relative paths')
     args=parser.parse_args()
-    if args.action=='stage':stage(args.work.resolve(),args.removal_plan.resolve(),args.selection.resolve(),args.receipt,args.only_name)
+    if args.action=='stage':stage(args.work.resolve(),args.removal_plan.resolve(),args.selection.resolve(),args.receipt,args.only_name,args.group or GROUPS)
     else:install(args.work.resolve())
