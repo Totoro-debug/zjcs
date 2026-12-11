@@ -50,6 +50,8 @@
 
 27 份已有道具平面骨骼模型 JSON 按[当前模型来源](../../assets/reference/official-map/current-map13-prop-models-source-manifest.json)使用当前骨骼、图集与原生缩放和混合参数重新生成，材质关联当前图集的实际对象，保留原动画选择、字段格式、路径和 GUID；同格式直接替换，Unity 数据资产、曲线和渲染器目录分别接入。
 
+对应已有 Unity 数据资产按[当前数据资产来源](../../assets/reference/official-map/current-map13-prop-data-assets-source-manifest.json)接入上述完整模型及材质，保留本地字段格式和 GUID；几何使用当前数值，原生曲线只在动画键及控制点与当前输入的 float32 投影一致时沿用。共享骨骼中未赋值的渲染器缺省值保持原设置，实例配置与加载目录分别处理。
+
 既有环境预制体按[当前环境来源](../../assets/reference/official-map/current-map13-environment-prefabs-source-manifest.json)绑定完整原生层级、组件数据和实际使用的外部对象引用；内容和格式相同的资源保留原文件、GUID 与本地编号，不导入未用预制体。外部素材及引用变化项沿各自来源另行处理。
 
 既有界面渐隐动画按[当前完整片段来源](../../assets/reference/official-map/current-map13-fade-clips-source-manifest.json)同步官方曲线、采样率和播放模式，保留原有序列化布局与资源引用身份。

@@ -1,0 +1,392 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab080abe3f4c50479f5b6d6e4b7a6368, type: 3}
+  m_Name: map_baoXiang_03_SkeletonData
+  m_EditorClassIdentifier:
+  Source:
+    bones:
+    - {name: root, parent: -1, x: 0, y: 0, rotation: 0, scaleX: 1, scaleY: 1, length: 0, inherit: normal, shearX: 0, shearY: 0}
+    - {name: bone, parent: 0, x: -2.732025450313813e-07, y: -56.250144958496094, rotation: 0, scaleX: 1, scaleY: 1, length: 0, inherit: normal, shearX: 0, shearY: 0}
+    - {name: bone2, parent: 1, x: 0, y: 50.0, rotation: 0, scaleX: 1, scaleY: 1, length: 0, inherit: normal, shearX: 0, shearY: 0}
+    - {name: bone3, parent: 2, x: 8.674331184010953e-06, y: 124.33786010742188, rotation: 0, scaleX: 1, scaleY: 1, length: 0, inherit: normal, shearX: 0, shearY: 0}
+    slots:
+    - {name: PT_di, bone: 2, color: ffffffff, attachment: 0, blend: normal}
+    - {name: PT_gai1, bone: 2, color: ffffffff, attachment: 1, blend: normal}
+    - {name: PT_gai3, bone: 1, color: ffffffff, attachment: -1, blend: normal}
+    - {name: PT_gai2, bone: 1, color: ffffffff, attachment: -1, blend: normal}
+    constraints: []
+    attachments:
+    - name: PT_di
+      slot: 0
+      kind: region
+      endSlot: -1
+      vertices:
+      - {first: 0, count: 1}
+      - {first: 1, count: 1}
+      - {first: 2, count: 1}
+      - {first: 3, count: 1}
+      influences:
+      - {bone: 2, x: -70.48775482177734, y: 6.334831237792969, weight: 1}
+      - {bone: 2, x: -70.48775482177734, y: 101.33483123779297, weight: 1}
+      - {bone: 2, x: 71.51224517822266, y: 101.33483123779297, weight: 1}
+      - {bone: 2, x: 71.51224517822266, y: 6.334831237792969, weight: 1}
+      uv:
+      - 0.012500000186264515
+      - 0.7147058844566345
+      - 0.012500000186264515
+      - 0.9941176176071167
+      - 0.8999999761581421
+      - 0.9941176176071167
+      - 0.8999999761581421
+      - 0.7147058844566345
+      triangles: '000000000100000002000000020000000300000000000000'
+    - name: PT_gai1
+      slot: 1
+      kind: region
+      endSlot: -1
+      vertices:
+      - {first: 0, count: 1}
+      - {first: 1, count: 1}
+      - {first: 2, count: 1}
+      - {first: 3, count: 1}
+      influences:
+      - {bone: 2, x: -72.48774719238281, y: 26.33483123779297, weight: 1}
+      - {bone: 2, x: -72.48774719238281, y: 136.3348388671875, weight: 1}
+      - {bone: 2, x: 72.51225280761719, y: 136.3348388671875, weight: 1}
+      - {bone: 2, x: 72.51225280761719, y: 26.33483123779297, weight: 1}
+      uv:
+      - 0.012500000186264515
+      - 0.1147058829665184
+      - 0.012500000186264515
+      - 0.4382352828979492
+      - 0.918749988079071
+      - 0.4382352828979492
+      - 0.918749988079071
+      - 0.1147058829665184
+      triangles: '000000000100000002000000020000000300000000000000'
+    - name: PT_gai3
+      slot: 2
+      kind: mesh
+      endSlot: -1
+      vertices:
+      - {first: 0, count: 1}
+      - {first: 1, count: 1}
+      - {first: 2, count: 1}
+      - {first: 3, count: 1}
+      - {first: 4, count: 1}
+      - {first: 5, count: 1}
+      influences:
+      - {bone: 2, x: 76.51220703125, y: 102.51174926757812, weight: 1.0}
+      - {bone: 2, x: 76.51222229003906, y: 93.3348388671875, weight: 1.0}
+      - {bone: 2, x: -76.48777770996094, y: 93.3348388671875, weight: 1.0}
+      - {bone: 2, x: -76.48779296875, y: 102.94175720214844, weight: 1.0}
+      - {bone: 3, x: -76.48777770996094, y: 1.9969799518585205, weight: 1.0}
+      - {bone: 3, x: 76.51222229003906, y: 1.9969799518585205, weight: 1.0}
+      uv:
+      - 0.96875
+      - 0.0387556217610836
+      - 0.96875
+      - 0.0117647061124444
+      - 0.012500000186264515
+      - 0.0117647061124444
+      - 0.012500000186264515
+      - 0.04002034664154053
+      - 0.012500000186264515
+      - 0.10882353037595749
+      - 0.96875
+      - 0.10882353037595749
+      triangles: '030000000400000005000000030000000500000000000000020000000300000000000000020000000000000001000000'
+    - name: PT_gai2
+      slot: 3
+      kind: mesh
+      endSlot: -1
+      vertices:
+      - {first: 0, count: 1}
+      - {first: 1, count: 1}
+      - {first: 2, count: 1}
+      - {first: 3, count: 1}
+      - {first: 4, count: 1}
+      - {first: 5, count: 2}
+      - {first: 7, count: 1}
+      - {first: 8, count: 1}
+      - {first: 9, count: 1}
+      - {first: 10, count: 1}
+      - {first: 11, count: 1}
+      - {first: 12, count: 2}
+      - {first: 14, count: 2}
+      - {first: 16, count: 2}
+      - {first: 18, count: 2}
+      influences:
+      - {bone: 3, x: 76.51201629638672, y: -19.003019332885742, weight: 1.0}
+      - {bone: 3, x: 38.262001037597656, y: -19.003019332885742, weight: 1.0}
+      - {bone: 3, x: 0.012000000104308128, y: -19.003019332885742, weight: 1.0}
+      - {bone: 3, x: -38.23796081542969, y: -19.003019332885742, weight: 1.0}
+      - {bone: 3, x: -76.48798370361328, y: -19.003019332885742, weight: 1.0}
+      - {bone: 3, x: -76.48796844482422, y: 25.99696922302246, weight: 0.5}
+      - {bone: 2, x: -76.48796844482422, y: 150.3348388671875, weight: 0.5}
+      - {bone: 2, x: -76.48798370361328, y: 195.3348388671875, weight: 1.0}
+      - {bone: 2, x: -38.23794937133789, y: 195.3348388671875, weight: 1.0}
+      - {bone: 2, x: 0.012020000256597996, y: 195.3348388671875, weight: 1.0}
+      - {bone: 2, x: 38.262020111083984, y: 195.3348388671875, weight: 1.0}
+      - {bone: 2, x: 76.51197052001953, y: 195.3348388671875, weight: 1.0}
+      - {bone: 3, x: 76.51203155517578, y: 25.99696922302246, weight: 0.5}
+      - {bone: 2, x: 76.51203155517578, y: 150.3348388671875, weight: 0.5}
+      - {bone: 3, x: 38.26200866699219, y: 25.99696922302246, weight: 0.5}
+      - {bone: 2, x: 38.262020111083984, y: 150.3348388671875, weight: 0.5}
+      - {bone: 3, x: 0.012009999714791775, y: 25.99696922302246, weight: 0.5}
+      - {bone: 2, x: 0.012020000256597996, y: 150.3348388671875, weight: 0.5}
+      - {bone: 3, x: -38.23796081542969, y: 25.99696922302246, weight: 0.5}
+      - {bone: 2, x: -38.23794937133789, y: 150.3348388671875, weight: 0.5}
+      uv:
+      - 0.96875
+      - 0.44411763548851013
+      - 0.729687511920929
+      - 0.44411763548851013
+      - 0.4906249940395355
+      - 0.44411763548851013
+      - 0.2515625059604645
+      - 0.44411763548851013
+      - 0.012500000186264515
+      - 0.44411763548851013
+      - 0.012500000186264515
+      - 0.5764706134796143
+      - 0.012500000186264515
+      - 0.7088235020637512
+      - 0.2515625059604645
+      - 0.7088235020637512
+      - 0.4906249940395355
+      - 0.7088235020637512
+      - 0.729687511920929
+      - 0.7088235020637512
+      - 0.96875
+      - 0.7088235020637512
+      - 0.96875
+      - 0.5764706134796143
+      - 0.729687511920929
+      - 0.5764706134796143
+      - 0.4906249940395355
+      - 0.5764706134796143
+      - 0.2515625059604645
+      - 0.5764706134796143
+      triangles: 0c000000090000000a0000000d00000008000000090000000e00000007000000080000000500000006000000070000000b0000000c0000000a0000000c0000000d000000090000000d0000000e000000080000000e000000050000000700000000000000010000000b000000010000000c0000000b00000001000000020000000c000000020000000d0000000c00000002000000030000000d000000030000000e0000000d00000003000000040000000e00000004000000050000000e000000
+    animations:
+    - name: close_loop
+      duration: 0.3333333432674408
+      tracks:
+      - kind: 0
+        index: 2
+        axis: 0
+        keys:
+        - time: 0.33333334
+          value: 0
+          stepped: 0
+          curve: []
+        Curve:
+          serializedVersion: 2
+          m_Curve:
+          - {serializedVersion: 3, time: 0.33333334, value: 0, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      - kind: 0
+        index: 2
+        axis: 1
+        keys:
+        - time: 0.33333334
+          value: 0
+          stepped: 0
+          curve: []
+        Curve:
+          serializedVersion: 2
+          m_Curve:
+          - {serializedVersion: 3, time: 0.33333334, value: 0, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      attachments: []
+      drawOrders: []
+    - name: open_01
+      duration: 0.30000001192092896
+      tracks:
+      - kind: 1
+        index: 2
+        axis: 0
+        keys:
+        - time: 0
+          value: 1.15
+          stepped: 0
+          curve: []
+        - time: 0.033333335
+          value: 0.9
+          stepped: 0
+          curve: []
+        - time: 0.06666667
+          value: 1
+          stepped: 0
+          curve: []
+        Curve:
+          serializedVersion: 2
+          m_Curve:
+          - {serializedVersion: 3, time: 0, value: 1.15, inSlope: 0, outSlope: -7.4999995, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          - {serializedVersion: 3, time: 0.033333335, value: 0.9, inSlope: -7.4999995, outSlope: 3.0000005, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          - {serializedVersion: 3, time: 0.06666667, value: 1, inSlope: 3.0000005, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      - kind: 1
+        index: 2
+        axis: 1
+        keys:
+        - time: 0
+          value: 0.9
+          stepped: 0
+          curve: []
+        - time: 0.033333335
+          value: 1.1
+          stepped: 0
+          curve: []
+        - time: 0.06666667
+          value: 1
+          stepped: 0
+          curve: []
+        Curve:
+          serializedVersion: 2
+          m_Curve:
+          - {serializedVersion: 3, time: 0, value: 0.9, inSlope: 0, outSlope: 6.000001, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          - {serializedVersion: 3, time: 0.033333335, value: 1.1, inSlope: 6.000001, outSlope: -3.0000005, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          - {serializedVersion: 3, time: 0.06666667, value: 1, inSlope: -3.0000005, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      - kind: 0
+        index: 3
+        axis: 0
+        keys:
+        - time: 0.033333335
+          value: 0
+          stepped: 0
+          curve: []
+        - time: 0.10000001
+          value: 6.90273e-06
+          stepped: 0
+          curve: []
+        - time: 0.20000002
+          value: -1.0514232e-06
+          stepped: 0
+          curve: []
+        - time: 0.3
+          value: 0
+          stepped: 0
+          curve: []
+        Curve:
+          serializedVersion: 2
+          m_Curve:
+          - {serializedVersion: 3, time: 0.033333335, value: 0, inSlope: 0, outSlope: 0.00010354094, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          - {serializedVersion: 3, time: 0.10000001, value: 6.90273e-06, inSlope: 0.00010354094, outSlope: -7.9541525e-05, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          - {serializedVersion: 3, time: 0.20000002, value: -1.0514232e-06, inSlope: -7.9541525e-05, outSlope: 1.0514233e-05, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          - {serializedVersion: 3, time: 0.3, value: 0, inSlope: 1.0514233e-05, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      - kind: 0
+        index: 3
+        axis: 1
+        keys:
+        - time: 0.033333335
+          value: 0
+          stepped: 0
+          curve: []
+        - time: 0.10000001
+          value: 52.638687
+          stepped: 0
+          curve: []
+        - time: 0.20000002
+          value: -8.017929
+          stepped: 0
+          curve: []
+        - time: 0.3
+          value: 0
+          stepped: 0
+          curve: []
+        Curve:
+          serializedVersion: 2
+          m_Curve:
+          - {serializedVersion: 3, time: 0.033333335, value: 0, inSlope: 0, outSlope: 789.5802, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          - {serializedVersion: 3, time: 0.10000001, value: 52.638687, inSlope: 789.5802, outSlope: -606.5661, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          - {serializedVersion: 3, time: 0.20000002, value: -8.017929, inSlope: -606.5661, outSlope: 80.1793, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          - {serializedVersion: 3, time: 0.3, value: 0, inSlope: 80.1793, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      attachments:
+      - {time: 0.03333333507180214, slot: 1, attachment: -1}
+      - {time: 0.03333333507180214, slot: 3, attachment: 3}
+      - {time: 0.03333333507180214, slot: 2, attachment: 2}
+      drawOrders: []
+    - name: open_loop
+      duration: 0.3333333432674408
+      tracks:
+      - kind: 0
+        index: 2
+        axis: 0
+        keys:
+        - time: 0.33333334
+          value: 0
+          stepped: 0
+          curve: []
+        Curve:
+          serializedVersion: 2
+          m_Curve:
+          - {serializedVersion: 3, time: 0.33333334, value: 0, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      - kind: 0
+        index: 2
+        axis: 1
+        keys:
+        - time: 0.33333334
+          value: 0
+          stepped: 0
+          curve: []
+        Curve:
+          serializedVersion: 2
+          m_Curve:
+          - {serializedVersion: 3, time: 0.33333334, value: 0, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      attachments:
+      - {time: 0, slot: 1, attachment: -1}
+      - {time: 0, slot: 3, attachment: 3}
+      - {time: 0, slot: 2, attachment: 2}
+      drawOrders: []
+    name: map_baoXiang_03_SkeletonData
+    cab: CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63
+    path_id: -772696507678361346
+    scale: 0.009999999776482582
+    defaultMix: 0.20000000298023224
+    materialPath: Assets/Official/World/Map/13/NativeEntityMaterials/f2b089ed9111e4f180a4de4a47ea8b11/-900502813310835774.mat
+    showOnRoundProgress: 0
+    transforms: []
+    sortingLayer: 0
+    sortingOrder: 0
+    renderer:
+      initialFlipX: 0
+      initialFlipY: 0
+      pmaVertexColors: 0
+      tintBlack: 0
+      useClipping: 0
+      zSpacing: 0
+      initialSkinName:
+      translator: {autoReset: 0, useCustomMixMode: 0, layerMixModes: !!null '', layerBlendModes: !!null ''}
+  Material: {fileID: 2100000, guid: 9c4f6eab6c4ccbd49c61d56b3d1aab45, type: 2}

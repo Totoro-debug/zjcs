@@ -1,0 +1,271 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab080abe3f4c50479f5b6d6e4b7a6368, type: 3}
+  m_Name: map_zhanLiZhiZhu_C_2_SkeletonData
+  m_EditorClassIdentifier:
+  Source:
+    bones:
+    - {name: root, parent: -1, x: 0, y: 0, rotation: 0, scaleX: 1, scaleY: 1, length: 0, inherit: normal, shearX: 0, shearY: 0}
+    slots:
+    - {name: dimian2_4, bone: 0, color: ffffffff, attachment: 0, blend: normal}
+    - {name: dimian2_3, bone: 0, color: ffffffff, attachment: 1, blend: normal}
+    - {name: dimian2_2, bone: 0, color: ffffffff, attachment: 2, blend: normal}
+    - {name: dimian2_1, bone: 0, color: ffffffff, attachment: 3, blend: normal}
+    - {name: dimian1, bone: 0, color: ffffffff, attachment: 4, blend: normal}
+    constraints: []
+    attachments:
+    - name: dimian2_4
+      slot: 0
+      kind: region
+      endSlot: -1
+      vertices:
+      - {first: 0, count: 1}
+      - {first: 1, count: 1}
+      - {first: 2, count: 1}
+      - {first: 3, count: 1}
+      influences:
+      - {bone: 0, x: -297.760009765625, y: 59.470001220703125, weight: 1}
+      - {bone: 0, x: -297.760009765625, y: 356.4700012207031, weight: 1}
+      - {bone: 0, x: -118.76000213623047, y: 356.4700012207031, weight: 1}
+      - {bone: 0, x: -118.76000213623047, y: 59.470001220703125, weight: 1}
+      uv:
+      - 0.743794322013855
+      - 0.007936508394777775
+      - 0.48049646615982056
+      - 0.007936508394777775
+      - 0.48049646615982056
+      - 0.7182539701461792
+      - 0.743794322013855
+      - 0.7182539701461792
+      triangles: '000000000100000002000000020000000300000000000000'
+    - name: dimian2_3
+      slot: 1
+      kind: region
+      endSlot: -1
+      vertices:
+      - {first: 0, count: 1}
+      - {first: 1, count: 1}
+      - {first: 2, count: 1}
+      - {first: 3, count: 1}
+      influences:
+      - {bone: 0, x: 114.23999786376953, y: 59.470001220703125, weight: 1}
+      - {bone: 0, x: 114.23999786376953, y: 342.4700012207031, weight: 1}
+      - {bone: 0, x: 279.239990234375, y: 342.4700012207031, weight: 1}
+      - {bone: 0, x: 279.239990234375, y: 59.470001220703125, weight: 1}
+      uv:
+      - 0.9964538812637329
+      - 0.007936508394777775
+      - 0.7455673813819885
+      - 0.007936508394777775
+      - 0.7455673813819885
+      - 0.6626983880996704
+      - 0.9964538812637329
+      - 0.6626983880996704
+      triangles: '000000000100000002000000020000000300000000000000'
+    - name: dimian2_2
+      slot: 2
+      kind: region
+      endSlot: -1
+      vertices:
+      - {first: 0, count: 1}
+      - {first: 1, count: 1}
+      - {first: 2, count: 1}
+      - {first: 3, count: 1}
+      influences:
+      - {bone: 0, x: -127.76000213623047, y: 275.4700012207031, weight: 1}
+      - {bone: 0, x: -127.76000213623047, y: 356.4700012207031, weight: 1}
+      - {bone: 0, x: 121.23999786376953, y: 356.4700012207031, weight: 1}
+      - {bone: 0, x: 121.23999786376953, y: 275.4700012207031, weight: 1}
+      uv:
+      - 0.7455673813819885
+      - 0.670634925365448
+      - 0.7455673813819885
+      - 0.9920634627342224
+      - 0.966312050819397
+      - 0.9920634627342224
+      - 0.966312050819397
+      - 0.670634925365448
+      triangles: '000000000100000002000000020000000300000000000000'
+    - name: dimian2_1
+      slot: 3
+      kind: region
+      endSlot: -1
+      vertices:
+      - {first: 0, count: 1}
+      - {first: 1, count: 1}
+      - {first: 2, count: 1}
+      - {first: 3, count: 1}
+      influences:
+      - {bone: 0, x: -243.75999450683594, y: 11.470000267028809, weight: 1}
+      - {bone: 0, x: -243.75999450683594, y: 63.470001220703125, weight: 1}
+      - {bone: 0, x: 260.239990234375, y: 63.470001220703125, weight: 1}
+      - {bone: 0, x: 260.239990234375, y: 11.470000267028809, weight: 1}
+      uv:
+      - 0.0017730495892465115
+      - 0.007936508394777775
+      - 0.0017730495892465115
+      - 0.2142857164144516
+      - 0.4485815465450287
+      - 0.2142857164144516
+      - 0.4485815465450287
+      - 0.007936508394777775
+      triangles: '000000000100000002000000020000000300000000000000'
+    - name: dimian1
+      slot: 4
+      kind: region
+      endSlot: -1
+      vertices:
+      - {first: 0, count: 1}
+      - {first: 1, count: 1}
+      - {first: 2, count: 1}
+      - {first: 3, count: 1}
+      influences:
+      - {bone: 0, x: -267.760009765625, y: -79.52999877929688, weight: 1}
+      - {bone: 0, x: -267.760009765625, y: 70.47000122070312, weight: 1}
+      - {bone: 0, x: 270.239990234375, y: 70.47000122070312, weight: 1}
+      - {bone: 0, x: 270.239990234375, y: -79.52999877929688, weight: 1}
+      uv:
+      - 0.0017730495892465115
+      - 0.2222222238779068
+      - 0.0017730495892465115
+      - 0.817460298538208
+      - 0.478723406791687
+      - 0.817460298538208
+      - 0.478723406791687
+      - 0.2222222238779068
+      triangles: '000000000100000002000000020000000300000000000000'
+    animations:
+    - name: close_loop
+      duration: 0.666700005531311
+      tracks:
+      - kind: 0
+        index: 0
+        axis: 0
+        keys:
+        - time: 0.6667
+          value: 0
+          stepped: 0
+          curve: []
+        Curve:
+          serializedVersion: 2
+          m_Curve:
+          - {serializedVersion: 3, time: 0.6667, value: 0, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      - kind: 0
+        index: 0
+        axis: 1
+        keys:
+        - time: 0.6667
+          value: 0
+          stepped: 0
+          curve: []
+        Curve:
+          serializedVersion: 2
+          m_Curve:
+          - {serializedVersion: 3, time: 0.6667, value: 0, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      attachments: []
+      drawOrders: []
+    - name: open
+      duration: 1.333299994468689
+      tracks:
+      - kind: 0
+        index: 0
+        axis: 0
+        keys:
+        - time: 1.3333
+          value: 0
+          stepped: 0
+          curve: []
+        Curve:
+          serializedVersion: 2
+          m_Curve:
+          - {serializedVersion: 3, time: 1.3333, value: 0, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      - kind: 0
+        index: 0
+        axis: 1
+        keys:
+        - time: 1.3333
+          value: 0
+          stepped: 0
+          curve: []
+        Curve:
+          serializedVersion: 2
+          m_Curve:
+          - {serializedVersion: 3, time: 1.3333, value: 0, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      attachments: []
+      drawOrders: []
+    - name: open_loop
+      duration: 1.333299994468689
+      tracks:
+      - kind: 0
+        index: 0
+        axis: 0
+        keys:
+        - time: 1.3333
+          value: 0
+          stepped: 0
+          curve: []
+        Curve:
+          serializedVersion: 2
+          m_Curve:
+          - {serializedVersion: 3, time: 1.3333, value: 0, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      - kind: 0
+        index: 0
+        axis: 1
+        keys:
+        - time: 1.3333
+          value: 0
+          stepped: 0
+          curve: []
+        Curve:
+          serializedVersion: 2
+          m_Curve:
+          - {serializedVersion: 3, time: 1.3333, value: 0, inSlope: 0, outSlope: 0, tangentMode: 0, weightedMode: 3, inWeight: 0.33333334, outWeight: 0.33333334}
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      attachments: []
+      drawOrders: []
+    name: map_zhanLiZhiZhu_C_2_SkeletonData
+    cab: CAB-e453c881babcaa7ff562cb47cdb7fa79
+    path_id: -7825513303557390174
+    scale: 0.009999999776482582
+    defaultMix: 0.20000000298023224
+    materialPath: Assets/Official/World/Map/13/NativeEntityMaterials/8ec8be2c90cd3a6c49bea19f1f455195/-5248995234468477381.mat
+    showOnRoundProgress: 0
+    transforms: []
+    sortingLayer: 0
+    sortingOrder: 0
+    renderer:
+      initialFlipX: 0
+      initialFlipY: 0
+      pmaVertexColors: 0
+      tintBlack: 0
+      useClipping: 0
+      zSpacing: 0
+      initialSkinName:
+      translator: {autoReset: 0, useCustomMixMode: 0, layerMixModes: !!null '', layerBlendModes: !!null ''}
+  Material: {fileID: 2100000, guid: 94557caebdc628bdbb1565ea0e91c819, type: 2}
