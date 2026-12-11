@@ -106,9 +106,9 @@ namespace Zjcs.Offline.Equipment
         {
             this.session = session ?? throw new ArgumentNullException(nameof(session));
             this.equipment = equipment ?? throw new ArgumentNullException(nameof(equipment));
-            if (sourceRules == null || (string.IsNullOrEmpty(sourceRules.manifest) && string.IsNullOrEmpty(sourceRules.manifest))
+            if (sourceRules == null || string.IsNullOrWhiteSpace(sourceRules.manifest)
                 || sourceRules.gem_merge == null || sourceRules.gem_merge.Length == 0)
-                throw new ArgumentException("Gem forge rules require the current current source or retained current source source.", nameof(sourceRules));
+                throw new ArgumentException("Gem forge rules require a source receipt and merge rules.", nameof(sourceRules));
             rules = sourceRules.gem_merge.OrderBy(value => value.Rank).ToArray();
             storyCount = sourceRules.gem_merge_stories == null ? 0 : sourceRules.gem_merge_stories.Length;
             if (rules.Any(value => value == null || value.Rank <= 1 || value.RequireCount < 0

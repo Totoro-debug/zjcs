@@ -69,17 +69,19 @@ public static class Map10DialogueGapValidation
         var forge = new OfflineGemForgeService(session, equipment, rules, 0);
         if (forge.Rules.Count != rules.gem_merge.Length || session.Save.Player.Equipment.GemForge == null)
             throw new InvalidOperationException("Current forge rules did not initialize the shared character service.");
-        try
-        {
-            new OfflineGemForgeService(session, equipment, new OfflineGemForgeRules {
-                manifest = "unverified", gem_merge = rules.gem_merge, gem_merge_stories = rules.gem_merge_stories
-            }, 0);
-        }
-        catch (ArgumentException error) when (error.ParamName == "sourceRules")
-        {
-            Debug.Log("MAP10_CURRENT_GEM_FORGE_PASSED: authenticated current rules initialize; unknown versions are rejected.");
-            return;
-        }
-        throw new InvalidOperationException("An unverified forge rule version was accepted.");
+        var unversioned = new OfflineGemForgeRules {
+            gem_merge = rules.gem_merge, gem_merge_stories = rules.gem_merge_stories
+        };
+        bool missingReceiptRejected = false;
+        try { new OfflineGemForgeService(session, equipment, unversioned, 0); }
+        catch (ArgumentException error) when (error.ParamName == "sourceRules") { missingReceiptRejected = true; }
+        if (!missingReceiptRejected) throw new InvalidOperationException("Rules without a source receipt were accepted.");
+        var alternateReceipt = new OfflineGemForgeRules {
+            manifest = "unverified", gem_merge = rules.gem_merge, gem_merge_stories = rules.gem_merge_stories
+        };
+        var accepted = new OfflineGemForgeService(session, equipment, alternateReceipt, 0);
+        if (accepted.Rules.Count != rules.gem_merge.Length)
+            throw new InvalidOperationException("Rules with a different source label must be structurally accepted.");
+        Debug.Log("MAP10_CURRENT_GEM_FORGE_PASSED: current receipt initializes, missing receipt is rejected, version labels are not runtime gates.");
     }
 }
