@@ -1,0 +1,664 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "native_inputs": {
+    "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
+    "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+  },
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
+      "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+    },
+    {
+      "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+      "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-apk-p0-3.glsl.txt",
+      "sha256": "4e19add9f5dd32517180ac85652ababf1abffb3bd8902d7cf8a0e5cb058def55",
+      "meta_sha256": "ee04360cd72e6a20aa308ee3d397ecdffb12f431028cd171b634528d75467d85",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "apk",
+      "source": {
+        "bundle": "assets/bin/Data/unity default resources",
+        "bundle_hash": "a70ec45961dd854039c5c69c763c9298",
+        "path_id": "17",
+        "origin": "apk_zip",
+        "manifest": "895_156822",
+        "apk_entry": "assets/bin/Data/unity default resources",
+        "raw_size": 1121184,
+        "raw_sha256": "a9a74ab363888de3ea14ef01e780f851a395d4c6f5d5bcebad74a2a3e4785d16"
+      },
+      "object_sha256": "935cb6f0bf07873be688add52fcad8bf7d8c1303bbbee0a8bbb702ddb55c2007",
+      "subshader": 0,
+      "pass_index": 0,
+      "keywords": [],
+      "program_index": 3,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-windows-p0-3.glsl.txt",
+      "sha256": "2cce2f8dae12531d21fd49c7d83b26ae787ccd49b83dcc0a6e837d988bf9aeb0",
+      "meta_sha256": "1fce24efe857833defda8e72624217b4602983d5b73b45a4c4c0bc77e2121f7f",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "windows",
+      "source": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "17",
+        "unity_version": "2022.3.54f1"
+      },
+      "object_sha256": "a92cbe2c96c08a03e2380cdfa4f13a52c42d84734ece96b791fc84a32c43b7c4",
+      "subshader": 0,
+      "pass_index": 0,
+      "keywords": [],
+      "program_index": 3,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-apk-p0-4.glsl.txt",
+      "sha256": "d64b3a846786e7a338280d5af6fde16a74c9689ca3ca09232f29b8f7aab0781a",
+      "meta_sha256": "51d0ab0c8d69bf4e99f24563a64a6b13ba501036ca9a5ccda3215e6b081a297a",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "apk",
+      "source": {
+        "bundle": "assets/bin/Data/unity default resources",
+        "bundle_hash": "a70ec45961dd854039c5c69c763c9298",
+        "path_id": "17",
+        "origin": "apk_zip",
+        "manifest": "895_156822",
+        "apk_entry": "assets/bin/Data/unity default resources",
+        "raw_size": 1121184,
+        "raw_sha256": "a9a74ab363888de3ea14ef01e780f851a395d4c6f5d5bcebad74a2a3e4785d16"
+      },
+      "object_sha256": "935cb6f0bf07873be688add52fcad8bf7d8c1303bbbee0a8bbb702ddb55c2007",
+      "subshader": 0,
+      "pass_index": 0,
+      "keywords": [
+        "UNITY_SINGLE_PASS_STEREO"
+      ],
+      "program_index": 4,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-windows-p0-4.glsl.txt",
+      "sha256": "5032ebd51a5b3b01568326e6bcdd428569d8801db91298cc13d99eebabe5611c",
+      "meta_sha256": "2ee322697800f5f3de3f758445502f7b6329a7d9d5714aaca0e4a7fe0d7d552e",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "windows",
+      "source": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "17",
+        "unity_version": "2022.3.54f1"
+      },
+      "object_sha256": "a92cbe2c96c08a03e2380cdfa4f13a52c42d84734ece96b791fc84a32c43b7c4",
+      "subshader": 0,
+      "pass_index": 0,
+      "keywords": [
+        "UNITY_SINGLE_PASS_STEREO"
+      ],
+      "program_index": 4,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-apk-p0-5.glsl.txt",
+      "sha256": "5ac509bfd4bf9e60dfa51baad7a9a561a91f3d1111efc92e0cd61a0655a25d05",
+      "meta_sha256": "579c547a10a0adcb70c24d3e35ae0bd6bce1933dc4e9e1b3ee4c9efeb37eb8f0",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "apk",
+      "source": {
+        "bundle": "assets/bin/Data/unity default resources",
+        "bundle_hash": "a70ec45961dd854039c5c69c763c9298",
+        "path_id": "17",
+        "origin": "apk_zip",
+        "manifest": "895_156822",
+        "apk_entry": "assets/bin/Data/unity default resources",
+        "raw_size": 1121184,
+        "raw_sha256": "a9a74ab363888de3ea14ef01e780f851a395d4c6f5d5bcebad74a2a3e4785d16"
+      },
+      "object_sha256": "935cb6f0bf07873be688add52fcad8bf7d8c1303bbbee0a8bbb702ddb55c2007",
+      "subshader": 0,
+      "pass_index": 0,
+      "keywords": [
+        "STEREO_INSTANCING_ON"
+      ],
+      "program_index": 5,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-windows-p0-5.glsl.txt",
+      "sha256": "619d2851f5b99c00c3760a8cc964d55a87671edfa549178978b312724e8d027d",
+      "meta_sha256": "b5505055c9d4744ec8b151d42fc70b5bb98f23f68b00c16c59593a5b46138d0d",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "windows",
+      "source": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "17",
+        "unity_version": "2022.3.54f1"
+      },
+      "object_sha256": "a92cbe2c96c08a03e2380cdfa4f13a52c42d84734ece96b791fc84a32c43b7c4",
+      "subshader": 0,
+      "pass_index": 0,
+      "keywords": [
+        "STEREO_INSTANCING_ON"
+      ],
+      "program_index": 5,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-apk-p0-6.glsl.txt",
+      "sha256": "82d26c28ede598d86766034098425d34f545e8382e6d889da82f785ab12616b4",
+      "meta_sha256": "abcef4ea73f46322e484542c3a8d6e674b9046d730332686108db477fd43db3c",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "apk",
+      "source": {
+        "bundle": "assets/bin/Data/unity default resources",
+        "bundle_hash": "a70ec45961dd854039c5c69c763c9298",
+        "path_id": "17",
+        "origin": "apk_zip",
+        "manifest": "895_156822",
+        "apk_entry": "assets/bin/Data/unity default resources",
+        "raw_size": 1121184,
+        "raw_sha256": "a9a74ab363888de3ea14ef01e780f851a395d4c6f5d5bcebad74a2a3e4785d16"
+      },
+      "object_sha256": "935cb6f0bf07873be688add52fcad8bf7d8c1303bbbee0a8bbb702ddb55c2007",
+      "subshader": 0,
+      "pass_index": 0,
+      "keywords": [
+        "STEREO_MULTIVIEW_ON"
+      ],
+      "program_index": 6,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-windows-p0-6.glsl.txt",
+      "sha256": "f73468a810b6c2e64c2ba33c84c2aa8024fb2908bb6a0be2b713ae61e6196527",
+      "meta_sha256": "48f8c6eeab0dce868bb5c3182dffe2e46467c7c23a48e024325450ddf0297511",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "windows",
+      "source": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "17",
+        "unity_version": "2022.3.54f1"
+      },
+      "object_sha256": "a92cbe2c96c08a03e2380cdfa4f13a52c42d84734ece96b791fc84a32c43b7c4",
+      "subshader": 0,
+      "pass_index": 0,
+      "keywords": [
+        "STEREO_MULTIVIEW_ON"
+      ],
+      "program_index": 6,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-apk-p1-8.glsl.txt",
+      "sha256": "fd8010bce67802188492dbe3383c01254a1a7315442a316bbf53bf29543460f1",
+      "meta_sha256": "3c1109fc3e0382f25555a79d92b6e9f26c78ef3c985f3e243a1d0f3a6735dd50",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "apk",
+      "source": {
+        "bundle": "assets/bin/Data/unity default resources",
+        "bundle_hash": "a70ec45961dd854039c5c69c763c9298",
+        "path_id": "17",
+        "origin": "apk_zip",
+        "manifest": "895_156822",
+        "apk_entry": "assets/bin/Data/unity default resources",
+        "raw_size": 1121184,
+        "raw_sha256": "a9a74ab363888de3ea14ef01e780f851a395d4c6f5d5bcebad74a2a3e4785d16"
+      },
+      "object_sha256": "935cb6f0bf07873be688add52fcad8bf7d8c1303bbbee0a8bbb702ddb55c2007",
+      "subshader": 0,
+      "pass_index": 1,
+      "keywords": [],
+      "program_index": 8,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-windows-p1-8.glsl.txt",
+      "sha256": "f790f6a23401d5cd4ad6f29aca247ca204264fe9cbeedf3f6119c3a5c4bd11ec",
+      "meta_sha256": "6c13f3221d9c6452f1f3ccc110f711fd39bfba6286ec4dfea242bf571956063b",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "windows",
+      "source": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "17",
+        "unity_version": "2022.3.54f1"
+      },
+      "object_sha256": "a92cbe2c96c08a03e2380cdfa4f13a52c42d84734ece96b791fc84a32c43b7c4",
+      "subshader": 0,
+      "pass_index": 1,
+      "keywords": [],
+      "program_index": 8,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-apk-p1-9.glsl.txt",
+      "sha256": "1bdd18a7e9fa98dc56a45970985eb709d899d60ede82fdb71a445df57dc95ab5",
+      "meta_sha256": "51892e67166d0b724a9f53fd7975804c59fabede3762c4955211778db0de610a",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "apk",
+      "source": {
+        "bundle": "assets/bin/Data/unity default resources",
+        "bundle_hash": "a70ec45961dd854039c5c69c763c9298",
+        "path_id": "17",
+        "origin": "apk_zip",
+        "manifest": "895_156822",
+        "apk_entry": "assets/bin/Data/unity default resources",
+        "raw_size": 1121184,
+        "raw_sha256": "a9a74ab363888de3ea14ef01e780f851a395d4c6f5d5bcebad74a2a3e4785d16"
+      },
+      "object_sha256": "935cb6f0bf07873be688add52fcad8bf7d8c1303bbbee0a8bbb702ddb55c2007",
+      "subshader": 0,
+      "pass_index": 1,
+      "keywords": [
+        "FOG_LINEAR"
+      ],
+      "program_index": 9,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-windows-p1-9.glsl.txt",
+      "sha256": "0bf0fa45e223f5997c06ca2287094918d8ebc5e0b1e5ae018cc503e081850298",
+      "meta_sha256": "b4b716f1d0ddb8f5abc08c9572813496346b06025743123f3903329c289d8319",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "windows",
+      "source": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "17",
+        "unity_version": "2022.3.54f1"
+      },
+      "object_sha256": "a92cbe2c96c08a03e2380cdfa4f13a52c42d84734ece96b791fc84a32c43b7c4",
+      "subshader": 0,
+      "pass_index": 1,
+      "keywords": [
+        "FOG_LINEAR"
+      ],
+      "program_index": 9,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-apk-p1-10.glsl.txt",
+      "sha256": "7643e4d0800bb4095cf5363ed23434223d5e629813e28768499f1da17e2e5ec2",
+      "meta_sha256": "20a8b6f6d6edca0d0cf5f92fabe6246c2470f5226502520be7934cdfe7a9f5fa",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "apk",
+      "source": {
+        "bundle": "assets/bin/Data/unity default resources",
+        "bundle_hash": "a70ec45961dd854039c5c69c763c9298",
+        "path_id": "17",
+        "origin": "apk_zip",
+        "manifest": "895_156822",
+        "apk_entry": "assets/bin/Data/unity default resources",
+        "raw_size": 1121184,
+        "raw_sha256": "a9a74ab363888de3ea14ef01e780f851a395d4c6f5d5bcebad74a2a3e4785d16"
+      },
+      "object_sha256": "935cb6f0bf07873be688add52fcad8bf7d8c1303bbbee0a8bbb702ddb55c2007",
+      "subshader": 0,
+      "pass_index": 1,
+      "keywords": [
+        "FOG_EXP"
+      ],
+      "program_index": 10,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-windows-p1-10.glsl.txt",
+      "sha256": "894481150f773a729839c130102a26ff75046c9b168cd6cbc1f36ea1be5495db",
+      "meta_sha256": "034a3631170ded4cd015d38b68e39dbb8a082747759bf9baa1713ebd005f48b8",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "windows",
+      "source": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "17",
+        "unity_version": "2022.3.54f1"
+      },
+      "object_sha256": "a92cbe2c96c08a03e2380cdfa4f13a52c42d84734ece96b791fc84a32c43b7c4",
+      "subshader": 0,
+      "pass_index": 1,
+      "keywords": [
+        "FOG_EXP"
+      ],
+      "program_index": 10,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-apk-p1-11.glsl.txt",
+      "sha256": "6df27a384d7859eb4ca02ee62b9bbda08561a8529f66e541cc134dcf271355ca",
+      "meta_sha256": "37b4baf9b3e916e2529e507e6d592133a83c1e348c68512f4673b68f75ab5130",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "apk",
+      "source": {
+        "bundle": "assets/bin/Data/unity default resources",
+        "bundle_hash": "a70ec45961dd854039c5c69c763c9298",
+        "path_id": "17",
+        "origin": "apk_zip",
+        "manifest": "895_156822",
+        "apk_entry": "assets/bin/Data/unity default resources",
+        "raw_size": 1121184,
+        "raw_sha256": "a9a74ab363888de3ea14ef01e780f851a395d4c6f5d5bcebad74a2a3e4785d16"
+      },
+      "object_sha256": "935cb6f0bf07873be688add52fcad8bf7d8c1303bbbee0a8bbb702ddb55c2007",
+      "subshader": 0,
+      "pass_index": 1,
+      "keywords": [
+        "FOG_EXP2"
+      ],
+      "program_index": 11,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-windows-p1-11.glsl.txt",
+      "sha256": "b31cae689d4be885f611db4ea28b098b6b7eaad8df459fa9d255d9ec34e8cce7",
+      "meta_sha256": "afaa593bb0ec11df92833bb987a39e6468a2d52d409ff6ac48fcafb1ef666d2e",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "windows",
+      "source": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "17",
+        "unity_version": "2022.3.54f1"
+      },
+      "object_sha256": "a92cbe2c96c08a03e2380cdfa4f13a52c42d84734ece96b791fc84a32c43b7c4",
+      "subshader": 0,
+      "pass_index": 1,
+      "keywords": [
+        "FOG_EXP2"
+      ],
+      "program_index": 11,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-apk-p2-8.glsl.txt",
+      "sha256": "fd8010bce67802188492dbe3383c01254a1a7315442a316bbf53bf29543460f1",
+      "meta_sha256": "96ae58a9a334c62f5834641aa0fdc320e3e34f0819b6a3d2912db1c87885ca1a",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "apk",
+      "source": {
+        "bundle": "assets/bin/Data/unity default resources",
+        "bundle_hash": "a70ec45961dd854039c5c69c763c9298",
+        "path_id": "17",
+        "origin": "apk_zip",
+        "manifest": "895_156822",
+        "apk_entry": "assets/bin/Data/unity default resources",
+        "raw_size": 1121184,
+        "raw_sha256": "a9a74ab363888de3ea14ef01e780f851a395d4c6f5d5bcebad74a2a3e4785d16"
+      },
+      "object_sha256": "935cb6f0bf07873be688add52fcad8bf7d8c1303bbbee0a8bbb702ddb55c2007",
+      "subshader": 0,
+      "pass_index": 2,
+      "keywords": [],
+      "program_index": 8,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-windows-p2-8.glsl.txt",
+      "sha256": "f790f6a23401d5cd4ad6f29aca247ca204264fe9cbeedf3f6119c3a5c4bd11ec",
+      "meta_sha256": "2b64e2ab4e062f99d1396914d0ddf55d382281a4df556ea4aaf1903a57e48cf4",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "windows",
+      "source": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "17",
+        "unity_version": "2022.3.54f1"
+      },
+      "object_sha256": "a92cbe2c96c08a03e2380cdfa4f13a52c42d84734ece96b791fc84a32c43b7c4",
+      "subshader": 0,
+      "pass_index": 2,
+      "keywords": [],
+      "program_index": 8,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-apk-p2-9.glsl.txt",
+      "sha256": "1bdd18a7e9fa98dc56a45970985eb709d899d60ede82fdb71a445df57dc95ab5",
+      "meta_sha256": "fc5aa235369d5ca2a805901c03e7d01e349b150122aee076edb72da093630fd5",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "apk",
+      "source": {
+        "bundle": "assets/bin/Data/unity default resources",
+        "bundle_hash": "a70ec45961dd854039c5c69c763c9298",
+        "path_id": "17",
+        "origin": "apk_zip",
+        "manifest": "895_156822",
+        "apk_entry": "assets/bin/Data/unity default resources",
+        "raw_size": 1121184,
+        "raw_sha256": "a9a74ab363888de3ea14ef01e780f851a395d4c6f5d5bcebad74a2a3e4785d16"
+      },
+      "object_sha256": "935cb6f0bf07873be688add52fcad8bf7d8c1303bbbee0a8bbb702ddb55c2007",
+      "subshader": 0,
+      "pass_index": 2,
+      "keywords": [
+        "FOG_LINEAR"
+      ],
+      "program_index": 9,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-windows-p2-9.glsl.txt",
+      "sha256": "0bf0fa45e223f5997c06ca2287094918d8ebc5e0b1e5ae018cc503e081850298",
+      "meta_sha256": "5269d368c791bf4832c2cfbf3a0e5d5fd0256ee0310f765d0b9d75b12447835a",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "windows",
+      "source": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "17",
+        "unity_version": "2022.3.54f1"
+      },
+      "object_sha256": "a92cbe2c96c08a03e2380cdfa4f13a52c42d84734ece96b791fc84a32c43b7c4",
+      "subshader": 0,
+      "pass_index": 2,
+      "keywords": [
+        "FOG_LINEAR"
+      ],
+      "program_index": 9,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-apk-p2-10.glsl.txt",
+      "sha256": "7643e4d0800bb4095cf5363ed23434223d5e629813e28768499f1da17e2e5ec2",
+      "meta_sha256": "526fd8f7771893f7584440a251937407a893a359c1b6187a83cb0156d9d8fb92",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "apk",
+      "source": {
+        "bundle": "assets/bin/Data/unity default resources",
+        "bundle_hash": "a70ec45961dd854039c5c69c763c9298",
+        "path_id": "17",
+        "origin": "apk_zip",
+        "manifest": "895_156822",
+        "apk_entry": "assets/bin/Data/unity default resources",
+        "raw_size": 1121184,
+        "raw_sha256": "a9a74ab363888de3ea14ef01e780f851a395d4c6f5d5bcebad74a2a3e4785d16"
+      },
+      "object_sha256": "935cb6f0bf07873be688add52fcad8bf7d8c1303bbbee0a8bbb702ddb55c2007",
+      "subshader": 0,
+      "pass_index": 2,
+      "keywords": [
+        "FOG_EXP"
+      ],
+      "program_index": 10,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-windows-p2-10.glsl.txt",
+      "sha256": "894481150f773a729839c130102a26ff75046c9b168cd6cbc1f36ea1be5495db",
+      "meta_sha256": "5576b89eb975db50b2f52d8b1a5684588c6d1f17d8b6e88e78e5a1b17ebd52df",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "windows",
+      "source": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "17",
+        "unity_version": "2022.3.54f1"
+      },
+      "object_sha256": "a92cbe2c96c08a03e2380cdfa4f13a52c42d84734ece96b791fc84a32c43b7c4",
+      "subshader": 0,
+      "pass_index": 2,
+      "keywords": [
+        "FOG_EXP"
+      ],
+      "program_index": 10,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-apk-p2-11.glsl.txt",
+      "sha256": "6df27a384d7859eb4ca02ee62b9bbda08561a8529f66e541cc134dcf271355ca",
+      "meta_sha256": "bc61f4f5614f4b123fe3c7a8bfd02c8f323d451a96cd8a7638915108f1479587",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "apk",
+      "source": {
+        "bundle": "assets/bin/Data/unity default resources",
+        "bundle_hash": "a70ec45961dd854039c5c69c763c9298",
+        "path_id": "17",
+        "origin": "apk_zip",
+        "manifest": "895_156822",
+        "apk_entry": "assets/bin/Data/unity default resources",
+        "raw_size": 1121184,
+        "raw_sha256": "a9a74ab363888de3ea14ef01e780f851a395d4c6f5d5bcebad74a2a3e4785d16"
+      },
+      "object_sha256": "935cb6f0bf07873be688add52fcad8bf7d8c1303bbbee0a8bbb702ddb55c2007",
+      "subshader": 0,
+      "pass_index": 2,
+      "keywords": [
+        "FOG_EXP2"
+      ],
+      "program_index": 11,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityFallbackShaders/InternalError-windows-p2-11.glsl.txt",
+      "sha256": "b31cae689d4be885f611db4ea28b098b6b7eaad8df459fa9d255d9ec34e8cce7",
+      "meta_sha256": "fa0afaaa0a939bfc6489a8660dbb061ff9aa721bc06817bfd4393d3b1160af46",
+      "shader": "Hidden/InternalErrorShader",
+      "role": "windows",
+      "source": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "17",
+        "unity_version": "2022.3.54f1"
+      },
+      "object_sha256": "a92cbe2c96c08a03e2380cdfa4f13a52c42d84734ece96b791fc84a32c43b7c4",
+      "subshader": 0,
+      "pass_index": 2,
+      "keywords": [
+        "FOG_EXP2"
+      ],
+      "program_index": 11,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityMaterialShaders/10101-3-windows.glsl.txt",
+      "sha256": "7b91654471cf7412e2af81491204505233d4aa6a312dfc5e4ca79798f14bc8e5",
+      "meta_sha256": "36f6a95d47364756fb93a502467c8f953ccd86cb9680504b385d8846c3ca22e1",
+      "shader": "GUI/Text Shader",
+      "role": "windows",
+      "source": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "10101",
+        "unity_version": "2022.3.54f1"
+      },
+      "object_sha256": "83930ac85b9cd33c7a110fa520af924a5458b9575e7ebbf2ebc993b7cd7c889f",
+      "subshader": 0,
+      "pass_index": 0,
+      "keywords": [],
+      "program_index": 3,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityMaterialShaders/10101-4-windows.glsl.txt",
+      "sha256": "1c07937b1c1f3940f8ef6a9aed6e0adf7bee6efe014ef7495d1ac1a33b0b3264",
+      "meta_sha256": "1b4835118f5b16f9d1536a0cfb7f2cd4c01c12231aa47fae9d7854dc2bf4e20b",
+      "shader": "GUI/Text Shader",
+      "role": "windows",
+      "source": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "10101",
+        "unity_version": "2022.3.54f1"
+      },
+      "object_sha256": "83930ac85b9cd33c7a110fa520af924a5458b9575e7ebbf2ebc993b7cd7c889f",
+      "subshader": 0,
+      "pass_index": 0,
+      "keywords": [
+        "UNITY_SINGLE_PASS_STEREO"
+      ],
+      "program_index": 4,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityMaterialShaders/10101-5-windows.glsl.txt",
+      "sha256": "82f4228e4100ff97614913076fd6afcd810433d98e87a08554611c9e3501c177",
+      "meta_sha256": "c994ecbca5163bd9519740b60b5db6e7e3099fb80dd719e6a6d29b036483935d",
+      "shader": "GUI/Text Shader",
+      "role": "windows",
+      "source": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "10101",
+        "unity_version": "2022.3.54f1"
+      },
+      "object_sha256": "83930ac85b9cd33c7a110fa520af924a5458b9575e7ebbf2ebc993b7cd7c889f",
+      "subshader": 0,
+      "pass_index": 0,
+      "keywords": [
+        "STEREO_INSTANCING_ON"
+      ],
+      "program_index": 5,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityMaterialShaders/10101-6-windows.glsl.txt",
+      "sha256": "2d3f3adc1f423fc427a0eedd0078eb53cfc82f5f466ca2a28ae0d236270c8eca",
+      "meta_sha256": "20371dde0a11c5a74aa79f1b1fc3fc1ec1eefe89b807ca43eb78186c6060f307",
+      "shader": "GUI/Text Shader",
+      "role": "windows",
+      "source": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "10101",
+        "unity_version": "2022.3.54f1"
+      },
+      "object_sha256": "83930ac85b9cd33c7a110fa520af924a5458b9575e7ebbf2ebc993b7cd7c889f",
+      "subshader": 0,
+      "pass_index": 0,
+      "keywords": [
+        "STEREO_MULTIVIEW_ON"
+      ],
+      "program_index": 6,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityMaterialShaders/10755-9-windows.glsl.txt",
+      "sha256": "d58631faadaef27b392a09206b3b857c67e1ff06dcfbb6d8d88fb580a28f4a67",
+      "meta_sha256": "7a5615e34e44ff8ce7d1f5251dc0ee1b56a988a93deaa1179044577478b6e57f",
+      "shader": "Hidden/FrameDebuggerRenderTargetDisplay",
+      "role": "windows",
+      "source": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "10755",
+        "unity_version": "2022.3.54f1"
+      },
+      "object_sha256": "0beb62ec46642e971848e79613fa9d312d9611b49147a10bb179a050316fe41f",
+      "subshader": 0,
+      "pass_index": 0,
+      "keywords": [
+        "_TEX2DARRAY"
+      ],
+      "program_index": 9,
+      "format": "Same GLSL version and combined vertex/fragment text sections; direct replacement"
+    }
+  ],
+  "operation": "Reinstall only the twenty-nine existing obsolete builtin shader source texts from the latest configured APK and the current installed Unity Windows engine counterpart. Match shader name, subshader, pass and keywords; preserve paths, GUIDs and text format. Runtime shader bindings and state projections are separate resources"
+}
