@@ -16,6 +16,8 @@
 
 既有男女角色骨骼包按[当前骨骼来源](../../assets/reference/profession-ui/current-player-skeleton-packets-source-manifest.json)替换完整骨骼、图集区域及原有动作范围，保留本地资源路径和 GUID。官方当前分段动画中已不存在的 `home/eat_03` 不保留旧载荷，其余新版未使用动作不主动接入。杯子骨骼增加的缩放与剪切物理参数由共用独立解算器处理；格式变化的 Unity 导入、全部既有动画采样、皮肤初始化、物理及身体网格渲染见[格式接入凭据](../../assets/reference/profession-ui/current-player-skeleton-format-source-manifest.json)。完整角色装配、界面和存档流程分别维护。
 
+男女骨骼的原有元数据、骨骼载体、分段动画配置和资源目录按[当前角色资源来源](../../assets/reference/profession-ui/current-character-resources-source-manifest.json)重新生成完整官方字段，骨骼载体关联已迁移的当前数据包；保留分段字符串池、动画内容 GUID、未分段声明顺序、本地字段格式和资源身份，只替换原有资源范围。
+
 角色纹理原加载目录按[当前页面来源](../../assets/reference/profession-ui/current-character-texture-catalog-source-manifest.json)保留已有页面，高清主纹理、染色纹理和占位图分别取当前原生加载器的实际引用。新版男女 `map` 页面及其占位图各自独立，原共用绑定拆为对应的四份完整当前纹理；只转换这些原已使用页面，保留其他共用素材、目录字段格式及原目录 GUID，同格式直接替换。
 
 既有界面音效按[当前音频来源](../../assets/reference/current-standalone-ui-audio-source-manifest.json)保留 GUID 与导入格式，媒体位置及增益取自当前原生播放图；共用处理约定见[官方来源](../../assets/reference/SOURCES.md)。
