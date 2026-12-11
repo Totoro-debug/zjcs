@@ -1114,8 +1114,7 @@ namespace Zjcs.Presentation.Home
                 renderer.SetTextByName("TextArticleTitle", string.Empty);
                 renderer.SetTextByName("TextArticle", mail.Body);
                 Button confirm = FirstButton(renderer, "ComfirmBtn");
-                if (confirm == null) return;
-                confirm.onClick.AddListener(() =>
+                if (confirm != null) confirm.onClick.AddListener(() =>
                 {
                     if (mail.Attachments.Count > 0)
                         host.Session.CollectMailAttachments(mail.Id,
@@ -1124,6 +1123,21 @@ namespace Zjcs.Presentation.Home
                     CloseDialog();
                     ShowMail();
                 });
+                Button delete = FirstButton(renderer, "DeleteBtn");
+                if (delete != null)
+                {
+                    // The original content controller only offers deletion after
+                    // all mail attachments have been collected.
+                    bool canDelete = mail.Attachments.Count == 0 || mail.Status >= 2;
+                    delete.gameObject.SetActive(canDelete);
+                    delete.onClick.AddListener(() =>
+                    {
+                        bool deleted = host.Session.DeleteMail(mail.Id);
+                        Notify(deleted ? "已删除邮件" : "邮件无法删除");
+                        CloseDialog();
+                        ShowMail();
+                    });
+                }
             });
             return;
 
