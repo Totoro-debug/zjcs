@@ -14,6 +14,8 @@
 
 元素反馈既有 PNG 按[当前图片来源](../../assets/reference/battle-hud/current-element-feedback-remaining-pngs-source-manifest.json)维护；完整像素与当前原生对象一致时沿用文件和 GUID，同步采样配置来源。字体状态、精灵几何及反馈控制逻辑分别维护来源。
 
+战斗功能入口的既有折叠、展开和折叠初始姿态动画及其 Fold 控制器按[当前动画来源配置](../../assets/reference/battle-hud/current-function-entry-animations-source-manifest.json)维护。完整原生对象与历史转换输入一致时沿用原载荷、状态转换、事件、GUID 和对象编号；入口层级、窗口引用及聊天适配分别维护来源。
+
 恶魔结算中既有奖励条目、使用结果图标和物品来源条目按[当前完整原生内容](../../assets/reference/current-reindexed-recovered-prefabs-source-manifest.json)维护；字段、数值与实际引用相同且仅编号重排时保留原载荷和资源身份，所属窗口及外部依赖分别迁移。
 
 退出确认文案和原生确认窗口按[当前退出资源来源](../../assets/reference/battle-rules/leave-source-manifest.json)维护，复用共享确认窗口，不复制其预制体；沿用既有目录、加载身份和单机提示覆盖。
