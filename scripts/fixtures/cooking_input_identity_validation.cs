@@ -9,6 +9,7 @@ using Zjcs.Offline.Progression;
 
 public static class CookingInputIdentityValidation
 {
+    [Serializable] sealed class Identity { public string manifest; public string Manifest; }
     static int checks;
     static void Require(bool value, string message)
     { checks++; if (!value) throw new InvalidOperationException(message); }
@@ -24,27 +25,38 @@ public static class CookingInputIdentityValidation
     {
         try {
             var catalog = OfficialCookingCatalog.LoadDefault();
-            Require(catalog.Data.manifest == "911_156995" && catalog.Recipes.Count > 0, "Current complete cooking catalog loads.");
-            foreach (string manifest in new[] { null, "", "884_156692", "unrecognized" }) {
+            string catalogManifest = catalog.Data.manifest;
+            Require(!string.IsNullOrWhiteSpace(catalogManifest) && catalog.Recipes.Count > 0, "Complete cooking catalog loads.");
+            foreach (string manifest in new[] { null, "" }) {
                 catalog.Data.manifest = manifest;
-                Require(!OfficialCookingCatalog.IsValid(catalog.Data), "Reject cooking catalog version: " + manifest);
+                Require(!OfficialCookingCatalog.IsValid(catalog.Data), "Reject missing cooking catalog identity: " + manifest);
             }
-            catalog.Data.manifest = "911_156995";
-            Require(OfficialCookingCatalog.IsValid(catalog.Data), "Restore current catalog identity.");
+            catalog.Data.manifest = "unrecognized";
+            Require(OfficialCookingCatalog.IsValid(catalog.Data), "Accept structurally valid cooking catalog identity.");
+            catalog.Data.manifest = catalogManifest;
+            Require(OfficialCookingCatalog.IsValid(catalog.Data), "Restore cooking catalog identity.");
             string effects = Resources.Load<TextAsset>("Cooking/cooking-effects-current").text;
             string numeric = Resources.Load<TextAsset>("Cooking/cooking-skill-properties-current").text;
             string hashes = Resources.Load<TextAsset>("Cooking/cooking-effects-current-hashes").text;
+            string sourceManifest = JsonUtility.FromJson<Identity>(effects).Manifest;
             Require(OfflineCookingEffectCatalog.Load(effects, numeric, hashes) != null, "Current effect and numeric inputs load together.");
-            foreach (string manifest in new[] { "", "884_156692", "unrecognized" }) {
-                Reject(() => OfflineCookingEffectCatalog.Load(effects, numeric, hashes.Replace("911_156995", manifest)), "Reject receipt version.");
-                string changed = effects.Replace("911_156995", manifest);
+            foreach (string manifest in new[] { "", "unrecognized" }) {
+                Reject(() => OfflineCookingEffectCatalog.Load(effects, numeric, hashes.Replace(sourceManifest, manifest)), "Reject mismatched effect identity.");
+                string changed = effects.Replace(sourceManifest, manifest);
                 string changedHashes = hashes.Replace(Hash(effects), Hash(changed));
-                Reject(() => OfflineCookingEffectCatalog.Load(changed, numeric, changedHashes), "Reject effect version even with a matching digest.");
+                Reject(() => OfflineCookingEffectCatalog.Load(changed, numeric, changedHashes), "Reject mismatched numeric identity.");
+                string changedNumeric = numeric.Replace(sourceManifest, manifest);
+                string alignedHashes = changedHashes.Replace(sourceManifest, manifest)
+                    .Replace(Hash(numeric), Hash(changedNumeric));
+                if (string.IsNullOrEmpty(manifest))
+                    Reject(() => OfflineCookingEffectCatalog.Load(changed, changedNumeric, alignedHashes), "Reject missing aligned identity.");
+                else
+                    Require(OfflineCookingEffectCatalog.Load(changed, changedNumeric, alignedHashes) != null, "Accept aligned non-version identity.");
             }
             Reject(() => OfflineCookingEffectCatalog.Load(effects + " ", numeric, hashes), "Reject altered effects.");
             Reject(() => OfflineCookingEffectCatalog.Load(effects, numeric + " ", hashes), "Reject altered numeric input.");
-            string otherNumeric = numeric.Replace("911_156995", "884_156692");
-            Reject(() => OfflineCookingEffectCatalog.Load(effects, otherNumeric, hashes.Replace(Hash(numeric), Hash(otherNumeric))), "Reject numeric version even with a matching digest.");
+            string otherNumeric = numeric.Replace(sourceManifest, "other");
+            Reject(() => OfflineCookingEffectCatalog.Load(effects, otherNumeric, hashes.Replace(Hash(numeric), Hash(otherNumeric))), "Reject mismatched numeric identity.");
             Debug.Log("COOKING_INPUT_IDENTITY_PASSED: " + checks);
             EditorApplication.Exit(0);
         } catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }

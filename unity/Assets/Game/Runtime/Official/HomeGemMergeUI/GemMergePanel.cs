@@ -1,4 +1,4 @@
-// Fixed official source 911_156995; original gem merge controls.
+// Original official controller adapter; resource identity is resolved from installed assets.
 using System;
 using System.Collections.Generic;
 using System.Linq;

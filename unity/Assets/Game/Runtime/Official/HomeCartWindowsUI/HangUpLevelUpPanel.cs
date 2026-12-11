@@ -1,4 +1,4 @@
-// Selected 903_156948 client controllers; explicit player/configuration/presentation ports.
+// Original official controller adapter; resource identity is resolved from installed assets.
 using System;
 using System.Collections;
 using System.Collections.Generic;

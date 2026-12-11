@@ -132,7 +132,8 @@ public static class CookingEffectRulesValidation
         var parser = R.Parsers.Instance;
         var numericText = Resources.Load<TextAsset>("Cooking/cooking-skill-properties-current").text;
         string Digest(string text) { using var sha = System.Security.Cryptography.SHA256.Create(); return BitConverter.ToString(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(text))).Replace("-", "").ToLowerInvariant(); }
-        var numeric = FightOfficialCombatCatalog.LoadSkillPropertyInput(numericText, Digest(numericText), OfflineCookingEffectCatalog.Manifest);
+        var numericManifest = Convert.ToString(Map(OfficialEquipmentJson.Parse(numericText))["manifest"], CultureInfo.InvariantCulture);
+        var numeric = FightOfficialCombatCatalog.LoadSkillPropertyInput(numericText, Digest(numericText), numericManifest);
         foreach (int id in parser.EntityPropParser.Rows.Keys) {
             Equal(R.BattleFormula.Instance.CalcSkillProps(parser.EntityPropParser.Get(id), 1, 1, R.SubRank.Norank), effects.SkillProperties(id),
                 "Every actual cooking buff uses the original fixed-rank skill calculation and property order: " + id);

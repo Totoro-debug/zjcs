@@ -12,7 +12,6 @@ namespace Zjcs.Offline.Progression
 {
     public sealed class OfflineCookingEffectCatalog
     {
-        public const string Manifest = "911_156995";
         [Serializable] private sealed class Hashes { public string Manifest, EffectsSha256, SkillPropertiesSha256; }
         [Serializable] private sealed class Scope { public int Id; public string ConditionJson; }
         [Serializable] private sealed class Property { public int Id; public long Value; }
@@ -55,15 +54,17 @@ namespace Zjcs.Offline.Progression
         public static OfflineCookingEffectCatalog Load(string effectsJson, string skillJson, string hashesJson)
         {
             var hashes = JsonUtility.FromJson<Hashes>(hashesJson);
-            if (hashes == null || hashes.Manifest != Manifest) throw new InvalidOperationException("Use the pinned cooking effect inputs.");
+            if (hashes == null || string.IsNullOrWhiteSpace(hashes.Manifest))
+                throw new InvalidOperationException("Cooking effect input identity is missing.");
             Verify(effectsJson, hashes.EffectsSha256);
             Verify(skillJson, hashes.SkillPropertiesSha256);
             var data = JsonUtility.FromJson<Data>(effectsJson);
-            if (data == null || data.Manifest != Manifest || data.Statuses == null || data.Scopes == null || data.Recipes == null
+            if (data == null || string.IsNullOrWhiteSpace(data.Manifest) || data.Manifest != hashes.Manifest
+                || data.Statuses == null || data.Scopes == null || data.Recipes == null
                 || data.Tiers == null || data.Properties == null || data.PropNames == null || data.Texts == null)
                 throw new InvalidOperationException("Current cooking effect inputs are incomplete.");
             return new OfflineCookingEffectCatalog(data,
-                FightOfficialCombatCatalog.LoadSkillPropertyInput(skillJson, hashes.SkillPropertiesSha256, Manifest));
+                FightOfficialCombatCatalog.LoadSkillPropertyInput(skillJson, hashes.SkillPropertiesSha256, data.Manifest));
         }
         private OfflineCookingEffectCatalog(Data data, FightOfficialCombatCatalog numbers)
         {

@@ -68,7 +68,6 @@ namespace Zjcs.Offline.Cooking
 
     public sealed class OfficialCookingCatalog
     {
-        public const string ExpectedManifest = "911_156995";
         public const string DefaultRelativePath = "Cooking/cooking.json";
 
         private readonly Dictionary<int, OfficialCookingRecipe> recipes;
@@ -99,7 +98,7 @@ namespace Zjcs.Offline.Cooking
 
         public static bool IsValid(OfficialCookingCatalogData data)
         {
-            if (data == null || data.manifest != ExpectedManifest || data.maxCookingCountAtATime <= 0
+            if (data == null || string.IsNullOrWhiteSpace(data.manifest) || data.maxCookingCountAtATime <= 0
                 || data.cookingRecoveryCountThreshold < 0 || data.minBatchUseCount != 1
                 || data.maxBatchUseCount != 100 || data.recipes == null || data.items == null
                 || data.recipes.Count == 0 || data.items.Count == 0)

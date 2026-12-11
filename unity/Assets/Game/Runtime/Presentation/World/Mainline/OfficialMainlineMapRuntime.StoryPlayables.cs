@@ -33,8 +33,7 @@ namespace Zjcs.Presentation.World
 
         private void ValidateMainlineStoryPlayables()
         {
-            mainlineStoryPlayableAssets = MainlineStoryPlayableAssets.Load(mapClassId,
-                MapProfile.StoryDataManifest, catalogName =>
+            mainlineStoryPlayableAssets = MainlineStoryPlayableAssets.Load(mapClassId, catalogName =>
                 {
                     var catalog = Resources.Load<Zjcs.Offline.World.NativeMap13.NativeMap13AssetCatalog>(
                         "Map" + mapClassId + "/Native/" + catalogName);

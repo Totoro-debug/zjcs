@@ -1,4 +1,3 @@
-// Current UI/ColorShift Windows conversion: 911_156995.
 Shader "Zjcs/Official/UI/ColorShift" {
 Properties {
 

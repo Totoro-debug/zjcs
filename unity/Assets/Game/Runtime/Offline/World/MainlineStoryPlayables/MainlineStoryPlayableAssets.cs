@@ -44,16 +44,16 @@ namespace Zjcs.Offline.World.MainlineStoryPlayables
 
         private MainlineStoryPlayableAssets(int mapClassId) { this.mapClassId = mapClassId; }
 
-        public static MainlineStoryPlayableAssets Load(int mapClassId, string expectedManifest,
+        public static MainlineStoryPlayableAssets Load(int mapClassId,
             Func<string, IEnumerable<MainlineStoryPlayableCatalogEntry>> loadCatalog)
         {
-            if (mapClassId <= 0 || string.IsNullOrWhiteSpace(expectedManifest) || loadCatalog == null)
-                throw new ArgumentException("A mainline map id, pinned story manifest, and catalog adapter are required.");
+            if (mapClassId <= 0 || loadCatalog == null)
+                throw new ArgumentException("A mainline map id and catalog adapter are required.");
             TextAsset configAsset = Resources.Load<TextAsset>("Map" + mapClassId + "/Native/story-playables");
             if (configAsset == null)
                 throw new InvalidDataException("Original Map" + mapClassId + " story-playable configuration is missing.");
             CatalogConfig config = JsonUtility.FromJson<CatalogConfig>(configAsset.text);
-            if (config == null || config.manifest != expectedManifest || config.mapClassId != mapClassId
+            if (config == null || string.IsNullOrEmpty(config.manifest) || config.mapClassId != mapClassId
                 || config.expectedCount <= 0 || config.catalogs == null || config.catalogs.Length == 0
                 || config.catalogs.Any(string.IsNullOrWhiteSpace)
                 || config.catalogs.Distinct(StringComparer.Ordinal).Count() != config.catalogs.Length)
