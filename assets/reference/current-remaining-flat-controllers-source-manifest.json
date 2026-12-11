@@ -1,0 +1,148 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator_sha256": "9cdd3157f05c8fd803919e984e809a6043d96538081020c639e6101f4af9b2a4",
+  "inputs": {
+    ".tools/source-packages/current/native-conversion/native-export-source-manifest.json": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "assets/reference/profession-ui/skill-resources-source-manifest.json": "f89f4857e1f58b28d48206f4b5a55f824de47f6100288e3dedcc7556ec49f18c",
+    "assets/reference/current-existing-tab-motion-clips-source-manifest.json": "0cd913c09793a24ea57c2232a0fbea3dfb020a91939265c30a5282c7706ef61b",
+    "unity/Assets/Official/ProfessionUI/Native/Animation/UI/StarTwinkleController.controller": "33035c872ec52c9d043970ca8f093a24e0a478524bffa2b0507a0ba5e5212861",
+    "unity/Assets/Official/ProfessionUI/Native/Animation/UI/StarTwinkleController.controller.meta": "a511a102987a38818fa4e1d0c39944dd164581e58a2e80cefacb88fb06b73130",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/StarTwinkleController.controller": "9fd4e0388f09c435e21b02039292f8058115b1141453e3bfe7ed89e3c2606583",
+    "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Star_Twinkle_Off.anim": "19abeca38af435fa20b347663006fb4998bcecc41eef68d42318d1c481323b53",
+    "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Star_Twinkle_Off.anim.meta": "1a1d4462777a222d8ba30022756a9f6acfe3aaad618aec0225d64b2eb86f476a",
+    "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Star_Twinkle_On.anim": "207672ace5ed9371be2f9c9f1e920afdc7e90d289d217f7a66bcedb7f1ab4e22",
+    "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Star_Twinkle_On.anim.meta": "58a27d5f55ecf96098bf7a481886cbb3bd92532b1f6fd46d91dc618be8ea3f24",
+    "assets/reference/official-map/map14-native-environment-scene-source-manifest.json": "520c75f342fa9e4382573ad503d3a8c541275b3c682517b472b8146fa4a37d04",
+    "assets/reference/current-identical-native-payloads-source-manifest.json": "4ed32574eb69e7d174de7187482abcd6803aec0face8c8851377b35808bd1819",
+    "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/Animation/Eff_Scene_Butterfly01.controller": "7f24110b426f3849657f29a7c89524c8340276d7ae150c14f6b544ad401e4913",
+    "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/Animation/Eff_Scene_Butterfly01.controller.meta": "6eaae6b3dae79aae9d0d0b1254b8fc30a6f22ca2506377a9e3f607936b51dcea",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Effect/Animation/Eff_Scene_Butterfly01.controller": "114aa76d6487c5deff1ae325641d834491edd9382ed11341f92c3e580b3e2637",
+    "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/Animation/Eff_Scene_Butterfly01.anim": "3b7c2e7bdde264dc557b8ef3496abfbb82351f9428ab8c19aa0770dbce0cad13",
+    "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/Animation/Eff_Scene_Butterfly01.anim.meta": "7868483e8dac39bfeb301a8827f989a8271abdb0cb934d2a2e785de3249db275",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Effect/Animation/Eff_Scene_Butterfly01.anim": "96a0fc1abef9497f333b4f030c6bb9d6a502b61c6e640c1823274b35676e4235"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/ProfessionUI/Native/Animation/UI/StarTwinkleController.controller",
+      "sha256": "33035c872ec52c9d043970ca8f093a24e0a478524bffa2b0507a0ba5e5212861",
+      "meta_sha256": "a511a102987a38818fa4e1d0c39944dd164581e58a2e80cefacb88fb06b73130",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui.bundle",
+        "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+        "path_id": "6965233948005446671",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+        "raw_size": 7330,
+        "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+      },
+      "object_sha256": "d3ce93ede2a15dd5d4cb16a6dbe09cd98d870ca68cee04c25352d46a4ce9f5fc",
+      "native_subassets": {
+        "9100000": "controller",
+        "1107709254077376921": "state-machine",
+        "1101724804207875695": "transition:Star_Twinkle_Off -> Star_Twinkle_On",
+        "1102730242686860875": "state:Star_Twinkle_Off",
+        "1101703437598541787": "transition:Star_Twinkle_On -> Star_Twinkle_Off",
+        "1102618682377417806": "state:Star_Twinkle_On"
+      },
+      "current_export_sha256": "9fd4e0388f09c435e21b02039292f8058115b1141453e3bfe7ed89e3c2606583",
+      "animation_aliases": {
+        "f91d8549188c5b04186a5dffa2c5e500": "586be2f7ce7f988036dad9f9258a813a",
+        "932d3455c511dd9469ace7294b73b460": "e6f7e7c3da8b7198212cedcd04d95bdd"
+      },
+      "dependencies": [
+        {
+          "path": "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Star_Twinkle_Off.anim",
+          "sha256": "19abeca38af435fa20b347663006fb4998bcecc41eef68d42318d1c481323b53",
+          "meta_sha256": "1a1d4462777a222d8ba30022756a9f6acfe3aaad618aec0225d64b2eb86f476a",
+          "receipt": "assets/reference/current-existing-tab-motion-clips-source-manifest.json",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "-7270656305377157993",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "object_sha256": "328fd1539e0f68fe85d4432ea4280b1a8cb94dc60c040849981fffda6c15a103"
+        },
+        {
+          "path": "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Star_Twinkle_On.anim",
+          "sha256": "207672ace5ed9371be2f9c9f1e920afdc7e90d289d217f7a66bcedb7f1ab4e22",
+          "meta_sha256": "58a27d5f55ecf96098bf7a481886cbb3bd92532b1f6fd46d91dc618be8ea3f24",
+          "receipt": "assets/reference/current-existing-tab-motion-clips-source-manifest.json",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "2897545160772846216",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "object_sha256": "4111c11c246b757f833ed056b7912f650f6a1db1e672211d4178c2fe436b1593"
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/Animation/Eff_Scene_Butterfly01.controller",
+      "sha256": "7f24110b426f3849657f29a7c89524c8340276d7ae150c14f6b544ad401e4913",
+      "meta_sha256": "6eaae6b3dae79aae9d0d0b1254b8fc30a6f22ca2506377a9e3f607936b51dcea",
+      "source": {
+        "bundle": "defaultpackage_share_59d476a8ec81fca5d04ff10b20762f4c.bundle",
+        "bundle_hash": "518aa50cb7a66bb431cb6548566bac89",
+        "path_id": "-8830149017411527834",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/518aa50cb7a66bb431cb6548566bac89.bundle",
+        "raw_size": 21324,
+        "raw_sha256": "bf19436ceb888d0bf93d3cd615463591f0eb3f767d5540c75409c0fe9f643f6e"
+      },
+      "object_sha256": "86ae5e79ad75ba0326399fd271ddc1a928780839de8b9e460b88a811c12870ff",
+      "native_subassets": {
+        "9100000": "controller",
+        "1107709254077376921": "state-machine",
+        "1102730242686860875": "state:Eff_Scene_Butterfly01"
+      },
+      "current_export_sha256": "114aa76d6487c5deff1ae325641d834491edd9382ed11341f92c3e580b3e2637",
+      "animation_aliases": {
+        "448fa2b100a7014488f044ac9b4568af": "6f3ebec43eaea4eedfed4b81c7494177"
+      },
+      "dependencies": [
+        {
+          "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/Animation/Eff_Scene_Butterfly01.anim",
+          "sha256": "3b7c2e7bdde264dc557b8ef3496abfbb82351f9428ab8c19aa0770dbce0cad13",
+          "meta_sha256": "7868483e8dac39bfeb301a8827f989a8271abdb0cb934d2a2e785de3249db275",
+          "receipt": "assets/reference/current-identical-native-payloads-source-manifest.json",
+          "source": {
+            "bundle": "defaultpackage_share_59d476a8ec81fca5d04ff10b20762f4c.bundle",
+            "bundle_hash": "518aa50cb7a66bb431cb6548566bac89",
+            "path_id": "-2067324934298772676",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/518aa50cb7a66bb431cb6548566bac89.bundle",
+            "raw_size": 21324,
+            "raw_sha256": "bf19436ceb888d0bf93d3cd615463591f0eb3f767d5540c75409c0fe9f643f6e"
+          },
+          "object_sha256": "03f976004c469b3c41a090576e21bb123b2bdfb2a1fc72974b54a60b2f52d1ae"
+        }
+      ]
+    }
+  ],
+  "operation": "Bind only the two existing star and environment butterfly AnimatorControllers. Complete current native states, ordered transitions, parameters, entry/default/exit branches and motions match each installed graph. Complete authenticated current exported YAML equals all installed serialized fields after exact actual AnimationClip GUID aliases. Referenced current installed clips have native object identity or complete export equality. Preserve same-format files, GUIDs, local IDs and importers without unused conversion or runtime validation. Prefab hierarchies, effects and script implementations retain independent provenance."
+}
