@@ -14,6 +14,8 @@
 
 共享兼容库原有版权声明按[当前发布者来源](../../assets/reference/official-map/current-shared-license-texts-source-manifest.json)从完整发布者包或其固定源码取回，保留原文、文本格式及 GUID；只恢复原已使用声明，库载荷、运行绑定及其当前来源分别维护。
 
+已有发布者兼容库的 TextAsset 二进制按[完整发布者包来源](../../assets/reference/official-map/current-publisher-runtime-bytes-source-manifest.json)取回原已使用的框架构建，保留完整托管映像字节、PE/CLI 格式、导入方式及 GUID；同格式直接替换，不新增其他框架构建。游戏专属适配程序集和本地加载目录另行迁移。
+
 Unity 资源和目录的元数据与对应输入一起提交，避免构建时临时生成新的资源身份。固定源码快照继续拒绝未登记输入，不以忽略自动生成文件替代补齐源文件。
 
 稀疏着色器按[素材迁移约定](../asset-management.md#android-资源迁移到-windows)编译和核对。
