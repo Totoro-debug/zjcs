@@ -24,6 +24,8 @@
 
 既有原生地块按[共用地块接入约定](common-modules.md#区域地图)使用当前 APK 与资源；既有地形目录的引用凭据见[当前地形目录绑定](../../assets/reference/official-map/current-map12-native-terrain-catalog-source-manifest.json)。地块、地形分块及纹理分别维护来源。
 
+原场景、环境和区域标签加载目录按上述共用约定使用完整当前依赖，保留原地址别名、目录格式与资源身份。
+
 部分既有场景、环境与区域标签纹理按相同来源直接替换，保留原有序列化布局、GUID 与加载路径；具体范围见[纹理补充绑定](../../assets/reference/current-editor-texture-assets-source-manifest.json)的本地图输出，不代表整张地图的其余原生资源已全部替换。
 
 既有地面、实体与界面 PNG 精灵按官方对象身份接入当前来源，保留图片尺寸、颜色通道和导入设置；范围见[PNG 精灵绑定](../../assets/reference/current-png-sprites-source-manifest.json)的本地图输出。

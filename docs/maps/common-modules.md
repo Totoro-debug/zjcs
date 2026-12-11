@@ -20,6 +20,8 @@
 
 地图 13 原有资源点加载目录及两份 JSON 按[当前目录来源](../../assets/reference/official-map/current-minimap-resource-catalog-source-manifest.json)使用已有当前配置投影，关联当前管理器、资源点预制体及图标；保留原加载入口、GUID 和字段格式，同格式直接替换，不新增未使用的资源。
 
+地图 12～14 已有本地地址目录按[当前完整依赖目录来源](../../assets/reference/official-map/current-local-map-catalogs-source-manifest.json)重新关联具备当前完整来源的资产；只接入输出凭据所列目录，保留原地址别名、GUID、对象编号及字段格式。包内对象键作为本地加载身份使用，不选择资源版本；相机、字体、渲染管线和不同结构的业务目录分别维护来源。
+
 ## 区域等级
 
 区域内容等级读取 `Level`，位阶读取 `SubRank`；它们与人物等级、区域进入门槛分别维护，不互相替代。

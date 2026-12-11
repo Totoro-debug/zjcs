@@ -24,6 +24,8 @@
 
 既有原生地块按[共用地块接入约定](common-modules.md#区域地图)使用当前 APK 与资源；地形分块、场景及纹理分别维护来源。
 
+原场景、环境、区域标签、实体材质、实体纹理、地形及 NPC 外观演出加载目录按上述共用约定使用完整当前依赖，保留原地址别名、目录格式和资源身份；相机、字体与渲染管线目录分别处理。
+
 实体纹理采用相同来源，保留完整 mip 链、原始采样设置及本地资源引用，见[实体纹理清单](../../assets/reference/official-map/map13-native-entity-textures-source-manifest.json)。
 
 既有着色器源码文本按[当前程序来源](../../assets/reference/official-map/current-map-shader-source-texts-source-manifest.json)替换，保留本地路径与元数据；实际程序通道及编号以清单中的当前映射为准。
