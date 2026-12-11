@@ -10,8 +10,9 @@ from datetime import datetime, timezone
 
 from official_apk import ROOT, LubanReader
 from official_metadata import Metadata
+from official_source import OfficialSource
 
-SOURCE = ROOT / '.tools/source-packages/current/884_156692/official-code/common-source/Common'
+SOURCE = OfficialSource().prepared_path / 'official-code/common-source/Common'
 
 
 class Record(dict):
@@ -35,7 +36,7 @@ def split_args(value):
 
 class Constructors:
     def __init__(self, code_root=None, metadata_path=None):
-        code_root = Path(code_root) if code_root is not None else ROOT / '.tools/source-packages/current/884_156692/official-code'
+        code_root = Path(code_root) if code_root is not None else OfficialSource().prepared_path / 'official-code'
         self.source_root = code_root / 'common-source/Common'
         self.metadata = Metadata((Path(metadata_path) if metadata_path is not None else code_root / 'global-metadata.dat').read_bytes())
         self.cache = {}
@@ -119,7 +120,7 @@ class Constructors:
         if key in self.cache:
             return self.cache[key]
         source = self.source(name)
-        path = SOURCE / (name+'.cs')
+        path = self.source_root / (name+'.cs')
         if not source:
             return None
         matches = list(re.finditer(r'public '+re.escape(name)+r'\((ByteBuf _buf[^)]*)\)\s*(?:: base\(([^)]*)\))?\s*\{', source))
@@ -296,7 +297,7 @@ class Reader(LubanReader):
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source-root', type=Path, default=ROOT / '.tools/source-packages',
+    parser.add_argument('--source-root', type=Path, default=OfficialSource().prepared_path,
                         help='Directory containing official-code and official-data')
     parser.add_argument('--code-root', type=Path, help='Explicit code directory for the data source')
     parser.add_argument('--data-root', type=Path, help='Explicit table directory for the data source')

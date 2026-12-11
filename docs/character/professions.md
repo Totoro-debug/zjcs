@@ -10,11 +10,13 @@
 
 职业条目原有红点根图及五个节点按[当前图配置来源](../../assets/reference/profession-ui/current-profession-tip-graphs-source-manifest.json)重新接入完整官方字段，节点按根图的实际有序引用选择，保留端口连接、本地脚本与托管类型映射、空值表示及 GUID；字段格式一致时直接替换，条件实现与界面入口分别维护。
 
-职业属性图标的原加载目录按[当前图标目录来源](../../assets/reference/profession-ui/current-property-image-catalog-source-manifest.json)重建原有四十个地址，逐项对应当前官方 GUID 和完整原生 Sprite，保持条目顺序、本地资源身份及目录格式；同格式直接替换，不新增未使用图标。
+职业界面原有属性／词条和 Wiki 配置按[当前表来源](../../assets/reference/profession-ui/current-property-wiki-tables-source-manifest.json)从完整官方 Luban 载荷重新解码，只接入原有表项，保持 JSON 字段格式、资源身份及客户端中国区域选择；同格式直接替换，图标资源和界面逻辑分别维护。
+
+职业属性图标的原加载目录按[当前图标目录来源](../../assets/reference/profession-ui/current-property-image-catalog-source-manifest.json)重建原有地址，逐项对应当前官方 GUID 和完整原生 Sprite，保持条目顺序、本地资源身份及目录格式；同格式直接替换，不新增未使用图标。
 
 既有男女角色骨骼包按[当前骨骼来源](../../assets/reference/profession-ui/current-player-skeleton-packets-source-manifest.json)替换完整骨骼、图集区域及原有动作范围，保留本地资源路径和 GUID。官方当前分段动画中已不存在的 `home/eat_03` 不保留旧载荷，其余新版未使用动作不主动接入。杯子骨骼增加的缩放与剪切物理参数由共用独立解算器处理；格式变化的 Unity 导入、全部既有动画采样、皮肤初始化、物理及身体网格渲染见[格式接入凭据](../../assets/reference/profession-ui/current-player-skeleton-format-source-manifest.json)。完整角色装配、界面和存档流程分别维护。
 
-角色纹理原加载目录按[当前页面来源](../../assets/reference/profession-ui/current-character-texture-catalog-source-manifest.json)保留十九个已有页面，高清主纹理、染色纹理和占位图分别取当前原生加载器的实际引用。新版男女 `map` 页面及其占位图各自独立，原共用绑定拆为对应的四份完整当前纹理；只转换这些原已使用页面，保留其他共用素材、目录字段格式及原目录 GUID，同格式直接替换。
+角色纹理原加载目录按[当前页面来源](../../assets/reference/profession-ui/current-character-texture-catalog-source-manifest.json)保留已有页面，高清主纹理、染色纹理和占位图分别取当前原生加载器的实际引用。新版男女 `map` 页面及其占位图各自独立，原共用绑定拆为对应的四份完整当前纹理；只转换这些原已使用页面，保留其他共用素材、目录字段格式及原目录 GUID，同格式直接替换。
 
 既有界面音效按[当前音频来源](../../assets/reference/current-standalone-ui-audio-source-manifest.json)保留 GUID 与导入格式，媒体位置及增益取自当前原生播放图；共用处理约定见[官方来源](../../assets/reference/SOURCES.md)。
 

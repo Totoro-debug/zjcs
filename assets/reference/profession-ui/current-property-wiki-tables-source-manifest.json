@@ -1,0 +1,126 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/client-decompilation-manifest.json",
+      "sha256": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85"
+    },
+    {
+      "path": ".tools/source-packages/current/code-manifest.json",
+      "sha256": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/common-source/Common/EntryInfo.cs",
+      "sha256": "6e69af90a1f7669214dd8a54959c70c40be55ca05810e8096b0c939439fb9424"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/common-source/Common/PropCfgInfo.cs",
+      "sha256": "a7ee908037a491843e56971235b07dbc42e0e0419afb956644f6e16575a1e7fe"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/common-source/Common/TbEntryInfo.cs",
+      "sha256": "74db00036cf240886dfdb8ccb38b0d1e833b8754711b3ebcdb8e031a9ff3b4d3"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/common-source/Common/TbPropCfgInfo.cs",
+      "sha256": "d15666829afbb043ec9fc96f686cc18e81f950cb0596856239e14e07952434cd"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/common-source/Common/TbWikiInfo.cs",
+      "sha256": "0bb843dead680a626e76bbcb8120601b0a5f5e3352571a7831c515d351e99d69"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/common-source/Common/WikiInfo.cs",
+      "sha256": "5459d2017e16e6274aba34a29a8aa411d1e2c42a1e1494e3aa7dd8f9dea66c53"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/common-source/Common/WikiInfoParser.cs",
+      "sha256": "880c03697ed533243a0998a78ee1d307aff56b27e4a360db037d485d1b3adf67"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/global-metadata.dat",
+      "sha256": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/launch-source/Common/RegionCodeEnum.cs",
+      "sha256": "80f27e92de15af96d5dd7e36bc300563ecbc2e9ef045486841e03d8516d02253"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/managed/decoded/Console.dll",
+      "sha256": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/managed/decoded/Launch.dll",
+      "sha256": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854"
+    }
+  ],
+  "tables": [
+    {
+      "name": "prop_cfg",
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-5504087048174519210",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "object_sha256": "1f3a9ac0b384f4744c28c2de4028fc62a2dffcb049b36bf7e87d432215654948",
+      "payload_sha256": "849cde72b0a26881cb224119dfd31b6af1d7665ec41a2635c4fad97442da046c",
+      "rows": 352,
+      "fully_consumed": true
+    },
+    {
+      "name": "entry",
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "3570629987198210412",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "object_sha256": "1699ee89e3555d9d62124ebbe1a4bb80a0bf0a15017ae22883076a2bc129539e",
+      "payload_sha256": "bbca265c06aa25c79386d56e034ac6d7e53c21f5c54d99c4b35f035a58c81aa4",
+      "rows": 970,
+      "fully_consumed": true
+    },
+    {
+      "name": "wiki",
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "5375907000201801761",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "object_sha256": "f3c4a34a638e0ac07cee13ed9cbbf533cbc9e768c0c5438198e79b89784c49f1",
+      "payload_sha256": "336c1ed1cff6cb6409f7ea04c56b6c0874b1f3223251484998a32c19b1da0a48",
+      "rows": 4,
+      "fully_consumed": true
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/ProfessionUI/property-config.json",
+      "sha256": "d9ce204030231682ae485d92f1eb523b3f2bf8e63dc59d085f915556e1367e4e",
+      "meta_sha256": "30b87f6a4a07b64049efec2f3e621c90ccca02655db3ffd20db72724907f4f63",
+      "format": "Same existing JSON table field layout; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/Config/ProfessionWiki.json",
+      "sha256": "394bc1a4a40159b9239684d03740808dad3cf43e34b40fe345a4f3050bfa52bc",
+      "meta_sha256": "2115b6cd6e1edb22bfc8198348d39795cb94782ac727bb5beca7507be746198a",
+      "format": "Same existing JSON table field layout; direct replacement"
+    }
+  ],
+  "operation": "Decode the complete current native Luban payloads using their authenticated constructors; replace only the existing property/entry identities and wiki projection, preserving the local client-region selection, JSON layout, GUIDs and loading paths. The shared decoder defaults to configured source inputs without a code-bound resource version"
+}
