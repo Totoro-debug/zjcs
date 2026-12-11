@@ -1,0 +1,655 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/code-manifest.json",
+      "sha256": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export-source-manifest.json",
+      "sha256": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9"
+    }
+  ],
+  "originals": [
+    {
+      "local_identity": "cab-04666b317f35155c1b56962892a1004e:7111545618142754997",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_modules_camera.bundle",
+        "bundle_hash": "9977e7d963ba3df24fba0afe51c2a2a5",
+        "path_id": "7111545618142754997",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/9977e7d963ba3df24fba0afe51c2a2a5.bundle",
+        "raw_size": 613,
+        "raw_sha256": "d1c9120f982dc703256c3d782b3b2bfa3cfe69bd90c50447b87a2a09e38b94b2"
+      },
+      "object_sha256": "e23d6d364b82e6e4cb9adb01cd0ea7397349fe68369c0b6b9ae4c3f9bbf3dddf",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 8817135041382869419
+        },
+        "m_Name": "CameraControlSettings",
+        "StorySettings": {
+          "StorySoftViewSizeMax": 30.0,
+          "StoryZoomViewSizeMax": 30.0
+        },
+        "DanceSettings": {
+          "DanceSoftViewSizeMax": 10.0,
+          "DanceZoomViewSizeMax": 10.0
+        },
+        "WorldCameraControlSetting": {
+          "BaseSetting": {
+            "DefaultFollowDamping": {
+              "x": 0.20000000298023224,
+              "y": 0.20000000298023224
+            },
+            "ZoomFactor": 1.0,
+            "EditorZoomFactor": 0.5,
+            "ViewCloseLimitFactor": 2.0,
+            "ViewLeaveLimitFactor": 1.0,
+            "ViewZoomCloseLimitFactor": 3.0,
+            "ViewZoomLeaveLimitFactor": 0.699999988079071,
+            "GmViewCloseLimitFactor": 10.0,
+            "GmViewLeaveLimitFactor": 0.10000000149011612,
+            "ViewOverCloseLimitResetSpeed": 1.0,
+            "ViewOverLeaveLimitResetSpeed": 2.0,
+            "DefaultGridViewSize": 7.0
+          },
+          "ComplexSetting": {
+            "FollowDamping": {
+              "x": 0.20000000298023224,
+              "y": 0.20000000298023224
+            },
+            "ViewMoveRangePadding": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "ElasticitySpace": {
+              "x": 2.0,
+              "y": 2.0
+            },
+            "ViewSafeAreaPaddingY": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "AllowViewMissTarget": 0,
+            "ViewChaseSpeed": {
+              "x": 2.0,
+              "y": 2.0
+            }
+          },
+          "LookAheadSettings": {
+            "Distance": 1.5
+          }
+        },
+        "HomeCameraControlSetting": {
+          "BaseSetting": {
+            "DefaultFollowDamping": {
+              "x": 0.20000000298023224,
+              "y": 0.20000000298023224
+            },
+            "ZoomFactor": 0.0,
+            "EditorZoomFactor": 0.5,
+            "ViewCloseLimitFactor": 5.0,
+            "ViewLeaveLimitFactor": 0.10000000149011612,
+            "ViewZoomCloseLimitFactor": 3.0,
+            "ViewZoomLeaveLimitFactor": 0.699999988079071,
+            "GmViewCloseLimitFactor": 10.0,
+            "GmViewLeaveLimitFactor": 0.10000000149011612,
+            "ViewOverCloseLimitResetSpeed": 1.0,
+            "ViewOverLeaveLimitResetSpeed": 2.0
+          }
+        },
+        "GameCameraControlSetting": {
+          "BaseSetting": {
+            "DefaultFollowDamping": {
+              "x": 0.20000000298023224,
+              "y": 0.20000000298023224
+            },
+            "ZoomFactor": 1.0,
+            "EditorZoomFactor": 0.5,
+            "ViewCloseLimitFactor": 0.699999988079071,
+            "ViewLeaveLimitFactor": 2.0,
+            "ViewZoomCloseLimitFactor": 2.0,
+            "ViewZoomLeaveLimitFactor": 0.699999988079071,
+            "GmViewCloseLimitFactor": 10.0,
+            "GmViewLeaveLimitFactor": 0.10000000149011612,
+            "ViewOverCloseLimitResetSpeed": 0.0,
+            "ViewOverLeaveLimitResetSpeed": 0.0
+          }
+        }
+      }
+    },
+    {
+      "local_identity": "cab-23bef326149fbeb0f636881d59f9eecc:5755081812735138809",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entityui.bundle",
+        "bundle_hash": "2ede6a347e9ed89d835a731af424a03d",
+        "path_id": "5755081812735138809",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2ede6a347e9ed89d835a731af424a03d.bundle",
+        "raw_size": 13880,
+        "raw_sha256": "3a15bb65c19129b45f429f8b27fb68973c7f77fa80bc4bd002008228f5ef21bd"
+      },
+      "object_sha256": "ae7b721ca966147e6db0a97ce28f373d27872626cbbe3621c19c60a6715c3ab4",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 1650359978887912441
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -320158318658699272
+        },
+        "m_Name": "",
+        "mAdapterPriority": 1,
+        "mySafeArea": {
+          "m_Center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_Extent": {
+            "x": 3.5,
+            "y": 6.2220001220703125,
+            "z": 0.0
+          }
+        },
+        "mCamera": {
+          "m_FileID": 0,
+          "m_PathID": 5197439703030602745
+        }
+      }
+    },
+    {
+      "local_identity": "cab-23bef326149fbeb0f636881d59f9eecc:-2656529219108103175",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entityui.bundle",
+        "bundle_hash": "2ede6a347e9ed89d835a731af424a03d",
+        "path_id": "-2656529219108103175",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2ede6a347e9ed89d835a731af424a03d.bundle",
+        "raw_size": 13880,
+        "raw_sha256": "3a15bb65c19129b45f429f8b27fb68973c7f77fa80bc4bd002008228f5ef21bd"
+      },
+      "object_sha256": "89f2733aa9d6bbf6173542a42109ab209ee3a5d9e80f2355ccd1dd77fc1d2aa4",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 1650359978887912441
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -8755134396626268543
+        },
+        "m_Name": "",
+        "MonoProxy": {
+          "VirCamera": {
+            "m_FileID": 0,
+            "m_PathID": 5197439703030602745
+          },
+          "CameraFollow": {
+            "m_FileID": 0,
+            "m_PathID": 5316348186395843577
+          },
+          "DragController": {
+            "m_FileID": 0,
+            "m_PathID": 7502090647325416441
+          },
+          "ResolutionAdaptor": {
+            "m_FileID": 0,
+            "m_PathID": 5755081812735138809
+          },
+          "CameraControlEnv": 1
+        },
+        "mInitType": 0
+      }
+    },
+    {
+      "local_identity": "cab-23bef326149fbeb0f636881d59f9eecc:5197439703030602745",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entityui.bundle",
+        "bundle_hash": "2ede6a347e9ed89d835a731af424a03d",
+        "path_id": "5197439703030602745",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2ede6a347e9ed89d835a731af424a03d.bundle",
+        "raw_size": 13880,
+        "raw_sha256": "3a15bb65c19129b45f429f8b27fb68973c7f77fa80bc4bd002008228f5ef21bd"
+      },
+      "object_sha256": "203ab6fc44228e2e0ba5989657aba48423b00010f7896c161d8f3cda6e213edc",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 8303982841309600761
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -8129374066161188044
+        },
+        "m_Name": "",
+        "m_ExcludedPropertiesInInspector": [
+          "m_Script"
+        ],
+        "m_LockStageInInspector": [],
+        "m_StreamingVersion": 20170927,
+        "m_Priority": 10,
+        "m_StandbyUpdate": 2,
+        "m_LookAt": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Follow": {
+          "m_FileID": 0,
+          "m_PathID": 5316348186395843577
+        },
+        "m_Lens": {
+          "FieldOfView": 70.22666931152344,
+          "OrthographicSize": 6.222222328186035,
+          "NearClipPlane": 0.30000001192092896,
+          "FarClipPlane": 500.0,
+          "Dutch": 0.0,
+          "ModeOverride": 0,
+          "LensShift": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "GateFit": 2,
+          "FocusDistance": 10.0,
+          "m_SensorSize": {
+            "x": 1.0,
+            "y": 1.0
+          }
+        },
+        "m_Transitions": {
+          "m_BlendHint": 0,
+          "m_InheritPosition": 0,
+          "m_OnCameraLive": {
+            "m_PersistentCalls": {
+              "m_Calls": []
+            }
+          }
+        },
+        "m_LegacyBlendHint": 0,
+        "m_ComponentOwner": {
+          "m_FileID": 0,
+          "m_PathID": 6780283517519895545
+        }
+      }
+    },
+    {
+      "local_identity": "cab-23bef326149fbeb0f636881d59f9eecc:7502090647325416441",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entityui.bundle",
+        "bundle_hash": "2ede6a347e9ed89d835a731af424a03d",
+        "path_id": "7502090647325416441",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2ede6a347e9ed89d835a731af424a03d.bundle",
+        "raw_size": 13880,
+        "raw_sha256": "3a15bb65c19129b45f429f8b27fb68973c7f77fa80bc4bd002008228f5ef21bd"
+      },
+      "object_sha256": "202b1e160e89ebb28a8935be5781c564206b77e8233cff64c41df36661e88698",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 8303982841309600761
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 9217805582589776114
+        },
+        "m_Name": "",
+        "Data": {
+          "Horizontal": 1,
+          "Vertical": 1,
+          "MyMovementType": 1,
+          "Sensitive": 1.0,
+          "Elasticity": 0.10000000149011612,
+          "RubberOverFactor": 0.550000011920929,
+          "Inertia": 1,
+          "DecelerationRate": 0.03999999910593033,
+          "Target": {
+            "m_FileID": 0,
+            "m_PathID": 5316348186395843577
+          },
+          "TargetBounds": {
+            "m_Center": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "m_Extent": {
+              "x": 5.71999979019165,
+              "y": 6.21999979019165,
+              "z": 0.0
+            }
+          },
+          "UseMultipleRectangleBorders": 0,
+          "RectangleBounds": [],
+          "BorderBounds": {
+            "m_Center": {
+              "x": 11.5,
+              "y": 12.0,
+              "z": 0.0
+            },
+            "m_Extent": {
+              "x": 12.5,
+              "y": 17.0,
+              "z": 0.0
+            }
+          },
+          "LimitSize": {
+            "x": 2.0,
+            "y": 2.0
+          },
+          "UpdateMode": 0,
+          "DragUpdateMode": 0
+        }
+      }
+    },
+    {
+      "local_identity": "cab-23bef326149fbeb0f636881d59f9eecc:8672920488617548793",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entityui.bundle",
+        "bundle_hash": "2ede6a347e9ed89d835a731af424a03d",
+        "path_id": "8672920488617548793",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2ede6a347e9ed89d835a731af424a03d.bundle",
+        "raw_size": 13880,
+        "raw_sha256": "3a15bb65c19129b45f429f8b27fb68973c7f77fa80bc4bd002008228f5ef21bd"
+      },
+      "object_sha256": "93faaa3546319a0ab99ec3270725bb586248ee61b7b7c3850d3aad749d8561eb",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": -4308515020827419655
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 5130862257288648130
+        },
+        "m_Name": "",
+        "m_BindingMode": 1,
+        "m_FollowOffset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -250.0
+        },
+        "m_XDamping": 0.20000000298023224,
+        "m_YDamping": 0.20000000298023224,
+        "m_ZDamping": 0.20000000298023224,
+        "m_AngularDampingMode": 0,
+        "m_PitchDamping": 0.0,
+        "m_YawDamping": 0.0,
+        "m_RollDamping": 0.0,
+        "m_AngularDamping": 0.0
+      }
+    },
+    {
+      "local_identity": "cab-23bef326149fbeb0f636881d59f9eecc:319015902165638137",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entityui.bundle",
+        "bundle_hash": "2ede6a347e9ed89d835a731af424a03d",
+        "path_id": "319015902165638137",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2ede6a347e9ed89d835a731af424a03d.bundle",
+        "raw_size": 13880,
+        "raw_sha256": "3a15bb65c19129b45f429f8b27fb68973c7f77fa80bc4bd002008228f5ef21bd"
+      },
+      "object_sha256": "2844f0e5b735ff14ef4fdcedd50c07a217582878e68a10a823caf01114d6dbb1",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": -3154084961925620743
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -8129374066161188044
+        },
+        "m_Name": "",
+        "m_ExcludedPropertiesInInspector": [
+          "m_Script"
+        ],
+        "m_LockStageInInspector": [],
+        "m_StreamingVersion": 20170927,
+        "m_Priority": 10,
+        "m_StandbyUpdate": 2,
+        "m_LookAt": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Follow": {
+          "m_FileID": 0,
+          "m_PathID": 5316348186395843577
+        },
+        "m_Lens": {
+          "FieldOfView": 61.563331604003906,
+          "OrthographicSize": 6.222221851348877,
+          "NearClipPlane": 0.30000001192092896,
+          "FarClipPlane": 500.0,
+          "Dutch": 0.0,
+          "ModeOverride": 0,
+          "LensShift": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "GateFit": 2,
+          "FocusDistance": 10.0,
+          "m_SensorSize": {
+            "x": 1.0,
+            "y": 1.0
+          }
+        },
+        "m_Transitions": {
+          "m_BlendHint": 0,
+          "m_InheritPosition": 0,
+          "m_OnCameraLive": {
+            "m_PersistentCalls": {
+              "m_Calls": []
+            }
+          }
+        },
+        "m_LegacyBlendHint": 0,
+        "m_ComponentOwner": {
+          "m_FileID": 0,
+          "m_PathID": -2113689356261614599
+        }
+      }
+    },
+    {
+      "local_identity": "cab-23bef326149fbeb0f636881d59f9eecc:7844319888436665337",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entityui.bundle",
+        "bundle_hash": "2ede6a347e9ed89d835a731af424a03d",
+        "path_id": "7844319888436665337",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2ede6a347e9ed89d835a731af424a03d.bundle",
+        "raw_size": 13880,
+        "raw_sha256": "3a15bb65c19129b45f429f8b27fb68973c7f77fa80bc4bd002008228f5ef21bd"
+      },
+      "object_sha256": "b4bea2e26e2d71baa69a9c8eb0df719d947c3d68bbfdcc9d48229ea8141266db",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": -3154084961925620743
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -320158318658699272
+        },
+        "m_Name": "",
+        "mAdapterPriority": 1,
+        "mySafeArea": {
+          "m_Center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_Extent": {
+            "x": 3.5,
+            "y": 6.2220001220703125,
+            "z": 0.0
+          }
+        },
+        "mCamera": {
+          "m_FileID": 0,
+          "m_PathID": 319015902165638137
+        }
+      }
+    },
+    {
+      "local_identity": "cab-23bef326149fbeb0f636881d59f9eecc:-954328074522289159",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entityui.bundle",
+        "bundle_hash": "2ede6a347e9ed89d835a731af424a03d",
+        "path_id": "-954328074522289159",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2ede6a347e9ed89d835a731af424a03d.bundle",
+        "raw_size": 13880,
+        "raw_sha256": "3a15bb65c19129b45f429f8b27fb68973c7f77fa80bc4bd002008228f5ef21bd"
+      },
+      "object_sha256": "f2b098541e1243b6cf5284a1e9e477c0464589931ff3b6592bfed1b56dc1d788",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": -6360444083799090183
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 5130862257288648130
+        },
+        "m_Name": "",
+        "m_BindingMode": 4,
+        "m_FollowOffset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -18.0
+        },
+        "m_XDamping": 0.20000000298023224,
+        "m_YDamping": 0.20000000298023224,
+        "m_ZDamping": 0.20000000298023224,
+        "m_AngularDampingMode": 0,
+        "m_PitchDamping": 0.0,
+        "m_YawDamping": 0.0,
+        "m_RollDamping": 0.0,
+        "m_AngularDamping": 0.0
+      }
+    },
+    {
+      "local_identity": "cab-23bef326149fbeb0f636881d59f9eecc:4972782642182659065",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_map_common_entityui.bundle",
+        "bundle_hash": "2ede6a347e9ed89d835a731af424a03d",
+        "path_id": "4972782642182659065",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2ede6a347e9ed89d835a731af424a03d.bundle",
+        "raw_size": 13880,
+        "raw_sha256": "3a15bb65c19129b45f429f8b27fb68973c7f77fa80bc4bd002008228f5ef21bd"
+      },
+      "object_sha256": "2141a35e56e1e108705e695a92a6b691515531abe09227b570b8135f9c536fe8",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": -2944566556742542343
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -1647941927848294402
+        },
+        "m_Name": "",
+        "m_ShowDebugText": 0,
+        "m_ShowCameraFrustum": 1,
+        "m_IgnoreTimeScale": 0,
+        "m_WorldUpOverride": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_UpdateMethod": 1,
+        "m_BlendUpdateMethod": 1,
+        "m_DefaultBlend": {
+          "m_Style": 1,
+          "m_Time": 2.0,
+          "m_CustomCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "m_CustomBlends": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_CameraCutEvent": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          }
+        },
+        "m_CameraActivatedEvent": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          }
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Map13/Native/camera-settings.json",
+      "sha256": "901a5ae3ff5275a4ed8c9a2aaf8d4aaf5f8123c726e1fba8080b7662e5e0c884",
+      "meta_sha256": "36515d13e201a545ed4d38ac52b1b3f716ceceebadcafe524aaf881e4a500b8e",
+      "format": "Same complete camera runtime projection field layout; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map13/Native/camera-controller-bindings.json",
+      "sha256": "e794bb2b90ccbf7843efd27c7081eb1c5d09a54da3fab15d778d32b4bcb477a2",
+      "meta_sha256": "2d6140f9801d45fe06281fbe2bc45bfe4b741d5e7ee63aaeb490ac29ac5f3059",
+      "format": "Same complete camera runtime projection field layout; direct replacement"
+    }
+  ],
+  "operation": "Rebuild only existing camera settings and controller serialized projections from complete current native fields; retain selected controllers, local identities, nested PPtrs and JSON layouts, with the established native boolean representation"
+}
