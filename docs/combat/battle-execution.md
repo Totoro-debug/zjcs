@@ -10,7 +10,7 @@
 
 恶魔结算中既有奖励条目、使用结果图标和物品来源条目按[当前完整原生内容](../../assets/reference/current-reindexed-recovered-prefabs-source-manifest.json)维护；字段、数值与实际引用相同且仅编号重排时保留原载荷和资源身份，所属窗口及外部依赖分别迁移。
 
-退出确认的已有官方文案按[当前退出文本来源](../../assets/reference/battle-hud/current-battle-leave-texts-source-manifest.json)维护，保留原格式和按已确认单机结算方案提供的本地提示覆盖。
+退出确认文案和原生确认窗口按[当前退出资源来源](../../assets/reference/battle-rules/leave-source-manifest.json)维护，复用共享确认窗口，不复制其预制体；沿用既有目录、加载身份和单机提示覆盖。
 
 战斗时间轴与 HUD 材质目录绑定当前配置和贴图，保留原有资源与引用；来源见[当前目录绑定](../../assets/reference/battle-hud/current-native-source-bindings-source-manifest.json)。
 

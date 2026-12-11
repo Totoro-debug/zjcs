@@ -16,10 +16,13 @@ def digest(path: Path) -> str:
 
 
 def build() -> dict:
-    native_receipt = ROOT / "assets/reference/partner-confirm-dialog-source-manifest.json"
+    native_receipt = ROOT / "assets/reference/shared-confirm-source-manifest.json"
     recovered = json.loads(native_receipt.read_bytes())
-    prefab = ROOT / "unity/Assets/Official/Partners/UI/Confirm/ConfirmDialog.prefab"
-    if recovered["manifest"] != OfficialSource().version or digest(prefab) != recovered["installed_output_sha256"][prefab.relative_to(ROOT).as_posix()]:
+    prefab = ROOT / "unity/Assets/Game/Resources/UI/ConfirmDialog.prefab"
+    prefab_path = prefab.relative_to(ROOT).as_posix()
+    prefab_outputs = [row for row in recovered["outputs"] if row["path"] == prefab_path]
+    if (recovered["manifest"] != OfficialSource().version or len(prefab_outputs) != 1
+            or digest(prefab) != prefab_outputs[0]["staged"]["sha256"]):
         raise ValueError("Recovered official ConfirmDialog differs from its selected-source receipt")
     confirm_catalog = ROOT / "unity/Assets/Game/Resources/Partners/OfficialPartnerConfirmAssetCatalog.asset"
     prompt_catalog = ROOT / "unity/Assets/Game/Resources/Partners/OfficialPartnerPromptAssetCatalog.asset"
@@ -35,12 +38,12 @@ def build() -> dict:
                      "text": "退出将按已通过行数结算当前评级奖励及房间掉落，确认要离开副本吗？"}]
     output.write_text(json.dumps({"manifest": OfficialSource().version, "texts": rows,
                                   "offlineTexts": offline_rows},
-                                 ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+                                 ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     def guid(path: Path) -> str:
         return re.search(r"(?m)^guid: ([a-f0-9]{32})$", path.read_text(encoding="utf-8")).group(1)
     script_meta = ROOT / "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleLeaveAssetCatalog.cs.meta"
     catalog = output.parent / "OfficialBattleLeaveAssetCatalog.asset"
-    catalog.write_text("%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n"
+    catalog_text = ("%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n"
                        "  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n"
                        "  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n"
                        "  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n"
@@ -48,9 +51,10 @@ def build() -> dict:
                        "  m_Name: OfficialBattleLeaveAssetCatalog\n  m_EditorClassIdentifier: ''\n"
                        f"  dialogPrefab: {dialog_binding}\n"
                        f"  maskPrefab: {mask_binding}\n"
-                       f"  texts: {{fileID: 4900000, guid: {guid(Path(str(output) + '.meta'))}, type: 3}}\n", encoding="utf-8")
-    paths = [ROOT / ".tools/source-packages/current" / OfficialSource().version
-             / "official-code/client-source" / (name + ".cs") for name in (
+                       f"  texts: {{fileID: 4900000, guid: {guid(Path(str(output) + '.meta'))}, type: 3}}\n")
+    catalog.write_bytes(catalog_text.encode("utf-8"))
+    source = OfficialSource()
+    paths = [source.prepared_path / "official-code/client-source" / (name + ".cs") for name in (
         "FightMainPanelLeaveModule", "FightDailyDungeonMainPanel", "FightMainPanelLeaveHandler", "DefaultFightMainPanelLeaveHandler",
         "DailyDungeonMainPanelLeaveHandler", "VoidFissureMainPanelLeaveHandler",
         "DemonBattlefieldMainPanelLeaveHandler", "FreeBattleMainPanelLeaveHandler",
@@ -60,7 +64,7 @@ def build() -> dict:
                "offline_wording": {"rows": offline_rows, "decision": "User confirmed that daily dungeon exit awards the grade reached by cleared rows plus cleared-room drops. Original wording is retained in texts; the solo override avoids saying that grading is forfeited."},
                "implementation_inputs": [{"path": path.relative_to(ROOT).as_posix(), "sha256": digest(path)} for path in paths],
                "outputs": {path.relative_to(ROOT).as_posix(): digest(path) for path in (output, catalog)},
-               "operation": "xxHash64 lookup in verified official Chinese language rawfiles; reuse the already recovered native ConfirmDialog and WindowMask through their explicit asset catalogs, without duplicating or changing their native payloads.",
+               "operation": "xxHash64 lookup in verified official Chinese language rawfiles; reuse the already recovered current shared ConfirmDialog and WindowMask through their explicit asset catalogs, without duplicating or changing their native payloads.",
                "generator_sha256": digest(Path(__file__))}
     target = ROOT / "assets/reference/battle-rules/leave-source-manifest.json"
     target.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
