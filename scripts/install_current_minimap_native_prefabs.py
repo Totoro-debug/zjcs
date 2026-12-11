@@ -24,7 +24,15 @@ GROUPS=('NativeMiniMapMarks','NativeMiniMapResourcePoints','NativeMiniMapDescrip
         'NativeMiniMapFilter','NativeMiniMapMarkDialogs','NativeMiniMapWindows')
 
 
-def stage(work,removal_path,selection_path,receipt=RECEIPT,only_names=None,groups=GROUPS):
+class PackedEnumArray(str):
+    """Keep Unity's unquoted little-endian enum-array scalar spelling."""
+
+
+Dumper.add_representer(PackedEnumArray,lambda dumper,value:
+    dumper.represent_scalar('tag:yaml.org,2002:int',str(value)))
+
+
+def stage(work,removal_path,selection_path,receipt=RECEIPT,only_names=None,groups=GROUPS,dependency_receipts=(),script_aliases=None):
     assert work.parent==(ROOT/'output/validation').resolve()
     work.mkdir(exist_ok=True)
     assert not (ROOT/receipt).exists()
@@ -60,13 +68,15 @@ def stage(work,removal_path,selection_path,receipt=RECEIPT,only_names=None,group
         for meta in base.rglob('*.cs.meta'):
             guid=re.search(rb'(?m)^guid: ([a-f0-9]{32})',meta.read_bytes())
             if guid:scripts[guid[1].decode()]=meta.relative_to(ROOT).as_posix()[:-5]
-    if (ROOT/RECEIPT).is_file():
-        current_raw=read(RECEIPT);current=json.loads(current_raw)
+    for dependency_receipt in dict.fromkeys(([RECEIPT] if (ROOT/RECEIPT).is_file() else [])+list(dependency_receipts)):
+        current_raw=read(dependency_receipt);current=json.loads(current_raw)
         assert current['manifest']==source.version
         for index,row in enumerate(current['outputs']):
             path=row['path'];meta=read(path+'.meta');guid=re.search(rb'(?m)^guid: ([a-f0-9]{32})',meta)[1].decode()
-            candidates.setdefault(guid,[]).append(dict(path=path,proofs=[dict(receipt=RECEIPT,pointer='/outputs/'+str(index),
-                sha256=row['sha256'],meta_sha256=row['meta_sha256'],current=True)]))
+            proof=dict(receipt=dependency_receipt,pointer='/outputs/'+str(index),sha256=row['sha256'],meta_sha256=row['meta_sha256'],current=True)
+            existing=[r for r in candidates.get(guid,[]) if r['path']==path]
+            if existing:existing[0]['proofs'].append(proof)
+            else:candidates.setdefault(guid,[]).append(dict(path=path,proofs=[proof]))
 
     def dependency(ref,native_class=None):
         guid=ref['guid']
@@ -77,9 +87,12 @@ def stage(work,removal_path,selection_path,receipt=RECEIPT,only_names=None,group
             assert ref['fileID']==11500000
             if native_class:
                 text=raw.decode('utf-8-sig')
+                alias=(script_aliases or {}).get(native_class)
                 assert re.search(r'\bclass\s+'+re.escape(native_class)+r'\b',text) or re.search(
-                    r'Port of UnityEngine\.UI\.Ext\.'+re.escape(native_class)+r'\b',text), (path,native_class)
-            dependencies[guid]=dict(path=path,sha256=sha(raw),meta_sha256=sha(meta),kind='Existing local MonoScript')
+                    r'Port of UnityEngine\.UI\.Ext\.'+re.escape(native_class)+r'\b',text) or (
+                    alias==path and re.search(r'\bclass\s+'+re.escape(Path(path).stem)+r'\b',text)), (path,native_class)
+            dependencies[guid]=dict(path=path,sha256=sha(raw),meta_sha256=sha(meta),kind='Existing local MonoScript',
+                native_class=native_class,explicit_adapter=(script_aliases or {}).get(native_class)==path)
             return
         rows=candidates.get(guid,[])
         assert len(rows)==1, ('Current dependency missing or ambiguous',guid)
@@ -142,6 +155,19 @@ def stage(work,removal_path,selection_path,receipt=RECEIPT,only_names=None,group
                 _,_,data,record=recovery.outputs[-1]
                 a=documents(old.decode('utf-8-sig').replace('\r\n','\n'));b=deepcopy(data['documents'])
                 assert a.keys()==b.keys(), 'Hierarchy object IDs changed'
+                for pid,doc in b.items():
+                    translator=doc.get('MonoBehaviour',{}).get('translator')
+                    if not isinstance(translator,dict):continue
+                    old_block=re.search(rb'(?ms)^--- !u!\d+ &'+str(pid).encode()+rb'\r?\n(.*?)(?=^--- !u!|\Z)',old)[1]
+                    for field in ('layerMixModes','layerBlendModes'):
+                        current_array=translator.get(field)
+                        if not isinstance(current_array,list):continue
+                        assert current_array and all(isinstance(v,int) for v in current_array)
+                        original=re.search(rb'(?m)^    '+field.encode()+rb': ([a-fA-F0-9]+)\r?$',old_block)[1].decode()
+                        packed=struct.pack('<'+'i'*len(current_array),*current_array).hex()
+                        assert original.lower()==packed,('Packed native enum array changed',pid,field)
+                        a[pid]['MonoBehaviour']['translator'][field]=PackedEnumArray(packed)
+                        translator[field]=PackedEnumArray(packed)
                 script_classes={row['nativeFileID']:row['type'] for row in data['scripts']}
                 aliases={};pointer_bindings={};content_changes=[]
 
@@ -248,6 +274,9 @@ if __name__=='__main__':
     parser.add_argument('--receipt',default=RECEIPT)
     parser.add_argument('--only-name',action='append')
     parser.add_argument('--group',action='append',help='Existing asset directory containing the native export-relative paths')
+    parser.add_argument('--dependency-receipt',action='append',default=[])
+    parser.add_argument('--script-alias',action='append',default=[],metavar='NATIVE_CLASS=EXISTING_SCRIPT_PATH')
     args=parser.parse_args()
-    if args.action=='stage':stage(args.work.resolve(),args.removal_plan.resolve(),args.selection.resolve(),args.receipt,args.only_name,args.group or GROUPS)
+    if args.action=='stage':stage(args.work.resolve(),args.removal_plan.resolve(),args.selection.resolve(),args.receipt,args.only_name,args.group or GROUPS,
+                                 args.dependency_receipt,dict(item.split('=',1) for item in args.script_alias))
     else:install(args.work.resolve())

@@ -14,7 +14,9 @@
 
 既有旗帜循环动画、时钟片段及控制器按[当前动画来源配置](../../assets/reference/official-map/current-map13-flag-animations-source-manifest.json)维护。完整官方资源包和骨骼输入一致时沿用已核实的解码配置、Unity 原生动画载荷及 GUID；纹理、着色器、网格与场景实例分别维护来源。
 
-三份既有旗帜数据及原加载目录按[当前数据来源](../../assets/reference/official-map/current-map13-flag-data-source-manifest.json)重新接入；骨骼层级、权重顶点、图集 UV 和缩放取当前官方对象，旋转曲线复用已有当前动画，保留本地数据格式和 GUID。场景实例仍按各自来源接入。
+三份既有旗帜数据及原加载目录按[当前数据来源](../../assets/reference/official-map/current-map13-flag-data-source-manifest.json)重新接入；骨骼层级、权重顶点、图集 UV 和缩放取当前官方对象，旋转曲线复用已有当前动画，保留本地数据格式和 GUID。
+
+既有神社分块与六个旗帜实体预制体按[当前场景来源](../../assets/reference/official-map/current-map13-flag-prefabs-source-manifest.json)接入完整原生层级及字段，关联当前旗帜数据和地形素材，沿用本地骨骼适配器、原 GUID 和对象编号。同格式直接替换；原生枚举数组保持 Unity 的十六进制字节串表示。
 
 既有原生地块按[共用地块接入约定](common-modules.md#区域地图)使用当前 APK 与资源；地形分块、场景及纹理分别维护来源。
 
