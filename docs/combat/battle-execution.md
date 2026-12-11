@@ -14,6 +14,8 @@
 
 战斗时间轴与 HUD 材质目录绑定当前配置和贴图，保留原有资源与引用；来源见[当前目录绑定](../../assets/reference/battle-hud/current-native-source-bindings-source-manifest.json)。
 
+时间轴既有 PNG 副本按[当前图片来源](../../assets/reference/battle-hud/current-timeline-pngs-source-manifest.json)从实际原生对象同步，保持图片尺寸、通道、导入设置及加载身份；目录中的内容摘要随图片更新。格式一致时直接替换，其他时间轴资源分别维护来源。
+
 既有角色移动轨迹与动画分别按[当前轨迹来源](../../assets/reference/battle-animation/current-grid-motion-source-manifest.json)及[当前动画来源](../../assets/reference/battle-animation/current-move-animators-source-manifest.json)维护，保留原有曲线和格式；角色规则的选择范围按其所属来源单独维护。
 
 既有战斗主角动画绑定按[当前主角来源](../../assets/reference/battle-animation/current-player-animation-binding-source-manifest.json)维护；挂点及外观资源分别迁移。
