@@ -8,6 +8,8 @@
 
 所有剧情、地图和玩法战斗共用官方规则、原生演出、战报及可恢复检查点；专属奖励与退出结算归对应玩法。
 
+战报页签的既有原生开关动画按[当前动画来源](../../assets/reference/battle-hud/current-report-tab-animations-source-manifest.json)维护。完整官方包与历史转换输入一致时沿用原载荷和导入绑定，同步来源配置；战报界面层级及控制脚本分别维护来源。
+
 恶魔结算中既有奖励条目、使用结果图标和物品来源条目按[当前完整原生内容](../../assets/reference/current-reindexed-recovered-prefabs-source-manifest.json)维护；字段、数值与实际引用相同且仅编号重排时保留原载荷和资源身份，所属窗口及外部依赖分别迁移。
 
 退出确认文案和原生确认窗口按[当前退出资源来源](../../assets/reference/battle-rules/leave-source-manifest.json)维护，复用共享确认窗口，不复制其预制体；沿用既有目录、加载身份和单机提示覆盖。
