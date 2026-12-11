@@ -6,6 +6,8 @@
 
 共用地图迁移及活动保存规则见[世界地图](world-map.md)，开放范围见[离线政策](../common/offline-access.md)。
 
+既有实体 Sprite 加载目录按[共用目录约定](common-modules.md#区域地图)更新。
+
 既有地图交互配置按[当前官方来源](../../assets/reference/official-map/current-map13-interactions-source-manifest.json)同步，保留原有 JSON 格式及资源身份。
 
 既有小地图标记、资源点及区域显示的原生预制体按[地图共用接入约定](common-modules.md#区域地图)维护当前来源，沿用已有资源身份及完整字段结构；其余窗口和变化项分别迁移。

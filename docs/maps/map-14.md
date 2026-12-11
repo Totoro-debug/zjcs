@@ -6,6 +6,8 @@
 
 共用地图迁移及活动保存规则见[世界地图](world-map.md)，开放范围见[离线政策](../common/offline-access.md)。
 
+既有实体 Sprite 加载目录按[共用目录约定](common-modules.md#区域地图)更新。
+
 已有地图交互和区域数据按[当前官方来源](../../assets/reference/official-map/current-map14-interactions-source-manifest.json)维护，保留现有交互身份、顺序和资源绑定。
 
 既有剧情实体标签、注册点及位置参数按[当前定位来源](../../assets/reference/official-map/current-map14-story-spatial-source-manifest.json)维护，保留已有实体范围和数据结构。

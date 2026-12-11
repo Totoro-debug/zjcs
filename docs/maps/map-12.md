@@ -6,6 +6,8 @@
 
 共用地图迁移及活动保存规则见[世界地图](world-map.md)，开放范围见[离线政策](../common/offline-access.md)。
 
+既有实体 Sprite 加载目录按[共用目录约定](common-modules.md#区域地图)更新；山之国相应范围为石碑图标。
+
 已有地图交互和区域数据按[当前官方来源](../../assets/reference/official-map/current-map12-interactions-source-manifest.json)维护，保留现有交互身份、顺序和资源绑定。
 
 既有石碑循环与消失演出预制体按[当前石碑演出来源](../../assets/reference/official-map/current-stele-native-prefabs-source-manifest.json)重新接入完整官方层级和组件字段，复用已有当前依赖，保留 GUID、对象编号及同格式直接替换约定；实体预制体与规则配置分别迁移。

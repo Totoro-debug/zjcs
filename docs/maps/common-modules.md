@@ -6,6 +6,8 @@
 
 ## 区域地图
 
+原有实体 Sprite 加载目录（山之国为石碑图标目录）按[当前目录来源](../../assets/reference/official-map/current-map-sprite-catalogs-source-manifest.json)关联完整当前 Windows 图片包及当前原生渲染器的实际 Sprite 引用，保留原加载别名、资源身份、对象编号和字段格式。当前原生渲染器已清空 Sprite 的条目同步去掉旧覆盖；同格式直接替换，实体预制体与表现流程分别维护。
+
 区域以地图 ID 和区域编号共同识别，所属地块取 `Areas`。格子查询使用原地图导航数据；地图外坐标没有区域。实景与小地图共用探索进度、公开／私人状态和[世界地图](world-map.md)的存档恢复链路。读取返回独立快照，原始世界和镜头就绪后受理公共交互请求，离场后旧模块停止读写。
 
 地图 12～14 已使用的原生 `Tile` 和 `MapGroundTile` 按[当前地块来源](../../assets/reference/official-map/current-map-scene-tiles-source-manifest.json)从当前 APK 与资源重新接入，保留原有 GUID、序列化字段布局和本地脚本身份，精灵直接复用已有当前对象。内置地块的导出器缺省字段从官方引擎描述及实际对象恢复，不复制历史地块内容；不扩展未使用的地块范围。场景、地形分块、纹理和玩法分别维护来源。
