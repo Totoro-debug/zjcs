@@ -89,7 +89,7 @@ namespace Zjcs.Presentation.World
                 if (string.IsNullOrWhiteSpace(profile.EntityPrefabCatalogResource)) return;
                 var asset = Resources.Load<ScriptableObject>(profile.EntityPrefabCatalogResource);
                 if (!asset || asset is not IMainlineEntityPrefabProvider provider
-                    || provider.MapClassId != Host.mapClassId || provider.SourceManifest != profile.EntityPrefabManifest)
+                    || provider.MapClassId != Host.mapClassId)
                     throw new InvalidDataException($"Original Map{Host.mapClassId} entity prefab catalog is missing or stale.");
 
                 Host.mainlineEntityPrefabFactory = new MainlineEntityPrefabVisualFactory(provider, Host.mapClassId);

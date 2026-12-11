@@ -1,7 +1,6 @@
 """Install the unchanged existing Map16 battle payloads with current source provenance."""
 import argparse
 import json
-import re
 from pathlib import Path
 
 from official_source import ROOT, OfficialSource
@@ -50,23 +49,11 @@ def install(work):
         pending['assets/reference/official-map/' + receipt_name] = json_bytes(proof)
     current_source = pending[source['output']['path']]
     assert json.loads(pending[runtime['output']['path']])['sourceSha256'] == sha(current_source)
-    profile_path = ROOT / 'unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapProfile.cs'
-    editor_path = ROOT / 'unity/Assets/Game/Editor/MainlineMapModuleValidation.cs'
-    profile, editor = profile_path.read_bytes(), editor_path.read_bytes()
-    old = b'localChannelCount: 1, battleDataManifest: "884_156692", storyDataManifest: "911_156995"'
-    assert profile.count(old) == 1
-    updated_profile = profile.replace(old, old.replace(b'884_156692', b'911_156995'))
-    match = re.search(rb'string\[\] battle = \{([^}]+)\}', editor)
-    assert match and match[0].count(b'884_156692') == 1
-    updated_editor = editor[:match.start()] + match[0].replace(b'884_156692', b'911_156995') + editor[match.end():]
-    assert profile_path.read_bytes() == profile and editor_path.read_bytes() == editor
     for name, raw in pending.items():
         (ROOT / name).write_bytes(raw)
-    profile_path.write_bytes(updated_profile)
-    editor_path.write_bytes(updated_editor)
     for name, raw in pending.items():
         assert (ROOT / name).read_bytes() == raw
-    print('Installed existing unchanged Map16 battle payloads and current version bindings.', flush=True)
+    print('Installed existing unchanged Map16 battle payloads with their existing resource identities.', flush=True)
 
 
 if __name__ == '__main__':

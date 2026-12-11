@@ -2,7 +2,6 @@
 import argparse
 import json
 from pathlib import Path
-import subprocess
 
 from official_apk import ROOT
 from official_source import OfficialSource
@@ -10,18 +9,7 @@ from refresh_current_home_tip_source_objects import encode, sha
 
 TARGET = 'unity/Assets/Game/Resources/World/Mainline/interactions.json'
 RECEIPT = 'assets/reference/official-map/current-shared-mainline-interactions-source-manifest.json'
-EDITS = {
-    'unity/Assets/Game/Runtime/Offline/Progression/OfflineMapStaminaService.cs':
-        (b'data?.manifest != "884_156692"', b'data?.manifest != "911_156995"'),
-    'unity/Assets/Game/Runtime/Offline/Progression/OfficialHeroStatueProperties.cs':
-        (b'data?.manifest != "884_156692"', b'data?.manifest != "911_156995"'),
-    'unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapProfile.cs':
-        (b'"World/Mainline/interactions", string interactionManifest = "884_156692"',
-         b'"World/Mainline/interactions", string interactionManifest = "911_156995"'),
-    'unity/Assets/Game/Editor/MainlineMapModuleValidation.cs':
-        (b'string[] interaction = { "884_156692", "884_156692", "884_156692", "884_156692", "884_156692", "884_156692", "884_156692" };',
-         b'string[] interaction = { "911_156995", "911_156995", "884_156692", "884_156692", "884_156692", "911_156995", "884_156692" };'),
-}
+
 
 
 def main(work, map11):
@@ -60,32 +48,13 @@ def main(work, map11):
     for phrase in ('Shared interaction catalog validation passed:', 'Offline mainline progress validation passed:',
                    'Map stamina validation passed:'):
         assert phrase in rule_log, phrase
-    dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
-    updates = []
-    shared = {'unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapProfile.cs',
-              'unity/Assets/Game/Editor/MainlineMapModuleValidation.cs'}
-    for path, (old, new) in EDITS.items():
-        if path not in shared:
-            assert path not in dirty, ('Concurrent edit', path)
-        raw = (ROOT / path).read_bytes()
-        assert raw.count(old) == 1
-        snapshot_raw = (work / 'source' / path).read_bytes()
-        assert snapshot_raw.count(new) == 1
-        updated = raw.replace(old, new)
-        updates.append((path, raw, updated))
     plan['installed'] = True
     plan['format_changed'] = True
-    plan['bindings'] = [dict(path=path, before=sha(before), sha256=sha(after)) for path, before, after in updates]
+    plan['bindings'] = [dict(resource='World/Mainline/interactions')]
     plan['installer'] = dict(path=Path(__file__).relative_to(ROOT).as_posix(), sha256=sha(Path(__file__).read_bytes()))
-    plan['operation'] = 'Install only the already present shared interaction identities and existing level-number row from the fixed current source; preserve the Unity resource identity, official ordering and the other maps’ own version bindings.'
-    for path, before, after in updates:
-        assert (ROOT / path).read_bytes() == before
+    plan['operation'] = 'Install only the already present shared interaction identities and existing level-number row from the fixed current source; preserve the Unity resource identity, official ordering and the existing map resource identities.'
     assert sha((ROOT / TARGET).read_bytes()) == plan['output']['previous_sha256']
     (ROOT / TARGET).write_bytes(candidate)
-    for path, before, after in updates:
-        assert (ROOT / path).read_bytes() == before
-        (ROOT / path).write_bytes(after)
-        assert (ROOT / path).read_bytes() == after
     (ROOT / RECEIPT).write_bytes(encode(plan))
     print('Installed current shared mainline interaction resources.')
 

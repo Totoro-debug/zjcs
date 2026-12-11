@@ -54,9 +54,8 @@ namespace Zjcs.Editor.Progression
                 OfficialMainlineMapProfile dragonProfile = OfficialMainlineMapProfile.Get(14);
                 Require(dragonProfile.RegionCount == 111 && dragonProfile.DefaultEntryPlacementId == 101
                     && dragonProfile.RequiredAccessConditions.Count == 16 && dragonProfile.IsRuntimeEntryReady
-                    && dragonProfile.EntityPrefabCatalogResource == "Map14/Native/entity-prefab-catalog"
-                    && !string.IsNullOrEmpty(dragonProfile.EntityPrefabManifest),
-                    "Register Dragon Country source metadata and the connected native-world entry");
+                    && dragonProfile.EntityPrefabCatalogResource == "Map14/Native/entity-prefab-catalog",
+                    "Register Dragon Country resource identity and the connected native-world entry");
                 OfficialMainlineMapProfile mountainProfile = OfficialMainlineMapProfile.Get(12);
                 Require(mountainProfile.RegionShadowCount == 98 && mountainProfile.RegionCount == 99
                     && mountainProfile.DefaultEntryPlacementId == 101 && mountainProfile.IsRuntimeEntryReady,

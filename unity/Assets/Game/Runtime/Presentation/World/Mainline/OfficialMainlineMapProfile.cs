@@ -22,38 +22,34 @@ namespace Zjcs.Presentation.World
                     new[] { 1205, 1206, 1207, 1208, 4003, 4065, 4066, 4445 }, true, 73, 77, defaultEntryPlacementId: 101,
                     visibilityResource: "World/Mainline/Visibility/Map11/visibility",
                     bodiesResource: "World/Mainline/Visibility/Map11/bodies", fogResource: "World/Mainline/Fog/Map11", localChannelCount: 1,
-                    unlockTaskId: 1040, lockedEntryMessage: "完成并领取 Map10 主线任务 1040 后才能进入森之国。",
-                    storyDataManifest: null, hasStaticMapPuzzles: true),
+                    unlockTaskId: 1040, lockedEntryMessage: "完成并领取 Map10 主线任务 1040 后才能进入森之国。", hasStaticMapPuzzles: true),
                 [12] = new OfficialMainlineMapProfile(12, 155, 49, "Map12/UI/",
                     new[] { 1211, 1212, 1213, 1218, 1219, 1221, 1222, 1223, 4108, 4110, 4113 }, true, 98, 99,
                     defaultEntryPlacementId: 101, entityCatalogName: "native-catalog",
                     visibilityResource: "World/Mainline/Visibility/Map12/visibility",
                     bodiesResource: "World/Mainline/Visibility/Map12/bodies", fogResource: "World/Mainline/Fog/Map12",
-                    interactionResource: "Map12/interactions", interactionManifest: null, localChannelCount: 1,
+                    interactionResource: "Map12/interactions", localChannelCount: 1,
                     lockedEntryMessage: "激活森之国方尖碑后才能进入山之国。", hasStaticMapPuzzles: true),
                 [13] = new OfficialMainlineMapProfile(13, 158, 74, "Map13/UI/",
                     new[] { 1224, 1225, 1226, 1227, 1228, 1229, 1230, 1231, 4139, 4153, 4157, 4160, 4163 }, true, regionCount: 106, defaultEntryPlacementId: 11001,
                     visibilityResource: "Map13/grid-visibility", bodiesResource: "Map13/grid-entities",
                     fogResource: "World/Mainline/Fog/Map13",
-                    interactionResource: "Map13/interactions", interactionManifest: null, localChannelCount: 1,
-                    storyDataManifest: null, lockedEntryMessage: "完成山之国方尖碑后才能进入泽之国。", hasStaticMapPuzzles: true),
+                    interactionResource: "Map13/interactions", localChannelCount: 1, lockedEntryMessage: "完成山之国方尖碑后才能进入泽之国。", hasStaticMapPuzzles: true),
                 [14] = new OfficialMainlineMapProfile(14, 217, 85, "Map14/UI/",
                     new[] { 1255, 1256, 1257, 1258, 1259, 1260, 1261, 1262, 4209, 4210, 4211, 4212, 4213, 4228, 4229, 4236 },
                     true, 0, 111, 101,
                     visibilityResource: "World/Mainline/Visibility/Map14/visibility",
                     bodiesResource: "World/Mainline/Visibility/Map14/bodies", fogResource: "World/Mainline/Fog/Map14",
-                    interactionResource: "Map14/interactions", interactionManifest: null,
+                    interactionResource: "Map14/interactions",
                     requiresMiniMapPrefab: false, localChannelCount: 1,
                     playerViewResource: "Map13/BaseGround/player-view",
-                    entityPrefabCatalogResource: "Map14/Native/entity-prefab-catalog", entityPrefabManifest: null,
-                    battleDataManifest: null, storyDataManifest: null, hasStaticMapPuzzles: true),
+                    entityPrefabCatalogResource: "Map14/Native/entity-prefab-catalog", hasStaticMapPuzzles: true),
                 [15] = new OfficialMainlineMapProfile(15, 0, 0, null,
                     new[] { 115 }, true, 0, 1, 101,
                     visibilityResource: "World/Mainline/Visibility/Map15/visibility",
                     bodiesResource: "World/Mainline/Visibility/Map15/bodies", requiresMiniMapPrefab: false,
                     playerViewResource: "Map15/BaseGround/player-view", nativeGroundLabelResource: "Map15/Native/region-label-data",
                     nativeGroundPrefabResource: "Map15/Native/current-ground", localChannelCount: 1,
-                    storyDataManifest: null,
                     lockedEntryMessage: "通天塔入口尚未解锁，请先在入口处发起 14 天准备倒计时。",
                     usesPreparationUnlock: true), // Original root has no cloud; MiniMapPath is empty.
                 [16] = new OfficialMainlineMapProfile(16, 70, 6, null,
@@ -61,8 +57,8 @@ namespace Zjcs.Presentation.World
                     visibilityResource: "World/Mainline/Visibility/Map16/visibility",
                     bodiesResource: "World/Mainline/Visibility/Map16/bodies",
                     fogResource: "World/Mainline/Fog/Map16",
-                    interactionResource: "Map16/interactions", interactionManifest: null,
-                    localChannelCount: 1, battleDataManifest: null, storyDataManifest: null)
+                    interactionResource: "Map16/interactions",
+                    localChannelCount: 1)
             });
 
         public int MapClassId { get; }
@@ -81,7 +77,6 @@ namespace Zjcs.Presentation.World
         public string GridBodiesResource { get; }
         public string GridFogResource { get; }
         public string InteractionResource { get; }
-        public string InteractionManifest { get; }
         public bool RequiresMiniMapPrefab { get; }
         public int LocalChannelCount { get; }
         public string PlayerViewResource { get; }
@@ -89,9 +84,6 @@ namespace Zjcs.Presentation.World
         public string NativeGroundPrefabResource { get; }
         public string EntityPrefabCatalogResource { get; }
         internal string EntityCatalogResource { get; }
-        public string EntityPrefabManifest { get; }
-        public string BattleDataManifest { get; }
-        public string StoryDataManifest { get; }
         public MainlineMapFeatures Capabilities { get; }
         private readonly int unlockTaskId;
         private readonly string lockedEntryMessage;
@@ -100,11 +92,10 @@ namespace Zjcs.Presentation.World
         private OfficialMainlineMapProfile(int id, int stages, int stories, string nativeUiRoot, int[] conditions,
             bool runtimeEntryReady, int regionShadowCount = 0, int regionCount = 0, int defaultEntryPlacementId = 0,
             string visibilityResource = null, string bodiesResource = null, string fogResource = null,
-            string interactionResource = "World/Mainline/interactions", string interactionManifest = null,
+            string interactionResource = "World/Mainline/interactions",
             bool requiresMiniMapPrefab = true, string playerViewResource = null, string nativeGroundLabelResource = null,
             string nativeGroundPrefabResource = null, int localChannelCount = 1,
-            string entityPrefabCatalogResource = null, string entityPrefabManifest = null,
-            string battleDataManifest = null, string storyDataManifest = null,
+            string entityPrefabCatalogResource = null,
             int unlockTaskId = 0, string lockedEntryMessage = null, string entityCatalogName = "catalog",
             bool usesPreparationUnlock = false, bool hasStaticMapPuzzles = false)
         {
@@ -125,7 +116,6 @@ namespace Zjcs.Presentation.World
             GridBodiesResource = bodiesResource;
             GridFogResource = fogResource;
             InteractionResource = interactionResource;
-            InteractionManifest = interactionManifest;
             RequiresMiniMapPrefab = requiresMiniMapPrefab;
             Capabilities = MainlineMapFeatures.MapModel | MainlineMapFeatures.Hud
                 | MainlineMapFeatures.Regions | MainlineMapFeatures.Statues
@@ -140,9 +130,6 @@ namespace Zjcs.Presentation.World
             NativeGroundPrefabResource = nativeGroundPrefabResource;
             EntityPrefabCatalogResource = entityPrefabCatalogResource;
             EntityCatalogResource = Resource("Entities/" + entityCatalogName);
-            EntityPrefabManifest = entityPrefabManifest;
-            BattleDataManifest = battleDataManifest;
-            StoryDataManifest = string.IsNullOrWhiteSpace(storyDataManifest) ? battleDataManifest : storyDataManifest;
         }
 
         public string Resource(string path) => "Map" + MapClassId + "/" + path;

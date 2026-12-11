@@ -16,25 +16,13 @@ namespace Zjcs.Editor
 
         public static void ValidateProfileDataManifests()
         {
-            string[] battle = { null, null, null, null, null, null, null };
-            string[] story = { null, null, null, null, null, null, null };
-            string[] interaction = { null, null, null, null, null, null, null };
-            for (int mapId = 10; mapId <= 16; mapId++)
-            {
-                OfficialMainlineMapProfile profile = OfficialMainlineMapProfile.Get(mapId);
-                int index = mapId - 10;
-                if (profile.BattleDataManifest != battle[index] || profile.StoryDataManifest != story[index]
-                    || profile.InteractionManifest != interaction[index])
-                    throw new InvalidDataException("Mainline map source manifests differ from the pinned map inputs: " + mapId);
-            }
             OfficialMainlineMapProfile whaleIsland = OfficialMainlineMapProfile.Get(16);
             if (whaleIsland.IsRuntimeEntryReady || whaleIsland.NativeUiRoot != null || whaleIsland.RegionCount != 43
                 || whaleIsland.DefaultEntryPlacementId != 101 || whaleIsland.LocalChannelCount != 1
                 || whaleIsland.GridVisibilityResource != "World/Mainline/Visibility/Map16/visibility"
                 || whaleIsland.GridBodiesResource != "World/Mainline/Visibility/Map16/bodies"
                 || whaleIsland.GridFogResource != "World/Mainline/Fog/Map16"
-                || whaleIsland.InteractionResource != "Map16/interactions"
-                || string.IsNullOrEmpty(whaleIsland.InteractionManifest))
+                || whaleIsland.InteractionResource != "Map16/interactions")
                 throw new InvalidDataException("Whale Island data profile or entry readiness differs from its migrated inputs.");
             if (whaleIsland.RequiredAccessConditions.Count != 0
                 || Resources.Load<TextAsset>(whaleIsland.GridVisibilityResource) == null

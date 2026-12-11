@@ -20,15 +20,15 @@ namespace Zjcs.Presentation.World
         public static OfficialMainlineInteractionCatalog Load(int selectedMapClassId = 11)
         {
             var profile = OfficialMainlineMapProfile.Get(selectedMapClassId);
-            return Load(profile.InteractionResource, profile.InteractionManifest, selectedMapClassId, profile.RegionCount);
+            return Load(profile.InteractionResource, selectedMapClassId, profile.RegionCount);
         }
 
-        public static OfficialMainlineInteractionCatalog Load(string resource, string expectedManifest, int selectedMapClassId, int regionCount)
+        public static OfficialMainlineInteractionCatalog Load(string resource, int selectedMapClassId, int regionCount)
         {
             TextAsset source = Resources.Load<TextAsset>(resource);
             var result = source == null ? null : JsonUtility.FromJson<OfficialMainlineInteractionCatalog>(source.text);
             int[] expectedHeroes = result?.heroTemplateIds ?? new[] { 6570, 6571, 6572, 6573 };
-            if (result == null || result.manifest != expectedManifest || result.heroes == null
+            if (result == null || string.IsNullOrEmpty(result.manifest) || result.heroes == null
                 || expectedHeroes.Length == 0 || expectedHeroes.Distinct().Count() != expectedHeroes.Length
                 || result.heroes.Any(hero => hero == null)
                 || !result.heroes.Select(hero => hero.EntityClassId).SequenceEqual(expectedHeroes)

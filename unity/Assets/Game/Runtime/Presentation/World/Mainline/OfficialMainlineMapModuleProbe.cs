@@ -170,11 +170,11 @@ namespace Zjcs.Presentation.World
             if (regions.Length != 43 || regions.Any(region => region.MapClassId != 16))
                 throw new InvalidDataException("Whale Island profile did not load its 43 original interaction regions.");
             foreach (object[] invalid in new[] {
-                new object[] { "Map16/interactions", null, 16, 43 },
-                new object[] { "Map16/interactions", null, 13, 43 },
-                new object[] { "Map16/interactions", null, 16, 42 } })
+                new object[] { "Map16/missing-interactions", 16, 43 },
+                new object[] { "Map16/interactions", 13, 43 },
+                new object[] { "Map16/interactions", 16, 42 } })
             {
-                try { OfficialMainlineInteractionCatalog.Load((string)invalid[0], (string)invalid[1], (int)invalid[2], (int)invalid[3]); }
+                try { OfficialMainlineInteractionCatalog.Load((string)invalid[0], (int)invalid[1], (int)invalid[2]); }
                 catch (InvalidDataException) { continue; }
                 throw new InvalidDataException("The shared interaction loader accepted another source identity.");
             }

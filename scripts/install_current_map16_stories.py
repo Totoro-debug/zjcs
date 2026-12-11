@@ -1,7 +1,6 @@
 """Install only the existing Whale Island story closure after isolated Unity import."""
 import argparse
 import json
-import re
 from pathlib import Path
 
 from official_source import ROOT, OfficialSource
@@ -53,33 +52,18 @@ def install(work):
             previous[name] = sha(path.read_bytes())
             if 'graphs' in old:
                 assert set(old['graphs']) == set(json.loads(payload)['graphs']), 'Do not install unused stories'
-    profile = ROOT / 'unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapProfile.cs'
-    editor = ROOT / 'unity/Assets/Game/Editor/MainlineMapModuleValidation.cs'
-    raw_profile, raw_editor = profile.read_bytes(), editor.read_bytes()
-    updated_profile, count = re.subn(rb'(battleDataManifest: "884_156692", storyDataManifest: ")884_156692(")',
-                                   rb'\g<1>911_156995\2', raw_profile)
-    assert count == 1
-    match = re.search(rb'string\[\] story = \{([^}]+)\}', raw_editor)
-    assert match
-    values = re.findall(rb'"([0-9_]+)"', match[1])
-    assert len(values) == 7 and values[-1] == b'884_156692'
-    changed = match[0].rsplit(b'"884_156692"', 1)
-    updated_editor = raw_editor[:match.start()] + b'"911_156995"'.join(changed) + raw_editor[match.end():]
     proof = dict(manifest=source.version, apk_sha256=source.apk_sha256, passed=True,
         operation='Unity play-mode import of the installed seven-graph closure with production story DTOs; validate the removed option Text field through current localization, every source node and port, dialogue roles, the new disabled subgraph shady flag, and five-rope hand-in binding. This is data-format validation, not full map gameplay acceptance.',
         format_changed=True, result_sha256=sha(raw_result), fixture_inputs=overlay['inputs'],
         tool_checkout_representations=representations, files=overlay['files'], previous_outputs=previous,
         generator=dict(path=Path(__file__).relative_to(ROOT).as_posix(), sha256=sha(Path(__file__).read_bytes())),
-        profile_binding=dict(mapClassId=16, storyResource='Map16/stories', storyDataManifest=source.version))
+        resource_binding=dict(mapClassId=16, storyResource='Map16/stories'))
     for name, payload in files.items():
         (ROOT / name).write_bytes(payload)
-    assert profile.read_bytes() == raw_profile and editor.read_bytes() == raw_editor
-    profile.write_bytes(updated_profile)
-    editor.write_bytes(updated_editor)
     write_json(ROOT / 'assets/reference/official-map/current-map16-story-format-validation-source-manifest.json', proof)
     for name, payload in files.items():
         assert (ROOT / name).read_bytes() == payload
-    print('Installed existing Map16 story sources and runtime, preserving metadata and unrelated map gates.', flush=True)
+    print('Installed existing Map16 story sources and runtime, preserving metadata and existing resource identities.', flush=True)
 
 
 if __name__ == '__main__':
