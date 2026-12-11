@@ -73,7 +73,7 @@ def stage_story_graph(project):
 def island_battle_scene_resources():
     catalog_path = ROOT / 'unity/Assets/Official/Combat/Scenes/Resources/BattleScenes/catalog.json'
     scenes = json.loads(catalog_path.read_bytes())['scenes']
-    battles = json.loads((ROOT / 'unity/Assets/Official/World/Map/10/Resources/Map10/battle-runtime.json').read_bytes())
+    battles = json.loads((ROOT / 'unity/Assets/Official/World/Map/10/map10-battle-runtime.json').read_bytes())
     resource_root = catalog_path.parent.parent
     result = {catalog_path}
     for battle in battles['battleScenes']:
@@ -116,7 +116,7 @@ def island_battle_skill_resources():
     # Native entity catalogs use string addresses. A GUID-only walk from the
     # entry UI cannot discover skills first used by later island monsters.
     base = ROOT / 'unity/Assets/Game/Resources'
-    battle = json.loads((ROOT / 'unity/Assets/Official/World/Map/10/Resources/Map10/battle-runtime.json').read_bytes())
+    battle = json.loads((ROOT / 'unity/Assets/Official/World/Map/10/map10-battle-runtime.json').read_bytes())
     required = {skill['EntityId'] for roster in battle['monsterRosters'] for wave in roster['Waves']
         for unit in wave['Units'] for kind in ('ActiveSkills', 'PassiveSkills')
         for skill in unit.get(kind, []) if isinstance(skill, dict) and skill.get('EntityId', 0) > 0}
