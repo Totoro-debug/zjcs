@@ -1122,6 +1122,24 @@ namespace Zjcs.Presentation.Home
                 renderer.SetText(contentPath + "/Info/Time/TextTime", date);
                 renderer.SetText(contentPath + "/TextContent/ScrollRect/Viewport/Content/TextArticleTitle", mail.Subject);
                 renderer.SetText(contentPath + "/TextContent/ScrollRect/Viewport/Content/TextArticle", mail.Body);
+                if (hasAttachments)
+                {
+                    Transform awardGrid = Find(panel.transform, "BehGrid");
+                    if (awardGrid != null)
+                    {
+                        HomeUiRenderer attachmentRenderer = Renderer();
+                        foreach (OfflineHomeItemStack attachment in mail.Attachments)
+                        {
+                            if (attachment == null || attachment.ItemId <= 0 || attachment.Count <= 0) continue;
+                            Sprite itemIcon = host.ItemIcon(attachment.ItemId);
+                            if (!itemIcon) throw new InvalidOperationException(
+                                "Official home mail attachment icon is unavailable: " + attachment.ItemId);
+                            attachmentRenderer.Create("item", awardGrid, null);
+                            attachmentRenderer.SetSprite("/ItemIconDefault/Content/mask/icon", itemIcon);
+                            attachmentRenderer.SetText("/ItemIconDefault/Content/BgCountText/CountText", Format(attachment.Count));
+                        }
+                    }
+                }
                 renderer.SetActiveByName("MailContent", !hasAttachments);
                 renderer.SetActiveByName("MailContentGiveItem", hasAttachments);
                 renderer.SetActiveByName("PickUpBtn", hasAttachments && mail.Status < 2);
