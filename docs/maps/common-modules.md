@@ -16,6 +16,8 @@
 
 已有入口标记的状态显示按[当前入口配置来源](../../assets/reference/official-map/current-minimap-entry-state-prefab-source-manifest.json)替换完整状态到本地对象的配置列表，保留组件类型、字段结构、层级及资源身份；列表内容和长度取当前官方对象，沿用同格式直接替换约定。
 
+资源点管理器的已有独立预制体按[当前子层级来源](../../assets/reference/official-map/current-minimap-resource-manager-source-manifest.json)从官方小地图主预制体中的原生管理器节点提取，保留原本的独立根节点、字段结构和本地脚本绑定；动态资源 GUID 字典保持当前官方配置，资源目录分别维护来源。
+
 ## 区域等级
 
 区域内容等级读取 `Level`，位阶读取 `SubRank`；它们与人物等级、区域进入门槛分别维护，不互相替代。

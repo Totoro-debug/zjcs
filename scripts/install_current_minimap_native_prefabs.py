@@ -116,12 +116,21 @@ def stage(work,removal_path,selection_path,receipt=RECEIPT,only_names=None):
                 if sha(old)!=target['sha256']:old=old.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')
                 assert sha(old)==target['sha256']
                 meta=historical(removal['head'],path+'.meta')
+                subtree_name=None
+                if Path(relative).name=='ResourcePointManager.prefab':
+                    relative='Prefabs/Map/Map_13/MiniMap/MiniMap_13.prefab'
+                    subtree_name='MiniMapResourcePointManager'
                 for suffix in ('','.meta'):
                     name='ExportedProject/Assets/'+relative+suffix
                     assert sha(read((cache/'native-export'/name).relative_to(ROOT).as_posix()))==verified[name]
                 source_meta=(recovery.native/(relative+'.meta')).read_bytes()
                 bundle=re.search(rb'(?m)^  assetBundleName: (\S+)',source_meta)[1].decode()+'.bundle'
-                recovery.recover(Path(relative).stem,work/'recovered',bundle=bundle,native_relative=relative)
+                if subtree_name:
+                    native_docs=documents((recovery.native/relative).read_text('utf-8-sig'))
+                    native_root,=[pid for pid,doc in native_docs.items() if doc.get('GameObject',{}).get('m_Name')==subtree_name]
+                    original,=[obj for obj in apk.objects(bundle) if obj.type.name=='GameObject' and obj.peek_name()==subtree_name]
+                    recovery.recover(subtree_name,work/'recovered',bundle=bundle,native_relative=relative,source_root=original,native_root_id=native_root)
+                else:recovery.recover(Path(relative).stem,work/'recovered',bundle=bundle,native_relative=relative)
                 _,_,data,record=recovery.outputs[-1]
                 a=documents(old.decode('utf-8-sig').replace('\r\n','\n'));b=deepcopy(data['documents'])
                 assert a.keys()==b.keys(), 'Hierarchy object IDs changed'
