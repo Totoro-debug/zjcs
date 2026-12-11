@@ -1,0 +1,40 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator_sha256": "c3575e26fb7c111c68da51f42613d1454155a52cb344d18e0415aaf21e83f980",
+  "inputs": {
+    "assets/reference/commerce-components/accumulated-panel-animation-source-manifest.json": "83c8e876169fcb291f5b5762103ebcf509c728c716fbe0f9f90bf7eb5b631197",
+    "unity/Assets/Official/Commerce/Art/animations/AccumulatedPayPanel_Show.anim": "87adfe7189418e1145d476a107c320935e57b17a287071fa11bc9ca4b198167b",
+    "unity/Assets/Official/Commerce/Art/animations/AccumulatedPayPanel_Show.anim.meta": "be5024808204f21024e877ad07021f7438e4f0aab764230692ebeda285bb7f7d",
+    "output/validation/map14-entity-timeline-current-75421c43501246d79083ef95be1ca9b7/0b11bb5781ce56f124f55e08687be9d7.bundle": "19f7899c287763e95a3430b36f206213a6408a7855ebb56185b5c74860e99811",
+    ".tools/source-packages/current/native-conversion/native-export-source-manifest.json": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AnimationClip/AccumulatedPayPanel_Show.anim": "a862baadace74143ba0ae4b2d8adae06acde15f9eeacb8061911c12e1980558b",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Commerce/Art/animations/AccumulatedPayPanel_Show.anim",
+      "sha256": "87adfe7189418e1145d476a107c320935e57b17a287071fa11bc9ca4b198167b",
+      "meta_sha256": "be5024808204f21024e877ad07021f7438e4f0aab764230692ebeda285bb7f7d",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_pay_accumulatedpay.bundle",
+        "bundle_hash": "503e7970d188be91850b635a82fe71f5",
+        "path_id": "-4611456846825482089",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/503e7970d188be91850b635a82fe71f5.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 57485,
+        "bundle_sha256": "1bb2a90e41c619bda6855d1219c9af48ac9a8eb04484c4ffef433570469136dd"
+      },
+      "object_sha256": "83d967fc5bbdde343b589afddc783003371d4a0ad2a22f70c3cc8b53827a6876",
+      "historical_native_sha256": "83d967fc5bbdde343b589afddc783003371d4a0ad2a22f70c3cc8b53827a6876",
+      "current_export": {
+        "path": "ExportedProject/Assets/AnimationClip/AccumulatedPayPanel_Show.anim",
+        "sha256": "a862baadace74143ba0ae4b2d8adae06acde15f9eeacb8061911c12e1980558b",
+        "bytes": 9215
+      },
+      "adaptation": "Retain m_Legacy=1 for the existing Animation consumer; all other complete clip fields equal the current official conversion."
+    }
+  ],
+  "operation": "Bind only the already installed accumulated-pay opening AnimationClip. Current complete original bytes equal the authenticated historical object, with no non-null dependencies; existing installed payload and importer still equal their historical conversion receipt. Complete current exported curves, bindings, events and settings equal the installed projection after its documented legacy-player flag adaptation. Retain identical-format file, GUID and local ID without conversion or runtime validation; panel hierarchy and single-player commerce rules retain independent provenance."
+}

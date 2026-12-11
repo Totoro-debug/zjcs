@@ -8,6 +8,8 @@
 
 维护月卡、七日祈愿和星眷累计奖励；商城交易见[商城](commerce.md)。
 
+星眷累计奖励面板的既有开场动画按[当前动画来源](../../../assets/reference/commerce-components/current-accumulated-panel-animation-source-manifest.json)维护。完整官方片段、曲线、事件及绑定一致时沿用原载荷和资源身份，保留既有 Animation 播放器所需的 Legacy 标志；面板层级及离线交易规则分别维护来源。
+
 ## 自定义实现
 
 - 激活与续期采用已确认的离线支付，不接真实支付、退款或跨账号服务；有效期按本地时钟推进，回拨不重复领奖。
