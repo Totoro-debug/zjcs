@@ -46,8 +46,6 @@ namespace Zjcs.Presentation.World
 
             Map10RuntimeBattleData battles = Map10RuntimeBattleData.Parse(battleData.text);
             Map10RuntimeStoryData storyDataValue = JsonUtility.FromJson<Map10RuntimeStoryData>(storyData.text);
-            string expectedBattleManifest = MapProfile.BattleDataManifest;
-            string expectedStoryManifest = MapProfile.StoryDataManifest;
             puzzleRules = MainlineMapEntityRestore.ReadPuzzleRules(mapClassId, storyDataValue);
             statues.witchInfos = storyDataValue?.witchInfos ?? Array.Empty<Map11RuntimeWitchInfo>();
             statues.witchResults = storyDataValue?.witchResultEffects ?? Array.Empty<Map11RuntimeWitchResult>();
@@ -66,14 +64,14 @@ namespace Zjcs.Presentation.World
             }
             int expectedStages = MapProfile.StageCount;
             int expectedStories = MapProfile.StoryCount;
-            if (battles == null || battles.manifest != expectedBattleManifest || battles.mapClassId != mapClassId
+            if (battles == null || battles.mapClassId != mapClassId
                 || battles.stages == null || battles.monsterRosters == null || battles.battleScenes == null
                 || battles.stages.Length != expectedStages || battles.monsterRosters.Length != expectedStages
                 || (mapClassId == 11 && (battles.entityStageBindings == null || battles.entityStageBindings.Length != 591))
                 || (mapClassId == 12 && (battles.entityStageBindings == null || battles.entityStageBindings.Length != 858))
                 || (mapClassId == 14 && (battles.entityStageBindings == null || battles.entityStageBindings.Length != 909
                     || battles.battleScenes.Length != 20))
-                || storyDataValue == null || storyDataValue.manifest != expectedStoryManifest
+                || storyDataValue == null
                 || storyDataValue.mapClassId != mapClassId || storyDataValue.stories == null
                 || storyDataValue.dialogRoles == null || storyDataValue.mapLogicTags == null
                 || storyDataValue.mapTalkEntries == null || storyDataValue.mapTalkConditions == null

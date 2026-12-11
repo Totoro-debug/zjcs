@@ -138,14 +138,10 @@ namespace Zjcs.Presentation.World
             PlayerViewResource = playerViewResource ?? (nativeUiRoot == null ? null : "Map" + id + "/BaseGround/player-view");
             NativeGroundLabelResource = nativeGroundLabelResource;
             NativeGroundPrefabResource = nativeGroundPrefabResource;
-            if (string.IsNullOrWhiteSpace(entityPrefabCatalogResource) != string.IsNullOrWhiteSpace(entityPrefabManifest))
-                throw new ArgumentException("Entity prefab resource and source manifest must be configured together.");
             EntityPrefabCatalogResource = entityPrefabCatalogResource;
             EntityCatalogResource = Resource("Entities/" + entityCatalogName);
             EntityPrefabManifest = entityPrefabManifest;
-            BattleDataManifest = string.IsNullOrWhiteSpace(battleDataManifest)
-                ? throw new ArgumentException("A battle source manifest is required.", nameof(battleDataManifest))
-                : battleDataManifest;
+            BattleDataManifest = battleDataManifest;
             StoryDataManifest = string.IsNullOrWhiteSpace(storyDataManifest) ? battleDataManifest : storyDataManifest;
         }
 

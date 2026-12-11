@@ -42,7 +42,7 @@ namespace Zjcs.Presentation.World
             TextAsset source = Resources.Load<TextAsset>(MapResource("story-spatial"));
             storySpatial = source == null ? null : JsonUtility.FromJson<StorySpatialPayload>(source.text);
             int expectedCount = mapClassId == 10 ? 29 : mapClassId == 12 ? 138 : mapClassId == 13 ? 150 : mapClassId == 14 ? 158 : 113;
-            if (storySpatial == null || storySpatial.manifest != (mapClassId >= 10 && mapClassId <= 14 ? null : null)
+            if (storySpatial == null
                 || storySpatial.mapClassId != mapClassId
                 || storySpatial.Entities == null || storySpatial.Entities.Length != expectedCount
                 || storySpatial.PlayerArroundRangeSize == null || storySpatial.PlayerArroundRangeSize.X <= 0
