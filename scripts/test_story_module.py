@@ -21,6 +21,8 @@ def run(editor, output):
                ROOT / 'unity/Assets/Game/Runtime/Offline/Story/StoryStateWaits.cs',
                ROOT / 'unity/Assets/Game/Runtime/Offline/Story/StoryMapClickWait.cs',
                ROOT / 'unity/Assets/Game/Runtime/Offline/Story/StoryEntityClickWait.cs',
+               ROOT / 'unity/Assets/Game/Runtime/Offline/Story/StoryEquipmentWearGuide.cs',
+               ROOT / 'scripts/fixtures/story_equipment_wear_guide_validation.cs',
                ROOT / 'scripts/fixtures/story_entity_click_wait_validation.cs',
                ROOT / 'unity/Assets/Game/Runtime/Offline/Story/StoryNearestEntityQuery.cs',
                ROOT / 'scripts/fixtures/story_nearest_entity_validation.cs',

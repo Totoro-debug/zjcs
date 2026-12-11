@@ -1,0 +1,19 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "verified_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/MapWearEquipNode.cs": "630dc851126b39f3cc0f2110eca7121c87eb2aaf75e9ea121e9b92c627f6f33a",
+    ".tools/source-packages/current/official-code/client-source/StoryActionWaitWindowOpen.cs": "029dba96f0a0d04aef93b59e773a902952a37f0e7c589d4e5fce328c42dbfd46",
+    ".tools/source-packages/current/official-code/client-source/StoryActionWaitWindowClose.cs": "6c1106106fb98c28cdaf2f9755cf31996672efe88ac1889358edeaab8b4344ae",
+    ".tools/source-packages/current/official-code/client-source/CharacterPanelEquipListPanel.cs": "f9bb3de60dbf511b6f880404231bfce0722ac3aefa74624e0f0d53dd9331a845",
+    ".tools/source-packages/current/official-code/client-source/PlayerDetailInfoPanel.cs": "8ebb2c4159337ec1137bde11dacd40130db96a29232451b3ea7dd26330c3b149",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Offline/Story/StoryEquipmentWearGuide.cs": "e99e13337e337537173d603a12bc950c33186e6ce6dda13eef7e2d38232b51f3",
+    "scripts/fixtures/story_equipment_wear_guide_validation.cs": "e8983a475924c30bf885a32ae1a7255fbb29ccc7d9785cc8fe33ca280d1d47dc"
+  },
+  "operation": "Preserve configured equipment position order, OnlyEmptyPos eligibility, candidate filtering, actual list-open and compare-open notifications, first rendered row wait, comparison-close wait, final scroll-drag restoration and observer/mask cleanup. Scene adapters must bind the original player-detail window, item eligibility, window events and authored mask settings. This rule module is not yet wired into map story execution."
+}
