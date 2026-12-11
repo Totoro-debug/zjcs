@@ -12,6 +12,8 @@
 
 工程与依赖版本由工程配置和现有启动工具确定，文档不重复登记。启动、存档选择和创角分别见[启动页](../startup/startup.md)、[设置与存档](../settings/settings-and-save.md)和[角色创建](../character/character-creation.md)。
 
+共享兼容库原有版权声明按[当前发布者来源](../../assets/reference/official-map/current-shared-license-texts-source-manifest.json)从完整发布者包或其固定源码取回，保留原文、文本格式及 GUID；只恢复原已使用声明，库载荷、运行绑定及其当前来源分别维护。
+
 Unity 资源和目录的元数据与对应输入一起提交，避免构建时临时生成新的资源身份。固定源码快照继续拒绝未登记输入，不以忽略自动生成文件替代补齐源文件。
 
 稀疏着色器按[素材迁移约定](../asset-management.md#android-资源迁移到-windows)编译和核对。
