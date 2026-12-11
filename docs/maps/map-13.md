@@ -14,6 +14,8 @@
 
 已有 NPC 剧情演出预制体按[当前演出来源](../../assets/reference/official-map/current-map13-npc-playable-prefabs-source-manifest.json)接入官方完整层级、时间轴与托管字段，保留原脚本映射、对象编号和 GUID；格式一致时直接替换，演出资源之外的剧情配置分别维护。
 
+上述 NPC 演出和神社旗帜场景的原加载目录按[当前目录来源](../../assets/reference/official-map/current-map13-loading-catalogs-source-manifest.json)使用当前官方 GUID 或包内路径关联完整预制体根对象；保留原加载键、目录格式及资源身份，不增加新的目录条目。
+
 既有旗帜循环动画、时钟片段及控制器按[当前动画来源配置](../../assets/reference/official-map/current-map13-flag-animations-source-manifest.json)维护。完整官方资源包和骨骼输入一致时沿用已核实的解码配置、Unity 原生动画载荷及 GUID；纹理、着色器、网格与场景实例分别维护来源。
 
 三份既有旗帜数据及原加载目录按[当前数据来源](../../assets/reference/official-map/current-map13-flag-data-source-manifest.json)重新接入；骨骼层级、权重顶点、图集 UV 和缩放取当前官方对象，旋转曲线复用已有当前动画，保留本地数据格式和 GUID。
