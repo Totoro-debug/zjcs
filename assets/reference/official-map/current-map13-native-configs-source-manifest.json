@@ -1,0 +1,664 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/code-manifest.json",
+      "sha256": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export-source-manifest.json",
+      "sha256": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/ScriptableConfig/Modules/CombatRating/CombatRatingConfig.asset",
+      "sha256": "7ebb376da33a9932ecb2e05bffd6bac4db85f754baa61f817f674db2655a163c"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/ScriptableConfig/Modules/CombatRating/CombatRatingConfig.asset.meta",
+      "sha256": "6971896e8db4c08e476110fdfb21c2acc3e1e4dee7cf165f9878a2dfccab86b5"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Settings/Volume/Global Volume Profile.asset",
+      "sha256": "eec02c0de7320ef2f5fd2b3f57f15844b63eee1fabfb26967642b79ae889b1cc"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Settings/Volume/Global Volume Profile.asset.meta",
+      "sha256": "f656e5f9a0d03fd41878866871c8125db48e79fa2bb997f5de2bb8918bed0648"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/NativeMap13Labels/CombatRatingConfig.cs",
+      "sha256": "e35693bd170a53c9e48d6dddfc516a0ae6bc330d42233910ff188cd98a2d21ea"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/NativeMap13Labels/CombatRatingConfig.cs.meta",
+      "sha256": "d3b5be1f66a8d0d381620744a86ecfe34e102f900fd218d29a47d99f650e0861"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Map13/Native/combat-rating-config.asset",
+      "sha256": "73da8d9913c3ca73472bc854b2aabb302261ed20c1e22b92289a584dc34544e2",
+      "meta_sha256": "aa13c0df3a4ad5207711ce043c293fdc09e5387c6f15aecb142f382b5ad83d49",
+      "objects": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_scriptableconfig_modules_combatrating.bundle",
+            "bundle_hash": "c2e6ae226857a3a7f966c017bd678fdf",
+            "path_id": "-8492902975560978591",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c2e6ae226857a3a7f966c017bd678fdf.bundle",
+            "raw_size": 1073,
+            "raw_sha256": "b835a0de344a6dbee17d80a936503300eaff57c09ae4ab60b0c2a50c872ca485"
+          },
+          "object_sha256": "a11ebca7faa81c49d7dd07f24ad35640e875825896b59b07f66facc15126c7da",
+          "local_file_id": 11400000,
+          "native_fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 1,
+              "m_PathID": -6750397574935377555
+            },
+            "m_Name": "CombatRatingConfig",
+            "mTypeToThemes": {
+              "mSerializeBuffer": [
+                {
+                  "Key": 3,
+                  "Value": 0
+                },
+                {
+                  "Key": 4,
+                  "Value": 1
+                },
+                {
+                  "Key": 5,
+                  "Value": 2
+                },
+                {
+                  "Key": 0,
+                  "Value": 3
+                },
+                {
+                  "Key": 1,
+                  "Value": 4
+                },
+                {
+                  "Key": 2,
+                  "Value": 5
+                },
+                {
+                  "Key": 6,
+                  "Value": 6
+                },
+                {
+                  "Key": 7,
+                  "Value": 7
+                }
+              ]
+            },
+            "mColorTemplates": [
+              {
+                "Memo": "Normal",
+                "LevelColors": {
+                  "mSerializeBuffer": [
+                    {
+                      "Key": 0,
+                      "Value": {
+                        "r": 0.4901960790157318,
+                        "g": 0.4901960790157318,
+                        "b": 0.4901960790157318,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 1,
+                      "Value": {
+                        "r": 0.6196078658103943,
+                        "g": 0.6392157077789307,
+                        "b": 0.13725490868091583,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 2,
+                      "Value": {
+                        "r": 0.8784313797950745,
+                        "g": 0.7450980544090271,
+                        "b": 0.0,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 3,
+                      "Value": {
+                        "r": 0.9098039269447327,
+                        "g": 0.5764706134796143,
+                        "b": 0.3176470696926117,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 4,
+                      "Value": {
+                        "r": 0.8901960849761963,
+                        "g": 0.32549020648002625,
+                        "b": 0.32549020648002625,
+                        "a": 1.0
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Memo": "HyperLink",
+                "LevelColors": {
+                  "mSerializeBuffer": [
+                    {
+                      "Key": 0,
+                      "Value": {
+                        "r": 0.6549019813537598,
+                        "g": 0.6549019813537598,
+                        "b": 0.6549019813537598,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 1,
+                      "Value": {
+                        "r": 0.7960784435272217,
+                        "g": 0.8156862854957581,
+                        "b": 0.4000000059604645,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 2,
+                      "Value": {
+                        "r": 0.9098039269447327,
+                        "g": 0.7568627595901489,
+                        "b": 0.3176470696926117,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 3,
+                      "Value": {
+                        "r": 0.9098039269447327,
+                        "g": 0.5764706134796143,
+                        "b": 0.3176470696926117,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 4,
+                      "Value": {
+                        "r": 0.8901960849761963,
+                        "g": 0.32549020648002625,
+                        "b": 0.32549020648002625,
+                        "a": 1.0
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Memo": "TaskWindow",
+                "LevelColors": {
+                  "mSerializeBuffer": [
+                    {
+                      "Key": 0,
+                      "Value": {
+                        "r": 0.7333333492279053,
+                        "g": 0.7333333492279053,
+                        "b": 0.7333333492279053,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 1,
+                      "Value": {
+                        "r": 0.7058823704719543,
+                        "g": 0.8823529481887817,
+                        "b": 0.3803921639919281,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 2,
+                      "Value": {
+                        "r": 0.9333333373069763,
+                        "g": 0.7764706015586853,
+                        "b": 0.1764705926179886,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 3,
+                      "Value": {
+                        "r": 0.8980392217636108,
+                        "g": 0.49803921580314636,
+                        "b": 0.16862745583057404,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 4,
+                      "Value": {
+                        "r": 0.8039215803146362,
+                        "g": 0.33725491166114807,
+                        "b": 0.3294117748737335,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": -1,
+                      "Value": {
+                        "r": 0.7058823704719543,
+                        "g": 0.886274516582489,
+                        "b": 0.38823530077934265,
+                        "a": 1.0
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Memo": "StageDemonBattlefield",
+                "LevelColors": {
+                  "mSerializeBuffer": [
+                    {
+                      "Key": 0,
+                      "Value": {
+                        "r": 0.886274516582489,
+                        "g": 0.886274516582489,
+                        "b": 0.886274516582489,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 1,
+                      "Value": {
+                        "r": 0.7960784435272217,
+                        "g": 0.8980392217636108,
+                        "b": 0.3294117748737335,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 2,
+                      "Value": {
+                        "r": 0.8784313797950745,
+                        "g": 0.8156862854957581,
+                        "b": 0.2980392277240753,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 3,
+                      "Value": {
+                        "r": 0.8980392217636108,
+                        "g": 0.5333333611488342,
+                        "b": 0.21568627655506134,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 4,
+                      "Value": {
+                        "r": 0.8941176533699036,
+                        "g": 0.32156863808631897,
+                        "b": 0.32156863808631897,
+                        "a": 1.0
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Memo": "Map",
+                "LevelColors": {
+                  "mSerializeBuffer": [
+                    {
+                      "Key": 0,
+                      "Value": {
+                        "r": 0.0,
+                        "g": 0.0,
+                        "b": 0.0,
+                        "a": 0.5882353186607361
+                      }
+                    },
+                    {
+                      "Key": 1,
+                      "Value": {
+                        "r": 0.3843137323856354,
+                        "g": 0.6431372761726379,
+                        "b": 0.29411765933036804,
+                        "a": 0.5882353186607361
+                      }
+                    },
+                    {
+                      "Key": 2,
+                      "Value": {
+                        "r": 0.6627451181411743,
+                        "g": 0.5960784554481506,
+                        "b": 0.21960784494876862,
+                        "a": 0.5882353186607361
+                      }
+                    },
+                    {
+                      "Key": 3,
+                      "Value": {
+                        "r": 0.6470588445663452,
+                        "g": 0.42352941632270813,
+                        "b": 0.2235294133424759,
+                        "a": 0.5882353186607361
+                      }
+                    },
+                    {
+                      "Key": 4,
+                      "Value": {
+                        "r": 0.6470588445663452,
+                        "g": 0.27450981736183167,
+                        "b": 0.2235294133424759,
+                        "a": 0.5882353186607361
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Memo": "MiniMap",
+                "LevelColors": {
+                  "mSerializeBuffer": [
+                    {
+                      "Key": 0,
+                      "Value": {
+                        "r": 0.7647058963775635,
+                        "g": 0.7647058963775635,
+                        "b": 0.7647058963775635,
+                        "a": 0.9019607901573181
+                      }
+                    },
+                    {
+                      "Key": 1,
+                      "Value": {
+                        "r": 0.7647058963775635,
+                        "g": 0.9803921580314636,
+                        "b": 0.33725491166114807,
+                        "a": 0.9019607901573181
+                      }
+                    },
+                    {
+                      "Key": 2,
+                      "Value": {
+                        "r": 1.0,
+                        "g": 0.8039215803146362,
+                        "b": 0.08627451211214066,
+                        "a": 0.9019607901573181
+                      }
+                    },
+                    {
+                      "Key": 3,
+                      "Value": {
+                        "r": 1.0,
+                        "g": 0.48627451062202454,
+                        "b": 0.01568627543747425,
+                        "a": 0.9019607901573181
+                      }
+                    },
+                    {
+                      "Key": 4,
+                      "Value": {
+                        "r": 0.8941176533699036,
+                        "g": 0.32156863808631897,
+                        "b": 0.32156863808631897,
+                        "a": 0.9019607901573181
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Memo": "LegionFight",
+                "LevelColors": {
+                  "mSerializeBuffer": [
+                    {
+                      "Key": 0,
+                      "Value": {
+                        "r": 0.886274516582489,
+                        "g": 0.886274516582489,
+                        "b": 0.886274516582489,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 1,
+                      "Value": {
+                        "r": 0.7960784435272217,
+                        "g": 0.8980392217636108,
+                        "b": 0.3294117748737335,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 2,
+                      "Value": {
+                        "r": 0.8784313797950745,
+                        "g": 0.8156862854957581,
+                        "b": 0.2980392277240753,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 3,
+                      "Value": {
+                        "r": 0.8980392217636108,
+                        "g": 0.5333333611488342,
+                        "b": 0.21568627655506134,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 4,
+                      "Value": {
+                        "r": 0.8941176533699036,
+                        "g": 0.32156863808631897,
+                        "b": 0.32156863808631897,
+                        "a": 1.0
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Memo": "NpcAdventure",
+                "LevelColors": {
+                  "mSerializeBuffer": [
+                    {
+                      "Key": 0,
+                      "Value": {
+                        "r": 0.886274516582489,
+                        "g": 0.886274516582489,
+                        "b": 0.886274516582489,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 1,
+                      "Value": {
+                        "r": 0.7960784435272217,
+                        "g": 0.8980392217636108,
+                        "b": 0.3294117748737335,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 2,
+                      "Value": {
+                        "r": 0.8784313797950745,
+                        "g": 0.8156862854957581,
+                        "b": 0.2980392277240753,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 3,
+                      "Value": {
+                        "r": 0.8980392217636108,
+                        "g": 0.5333333611488342,
+                        "b": 0.21568627655506134,
+                        "a": 1.0
+                      }
+                    },
+                    {
+                      "Key": 4,
+                      "Value": {
+                        "r": 0.8941176533699036,
+                        "g": 0.32156863808631897,
+                        "b": 0.32156863808631897,
+                        "a": 1.0
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "format": "Same complete native field layout, local object IDs and script bindings; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeCamera/GlobalVolumeProfile.asset",
+      "sha256": "4daa07dd99d718729584ff61a4a7b6437227c8a67ac5d1359f0e889755fb2b36",
+      "meta_sha256": "bf7d32b009f3ac09ecd6576950c3e93a667f7f08ae86ac7f9fd7c18ca9719328",
+      "objects": [
+        {
+          "source": {
+            "bundle": "defaultpackage_share_bf44384c8a57eac724f9698ecf24f03f.bundle",
+            "bundle_hash": "7d86783b2c01ec1ff2d915b31a8be465",
+            "path_id": "3114153764899500196",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7d86783b2c01ec1ff2d915b31a8be465.bundle",
+            "raw_size": 750,
+            "raw_sha256": "7d51b0bf7e83f89f53f60a04b6fba0dcd97d4088d82c853fb4730a1e45fc152b"
+          },
+          "object_sha256": "bc4c2f1b5faa40b33b124b5ea9afdb3bc145255f223d94ea9d20995f4ade2534",
+          "local_file_id": 11400000,
+          "native_fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -4690247257066454038
+            },
+            "m_Name": "Global Volume Profile",
+            "components": [
+              {
+                "m_FileID": 0,
+                "m_PathID": 9181479157273178276
+              }
+            ]
+          }
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_share_bf44384c8a57eac724f9698ecf24f03f.bundle",
+            "bundle_hash": "7d86783b2c01ec1ff2d915b31a8be465",
+            "path_id": "9181479157273178276",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/7d86783b2c01ec1ff2d915b31a8be465.bundle",
+            "raw_size": 750,
+            "raw_sha256": "7d51b0bf7e83f89f53f60a04b6fba0dcd97d4088d82c853fb4730a1e45fc152b"
+          },
+          "object_sha256": "a0896e1bdc7b0c861ba239467f4530cceac7fa270a6022663d8bb52fa55622ac",
+          "local_file_id": 11400001,
+          "native_fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": 8237308489571569010
+            },
+            "m_Name": "Bloom",
+            "active": 1,
+            "skipIterations": {
+              "m_OverrideState": 1,
+              "m_Value": 5
+            },
+            "threshold": {
+              "m_OverrideState": 1,
+              "m_Value": 1.2999999523162842
+            },
+            "intensity": {
+              "m_OverrideState": 1,
+              "m_Value": 1.0
+            },
+            "scatter": {
+              "m_OverrideState": 0,
+              "m_Value": 0.699999988079071
+            },
+            "clamp": {
+              "m_OverrideState": 0,
+              "m_Value": 10.0
+            },
+            "tint": {
+              "m_OverrideState": 0,
+              "m_Value": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              }
+            },
+            "highQualityFiltering": {
+              "m_OverrideState": 0,
+              "m_Value": 0
+            },
+            "downscale": {
+              "m_OverrideState": 0,
+              "m_Value": 0
+            },
+            "maxIterations": {
+              "m_OverrideState": 1,
+              "m_Value": 5
+            },
+            "dirtTexture": {
+              "m_OverrideState": 0,
+              "m_Value": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "dimension": 1
+            },
+            "dirtIntensity": {
+              "m_OverrideState": 0,
+              "m_Value": 0.0
+            }
+          }
+        }
+      ],
+      "format": "Same complete native field layout, local object IDs and script bindings; direct replacement"
+    }
+  ],
+  "operation": "Rebuild only the existing combat-rating colors and volume/Bloom configuration from complete current native fields; retain local asset identity, script binding and volume component order"
+}
