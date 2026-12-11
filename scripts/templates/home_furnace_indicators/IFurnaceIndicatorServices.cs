@@ -6,6 +6,15 @@ using Zjcs.Official.ProfessionUI;
 
 namespace Zjcs.Official.HomeFurnaceIndicators
 {
+    public interface IFurnaceGemTipScope
+    {
+        UnityEvent OnCanMergeStateChanged { get; }
+        bool CanMergeState { get; }
+    }
+    public interface IFurnaceTipNodeServices : IFurnaceIndicatorServices
+    {
+        IFurnaceGemTipScope GemScope { get; }
+    }
     public interface IFurnaceIndicatorServices
     {
         ICookingViewPlayer Player { get; }

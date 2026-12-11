@@ -1,0 +1,91 @@
+// Fixed official furnace entry controls; explicit shared role services.
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.Events;
+using Zjcs.Official.CookingUI;
+using Zjcs.Official.ProfessionUI;
+using RedDotItemBase = Zjcs.Official.ProfessionUI.ProfessionRedDotItemBase;
+using CookingInfo = Zjcs.Official.CookingUI.ICookingViewRecipe;
+using CookingInfoParser = Zjcs.Official.CookingUI.ICookingViewCatalog;
+using Player = Zjcs.Official.CookingUI.ICookingViewPlayer;
+using PlayerItemDataWrap = Zjcs.Official.ProfessionUI.IProfessionItemData;
+using AwardSourceData = System.Object;
+using ItemType = Zjcs.Official.TreasurePanelData.ItemType;
+namespace Zjcs.Official.HomeFurnaceIndicators {
+
+[Serializable]
+public class TipDotNewCookingConditionNode : TipDotConditionNodeBase
+{
+    [field: NonSerialized] public IFurnaceTipNodeServices Services { private get; set; }
+
+	public List<CookingType> EffectType;
+
+	private List<CookingInfo> mUnlockedList = new List<CookingInfo>();
+
+	private IDisposable mEventDisposable;
+
+
+
+	public override void Init()
+	{
+		base.Init();
+		mEventDisposable = null;
+		mEventDisposable = Services.SubscribeNewMarks(OnNewMarkUpdate);
+	}
+
+	public override void Release()
+	{
+		mEventDisposable?.Dispose();
+		base.Release();
+	}
+
+	private void OnNewMarkUpdate()
+	{
+		SetDirty();
+	}
+
+	public override bool CheckShowTip()
+	{
+		foreach (CookingType item in EffectType)
+		{
+			Services.GetUnlockedCookingByEffectType((int)item, Services.Player, ref mUnlockedList);
+			if (mUnlockedList.Count <= 0)
+			{
+				return false;
+			}
+			foreach (CookingInfo mUnlocked in mUnlockedList)
+			{
+				if (Services.NewMarks.IsNew(mUnlocked.Id))
+				{
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	public override TipDotNodeBase Clone()
+	{
+		TipDotNewCookingConditionNode tipDotNewCookingConditionNode = new TipDotNewCookingConditionNode();
+		tipDotNewCookingConditionNode.Fill(this);
+		return tipDotNewCookingConditionNode;
+	}
+
+	public virtual void Fill(TipDotNodeBase source)
+	{
+		TipDotNewCookingConditionNode tipDotNewCookingConditionNode = source as TipDotNewCookingConditionNode;
+		if (tipDotNewCookingConditionNode == null)
+		{
+			throw new ArgumentException(GetType().Name, nameof(source));
+		}
+		Fill(tipDotNewCookingConditionNode);
+	}
+
+	public void Fill(TipDotNewCookingConditionNode obj)
+	{
+		EffectType = obj.EffectType == null ? null : new List<CookingType>(obj.EffectType);
+	}
+}
+}

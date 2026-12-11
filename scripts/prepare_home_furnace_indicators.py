@@ -11,6 +11,7 @@ from prepare_partner_ui_helpers import meta
 DEST=ROOT/'unity/Assets/Game/Runtime/Official/HomeFurnaceIndicators'
 RECEIPT=ROOT/'assets/reference/home-furnace-indicators-source-manifest.json'
 NAMES=('CookingEntryRedDotItem','CookingEntryNewMarkItem','CookingFormulaLearnableRedDotItem','GemCanMergeRedDotItem','GemInlayGo')
+NODES=('TipDotCookingMakeConditionNode','TipDotCookingFormulaLearnConditionNode','TipDotHasNewCookingConditionNode','TipDotNewCookingConditionNode','TipDotGemCanMergeConditionNode')
 HEADER='''// Fixed official furnace entry controls; explicit shared role services.
 using System;
 using System.Collections.Generic;
@@ -53,18 +54,28 @@ def adapt(name,original):
     text=text.replace('MeManager.MainPlayer.IsFunctionLimit(FunctionType.GemMerge)', 'Services.GemMergeLimited')
     text=text.replace('MeManager.MainPlayer.IsFunctionLimit(FunctionType.InlayGem)', 'Services.InlayLimited')
     text=text.replace('MeManager.MainPlayer','Services.Player')
-    text=text.replace('GemMergeManager != null','Services.GemManagerAvailable').replace('GemMergeManager == null','!Services.GemManagerAvailable')
-    text=text.replace('GemMergeManager.', 'Services.')
+    if name!='TipDotGemCanMergeConditionNode':
+        text=text.replace('GemMergeManager != null','Services.GemManagerAvailable').replace('GemMergeManager == null','!Services.GemManagerAvailable')
+        text=text.replace('GemMergeManager.', 'Services.')
     text,count=re.subn(r'WindowManager.Instance.Popup\(\(EquipPromotePanel go\) =>\s*\{\s*go.Init\(EquipPos.Weapon, EquipPromotePanel.TabType.Inlay, isWithoutTabGroup: true, isHideRedDot: true\);\s*\}\);',
         'Services.ShowWeaponInlay(withoutTabGroup: true, hideRedDot: true);',text)
     if name=='GemInlayGo' and count!=1:raise ValueError('Original weapon inlay navigation changed')
-    for token in ('Framework.', 'Parsers.', 'MeManager.', 'WindowManager.', 'Disposable.AddTo', 'ISubscriber<', 'GemMergeManager', 'CookingNewMarkManager'):
+    if name in NODES:
+        text=re.sub(r'^\[MenuPath\([^\n]+\)\]\n','',text,flags=re.M)
+        text=text.replace(', IFillable<TipDotNodeBase>','').replace('public IFurnaceIndicatorServices Services','[field: NonSerialized] public IFurnaceTipNodeServices Services')
+        text=text.replace('public class '+name,'[Serializable]\npublic class '+name,1)
+        text=text.replace('CloneableHelper.ThrowException(source == null, GetType().Name);','throw new ArgumentException(GetType().Name, nameof(source));')
+        text=re.sub(r'ClonerResolver.Instance.GetClonerWithVerify<List<CookingType>>\(\).Fill\(ref (\w+), obj.\1\);',
+            r'\1 = obj.\1 == null ? null : new List<CookingType>(obj.\1);',text)
+        text=text.replace('private IGemMergeManager GemMergeManager => NodeManager.ScopeDataCollector?.GemMergeManager;',
+            'private IFurnaceGemTipScope GemMergeManager => Services.GemScope;')
+    for token in ('Framework.', 'Parsers.', 'MeManager.', 'WindowManager.', 'Disposable.AddTo', 'ISubscriber<', 'CookingNewMarkManager','ClonerResolver','CloneableHelper','NodeManager.ScopeDataCollector'):
         if token in text:raise ValueError('Unbound original indicator dependency: '+name+' / '+token)
     return (HEADER+'\n'.join(line.rstrip() for line in text.splitlines())+'\n}\n').encode()
 
 def prepare(check=False):
     source=OfficialSource();code=source.prepared_path/'official-code'
-    originals={name:code/'client-source'/(name+'.cs') for name in NAMES}
+    originals={name:code/'client-source'/(name+'.cs') for name in (*NAMES,*NODES)}
     enums={name:code/'common-source/Common'/(name+'.cs') for name in ('CookingType','ItemType','EFurniture','FunctionType')}
     inputs=source.verify_code_files([*originals.values(),*enums.values()])
     template=ROOT/'scripts/templates/home_furnace_indicators/IFurnaceIndicatorServices.cs'
@@ -88,7 +99,7 @@ def prepare(check=False):
     for path in (Path(__file__),template,ROOT/'scripts/test_home_furnace_indicators.ps1',ROOT/'scripts/fixtures/home_furnace_indicators_validation.cs'):
         inputs[path.relative_to(ROOT).as_posix()]=sha(path.read_bytes())
     record=dict(manifest=source.version,inputs=inputs,outputs={p.relative_to(ROOT).as_posix():sha(raw) for p,raw in outputs.items()},
-        scope='Original furnace entry indicator methods, subscriptions and weapon inlay dispatch. Actual role service binding, native window rendering and full building remain separate.')
+        scope='Original furnace entry indicators, cooking/gem graph nodes, subscriptions, cloning and weapon inlay dispatch. Actual role service binding, native window rendering and full building remain separate.')
     raw=(json.dumps(record,ensure_ascii=False,indent=2)+'\n').encode()
     if check:
         if RECEIPT.read_bytes()!=raw:raise ValueError('Indicator source receipt differs')

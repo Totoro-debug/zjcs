@@ -24,10 +24,11 @@ public static class HomeFurnaceIndicatorsValidation
         public bool IsLimit(ICookingViewPlayer player)=>Limited;public long CalcCanMakeCount(ICookingViewPlayer player)=>Make?1:0;public bool CanMake(ICookingViewPlayer player)=>Make;public float RecoveryPercent(ICookingViewPlayer player)=>.5f;
     }
     sealed class Release:IDisposable{public Action Action;public void Dispose(){Action?.Invoke();Action=null;}}
-    sealed class Services:IFurnaceIndicatorServices,ICookingViewPlayer,ICookingViewCatalog,ICookingNewMarkManager {
+    sealed class Services:IFurnaceTipNodeServices,IFurnaceGemTipScope,ICookingViewPlayer,ICookingViewCatalog,ICookingNewMarkManager {
         public bool HasFurnace{get;set;} public bool GemManagerAvailable{get;set;} public bool CanMergeState{get;set;}public bool GemMergeLimited{get;set;}public bool InlayLimited{get;set;}
         public long CookingRecoveryCountThreshold=>10;public ICookingViewPlayer Player=>this;public ICookingViewCatalog Catalog=>this;public ICookingNewMarkManager NewMarks=>this;
         public UnityEvent OnCanMergeStateChanged{get;}=new UnityEvent();public readonly List<string> Trace=new List<string>();
+        public IFurnaceGemTipScope GemScope=>GemManagerAvailable?this:null;
         public readonly Recipe Recovery=new Recipe{Id=1,Type=0};public readonly Recipe Buff=new Recipe{Id=2,Type=1};
         public readonly List<IProfessionItemData> Formula=new List<IProfessionItemData>();public readonly HashSet<int> New=new HashSet<int>();
         public bool EmptyRecovery;public long RecoveryStock;public int InventorySubscribers;public Action NewChanged;
@@ -36,7 +37,9 @@ public static class HomeFurnaceIndicatorsValidation
         public IDisposable SubscribeNewMarks(Action changed){NewChanged+=changed;return new Release{Action=()=>NewChanged-=changed};}
         public void ShowWeaponInlay(bool withoutTabGroup,bool hideRedDot){Trace.Add("inlay:"+withoutTabGroup+":"+hideRedDot);}
         public long GetItemAmount(int id)=>RecoveryStock;
-        public event Action<IProfessionItemData,long,object> OnItemCountUpdate {add{InventorySubscribers++;}remove{InventorySubscribers--;}}
+        Action<IProfessionItemData,long,object> inventoryChanged;
+        public event Action<IProfessionItemData,long,object> OnItemCountUpdate {add{InventorySubscribers++;inventoryChanged+=value;}remove{InventorySubscribers--;inventoryChanged-=value;}}
+        public void InventoryChanged(IProfessionItemData item)=>inventoryChanged?.Invoke(item,0,null);
         public bool CanGetItemFromMapLocation(object location)=>false;
         public IReadOnlyCollection<IProfessionItemData> FindItemsByItemType(ItemType type){Trace.Add("inventory:"+type);return Formula;}
         public IReadOnlyDictionary<int,int> Formula2CookingLookup{get;}=new Dictionary<int,int>{{322,2}};
@@ -45,6 +48,46 @@ public static class HomeFurnaceIndicatorsValidation
         public void GetUnlockedCooking(ICookingViewPlayer player,ref List<ICookingViewRecipe> recipes){recipes.Clear();recipes.Add(Recovery);recipes.Add(Buff);}
         public int GetBestUnlockedRecoveryCookingId(ICookingViewPlayer player)=>1;
         public void RemoveNewMark(int id)=>New.Remove(id);public bool IsNew(int id){Trace.Add("new:"+id);return New.Contains(id);}
+    }
+    sealed class Manager:ITipDotNodeManager {
+        public Action OnAddScopeDataCollector{get;set;}public Action OnRemoveScopeDataCollector{get;set;}
+        public readonly HashSet<TipDotConditionNodeBase> Dirty=new HashSet<TipDotConditionNodeBase>();
+        public TipDotNodeBase FindNodeOrCreate(TipDotNodeKey key)=>throw new InvalidOperationException("No graph expansion in node checks.");
+        public TipDotNodeBase FindNode(TipDotNodeKey key)=>throw new InvalidOperationException("No graph expansion in node checks.");
+        public void AddDirtyConditionNode(TipDotConditionNodeBase node)=>Dirty.Add(node);public void RemoveDirtyConditionNode(TipDotConditionNodeBase node)=>Dirty.Remove(node);
+    }
+    static void CheckNodes(Services services)
+    {
+        var manager=new Manager();
+        var make=new TipDotCookingMakeConditionNode{Services=services,NodeManager=manager,CookingEffectTypes=new List<CookingType>{CookingType.Recovery,CookingType.Buff}};
+        var learn=new TipDotCookingFormulaLearnConditionNode{Services=services,NodeManager=manager};
+        var fresh=new TipDotHasNewCookingConditionNode{Services=services,NodeManager=manager,EffectType=new List<CookingType>{CookingType.Recovery,CookingType.Buff}};
+        var newer=new TipDotNewCookingConditionNode{Services=services,NodeManager=manager,EffectType=new List<CookingType>{CookingType.Recovery,CookingType.Buff}};
+        var gem=new TipDotGemCanMergeConditionNode{Services=services,NodeManager=manager};
+        TipDotConditionNodeBase[] nodes={make,learn,fresh,newer,gem};
+        foreach(var node in nodes){node.IsActive=true;node.Init();}
+        Require(services.InventorySubscribers==2&&services.NewChanged.GetInvocationList().Length==2,"Original graph inventory and new-mark subscription ownership.");
+        manager.Dirty.Clear();services.InventoryChanged(null);Require(manager.Dirty.Contains(make)&&!manager.Dirty.Contains(learn),"Formula node ignores null updates while production refreshes.");
+        manager.Dirty.Clear();services.InventoryChanged(new Item());Require(manager.Dirty.Contains(make)&&manager.Dirty.Contains(learn),"Formula item update refreshes both original nodes.");
+        manager.Dirty.Clear();services.NewChanged();Require(manager.Dirty.SetEquals(new TipDotConditionNodeBase[]{fresh,newer}),"New-mark event dirties both original node types.");
+        for(int mask=0;mask<128;mask++){
+            services.RecoveryStock=(mask&1)!=0?10:9;services.Recovery.Make=(mask&2)!=0;services.Buff.Make=(mask&4)!=0;
+            services.HasFurnace=(mask&8)!=0;services.Formula.Clear();if((mask&16)!=0)services.Formula.Add(new Item());services.Buff.Limited=(mask&32)!=0;
+            services.GemManagerAvailable=(mask&64)!=0;services.GemMergeLimited=(mask&1)!=0;services.CanMergeState=(mask&2)!=0;
+            Require(make.CheckShowTip()==(services.RecoveryStock<10&&services.Recovery.Make||services.Buff.Make),"Graph production threshold and fallback.");
+            Require(learn.CheckShowTip()==(services.HasFurnace&&services.Formula.Count>0&&services.Buff.Limited),"Graph formula qualification.");
+            Require(gem.CheckShowTip()==(!services.GemMergeLimited&&services.GemManagerAvailable&&services.CanMergeState),"Graph gem scope qualification.");
+            services.EmptyRecovery=(mask&4)!=0;services.New.Clear();if((mask&8)!=0)services.New.Add(2);
+            Require(fresh.CheckShowTip()==(!services.EmptyRecovery&&services.New.Contains(2)),"Graph new recipe short circuit.");
+            Require(newer.CheckShowTip()==fresh.CheckShowTip(),"Both original new recipe graph node classes agree.");
+        }
+        var clone=(TipDotCookingMakeConditionNode)make.Clone();Require(clone.NodeManager==null&&!ReferenceEquals(make.CookingEffectTypes,clone.CookingEffectTypes),"Clone only original config; keep scene services unbound.");
+        clone.CookingEffectTypes.Clear();Require(make.CookingEffectTypes.Count==2,"Cloned effect list is independent.");
+        var freshClone=(TipDotHasNewCookingConditionNode)fresh.Clone();freshClone.EffectType.Clear();Require(fresh.EffectType.Count==2&&freshClone.NodeManager==null,"Clone new-mark list without runtime subscriptions.");
+        services.GemManagerAvailable=true;manager.Dirty.Clear();manager.OnAddScopeDataCollector();manager.Dirty.Clear();services.OnCanMergeStateChanged.Invoke();Require(manager.Dirty.Contains(gem),"Scope addition binds original gem state listener.");
+        manager.OnRemoveScopeDataCollector();manager.Dirty.Clear();services.OnCanMergeStateChanged.Invoke();Require(!manager.Dirty.Contains(gem),"Scope removal unbinds gem state listener.");
+        foreach(var node in nodes)node.Release();
+        Require(services.InventorySubscribers==0&&services.NewChanged==null&&manager.OnAddScopeDataCollector==null&&manager.OnRemoveScopeDataCollector==null&&manager.Dirty.Count==0,"All original graph subscriptions and dirty registrations release.");
     }
     public static void Run(){GameObject root=null;Application.logMessageReceived+=Log;
         try{
@@ -69,6 +112,7 @@ public static class HomeFurnaceIndicatorsValidation
             services.New.Clear();Require(!fresh.ShowRedDot(),"No new unlocked recipe hides the mark.");
             cooking.CookingEffectTypes=new List<CookingType>{CookingType.Prop};Require(!cooking.ShowRedDot(),"Permanent-property recipes do not enable entry production hint.");
             foreach(bool limited in new[]{false,true}){services.InlayLimited=limited;services.Trace.Clear();typeof(GemInlayGo).GetMethod("OnGoInlayPanel",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(inlay,null);Require(limited?services.Trace.Count==0:string.Join(",",services.Trace)=="inlay:True:True","Original weapon inlay dispatch flags and qualification.");}
+            CheckNodes(services);
             UnityEngine.Object.DestroyImmediate(root);Require(errors==0,"No Unity errors in decision checks and cleanup.");Application.logMessageReceived-=Log;
             Debug.Log("HOME_FURNACE_INDICATORS_PASSED: "+checks);EditorApplication.Exit(0);
         }catch(Exception error){if(root)UnityEngine.Object.DestroyImmediate(root);Application.logMessageReceived-=Log;Debug.LogException(error);EditorApplication.Exit(1);}
