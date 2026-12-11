@@ -10,6 +10,8 @@
 
 地图 12～14 已使用的原生 `Tile` 和 `MapGroundTile` 按[当前地块来源](../../assets/reference/official-map/current-map-scene-tiles-source-manifest.json)从当前 APK 与资源重新接入，保留原有 GUID、序列化字段布局和本地脚本身份，精灵直接复用已有当前对象。内置地块的导出器缺省字段从官方引擎描述及实际对象恢复，不复制历史地块内容；不扩展未使用的地块范围。场景、地形分块、纹理和玩法分别维护来源。
 
+三张地图既有主场景预制体按[当前场景来源](../../assets/reference/official-map/current-map-bare-prefabs-source-manifest.json)重新接入，保留完整层级、字段、对象编号、GUID 和已安装的本地引用。外部素材须具备当前来源凭据；字段结构相同的预制体直接替换，场景扩展与运行规则分别维护。
+
 ## 区域等级
 
 区域内容等级读取 `Level`，位阶读取 `SubRank`；它们与人物等级、区域进入门槛分别维护，不互相替代。
