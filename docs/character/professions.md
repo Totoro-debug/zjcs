@@ -34,6 +34,8 @@
 
 既有星级闪烁控制器按[当前完整控制器来源](../../assets/reference/current-remaining-flat-controllers-source-manifest.json)维护状态、参数、过渡及实际片段引用；完整导出字段相同且仅片段 GUID 映射不同时沿用原文件与资源身份。
 
+原立绘拍摄配置按[当前拍摄来源](../../assets/reference/profession-ui/current-portrait-settings-source-manifest.json)维护完整官方尺寸、镜头、偏移、粒子、深度缓冲、外观权重与排除项，默认、加载和禁用图片绑定当前实际 Sprite；保留本地脚本、字段格式、对象编号及 GUID，同格式直接替换。
+
 既有职业立绘 PNG 按[当前立绘来源](../../assets/reference/profession-ui/current-existing-portrait-pngs-source-manifest.json)核对原始图片身份、像素、枢轴、边框及 PPU；与当前来源一致时保留原载荷、路径和资源引用。角色目录的其他字段分别维护来源。
 
 职业信息、角色技能与战斗技能栏共用项目固定来源的技能图标，保留原始 Sprite 网格、UV、图集采样和 mip 数据；技能品质取自固定来源配置，品质框共用当前原生 Sprite 和完整图集，保留官方浮点裁剪范围及留白。职业信息的装备类型图标沿同一来源迁移。见[职业图标来源](../../assets/reference/profession-ui/skill-icons-source-manifest.json)及[战斗与角色绑定](../../assets/reference/battle-animation/skill-icons-source-manifest.json)和[品质框来源](../../assets/reference/battle-hud/skill-quality-source-manifest.json)。
