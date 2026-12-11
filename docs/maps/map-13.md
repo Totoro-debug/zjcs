@@ -8,6 +8,8 @@
 
 既有地图交互配置按[当前官方来源](../../assets/reference/official-map/current-map13-interactions-source-manifest.json)同步，保留原有 JSON 格式及资源身份。
 
+既有旗帜循环动画、时钟片段及控制器按[当前动画来源配置](../../assets/reference/official-map/current-map13-flag-animations-source-manifest.json)维护。完整官方资源包和骨骼输入一致时沿用已核实的解码配置、Unity 原生动画载荷及 GUID；纹理、着色器、网格与场景实例分别维护来源。
+
 地形分块、瓦片及关联精灵、纹理使用 `911_156995` 对应 APK 和资源，来源见[地形资源清单](../../assets/reference/official-map/map13-native-terrain-source-manifest.json)。
 
 实体纹理采用相同来源，保留完整 mip 链、原始采样设置及本地资源引用，见[实体纹理清单](../../assets/reference/official-map/map13-native-entity-textures-source-manifest.json)。
