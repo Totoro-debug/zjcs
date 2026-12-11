@@ -20,6 +20,7 @@ stage_runtime_modules(project,root/'unity/Assets/Game/Runtime',{'Zjcs.Official.H
 shutil.copytree(root/'unity/Assets/Spine/Runtime',project/'Assets/Spine/Runtime',dirs_exist_ok=True)
 fixture=project/'Assets/Editor/HomeFurnaceIndicatorsValidation';fixture.mkdir(parents=True,exist_ok=True)
 shutil.copy2(root/'scripts/fixtures/home_furnace_indicators_validation.cs',fixture/'HomeFurnaceIndicatorsValidation.cs')
+shutil.copy2(root/'scripts/fixtures/home_furnace_equipment_tip_validation.cs',fixture/'HomeFurnaceEquipmentTipValidation.cs')
 (fixture/'Validation.asmdef').write_text(json.dumps(dict(name='HomeFurnaceIndicatorsValidation',includePlatforms=['Editor'],references=['Zjcs.Official.HomeFurnaceIndicators','Zjcs.Official.ProfessionUI','Zjcs.Official.WorldUI','Zjcs.Official.CookingUI','Zjcs.Official.TreasurePanelData','Unity.ugui'])))
 (work/'staged-source.json').write_text(json.dumps({p.relative_to(project).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in (project/'Assets').rglob('*') if p.is_file()},indent=2))
 '@ | python - $repository $project $work

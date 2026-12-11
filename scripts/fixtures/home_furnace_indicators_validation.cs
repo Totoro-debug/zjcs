@@ -9,7 +9,7 @@ using Zjcs.Official.ProfessionUI;
 using Zjcs.Official.HomeFurnaceIndicators;
 using ItemType=Zjcs.Official.TreasurePanelData.ItemType;
 
-public static class HomeFurnaceIndicatorsValidation
+public static partial class HomeFurnaceIndicatorsValidation
 {
     static int checks,errors;
     static void Require(bool value,string message){checks++;if(!value)throw new InvalidOperationException(message);}
@@ -24,15 +24,16 @@ public static class HomeFurnaceIndicatorsValidation
         public bool IsLimit(ICookingViewPlayer player)=>Limited;public long CalcCanMakeCount(ICookingViewPlayer player)=>Make?1:0;public bool CanMake(ICookingViewPlayer player)=>Make;public float RecoveryPercent(ICookingViewPlayer player)=>.5f;
     }
     sealed class Release:IDisposable{public Action Action;public void Dispose(){Action?.Invoke();Action=null;}}
-    sealed class Services:IFurnaceTipNodeServices,IFurnaceGemTipScope,ICookingViewPlayer,ICookingViewCatalog,ICookingNewMarkManager {
+    sealed class Services:IFurnaceEquipmentTipServices,IFurnaceGemTipScope,ICookingViewPlayer,ICookingViewCatalog,ICookingNewMarkManager {
         public bool HasFurnace{get;set;} public bool GemManagerAvailable{get;set;} public bool CanMergeState{get;set;}public bool GemMergeLimited{get;set;}public bool InlayLimited{get;set;}
         public long CookingRecoveryCountThreshold=>10;public ICookingViewPlayer Player=>this;public ICookingViewCatalog Catalog=>this;public ICookingNewMarkManager NewMarks=>this;
         public UnityEvent OnCanMergeStateChanged{get;}=new UnityEvent();public readonly List<string> Trace=new List<string>();
         public IFurnaceGemTipScope GemScope=>GemManagerAvailable?this:null;
+        public IFurnaceEquipmentSplitServices EquipmentSplit{get;set;}
         public readonly Recipe Recovery=new Recipe{Id=1,Type=0};public readonly Recipe Buff=new Recipe{Id=2,Type=1};
         public readonly List<IProfessionItemData> Formula=new List<IProfessionItemData>();public readonly HashSet<int> New=new HashSet<int>();
         public bool EmptyRecovery;public long RecoveryStock;public int InventorySubscribers;public Action NewChanged;
-        public int ItemType(IProfessionItemInfo info)=>(int)Zjcs.Official.TreasurePanelData.ItemType.CookingFormula;
+        public int ItemType(IProfessionItemInfo info)=>info is SplitInfo split?split.Type:(int)Zjcs.Official.TreasurePanelData.ItemType.CookingFormula;
         public void GetUnlockedCookingByEffectType(int type,ICookingViewPlayer player,ref List<ICookingViewRecipe> recipes){Trace.Add("recipes:"+type);recipes.Clear();if(type==0&&!EmptyRecovery)recipes.Add(Recovery);if(type==1)recipes.Add(Buff);}
         public IDisposable SubscribeNewMarks(Action changed){NewChanged+=changed;return new Release{Action=()=>NewChanged-=changed};}
         public void ShowWeaponInlay(bool withoutTabGroup,bool hideRedDot){Trace.Add("inlay:"+withoutTabGroup+":"+hideRedDot);}
@@ -113,6 +114,8 @@ public static class HomeFurnaceIndicatorsValidation
             cooking.CookingEffectTypes=new List<CookingType>{CookingType.Prop};Require(!cooking.ShowRedDot(),"Permanent-property recipes do not enable entry production hint.");
             foreach(bool limited in new[]{false,true}){services.InlayLimited=limited;services.Trace.Clear();typeof(GemInlayGo).GetMethod("OnGoInlayPanel",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(inlay,null);Require(limited?services.Trace.Count==0:string.Join(",",services.Trace)=="inlay:True:True","Original weapon inlay dispatch flags and qualification.");}
             CheckNodes(services);
+            CheckEquipmentSplitNode();
+            CheckItemSplitNode();
             UnityEngine.Object.DestroyImmediate(root);Require(errors==0,"No Unity errors in decision checks and cleanup.");Application.logMessageReceived-=Log;
             Debug.Log("HOME_FURNACE_INDICATORS_PASSED: "+checks);EditorApplication.Exit(0);
         }catch(Exception error){if(root)UnityEngine.Object.DestroyImmediate(root);Application.logMessageReceived-=Log;Debug.LogException(error);EditorApplication.Exit(1);}

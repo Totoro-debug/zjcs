@@ -1,6 +1,7 @@
 // Fixed official furnace entry controls; explicit shared role services.
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
@@ -13,6 +14,7 @@ using Player = Zjcs.Official.CookingUI.ICookingViewPlayer;
 using PlayerItemDataWrap = Zjcs.Official.ProfessionUI.IProfessionItemData;
 using AwardSourceData = System.Object;
 using ItemType = Zjcs.Official.TreasurePanelData.ItemType;
+using EquipPos = System.Int32;
 namespace Zjcs.Official.HomeFurnaceIndicators {
 
 public class CookingEntryRedDotItem : RedDotItemBase

@@ -1,4 +1,4 @@
-"""Migrate original furnace entry indicators and equipment-inlay navigation."""
+"""Migrate original furnace indicators, split graph nodes, and weapon-inlay navigation."""
 import argparse
 import hashlib
 import json
@@ -7,14 +7,16 @@ import re
 from official_source import ROOT, OfficialSource
 from prepare_cooking_ui_controls import clean
 from prepare_partner_ui_helpers import meta
+from prepare_pet_score_chest_preview import original_method
 
 DEST=ROOT/'unity/Assets/Game/Runtime/Official/HomeFurnaceIndicators'
 RECEIPT=ROOT/'assets/reference/home-furnace-indicators-source-manifest.json'
 NAMES=('CookingEntryRedDotItem','CookingEntryNewMarkItem','CookingFormulaLearnableRedDotItem','GemCanMergeRedDotItem','GemInlayGo')
-NODES=('TipDotCookingMakeConditionNode','TipDotCookingFormulaLearnConditionNode','TipDotHasNewCookingConditionNode','TipDotNewCookingConditionNode','TipDotGemCanMergeConditionNode')
+NODES=('TipDotCookingMakeConditionNode','TipDotCookingFormulaLearnConditionNode','TipDotHasNewCookingConditionNode','TipDotNewCookingConditionNode','TipDotGemCanMergeConditionNode','TipDotEquipSplitConditionNode','TipDotItemSplitConditionNode')
 HEADER='''// Fixed official furnace entry controls; explicit shared role services.
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
@@ -27,16 +29,26 @@ using Player = Zjcs.Official.CookingUI.ICookingViewPlayer;
 using PlayerItemDataWrap = Zjcs.Official.ProfessionUI.IProfessionItemData;
 using AwardSourceData = System.Object;
 using ItemType = Zjcs.Official.TreasurePanelData.ItemType;
+using EquipPos = System.Int32;
 namespace Zjcs.Official.HomeFurnaceIndicators {
 '''
 INJECT='''
     public IFurnaceIndicatorServices Services { private get; set; }
 '''
 def sha(raw):return hashlib.sha256(raw).hexdigest()
+def replace_method(text,signature,body):return text.replace(original_method(text,signature),body)
 def adapt(name,original):
     text=clean(original)
     text=re.sub(r'private (?:IGemMergeManager|ICookingNewMarkManager|ISubscriber<INewMarkUpdateEvent>) \w+ \{ get; set; \}', '',text)
-    at=text.index('\n{',text.index('public class '))+2;text=text[:at]+INJECT+text[at:]
+    at=text.index('\n{',text.index('public class '))+2
+    injection=INJECT
+    if name in NODES: injection='\n    [NonSerialized] public IFurnaceTipNodeServices Services;\n'
+    if name=='TipDotEquipSplitConditionNode': injection='''
+    [NonSerialized] public IFurnaceEquipmentSplitServices EquipmentSplit;
+    private IFurnaceEquipmentSplitServices Services => EquipmentSplit ?? throw new InvalidOperationException("Bind original furnace split tip owner before init.");
+'''
+    if name=='TipDotItemSplitConditionNode': injection='\n    [NonSerialized] public IFurnaceEquipmentTipServices Services;\n'
+    text=text[:at]+injection+text[at:]
     text=text.replace('private DisposableBag mEventDisposable;','private IDisposable mEventDisposable;')
     text=text.replace('mEventDisposable = default;','mEventDisposable = null;')
     text=text.replace('Disposable.AddTo<IDisposable>(SubscriberExtensions.Subscribe<INewMarkUpdateEvent>(NewMarkUpdateEventSubscriber, (Action<INewMarkUpdateEvent>)OnNewMarkUpdate, Array.Empty<MessageHandlerFilter<INewMarkUpdateEvent>>()), ref mEventDisposable);',
@@ -62,13 +74,56 @@ def adapt(name,original):
     if name=='GemInlayGo' and count!=1:raise ValueError('Original weapon inlay navigation changed')
     if name in NODES:
         text=re.sub(r'^\[MenuPath\([^\n]+\)\]\n','',text,flags=re.M)
-        text=text.replace(', IFillable<TipDotNodeBase>','').replace('public IFurnaceIndicatorServices Services','[field: NonSerialized] public IFurnaceTipNodeServices Services')
+        text=text.replace(', IFillable<TipDotNodeBase>','')
         text=text.replace('public class '+name,'[Serializable]\npublic class '+name,1)
         text=text.replace('CloneableHelper.ThrowException(source == null, GetType().Name);','throw new ArgumentException(GetType().Name, nameof(source));')
         text=re.sub(r'ClonerResolver.Instance.GetClonerWithVerify<List<CookingType>>\(\).Fill\(ref (\w+), obj.\1\);',
             r'\1 = obj.\1 == null ? null : new List<CookingType>(obj.\1);',text)
         text=text.replace('private IGemMergeManager GemMergeManager => NodeManager.ScopeDataCollector?.GemMergeManager;',
             'private IFurnaceGemTipScope GemMergeManager => Services.GemScope;')
+    if name=='TipDotEquipSplitConditionNode':
+        for event in ('OnItemCountUpdate','OnEquipUpdate','OnSplitItem','OnEquipLockedUpdate'):
+            text=text.replace('MeManager.MainPlayer.'+event,'Services.'+event).replace('Services.Player.'+event,'Services.'+event)
+        text=text.replace('MeManager.MainPlayer != null','Services != null').replace('Services.Player != null','Services != null')
+        text=text.replace('if (Services != null)','if (EquipmentSplit != null)')
+        text=text.replace('Services.Player.On','Services.On')
+        text=text.replace('Parsers.GameSettings.EquipTypes','Services.EquipTypes')
+        text=text.replace('Services.EquipTypes.Contains(itemData.Info.ItemType)','Services.EquipTypes.Contains(Services.ItemType(itemData.Info))')
+        callback='''public override bool CheckShowTip()
+    {
+        int count = 0;
+        if (Services.IsFunctionLimited(87)) return false;
+        foreach (int itemType in Services.EquipTypes)
+        {
+            int equipPosition = Services.EquipPositionForType(itemType);
+            IReadOnlyCollection<PlayerItemDataWrap> items = Services.FindEquipmentByType(itemType);
+            bool canEquip = Services.CanEquip(Services.Profession, itemType, equipPosition) == 0;
+            if (!Services.TryGetEquipped(equipPosition, out var worn) & canEquip) return false;
+            long wornScore = Services.EquipScore(worn, out long blessScore);
+            foreach (PlayerItemDataWrap item in items)
+            {
+                ulong index = Services.ItemIndex(item);
+                if ((worn == null || index != Services.ItemIndex(worn)) && !Services.IsEquipLocked(index)
+                    && (!canEquip || Services.EquipScore(item, out blessScore) < wornScore)) count++;
+            }
+        }
+        return count >= Services.EquipSplitRedDotThreshold;
+    }'''
+        text=replace_method(text,'public override bool CheckShowTip()',callback)
+    if name=='TipDotItemSplitConditionNode':
+        text=text.replace('MeManager.MainPlayer != null','Services?.Player != null')
+        text=text.replace('MeManager.MainPlayer.OnItemCountUpdate','Services.EquipmentSplit.OnItemCountUpdate')
+        text=text.replace('Parsers.GameSettings.SplitSetting.BlueDotTypes.Contains(itemData.Info.ItemType)',
+            'Services.EquipmentSplit.BlueDotSplitTypes.Contains(Services.ItemType(itemData.Info))')
+        text=replace_method(text,'public override bool CheckShowTip()','''public override bool CheckShowTip()
+    {
+        IFurnaceEquipmentSplitServices service = Services.EquipmentSplit;
+        IReadOnlyCollection<PlayerItemDataWrap> items = service.FindBlueDotSplitItems();
+        if (service.BlueDotSplitTypes.Contains(service.TreasurePieceItemType) && service.HasTreasurePieceCanSplit) return true;
+        foreach (var item in items)
+            if (service.ItemType(item.Info) != service.TreasurePieceItemType && service.CanSplitBlueDotItem(item)) return true;
+        return false;
+    }''')
     for token in ('Framework.', 'Parsers.', 'MeManager.', 'WindowManager.', 'Disposable.AddTo', 'ISubscriber<', 'CookingNewMarkManager','ClonerResolver','CloneableHelper','NodeManager.ScopeDataCollector'):
         if token in text:raise ValueError('Unbound original indicator dependency: '+name+' / '+token)
     return (HEADER+'\n'.join(line.rstrip() for line in text.splitlines())+'\n}\n').encode()
@@ -96,10 +151,10 @@ def prepare(check=False):
     if not check:
         meta(DEST,True);sidecar=Path(str(DEST)+'.meta');sidecar.write_bytes(sidecar.read_bytes().replace(b'\r\n',b'\n'))
     outputs[Path(str(DEST)+'.meta')]=Path(str(DEST)+'.meta').read_bytes()
-    for path in (Path(__file__),template,ROOT/'scripts/test_home_furnace_indicators.ps1',ROOT/'scripts/fixtures/home_furnace_indicators_validation.cs'):
+    for path in (Path(__file__),template,ROOT/'scripts/test_home_furnace_indicators.ps1',ROOT/'scripts/fixtures/home_furnace_indicators_validation.cs',ROOT/'scripts/fixtures/home_furnace_equipment_tip_validation.cs'):
         inputs[path.relative_to(ROOT).as_posix()]=sha(path.read_bytes())
     record=dict(manifest=source.version,inputs=inputs,outputs={p.relative_to(ROOT).as_posix():sha(raw) for p,raw in outputs.items()},
-        scope='Original furnace entry indicators, cooking/gem graph nodes, subscriptions, cloning and weapon inlay dispatch. Actual role service binding, native window rendering and full building remain separate.')
+        scope='Original furnace entry indicators, cooking/gem/equipment-split/item-split graph nodes, subscriptions, cloning and weapon inlay dispatch. Actual role service binding, native window rendering and full building remain separate.')
     raw=(json.dumps(record,ensure_ascii=False,indent=2)+'\n').encode()
     if check:
         if RECEIPT.read_bytes()!=raw:raise ValueError('Indicator source receipt differs')

@@ -15,6 +15,34 @@ namespace Zjcs.Official.HomeFurnaceIndicators
     {
         IFurnaceGemTipScope GemScope { get; }
     }
+    public interface IFurnaceEquipmentSplitServices
+    {
+        event Action<IProfessionItemData,long,object> OnItemCountUpdate;
+        event Action<int,ulong,ulong> OnEquipUpdate;
+        event Action<IDictionary<int,long>> OnSplitItem;
+        event Action<ulong,bool> OnEquipLockedUpdate;
+        int Profession { get; }
+        IReadOnlyList<int> EquipTypes { get; }
+        int EquipSplitRedDotThreshold { get; }
+        int EquipPositionForType(int itemType);
+        bool IsFunctionLimited(int functionType);
+        IReadOnlyCollection<IProfessionItemData> FindEquipmentByType(int itemType);
+        bool TryGetEquipped(int equipPosition,out IProfessionItemData item);
+        bool IsEquipLocked(ulong itemIndex);
+        ulong ItemIndex(IProfessionItemData item);
+        int ItemType(IProfessionItemInfo info);
+        long EquipScore(IProfessionItemData item,out long blessScore);
+        int CanEquip(int profession,int itemType,int equipPosition);
+        IReadOnlyList<int> BlueDotSplitTypes { get; }
+        int TreasurePieceItemType { get; }
+        bool HasTreasurePieceCanSplit { get; }
+        IReadOnlyCollection<IProfessionItemData> FindBlueDotSplitItems();
+        bool CanSplitBlueDotItem(IProfessionItemData item);
+    }
+    public interface IFurnaceEquipmentTipServices : IFurnaceTipNodeServices
+    {
+        IFurnaceEquipmentSplitServices EquipmentSplit { get; }
+    }
     public interface IFurnaceIndicatorServices
     {
         ICookingViewPlayer Player { get; }
