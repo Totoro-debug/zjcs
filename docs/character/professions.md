@@ -16,6 +16,8 @@
 
 职业页签的既有动画覆盖控制器按[当前覆盖来源](../../assets/reference/current-tab-override-controllers-source-manifest.json)维护，片段键的对象身份沿[素材共用约定](../asset-management.md#目录与版本管理)。
 
+职业面板既有显示片段按[当前完整导出来源](../../assets/reference/current-remaining-ui-clip-projections-source-manifest.json)同步官方曲线和实际 Image 属性名，脚本引用绑定现有 UI 包；保留播放模式、序列化格式和资源身份。
+
 既有职业立绘 PNG 按[当前立绘来源](../../assets/reference/profession-ui/current-existing-portrait-pngs-source-manifest.json)核对原始图片身份、像素、枢轴、边框及 PPU；与当前来源一致时保留原载荷、路径和资源引用。角色目录的其他字段分别维护来源。
 
 职业信息、角色技能与战斗技能栏共用项目固定来源的技能图标，保留原始 Sprite 网格、UV、图集采样和 mip 数据；技能品质取自固定来源配置，品质框共用当前原生 Sprite 和完整图集，保留官方浮点裁剪范围及留白。职业信息的装备类型图标沿同一来源迁移。见[职业图标来源](../../assets/reference/profession-ui/skill-icons-source-manifest.json)及[战斗与角色绑定](../../assets/reference/battle-animation/skill-icons-source-manifest.json)和[品质框来源](../../assets/reference/battle-hud/skill-quality-source-manifest.json)。

@@ -18,6 +18,8 @@
 
 组队页签的既有动画覆盖控制器按[当前覆盖来源](../../assets/reference/current-tab-override-controllers-source-manifest.json)维护，片段键的对象身份沿[素材共用约定](../asset-management.md#目录与版本管理)。
 
+组队血条既有闪烁片段按[当前完整导出来源](../../assets/reference/current-remaining-ui-clip-projections-source-manifest.json)同步原生曲线及实际 UI Image 脚本引用，保留 Animation 播放模式、片段格式、GUID 和加载路径。
+
 现有 NPC 属性计算采用当前 APK 与 `911_156995` 的原生运行库和既有 Luban 表，见[属性运行库来源](../../assets/reference/current-partner-npc-runtime-source-manifest.json)。保留已有隔离程序集身份、路径及 GUID，与地图运行库共存；共用属性二进制引用[地图共享资源](../../assets/reference/official-map/current-shared-map-resources-source-manifest.json)，不另存旧版本副本。
 
 既有助战条件、伙伴、等级、职业、邀请及技能规则按[当前规则来源](../../assets/reference/current-npc-assistance-rules-source-manifest.json)同步，保留原 JSON 格式和既有条目。
