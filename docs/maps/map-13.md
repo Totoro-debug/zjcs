@@ -36,6 +36,8 @@
 
 回退与材质着色器中原有的 APK／Windows 源码文本按[当前引擎文本来源](../../assets/reference/official-map/current-engine-shader-texts-source-manifest.json)维护，分别取最新 APK 的内置对象和项目使用的 Unity Windows 引擎对象，匹配原着色器名、通道及关键字；只替换尚未接入当前来源的既有文本，保持格式与 GUID。运行绑定与状态投影分别维护。
 
+两份已有引擎材质着色器状态投影按[当前状态来源](../../assets/reference/official-map/current-engine-shader-states-source-manifest.json)从上述两端对象重新生成，保留原 JSON 字段布局和已确认的 Windows 纹理名称索引差异说明，同格式直接替换；实际运行着色器仍独立维护。
+
 运行用的既有实体、水体与管线着色器另按[当前 Windows 着色器来源](../../assets/reference/official-map/current-map-native-shaders-source-manifest.json)替换，保留加载名称、GUID 和原生回退绑定；共用目录配置与构建程序域同步维护。
 
 天空盒的三种太阳效果保留原始互斥程序及顺序。共用转换模块仅将完整、同作用域的互斥域声明为关键字组；程序正文、参数和元数据保持一致。构建检查按声明组选项计算组合数，同时核对原始程序选择条件。

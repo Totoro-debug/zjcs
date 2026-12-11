@@ -1,0 +1,67 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "native_inputs": {
+    "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
+    "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+  },
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
+      "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+    },
+    {
+      "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+      "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityMaterialShaders/10101-state.json",
+      "sha256": "81e3d92577b6eecbd2041efeb23c76b83fb6f297570f60e59b6d6bfbfa9e3d9a",
+      "meta_sha256": "7ede150eb2bbcd821c7109b9b1313918b30bc51d9c42e478f23c684e6a7f382f",
+      "source": {
+        "bundle": "assets/bin/Data/unity default resources",
+        "bundle_hash": "a70ec45961dd854039c5c69c763c9298",
+        "path_id": "10101",
+        "origin": "apk_zip",
+        "manifest": "895_156822",
+        "apk_entry": "assets/bin/Data/unity default resources",
+        "raw_size": 1121184,
+        "raw_sha256": "a9a74ab363888de3ea14ef01e780f851a395d4c6f5d5bcebad74a2a3e4785d16"
+      },
+      "object_sha256": "d85b9760b677ddd70bc34eb11aca07f72419733babfc73f9bde805fea5ce1ec1",
+      "counterpart": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "10101",
+        "object_sha256": "83930ac85b9cd33c7a110fa520af924a5458b9575e7ebbf2ebc993b7cd7c889f"
+      },
+      "format": "Same original/Windows state JSON field and type layout; direct replacement"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/EntityMaterialShaders/10755-state.json",
+      "sha256": "ae37ca60299e36bbb9fb89e540082d3c47066a557a8b2c488cac3deada8fec2c",
+      "meta_sha256": "78cea07074da252398527184f115912a2187954f194a4284ff396f5eb4d977bc",
+      "source": {
+        "bundle": "assets/bin/Data/unity default resources",
+        "bundle_hash": "a70ec45961dd854039c5c69c763c9298",
+        "path_id": "10755",
+        "origin": "apk_zip",
+        "manifest": "895_156822",
+        "apk_entry": "assets/bin/Data/unity default resources",
+        "raw_size": 1121184,
+        "raw_sha256": "a9a74ab363888de3ea14ef01e780f851a395d4c6f5d5bcebad74a2a3e4785d16"
+      },
+      "object_sha256": "f080b35daf4ebc5349f6f1b3aba78b8578d6b2c6261dd7509271e61a2f1ab3f8",
+      "counterpart": {
+        "path": "D:/Tool/Unity/Editor/Data/Resources/unity default resources",
+        "sha256": "b4cdaec669b2c9196a9c53c0bd221181027ce876456209a25945d06d0ca36851",
+        "path_id": "10755",
+        "object_sha256": "0beb62ec46642e971848e79613fa9d312d9611b49147a10bb179a050316fe41f"
+      },
+      "format": "Same original/Windows state JSON field and type layout; direct replacement"
+    }
+  ],
+  "operation": "Rebuild only the two existing engine material shader state JSONs from the latest APK builtin objects and current Unity Windows counterparts; preserve original projection layout and the established Windows-only texture-name index normalization. Runtime shaders and materials are independent resources"
+}
