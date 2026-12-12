@@ -1378,7 +1378,12 @@ namespace Zjcs.Presentation.Home
             else if (type == 2) OpenPartnerTab(NpcPanelTabType.NpcList);
             else if (type == 6) hud.ShowMail();
             else if (type == 7) hud.ShowStorage();
-            else if (type == 9) hud.ShowTreasureGacha();
+            else if (type == 9)
+            {
+                hud.ShowTreasureGacha();
+                RecordBuildingInteraction(type);
+                RecordBuildingFunction(type);
+            }
             else if (type == OfflineFruitTreeService.PetFurnitureType) hud.ShowPetGacha();
             else if (type == 5) OpenWishes();
             else if (type == 3) OpenCooking();

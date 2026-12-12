@@ -239,8 +239,9 @@ namespace Zjcs.Presentation.Home
                 Assert(runtime.Profile.ApplyCharacterMutation(player => player.Level = Math.Max(player.Level, 30),
                     "acceptance:workbench-level").IsApplied, "workbench level gate");
                 Assert(runtime.TryRepair(1), "workbench repair");
+                Assert(runtime.TryRepair(9), "treasure gacha repair");
                 Assert(runtime.Session.OwnsFurniture(0), "bed ownership persisted");
-                return "bed/cart/storage/workbench repaired";
+                return "bed/cart/storage/workbench/treasure gacha repaired";
             });
             ok &= Check("income", () =>
             {
@@ -515,6 +516,21 @@ namespace Zjcs.Presentation.Home
                 runtime.Hud.CloseDialog();
                 return "type 1 scene pointer route opens the official collection and closes it";
             });
+            ok &= Check("treasure-gacha-input-events", () =>
+            {
+                Assert(runtime.Scene.TryGetFurnitureClickBounds(9, out Rect bounds), "type 9 scene hit bounds");
+                HomeInputController input = PrivateField<HomeInputController>(runtime, "input");
+                Vector3 screen = runtime.Scene.Camera.WorldToScreenPoint(
+                    new Vector3(bounds.center.x, bounds.center.y, 0f));
+                input.PointerDown(screen, false);
+                input.PointerUp(screen, false);
+                Assert(runtime.Hud.AnyModalOpen, "type 9 input opens the native treasure gacha window");
+                Assert(runtime.BuildingAcceptanceStage(9) == HomeBuildingAcceptanceStage.Functional,
+                    "type 9 acceptance records unlock animation, interaction and function");
+                runtime.Hud.CloseDialog();
+                Assert(!runtime.Hud.AnyModalOpen, "native treasure gacha window closes through the home dialog route");
+                return "type 9 scene pointer route opens the official treasure gacha window and closes it";
+            });
             ok &= Check("persistence", () =>
             {
                 string homePath = slots.GetHomePath(slotId);
@@ -543,6 +559,10 @@ namespace Zjcs.Presentation.Home
                     && saved.AppliedReceipts.Contains("home:building-acceptance:1:interaction")
                     && saved.AppliedReceipts.Contains("home:building-acceptance:1:function"),
                     "workbench acceptance receipts survive the save");
+                Assert(saved.AppliedReceipts.Contains("home:building-acceptance:9:unlock-animation")
+                    && saved.AppliedReceipts.Contains("home:building-acceptance:9:interaction")
+                    && saved.AppliedReceipts.Contains("home:building-acceptance:9:function"),
+                    "treasure gacha acceptance receipts survive the save");
                 return "save bytes " + new FileInfo(homePath).Length;
             });
             ok &= Check("tutorial-fixed-reward", () =>
