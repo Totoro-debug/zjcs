@@ -1725,7 +1725,15 @@ namespace Zjcs.Presentation.Home
         }
 
 
-        public void TryOpenMail() => hud.ShowMail();
+        public void TryOpenMail()
+        {
+            if (rules.IsFunctionLimited(OfficialMailFunctionType))
+            {
+                hud.ShowNotice("邮箱暂不可用");
+                return;
+            }
+            hud.ShowMail();
+        }
 
         public bool TryUnlockHangUp(int hangUpId)
         {

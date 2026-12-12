@@ -35,7 +35,7 @@ namespace Zjcs.Offline.Home
         {
             get
             {
-                if (!Has("unlock-animation")) return HomeBuildingAcceptanceStage.Locked;
+                if (!HasUnlock()) return HomeBuildingAcceptanceStage.Locked;
                 if (!Has("interaction")) return HomeBuildingAcceptanceStage.Unlocked;
                 return Has("function") ? HomeBuildingAcceptanceStage.Functional
                     : HomeBuildingAcceptanceStage.Interacted;
@@ -46,7 +46,10 @@ namespace Zjcs.Offline.Home
 
         public bool RecordUnlockAnimation() => Commit("unlock-animation", null);
 
-        public bool RecordInteraction() => Commit("interaction", "unlock-animation");
+        /// <summary>Records a building that is available by default and has no repair animation.</summary>
+        public bool RecordDefaultUnlock() => Commit("unlock", null);
+
+        public bool RecordInteraction() => HasUnlock() && Commit("interaction", null);
 
         public bool RecordFunction() => Commit("function", "interaction");
 
@@ -62,6 +65,8 @@ namespace Zjcs.Offline.Home
         }
 
         private bool Has(string stage) => session.Save.AppliedReceipts.Contains(Receipt(stage));
+
+        private bool HasUnlock() => Has("unlock-animation") || Has("unlock");
 
         private string Receipt(string stage) => ReceiptPrefix + buildingType + ":" + stage;
     }

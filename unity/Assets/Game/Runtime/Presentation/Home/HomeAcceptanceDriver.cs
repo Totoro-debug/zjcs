@@ -482,6 +482,21 @@ namespace Zjcs.Presentation.Home
                 Assert(!runtime.Hud.AnyModalOpen, "native cart window closes through the home back route");
                 return "type 10 scene pointer route opens the official cart window and closes it";
             });
+            ok &= Check("mail-input-events", () =>
+            {
+                Assert(runtime.Scene.TryGetFurnitureClickBounds(6, out Rect bounds), "type 6 scene hit bounds");
+                HomeInputController input = PrivateField<HomeInputController>(runtime, "input");
+                Vector3 screen = runtime.Scene.Camera.WorldToScreenPoint(
+                    new Vector3(bounds.center.x, bounds.center.y, 0f));
+                input.PointerDown(screen, false);
+                input.PointerUp(screen, false);
+                Assert(runtime.Hud.AnyModalOpen, "type 6 input opens the native mail window");
+                Assert(runtime.BuildingAcceptanceStage(6) == HomeBuildingAcceptanceStage.Functional,
+                    "type 6 default acceptance records unlock, interaction and function");
+                runtime.Hud.CloseDialog();
+                Assert(!runtime.Hud.AnyModalOpen, "native mail window closes through the home dialog route");
+                return "type 6 scene pointer route opens the official mail window and closes it";
+            });
             ok &= Check("persistence", () =>
             {
                 string homePath = slots.GetHomePath(slotId);
@@ -502,6 +517,10 @@ namespace Zjcs.Presentation.Home
                     && saved.AppliedReceipts.Contains("home:building-acceptance:10:interaction")
                     && saved.AppliedReceipts.Contains("home:building-acceptance:10:function"),
                     "cart acceptance receipts survive the save");
+                Assert(saved.AppliedReceipts.Contains("home:building-acceptance:6:unlock")
+                    && saved.AppliedReceipts.Contains("home:building-acceptance:6:interaction")
+                    && saved.AppliedReceipts.Contains("home:building-acceptance:6:function"),
+                    "mail acceptance receipts survive the save");
                 return "save bytes " + new FileInfo(homePath).Length;
             });
             ok &= Check("tutorial-fixed-reward", () =>

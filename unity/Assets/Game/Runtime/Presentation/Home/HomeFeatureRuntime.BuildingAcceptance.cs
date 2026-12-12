@@ -28,6 +28,9 @@ namespace Zjcs.Presentation.Home
         internal bool RecordBuildingUnlockAnimation(int type)
             => AcceptanceFor(type)?.RecordUnlockAnimation() ?? false;
 
+        internal bool RecordBuildingDefaultUnlock(int type)
+            => AcceptanceFor(type)?.RecordDefaultUnlock() ?? false;
+
         internal bool RecordBuildingInteraction(int type)
             => AcceptanceFor(type)?.RecordInteraction() ?? false;
 

@@ -1045,6 +1045,9 @@ namespace Zjcs.Presentation.Home
                         CloseDialog();
                     });
             });
+            host.RecordBuildingDefaultUnlock(6);
+            host.RecordBuildingInteraction(6);
+            host.RecordBuildingFunction(6);
         }
 
         internal void ShowTutorialFixedReward(IReadOnlyList<WishAmount> rewards)
