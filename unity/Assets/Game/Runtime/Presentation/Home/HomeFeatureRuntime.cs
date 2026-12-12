@@ -1597,7 +1597,7 @@ namespace Zjcs.Presentation.Home
             if (type == 0 || type == 1 || type == 2 || type == 3 || type == 5 || type == 7
                 || type == 8 || type == 9 || type == 10 || type == 12)
             {
-                try { scene.BeginFurnitureRepairEffect(type); }
+                try { scene.BeginFurnitureRepairEffect(type, () => RecordBuildingUnlockAnimation(type)); }
                 catch (Exception error) { Debug.LogError("Original furniture repair effect failed: " + error); }
             }
             ApplyFurnitureStates();

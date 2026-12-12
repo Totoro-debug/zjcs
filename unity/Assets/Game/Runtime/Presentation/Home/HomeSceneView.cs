@@ -608,11 +608,15 @@ namespace Zjcs.Presentation.Home
         public HomeFurnitureState FurnitureClickState(int type, HomeFurnitureState actual)
             => pendingRepairStates.ContainsKey(type) ? HomeFurnitureState.CanRepair : actual;
 
-        public void BeginFurnitureRepairEffect(int type)
+        public void BeginFurnitureRepairEffect(int type, Action completed = null)
         {
             if (!Root.activeInHierarchy || HasActiveNativeFurniture(type) || (type != 0 && type != 1 && type != 2 && type != 3 && type != 5 && type != 7
                 && type != 8 && type != 9 && type != 10 && type != 12) || replacedFurniture.Contains(type)
-                || replacedHouse && (type == 0 || type == 1 || type == 2 || type == 3 || type == 7)) return;
+                || replacedHouse && (type == 0 || type == 1 || type == 2 || type == 3 || type == 7))
+            {
+                completed?.Invoke();
+                return;
+            }
             if (pendingRepairStates.ContainsKey(type))
                 throw new InvalidOperationException("Furniture repair effect is already running: " + type);
             var assets = Resources.Load<HomeRepairEffectAssets>("Home/HomeRepairEffectAssets");
@@ -639,6 +643,7 @@ namespace Zjcs.Presentation.Home
                     if (!pendingRepairStates.TryGetValue(type, out HomeFurnitureState state)) return;
                     pendingRepairStates.Remove(type);
                     SetFurnitureState(type, state);
+                    completed?.Invoke();
                 });
             }
             catch

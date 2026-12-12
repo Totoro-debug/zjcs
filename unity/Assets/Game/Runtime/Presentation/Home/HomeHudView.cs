@@ -509,6 +509,8 @@ namespace Zjcs.Presentation.Home
                 runtime.OpenProfile(host.ActiveProfileSlotId, host.SavesRoot);
                 if (host.NativeStorageStoryNodes is Zjcs.Official.ProfessionUI.IProfessionStoryNodeRegister storyNodes)
                     runtime.BindStoryNodes(storyNodes);
+                host.RecordBuildingInteraction(7);
+                host.RecordBuildingFunction(7);
             }
             catch (System.Exception error)
             {

@@ -438,6 +438,8 @@ namespace Zjcs.Presentation.Home
                 GameObject inventoryRoot = PrivateField<GameObject>(runtime.Hud, "inventoryRoot");
                 Assert(inventoryRoot != null && inventoryRoot.activeSelf && runtime.Hud.AnyModalOpen,
                     "type 7 input opens the real inventory panel");
+                Assert(runtime.BuildingAcceptanceStage(7) == HomeBuildingAcceptanceStage.Functional,
+                    "type 7 acceptance records unlock animation, interaction and function");
                 Button close = inventoryRoot.GetComponentsInChildren<Button>(true)
                     .FirstOrDefault(value => value != null
                         && value.name.IndexOf("Close", StringComparison.OrdinalIgnoreCase) >= 0);
@@ -460,6 +462,10 @@ namespace Zjcs.Presentation.Home
                 Assert(saved != null && saved.Furniture.Any(value => value.Type == 0 && value.Owned),
                     "furniture ownership written");
                 Assert(saved.Income.Count > 0, "income checkpoint written");
+                Assert(saved.AppliedReceipts.Contains("home:building-acceptance:7:unlock-animation")
+                    && saved.AppliedReceipts.Contains("home:building-acceptance:7:interaction")
+                    && saved.AppliedReceipts.Contains("home:building-acceptance:7:function"),
+                    "storage acceptance receipts survive the save");
                 return "save bytes " + new FileInfo(homePath).Length;
             });
             ok &= Check("tutorial-fixed-reward", () =>
