@@ -6,6 +6,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$currentSource=(Get-Content -LiteralPath (Join-Path $repository 'official-source.json') -Raw|ConvertFrom-Json).active
 $project=[IO.Path]::GetFullPath($ProjectPath)
 . (Join-Path $PSScriptRoot 'assert_home_validation_project.ps1')
 Assert-HomeValidationProject -Repository $repository -Project $project
@@ -18,7 +19,7 @@ if (-not $receiptPath.StartsWith($validation+[IO.Path]::DirectorySeparatorChar,[
     throw 'Use this session''s independently staged native ground receipt.'
 }
 $proof=Get-Content -LiteralPath $receiptPath -Raw | ConvertFrom-Json
-if ($proof.manifest -ne '911_156995') { throw 'Use the selected original ground source.' }
+if ($proof.manifest -ne $currentSource) { throw 'Use the selected original ground source.' }
 if ((Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'prepare_current_home_ground.py') -Algorithm SHA256).Hash.ToLowerInvariant() -ne $proof.generator_sha256) {
     throw 'The native ground generator changed after staging.'
 }

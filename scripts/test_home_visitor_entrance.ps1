@@ -4,6 +4,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$currentSource=(Get-Content -LiteralPath (Join-Path $repository 'official-source.json') -Raw|ConvertFrom-Json).active
 $project=[IO.Path]::GetFullPath($ProjectPath)
 . (Join-Path $PSScriptRoot 'assert_home_validation_project.ps1')
 Assert-HomeValidationProject -Repository $repository -Project $project
@@ -11,7 +12,7 @@ if (@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object {
     $_.CommandLine -and $_.CommandLine.Replace('\','/').Contains($project.Replace('\','/'))
 }).Count) { throw 'Do not stage into a running validation project.' }
 $proof=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/home-visitor-entrance-source-manifest.json') -Raw | ConvertFrom-Json
-if ($proof.manifest -ne '911_156995') { throw 'Use the selected original visitor entrance.' }
+if ($proof.manifest -ne $currentSource) { throw 'Use the selected original visitor entrance.' }
 foreach ($entry in $proof.inputs.PSObject.Properties) {
     if (-not $entry.Name.StartsWith('unity/')) { continue }
     foreach ($sharedPath in @((Join-Path $repository $entry.Name),(Join-Path $project $entry.Name.Substring(6)))) {
@@ -37,7 +38,7 @@ foreach ($entry in $proof.outputs.PSObject.Properties) {
 $fixture=Join-Path $project 'Assets/Editor/HomeVisitorEntranceValidation'
 [void](New-Item -ItemType Directory -Path $fixture -Force)
 $house=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/home-house-native-source-manifest.json') -Raw | ConvertFrom-Json
-if ($house.manifest -ne '911_156995') { throw 'Use the selected original native house for the entrance animation check.' }
+if ($house.manifest -ne $currentSource) { throw 'Use the selected original native house for the entrance animation check.' }
 foreach ($entry in $house.outputs.PSObject.Properties) {
     foreach ($assetPath in @((Join-Path $repository $entry.Name),(Join-Path $project $entry.Name.Substring(6)))) {
         if (-not (Test-Path -LiteralPath $assetPath) -or

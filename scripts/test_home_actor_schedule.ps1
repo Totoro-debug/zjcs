@@ -4,6 +4,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$currentSource=(Get-Content -LiteralPath (Join-Path $repository 'official-source.json') -Raw|ConvertFrom-Json).active
 $project=[IO.Path]::GetFullPath($ProjectPath)
 $validation=[IO.Path]::GetFullPath((Join-Path $repository 'output/validation'))
 if (-not $project.StartsWith($validation+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase) -or
@@ -14,7 +15,7 @@ if (@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object {
     $_.CommandLine -and $_.CommandLine.Replace('\','/').Contains($project.Replace('\','/'))
 }).Count) { throw 'Do not stage into a running Unity project.' }
 $proof=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/home-actor-schedule-source-manifest.json') -Raw | ConvertFrom-Json
-if ($proof.manifest -ne '911_156995') { throw 'Use the current official actor schedule.' }
+if ($proof.manifest -ne $currentSource) { throw 'Use the current official actor schedule.' }
 foreach ($entry in $proof.retired_outputs.PSObject.Properties) {
     if ($entry.Name -notin @('unity/Assets/Game/Runtime/Official/HomeActorSchedule/AssetGuidProxy.cs',
         'unity/Assets/Game/Runtime/Official/HomeActorSchedule/AssetGuidProxy.cs.meta')) {

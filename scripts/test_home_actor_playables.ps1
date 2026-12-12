@@ -6,6 +6,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$currentSource=(Get-Content -LiteralPath (Join-Path $repository 'official-source.json') -Raw|ConvertFrom-Json).active
 $project=[IO.Path]::GetFullPath($ProjectPath)
 . (Join-Path $PSScriptRoot 'assert_home_validation_project.ps1')
 Assert-HomeValidationProject -Repository $repository -Project $project
@@ -14,7 +15,7 @@ $baseline=Get-Content -LiteralPath $NativePlayerInputs -Raw|ConvertFrom-Json
 $hashes=@{}
 foreach($entry in $baseline.PSObject.Properties){$hashes[$entry.Name]=$entry.Value}
 $native=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/home-actor-playables-native-source-manifest.json') -Raw|ConvertFrom-Json
-if($native.manifest -ne '911_156995'){throw 'Use the selected native Home playables.'}
+if($native.manifest -ne $currentSource){throw 'Use the selected native Home playables.'}
 $runtime=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/home-actor-graph-runtime-source-manifest.json') -Raw|ConvertFrom-Json
 $files=@($native.outputs.PSObject.Properties.Name)+@($native.borrowed_outputs.PSObject.Properties.Name)+@($runtime.outputs.PSObject.Properties.Name)
 $files+=@('unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorPlayableAssets.cs','unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorPlayableAssets.cs.meta',

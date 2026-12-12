@@ -5,6 +5,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$currentSource=(Get-Content -LiteralPath (Join-Path $repository 'official-source.json') -Raw|ConvertFrom-Json).active
 $project=[IO.Path]::GetFullPath($ProjectPath)
 $validation=[IO.Path]::GetFullPath((Join-Path $repository 'output/validation'))
 if (-not $project.StartsWith($validation+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase) -or
@@ -15,7 +16,7 @@ if (@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object {
     $_.CommandLine -and $_.CommandLine.Replace('\','/').Contains($project.Replace('\','/'))
 }).Count) { throw 'Do not stage into a running Unity project.' }
 $proof=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/home-navigation-source-manifest.json') -Raw | ConvertFrom-Json
-if ($proof.manifest -ne '911_156995') { throw 'Use the current official home navigation.' }
+if ($proof.manifest -ne $currentSource) { throw 'Use the current official home navigation.' }
 foreach ($entry in $proof.validation_inputs.PSObject.Properties) {
     if ((Get-FileHash -LiteralPath (Join-Path $repository $entry.Name) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Value) {
         throw ('Changed navigation validation input: '+$entry.Name)
@@ -31,7 +32,7 @@ foreach ($entry in $proof.outputs.PSObject.Properties) {
     Copy-Item -LiteralPath $source -Destination $target -Force
 }
 $graphs=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/home-actor-graphs-source-manifest.json') -Raw | ConvertFrom-Json
-if ($graphs.manifest -ne '911_156995') { throw 'Use the selected current actor graphs.' }
+if ($graphs.manifest -ne $currentSource) { throw 'Use the selected current actor graphs.' }
 foreach ($entry in $graphs.outputs.PSObject.Properties) {
     $source=Join-Path $repository $entry.Name
     if (-not $entry.Name.StartsWith('unity/Assets/Game/Resources/Home/ActorGraphs') -or

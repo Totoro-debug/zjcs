@@ -1,5 +1,6 @@
 $ErrorActionPreference='Stop'
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$currentSource=(Get-Content -LiteralPath (Join-Path $repository 'official-source.json') -Raw|ConvertFrom-Json).active
 . (Join-Path $PSScriptRoot 'validation_workspace.ps1')
 $work=New-ZjcsValidationWorkspace -Name 'pay-rebate-rules'
 $mock=Join-Path $work 'UnityMath.cs'
@@ -7,7 +8,7 @@ $mock=Join-Path $work 'UnityMath.cs'
 $paths=@($mock,(Join-Path $repository 'unity/Assets/Game/Runtime/Official/PayRebate/TopUpRebateCalculator.cs'),(Join-Path $PSScriptRoot 'fixtures/pay_rebate_calculation_validation.cs'))
 Add-Type -Path $paths
 $config=Get-Content (Join-Path $repository 'unity/Assets/Game/Resources/Commerce/pay-rebate-rules-current.json') -Raw|ConvertFrom-Json
-if($config.manifest -ne '911_156995'){throw 'Use the fixed official configuration.'}
+if($config.manifest -ne $currentSource){throw 'Use the fixed official configuration.'}
 $settings=@(foreach($row in $config.bands){
  $minimums=[Collections.Generic.Dictionary[Zjcs.Official.PayRebate.ECurrencyType,int]]::new()
  foreach($property in $row.MinStarValue.PSObject.Properties){$minimums.Add([Zjcs.Official.PayRebate.ECurrencyType][int]$property.Name,[int]$property.Value)}

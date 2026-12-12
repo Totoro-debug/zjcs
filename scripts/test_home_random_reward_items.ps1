@@ -5,6 +5,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$currentSource=(Get-Content -LiteralPath (Join-Path $repository 'official-source.json') -Raw|ConvertFrom-Json).active
 $project=[IO.Path]::GetFullPath($ProjectPath)
 . (Join-Path $PSScriptRoot 'assert_home_validation_project.ps1')
 Assert-HomeValidationProject -Repository $repository -Project $project
@@ -12,7 +13,7 @@ if (@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object {
     $_.CommandLine -and $_.CommandLine.Replace('\','/').Contains($project.Replace('\','/'))
 }).Count) { throw 'Do not stage into a running validation project.' }
 $proof=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/home-random-reward-items-source-manifest.json') -Raw | ConvertFrom-Json
-if ($proof.manifest -ne '911_156995') { throw 'Use the selected original pickup items.' }
+if ($proof.manifest -ne $currentSource) { throw 'Use the selected original pickup items.' }
 foreach ($entry in $proof.inputs.PSObject.Properties) {
     if (-not $entry.Name.StartsWith('unity/')) { continue }
     foreach ($sharedPath in @((Join-Path $repository $entry.Name),(Join-Path $project $entry.Name.Substring(6)))) {
@@ -41,7 +42,7 @@ $fixture=Join-Path $project 'Assets/Editor/HomeRandomRewardItemsValidation'
 . (Join-Path $PSScriptRoot 'unity_isolated_desktop.ps1')
 $work=New-ZjcsValidationWorkspace -Name 'home-random-reward-items'
 $leaves=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/home-random-reward-leaves-native-source-manifest.json') -Raw | ConvertFrom-Json
-if ($leaves.manifest -ne '911_156995') { throw 'Use the selected native leaf closure.' }
+if ($leaves.manifest -ne $currentSource) { throw 'Use the selected native leaf closure.' }
 foreach ($entry in $leaves.outputs.PSObject.Properties) {
     $asset=Join-Path $repository $entry.Name
     if ((Get-FileHash -LiteralPath $asset -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Value) { throw ('Changed original leaf: '+$entry.Name) }
@@ -51,7 +52,7 @@ foreach ($entry in $leaves.outputs.PSObject.Properties) {
 }
 $config=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/home-skin-configuration-source-manifest.json') -Raw | ConvertFrom-Json
 $house=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/home-house-native-source-manifest.json') -Raw | ConvertFrom-Json
-if ($house.manifest -ne '911_156995') { throw 'Use the selected original Spine resource for the component animation check.' }
+if ($house.manifest -ne $currentSource) { throw 'Use the selected original Spine resource for the component animation check.' }
 foreach ($entry in $house.outputs.PSObject.Properties) {
     foreach ($assetPath in @((Join-Path $repository $entry.Name),(Join-Path $project $entry.Name.Substring(6)))) {
         if (-not (Test-Path -LiteralPath $assetPath) -or (Get-FileHash -LiteralPath $assetPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Value) { throw ('Changed original animation validation asset: '+$entry.Name) }

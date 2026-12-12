@@ -4,6 +4,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$currentSource=(Get-Content -LiteralPath (Join-Path $repository 'official-source.json') -Raw|ConvertFrom-Json).active
 $project = [IO.Path]::GetFullPath($ProjectPath)
 . (Join-Path $PSScriptRoot 'assert_home_validation_project.ps1')
 . (Join-Path $PSScriptRoot 'validation_workspace.ps1')
@@ -14,7 +15,7 @@ if (@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object {
     $_.CommandLine -and $_.CommandLine.Replace('\','/').Contains($project.Replace('\','/'))
 }).Count) { throw 'Stop the validation project before staging its inputs.' }
 $proof = Get-Content -LiteralPath (Join-Path $repository 'assets/reference/character-ui/equipment-icons-native-source-manifest.json') -Raw | ConvertFrom-Json
-if ($proof.manifest -ne '911_156995') { throw 'Use the selected official equipment icon source.' }
+if ($proof.manifest -ne $currentSource) { throw 'Use the selected official equipment icon source.' }
 $inputs = @{}
 foreach ($row in $proof.installed_outputs) { $inputs[$row.path] = $row.sha256 }
 $paths = @('unity/Assets/Game/Runtime/Official/EquipmentUI',

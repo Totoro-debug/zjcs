@@ -5,6 +5,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$currentSource=(Get-Content -LiteralPath (Join-Path $repository 'official-source.json') -Raw|ConvertFrom-Json).active
 . (Join-Path $PSScriptRoot 'validation_workspace.ps1')
 $project=[IO.Path]::GetFullPath($ProjectPath)
 $validation=[IO.Path]::GetFullPath((Join-Path $repository 'output/validation'))
@@ -15,7 +16,7 @@ if (@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object {
 }).Count) { throw 'Do not stage into a running Unity project.' }
 foreach ($name in @('home-actor-graph-runtime','home-actor-graphs','home-actor-animation-clips','character-creation/home-animators')) {
     $proof=Get-Content -LiteralPath (Join-Path $repository ('assets/reference/'+$name+'-source-manifest.json')) -Raw | ConvertFrom-Json
-    if ($proof.manifest -ne '911_156995') { throw 'Use selected current actor graph sources.' }
+    if ($proof.manifest -ne $currentSource) { throw 'Use selected current actor graph sources.' }
     foreach ($entry in $proof.validation_inputs.PSObject.Properties) {
         if ((Get-FileHash -LiteralPath (Join-Path $repository $entry.Name) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Value) {
             throw ('Changed actor graph validation input: '+$entry.Name)

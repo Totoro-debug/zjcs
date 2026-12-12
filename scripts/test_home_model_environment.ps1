@@ -5,6 +5,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$currentSource=(Get-Content -LiteralPath (Join-Path $repository 'official-source.json') -Raw|ConvertFrom-Json).active
 $project = [IO.Path]::GetFullPath($ProjectPath)
 $validationBase = [IO.Path]::GetFullPath((Join-Path $repository 'output/validation'))
 if (-not $project.StartsWith($validationBase + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase) -or
@@ -22,7 +23,7 @@ if ($CurrentHouseStage) {
         throw 'Select a staged current-house receipt below output/validation.'
     }
     $stage = Get-Content -LiteralPath $stagePath -Raw | ConvertFrom-Json
-    if ($stage.manifest -ne '911_156995' -or @($stage.prefabs).Count -ne 6) { throw 'Expected all six selected official house themes.' }
+    if ($stage.manifest -ne $currentSource -or @($stage.prefabs).Count -ne 6) { throw 'Expected all six selected official house themes.' }
     $stagedFolder = [IO.Path]::GetFullPath((Join-Path $repository $stage.staged_folder))
     if (-not $stagedFolder.StartsWith((Split-Path $stagePath) + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
         throw 'Staged house resources must belong to the selected validation workspace.'

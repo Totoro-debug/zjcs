@@ -6,6 +6,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$currentSource=(Get-Content -LiteralPath (Join-Path $repository 'official-source.json') -Raw|ConvertFrom-Json).active
 $project=[IO.Path]::GetFullPath($ProjectPath)
 . (Join-Path $PSScriptRoot 'assert_home_validation_project.ps1')
 Assert-HomeValidationProject -Repository $repository -Project $project
@@ -24,7 +25,7 @@ if($installed){
     $receipt=Join-Path $native 'source-manifest.json'
 }
 $record=Get-Content -LiteralPath $receipt -Raw|ConvertFrom-Json
-if($record.manifest -ne '911_156995'){throw 'Use the fixed-source cooking native resources.'}
+if($record.manifest -ne $currentSource){throw 'Use the fixed-source cooking native resources.'}
 & $Python (Join-Path $PSScriptRoot 'verify_home_native_inputs.py') $receipt
 if($LASTEXITCODE -ne 0){throw 'Original cooking native inputs differ.'}
 $work=Join-Path $validationRoot ('cooking-ui-controls-'+[guid]::NewGuid().ToString('N'))
