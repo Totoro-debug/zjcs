@@ -1385,7 +1385,12 @@ namespace Zjcs.Presentation.Home
                 RecordBuildingFunction(type);
             }
             else if (type == OfflineFruitTreeService.PetFurnitureType) hud.ShowPetGacha();
-            else if (type == 5) OpenWishes();
+            else if (type == 5)
+            {
+                OpenWishes();
+                RecordBuildingInteraction(type);
+                RecordBuildingFunction(type);
+            }
             else if (type == 3) OpenCooking();
             else if (type == 8) OpenHomeShop();
             else if (type == 12)
