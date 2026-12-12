@@ -44,12 +44,9 @@ class MainlineMapSource:
             raise ValueError("A positive original map identity is required")
         self.map_id = map_id
         self.apk = Apk.current()
-        self.code = ROOT / ".tools/source-packages/current/884_156692/official-code"
-        self.prepared_path = ROOT / ".tools/source-packages/prepared-code-source-manifest.json"
-        prepared = json.loads(self.prepared_path.read_bytes())
-        if prepared["manifest"] != self.apk.version:
-            raise ValueError("Prepared official code version differs from selected map source")
-        self.checked = {row["path"]: row["sha256"] for row in prepared["outputs"]}
+        self.source = self.apk.source
+        self.code = self.source.prepared_path / "official-code"
+        self.prepared_path = self.source.prepared_path / "code-manifest.json"
         self.constructors, self.formats = Constructors(self.code), Formats(self.code)
         self.inputs, self.template_sources = {}, {}
 
@@ -101,17 +98,14 @@ class MainlineMapSource:
         for name in self.constructors.sources:
             paths.add(next(path for path in (self.code / "common-source" / folder / (name + ".cs")
                 for folder in ("Common", "Common.LubanGen")) if path.is_file()))
-        paths.add(self.code / "global-metadata.dat")
         for name in ("MapRootEntityLiteSingleInfo", "MapRootEntityLiteGridInfo", "MapRootEntityLiteAreaInfo",
                 "MapInfoWrap", "MapWorldLoEntityInfoWrap", "EntityPositionInfo", "SpawnEntityLiteInfo",
                 "LoEntityComponentSpawnSupportInfo", "GridMoverComponent", "GridMoverComponentInfo"):
             paths.add(self.code / "common-source/Common" / (name + ".cs"))
+        checked = self.source.verify_code_files(paths)
         result = []
-        for path in sorted(paths):
-            digest = sha(path.read_bytes())
-            if self.checked.get(source_path(path)) != digest:
-                raise ValueError("Consumed official source differs from prepared receipt: " + str(path))
-            result.append(dict(path=source_path(path), sha256=digest))
+        for name, digest in sorted(checked.items()):
+            result.append(dict(path=name, sha256=digest))
         return result
 
     def decode(self):

@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/npc-assistance/current-roadblock-display-catalog-source-manifest.json": "c2cc31366adc1773d18dbd7a00e7c09fe25cf86642710f17b054be48f26226a7"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Map14/Native/roadblock-display-catalog.asset",
+      "previous_sha256": "8b03cbb797e68361a30e7bd6a7dc878ee5af11b976c135d610ee8cce38edfc7f",
+      "sha256": "2a413809e99cdcc960607e82818eb34526e166b2a718b313d158f28fbf2f67e1",
+      "meta_sha256": "f1a4822a001e687bb9cbf06212b7b2796f47d0c7e83ab4a02e8135d48ff3fba4"
+    }
+  ],
+  "operation": "Switch the existing verified roadblock display catalog and runtime consumer to the current source identity; retain all serialized fields, references and GUID. Guard the historical editor importer against overwriting the current catalog.",
+  "format_changed": false
+}

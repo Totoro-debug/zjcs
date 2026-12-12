@@ -21,6 +21,8 @@ def audit():
     receipts = []
     target_paths = targets()
     for path in sorted((ROOT / 'assets/reference').rglob('*.json')):
+        if path.relative_to(ROOT).as_posix() == RECEIPT:
+            continue
         try:
             document = json.loads(path.read_bytes())
         except (ValueError, UnicodeDecodeError):
@@ -49,8 +51,6 @@ def audit():
             digest = sha((ROOT / target).read_bytes())
             matches = []
             inputs = document.get('inputs') if isinstance(document, dict) else None
-            if isinstance(inputs, dict) and inputs.get(target):
-                matches.append(dict(kind='inputs', sha256=inputs[target], matches=inputs[target] == digest))
             def find_output(value, pointer=''):
                 found = []
                 if isinstance(value, dict):
@@ -79,12 +79,12 @@ def audit():
             compatibility_manifest=document.get('manifest'),
             old_label_occurrences=raw.count(b'884_156692') + raw.count(b'881_156673'),
             current_receipts=[r['receipt'] for r in receipts if r['catalog'] == target and
-                any(e.get('kind') == 'inputs' and e.get('matches') or
-                    e.get('kind') == 'outputs' and any(v.get('matches') for v in e.get('values', []))
+                r.get('manifest') == '911_156995' and
+                any(e.get('kind') == 'outputs' and any(v.get('matches') for v in e.get('values', []))
                     for e in r['evidence'])]))
-    # A catalog is current when every direct input hash supplied by a current
-    # receipt matches its installed bytes. Historical labels are compatibility
-    # metadata and are reported separately, never used as source proof.
+    # A catalog is current only when a 911 receipt records its installed bytes
+    # as an output. A historical/current receipt that merely read it as input
+    # does not authenticate the catalog or any referenced resource.
     for row in catalogs:
         if not row['current_receipts']:
             row['status'] = 'needs-current-source-binding'

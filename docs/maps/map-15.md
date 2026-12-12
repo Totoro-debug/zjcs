@@ -10,6 +10,8 @@
 
 现用区域标签与导航数据的来源见[区域标签配置](../../assets/reference/official-map/current-map15-region-labels-source-manifest.json)。
 
+通天塔组内地图表、区域、放置实体、实体组件及模板按当前 `911_156995` 官方 APK 重新解码，更新到原有 Resources 路径并保留 GUID 和地图间跳转；来源身份与 60 张地图的数据闭包校验见[分组数据清单](../../assets/reference/official-map/map15-group-data-source-manifest.json)。
+
 ## 自定义实现
 
 - 位阶达到 5 后手动启动十四天准备倒计时；升级、显示入口或读档不自动开始，不使用合服加速。Map 14 加载的当前规则与任务见[准备配置来源](../../assets/reference/official-map/map14-world-alone-preparation-source-manifest.json)。

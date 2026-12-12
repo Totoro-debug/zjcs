@@ -117,6 +117,11 @@
       "sha256": "bfb80b33aea80ee89e29e6bfa5df37892c1949b5339522ece416d8e0e5218f3c"
     },
     {
+      "path": "assets/reference/battle-animation/judgment-blade-current-status-graphs-source-manifest.json",
+      "bytes": 165632,
+      "sha256": "3c9ed5f7998c894f7825a86ba28ef7a82bafbdd0e4fb38c09c47ba38993e2700"
+    },
+    {
       "path": "assets/reference/battle-animation/swift-wind-dance-current-skill-graphs-source-manifest.json",
       "bytes": 261138,
       "sha256": "16a5171894f82e3761d9a20bc8d9f706a624c9c3e180b34a8faceb487062203a"
@@ -185,6 +190,31 @@
       "path": "assets/reference/battle-animation/doom-link-current-status-graphs-source-manifest.json",
       "bytes": 188941,
       "sha256": "9f8a3208a51af468955001132aeccc807b98d9ec24fdca86b566f33b0b4081f9"
+    },
+    {
+      "path": "assets/reference/battle-animation/shadow-revenge-current-status-graphs-source-manifest.json",
+      "bytes": 318780,
+      "sha256": "391941e1287bd604e80066c7f483066c1636d4c05b7b925e72d757fb75c39f23"
+    },
+    {
+      "path": "assets/reference/battle-animation/water-summon-current-skill-graphs-source-manifest.json",
+      "bytes": 384819,
+      "sha256": "72d458d504d5a968ce06b02fbf214d4182efdb738aa025d43a88efa92fac9e45"
+    },
+    {
+      "path": "assets/reference/battle-animation/final-shadow-current-skill-graphs-source-manifest.json",
+      "bytes": 410851,
+      "sha256": "c35e453dc178576b7a0ac058688d3d6c8c899833123847dddd9fd71d2c2bc832"
+    },
+    {
+      "path": "assets/reference/battle-animation/frenzy-totem-current-skill-graphs-source-manifest.json",
+      "bytes": 339089,
+      "sha256": "a05e4a63fa241ccd7dd5cff0b00922f831aec05c2bc5b84d9ebf8f272a2ea192"
+    },
+    {
+      "path": "assets/reference/battle-animation/repelling-wind-current-skill-graphs-source-manifest.json",
+      "bytes": 339615,
+      "sha256": "a98df7e94cf1383ff7b9bb7f3c19d183bac3d6e4bd4073074a74b29a9da8b33f"
     }
   ],
   "events": [
@@ -513,7 +543,7 @@
       "name": "Skill_10078",
       "guid": "AADD8942-2F31-4BC1-A5CA-6D3EDF88625C",
       "source": {
-        "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Wwise/ScriptableObjects/Event/AADD8942-2F31-4BC1-A5CA-6D3EDF88625C.asset",
+        "path": "unity/Assets/Official/Combat/FinalShadowSkillGraphs/Resources/Combat/FinalShadowSkillGraphs/Wwise/ScriptableObjects/Event/AADD8942-2F31-4BC1-A5CA-6D3EDF88625C.asset",
         "bytes": 512,
         "sha256": "96dabfa24d12b7cddf005bfbf42a8395e7e94ba28d9149e696ce6cb6b877f470"
       },
@@ -529,7 +559,7 @@
       "name": "Skill_10080",
       "guid": "2F711E8A-89E6-4022-9069-BEDA5DC9BDDB",
       "source": {
-        "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Wwise/ScriptableObjects/Event/2F711E8A-89E6-4022-9069-BEDA5DC9BDDB.asset",
+        "path": "unity/Assets/Official/Combat/FrenzyTotemSkillGraphs/Resources/Combat/FrenzyTotemSkillGraphs/Wwise/ScriptableObjects/Event/2F711E8A-89E6-4022-9069-BEDA5DC9BDDB.asset",
         "bytes": 512,
         "sha256": "becb29a3ef959e414a71a82f0a135a5b304344007d92f456d8ffc773dc926063"
       },
@@ -641,7 +671,7 @@
       "name": "Skill_10566",
       "guid": "084D40A8-887C-42DB-A8B8-8D847CAAD17F",
       "source": {
-        "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Wwise/ScriptableObjects/Event/084D40A8-887C-42DB-A8B8-8D847CAAD17F.asset",
+        "path": "unity/Assets/Official/Combat/RepellingWindSkillGraphs/Resources/Combat/RepellingWindSkillGraphs/Wwise/ScriptableObjects/Event/084D40A8-887C-42DB-A8B8-8D847CAAD17F.asset",
         "bytes": 512,
         "sha256": "6d5cfafa046e45ebf49674bde6d6bb90e1ad70909c11ab4bd0f7c37c03799024"
       },
@@ -717,6 +747,22 @@
       ]
     },
     {
+      "id": 1949868883,
+      "name": "Skill_10586",
+      "guid": "422D1E30-6927-4BC7-8F7C-353E7B690DE1",
+      "source": {
+        "path": "unity/Assets/Official/Combat/ShadowRevengeStatusGraphs/Resources/Combat/ShadowRevengeStatusGraphs/Wwise/ScriptableObjects/Event/422D1E30-6927-4BC7-8F7C-353E7B690DE1.asset",
+        "bytes": 512,
+        "sha256": "ce83597a85cc0753aa58e28d3b9a1908a0249e3957031f069704a6f417f2368e"
+      },
+      "banks": [
+        "Battle_SFX_02"
+      ],
+      "actions": [
+        708511546
+      ]
+    },
+    {
       "id": 1933091298,
       "name": "Skill_10590",
       "guid": "211E68D9-1A6D-4685-A4AD-30D0D4E1A408",
@@ -785,7 +831,7 @@
       "name": "Skill_14059",
       "guid": "A0D601C9-C4CF-4689-B26B-8300451D3490",
       "source": {
-        "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Wwise/ScriptableObjects/Event/A0D601C9-C4CF-4689-B26B-8300451D3490.asset",
+        "path": "unity/Assets/Official/Combat/WaterSummonSkillGraphs/Resources/Combat/WaterSummonSkillGraphs/Wwise/ScriptableObjects/Event/A0D601C9-C4CF-4689-B26B-8300451D3490.asset",
         "bytes": 512,
         "sha256": "1e57c914f0061bffe01ac49b06b7000633f0f40c9c803adcdc65c790e35f3a2d"
       },
@@ -801,7 +847,7 @@
       "name": "Skill_14060",
       "guid": "FCA74222-F8BB-4633-B965-BEFC245F6DAA",
       "source": {
-        "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Wwise/ScriptableObjects/Event/FCA74222-F8BB-4633-B965-BEFC245F6DAA.asset",
+        "path": "unity/Assets/Official/Combat/WaterSummonSkillGraphs/Resources/Combat/WaterSummonSkillGraphs/Wwise/ScriptableObjects/Event/FCA74222-F8BB-4633-B965-BEFC245F6DAA.asset",
         "bytes": 512,
         "sha256": "463c58fdcf39345aed08187ecec45d531e2a0c3c123141ff88e2044170b38b76"
       },
@@ -817,7 +863,7 @@
       "name": "Skill_14472",
       "guid": "D9ABD60C-B788-40C3-97B7-EE953DBB6E8A",
       "source": {
-        "path": "unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Wwise/ScriptableObjects/Event/D9ABD60C-B788-40C3-97B7-EE953DBB6E8A.asset",
+        "path": "unity/Assets/Official/Combat/FrenzyTotemSkillGraphs/Resources/Combat/FrenzyTotemSkillGraphs/Wwise/ScriptableObjects/Event/D9ABD60C-B788-40C3-97B7-EE953DBB6E8A.asset",
         "bytes": 511,
         "sha256": "4762aedf8eaa62ba9076a0d82aa76ec020275e6235a4d5ce7f334c3a12fa0fdc"
       },
@@ -2771,6 +2817,87 @@
           "type": 3,
           "bytes": 27,
           "sha256": "5b37b9e5795a9848b76a7bf2787f14b5d63477faf2e60daa8235622af3c87d2b"
+        }
+      ]
+    },
+    {
+      "id": 708511546,
+      "fields": [
+        [
+          "eHircType",
+          3,
+          "0x03 [Action]"
+        ],
+        [
+          "dwSectionSize",
+          22,
+          "0x16"
+        ],
+        [
+          "ulID",
+          708511546,
+          null
+        ],
+        [
+          "ulActionType",
+          1027,
+          "0x0403 [Play]"
+        ],
+        [
+          "idExt",
+          447747036,
+          null
+        ],
+        [
+          "idExt_4",
+          0,
+          "0x00"
+        ],
+        [
+          "bIsBus",
+          0,
+          null
+        ],
+        [
+          "cProps",
+          0,
+          null
+        ],
+        [
+          "cProps",
+          0,
+          null
+        ],
+        [
+          "byBitVector",
+          4,
+          "0x04"
+        ],
+        [
+          "eFadeCurve",
+          4,
+          "4 [Linear]"
+        ],
+        [
+          "bankID",
+          2732888500,
+          null
+        ],
+        [
+          "bankType",
+          0,
+          "0x00 [User]"
+        ]
+      ],
+      "sources": [
+        {
+          "package": "wwisebnk_assets_wwisedata_android_battle_sfx_02_pck.rawfile",
+          "bankId": 2732888500,
+          "bankOffset": 16751767,
+          "packageOffset": 16751843,
+          "type": 3,
+          "bytes": 27,
+          "sha256": "a8333e76ea81de3669aa20826c9f1feb56ed2b32dca913ec03c1b2c6a981f6cf"
         }
       ]
     },
@@ -14988,6 +15115,259 @@
       ]
     },
     {
+      "id": 370923938,
+      "type": 7,
+      "fields": [
+        [
+          "eHircType",
+          7,
+          "0x07 [Actor-Mixer]"
+        ],
+        [
+          "dwSectionSize",
+          44,
+          "0x2C"
+        ],
+        [
+          "ulID",
+          370923938,
+          null
+        ],
+        [
+          "bIsOverrideParentFX",
+          0,
+          "0x00"
+        ],
+        [
+          "uNumFx",
+          0,
+          null
+        ],
+        [
+          "bIsOverrideParentMetadata",
+          0,
+          "0x00"
+        ],
+        [
+          "uNumFx",
+          0,
+          null
+        ],
+        [
+          "bOverrideAttachmentParams",
+          0,
+          "0x00"
+        ],
+        [
+          "OverrideBusId",
+          0,
+          null
+        ],
+        [
+          "DirectParentID",
+          336725312,
+          null
+        ],
+        [
+          "byBitVector",
+          0,
+          "0x00"
+        ],
+        [
+          "bPriorityOverrideParent",
+          0,
+          null
+        ],
+        [
+          "bPriorityApplyDistFactor",
+          0,
+          null
+        ],
+        [
+          "bOverrideMidiEventsBehavior",
+          0,
+          null
+        ],
+        [
+          "bOverrideMidiNoteTracking",
+          0,
+          null
+        ],
+        [
+          "bEnableMidiNoteTracking",
+          0,
+          null
+        ],
+        [
+          "bIsMidiBreakLoopOnNoteOff",
+          0,
+          null
+        ],
+        [
+          "cProps",
+          0,
+          null
+        ],
+        [
+          "cProps",
+          0,
+          null
+        ],
+        [
+          "uBitsPositioning",
+          0,
+          "0x00"
+        ],
+        [
+          "bPositioningInfoOverrideParent",
+          0,
+          null
+        ],
+        [
+          "bHasListenerRelativeRouting",
+          0,
+          null
+        ],
+        [
+          "ePannerType",
+          0,
+          "0 [DirectSpeakerAssignment]"
+        ],
+        [
+          "e3DPositionType",
+          0,
+          "0 [Emitter]"
+        ],
+        [
+          "byBitVector",
+          0,
+          "0x00"
+        ],
+        [
+          "bOverrideUserAuxSends",
+          0,
+          null
+        ],
+        [
+          "bHasAux",
+          0,
+          null
+        ],
+        [
+          "bOverrideReflectionsAuxBus",
+          0,
+          null
+        ],
+        [
+          "reflectionsAuxBus",
+          0,
+          null
+        ],
+        [
+          "byBitVector",
+          0,
+          "0x00"
+        ],
+        [
+          "bKillNewest",
+          0,
+          null
+        ],
+        [
+          "bUseVirtualBehavior",
+          0,
+          null
+        ],
+        [
+          "bIgnoreParentMaxNumInst",
+          0,
+          null
+        ],
+        [
+          "bIsVVoicesOptOverrideParent",
+          0,
+          null
+        ],
+        [
+          "eVirtualQueueBehavior",
+          1,
+          "0x01 [FromElapsedTime]"
+        ],
+        [
+          "u16MaxNumInstance",
+          0,
+          null
+        ],
+        [
+          "eBelowThresholdBehavior",
+          0,
+          "0x00 [ContinueToPlay]"
+        ],
+        [
+          "byBitVector",
+          0,
+          "0x00"
+        ],
+        [
+          "bOverrideHdrEnvelope",
+          0,
+          null
+        ],
+        [
+          "bOverrideAnalysis",
+          0,
+          null
+        ],
+        [
+          "bNormalizeLoudness",
+          0,
+          null
+        ],
+        [
+          "bEnableEnvelope",
+          0,
+          null
+        ],
+        [
+          "ulNumStateProps",
+          0,
+          null
+        ],
+        [
+          "ulNumStateGroups",
+          0,
+          null
+        ],
+        [
+          "uNumCurves",
+          0,
+          null
+        ],
+        [
+          "ulNumChilds",
+          1,
+          null
+        ],
+        [
+          "ulChildID",
+          447747036,
+          null
+        ]
+      ],
+      "rawObjects": [
+        {
+          "package": "wwisebnk_assets_wwisedata_android_battle_sfx_02_pck.rawfile",
+          "bankId": 2732888500,
+          "bankOffset": 16664807,
+          "packageOffset": 16664883,
+          "type": 7,
+          "bytes": 49,
+          "sha256": "5bbe20401762109f8259c20f7b2405103b0fb86682fb39d34db967f66c061af3",
+          "base64": "BywAAACi2RsWAAAAAAAAAAAAQAUSFAAAAAAAAAAAAAABAAAAAAAAAAABAAAA3BOwGg=="
+        }
+      ]
+    },
+    {
       "id": 376274224,
       "type": 7,
       "fields": [
@@ -17842,6 +18222,304 @@
           "bytes": 49,
           "sha256": "3e54057e7f63482d15e77b14d09cc7517054e956efe3f2978239668dced5a87f",
           "base64": "BywAAADOA4AZAAAAAAAAAAAARwMgJQAAAAAAAAAAAAABAAAAAAAAAAABAAAA701ILQ=="
+        }
+      ]
+    },
+    {
+      "id": 447747036,
+      "type": 2,
+      "fields": [
+        [
+          "eHircType",
+          2,
+          "0x02 [Sound]"
+        ],
+        [
+          "dwSectionSize",
+          50,
+          "0x32"
+        ],
+        [
+          "ulID",
+          447747036,
+          null
+        ],
+        [
+          "ulPluginID",
+          262145,
+          "0x00040001 [VORBIS]"
+        ],
+        [
+          "type",
+          1,
+          "0x01 [Codec]"
+        ],
+        [
+          "company",
+          0,
+          "0x00 [Audiokinetic]"
+        ],
+        [
+          "StreamType",
+          0,
+          "0x00 [Data/bnk]"
+        ],
+        [
+          "sourceID",
+          484262097,
+          null
+        ],
+        [
+          "uInMemoryMediaSize",
+          29212,
+          "0x721C"
+        ],
+        [
+          "uSourceBits",
+          0,
+          "0x00"
+        ],
+        [
+          "bIsLanguageSpecific",
+          0,
+          null
+        ],
+        [
+          "bPrefetch",
+          0,
+          null
+        ],
+        [
+          "bNonCachable",
+          0,
+          null
+        ],
+        [
+          "bHasSource",
+          0,
+          null
+        ],
+        [
+          "bIsOverrideParentFX",
+          0,
+          "0x00"
+        ],
+        [
+          "uNumFx",
+          0,
+          null
+        ],
+        [
+          "bIsOverrideParentMetadata",
+          0,
+          "0x00"
+        ],
+        [
+          "uNumFx",
+          0,
+          null
+        ],
+        [
+          "bOverrideAttachmentParams",
+          0,
+          "0x00"
+        ],
+        [
+          "OverrideBusId",
+          0,
+          null
+        ],
+        [
+          "DirectParentID",
+          370923938,
+          null
+        ],
+        [
+          "byBitVector",
+          0,
+          "0x00"
+        ],
+        [
+          "bPriorityOverrideParent",
+          0,
+          null
+        ],
+        [
+          "bPriorityApplyDistFactor",
+          0,
+          null
+        ],
+        [
+          "bOverrideMidiEventsBehavior",
+          0,
+          null
+        ],
+        [
+          "bOverrideMidiNoteTracking",
+          0,
+          null
+        ],
+        [
+          "bEnableMidiNoteTracking",
+          0,
+          null
+        ],
+        [
+          "bIsMidiBreakLoopOnNoteOff",
+          0,
+          null
+        ],
+        [
+          "cProps",
+          0,
+          null
+        ],
+        [
+          "cProps",
+          0,
+          null
+        ],
+        [
+          "uBitsPositioning",
+          0,
+          "0x00"
+        ],
+        [
+          "bPositioningInfoOverrideParent",
+          0,
+          null
+        ],
+        [
+          "bHasListenerRelativeRouting",
+          0,
+          null
+        ],
+        [
+          "ePannerType",
+          0,
+          "0 [DirectSpeakerAssignment]"
+        ],
+        [
+          "e3DPositionType",
+          0,
+          "0 [Emitter]"
+        ],
+        [
+          "byBitVector",
+          0,
+          "0x00"
+        ],
+        [
+          "bOverrideUserAuxSends",
+          0,
+          null
+        ],
+        [
+          "bHasAux",
+          0,
+          null
+        ],
+        [
+          "bOverrideReflectionsAuxBus",
+          0,
+          null
+        ],
+        [
+          "reflectionsAuxBus",
+          0,
+          null
+        ],
+        [
+          "byBitVector",
+          0,
+          "0x00"
+        ],
+        [
+          "bKillNewest",
+          0,
+          null
+        ],
+        [
+          "bUseVirtualBehavior",
+          0,
+          null
+        ],
+        [
+          "bIgnoreParentMaxNumInst",
+          0,
+          null
+        ],
+        [
+          "bIsVVoicesOptOverrideParent",
+          0,
+          null
+        ],
+        [
+          "eVirtualQueueBehavior",
+          1,
+          "0x01 [FromElapsedTime]"
+        ],
+        [
+          "u16MaxNumInstance",
+          0,
+          null
+        ],
+        [
+          "eBelowThresholdBehavior",
+          0,
+          "0x00 [ContinueToPlay]"
+        ],
+        [
+          "byBitVector",
+          0,
+          "0x00"
+        ],
+        [
+          "bOverrideHdrEnvelope",
+          0,
+          null
+        ],
+        [
+          "bOverrideAnalysis",
+          0,
+          null
+        ],
+        [
+          "bNormalizeLoudness",
+          0,
+          null
+        ],
+        [
+          "bEnableEnvelope",
+          0,
+          null
+        ],
+        [
+          "ulNumStateProps",
+          0,
+          null
+        ],
+        [
+          "ulNumStateGroups",
+          0,
+          null
+        ],
+        [
+          "uNumCurves",
+          0,
+          null
+        ]
+      ],
+      "rawObjects": [
+        {
+          "package": "wwisebnk_assets_wwisedata_android_battle_sfx_02_pck.rawfile",
+          "bankId": 2732888500,
+          "bankOffset": 16664752,
+          "packageOffset": 16664828,
+          "type": 2,
+          "bytes": 55,
+          "sha256": "1ece7f22a594db9a359036ed07d1192a003236350ecd99444641e63d1806a3dd",
+          "base64": "AjIAAADcE7AaAQAEAADRQN0cHHIAAAAAAAAAAAAAAACi2RsWAAAAAAAAAAAAAAEAAAAAAAAAAA=="
         }
       ]
     },
@@ -33842,6 +34520,16 @@
       "target": 24810100
     },
     {
+      "source": 447747036,
+      "field": "DirectParentID",
+      "target": 370923938
+    },
+    {
+      "source": 370923938,
+      "field": "DirectParentID",
+      "target": 336725312
+    },
+    {
       "source": 758750250,
       "field": "DirectParentID",
       "target": 959889746
@@ -34329,6 +35017,21 @@
           "offset": 6787932,
           "bytes": 20407,
           "sha256": "051da78c80c6d53f6e71c930b3f90ffa79fd654fd26ba4357b69a57ba2ac9eaa",
+          "prefetchFragment": false
+        }
+      ]
+    },
+    {
+      "id": 484262097,
+      "bytes": 29212,
+      "sha256": "bc22455ea16cb2072ec54b6934e9adc804b4df724a791f5c21baa24cc07b5dde",
+      "sources": [
+        {
+          "package": "wwisebnk_assets_wwisedata_android_battle_sfx_02_pck.rawfile",
+          "bankId": 2732888500,
+          "offset": 7705596,
+          "bytes": 29212,
+          "sha256": "bc22455ea16cb2072ec54b6934e9adc804b4df724a791f5c21baa24cc07b5dde",
           "prefetchFragment": false
         }
       ]

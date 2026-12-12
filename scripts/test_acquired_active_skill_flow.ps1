@@ -343,7 +343,7 @@ function Assert-AcquiredPassiveFlowEvidence([string]$Run, [int]$PassiveId) {
     if ($PassiveId -in @(10606,10607)) {
         if (-not (Select-String -LiteralPath $runtimeLog -SimpleMatch "[Acquired passive combat] $PassiveId cultivated") -or
             -not (Test-Path -LiteralPath (Join-Path $Run 'companion-cold-checkpoint.json'))) { throw 'The cultivated secret did not exercise its original cold path.' }
-    } elseif ($PassiveId -in @(10503,10543,10557,10568,10573,10579,10592,10594,10595,10597,10598,10599,10601,10608,10609)) {
+    } elseif ($PassiveId -in @(10503,10543,10557,10568,10572,10573,10579,10592,10594,10595,10597,10598,10599,10601,10608,10609)) {
         $source = Get-Content -LiteralPath (Join-Path $Run 'companion-cultivated-save.json') -Raw | ConvertFrom-Json
         if ($source.Player.Skills.Plans[$source.Player.Skills.SelectedPlan].PassiveSkills[0] -ne $PassiveId) {
             throw 'The battle used another cultivated secret.'
@@ -377,6 +377,25 @@ function Assert-AcquiredPassiveFlowEvidence([string]$Run, [int]$PassiveId) {
         if ($null -eq $listener -or $listener.RoundEndTriggeredCount -lt 1 -or
             -not ($checkpoint.checkpoint.GridItems | Where-Object { $_.EntityClassId -eq 3051 -and -not $_.Ended })) {
             throw 'The fire life checkpoint lost its cultivated listener, trigger count or live burning tile.'
+        }
+    }
+    if ($PassiveId -eq 10572) {
+        foreach ($file in @('companion-vitality-spring-checkpoint.json','companion-vitality-spring-status-events.json',
+            'acquired-active-ui-passive-battle.png')) {
+            if (-not (Test-Path -LiteralPath (Join-Path $Run $file))) {
+                throw 'The cultivated vitality spring did not render and persist its round-start cure.'
+            }
+        }
+        $receipt = Get-Content -LiteralPath (Join-Path $Run 'companion-vitality-spring-status-events.json') -Raw | ConvertFrom-Json
+        if ($receipt.invokes -lt 1 -or $receipt.cures -lt 1 -or $receipt.actual -ne $receipt.expected -or
+            -not (Select-String -LiteralPath $runtimeLog -SimpleMatch '[Acquired passive combat] 10572 cultivated vitality spring round-start Invoke, cure, formula and restore replay passed.')) {
+            throw 'The cultivated vitality spring status Invoke or restore replay receipt is incomplete.'
+        }
+        $checkpoint = Get-Content -LiteralPath (Join-Path $Run 'companion-vitality-spring-checkpoint.json') -Raw | ConvertFrom-Json
+        $actor = $checkpoint.checkpoint.Units | Where-Object { $_.Id -eq 1 }
+        $listener = $actor.Statuses | Where-Object { $_.ClassId -eq 25040 -and $_.ApplyingSkillItemId -eq 10572 } | Select-Object -First 1
+        if ($null -eq $listener -or $listener.RoundStartTriggeredCount -lt 1) {
+            throw 'The vitality spring checkpoint lost its cultivated listener or trigger count.'
         }
     }
     if ($PassiveId -in @(10607,10608) -and -not (Test-Path -LiteralPath (Join-Path $Run 'acquired-active-ui-passive-battle.png'))) {
@@ -508,7 +527,8 @@ try {
     Write-Output "Acquired active skill-page flow PID=$($process.Id): $run"
     $timer = [Diagnostics.Stopwatch]::StartNew()
     $resultSeenAt = $null
-    # Editor success is followed by native asset unloading and database refresh.
+    # A large isolated Editor project still unloads native assets and refreshes
+    # its database after Play Mode reports success. Require its real exit code.
     $exitGraceSeconds = if ($PSCmdlet.ParameterSetName -eq 'Play') { 600 } else { 120 }
     while (-not $process.WaitForExit(5000)) {
         if ($null -eq $resultSeenAt -and (Test-Path -LiteralPath (Join-Path $run 'result.json'))) {

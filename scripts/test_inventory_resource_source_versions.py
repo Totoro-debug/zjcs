@@ -14,14 +14,16 @@ class ParticleSourceCoverageTests(unittest.TestCase):
         cls.paths = {r[0] for r in records(cls.receipt)}
 
     def test_retired_template_does_not_certify_a_current_asset(self):
-        template = self.receipt['historical_mesh_template']['path']
-        self.assertNotIn(template, self.paths)
+        self.assertNotIn('historical_mesh_template', self.receipt)
         self.assertIn('unity/Assets/Official/World/Map/13/UIParticles/bindings.json', self.paths)
 
     def test_particle_components_do_not_certify_the_entire_ui(self):
-        panels = {r['installed_path'] for r in self.receipt['component_installations']}
+        panels = {r['carrier_path'] for r in self.receipt['component_installations']}
         self.assertTrue(panels)
-        self.assertFalse(panels & self.paths)
+        self.assertTrue(panels <= self.paths)
+        self.assertNotIn('unity/Assets/Official/World/Map/13/UIParticles/bindings.json', panels)
+        self.assertTrue(all('scope' in row and 'component projection' in row['scope']
+                            for row in self.receipt['component_installations']))
 
 
 if __name__ == '__main__':

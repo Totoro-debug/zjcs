@@ -34,7 +34,7 @@
 
 环境蝴蝶既有动画控制器按[当前完整控制器来源](../../assets/reference/current-remaining-flat-controllers-source-manifest.json)维护原生状态、播放参数及实际片段引用；完整导出字段一致时保留文件、对象编号和 GUID，蝴蝶预制体及骨骼实现分别维护来源。
 
-两种既有蝴蝶的骨骼与图集文本按[当前文本来源](../../assets/reference/official-map/current-butterfly-source-texts-source-manifest.json)从当前官方对象重新接入，保留动画选择、字段布局、文本格式和 GUID，同格式直接替换；派生运行数据、材质及实例绑定分别处理。
+两种既有蝴蝶的骨骼与图集文本按[当前文本来源](../../assets/reference/official-map/current-butterfly-source-texts-source-manifest.json)从当前官方对象重新接入，保留动画选择、字段布局、文本格式和 GUID，同格式直接替换；派生运行模型、独立仿射参考采样和原生数据载体按[当前模型来源](../../assets/reference/official-map/current-map14-butterfly-models-source-manifest.json)从上述当前骨骼、图集及实际材质引用重新生成，保持原有模型范围、数据格式、GUID 和加载入口；材质、实例预制体及场景流程分别维护。
 
 已由当前 PCM 承接且无引用的旧 Vorbis 副本按[退役绑定](../../assets/reference/official-map/current-obsolete-map14-audio-source-manifest.json)清理，历史转换凭据保留原身份。
 

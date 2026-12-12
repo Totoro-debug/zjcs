@@ -10,12 +10,22 @@ class Map15GroupDataTests(unittest.TestCase):
     def test_installed_group_is_complete_and_hash_locked(self):
         receipt = json.loads(RECEIPT.read_bytes())
         catalog = json.loads((OUT / "group-catalog.json").read_bytes())
-        self.assertEqual(receipt["manifest"], "854_156383")
+        official = json.loads((ROOT / "official-source.json").read_bytes())
+        self.assertEqual(receipt["manifest"], official["active"])
+        self.assertEqual(catalog["manifest"], receipt["manifest"])
+        profile = official["profiles"][receipt["manifest"]]
+        self.assertEqual(receipt["apk_sha256"], profile["apk"]["sha256"])
+        self.assertTrue(all(row["manifest"] == receipt["manifest"] for row in receipt["inputs"]))
+        self.assertTrue(all(row["manifest"] == receipt["manifest"]
+                            for row in receipt["template_sources"].values()))
+        for path, expected in receipt["tools"].items():
+            self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), expected, path)
         self.assertEqual(receipt["counts"]["maps"], 60)
         self.assertEqual(receipt["counts"]["regions"], 118)
         self.assertEqual(receipt["counts"]["placements"], 2899)
-        self.assertEqual(receipt["counts"]["templates"], 82)
-        self.assertEqual(receipt["counts"]["components"], 23291)
+        self.assertEqual(receipt["counts"]["templates"], 88)
+        self.assertEqual(receipt["counts"]["templateComponents"], 779)
+        self.assertEqual(receipt["counts"]["components"], 23303)
         self.assertEqual(len(catalog["maps"]), 60)
 
         for record in receipt["outputs"]:
@@ -27,6 +37,7 @@ class Map15GroupDataTests(unittest.TestCase):
         placements = 0
         for row in catalog["maps"]:
             payload = json.loads((OUT / "maps" / (str(row["ClassId"]) + ".json")).read_bytes())
+            self.assertEqual(payload["manifest"], receipt["manifest"])
             self.assertEqual(payload["map"]["ClassId"], row["ClassId"])
             self.assertEqual(payload["map"]["NextMapClassId"], row["NextMapClassId"])
             self.assertEqual(len(payload["regions"]), row["RegionCount"])
@@ -43,7 +54,7 @@ class Map15GroupDataTests(unittest.TestCase):
         self.assertEqual(entrance["map"]["NextMapClassId"], 42001)
         self.assertEqual(entrance["regions"][0]["LimitServerRank"], 5)
         templates = json.loads((OUT / "entity-templates.json").read_bytes())["templates"]
-        self.assertEqual(len(templates), 82)
+        self.assertEqual(len(templates), 88)
         self.assertTrue(all(template["entityClassId"] > 0 and template["components"]
                             for template in templates))
 

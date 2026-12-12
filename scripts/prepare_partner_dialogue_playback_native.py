@@ -56,7 +56,8 @@ class PartnerDialoguePlaybackBinding(PartnerPanelBinding):
             receipt['inputs'][path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
         from partner_dialogue_playback_language import playback_language
         receipt['texts'], inputs = playback_language(self.work / 'gift-assets/NpcDialoguePanel.prefab')
-        receipt['inputs'].update(inputs)
+        receipt['language_inputs'] = {name: value for name, value in inputs.items() if isinstance(value, dict)}
+        receipt['inputs'].update({name: value for name, value in inputs.items() if isinstance(value, str)})
         helper = ROOT / 'scripts/partner_dialogue_playback_language.py'
         receipt['inputs'][helper.relative_to(ROOT).as_posix()] = sha(helper.read_bytes())
         receipt['scope'] = 'Original conversation playback prefab and Windows dependencies; application services and input/render validation recorded separately.'
@@ -67,6 +68,11 @@ class PartnerDialoguePlaybackBinding(PartnerPanelBinding):
 def install(work):
     receipt = json.loads((work / NAME).read_bytes())
     if receipt['generator_sha256'] != sha(Path(__file__).read_bytes()): raise ValueError('Rebuild original playback assets')
+    from npc_travel_language import language
+    from official_source import OfficialSource
+    _, current_language_inputs = language(set(), OfficialSource())
+    if receipt.get('language_inputs') != current_language_inputs:
+        raise ValueError('Changed original playback language source')
     for path, expected in receipt['inputs'].items():
         if sha((ROOT / path).read_bytes()) != expected: raise ValueError('Changed original playback input: ' + path)
     for row in receipt['script_bindings'].values():

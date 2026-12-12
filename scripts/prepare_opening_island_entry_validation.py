@@ -299,7 +299,16 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
             continue
         dependencies = []
         texts = [metadata.read_bytes()] if metadata.exists() else []
-        if path.suffix not in binary: texts.append(path.read_bytes())
+        if path.suffix not in binary:
+            if relative == 'unity/Assets/Game/Resources/World/OfficialWorldMapAssetCatalog.asset':
+                catalog_text = path.read_text('utf-8-sig')
+                rows = re.findall(r'(?ms)^  - ClassId: (\d+)\n(.*?)(?=^  - ClassId: |\Z)', catalog_text)
+                map10_rows = [body for class_id, body in rows if int(class_id) == 10]
+                if len(map10_rows) != 1:
+                    raise ValueError('Official world map catalog must contain exactly one Map10 entry')
+                texts.append(map10_rows[0].encode('utf8'))
+            else:
+                texts.append(path.read_bytes())
         if path.suffix in ('.shader', '.cginc', '.hlsl'):
             source = path.read_text('utf8')
             for include in re.findall(r'#include\s+"([^"]+)"', source):
@@ -310,6 +319,11 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
                 candidates = shaders.get(fallback, [])
                 if len(candidates) > 1: raise ValueError('Ambiguous shader fallback: ' + fallback)
                 dependencies.extend(candidates)
+        # OfficialWorldMapAssetCatalog is a lazy directory: LoadMap reads only
+        # the requested ClassId. The opening island acceptance executes Map10,
+        # so unrelated map rows must not drag their retired definitions into
+        # this isolated dependency closure. Keep the production catalog itself
+        # byte-for-byte intact in the staged project.
         for text in texts:
             for key in set(refs.findall(text)):
                 key = key.decode()

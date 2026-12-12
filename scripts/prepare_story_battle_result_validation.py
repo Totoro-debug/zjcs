@@ -2,6 +2,7 @@
 import argparse
 import json
 import shutil
+import subprocess
 from pathlib import Path
 
 from official_apk import ROOT
@@ -35,7 +36,23 @@ def prepare(work):
                  editor / 'StoryStateWaitRuntimeValidation.cs')
     shutil.copy2(ROOT / 'scripts/fixtures/story_map_click_runtime_validation.cs',
                  editor / 'StoryMapClickRuntimeValidation.cs')
-    masks = json.loads((ROOT / 'assets/reference/official-map/story-mask-native-source-manifest.json').read_bytes())
+    mask_receipt = ROOT / 'assets/reference/official-map/story-mask-native-source-manifest.json'
+    if mask_receipt.is_file():
+        mask_payload = mask_receipt.read_bytes()
+    else:
+        # This isolated verifier still needs the input inventory after its
+        # historical receipt was retired from the working source catalog.
+        relative = mask_receipt.relative_to(ROOT).as_posix()
+        removed = subprocess.run(['git', 'log', '-1', '--diff-filter=D', '--format=%H', '--', relative],
+            cwd=ROOT, check=True, capture_output=True, text=True, encoding='utf8').stdout.strip()
+        parent = subprocess.run(['git', 'rev-parse', removed + '^'], cwd=ROOT, check=True,
+            capture_output=True, text=True, encoding='utf8').stdout.strip()
+        mask_payload = subprocess.run(['git', 'show', parent + ':' + relative], cwd=ROOT,
+            check=True, capture_output=True).stdout
+        import hashlib
+        if hashlib.sha256(mask_payload).hexdigest() != 'c0f747bfef232823980b725102af961e24c547286d9163609d87ed0737021b72':
+            raise ValueError('Retired native story mask receipt differs from its verified historical payload.')
+    masks = json.loads(mask_payload)
     for name in set(masks['installed']) | set(masks['shared_resources']):
         source = ROOT / name
         target = project / Path(name).relative_to('unity')

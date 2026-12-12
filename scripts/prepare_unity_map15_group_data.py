@@ -1,12 +1,14 @@
-"""Package the pinned Map15 tower map group as per-map Unity Resources."""
+"""Package the current official Map15 tower map group as per-map Unity Resources."""
 import argparse
 import hashlib
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-VERSION = "854_156383"
-ART = ROOT / "assets/official"
+from official_apk import ROOT
+from official_map_codec import entities, ground, unpack
+from prepare_mainline_map_definition import MainlineMapSource
+
+SCRIPT = Path(__file__).resolve()
 OUT = ROOT / "unity/Assets/Game/Resources/Map15/Group"
 RECEIPT = ROOT / "assets/reference/official-map/map15-group-data-source-manifest.json"
 
@@ -19,16 +21,21 @@ def encode(value):
     return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
 
 
-def source(path):
-    raw = path.read_bytes()
-    return {"path": path.relative_to(ROOT).as_posix(), "bytes": len(raw), "sha256": digest(raw)}
-
-
-def write_json(path, value):
+def write_json(path, value, previous_outputs):
     raw = encode(value)
     path.parent.mkdir(parents=True, exist_ok=True)
-    if not path.exists() or path.read_bytes() != raw:
-        path.write_bytes(raw)
+    if path.exists():
+        existing = path.read_bytes()
+        if existing == raw:
+            return digest(raw)
+        try:
+            relative = path.relative_to(ROOT).as_posix()
+        except ValueError:
+            relative = ""
+        expected = previous_outputs.get(relative)
+        if expected not in (digest(existing), digest(existing.replace(b"\r\n", b"\n"))):
+            raise ValueError("Refusing to replace an unrecognized Map15 resource: " + str(path))
+    path.write_bytes(raw)
     return digest(raw)
 
 
@@ -43,9 +50,11 @@ def write_meta(path, identity):
     raw = (f"fileFormatVersion: 2\nguid: {guid}\nTextScriptImporter:\n"
            "  externalObjects: {}\n  userData:\n  assetBundleName:\n  assetBundleVariant:\n").encode()
     target = Path(str(path) + ".meta")
-    if target.exists() and target.read_bytes() != raw:
-        raise ValueError("Refusing to replace unrelated Unity metadata: " + str(target))
-    if not target.exists():
+    if target.exists():
+        existing = target.read_bytes()
+        if existing not in (raw, raw.replace(b"\n", b"\r\n")):
+            raise ValueError("Refusing to replace unrelated Unity metadata: " + str(target))
+    else:
         target.write_bytes(raw)
 
 
@@ -70,55 +79,77 @@ def write_folder_meta(path, identity):
 
 
 def build(output=OUT, receipt=RECEIPT):
-    adventure_path = ART / "adventure.json"
-    tables = json.loads(adventure_path.read_bytes())["tables"]
-    maps = sorted((r for r in tables["Map/map"] if r.get("MapGroupId") == 15), key=lambda r: r["ClassId"])
-    ids = {r["ClassId"] for r in maps}
-    all_map_ids = {r["ClassId"] for r in tables["Map/map"]}
-    regions = [r for r in tables["Map/map_region"] if r.get("ClassId") in ids]
-    if len(maps) != 60 or len(regions) != 118 or 15 not in ids:
-        raise ValueError("Pinned Map15 group must contain 60 maps and 118 regions")
+    previous_receipt_raw = receipt.read_bytes() if receipt.is_file() else b""
+    previous_receipt = json.loads(previous_receipt_raw) if previous_receipt_raw else {}
+    previous_outputs = {row["path"]: row["sha256"] for row in previous_receipt.get("outputs", [])}
+    if output.resolve() == OUT.resolve():
+        for path, expected in previous_outputs.items():
+            target = ROOT / path
+            if not target.is_file() or expected not in (digest(target.read_bytes()),
+                    digest(target.read_bytes().replace(b"\r\n", b"\n"))):
+                raise ValueError("Preserve changed Map15 group resource: " + path)
 
-    template_path = ART / "map-entities.json"
-    template_receipt_path = ROOT / "assets/reference/official-map/entities-source-manifest.json"
-    template_receipt = json.loads(template_receipt_path.read_bytes())
-    template_raw = template_path.read_bytes()
-    if template_receipt.get("manifest") != VERSION or template_receipt.get("output_sha256") != digest(template_raw):
-        raise ValueError("Pinned official EC templates differ from their source receipt")
-    templates = json.loads(template_raw)["templates"]
-    inputs = [source(adventure_path), source(template_path), source(template_receipt_path)]
+    source = MainlineMapSource(15)
+    apk = source.apk
+    maps, _ = source.table("config_luban_map", "map", "TbMapInfo")
+    all_map_ids = {row["ClassId"] for row in maps}
+    maps = sorted((row for row in maps if row.get("MapGroupId") == 15), key=lambda row: row["ClassId"])
+    ids = {row["ClassId"] for row in maps}
+    regions, _ = source.table("config_luban_map", "map_region", "TbMapRegionInfo")
+    regions = sorted((row for row in regions if row.get("ClassId") in ids),
+                     key=lambda row: (row["ClassId"], row["Region"]))
+    if not maps or len(ids) != len(maps) or 15 not in ids:
+        raise ValueError("Current official Map15 group table is empty or has duplicate maps")
+
+    decoded = {}
+    required_templates = set()
+    for map_row in maps:
+        map_id = int(map_row["ClassId"])
+        nav = ground(source.payload("config_ec_maprootentitylite", f"/{map_id}.g.bytes")[1])
+        placement = entities(source.payload("config_mapinfowrap", f"/mapinfowrap_{map_id}.g.bytes")[1])
+        if nav["id"] != map_id or placement["id"] != map_id:
+            raise ValueError("Current Map15 navigation/placement identity differs: " + str(map_id))
+        local = {}
+        raw = source.payload("config_ec", f"/map_{map_id}.g.bytes")[1]
+        for parent, entity_id, components in unpack(raw)[0]:
+            if parent != map_id or entity_id in local:
+                raise ValueError("Duplicate or foreign current Map15 EC placement: " + str(map_id))
+            local[entity_id] = {kind.removeprefix("Common."): source.formats.component(kind, payload)
+                                for kind, payload in components}
+        placements = placement.get("entities", [])
+        if len(placements) != len(local) or {row["id"] for row in placements} != set(local):
+            raise ValueError("Current MapInfoWrap and full EC placements differ: " + str(map_id))
+        required_templates.update(int(row["entity"]) for row in placements)
+        decoded[map_id] = (map_row, nav, placement, local)
+
+    templates = source.templates(required_templates)
+    if set(templates) != required_templates:
+        raise ValueError("Current official entity template closure differs")
+    code_inputs = source.checked_code()
+    inputs = list(source.inputs.values())
     outputs, catalog = [], []
     totals = {"maps": len(maps), "regions": len(regions), "placements": 0,
               "placementComponents": 0, "templates": 0, "templateComponents": 0}
-    used_classes = set()
     for row in maps:
         map_id = int(row["ClassId"])
-        region_path = ART / "regions" / f"{map_id}.json"
-        components_path = ART / "regions" / f"{map_id}-entities.json"
-        data_raw, components_raw = region_path.read_bytes(), components_path.read_bytes()
-        data, components = json.loads(data_raw), json.loads(components_raw)
-        placements = data.get("placement", {}).get("entities", [])
-        if data.get("id") != map_id or {str(e["id"]) for e in placements} != set(components):
-            raise ValueError("Map15 placement/component closure differs: " + str(map_id))
-        classes = {str(e["entity"]) for e in placements}
-        if classes - set(templates):
-            raise ValueError("Missing official entity template on Map15 map " + str(map_id))
-        used_classes.update(classes)
+        _, nav, placement, components = decoded[map_id]
+        placements = placement["entities"]
+        if {int(item["entity"]) for item in placements} - set(templates):
+            raise ValueError("Missing current official entity template on Map15 map " + str(map_id))
         map_regions = sorted((r for r in regions if r["ClassId"] == map_id), key=lambda r: r["Region"])
         entity_components = [{"id": int(entity_id), "components": components_as_array(values)}
                              for entity_id, values in sorted(components.items(), key=lambda item: int(item[0]))]
-        payload = {"manifest": VERSION, "map": row, "regions": map_regions,
-                   "regionData": data, "entityComponents": entity_components}
+        payload = {"manifest": apk.version, "map": row, "regions": map_regions,
+                   "regionData": {"id": map_id, "placement": placement}, "entityComponents": entity_components}
         rel = f"maps/{map_id}.json"
         target = output / rel
-        output_hash = write_json(target, payload)
+        output_hash = write_json(target, payload, previous_outputs)
         write_meta(target, "Map15/Group/" + rel)
         try:
             output_name = target.relative_to(ROOT).as_posix()
         except ValueError:
             output_name = target.as_posix()
         outputs.append({"path": output_name, "bytes": target.stat().st_size, "sha256": output_hash})
-        inputs.extend((source(region_path), source(components_path)))
         totals["placements"] += len(placements)
         totals["placementComponents"] += sum(map(len, components.values()))
         catalog.append({"ClassId": map_id, "NextMapClassId": row["NextMapClassId"],
@@ -127,16 +158,14 @@ def build(output=OUT, receipt=RECEIPT):
                         "Resource": "Map15/Group/maps/" + str(map_id)})
 
     template_catalog = [{"entityClassId": int(key), "components": components_as_array(templates[key])}
-                        for key in sorted(used_classes, key=int)]
+                        for key in sorted(required_templates)]
     totals["templates"] = len(template_catalog)
     totals["templateComponents"] = sum(len(value["components"]) for value in template_catalog)
     totals["components"] = totals["placementComponents"] + totals["templateComponents"]
-    if totals["placements"] != 2899 or totals["templates"] != 82 or totals["components"] != 23291:
-        raise ValueError("Pinned Map15 EC closure differs from 2,899 placements, 82 templates and 23,291 components")
     if any(r["NextMapClassId"] not in all_map_ids and r["NextMapClassId"] != 0 for r in catalog):
         raise ValueError("Map15 transition points to an unknown official map")
     templates_path = output / "entity-templates.json"
-    templates_hash = write_json(templates_path, {"manifest": VERSION, "templates": template_catalog})
+    templates_hash = write_json(templates_path, {"manifest": apk.version, "templates": template_catalog}, previous_outputs)
     write_meta(templates_path, "Map15/Group/entity-templates.json")
     try:
         templates_name = templates_path.relative_to(ROOT).as_posix()
@@ -144,8 +173,9 @@ def build(output=OUT, receipt=RECEIPT):
         templates_name = templates_path.as_posix()
     outputs.append({"path": templates_name, "bytes": templates_path.stat().st_size, "sha256": templates_hash})
     catalog_path = output / "group-catalog.json"
-    catalog_hash = write_json(catalog_path, {"manifest": VERSION, "mapGroupId": 15,
-        "maps": catalog, "counts": totals, "entityTemplatesResource": "Map15/Group/entity-templates"})
+    catalog_hash = write_json(catalog_path, {"manifest": apk.version, "mapGroupId": 15,
+        "maps": catalog, "counts": totals, "entityTemplatesResource": "Map15/Group/entity-templates"},
+        previous_outputs)
     write_meta(catalog_path, "Map15/Group/group-catalog.json")
     try:
         catalog_name = catalog_path.relative_to(ROOT).as_posix()
@@ -155,11 +185,23 @@ def build(output=OUT, receipt=RECEIPT):
     write_folder_meta(output.parent, "Map15")
     write_folder_meta(output, "Map15/Group")
     write_folder_meta(output / "maps", "Map15/Group/maps")
-    result = {"manifest": VERSION, "mapGroupId": 15, "counts": totals,
-              "operation": "Package official map rows, regions, placements and decoded EC components; preserve source gates and transitions without applying server-only release behavior.",
-              "inputs": inputs, "outputs": outputs}
+    result = {"format": 1, "manifest": apk.version, "apk_sha256": apk.source.apk_sha256,
+              "mapGroupId": 15, "counts": totals,
+              "operation": "Project current official Map15 tables, navigation, placements, EC components and recursively linked entity templates into the existing Unity Resources paths.",
+              "inputs": inputs, "template_sources": source.template_sources,
+              "official_code": code_inputs, "outputs": outputs,
+              "tools": {path.relative_to(ROOT).as_posix(): digest(path.read_bytes()) for path in (
+                  SCRIPT, ROOT / "scripts/prepare_mainline_map_definition.py",
+                  ROOT / "scripts/official_apk.py", ROOT / "scripts/official_source.py",
+                  ROOT / "scripts/official_bundle_reader.py", ROOT / "scripts/official_manifest.py",
+                  ROOT / "scripts/official_map_codec.py",
+                  ROOT / "scripts/official_ec_codec.py", ROOT / "scripts/official_tables.py")}}
+    if receipt.exists():
+        if previous_receipt_raw and digest(receipt.read_bytes()) != digest(previous_receipt_raw):
+            raise ValueError("Map15 group receipt changed during generation")
     receipt.parent.mkdir(parents=True, exist_ok=True)
     receipt.write_bytes(encode(result))
+    source.apk.archive.close()
     return result
 
 

@@ -53,7 +53,9 @@ Add-Type -Path (@(Get-FightCombatSources) +
     (Join-Path $PSScriptRoot 'fixtures/battle_sage_overflow_shield_harness.cs') +
     (Join-Path $PSScriptRoot 'fixtures/battle_sage_dark_blast_harness.cs') +
     (Join-Path $PSScriptRoot 'fixtures/battle_flame_soul_harness.cs') +
+    (Join-Path $PSScriptRoot 'fixtures/battle_hurricane_grief_harness.cs') +
     (Join-Path $PSScriptRoot 'fixtures/battle_saint_guard_harness.cs') +
+    (Join-Path $PSScriptRoot 'fixtures/battle_fire_life_harness.cs') +
     (Join-Path $PSScriptRoot 'fixtures/battle_sage_summon_resonance_harness.cs') +
     (Join-Path $PSScriptRoot 'fixtures/battle_sage_summon_restoration_harness.cs'))
 $sp = Get-Content (Join-Path $inputs 'skill-rules-source-manifest.json') -Raw | ConvertFrom-Json
@@ -93,7 +95,9 @@ if ($SkillId -ne 0) {
         10601 { [BattleSageOverflowShieldHarness]::Run($catalog, $formula, $items); exit 0 }
         10103 { [BattleSageDarkBlastHarness]::Run($catalog, $formula, $items); exit 0 }
         10599 { [BattleFlameSoulHarness]::Run($catalog, $formula, $items); exit 0 }
+        10598 { [BattleHurricaneGriefHarness]::Run($catalog, $formula, $items); exit 0 }
         10593 { [BattleSaintGuardHarness]::Run($catalog, $formula, $items); exit 0 }
+        10597 { [BattleFireLifeHarness]::Run($catalog, $formula, $items); exit 0 }
         10543 { [BattleFlameMomentumHarness]::Run($catalog, $formula, $items); exit 0 }
         10595 { [BattleWindOrbHarness]::Run($catalog, $formula, $items); [BattleBladeFeatherHarness]::Run($catalog, $formula, $items); exit 0 }
         10592 { [BattleFixedPercentHarness]::Run($formula); [BattleSteelFaithHarness]::Run($catalog, $formula, $items); exit 0 }
@@ -152,7 +156,9 @@ if ($SkillId -ne 0) {
 [BattleSageOverflowShieldHarness]::Run($catalog, $formula, $items)
 [BattleSageDarkBlastHarness]::Run($catalog, $formula, $items)
 [BattleFlameSoulHarness]::Run($catalog, $formula, $items)
+[BattleHurricaneGriefHarness]::Run($catalog, $formula, $items)
 [BattleSaintGuardHarness]::Run($catalog, $formula, $items)
+[BattleFireLifeHarness]::Run($catalog, $formula, $items)
 
 [BattleSageSummonResonanceHarness]::Run($catalog, $formula, $items)
 

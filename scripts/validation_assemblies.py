@@ -1,8 +1,17 @@
 """Assemble runtime code and implicit inputs for isolated Unity validation projects."""
 import json
+import hashlib
 from pathlib import Path
 import re
 import shutil
+import subprocess
+
+
+RETIRED_VALIDATION_INPUTS = {
+    'Assets/Official/World/Map/14/SharedSerialization/MessagePack.dll':
+        ('b0bd31eaebe859d95699f34d0ccbb1aa2f30e691d6e201c3ac548e3a9db49193',
+         '300cee10321900718936909da2f4e39b60f8f8d156b1e617c603d7fc31d96913')
+}
 
 
 def stage_runtime_modules(project, runtime, roots, *, allowed_external=None, excluded=(),
@@ -88,4 +97,23 @@ def stage_implicit_inputs(project, runtime, selected):
             source = runtime.parents[2] / (relative + suffix)
             target = project / (relative + suffix)
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source, target)
+            if source.is_file():
+                shutil.copy2(source, target)
+                continue
+            if relative not in RETIRED_VALIDATION_INPUTS:
+                raise FileNotFoundError(source)
+            removed = subprocess.run(['git', 'log', '-1', '--diff-filter=D', '--format=%H', '--',
+                                      'unity/' + relative.replace('\\', '/')],
+                cwd=runtime.parents[3], check=True, capture_output=True, text=True, encoding='utf8').stdout.strip()
+            if not removed:
+                raise FileNotFoundError(source)
+            parent = subprocess.run(['git', 'rev-parse', removed + '^'], cwd=runtime.parents[3], check=True,
+                capture_output=True, text=True, encoding='utf8').stdout.strip()
+            payload = subprocess.run(['git', 'show', parent + ':unity/' + (relative + suffix).replace('\\', '/')],
+                cwd=runtime.parents[3], check=True, capture_output=True).stdout
+            expected = RETIRED_VALIDATION_INPUTS[relative][0 if not suffix else 1]
+            actual = hashlib.sha256(payload).hexdigest()
+            if actual != expected:
+                raise ValueError('Historical validation input differs: ' + relative + suffix
+                    + ' (expected ' + expected + ', got ' + actual + ')')
+            target.write_bytes(payload)

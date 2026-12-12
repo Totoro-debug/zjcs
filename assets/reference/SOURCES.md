@@ -323,7 +323,7 @@
 
 已有的 [TMP Sprite 着色器](current-tmp-sprite-shader-source-manifest.json)使用当前完整 Windows 程序替换项目随包版本，保留原加载名称、GUID、CG 程序容器及四种全局关键字组合；TMP 图标材质及图集另行绑定。
 
-[Common 图标图集](current-common-sprite-textures-source-manifest.json)按当前完整单层像素替换已有 PNG，并同步官方采样包裹参数与来源／运行目录图片哈希。保留 PNG 和导入器格式、GUID 及其他设置；图标字形表不据此标为已迁移。
+[Common 图标图集](current-common-sprite-textures-source-manifest.json)按当前完整单层像素替换已有 PNG，并同步官方采样包裹参数与来源／运行目录图片哈希。保留 PNG 和导入器格式、GUID 及其他设置；图标字形表不据此标为已迁移。地图 12 至 14 已有 UI 目录沿当前完整输出凭据更新版本字段并记录独立凭据。
 
 [伙伴共享包重排绑定](current-relocated-partner-materials-source-manifest.json)沿当前官方消费者的实际 CAB 引用恢复移动后的材质及纹理对象。材质全部字段、引用身份及纹理完整 mip 载荷一致时保留原 GUID 和安装字节，不按旧 bundle 路径直接判定资源缺失。
 
@@ -605,7 +605,7 @@
 
 [既有路障弹窗图标](npc-assistance/current-roadblock-dialog-icons-source-manifest.json)沿实际历史包与当前来源比较完整严格层级字段及真实引用；对引用表重排保留原投影。精灵使用当前完整输出凭据，并核对 PNG 单精灵导入身份；保留五个已有图标、局部编号和 GUID，不扩展界面资源，同格式直接沿用。
 
-[既有路障显示目录](npc-assistance/current-roadblock-display-catalog-source-manifest.json)沿完整当前输出凭据核对五组显示与图标、背景及激活音效，区域标签和背景映射以当前原生配置表为准；背景同时对应实际当前 Sprite。目录中的历史版本字符串为现有运行入口兼容标签，实际资源输入另记当前来源；保留载荷、引用顺序与 GUID，不扩大范围，同格式直接沿用。
+[既有路障显示目录](npc-assistance/current-roadblock-display-catalog-source-manifest.json)（[当前版本标识](npc-assistance/current-roadblock-display-catalog-version-source-manifest.json)）沿完整当前输出凭据核对五组显示与图标、背景及激活音效，区域标签和背景映射以当前原生配置表为准；背景同时对应实际当前 Sprite。目录与运行时读取统一使用当前来源标识，保留引用顺序与 GUID；历史导入器不得覆盖当前目录，不扩大资源范围，同格式直接替换。
 
 [既有魔神结算与活动 RT 怪物清单和目录](battle-animation/current-rt-monster-catalogs-source-manifest.json)沿完整当前素材输出凭据核对渲染器、骨骼、变换链、动画、材质、贴图和网格副本的全部已用字段与实际引用。骨骼统计、附件类别及图集页由现有完整当前数据包核对；公共外观配置只选择已有低清加载器，着色器复用当前程序。历史读取标签和提取来源保留为兼容资料，真实当前输入另记，不扩展怪物范围，同格式直接沿用。
 

@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/current-common-sprite-textures-source-manifest.json": "71c28804a15a361210d28781b083daa7dbd45fde4d3e56b97462d066693d8f21"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Map12/UI/catalog.json",
+      "previous_sha256": "c524f6117a25bc31a8a25c3826b67995de5413c5266b0d2e2d2f6a757866451f",
+      "sha256": "c1895a4c5f3e7304a68b6ed321b353898583797a6898ccfa625f1a0883cf8c77",
+      "format_changed": false,
+      "compatibility_source": "assets/reference/current-common-sprite-textures-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map13/UI/catalog.json",
+      "previous_sha256": "5793b6d3afef0006155b1313c0ffbec5eb717ca725888adadbc51e39ececbfe5",
+      "sha256": "7acbf9d31b813006e37be464d446c7325ac04ce387139ddb1c03ce5167cbf728",
+      "format_changed": false,
+      "compatibility_source": "assets/reference/current-common-sprite-textures-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map14/UI/catalog.json",
+      "previous_sha256": "767ffb6f16c3c90724a8326340d82bcc7ed01123649ee3315f058984c89dea70",
+      "sha256": "0af78766362a8d321827d39d8c6a6c4f4754c382b49d7b83bfc10ecf73a3e6fe",
+      "format_changed": false,
+      "compatibility_source": "assets/reference/current-common-sprite-textures-source-manifest.json"
+    }
+  ],
+  "operation": "Update only the version field of the three existing map UI catalogs. Their complete JSON payloads are authenticated by the current 911 common-sprite source receipt. Preserve every other field and resource reference; no runtime consumer validates this field."
+}

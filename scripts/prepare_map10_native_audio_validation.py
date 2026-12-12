@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import subprocess
 
 from official_apk import ROOT
 from prepare_story_camera_drag_validation import prepare as prepare_drag
@@ -65,7 +66,24 @@ def prepare(work):
         'assets/reference/official-map/map10-native-audio-source-manifest.json'):
         target = work / relative
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / relative, target)
+        source = ROOT / relative
+        if source.is_file():
+            shutil.copy2(source, target)
+        else:
+            # Older sound package tooling still needs the retired base receipt
+            # to compare the fixed current complete package set. Keep the
+            # historical input inside this validation workspace only.
+            if relative != 'assets/reference/battle-animation/windows-sound-runtime-source-manifest.json':
+                raise FileNotFoundError(source)
+            removed = subprocess.run(['git', 'log', '-1', '--diff-filter=D', '--format=%H', '--', relative],
+                cwd=ROOT, check=True, capture_output=True, text=True, encoding='utf8').stdout.strip()
+            if not removed:
+                raise FileNotFoundError(source)
+            parent = subprocess.run(['git', 'rev-parse', removed + '^'], cwd=ROOT, check=True,
+                capture_output=True, text=True, encoding='utf8').stdout.strip()
+            payload = subprocess.run(['git', 'show', parent + ':' + relative], cwd=ROOT, check=True,
+                capture_output=True).stdout
+            target.write_bytes(payload)
     # Build validation resolves receipt outputs relative to this owned root.
     target = work / CATALOG_RELATIVE
     target.parent.mkdir(parents=True, exist_ok=True)

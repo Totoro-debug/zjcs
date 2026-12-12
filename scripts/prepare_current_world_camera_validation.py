@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import shutil
+import subprocess
 from pathlib import Path
 from official_apk import ROOT
 from validation_assemblies import stage_runtime_modules
@@ -15,6 +16,8 @@ def stage_current_shared_resources(project):
     proof = json.loads(receipt.read_bytes())
     for row in (*proof['outputs'], *proof['bindings']):
         relative = row.get('path', row.get('installed_path'))
+        if not isinstance(relative, str) or not relative:
+            continue
         if not relative.startswith(('unity/Assets/Official/World/', 'unity/Assets/Game/Resources/Map',
                                     'unity/Assets/Game/Resources/World/')):
             continue
@@ -85,7 +88,22 @@ def prepare(work):
     # window-event surface as well; its full unrelated fixture is not rerun here.
     folder = project / 'Assets/Editor/SharedHomeCameraCompile'; folder.mkdir(exist_ok=True)
     source = (ROOT / 'scripts/fixtures/home_camera_native_validation.cs').read_text('utf8')
-    home = json.loads((ROOT / 'assets/reference/home-camera-native-source-manifest.json').read_bytes())
+    home_path = ROOT / 'assets/reference/home-camera-native-source-manifest.json'
+    if home_path.is_file():
+        home_payload = home_path.read_bytes()
+    else:
+        relative = home_path.relative_to(ROOT).as_posix()
+        removed = subprocess.run(['git', 'log', '-1', '--diff-filter=D', '--format=%H', '--', relative],
+            cwd=ROOT, check=True, capture_output=True, text=True, encoding='utf8').stdout.strip()
+        if not removed:
+            raise FileNotFoundError(home_path)
+        parent = subprocess.run(['git', 'rev-parse', removed + '^'], cwd=ROOT, check=True,
+            capture_output=True, text=True, encoding='utf8').stdout.strip()
+        home_payload = subprocess.run(['git', 'show', parent + ':' + relative], cwd=ROOT,
+            check=True, capture_output=True).stdout
+        if hashlib.sha256(home_payload).hexdigest() != '5ae3a7a0ed85969c774ecd0933b7e0748097bcf5750d2ad12b07fe05ad344191':
+            raise ValueError('Retired home camera validation receipt differs from its verified historical payload.')
+    home = json.loads(home_payload)
     for name, guid in home['free_camera']['staged_guids'].items():
         source = source.replace('__' + name.upper() + '_GUID__', guid)
     for name, guid in home['main_camera']['ui_camera']['staged_guids'].items():
