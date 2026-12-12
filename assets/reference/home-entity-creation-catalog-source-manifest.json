@@ -1,0 +1,79 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "unity/Assets/Game/Resources/Home/EntityCreation/catalog.json.meta": "bd79bacf2849c953a2f9838a41878454cdc3af2a4e751039d3aa99b9411e273a",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/refresh_current_home_creation_catalog.py": "0660d557bfe9837f5b60f63e3a592f206ff1008aa07a94992019a7bb5485c58d",
+    "scripts/prepare_home_entity_creation.py": "1bde80ae590ad6b3f417200c993ae7d1c12d7aad88c7dec48d996f5e75933fcd",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/TbFurnitureSkinInfo.cs": "21a82340c775f3b9a5cceea6ff36254d545dc8f667926b3de8894efec8ef91ec",
+    ".tools/source-packages/current/official-code/common-source/Common/FurnitureSkinInfo.cs": "3f1210e8a306e63e137f53dd00fc8378f4a62d64e10998bf89649e92b217a53a",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemPartInfo.cs": "685012dc0b4db06adf6b1b5f4d37e04ac1197b2391763694badfdbf1ae278cea",
+    ".tools/source-packages/current/official-code/common-source/Common/TbHomeThemeSkinInfo.cs": "e398b60fc01f4f1d9ecc6ad3dd1f03222c70431db024e1a85edad995b2f6daec",
+    ".tools/source-packages/current/official-code/common-source/Common/HomeThemeSkinInfo.cs": "3dde9122ff0cebe6e05517c71d29269b0e0a913d06963f70f8896717a4456cb2",
+    ".tools/source-packages/current/official-code/common-source/Common/TbHomeSkinWeatherOverridePrefabInfo.cs": "fde748aaf21ee66eab13d22789a5c9dcc99493168d390c1cf121ba68a6663fdd",
+    ".tools/source-packages/current/official-code/common-source/Common/HomeSkinWeatherOverridePrefabInfo.cs": "d5c28f001a05e74751035469f497a493ece39103bac3f7194e29b94c6e7032ba",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "tables": [
+    {
+      "table": "furniture_skin",
+      "constructor": "TbFurnitureSkinInfo",
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-2721936616167678200",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "6562bae7b81a44b6b41ebb979a9ca0456be61461f1f42e4d0cc8e2a2c2c99971",
+      "object_sha256": "4d4d1702aebb1f9a4f6416894a5d1f7c7d9891639333b30bef68bcffa66e0c4f"
+    },
+    {
+      "table": "home_theme_skin",
+      "constructor": "TbHomeThemeSkinInfo",
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "5772620059801078827",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "9604e1872e0a9406530cb121847b35c601b1c0a466d1d42081b781f137f05a6d",
+      "object_sha256": "fa78f2ba203916055af33ec35edd92c5cde122074e1f19a57bac7bdfd0fb293f"
+    },
+    {
+      "table": "home_skin_weather_override_prefab",
+      "constructor": "TbHomeSkinWeatherOverridePrefabInfo",
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "4774549364130665533",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "86807da09ba1fc67d23e2a4c500a15986c35e64c7840796e1093037e90eeeec6",
+      "object_sha256": "f689ab9514281488956b5cecf80dcd32e1900d3da18b5807cad8917fab6b4adc"
+    }
+  ],
+  "format_changed": false,
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Home/EntityCreation/catalog.json",
+      "sha256": "68c63c686c6e56031afa81b03ce12957193469ae7920280ba9a670c9b09bce0b",
+      "meta_sha256": "bd79bacf2849c953a2f9838a41878454cdc3af2a4e751039d3aa99b9411e273a"
+    }
+  ],
+  "operation": "Replace only the three already installed Home creator tables. Preserve JSON field schema, Unity metadata and loading identity. Creator implementation and native prefabs have separate source provenance."
+}
