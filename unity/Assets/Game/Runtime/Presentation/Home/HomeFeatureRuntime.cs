@@ -1363,7 +1363,12 @@ namespace Zjcs.Presentation.Home
                 RecordBuildingInteraction(type);
                 RecordBuildingFunction(type);
             }
-            else if (type == 1) hud.ShowTreasure();
+            else if (type == 1)
+            {
+                hud.ShowTreasure();
+                RecordBuildingInteraction(type);
+                RecordBuildingFunction(type);
+            }
             else if (type == 10)
             {
                 hud.ShowCart();
