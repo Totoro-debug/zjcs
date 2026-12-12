@@ -1487,7 +1487,10 @@ namespace Zjcs.Presentation.Home
             if (homeShop != null && homeShop.IsOpen) return;
             try
             {
-                homeShop = HomeShopScreenController.Open(this, hud.CanvasTransform);
+                homeShop = HomeShopScreenController.Open(this, hud.CanvasTransform,
+                    () => homeShop = null);
+                RecordBuildingInteraction(8);
+                RecordBuildingFunction(8);
             }
             catch (Exception error)
             {

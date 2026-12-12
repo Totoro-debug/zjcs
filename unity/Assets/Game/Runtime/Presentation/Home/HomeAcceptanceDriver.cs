@@ -249,9 +249,12 @@ namespace Zjcs.Presentation.Home
                 Assert(runtime.TryRepair(5), "goddess statue repair");
                 Assert(runtime.TryRepair(2), "dining table repair");
                 Assert(runtime.TryRepair(12), "astrological destiny repair");
+                Assert(runtime.Profile.SetStoryProgress("SenSenThanks", 1, 2,
+                    "acceptance:sen-sen-thanks").IsApplied, "home shop story gate");
+                Assert(runtime.TryRepair(8), "home shop repair");
                 Assert(runtime.TryRepair(3), "cooking furnace repair");
                 Assert(runtime.Session.OwnsFurniture(0), "bed ownership persisted");
-                return "bed/cart/storage/workbench/treasure gacha/goddess statue/dining table/astrological destiny/cooking furnace repaired";
+                return "bed/cart/storage/workbench/treasure gacha/goddess statue/dining table/astrological destiny/home shop/cooking furnace repaired";
             });
             ok &= Check("income", () =>
             {
@@ -610,6 +613,25 @@ namespace Zjcs.Presentation.Home
                     "native cooking close callback releases the home modal owner");
                 return "type 3 scene pointer route opens the official cooking page and closes it";
             });
+            ok &= Check("home-shop-input-events", () =>
+            {
+                Assert(runtime.Scene.TryGetFurnitureClickBounds(8, out Rect bounds), "type 8 scene hit bounds");
+                HomeInputController input = PrivateField<HomeInputController>(runtime, "input");
+                Vector3 screen = runtime.Scene.Camera.WorldToScreenPoint(
+                    new Vector3(bounds.center.x, bounds.center.y, 0f));
+                input.PointerDown(screen, false);
+                input.PointerUp(screen, false);
+                HomeShopScreenController shop = PrivateField<HomeShopScreenController>(runtime, "homeShop");
+                Assert(shop != null && shop.IsOpen && shop.CurrentPageIndex == 0,
+                    "type 8 input opens the native home shop window");
+                Assert(runtime.BuildingAcceptanceStage(8) == HomeBuildingAcceptanceStage.Functional,
+                    "type 8 acceptance records unlock animation, interaction and function");
+                shop.CloseScreen();
+                Assert(PrivateField<HomeShopScreenController>(runtime, "homeShop") == null
+                    && !runtime.FeatureModalOpen,
+                    "native home shop close callback releases the modal owner");
+                return "type 8 scene pointer route opens the official home shop and closes it";
+            });
             ok &= Check("persistence", () =>
             {
                 string homePath = slots.GetHomePath(slotId);
@@ -658,6 +680,10 @@ namespace Zjcs.Presentation.Home
                     && saved.AppliedReceipts.Contains("home:building-acceptance:3:interaction")
                     && saved.AppliedReceipts.Contains("home:building-acceptance:3:function"),
                     "cooking acceptance receipts survive the save");
+                Assert(saved.AppliedReceipts.Contains("home:building-acceptance:8:unlock-animation")
+                    && saved.AppliedReceipts.Contains("home:building-acceptance:8:interaction")
+                    && saved.AppliedReceipts.Contains("home:building-acceptance:8:function"),
+                    "home shop acceptance receipts survive the save");
                 return "save bytes " + new FileInfo(homePath).Length;
             });
             ok &= Check("tutorial-fixed-reward", () =>
