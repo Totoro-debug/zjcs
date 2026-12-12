@@ -1461,10 +1461,18 @@ namespace Zjcs.Presentation.Home
 
         private void OpenCooking()
         {
-            if (cookingRuntime != null && cookingRuntime.gameObject != null) return;
+            if (cookingRuntime != null && cookingRuntime.gameObject != null)
+            {
+                RecordBuildingInteraction(3);
+                RecordBuildingFunction(3);
+                return;
+            }
             try
             {
-                cookingRuntime = CookingFeatureRuntime.Open(profile, hud.CanvasTransform, CookingMaxHp);
+                cookingRuntime = CookingFeatureRuntime.Open(profile, hud.CanvasTransform, CookingMaxHp,
+                    () => cookingRuntime = null);
+                RecordBuildingInteraction(3);
+                RecordBuildingFunction(3);
             }
             catch (Exception error)
             {

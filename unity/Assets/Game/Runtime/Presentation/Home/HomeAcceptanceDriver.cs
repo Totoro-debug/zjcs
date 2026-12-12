@@ -21,6 +21,7 @@ using Zjcs.Official.WorldUI;
 using Zjcs.Official.HomeFruitTreeNative;
 using Zjcs.Official.HomeFruitTreeOutput;
 using Zjcs.Official.HomeFruitTreeWorld;
+using Zjcs.Presentation.Cooking;
 using Zjcs.Presentation.World;
 using Zjcs.Presentation.Wishes;
 
@@ -248,8 +249,9 @@ namespace Zjcs.Presentation.Home
                 Assert(runtime.TryRepair(5), "goddess statue repair");
                 Assert(runtime.TryRepair(2), "dining table repair");
                 Assert(runtime.TryRepair(12), "astrological destiny repair");
+                Assert(runtime.TryRepair(3), "cooking furnace repair");
                 Assert(runtime.Session.OwnsFurniture(0), "bed ownership persisted");
-                return "bed/cart/storage/workbench/treasure gacha/goddess statue/dining table/astrological destiny repaired";
+                return "bed/cart/storage/workbench/treasure gacha/goddess statue/dining table/astrological destiny/cooking furnace repaired";
             });
             ok &= Check("income", () =>
             {
@@ -590,6 +592,24 @@ namespace Zjcs.Presentation.Home
                 Assert(!runtime.Hud.AnyModalOpen, "native astrological window closes through the home dialog route");
                 return "type 12 scene pointer route opens the official astrological window and closes it";
             });
+            ok &= Check("cooking-input-events", () =>
+            {
+                Assert(runtime.Scene.TryGetFurnitureClickBounds(3, out Rect bounds), "type 3 scene hit bounds");
+                HomeInputController input = PrivateField<HomeInputController>(runtime, "input");
+                Vector3 screen = runtime.Scene.Camera.WorldToScreenPoint(
+                    new Vector3(bounds.center.x, bounds.center.y, 0f));
+                input.PointerDown(screen, false);
+                input.PointerUp(screen, false);
+                CookingFeatureRuntime cooking = runtime.CookingRuntime;
+                Assert(cooking != null && cooking.gameObject.activeInHierarchy,
+                    "type 3 input opens the native cooking feature");
+                Assert(runtime.BuildingAcceptanceStage(3) == HomeBuildingAcceptanceStage.Functional,
+                    "type 3 acceptance records unlock animation, interaction and function");
+                cooking.ClosePanel();
+                Assert(runtime.CookingRuntime == null && !runtime.FeatureModalOpen,
+                    "native cooking close callback releases the home modal owner");
+                return "type 3 scene pointer route opens the official cooking page and closes it";
+            });
             ok &= Check("persistence", () =>
             {
                 string homePath = slots.GetHomePath(slotId);
@@ -634,6 +654,10 @@ namespace Zjcs.Presentation.Home
                     && saved.AppliedReceipts.Contains("home:building-acceptance:12:interaction")
                     && saved.AppliedReceipts.Contains("home:building-acceptance:12:function"),
                     "astrological acceptance receipts survive the save");
+                Assert(saved.AppliedReceipts.Contains("home:building-acceptance:3:unlock-animation")
+                    && saved.AppliedReceipts.Contains("home:building-acceptance:3:interaction")
+                    && saved.AppliedReceipts.Contains("home:building-acceptance:3:function"),
+                    "cooking acceptance receipts survive the save");
                 return "save bytes " + new FileInfo(homePath).Length;
             });
             ok &= Check("tutorial-fixed-reward", () =>
