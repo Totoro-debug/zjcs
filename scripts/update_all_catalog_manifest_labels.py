@@ -18,7 +18,7 @@ def main():
     receipt_path = ROOT / RECEIPT
     prior = json.loads(receipt_path.read_bytes()) if receipt_path.is_file() else {}
     changed = {row['path']: row for row in prior.get('changed', [])}
-    roots = (ROOT / 'assets', ROOT / 'unity/Assets')
+    roots = (ROOT / 'assets', ROOT / 'unity/Assets', ROOT / 'scripts/fixtures', ROOT / 'scripts/testdata')
     for root in roots:
       for path in sorted(root.rglob('*.json')):
         if path.relative_to(ROOT).as_posix() == RECEIPT:
