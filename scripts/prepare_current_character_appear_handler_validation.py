@@ -1,4 +1,5 @@
 """Stage the current character entry handler in the owned isolated Player project."""
+from official_source import current_version
 import argparse,json,shutil
 from pathlib import Path
 from official_apk import ROOT
@@ -10,7 +11,7 @@ def prepare(work):
     if work.parent!=ROOT/'output/validation' or not (work/'.zjcs-validation.json').is_file():raise ValueError('Owned validation workspace required')
     project=work/'world-unity';modules=stage_runtime_modules(project,ROOT/'unity/Assets/Game/Runtime',{'Zjcs.Offline.World.NativeCharacterAppearPlayables','Zjcs.Offline.World.MainlinePlayerState','Zjcs.Offline.World.MainlineStoryPlayables','Zjcs.Official.StoryAnimation','Zjcs.Official.StorySounds','Zjcs.Official.StoryAttachment','Zjcs.Official.StoryFollowBone','Zjcs.Official.MapPlayerTipDots'})
     proof=json.loads((ROOT/'assets/reference/official-map/current-island-player-playables-source-manifest.json').read_bytes())
-    if proof['manifest']!='911_156995':raise ValueError('Pinned current player playables required')
+    if proof['manifest']!=current_version():raise ValueError('Pinned current player playables required')
     for relative,digest in proof['installed_outputs'].items():
         source=ROOT/relative
         if sha(source.read_bytes())!=digest:raise ValueError('Changed original player playable input '+relative)

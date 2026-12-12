@@ -1,4 +1,5 @@
 """Retire only verified, unreferenced outputs of the replaced Home weapon source."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -23,7 +24,7 @@ def retire(work):
     assert marker['format'] == 1 and Path(marker['repository']).resolve() == ROOT
     before = RECEIPT.read_bytes()
     proof = json.loads(before)
-    assert proof['manifest'] == '911_156995'
+    assert proof['manifest'] == current_version()
     previous = proof.get('retained_previous_outputs', {})
     candidates = {}
     folders = {}

@@ -1,4 +1,5 @@
 """Port the complete current player action-provider view and retain native state."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -62,7 +63,7 @@ namespace Zjcs.Official.MapCharacterActions
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code';original=code/'client-source/ECMapCharacterActionProviderView.cs'
     inputs=source.verify_code_files([original]+[code/'common-source/Common'/(name+'.cs') for name in ('ActionAgentComponent','ActionRuntimeData','ActionComponent','IMapCharacterActionDataProvider','ActionMapCharacterActionComponent','EcEntity','EcContainer')]+[code/'framework-firstpass-source/Framework/GAction.cs'])
     for folder in (DEST,NATIVE):folder.mkdir(parents=True,exist_ok=True);meta(folder)

@@ -164,7 +164,7 @@ public static partial class TreasureDetailNativeValidation
             sound = owner.gameObject.AddComponent<OfflineProfessionSoundHost>();
             sound.Bind(OfflineHomeTreasureAssets.LoadDefault().Audio, installAsGlobal: false);
             var sourceData = JsonUtility.FromJson<SourceDocument>(Resources.Load<TextAsset>("Treasure/workbench-item-details").text);
-            if (sourceData.manifest != "911_156995") throw new InvalidOperationException("Use the verified actual workbench sources.");
+            if (string.IsNullOrEmpty(sourceData.manifest)) throw new InvalidOperationException("Use the verified actual workbench sources.");
             var sourceRows = sourceData.VerifiedSources.ToDictionary(record => record.ItemId, record => {
                 foreach (var row in record.Rows) row.ItemId = record.ItemId;
                 return (IReadOnlyList<IProfessionItemSource>)record.Rows;

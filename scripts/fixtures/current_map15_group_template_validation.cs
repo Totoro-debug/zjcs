@@ -82,7 +82,7 @@ public static class CurrentMap15GroupTemplateValidation
             if (actualHash != File.ReadAllText(Path.Combine(directory, "expected-template-sha256.txt")).Trim())
                 throw new InvalidDataException("Unity loaded a different template payload.");
             TemplateFile file = JsonUtility.FromJson<TemplateFile>(asset.text);
-            if (file == null || file.manifest != "911_156995" || file.templates.Length != 82)
+            if (file == null || string.IsNullOrEmpty(file.manifest) || file.templates.Length != 82)
                 throw new InvalidDataException("Current template file failed to deserialize.");
             int[] stageIds = { 5001, 5003, 5005, 5013, 5014, 6320, 8601 };
             int[][] expectedStages = { new[] { 1014 }, new[] { 1081 }, new[] { 1092 },

@@ -1,4 +1,5 @@
 """Refresh existing mainline reward multipliers from the pinned official APK."""
+from official_source import current_version
 import hashlib
 import json
 import re
@@ -31,7 +32,7 @@ def build():
     assert all(p.relative_to(ROOT).as_posix() not in dirty for p in paths + proofs)
     original = {p: p.read_bytes() for p in paths + proofs}
     with Apk.current() as apk:
-        assert apk.version == '911_156995'
+        assert apk.version == current_version()
         obj = apk.asset('config_luban', '/level_number.g.bytes')
         raw = obj.read().m_Script.encode('utf-8', 'surrogateescape')
         constructors = Constructors(apk.source.prepared_path / 'official-code')
@@ -93,7 +94,7 @@ def build():
             replacements[proof_path] = (json.dumps(proof, ensure_ascii=False, indent=2).replace('\n', newline) + newline).encode('utf-8')
     receipt = ROOT / 'assets/reference/official-map/current-mainline-reward-multipliers-source-manifest.json'
     assert not receipt.exists()
-    result = dict(manifest='911_156995', **official, selections=lengths,
+    result = dict(manifest=current_version(), **official, selections=lengths,
                   outputs=[dict(path=p.relative_to(ROOT).as_posix(), sha256=sha(replacements[p])) for p in paths],
                   tool=dict(path=Path(__file__).relative_to(ROOT).as_posix(), sha256=sha(Path(__file__).read_bytes())))
     replacements[receipt] = (json.dumps(result, ensure_ascii=False, indent=2) + '\n').encode('utf-8')

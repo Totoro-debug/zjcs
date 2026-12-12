@@ -1,4 +1,5 @@
 """Bind current battle quality frames to verified shared native atlas Sprites."""
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -44,10 +45,10 @@ def matching_native(row, fresh):
 def stage(work):
     work = owned(work)
     previous = json.loads(RECEIPT.read_bytes())
-    if previous['manifest'] == '911_156995':
+    if previous['manifest'] == current_version():
         verify()
     canonical = json.loads(SOURCE.read_bytes())
-    if canonical['manifest'] != '911_156995':
+    if canonical['manifest'] != current_version():
         raise ValueError('Migrate the current shared quality atlas first')
     sprites = {row['native']['expected']['name']: row for row in canonical['sprites']}
     textures = {row['native']['identity']: row for row in canonical['textures']}
@@ -183,7 +184,7 @@ def main(argv=None, *, install=False):
     parser.add_argument('--activate', action='store_true')
     parser.add_argument('--verify', '--check', action='store_true')
     args = parser.parse_args(argv)
-    if args.verify or install and RECEIPT.is_file() and json.loads(RECEIPT.read_bytes())['manifest'] == '911_156995':
+    if args.verify or install and RECEIPT.is_file() and json.loads(RECEIPT.read_bytes())['manifest'] == current_version():
         verify(); return 0
     if args.work is None:
         from validation_workspace import validation_directory

@@ -106,7 +106,7 @@ public sealed class IslandNpcPlayablesRunner : MonoBehaviour, IStoryNpcMapRoot, 
     }
     IEnumerator Steps()
     {
-        var registry = RegisteredStoryPlayableAssets.Load("Map10/Native/NpcPlayables/registry", "911_156995");
+        var registry = RegisteredStoryPlayableAssets.Load("Map10/Native/NpcPlayables/registry", null);
         Require(registry.GetRegisterProxy("missing") == null, "Original missing registration returns null");
         var scope = MainlineStoryPlayableScope.AttachTo(gameObject);
         var proxy = new StoryHandleProxy { RegisterProxyLookup = registry.GetRegisterProxy };

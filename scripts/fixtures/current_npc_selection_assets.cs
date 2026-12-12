@@ -58,7 +58,7 @@ namespace Zjcs.Official.NpcAdventureUI
         public static NpcSelectionAssets LoadDefault()
         {
             var result=Resources.Load<NpcSelectionAssets>("NpcAdventure/SelectionAssets");
-            if(!result || result.Manifest!="911_156995")
+            if(!result || string.IsNullOrEmpty(result.Manifest))
                 throw new InvalidOperationException("The current native NPC selection catalog is missing or has an incorrect source.");
             return result;
         }

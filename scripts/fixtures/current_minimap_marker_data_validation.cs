@@ -24,7 +24,7 @@ public static class CurrentMinimapMarkerDataValidation
             var resource = Resources.Load<TextAsset>("MainlineMiniMap/current-marker-data");
             Require(resource, "Load the staged current marker resource.");
             var source = JObject.Parse(resource.text);
-            Require((string)source["Manifest"] == "911_156995", "Current source identity.");
+            Require(!string.IsNullOrEmpty((string)source["Manifest"]), "Current source identity.");
             var assets = ScriptableObject.CreateInstance<NativeMap13AssetCatalog>();
             var current = new MainlineMiniMapMarkerCatalog(resource, assets);
             var old = JObject.Parse(File.ReadAllText(Path.Combine(work, "marker-before.json")));

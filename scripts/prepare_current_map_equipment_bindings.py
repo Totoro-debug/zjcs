@@ -1,4 +1,5 @@
 """Bind current original map equipment tables and verify retained shared readers."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -33,7 +34,7 @@ def verify_readers(source, work):
     if sha(SHARED) != SHARED_SHA: raise ValueError('Installed current shared assembly differs')
     provenance=json.loads((ROOT/'assets/reference/official-map/current-shared-map-resources-source-manifest.json').read_text('utf8'))
     row,=[v for v in provenance['outputs'] if v['path']==SHARED.relative_to(ROOT).as_posix()]
-    if provenance['manifest']!='911_156995' or row['sha256']!=SHARED_SHA or sha(ROOT/row['native']['path'])!=SHARED_SHA:
+    if provenance['manifest']!=current_version() or row['sha256']!=SHARED_SHA or sha(ROOT/row['native']['path'])!=SHARED_SHA:
         raise ValueError('Installed current shared assembly provenance differs')
     directory=work/'equipment-shared-sources';directory.mkdir(exist_ok=True)
     evidence=[]
@@ -66,7 +67,7 @@ def prepare(work):
         for path,expected in json.loads(RECEIPT.read_text('utf8'))['outputs'].items():
             if sha(ROOT/path)!=expected:raise ValueError('Preserve changed equipment table: '+path)
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code/common-source/Common'
     inputs=source.verify_code_files([code/(name+'.cs') for name in NAMES]+[
         code/'PlayerItemDataWrap.cs',code/'PlayerItemData.cs',code/'ItemInfo.cs',

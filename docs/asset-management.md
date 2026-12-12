@@ -9,6 +9,7 @@
 - 工程代码与独立素材载荷分开保存，官方迁移代码与单机适配分开管理；素材目录不放手写代码。运行所需资源必须随 Windows Player 交付。
 - 原始输入和工具缓存放在 `.tools/`；可复用缓存优先使用，只重新导入受影响素材。保留稳定元数据和引用身份，清理前核对动态加载、生成器及存档影响。
 - 已完成的一次性历史转换脚本及其调用入口可以退役；仍被其他工具使用的解析、校验函数独立保留。已退役版本的记录、载荷和转换目录从工作区清理，历史生成器及原始内容通过 Git 查询，不改写既有哈希以冒充当前输入，不另存旧载荷或代码副本。
+- 新增的退役来源与其他旧来源一样已从来源配置和已用资源记录中清理；已有资源标签统一归入当前 `911_156995` 来源清单，本次迁移由[标签迁移清单](../assets/reference/current-resource-label-migration-source-manifest.json)记录。
 - 新版运行资源沿用不含版本名的通用目录，替换时保留已有 GUID 和加载入口。原始输入目录见[官方来源](../assets/reference/SOURCES.md)。
 - 已安装的地下城 UI、旅行笔记和相关 shader 使用 `Current` 稳定目录及文件名；`assets/reference/dungeon-ui/current-runtime-resource-layout-source-manifest.json` 记录本次仅移动路径、保留 GUID 和格式不变的 911_156995 来源凭据。
 - 副本已有当前来源的原生素材使用 `Official/Dungeons/Native` 稳定目录，目录替换保留完整载荷、导入设置和 GUID；来源见[当前原生目录](../assets/reference/dungeon-ui/current-native-resource-directory-source-manifest.json)，共用引用通过资源身份关联。

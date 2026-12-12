@@ -1,4 +1,5 @@
 """Verify current official passive appearance resolution and retained runtime inputs."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -11,8 +12,8 @@ def main():
     parser.add_argument('--record', action='store_true')
     args = parser.parse_args()
     source = OfficialSource()
-    if source.version != '911_156995':
-        raise ValueError('Passive appearance migration is pinned to 911_156995')
+    if source.version != current_version():
+        raise ValueError('Passive appearance migration requires the selected current source')
     code = source.prepared_path / 'official-code/common-source/Common'
     names = ('FightPassiveSkillAgentComponent', 'PassiveSkillData', 'FightSkillBaseInfo', 'FightSourceInfo')
     inputs = source.verify_code_files([code / (name + '.cs') for name in names])

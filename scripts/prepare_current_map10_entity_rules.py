@@ -1,4 +1,5 @@
 """Recover island entity templates and placement components independently of stories."""
+from official_source import current_version
 import json
 import re
 from pathlib import Path
@@ -30,7 +31,7 @@ def references(value):
 
 def build():
     with Apk.current() as apk:
-        if apk.version != '911_156995':
+        if apk.version != current_version():
             raise ValueError('Initial island entity rules require the selected official source')
         code = apk.source.prepared_path / 'official-code'
         formats, constructors = Formats(code), Constructors(code)

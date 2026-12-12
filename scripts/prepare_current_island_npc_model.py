@@ -1,4 +1,5 @@
 """Bind the current authored first-battle NPC model to the map entity catalog."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -24,7 +25,7 @@ def encoded(value): return (json.dumps(value, ensure_ascii=False, indent=2) + '\
 
 def prepare(write=False):
     source = OfficialSource()
-    assert source.version == '911_156995'
+    assert source.version == current_version()
     inputs = {}
 
     def read(path):

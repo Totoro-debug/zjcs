@@ -1,4 +1,5 @@
 """Stage selected current entity texture payloads with installed GUIDs and import formats."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -34,7 +35,7 @@ def stage(work):
     receipt_path = cache / 'source-manifest.json'
     raw_receipt = receipt_path.read_bytes()
     receipt = json.loads(raw_receipt)
-    assert receipt['manifest'] == source.version == '911_156995' and receipt['completed']
+    assert receipt['manifest'] == source.version == current_version() and receipt['completed']
     bank = {entry['source']['cab'].lower() + ':' + entry['source']['path_id']: entry for entry in receipt['textures']}
     mapping_path = work / 'current-entity-texture-mapping.json'
     mapping = json.loads(mapping_path.read_bytes())

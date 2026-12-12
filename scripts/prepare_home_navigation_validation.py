@@ -1,4 +1,5 @@
 """Extract actual ground, house-exterior and bed bindings for isolated checks."""
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -15,7 +16,7 @@ def prepare(stage):
     schemas = CurrentSchemas()
     values = []
     with Apk.current() as apk:
-        if apk.version != '911_156995':
+        if apk.version != current_version():
             raise ValueError('Use the selected current home navigation assets')
         selected = []
         groups = [('Ground', 'defaultpackage_assets_prefabs_home_dynamic_theme_ground.bundle', '/ground.prefab')]

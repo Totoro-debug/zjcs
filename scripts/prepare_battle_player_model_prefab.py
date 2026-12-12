@@ -1,4 +1,5 @@
 """Restore the verified current three-node Game player prefab with native renderer ports."""
+from official_source import current_version
 import copy
 import hashlib
 import json
@@ -112,7 +113,7 @@ def main():
     core = ROOT / 'assets/reference/battle-animation/scene-core-source-manifest.json'
     assert json.loads(core.read_bytes())['hierarchy'] == identity(source)
     apk, schemas = Apk.current(), CurrentSchemas()
-    assert apk.version == '911_156995'
+    assert apk.version == current_version()
     objects = {str(o.path_id): o for o in apk.objects('defaultpackage_assets_prefabs_appearance_player.bundle')}
     inputs = []
     controller = None

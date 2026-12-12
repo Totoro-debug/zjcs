@@ -1,4 +1,5 @@
 """Refresh installed Map12 static model geometry through actual current renderers."""
+from official_source import current_version
 import argparse
 from collections import defaultdict
 from copy import deepcopy
@@ -227,7 +228,7 @@ def stage(work, remaining_selection=None):
         inputs[path] = sha(raw)
         return raw
 
-    assert json.loads(read('official-source.json'))['active'] == source.version == '911_156995'
+    assert json.loads(read('official-source.json'))['active'] == source.version == current_version()
     history = json.loads(read('assets/reference/official-map/map12-unity-source-manifest.json'))
     coordinates = json.loads(read('assets/reference/official-map/map12-coordinate-source-manifest.json'))
     known = {r['path']: r['sha256'] for r in history['outputs']}

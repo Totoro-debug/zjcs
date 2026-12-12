@@ -1,4 +1,5 @@
 """Port the selected official timed-behaviour selection and frequency rules."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -27,8 +28,8 @@ def sha(raw):
 
 def prepare():
     source = OfficialSource()
-    if source.version != '911_156995':
-        raise ValueError('Use the selected 911_156995 actor schedule')
+    if source.version != current_version():
+        raise ValueError('Use the selected current actor schedule')
     code = source.prepared_path / 'official-code'
     paths = [code / 'client-source' / (name + '.cs') for name in SOURCES]
     paths += [code / 'framework-firstpass-source/AssetGuidProxy.cs', code / 'common-source/Common/RandomUtils.cs']

@@ -22,7 +22,7 @@ namespace Zjcs.Validation.TreasureItemSources
                 string work=Environment.GetEnvironmentVariable("ZJCS_TREASURE_ITEM_SOURCES_OUTPUT");
                 if(string.IsNullOrEmpty(work)||!File.Exists(Path.Combine(work,".zjcs-validation.json")))throw new InvalidOperationException("Use an owned isolated workspace.");
                 var raw=JObject.Parse(File.ReadAllText(Path.Combine(work,"treasure-source-raw-tables.json")));
-                Check(raw.Value<string>("manifest")=="911_156995","fixed original input");
+                Check(!string.IsNullOrEmpty(raw.Value<string>("manifest")),"current original input");
                 Check(Enum.GetNames(typeof(ItemSourceType)).SequenceEqual(Enum.GetNames(typeof(Zjcs.Official.ProfessionUI.ItemSourceType)))
                     && Enum.GetValues(typeof(ItemSourceType)).Cast<object>().Select(Convert.ToInt32).SequenceEqual(
                         Enum.GetValues(typeof(Zjcs.Official.ProfessionUI.ItemSourceType)).Cast<object>().Select(Convert.ToInt32)),

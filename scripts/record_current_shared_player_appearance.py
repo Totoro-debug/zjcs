@@ -1,4 +1,5 @@
 """Record current protocol and shared local-wardrobe projection provenance."""
+from official_source import current_version
 import json
 from pathlib import Path
 from official_apk import ROOT
@@ -8,7 +9,7 @@ from prepare_current_map_root_views import meta
 
 def record():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code/common-source/Common'
     inputs=source.verify_code_files([code/(name+'.cs') for name in ('Player','PlayerAppearanceDataWrap','AppearanceData','SkinData','SkinDyeData','SkinType','DyeType','EquipPos','HonorType','Hsv')])
     folder=ROOT/'unity/Assets/Game/Runtime/Offline/World/MainlinePlayerState';p=folder/'MainlineSharedAppearanceProjection.cs';meta(p)

@@ -1,4 +1,5 @@
 """Bind already placed map geometry to the selected current native renderers."""
+from official_source import current_version
 import argparse
 from collections import Counter
 import json
@@ -45,7 +46,7 @@ def stage(work):
         return raw
 
     source = OfficialSource()
-    assert source.version == '911_156995'
+    assert source.version == current_version()
     pngs = []
     for name in PNG_RECEIPTS:
         receipt = json.loads(read(name))
@@ -168,7 +169,7 @@ def stage(work):
 def install(work):
     folder = checked(work) / 'current-map11-placed-state-geometry-stage'
     plan = json.loads((folder / 'plan.json').read_bytes())
-    assert plan['manifest'] == '911_156995' and not plan['format_changed'] and not (ROOT / RECEIPT).exists()
+    assert plan['manifest'] == current_version() and not plan['format_changed'] and not (ROOT / RECEIPT).exists()
     for path, expected in plan['inputs'].items():
         assert sha((ROOT / path).read_bytes()) == expected, ('Input changed', path)
     for row in plan['outputs'] + plan['consumers']:

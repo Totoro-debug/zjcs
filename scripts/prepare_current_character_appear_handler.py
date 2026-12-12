@@ -1,4 +1,5 @@
 """Restore the complete current player appearance handler and async machine."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -13,7 +14,7 @@ RECEIPT=ROOT/'assets/reference/official-map/current-character-appear-handler-sou
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code'
     originals=[code/'client-source/ECCharacterAppearPlayableHandler.cs',code/'client-source/ECPlayableBaseHandler.cs',code/'game-framework-source/GameFramework/LoadingPanelManager.cs',code/'game-framework-source/GameFramework/SplashStatus.cs',code/'common-source/MeManager.cs',code/'client-source/IECPlayableSupporter.cs']
     originals.extend(code/'common-source/Common'/(n+'.cs') for n in ('MapCharacterBaseComponent','WorldMapCharacterComponent','IECCharacterAppearPlayableBlocker'))

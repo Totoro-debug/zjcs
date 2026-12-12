@@ -1,4 +1,5 @@
 """Extract the official main scene's outdoor furniture and theme slot hierarchies."""
+from official_source import current_version
 import hashlib
 import json
 import re
@@ -21,7 +22,7 @@ def sha(raw):
 
 def prepare():
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Use the selected main-city slots and entity registry source')
     code = source.prepared_path / 'official-code/client-source'
     registry_sources = source.verify_code_files([code / (name + '.cs') for name in (

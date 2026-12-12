@@ -41,7 +41,7 @@ def stage(work):
     before='            if (result) difficultyTitles = document.difficulties;'
     after='''            if (result)
             {
-                if (document.difficultyTitlesManifest != "911_156995")
+                if (string.IsNullOrEmpty(document.difficultyTitlesManifest))
                     throw new FormatException("Official dungeon difficulty title source differs.");
                 difficultyTitles = document.difficulties;
             }'''

@@ -1,4 +1,5 @@
-"""Stage the six complete 911 house themes with their original component bindings."""
+"""Stage the six complete current house themes with their original component bindings."""
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -41,8 +42,8 @@ class HouseBinding(HomeNativeFurnitureBinding):
 
 def stage(work):
     source = OfficialSource()
-    if source.version != '911_156995':
-        raise ValueError('Current house migration requires the selected 911_156995 source')
+    if source.version != current_version():
+        raise ValueError('Current house migration requires the selected current source')
     original_code = source.prepared_path / 'official-code/client-source'
     inputs = source.verify_code_files([original_code / (name + '.cs') for name in (
         'HomeLight', 'HomeLightOverride', 'HomeLightBehaviourOverride', 'HomeLightTimeConfig',

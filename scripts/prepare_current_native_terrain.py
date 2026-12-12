@@ -1,4 +1,5 @@
 """Stage exact current map terrain data while retaining installed import formats and GUIDs."""
+from official_source import current_version
 import argparse
 import copy
 import hashlib
@@ -59,7 +60,7 @@ def stage(work):
     source = OfficialSource()
     graph_path = work / 'current-terrain-original-graph.json'
     graph = json.loads(graph_path.read_bytes())
-    assert graph['manifest'] == source.version == '911_156995'
+    assert graph['manifest'] == source.version == current_version()
     assert graph['apk_sha256'] == source.apk_sha256
     extractor = ROOT / 'scripts/extract_current_native_terrain_graph.py'
     assert graph['extractor_sha256'] == sha(extractor.read_bytes())

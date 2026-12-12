@@ -1,4 +1,5 @@
 """Extract current delegate descriptions and bind native instance text queries."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -20,7 +21,7 @@ def sha(raw):
 def build():
     source = OfficialSource()
     data = json.loads(DATA.read_text('utf8'))
-    if data['manifest'] != source.version or source.version != '911_156995':
+    if data['manifest'] != source.version or source.version != current_version():
         raise ValueError('Review delegate description definitions for the selected source')
     proof_path = ROOT / 'assets/reference/home-delegate-task-data-source-manifest.json'
     proof = json.loads(proof_path.read_text('utf8'))

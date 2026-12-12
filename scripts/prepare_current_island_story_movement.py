@@ -1,4 +1,5 @@
 """Bind current original story movement and the embedded exclusive chick root."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -37,7 +38,7 @@ def movement_body(source):
     if count != 4 or 'GLogger' in source or 'Log.Error' in source:
         raise ValueError('Review changed original movement diagnostics')
     start = source.index('[Serializable]')
-    return ('// Original 911_156995 story movement body; see current-island-story-movement source receipt.\n'
+    return ('// Original story movement body; see current-island-story-movement source receipt.\n'
         + source[:start] + 'namespace Zjcs.Official.StoryEntityMovement\n{\n' + source[start:] + '\n}\n')
 
 
@@ -84,7 +85,7 @@ def verify_exclusive_handler(source, target, class_name='MyClientStoryNPCEntityH
 
 def build():
     manifest = json.loads((CODE.parent / 'code-manifest.json').read_bytes())
-    if manifest['manifest'] != '911_156995':
+    if manifest['manifest'] != current_version():
         raise ValueError('Use the selected current official code')
     assemblies = [CODE / 'managed/decoded' / name for name in ('Assembly-CSharp.dll', 'Console.dll')]
     for path in assemblies:
@@ -110,7 +111,7 @@ def build():
     chick_proof = ROOT / 'assets/reference/official-map/current-island-chick-views-source-manifest.json'
     registry_source = ROOT / 'unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/Npcs/registry.json'
     chick = json.loads(chick_proof.read_bytes())
-    if chick['manifest'] != '911_156995':
+    if chick['manifest'] != current_version():
         raise ValueError('Use the selected original chick root')
     for relative, digest in chick['outputs'].items():
         if sha((ROOT / relative).read_bytes()) != digest:

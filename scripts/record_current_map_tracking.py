@@ -1,4 +1,5 @@
 """Record the local binding of verified current tracking, hosting and navigation modules."""
+from official_source import current_version
 import json
 import argparse
 from pathlib import Path
@@ -10,7 +11,7 @@ from record_current_map_navigation import snapshot, snapshot_hashes
 
 def record(index=False):
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Pinned current source required')
     code = source.prepared_path / 'official-code'
     inputs = source.verify_code_files([

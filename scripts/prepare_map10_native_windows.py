@@ -1,4 +1,5 @@
 """Recover current island popup/container bindings for the shared native manager."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -27,7 +28,7 @@ def build(work):
         raise ValueError('Use an owned validation workspace')
     inputs = ROOT / 'unity/Assets/Official/World/Map/10/Source/ui-prefabs-source-manifest.json'
     sources = json.loads(inputs.read_bytes())
-    if sources['manifest'] != '911_156995':
+    if sources['manifest'] != current_version():
         raise ValueError('Use the selected current island UI source')
     panels, records = [], []
     operation_outputs = []
@@ -111,8 +112,8 @@ def build(work):
                 raise ValueError('Preserve a changed native window operation source: ' + str(path))
             path.write_bytes(raw)
             operation_outputs.append(dict(path=path.relative_to(ROOT).as_posix(), sha256=sha(raw)))
-    payload = dict(manifest='911_156995', mapClassId=10, prefabs=panels)
-    proof = dict(manifest='911_156995', uiSource=dict(path=inputs.relative_to(ROOT).as_posix(), sha256=sha(inputs.read_bytes())),
+    payload = dict(manifest=current_version(), mapClassId=10, prefabs=panels)
+    proof = dict(manifest=current_version(), uiSource=dict(path=inputs.relative_to(ROOT).as_posix(), sha256=sha(inputs.read_bytes())),
         originalCode=code_inputs, components=records, operationTaskOutputs=operation_outputs,
         generator=dict(path=Path(__file__).resolve().relative_to(ROOT).as_posix(), sha256=sha(Path(__file__).read_bytes())))
     target = work / 'map10-native-windows'

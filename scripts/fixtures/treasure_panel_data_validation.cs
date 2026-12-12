@@ -57,7 +57,7 @@ public static partial class TreasurePanelRowsNativeValidation
     }
     private static void CheckOriginalData()
     {
-        var random=new System.Random(911156995);
+            var random=new System.Random(17391);
         for(int trial=0;trial<24;trial++){
             var left=new DataSource();var right=new DataSource();
             int[] ids=left.GetItemsByType(D.ItemType.Treasure).Where(row=>row.ElementType!=D.ElementType.None&&row.ElementType!=D.ElementType.Abyss&&row.Quality!=D.Quality.None).Select(row=>row.ClassId).ToArray();

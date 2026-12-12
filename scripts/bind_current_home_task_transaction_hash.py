@@ -1,4 +1,5 @@
 """Synchronize the home task projection with the current transaction catalog."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -31,14 +32,14 @@ def main():
     for path in (TRANSACTIONS, DATA, HASH):
         read(path + '.meta')
     task_proof, home_proof = json.loads(read(TASK_PROOF)), json.loads(read(HOME_PROOF))
-    assert task_proof['manifest'] == home_proof['manifest'] == '911_156995'
+    assert task_proof['manifest'] == home_proof['manifest'] == current_version()
     task, = [row for row in task_proof['outputs'] if row['path'] == TRANSACTIONS]
     assert task['sha256'] == sha(transactions)
     for path, raw in ((DATA, data), (HASH, hash_raw)):
         row, = [value for value in home_proof['outputs'] if value['path'] == path]
         assert row['sha256'] == sha(raw) and row['meta_sha256'] == inputs[path + '.meta']
     home, manifest = json.loads(data), json.loads(hash_raw)
-    assert home['manifest'] == manifest['manifest'] == '911_156995'
+    assert home['manifest'] == manifest['manifest'] == current_version()
     assert home['transactionCatalogSha256'] == task['previous_sha256']
     assert manifest['output_sha256'] == sha(data)
     assert data.count(task['previous_sha256'].encode()) == 1
@@ -50,7 +51,7 @@ def main():
         assert sha((ROOT / path).read_bytes()) == digest, ('Input changed', path)
     outputs = [dict(path=path, previous_sha256=sha(before), sha256=sha(after), meta_sha256=inputs[path + '.meta'])
                for path, before, after in ((DATA, data, new_data), (HASH, hash_raw, new_hash))]
-    proof = dict(format=1, manifest='911_156995', inputs=inputs, outputs=outputs, format_changed=False,
+    proof = dict(format=1, manifest=current_version(), inputs=inputs, outputs=outputs, format_changed=False,
         operation='Update only the existing home task transaction-catalog hash and its payload hash after the transaction projection was bound to identical current source values. Preserve original task data and Unity metadata.')
     (ROOT / DATA).write_bytes(new_data)
     (ROOT / HASH).write_bytes(new_hash)

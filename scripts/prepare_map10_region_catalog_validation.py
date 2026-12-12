@@ -1,4 +1,5 @@
 """Add checks of every island region to the real isolated opening flow."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -19,7 +20,7 @@ def prepare(work):
     receipt = json.loads((ROOT / 'assets/reference/official-map/current-map10-entity-rules-source-manifest.json').read_bytes())
     source = ROOT / 'unity/Assets/Official/World/Map/10/Source/entity-rules.json'
     expected = next(row['sha256'] for row in receipt['outputs'] if row['path'] == source.relative_to(ROOT).as_posix())
-    if receipt['manifest'] != '911_156995' or hashlib.sha256(source.read_bytes()).hexdigest() != expected:
+    if receipt['manifest'] != current_version() or hashlib.sha256(source.read_bytes()).hexdigest() != expected:
         raise ValueError('Current island region evidence differs from its receipt')
     destination = project / 'Assets/Resources/StoryCameraValidation/map10-entity-rules.json'
     shutil.copy2(source, destination)

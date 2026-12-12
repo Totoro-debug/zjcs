@@ -1,4 +1,5 @@
 """Stage the current healing entity chain and its actual native dependencies."""
+from official_source import current_version
 import hashlib
 import json
 import os
@@ -13,7 +14,7 @@ def prepare_healing(work):
     project = prepare(work, 'sage-summon-restoration-current-status-graphs', False)
     receipt = json.loads((ROOT / 'assets/reference/battle-animation/'
                          'sage-summon-restoration-current-skill-graphs-source-manifest.json').read_bytes())
-    if receipt['manifest'] != '911_156995':
+    if receipt['manifest'] != current_version():
         raise ValueError('Healing graph must use the selected current source')
     modules = stage_runtime_modules(project, ROOT / 'unity/Assets/Game/Runtime', (
         'Zjcs.Official.StorySounds', 'Zjcs.Official.StoryAnimation'))

@@ -1,4 +1,5 @@
 """Recover the complete selected High loader used by the original partner avatar."""
+from official_source import current_version
 import copy
 import hashlib
 import json
@@ -28,7 +29,7 @@ def main():
     work = validation_directory()
     assert (work / '.zjcs-validation.json').is_file()
     apk = Apk.current()
-    assert apk.version == '911_156995'
+    assert apk.version == current_version()
     schemas = CurrentSchemas()
     table_raw = apk.source.manifest_bytes('DefaultPackage', apk.archive)
     table = {row['guid']: row for row in read_asset_manifest(table_raw) if row['guid']}

@@ -1,4 +1,5 @@
 """Match existing entity texture identities and verify deduplicated current payloads."""
+from official_source import current_version
 import collections,json
 from pathlib import Path
 from official_apk import ROOT
@@ -22,7 +23,7 @@ def match(work):
         mapped={};missing=[];ambiguous=[];uncached=[]
         for row in old['textures']:
             matches=candidates[(row['path_id'],row['name'])]
-            preferred=[key for key in matches if current['dependencies'][key]['source'].get('manifest')=='911_156995']
+            preferred=[key for key in matches if current['dependencies'][key]['source'].get('manifest')==current_version()]
             if preferred:matches=preferred
             if len(matches)!=1:
                 (ambiguous if matches else missing).append(dict(path=row['path'],name=row['name'],old_pid=row['path_id'],matches=matches));continue

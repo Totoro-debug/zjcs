@@ -1,4 +1,5 @@
 """Migrate the original handlers selected by the HomeUI currency factory."""
+from official_source import current_version
 import json
 from pathlib import Path
 from prepare_home_auto_increase_runtime import ROOT, metadata, sha
@@ -108,7 +109,7 @@ public interface IHomeCurrencyActionServices
     for item in (path, metadata(path), metadata(DEST,True)): outputs[item.relative_to(ROOT).as_posix()]=sha(item)
     original_sources=OfficialSource().verify_code_files([ROOT/path for path in inputs if path.endswith('.cs')])
     receipt=dict(original_sources=original_sources,manifest=OfficialSource().version,generator_sha256=sha(Path(__file__)),inputs=inputs,outputs=outputs,
-        extensions=[dict(manifest='911_156995',scope='SandsOfTime and mainland Food use the original default item handler branch; selected home/exchange handlers retain the verified active source.')],
+        extensions=[dict(manifest=current_version(),scope='SandsOfTime and mainland Food use the original default item handler branch; selected home/exchange handlers retain the verified active source.')],
         scope='HomeUI selected Money/Diamon/TiliId, mainland Food and its exchange popup FlareStar factory branch, original click/add/limit/confirmation order. Local data, original popup windows and the direct-pay page must be supplied by the production host.')
     (ROOT/'assets/reference/home-currency-actions-runtime-source-manifest.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n','utf8',newline='\n')
     print('Original selected home currency actions:',len(outputs),'outputs',flush=True)

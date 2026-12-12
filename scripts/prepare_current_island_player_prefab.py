@@ -1,4 +1,5 @@
 """Recover the exact current Map10 player prefab (class 3001) and its references."""
+from official_source import current_version
 import argparse, hashlib, json
 from pathlib import Path
 from official_apk import ROOT
@@ -224,7 +225,7 @@ def install(work):
     work=work.resolve()
     if work.parent!=ROOT/'output/validation' or not (work/'.zjcs-validation.json').is_file():raise ValueError('Owned validation workspace required')
     proof=json.loads((work/RECEIPT.name).read_bytes())
-    if proof['manifest']!='911_156995':raise ValueError('Pinned current player source required')
+    if proof['manifest']!=current_version():raise ValueError('Pinned current player source required')
     for p,h in proof['inputs'].items():
         if sha((ROOT/p).read_bytes())!=h:raise ValueError('Changed native player source '+p)
     proof['installed_outputs']=install_staged_assets(work,work/'island-player-assets',proof['staged_outputs'],DEST,'current-island-player')

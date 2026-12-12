@@ -1,4 +1,5 @@
 """Recover current island monster story operations and their condition closure."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -20,7 +21,7 @@ def sha(raw):
 
 def build():
     with Apk.current() as apk:
-        if apk.version != '911_156995':
+        if apk.version != current_version():
             raise ValueError('Use the selected current island source')
         code = apk.source.prepared_path / 'official-code'
         schemas, constructors = ScriptSchemas(code_root=code), Constructors(code)

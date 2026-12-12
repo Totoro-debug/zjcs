@@ -1,4 +1,5 @@
-"""Decode Map 11 Lucky Wheel (6019) and Personality Stele (6560/6563/6564) UI prefabs and 911_156995 configs."""
+"""Decode Map 11 Lucky Wheel (6019) and Personality Stele (6560/6563/6564) UI prefabs and current configs."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -13,7 +14,7 @@ from prepare_map16_story_source import decode_localization
 from prepare_unity_map11_ui import extract_panels
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "911_156995"
+VERSION = current_version()
 PREFAB_BUNDLES = {
     "WheelGachaPanel": "defaultpackage_assets_prefabs_ui_award.bundle",
     "StageEndTipUI": "defaultpackage_assets_prefabs_ui_worldmap.bundle",
@@ -97,7 +98,7 @@ def find_sprite_in_bundle(apk: Apk, bundle: str, sprite_name: str):
 
 def build() -> None:
     if OfficialSource().version != VERSION:
-        raise ValueError("Wheel/Stele UI extraction requires pinned 911_156995 source")
+        raise ValueError("Wheel/Stele UI extraction requires the selected current source")
     code_root = ROOT / ".tools/source-packages/current/official-code"
     schemas = ScriptSchemas(code_root=code_root)
     constructors = Constructors(code_root=code_root)

@@ -1,4 +1,5 @@
 """Install verified current source hashes in the existing combat catalogs."""
+from official_source import current_version
 import argparse, hashlib, json, subprocess
 from pathlib import Path
 from official_apk import ROOT
@@ -19,14 +20,14 @@ def install(work):
     plans=[]
     for folder,name in STAGES:
         directory=work/folder; plan=json.loads((directory/'plan.json').read_bytes()); row=plan['output']
-        assert plan['manifest']=='911_156995' and row['path'] not in dirty and row['path']+'.meta' not in dirty
+        assert plan['manifest']==current_version() and row['path'] not in dirty and row['path']+'.meta' not in dirty
         for path,digest in plan['inputs'].items():
             assert path not in dirty and sha((ROOT/path).read_bytes())==digest,('Changed source',path)
         candidate=(directory/name).read_bytes()
         assert sha(candidate)==row['sha256'] and sha((ROOT/row['path']).read_bytes())==row['previous_sha256']
         assert sha((ROOT/(row['path']+'.meta')).read_bytes())==row['meta_sha256']
         plans.append((plan,candidate))
-    source=OfficialSource(); assert source.version=='911_156995'
+    source=OfficialSource(); assert source.version==current_version()
     generator='scripts/install_current_combat_source_bindings.py'; generator_hash=sha((ROOT/generator).read_bytes())
     for plan,candidate in plans:
         row=plan['output']; target=ROOT/row['path']

@@ -19,7 +19,7 @@ public static class DelegateCheck
         ["AcquestCondition"] = new JObject { ["_type"] = "FixtureCondition", ["met"] = available }
     };
     static JObject Fixture() => new JObject {
-        ["manifest"] = "911_156995", ["tasks"] = new JArray(Task(10, 5), Task(11, 5, false), Task(12, 5), Task(20, 7)),
+        ["tasks"] = new JArray(Task(10, 5), Task(11, 5, false), Task(12, 5), Task(20, 7)),
         ["conditions"] = new JArray(new JObject { ["ClassId"] = 1, ["Condition"] = new JObject { ["_type"] = "NoneCondition" } }),
         ["rewardRules"] = new JArray(), ["levelNumbers"] = new JArray(),
         ["ruleTips"] = new JArray(new JObject { ["RuleKey"] = "CommissionTaskRule", ["Order"] = 1 },

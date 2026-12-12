@@ -144,13 +144,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: SCRIPT, type: 3}
   m_Name: OfficialHomeAppearanceItemAssets
   m_EditorClassIdentifier:
-  manifest: 911_156995
+  manifest: SOURCE_MANIFEST
   iconPrefab: {fileID: ROOT, guid: ICON, type: 3}
   data: {fileID: 4900000, guid: DATA, type: 3}
   texts: {fileID: 4900000, guid: TEXTS, type: 3}
   sounds:
 SOUNDS
-'''.replace('SCRIPT', guid(script)).replace('ROOT', str(root)).replace('ICON', guid(icon_meta)).replace('DATA', data_guid).replace('TEXTS', guid(texts_meta)).replace('SOUNDS', sounds)
+'''.replace('SOURCE_MANIFEST', proof['manifest']).replace('SCRIPT', guid(script)).replace('ROOT', str(root)).replace('ICON', guid(icon_meta)).replace('DATA', data_guid).replace('TEXTS', guid(texts_meta)).replace('SOUNDS', sounds)
     asset_relative = resource + 'OfficialHomeAppearanceItemAssets.asset'
     outputs = {data_relative: data_path.read_bytes(), data_relative + '.meta': meta(data_relative, 'TextScriptImporter'),
                asset_relative: asset.encode(), asset_relative + '.meta': meta(asset_relative, 'NativeFormatImporter')}

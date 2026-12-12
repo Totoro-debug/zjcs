@@ -10,6 +10,7 @@ import threading
 from unittest.mock import patch
 
 from committed_unity_snapshot import checked_path, restore_lfs, snapshot
+from official_source import current_version
 from validation_workspace import temporary_validation_directory
 
 
@@ -76,7 +77,7 @@ class SnapshotTests(unittest.TestCase):
 
     def test_repository_source_configuration_first_export_and_update(self):
         configuration = self.repository / 'official-source.json'
-        original = b'{"format":1,"active":"911_156995"}\n'
+        original = b'{"format":1,"active":"' + current_version().encode() + b'"}\n'
         configuration.write_bytes(original)
         first = self.commit('source configuration')
         configuration.write_bytes(b'{"active":"uncommitted"}\n')
@@ -87,7 +88,7 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(receipt['files']['official-source.json']['oid'],
                          self.git('rev-parse', first + ':official-source.json'))
 
-        updated = b'{"format":2,"active":"911_156995"}\n'
+        updated = b'{"format":2,"active":"' + current_version().encode() + b'"}\n'
         configuration.write_bytes(updated)
         second = self.commit('update source configuration')
         configuration.write_bytes(b'{"active":"another-uncommitted-source"}\n')

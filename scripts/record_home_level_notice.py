@@ -1,4 +1,5 @@
 """Verify selected official level-notice code and Chinese language keys."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -10,7 +11,7 @@ from prepare_home_mainline_task_data import read_texts
 
 def build():
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Use the selected furniture notice source')
     code = source.prepared_path / 'official-code/client-source'
     inputs = source.verify_code_files([code / (name + '.cs') for name in (

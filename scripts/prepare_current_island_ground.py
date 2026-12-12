@@ -1,4 +1,5 @@
 """Recover the selected original island ground with shared native prefab and Spine bindings."""
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -152,7 +153,7 @@ def prepare(work):
     binder = IslandGroundBinding(work, source, allow_checkpoint=True)
     try:
         apk = binder.recovery.apk
-        if apk.version != '911_156995':
+        if apk.version != current_version():
             raise ValueError('Use the selected current island source')
         row, = [row for row in read_asset_manifest(apk.source.manifest_bytes('DefaultPackage', apk.archive))
             if row['path'] == source.prefab_address]
@@ -188,7 +189,7 @@ def prepare(work):
 def install(work):
     work = owned(work)
     proof = json.loads((work / RECEIPT.name).read_bytes())
-    if proof['manifest'] != '911_156995':
+    if proof['manifest'] != current_version():
         raise ValueError('Use the selected original island source')
     for relative, digest in {**proof['input_receipts'], **proof['tools']}.items():
         if sha((ROOT / relative).read_bytes()) != digest:

@@ -1,4 +1,5 @@
 """Port the fixed native visitor entrance and reuse its common count base."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -51,7 +52,7 @@ def lower_entrance(text):
 
 def prepare():
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Use the selected original visitor entrance source')
     code = source.prepared_path / 'official-code/client-source'
     originals = [code / (name + '.cs') for name in ('HomeVisitor', 'CountRedDotSprite', 'CountRedDotBase', 'ClickableHomeObj')]

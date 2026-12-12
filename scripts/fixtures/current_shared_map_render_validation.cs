@@ -147,7 +147,7 @@ namespace Zjcs.Editor.Map14
                 string work = Environment.GetEnvironmentVariable("ZJCS_SHARED_RESOURCE_WORK");
                 string plan = Sha(File.ReadAllBytes(Path.Combine(work, "complete-shared-resource-plan.json")));
                 File.WriteAllText(Path.Combine(Output, "shared-render-result.json"),
-                    "{\"completed\":true,\"manifest\":\"911_156995\",\"plan_sha256\":\"" + plan + "\",\"map_class_id\":14,\"process_local_movement\":true,\"same_slot_cold_restore\":true,\"actual_camera_frames\":2}");
+                    "{\"completed\":true,\"plan_sha256\":\"" + plan + "\",\"map_class_id\":14,\"process_local_movement\":true,\"same_slot_cold_restore\":true,\"actual_camera_frames\":2}");
                 Debug.Log("CURRENT_SHARED_MAP_RENDER_PASS: formal map entry, process-local movement and exact-slot cold restoration.");
                 EditorApplication.Exit(0);
             }

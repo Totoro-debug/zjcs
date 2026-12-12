@@ -1,4 +1,5 @@
 """Overlay the current shared data on a committed, isolated formal map project."""
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -17,7 +18,7 @@ def prepare(work, workspace):
     source = workspace / 'source'
     plan_path = work / 'complete-shared-resource-plan.json'
     plan = json.loads(plan_path.read_bytes())
-    assert not plan['pending'] and plan['manifest'] == '911_156995'
+    assert not plan['pending'] and plan['manifest'] == current_version()
     assert not (workspace / 'shared-render-overlay.json').exists()
     for row in plan['outputs']:
         target = source / row['path']

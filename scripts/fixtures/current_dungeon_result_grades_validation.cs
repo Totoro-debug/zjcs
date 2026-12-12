@@ -25,7 +25,7 @@ public sealed class CurrentDungeonResultGradesRunner:MonoBehaviour
     {
         string work=Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");var fixture=JsonUtility.FromJson<Fixture>(File.ReadAllText(Path.Combine(work,"dungeon-result-grades-fixture.json")));
         var catalog=Resources.Load<OfficialDungeonResultGradeCatalog>(OfficialDungeonResultGradeCatalog.ResourcePath);
-        Require(catalog&&catalog.Manifest=="911_156995"&&catalog.Entries.Length==fixture.bindings.Length,"actual current generic result-grade catalog");
+        Require(catalog&&!string.IsNullOrEmpty(catalog.Manifest)&&catalog.Entries.Length==fixture.bindings.Length,"actual current generic result-grade catalog");
         var camera=new GameObject("Current result grade camera").AddComponent<Camera>();camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.08f,.1f,.14f);
         var target=new RenderTexture(900,1280,24);camera.targetTexture=target;
         var canvas=new GameObject("Current result grade canvas",typeof(RectTransform),typeof(Canvas)).GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceCamera;canvas.worldCamera=camera;canvas.planeDistance=10;

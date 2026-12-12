@@ -1,4 +1,5 @@
 """Verify original delegate model inputs and the explicit native player projection."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -10,7 +11,7 @@ RECEIPT = ROOT / 'assets/reference/home-delegate-task-player-source-manifest.jso
 
 def build():
     with Apk.current() as apk:
-        if apk.version != '911_156995':
+        if apk.version != current_version():
             raise ValueError('Review native task projections before changing the fixed source')
         code = apk.source.prepared_path / 'official-code'
         inputs = apk.source.verify_code_files([code / path for path in (

@@ -1,4 +1,5 @@
 """Stage existing Map11 placed monster and exploration meshes from the selected current native source."""
+from official_source import current_version
 import argparse
 from copy import deepcopy
 import json
@@ -39,7 +40,7 @@ def stage(work):
         inputs[path] = sha(raw)
         return raw
     source = OfficialSource()
-    assert source.version == '911_156995'
+    assert source.version == current_version()
     proof = json.loads(read(SOURCE))
     assert proof['manifest'] == source.version and proof['apk_sha256'] == source.apk_sha256
     pngs = []
@@ -116,7 +117,7 @@ def install(work):
     work = check_work(work)
     folder = work / 'map11-placed-monster-explore-geometry-stage'
     plan = json.loads((folder / 'plan.json').read_bytes())
-    assert plan['manifest'] == '911_156995' and not plan['format_changed'] and not (ROOT / RECEIPT).exists()
+    assert plan['manifest'] == current_version() and not plan['format_changed'] and not (ROOT / RECEIPT).exists()
     for path, expected in plan['inputs'].items():
         assert sha((ROOT / path).read_bytes()) == expected, ('Input changed', path)
     for row in plan['outputs'] + plan['consumers']:

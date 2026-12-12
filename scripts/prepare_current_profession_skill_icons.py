@@ -1,5 +1,6 @@
 """Stage current profession icons and their complete source configuration."""
 from __future__ import annotations
+from official_source import current_version
 
 import argparse
 import hashlib
@@ -81,7 +82,7 @@ def stage(work):
     previous_addresses = {row['original_asset']['address']: previous_sprites[row['sprite_identity']] for row in previous['bindings']}
     output = work / 'skill-icon-assets'
     with Apk.current() as apk:
-        if apk.version != '911_156995':
+        if apk.version != current_version():
             raise ValueError('Review the selected profession icon version')
         code = apk.source.prepared_path / 'official-code'
         code_receipt = code.parent / 'code-manifest.json'
@@ -172,7 +173,7 @@ def activate(work):
         raise ValueError('Validation workspace belongs to another repository')
     proof_path = work / 'current-profession-skill-icons-source-manifest.json'
     proof = json.loads(proof_path.read_bytes())
-    if proof['manifest'] != '911_156995' or identity(Path(__file__).resolve()) != proof['generator']:
+    if proof['manifest'] != current_version() or identity(Path(__file__).resolve()) != proof['generator']:
         raise ValueError('Restage profession icons with the current source and generator')
     if identity(RECEIPT) != proof['previous_receipt']:
         raise ValueError('The profession icon receipt changed after staging')

@@ -1,4 +1,5 @@
 """Overlay the selected current challenge data into a committed Unity snapshot."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -26,7 +27,7 @@ def stage(work):
     candidate = work / 'daily-challenge-data-stage'
     plan_path = candidate / 'plan.json'
     plan = json.loads(plan_path.read_bytes())
-    assert plan['manifest'] == '911_156995' and plan['format_changed'] and not plan['installed']
+    assert plan['manifest'] == current_version() and plan['format_changed'] and not plan['installed']
     for relative, expected in plan['inputs'].items():
         assert sha((ROOT / relative).read_bytes()) == expected, ('Changed candidate input', relative)
     receipt_path = work / 'daily-challenge-data-overlay.json'

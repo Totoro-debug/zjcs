@@ -1,4 +1,5 @@
 """Verify the selected original reward tables and record the local cycle adapter."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -16,7 +17,7 @@ def digest(path):
 
 def prepare(selection):
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Use the selected original reward source')
     current = ROOT / 'unity/Assets/Official/Home/home-rules-current.json'
     payload = ROOT / 'unity/Assets/StreamingAssets/Home/rewards.json'

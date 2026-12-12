@@ -1,4 +1,5 @@
 """Install the current hand-in UI only after its isolated Unity replays pass."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -24,7 +25,7 @@ def install(work, imported_result, replay_result):
             assert (replay_result / 'screens' / str(number) / (name + '.png')).is_file()
     folder = work / 'current-mainline-handin-ui-stage'
     plan = json.loads((folder / 'plan.json').read_bytes())
-    assert plan['manifest'] == '911_156995' and plan['format_changed'] and not (ROOT / RECEIPT).exists()
+    assert plan['manifest'] == current_version() and plan['format_changed'] and not (ROOT / RECEIPT).exists()
     for path, expected in plan['inputs'].items():
         assert sha((ROOT / path).read_bytes()) == expected, ('Input changed', path)
     for row in plan['outputs']:

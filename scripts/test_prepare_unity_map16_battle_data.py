@@ -1,5 +1,6 @@
 """Validate the pinned Map16 battle-source closure without loading Unity."""
 from __future__ import annotations
+from official_source import current_version
 
 import hashlib
 import json
@@ -25,7 +26,7 @@ class Map16BattleSourceTests(unittest.TestCase):
         cls.output = json.loads(cls.output_bytes)
 
     def test_receipts_pin_current_output_and_generator(self):
-        self.assertEqual("911_156995", self.receipt["manifest"])
+        self.assertEqual(current_version(), self.receipt["manifest"])
         self.assertEqual(16, self.receipt["mapClassId"])
         self.assertEqual(self.receipt["output"]["sha256"],
                          hashlib.sha256(self.output_bytes).hexdigest())

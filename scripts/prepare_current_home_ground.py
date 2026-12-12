@@ -1,4 +1,5 @@
 """Stage selectable original Home grounds with the actual shared runtime controllers."""
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -57,7 +58,7 @@ class GroundBinding(HouseOutsideBinding):
 
 def stage(work):
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Use the selected original ground source')
     catalog_path = ROOT / 'unity/Assets/Game/Resources/Home/EntityCreation/catalog.json'
     catalog = json.loads(catalog_path.read_bytes())

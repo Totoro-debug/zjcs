@@ -3,6 +3,7 @@
 Reads original application code and serialized configuration only, never SDK code.
 """
 from __future__ import annotations
+from official_source import current_version
 
 import hashlib
 import json
@@ -44,7 +45,7 @@ def character(source):
 
 def main():
     apk = Apk.current()
-    assert apk.version == "911_156995"
+    assert apk.version == current_version()
     code_receipt = apk.source.prepared_path / "code-manifest.json"
     code = json.loads(code_receipt.read_bytes())
     assembly = code_receipt.parent / "official-code/managed/decoded/Assembly-CSharp.dll"

@@ -1,4 +1,5 @@
 """Bind the installed shared partner Animator closure to current formal NPC assets."""
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -31,7 +32,7 @@ def bind(work):
         inputs[path] = sha(raw)
         return raw
 
-    assert json.loads(read('official-source.json'))['active'] == source.version == '911_156995'
+    assert json.loads(read('official-source.json'))['active'] == source.version == current_version()
     previous = json.loads(read(HISTORICAL))
     current = json.loads(read(CURRENT))
     assert current['manifest'] == source.version

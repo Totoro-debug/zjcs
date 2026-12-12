@@ -1,4 +1,5 @@
 """Recover current WorldCanvas image hit-testing and masking flags for legacy consumers."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -21,7 +22,7 @@ def encoded(value): return (json.dumps(value, ensure_ascii=False, indent=2) + '\
 
 def build():
     source = OfficialSource()
-    if source.version != '911_156995': raise ValueError('Pinned current source required')
+    if source.version != current_version(): raise ValueError('Pinned current source required')
     rows = read_asset_manifest(source.manifest_bytes('DefaultPackage'))
     selected, = [row for row in rows if row['path'].endswith('/WorldCanvas.prefab')]
     recovery = PartnerNativeRecovery(bundle=selected['bundle'])

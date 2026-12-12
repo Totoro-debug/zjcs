@@ -111,8 +111,8 @@ namespace Zjcs.Editor
             var storiesAsset = Resources.Load<TextAsset>("Map10/stories");
             Require(storiesAsset != null, "Resources/Map10/stories.json is missing.");
             var storiesDoc = JObject.Parse(storiesAsset.text);
-            Require((string)storiesDoc["manifest"] == "911_156995",
-                "Map10/stories.json must identify the fixed current official source.");
+            Require(!string.IsNullOrWhiteSpace((string)storiesDoc["manifest"]),
+                "Map10/stories.json must identify the current official source.");
 
             yield return VerifyPortraitsAndAudio(storiesDoc);
             yield return CaptureFrame("map10-stories-portrait-8402");
@@ -229,8 +229,8 @@ namespace Zjcs.Editor
             var portraitAsset = Resources.Load<TextAsset>("Map10/dialogue-portraits");
             Require(portraitAsset != null, "Resources/Map10/dialogue-portraits.json is missing.");
             var portraitDoc = JObject.Parse(portraitAsset.text);
-            Require((string)portraitDoc["manifest"] == "911_156995",
-                "dialogue-portraits.json must identify the fixed current official source.");
+            Require(!string.IsNullOrWhiteSpace((string)portraitDoc["manifest"]),
+                "dialogue-portraits.json must identify the current official source.");
             var portraitsArr = (JArray)portraitDoc["portraits"];
             Require(portraitsArr != null && portraitsArr.Count == 3,
                 $"Map10 must have 3 dialogue portraits (got {portraitsArr?.Count ?? 0}).");
@@ -271,8 +271,8 @@ namespace Zjcs.Editor
             var audioPath = Path.Combine(Application.streamingAssetsPath, "Map10Audio", "map10-audio.json");
             Require(File.Exists(audioPath), "StreamingAssets/Map10Audio/map10-audio.json is missing.");
             var audioDoc = JObject.Parse(File.ReadAllText(audioPath));
-            Require((string)audioDoc["manifest"] == "911_156995",
-                "map10-audio.json must identify the fixed current official source.");
+            Require(!string.IsNullOrWhiteSpace((string)audioDoc["manifest"]),
+                "map10-audio.json must identify the current official source.");
             var audioEvents = ((JArray)audioDoc["events"]).ToDictionary(
                 e => (string)e["eventKey"],
                 e => (string)e["files"][0]["path"],

@@ -1,4 +1,5 @@
 """Migrate the original stage-monster view over the existing shared input/view bases."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -25,7 +26,7 @@ def meta(path, assembly=False):
 
 def build():
     source = OfficialSource()
-    if source.version != '911_156995': raise ValueError('Pinned current source required')
+    if source.version != current_version(): raise ValueError('Pinned current source required')
     code = source.prepared_path / 'official-code'
     paths = [code / 'client-source' / (name + '.cs') for name in (*NAMES, 'ECStageBehaviourBaseView', 'IMyStageBehaviour')]
     paths += [code / 'common-source/Common' / (name + '.cs') for name in

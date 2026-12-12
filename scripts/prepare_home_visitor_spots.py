@@ -1,4 +1,5 @@
 """Port the fixed original visitor road and stand-point controls."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -18,7 +19,7 @@ def sha(raw):
 
 def prepare():
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Use the selected original visitor source')
     code = source.prepared_path / 'official-code'
     originals = [code / 'client-source' / (name + '.cs') for name in ('HomeVisitorSpotManager', 'HomeVisitorSpotData')]

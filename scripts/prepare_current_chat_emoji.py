@@ -1,4 +1,5 @@
 """Restore the full current chat emoji item and four original renderers."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -13,7 +14,7 @@ NAMES=('ChatEmojiUIBase','ChatEmojiItem','ChatEmojiUIStaticTMP','ChatEmojiUIStat
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code'
     originals=[code/'client-source'/(name+'.cs') for name in (*NAMES,'ChatOperUtils','UIUtils','CustomScaleByLanguageType')]
     originals.extend(code/'common-source/Common'/(name+'.cs') for name in ('ChatEmojiInfo','ChatEmojiPackageInfo','LanguageUtils','ChatEmojiInfoParser','ChatEmojiPackageInfoParser','TbChatEmojiInfo','TbChatEmojiPackageInfo'))

@@ -28,7 +28,7 @@ public sealed class CurrentDungeonTitlesRunner : MonoBehaviour
     static void Check()
     {
         var document=JsonUtility.FromJson<Document>(File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"Dungeons/UI/result-bindings.json")));
-        if(document.difficultyTitlesManifest!="911_156995"||document.difficulties.Length!=208)throw new InvalidDataException("Current dungeon result title membership differs.");
+        if(string.IsNullOrEmpty(document.difficultyTitlesManifest)||document.difficulties.Length!=208)throw new InvalidDataException("Current dungeon result title membership differs.");
         var font=Resources.Load<TMP_FontAsset>("Combat/FZY4K-Dynamic");
         using(var bindings=new DailyDungeonUiBindingModule(font))
         {

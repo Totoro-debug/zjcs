@@ -1,4 +1,5 @@
 """Compare island runtime graphs and dialogue with the independently recovered source."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -12,7 +13,7 @@ class Map10RuntimeSourceTests(unittest.TestCase):
     def setUpClass(cls):
         cls.source = json.loads((ROOT / 'unity/Assets/Official/World/Map/10/Source/island-stories.json').read_bytes())
         cls.runtime = json.loads((ROOT / 'unity/Assets/Official/World/Map/10/Resources/Map10/stories.json').read_bytes())
-        if cls.runtime['manifest'] != '911_156995':
+        if cls.runtime['manifest'] != current_version():
             raise unittest.SkipTest('Install the current island runtime projection before comparing it with current source.')
 
     def test_every_island_graph_retains_gameplay_fields_and_links(self):
@@ -57,7 +58,7 @@ class Map10RuntimeSourceTests(unittest.TestCase):
 
     def test_current_catalog_receipt(self):
         receipt = json.loads((ROOT / 'assets/reference/official-map/current-map10-story-catalog-source-manifest.json').read_bytes())
-        self.assertEqual(receipt['manifest'], '911_156995')
+        self.assertEqual(receipt['manifest'], current_version())
         for path, digest in {**receipt['inputs'], **receipt['outputs']}.items():
             with self.subTest(path=path):
                 self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)

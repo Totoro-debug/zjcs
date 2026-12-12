@@ -1,4 +1,5 @@
 """Stage selectable original house exteriors and their configured snow overrides."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -33,7 +34,7 @@ class HouseOutsideBinding(HouseBinding):
 
 def stage(work):
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Use the selected original house-exterior source')
     catalog_path = ROOT / 'unity/Assets/Game/Resources/Home/EntityCreation/catalog.json'
     catalog = json.loads(catalog_path.read_bytes())
@@ -72,7 +73,7 @@ def install(work):
         raise ValueError('Validation workspace belongs to another repository')
     staged = json.loads((work / 'current-house-outside-staged.json').read_bytes())
     source = OfficialSource()
-    if staged['manifest'] != source.version or source.version != '911_156995' or staged['apk_sha256'] != source.apk_sha256:
+    if staged['manifest'] != source.version or source.version != current_version() or staged['apk_sha256'] != source.apk_sha256:
         raise ValueError('Use the selected exterior source')
     for relative, expected in staged['inputs'].items():
         if sha((ROOT / relative).read_bytes()) != expected:

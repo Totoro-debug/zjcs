@@ -1,4 +1,5 @@
 """Bind existing battle PCM samples and event/media identities to current inputs."""
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -15,7 +16,7 @@ def bind(work):
     if not work.is_relative_to(ROOT / 'output/validation') or work == ROOT / 'output/validation':
         raise ValueError('Use an isolated validation directory')
     modules, outputs, pending, prior = [], {}, {}, {}
-    with AudioSource(expected_version='911_156995', work_directory=work) as source:
+    with AudioSource(expected_version=current_version(), work_directory=work) as source:
         for name, config_name in (('movement-sounds', 'Audio/movement'), ('cast-assets', 'cast-audio')):
             receipt = ROOT / f'assets/reference/battle-animation/{name}-source-manifest.json'
             raw = receipt.read_bytes()

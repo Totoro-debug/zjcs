@@ -1,4 +1,5 @@
 """Port the complete pinned character-action waiting-icon view."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -56,7 +57,7 @@ namespace Zjcs.Official.MapCharacterWaiting
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code'
     inputs=source.verify_code_files([code/'client-source'/(n+'.cs') for n in (*NAMES,'UIUtils','EUIInstantiateFlag','IMapCharacterActionGroupHandle','MapCharacterActionGroupHandle')]+[code/'common-source/Common'/(n+'.cs') for n in ('ChatActionInfoParser','ChatActionInfo','TbChatActionInfo')])
     inputs.update(source.verify_code_files([code/'framework-firstpass-source/ResourceLoaderExtensions.cs']))

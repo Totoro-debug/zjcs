@@ -1,11 +1,12 @@
 """Overlay current daily challenge result prefabs into an isolated committed Unity snapshot."""
+from official_source import current_version
 import argparse,hashlib,json
 from pathlib import Path
 from official_apk import ROOT
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def prepare(work, include_workspace_equipment_icon=False, include_pet_skill_override=False):
     work=work.resolve();assert work.parent==(ROOT/'output/validation').resolve();marker=json.loads((work/'.zjcs-validation.json').read_text(encoding='utf-8-sig'));assert marker['format']==1 and Path(marker['repository']).resolve()==ROOT
-    snapshot=json.loads((work/'committed-source-snapshot.json').read_text(encoding='utf8'));plan=json.loads((work/'daily-result-plan.json').read_text(encoding='utf8'));assert plan['manifest']=='911_156995' and plan['format_changed'] and not plan['installed']
+    snapshot=json.loads((work/'committed-source-snapshot.json').read_text(encoding='utf8'));plan=json.loads((work/'daily-result-plan.json').read_text(encoding='utf8'));assert plan['manifest']==current_version() and plan['format_changed'] and not plan['installed']
     project=work/'source/unity';assert not (project/'Temp/UnityLockfile').exists();changes={}
     for item in plan['items']:
         relative=Path(item['output']['path']).relative_to('unity');target=project/relative;before=target.read_bytes();candidate=(work/(item['name']+'-candidate.prefab')).read_bytes()

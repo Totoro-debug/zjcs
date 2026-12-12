@@ -1,4 +1,5 @@
 """Run the existing story branch and dialogue checks against the staged source."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -21,7 +22,7 @@ def test(work):
     assert marker['format'] == 1 and Path(marker['repository']).resolve() == ROOT
     proof_path, payload = work / 'furniture-unlock-stories-manifest.json', work / 'furniture-unlock-stories.json'
     proof = json.loads(proof_path.read_bytes())
-    assert proof['manifest'] == '911_156995' and sha(payload) == proof['output']['sha256']
+    assert proof['manifest'] == current_version() and sha(payload) == proof['output']['sha256']
     test_file = ROOT / 'scripts/test_current_home_furniture_stories.py'
     audio = ROOT / 'assets/reference/home-furniture-unlock-story-audio-source-manifest.json'
     environment = dict(os.environ, ZJCS_HOME_STORY_SOURCE=str(payload))

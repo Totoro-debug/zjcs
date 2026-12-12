@@ -1,4 +1,4 @@
-"""Recover 903_156948 Cart UI windows, AwardPanel, TipDot graph, audio, sprites, CartRule, and skin 4266 metadata."""
+"""Recover current-source Cart UI windows, AwardPanel, TipDot graph, audio, sprites, CartRule, and skin 4266 metadata."""
 import argparse
 import hashlib
 import json
@@ -489,7 +489,7 @@ class HomeCartWindowsBinding(PartnerCardBinding):
 
         self.queue.extend(prefabs)
 
-        # Luban tables & 903_156948 localization extraction
+        # Luban tables and current-source localization extraction
         code = ROOT / '.tools/source-packages/current' / recovery.apk.version / 'official-code'
         constructors = Constructors(code)
         mapping = {
@@ -527,7 +527,7 @@ class HomeCartWindowsBinding(PartnerCardBinding):
             TipKeys=[f'rule_tip_CartRule_{r["Order"]}' for r in cart_rule_rows if r['Order'] != 0],
         )
 
-        # Evaluate 903_156948 reward_rule 11100 preview table cleanly (all equip preview rows)
+        # Evaluate current-source reward_rule 11100 preview table cleanly (all equip preview rows)
         # Note: Equip probabilities depend only on Condition(SubRank, Level) and WeightList/CountList.
         # Compute deterministic (hangUpId, itemId, probability, amount) per row and store raw
         # 11100 entries OR resolve exact probabilities in runtime via OfficialHomeRules.
@@ -720,7 +720,7 @@ class HomeCartWindowsBinding(PartnerCardBinding):
             absent_text_keys=absent,
             tables=table_proofs,
             skin4266=skin4266_meta,
-            scope='Complete 903_156948 Cart UI windows, AwardPanel, HangUpItem TipDot graph, audio, sprites, CartRule, and skin 4266 metadata.',
+            scope='Complete current-source Cart UI windows, AwardPanel, HangUpItem TipDot graph, audio, sprites, CartRule, and skin 4266 metadata.',
         )
         reuse_staged_shared_textures(folder, receipt)
         # Also deduplicate immutable Texture2Ds whose payload+importer match a proved

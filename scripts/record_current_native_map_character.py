@@ -1,4 +1,5 @@
 """Record original world-character consumption and platform lifecycle bindings."""
+from official_source import current_version
 import json
 from pathlib import Path
 from native_spine_assets import sha
@@ -10,7 +11,7 @@ RECEIPT = ROOT / 'assets/reference/official-map/current-native-map-character-pre
 
 def record():
     source = OfficialSource()
-    if source.version != '911_156995': raise ValueError('Current original character source required')
+    if source.version != current_version(): raise ValueError('Current original character source required')
     common = source.prepared_path / 'official-code/common-source/Common'
     inputs = source.verify_code_files([common / (name + '.cs') for name in (
         'IMapCharacter', 'WorldMapCharacterComponent', 'WorldMapCharacterComponentInfo',

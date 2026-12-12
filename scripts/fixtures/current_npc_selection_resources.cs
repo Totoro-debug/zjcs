@@ -13,7 +13,7 @@ namespace Zjcs.Offline.NpcAdventureUI
         public int OutstandingOperations { get; private set; }
         public OfflineNpcSelectionResources(N.NpcSelectionAssets assets)
         {
-            if(!assets || assets.Manifest!="911_156995")throw new ArgumentException("Use current native NPC selection assets.",nameof(assets));
+            if(!assets || string.IsNullOrEmpty(assets.Manifest))throw new ArgumentException("Use current native NPC selection assets.",nameof(assets));
             foreach(var row in assets.Images)
             {
                 Add(paths,row.Path,row.Sprite);

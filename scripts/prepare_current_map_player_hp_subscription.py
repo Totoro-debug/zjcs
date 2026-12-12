@@ -1,4 +1,5 @@
 """Restore current self-icon HP subscription on the shared player UI lifecycle."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -12,7 +13,7 @@ RECEIPT=ROOT/'assets/reference/official-map/current-map-player-hp-subscription-s
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code/client-source'
     inputs=source.verify_code_files([code/(n+'.cs') for n in ('PlayerIconMeHpSliderEffect','PlayerIconMeHpSlider','PlayerUIBase')]+[code.parent/'framework-firstpass-source/UIBase.cs'])
     def normalized(text):return re.sub(r'\s+','',re.sub(r'//[^\n]*','',text))

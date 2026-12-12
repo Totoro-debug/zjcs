@@ -1,4 +1,5 @@
 """Recover a current MonsterInfo-selected original map model and appearance closure."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -34,7 +35,7 @@ def prepare(work, monster):
     work = workspace(work)
     apk = Apk.current()
     try:
-        if apk.version != '911_156995': raise ValueError('Pinned current source required')
+        if apk.version != current_version(): raise ValueError('Pinned current source required')
         decoder = Constructors(apk.source.prepared_path / 'official-code')
         mapping = {m[2]: m[1] for m in re.finditer(r'new (Tb\w+)\(loader\("([^"]+)"\)\)', decoder.source('Tables'))}
         table_name, = [name for name, kind in mapping.items() if kind == 'TbMonsterInfo']
@@ -70,7 +71,7 @@ def prepare(work, monster):
             m_Script=binding.scripts['Zjcs.Offline.NativeSpine.NativeSpinePrefabAssets'], Prefab=selected['pointer'], Appearance=catalog)
         resource = f'World/Monsters/{monster}'
         binding.queue.append((Path('Resources') / (resource + '.asset'), token, {11400000: dict(MonoBehaviour=fields)}))
-        remap = {token: hashlib.md5(f'zjcs:world-native-monster:911_156995:{monster}:{token}'.encode()).hexdigest()
+        remap = {token: hashlib.md5(f'zjcs:world-native-monster:{current_version()}:{monster}:{token}'.encode()).hexdigest()
             for _, token, _ in binding.queue}
         def rewrite(value):
             if isinstance(value, dict):

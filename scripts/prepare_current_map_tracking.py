@@ -1,4 +1,5 @@
 """Port the current direction display, target identity and native tracking UI."""
+from official_source import current_version
 import json
 import re
 from official_apk import ROOT
@@ -176,7 +177,7 @@ def convert(name, raw):
 
 def prepare():
     source = OfficialSource()
-    if source.version != '911_156995': raise ValueError('Pinned source required')
+    if source.version != current_version(): raise ValueError('Pinned source required')
     code = source.prepared_path / 'official-code/client-source'
     inputs = source.verify_code_files([code / (name + '.cs') for name in BASE + DATA + VIEWS + PANELS + PROVIDERS + ('DirectionGuiderUtils', 'UIUtils', 'MapEntityGuideHelper', 'DirectionGuiderDataManager', 'DirectionGuiderDataUpdateInfo')])
     DEST.mkdir(parents=True, exist_ok=True); meta(DEST)

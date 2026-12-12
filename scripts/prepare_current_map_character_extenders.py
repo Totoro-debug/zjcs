@@ -1,4 +1,5 @@
 """Port the complete current character extension view and sliding arrows."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -10,7 +11,7 @@ DEST=ROOT/'unity/Assets/Game/Runtime/Official/MapCharacterExtenders'
 RECEIPT=ROOT/'assets/reference/official-map/current-map-character-extenders-source-manifest.json'
 NAMESPACE='Zjcs.Official.MapCharacterExtenders'
 NAMES=('ECMapCharacterExtendSupporterView','MapCharacterExtendSupporterForSlideArrow','MapCharacterExtendSupporterType','IMapCharacterExtendSupporter')
-HEAD='''// Complete selected 911_156995 source with explicit existing-world boundaries.
+HEAD='''// Complete selected source with explicit existing-world boundaries.
 using Object = UnityEngine.Object;
 using Zjcs.Official.EntityViews;
 using Zjcs.Official.EntityTransformViews;
@@ -86,7 +87,7 @@ namespace Zjcs.Official.MapCharacterExtenders
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code/client-source'
     inputs=source.verify_code_files([code/(name+'.cs') for name in NAMES]+[code/'UIUtils.cs',code/'IMapMeCharacterMoveHandler.cs',code/'IMapMyCharacterManagerProxy.cs',code.parent/'common-source/Common/GridMoverComponent.cs'])
     DEST.mkdir(parents=True,exist_ok=True);meta(DEST)

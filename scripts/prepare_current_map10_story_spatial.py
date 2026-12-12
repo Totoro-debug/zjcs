@@ -1,4 +1,5 @@
 """Recover current island story tags, registrations and spatial settings from native inputs."""
+from official_source import current_version
 import json
 from pathlib import Path
 
@@ -9,7 +10,7 @@ from prepare_unity_map13_sources import encode, meta, sha, source_path, write
 
 def build():
     with Apk.current() as apk:
-        if apk.version != '911_156995':
+        if apk.version != current_version():
             raise ValueError('Island story spatial bindings require the selected source')
         rules_path = ROOT / 'unity/Assets/Official/World/Map/10/Source/entity-rules.json'
         rules_receipt = ROOT / 'assets/reference/official-map/current-map10-entity-rules-source-manifest.json'

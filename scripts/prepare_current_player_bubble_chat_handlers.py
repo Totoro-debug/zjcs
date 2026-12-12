@@ -1,4 +1,5 @@
 """Restore full current chat bubble handlers without online chat substitutes."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -12,7 +13,7 @@ RECEIPT=ROOT/'assets/reference/official-map/current-player-bubble-chat-handlers-
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code'
     names=('PlayerBubbleHandlerChat','PlayerBubbleHandlerChatMap')
     originals=[code/'client-source'/(n+'.cs') for n in (*names,'IMapMyCharacterManagerProxy','IMyMapController')]

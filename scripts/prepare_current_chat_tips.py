@@ -1,4 +1,5 @@
 """Restore current complete chat tip, message strategies and player chat bubble."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -38,7 +39,7 @@ using Zjcs.Official.WorldToUI;
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code'
     originals=[code/'client-source'/(n+'.cs') for n in (*NAMES,'PlayerBubbleChat','ChatOperUtils','AutoAlignForSingleMultiLineText','ChatHyperLinkClickHandlerFactory')]
     originals.extend(code/'common-source/Common'/(n+'.cs') for n in (*ENUMS,'ChatInfo','ChatContentData','ChatContentDataDialog','ChatContentDataEmoji','ChatContentDataSystem','ChatContentDataSendRedPacket','ChatSystemMsgDetailData','ChatHyperLinkData','ChatSystemMsgRuleInfo','ChatSystemMsgRuleInfoParser','TbChatSystemMsgRuleInfo','LanguageUtils'))

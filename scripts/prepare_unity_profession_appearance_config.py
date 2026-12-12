@@ -1,4 +1,5 @@
 """Restore the original APK appearance configuration and complete source types."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -31,7 +32,7 @@ def build(unity_project=None):
         from validation_workspace import require_temporary_unity_project
         require_temporary_unity_project(project)
     apk = Apk.current()
-    if apk.version != '911_156995':
+    if apk.version != current_version():
         raise ValueError('Unexpected original appearance configuration version')
     code_root = apk.source.prepared_path / 'official-code'
     code_manifest = code_root.parent / 'code-manifest.json'

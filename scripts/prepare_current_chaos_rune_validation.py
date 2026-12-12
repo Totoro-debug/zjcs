@@ -1,4 +1,5 @@
 """Exercise current Chaos Rune cast and all serialized damage-effect bindings."""
+from official_source import current_version
 import hashlib
 import json
 import os
@@ -14,7 +15,7 @@ def prepare_chaos(work):
     name = 'chaos-rune-current-skill-graphs'
     proof = json.loads((ROOT / 'assets/reference/battle-animation' / (name + '-source-manifest.json')).read_bytes())
     catalog = json.loads((ROOT / 'unity/Assets/Game/Resources/Combat' / (name + '.json')).read_bytes())
-    if proof['manifest'] != '911_156995' or catalog['manifest'] != proof['manifest']:
+    if proof['manifest'] != current_version() or catalog['manifest'] != proof['manifest']:
         raise ValueError('Chaos Rune must use the selected current source')
     payloads = list(proof['outputs'])
     for row in proof['external_assets']:

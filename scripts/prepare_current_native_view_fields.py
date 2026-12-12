@@ -1,4 +1,5 @@
 """Install the view switches recovered from the complete current native skill conversion."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -68,7 +69,7 @@ def current_role_filters():
 def build():
     receipt = ROOT / 'assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json'
     native = json.loads(receipt.read_bytes())
-    assert native['manifest'] == '911_156995'
+    assert native['manifest'] == current_version()
     fields = native['verified_reused_view_fields']
     skill_rows = [row for row in fields if 'skillEntityId' in row]
     damage_rows = [row for row in fields if 'damage_entity_id' in row]

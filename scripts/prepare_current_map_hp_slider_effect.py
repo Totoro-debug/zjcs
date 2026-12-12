@@ -1,4 +1,5 @@
 """Restore the full current map HP effect and verify its shared battle base."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -47,7 +48,7 @@ def verify_base(code):
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code/client-source'
     inputs=source.verify_code_files([code/'HpSliderEffect.cs',code/'HpSliderEffectMap.cs'])
     base=verify_base(code)

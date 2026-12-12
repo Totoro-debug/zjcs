@@ -1,4 +1,5 @@
 """Recover current native tracking assets and their original component bindings."""
+from official_source import current_version
 import argparse
 import json
 import hashlib
@@ -126,7 +127,7 @@ def prepare(work):
     binding = TrackingBinding(work, recovery=recovery, allow_checkpoint=True)
     apk = recovery.apk
     try:
-        if apk.version != '911_156995': raise ValueError('Pinned current source required')
+        if apk.version != current_version(): raise ValueError('Pinned current source required')
         rows = read_asset_manifest(apk.source.manifest_bytes('DefaultPackage', apk.archive))
         binding.manifest_rows = rows
         from prepare_current_island_npc_playables import verify_shared_bodies
@@ -366,7 +367,7 @@ def inspect(work):
     recovery = IslandNpcRecovery(bundle='defaultpackage_assets_prefabs_ui_map_world.bundle')
     try:
         apk = recovery.apk
-        if apk.version != '911_156995': raise ValueError('Pinned current source required')
+        if apk.version != current_version(): raise ValueError('Pinned current source required')
         rows = read_asset_manifest(apk.source.manifest_bytes('DefaultPackage', apk.archive))
         chosen = [r for r in rows if r['path'].endswith('/WorldCanvas.prefab')
             or r['path'].startswith('Assets/Prefabs/UI/DirectionGuider/New/')

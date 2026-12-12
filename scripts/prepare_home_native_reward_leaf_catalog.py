@@ -1,4 +1,5 @@
 """Bind the verified native leaf prefabs to their original GUIDs."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -20,7 +21,7 @@ def sha(raw):
 def prepare():
     source = OfficialSource()
     proof = json.loads(SOURCE.read_bytes())
-    if source.version != '911_156995' or proof['manifest'] != source.version or proof['apk_sha256'] != source.apk_sha256:
+    if source.version != current_version() or proof['manifest'] != source.version or proof['apk_sha256'] != source.apk_sha256:
         raise ValueError('Use the verified selected native leaf closure')
     inputs = {SOURCE.relative_to(ROOT).as_posix(): sha(SOURCE.read_bytes())}
     routes = {row['location']: row for row in proof['routes']}

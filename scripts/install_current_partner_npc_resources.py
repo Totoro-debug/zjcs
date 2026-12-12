@@ -1,4 +1,5 @@
 """Install the current original NPC inputs after the coupled shared map migration."""
+from official_source import current_version
 import argparse
 from collections import Counter
 import json
@@ -17,10 +18,10 @@ def install(work, shared_work):
     assert work.resolve().is_relative_to((ROOT / 'output/validation').resolve())
     assert not (ROOT / RECEIPT).exists()
     shared = json.loads((ROOT / SHARED).read_bytes())
-    assert shared['manifest'] == '911_156995' and shared['validation']['completed']
+    assert shared['manifest'] == current_version() and shared['validation']['completed']
     plan_path = work / 'current-npc-resource-plan.json'
     plan = json.loads(plan_path.read_bytes())
-    assert plan['manifest'] == '911_156995'
+    assert plan['manifest'] == current_version()
     assert sha((shared_work / 'complete-shared-resource-plan.json').read_bytes()) == plan['shared_resource_plan_sha256']
     runtime = Path((work / 'runtime-workspace.txt').read_text('utf-8-sig').strip())
     terminal_path = runtime / 'npc-exit.json'

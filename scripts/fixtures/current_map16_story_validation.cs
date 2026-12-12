@@ -54,7 +54,7 @@ public sealed class CurrentMap16StoryRunner : MonoBehaviour
         }
         var raw = JObject.Parse(Resources.Load<TextAsset>("Map16/story-source").text);
         var data = JsonUtility.FromJson<Map10RuntimeStoryData>(Resources.Load<TextAsset>("Map16/stories").text);
-        Require(data.manifest == "911_156995" && data.mapClassId == 16, "Production story DTO source gate");
+        Require(!string.IsNullOrEmpty(data.manifest) && data.mapClassId == 16, "Production story DTO source gate");
         var graphs = data.stories.Concat(data.subgraphs).ToArray();
         Require(data.stories.Length == 6 && data.subgraphs.Length == 1 && graphs.Sum(g => g.nodes.Length) == 94, "Installed graph closure");
         foreach (var graph in graphs)

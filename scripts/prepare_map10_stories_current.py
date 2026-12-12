@@ -1,5 +1,6 @@
 """Stage current island graphs and portrait assets with independently verified source evidence."""
 from __future__ import annotations
+from official_source import current_version
 
 from io import BytesIO
 import argparse
@@ -24,7 +25,7 @@ import official_apk
 import official_unity_schema
 from official_manifest import read_asset_manifest
 from official_tables import Constructors
-from prepare_map11_stories_911 import (
+from prepare_map11_stories_current import (
     DIALOG_TYPE_NAMES,
     normalize_graph_to_legacy_dict,
     read_luban_tables,
@@ -35,7 +36,7 @@ from prepare_unity_map10_dialog_assets import extract_portrait
 from prepare_unity_map11_runtime_data import build_story_node
 
 
-MANIFEST_VERSION = "911_156995"
+MANIFEST_VERSION = current_version()
 CODE_ROOT = ROOT / ".tools/source-packages/current/official-code"
 STORIES_JSON = ROOT / "unity/Assets/Official/World/Map/10/Resources/Map10/stories.json"
 DIALOGUE_DIR = ROOT / "unity/Assets/Official/World/Map/10/Resources/Map10/Dialogue"
@@ -485,7 +486,7 @@ def main(work: Path) -> None:
                 raise ValueError('Current runtime graph differs from independently recovered source: ' + story['key'])
         digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
         inputs = [source, source_proof, native_sound, Path(__file__),
-            ROOT / 'scripts/prepare_unity_map10_dialog_assets.py', ROOT / 'scripts/prepare_map11_stories_911.py',
+            ROOT / 'scripts/prepare_unity_map10_dialog_assets.py', ROOT / 'scripts/prepare_map11_stories_current.py',
             ROOT / 'scripts/prepare_unity_map11_runtime_data.py']
         outputs = {base.relative_to(ROOT).joinpath(p.relative_to(stage)).as_posix(): digest(p)
             for p in stage.rglob('*') if p.is_file() and p.name != 'source-manifest.json'}

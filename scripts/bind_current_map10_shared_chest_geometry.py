@@ -1,4 +1,5 @@
 """Reuse already installed current shared chest meshes for existing Map10 placements."""
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -35,7 +36,7 @@ def stage(work):
         inputs[path] = sha(raw)
         return raw
     source = OfficialSource()
-    assert source.version == '911_156995'
+    assert source.version == current_version()
     proofs = [json.loads(read(p)) for p in SOURCES]
     assert all(p['manifest'] == source.version and p['apk_sha256'] == source.apk_sha256 for p in proofs)
     catalog = json.loads(read(CATALOGS[0]))
@@ -104,7 +105,7 @@ def install(work):
     work = checked_work(work)
     folder = work / 'map10-shared-chests-stage'
     plan = json.loads((folder / 'plan.json').read_bytes())
-    assert plan['manifest'] == '911_156995' and not plan['format_changed'] and not (ROOT / RECEIPT).exists()
+    assert plan['manifest'] == current_version() and not plan['format_changed'] and not (ROOT / RECEIPT).exists()
     for path, expected in plan['inputs'].items():
         assert sha((ROOT / path).read_bytes()) == expected, ('Input changed', path)
     for row in plan['outputs'] + plan['consumers']:

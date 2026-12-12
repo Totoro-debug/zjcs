@@ -1,4 +1,5 @@
 """Bind the current embedded chick display model to both island consumers."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -32,7 +33,7 @@ def prepare(write=False):
 
     source_receipt = 'assets/reference/official-map/current-island-chick-views-source-manifest.json'
     proof = json.loads(read(source_receipt))
-    if proof['manifest'] != '911_156995':
+    if proof['manifest'] != current_version():
         raise ValueError('Use the selected current chick root')
     prefab = NATIVE + 'Resources/Map10/Native/Chick/8417-root.prefab'
     appearance = NATIVE + 'ChickAppearanceCatalog.asset'
@@ -71,7 +72,7 @@ def prepare(write=False):
     read('scripts/prepare_current_island_chick_model.py')
     read('unity/Assets/Game/Runtime/Presentation/World/OfficialNativeMapNpcModel.cs')
     read('unity/Assets/Game/Runtime/Presentation/World/NativeMapModelLease.cs')
-    plan = dict(manifest='911_156995', inputs=inputs, outputs={path: sha(raw) for path, raw in generated.items() if path not in original},
+    plan = dict(manifest=current_version(), inputs=inputs, outputs={path: sha(raw) for path, raw in generated.items() if path not in original},
         partial_consumers=consumers,
         scope='Mount the current root-owned authored Model subtree with shared native Spine/appearance controllers. '
         'Full root/service lifecycle, movement node and rescue graph completion remain separate integration.')

@@ -1,4 +1,5 @@
 """Project current gathering stages, rewards and weighted refresh groups."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -21,7 +22,7 @@ def digest(raw):
 
 def build(write=False):
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Gathering requires the selected official source')
     code = source.prepared_path / 'official-code'
     constructors, formats = Constructors(code), Formats(code)

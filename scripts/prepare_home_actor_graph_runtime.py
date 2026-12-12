@@ -1,4 +1,5 @@
 """Port the current official Home graph nodes, runners and shared xNode runtime."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -68,7 +69,7 @@ def strip_trace(text):
 
 def prepare(registration_only=False):
     source=OfficialSource()
-    if source.version!='911_156995': raise ValueError('Use selected current graph runtime source')
+    if source.version!=current_version(): raise ValueError('Use selected current graph runtime source')
     code=source.prepared_path/'official-code/client-source'
     catalog=json.loads((ROOT/'unity/Assets/Game/Resources/Home/ActorGraphs/catalog.json').read_bytes())
     names=set(CORE)|set(REGISTRY_NODES)|{node['node_type'] for graph in catalog['graphs'].values() for node in graph['nodes']}

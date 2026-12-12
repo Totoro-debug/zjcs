@@ -1,4 +1,5 @@
 """Restore complete current source-agent rows for cooking, formulas and materials."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -104,7 +105,7 @@ def build(reference_work=None):
     outputs = proof['outputs']
     if isinstance(outputs, list):
         outputs = {row['path']: row['sha256'] for row in outputs}
-    if cooking['manifest'] != '911_156995' or outputs[cooking_path.relative_to(ROOT).as_posix()] != sha(cooking_path.read_bytes()):
+    if cooking['manifest'] != current_version() or outputs[cooking_path.relative_to(ROOT).as_posix()] != sha(cooking_path.read_bytes()):
         raise ValueError('Use the verified complete current cooking input')
     ids = {row['id'] for row in cooking['items']}
     with Apk.current() as apk:

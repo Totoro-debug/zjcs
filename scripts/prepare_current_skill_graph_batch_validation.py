@@ -1,4 +1,5 @@
 """Stage selected current skill families and verify their restored EC views and casts."""
+from official_source import current_version
 import hashlib
 import json
 import os
@@ -27,7 +28,7 @@ def prepare_skills(work, catalogs=None, skill_entities=None, casts_only=False, o
     for name in catalogs:
         proof_name = 'skill-native-graph-assets' if name == 'skill-native-graphs' else name
         proof = json.loads((ROOT / 'assets/reference/battle-animation' / (proof_name + '-source-manifest.json')).read_bytes())
-        if proof['manifest'] != '911_156995':
+        if proof['manifest'] != current_version():
             raise ValueError('Select the fixed current source')
         payloads = list(proof['outputs'])
         for external in proof['external_assets']:

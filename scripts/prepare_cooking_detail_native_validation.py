@@ -1,4 +1,5 @@
 """Stage the original cooking detail window into an owned validation project."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -61,7 +62,7 @@ def prepare(project, output, asset_head='HEAD', formula=False):
     (folder / 'cooking-audio.json').write_text(json.dumps(audio, ensure_ascii=False, indent=2) + '\n', 'utf8')
     palette_path = ROOT / 'assets/reference/pet-item-detail-native-source-manifest.json'
     palette = json.loads(palette_path.read_bytes())
-    if palette['manifest'] != '911_156995':
+    if palette['manifest'] != current_version():
         raise ValueError('Reuse the current original common detail palette')
     (folder / 'cooking-palette.json').write_text(json.dumps(dict(
         Red=palette['dynamic_sources']['GlobalColors']['fields']['Red'])) + '\n', 'utf8')

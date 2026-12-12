@@ -1,4 +1,5 @@
 """Decode the selected official appearance tables without running client code."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -14,8 +15,8 @@ TABLES = ("profession_base", "spine_skin", "character_skin", "character_skin_id_
 
 def build():
     apk = Apk.current()
-    if apk.version != "911_156995":
-        raise ValueError("Appearance tables require the selected 911_156995 source")
+    if apk.version != current_version():
+        raise ValueError("Appearance tables require the selected current source")
     code = apk.source.prepared_path / "official-code"
     from prepare_battle_scene_player_appearance import CurrentConstructors
     constructors = CurrentConstructors(code)

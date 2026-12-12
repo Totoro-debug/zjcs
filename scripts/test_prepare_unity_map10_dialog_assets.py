@@ -1,3 +1,4 @@
+from official_source import current_version
 import hashlib
 import json
 import struct
@@ -12,7 +13,7 @@ MANIFEST_PATH = ROOT / "assets/reference/official-map/current-map10-story-catalo
 class Map10DialogueAssetTests(unittest.TestCase):
     def test_generated_dialogue_assets_match_the_pinned_source_manifest(self):
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(manifest["manifest"], "911_156995")
+        self.assertEqual(manifest["manifest"], current_version())
         for path, digest in manifest["inputs"].items():
             self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest, path)
         for source in manifest["portrait_sources"]["portraits"].values():
@@ -34,7 +35,7 @@ class Map10DialogueAssetTests(unittest.TestCase):
         data_path = ROOT / next(path for path in manifest["outputs"]
                                 if path.endswith("dialogue-portraits.json"))
         data = json.loads(data_path.read_text(encoding="utf-8"))
-        self.assertEqual(data["manifest"], "911_156995")
+        self.assertEqual(data["manifest"], current_version())
         portraits = {row["portraitPath"]: row for row in data["portraits"]}
         self.assertEqual(set(portraits), {
             "UI/Portrait/Npc_Portrait_8402", "UI/Portrait/Npc_Portrait_8404",

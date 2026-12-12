@@ -1,4 +1,5 @@
 """Stage native actor material binding checks in an owned Unity fixture project."""
+from official_source import current_version
 import hashlib
 import json
 import os
@@ -28,7 +29,7 @@ def prepare_materials(work):
     for name in ('sage-rock-summon', 'sage-voodoo-doll'):
         proof = json.loads((ROOT / 'assets/reference/battle-animation' /
                             (name + '-current-role-views-source-manifest.json')).read_bytes())
-        if proof['manifest'] != '911_156995':
+        if proof['manifest'] != current_version():
             raise ValueError('Use current actor payloads')
         payloads = list(proof['outputs'])
         for row in proof['external_assets']:

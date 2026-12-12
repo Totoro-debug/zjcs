@@ -1,4 +1,5 @@
 """Probe current ward cast and hit graphs with explicit actor and hit boundaries."""
+from official_source import current_version
 import hashlib
 import json
 import os
@@ -12,7 +13,7 @@ def prepare_ward(work):
     project = prepare_healing(work)
     receipt = json.loads((ROOT / 'assets/reference/battle-animation/'
                          'sage-psychic-ward-current-skill-graphs-source-manifest.json').read_bytes())
-    if receipt['manifest'] != '911_156995':
+    if receipt['manifest'] != current_version():
         raise ValueError('Ward graph must use the selected current source')
     payloads = list(receipt['outputs'])
     for row in receipt['external_assets']:

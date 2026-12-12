@@ -1,4 +1,5 @@
 """Migrate the complete selected actor/player input flow and handler managers."""
+from official_source import current_version
 import json
 import re
 from pathlib import Path
@@ -82,7 +83,7 @@ ASYNC='''
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code/client-source'
     names=('WorldActorInputBase','WorldPlayerInput','IWorldPlayerClickHandlerManager',
         'WorldPlayerClickHandlerManager','IWorldActorInputBlockManager','WorldActorInputBlockManager')

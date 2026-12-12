@@ -3,6 +3,7 @@
 This preparation never installs a partly migrated shared parser. Format changes
 and the selected reader adapter are recorded before any runtime resource write.
 """
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -71,7 +72,7 @@ def prepare(work):
         outputs.append(row)
         return row
 
-    assert json.loads(read('official-source.json'))['active'] == source.version == '911_156995'
+    assert json.loads(read('official-source.json'))['active'] == source.version == current_version()
     for path in RECEIPTS:
         record = json.loads(read(path))
         known.update({r['path']: r['sha256'] for r in record['outputs']})
@@ -206,7 +207,7 @@ def prepare(work):
                     source=apk.provenance(obj), object_sha256=sha(obj.get_raw_data()),
                     required_template_ids=sorted(matched), format='Current EC dependency required by the already installed table PostParse'))
                 meta_path = local + '.meta'
-                guid = sha(('911-shared-map-dependency:' + local).encode())[:32]
+                guid = sha(('current-shared-map-dependency:' + current_version() + ':' + local).encode())[:32]
                 meta = ('fileFormatVersion: 2\nguid: ' + guid + '\nTextScriptImporter:\n  externalObjects: {}\n  userData:\n  assetBundleName:\n  assetBundleVariant:\n').encode()
                 files[meta_path] = meta
                 outputs.append(dict(path=meta_path, previous_sha256=None, sha256=sha(meta), format='New required dependency TextScriptImporter metadata'))

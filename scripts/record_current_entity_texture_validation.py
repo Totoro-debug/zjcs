@@ -1,4 +1,5 @@
 """Finalize current texture provenance and the changed-mip Unity validation result."""
+from official_source import current_version
 import argparse
 import collections
 import hashlib
@@ -24,7 +25,7 @@ def record(work):
     source = OfficialSource()
     bank_path = source.prepared_path / 'native-conversion/all-assets/windows-textures/source-manifest.json'
     cache = json.loads(bank_path.read_bytes())
-    assert cache['manifest'] == source.version == '911_156995' and cache['completed']
+    assert cache['manifest'] == source.version == current_version() and cache['completed']
     bank = {entry['source']['cab'].lower() + ':' + entry['source']['path_id']: entry for entry in cache['textures']}
     tools = [ROOT / 'scripts' / name for name in ('extract_current_entity_materials.py',
         'match_current_entity_textures.py', 'prepare_current_entity_textures.py', 'install_current_entity_textures.py',

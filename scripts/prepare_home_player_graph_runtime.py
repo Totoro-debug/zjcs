@@ -1,4 +1,5 @@
 """Recover selected player host configuration and original ground binding data."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -19,7 +20,7 @@ def sha(path):
 
 def prepare():
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Use the selected official player host source')
     code = source.prepared_path / 'official-code/client-source'
     consumed = [code / name for name in ('Home/HomePlayerBehaviour.cs', 'HomeEnvironmentManage.cs', 'BaseTimeDriver.cs',

@@ -1,4 +1,5 @@
 """Compile current official auto-interaction supporters against the unchanged shared assembly."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -135,7 +136,7 @@ def prepare(work):
     work = work.resolve()
     if work.parent != ROOT / 'output/validation' or not (work / '.zjcs-validation.json').is_file(): raise ValueError('Owned workspace required')
     source = OfficialSource()
-    if source.version != '911_156995': raise ValueError('Pinned current source required')
+    if source.version != current_version(): raise ValueError('Pinned current source required')
     folder = work / 'native-auto-rules'; folder.mkdir(exist_ok=True)
     code = source.prepared_path / 'official-code/client-source'
     inputs = source.verify_code_files([code / (n + '.cs') for n in NAMES + ('MapAutoInteractionHandler',)]

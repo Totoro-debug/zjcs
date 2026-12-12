@@ -1,4 +1,5 @@
 """Stage the complete current player prefab and its actual script dependency graph."""
+from official_source import current_version
 import argparse,json,re,shutil
 from pathlib import Path
 from official_apk import ROOT
@@ -9,7 +10,7 @@ def prepare(work):
     work=work.resolve()
     if work.parent!=ROOT/'output/validation' or not (work/'.zjcs-validation.json').is_file():raise ValueError('Owned validation workspace required')
     proof=json.loads((work/'current-island-player-prefab-source-manifest.json').read_bytes());source=work/'island-player-assets';project=work/'world-unity'
-    if proof['manifest']!='911_156995':raise ValueError('Pinned current source required')
+    if proof['manifest']!=current_version():raise ValueError('Pinned current source required')
     for p,h in proof['inputs'].items():
         if sha((ROOT/p).read_bytes())!=h:raise ValueError('Changed player prefab source '+p)
     raw=b'\n'.join((source/p).read_bytes() for p in proof['staged_outputs'] if not p.endswith('.meta'))

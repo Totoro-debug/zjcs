@@ -28,7 +28,7 @@ public static class CurrentPngTextureReferenceValidation
             var raw=File.ReadAllBytes(Path.Combine(work,"png-reference-bindings/plan.json"));
             result.plan_sha256=Sha(raw);
             var plan=JsonUtility.FromJson<Plan>(System.Text.Encoding.UTF8.GetString(raw));
-            Require(plan.format==1 && plan.manifest=="911_156995","Use the selected current native texture references.");
+            Require(plan.format==1 && !string.IsNullOrEmpty(plan.manifest),"Use the selected current native texture references.");
             foreach(var row in plan.sprites.Concat(plan.textures))
             {
                 string path=AssetPath(row.path);

@@ -1,4 +1,5 @@
 """Recover the exact current status-bubble hierarchy, state art and follower prefab."""
+from official_source import current_version
 import argparse,hashlib,json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -154,7 +155,7 @@ def install(work):
     work=work.resolve()
     if work.parent!=ROOT/'output/validation' or not (work/'.zjcs-validation.json').is_file():raise ValueError('Owned validation workspace required')
     proof=json.loads((work/RECEIPT.name).read_text('utf8'))
-    if proof['manifest']!='911_156995':raise ValueError('Pinned current status-bubble assets required')
+    if proof['manifest']!=current_version():raise ValueError('Pinned current status-bubble assets required')
     for relative,digest in proof['inputs'].items():
         if sha((ROOT/relative).read_bytes())!=digest:raise ValueError('Changed current status-bubble input '+relative)
     for value in proof['native_scripts'].values():

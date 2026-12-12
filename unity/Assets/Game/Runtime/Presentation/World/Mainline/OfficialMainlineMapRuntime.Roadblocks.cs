@@ -95,7 +95,7 @@ namespace Zjcs.Presentation.World
                     OfficialMap11GateCatalog.GateRule catalogRule = gateCatalog.FindRule(rule.PlacementId);
                     if (catalogRule == null || catalogRule.entityClassId != entity.EntityClassId
                         || catalogRule.region != entity.Region || catalogRule.gridX != entity.Grid.X || catalogRule.gridY != entity.Grid.Y)
-                        throw new InvalidDataException("Selected 911 Map11 placement differs from roadblock " + rule.PlacementId + ".");
+                        throw new InvalidDataException("Selected current Map11 placement differs from roadblock " + rule.PlacementId + ".");
                 }
                 return;
             }

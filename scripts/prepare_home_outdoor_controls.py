@@ -1,4 +1,5 @@
 """Migrate the selected optional outdoor light override without changing its lifecycle."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -33,8 +34,8 @@ def strip_original_info(text):
 
 def prepare():
     source = OfficialSource()
-    if source.version != '911_156995':
-        raise ValueError('Outdoor controls require the selected 911_156995 source')
+    if source.version != current_version():
+        raise ValueError('Outdoor controls require the selected current source')
     original = source.prepared_path / 'official-code/client-source/LightSettingOverride.cs'
     inputs = source.verify_code_files([original])
     text = original.read_text('utf-8-sig')

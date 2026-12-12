@@ -1,4 +1,5 @@
 """Rebind retained dungeon YAML to verified current sprites using native sprite identities."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -48,7 +49,7 @@ def stage(work):
     effective=work/'current-dungeon-entry-images/effective-catalog.json'
     catalog_path=effective if effective.is_file() else SOURCE
     proof = json.loads(catalog_path.read_bytes())
-    if proof['manifest'] != '911_156995' or not proof['validation']['passed']:
+    if proof['manifest'] != current_version() or not proof['validation']['passed']:
         raise ValueError('Use the validated current native sprite catalog')
     current = {}
     for row in proof['sprites']:

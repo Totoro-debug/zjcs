@@ -1,4 +1,5 @@
 """Install verified current entity texture bytes and update both source catalogs."""
+from official_source import current_version
 import argparse
 import copy
 import hashlib
@@ -20,7 +21,7 @@ def install(work):
     assert marker['format'] == 1 and Path(marker['repository']).resolve() == ROOT
     plan_path = work / 'current-entity-textures-staged.json'
     plan = json.loads(plan_path.read_bytes())
-    assert plan['manifest'] == '911_156995'
+    assert plan['manifest'] == current_version()
     folder = ROOT / plan['staged_folder']
     assert folder.is_relative_to(work)
     for relative, digest in plan['inputs'].items():

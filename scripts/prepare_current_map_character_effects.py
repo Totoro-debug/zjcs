@@ -1,4 +1,5 @@
 """Port full current world-character movement, terrain and shallow effects."""
+from official_source import current_version
 import json
 import re
 from pathlib import Path
@@ -56,7 +57,7 @@ using IMyEntityRemovePreEventReceiver = Zjcs.Official.EntityLifecycle.IMyEntityR
 
 def prepare():
     source = OfficialSource()
-    if source.version != '911_156995': raise ValueError('Review changed original character effects')
+    if source.version != current_version(): raise ValueError('Review changed original character effects')
     code = source.prepared_path / 'official-code/client-source'
     inputs = source.verify_code_files([code / (name + '.cs') for name in NAMES])
     DEST.mkdir(exist_ok=True); meta(DEST)

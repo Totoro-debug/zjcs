@@ -1,4 +1,5 @@
 """Verify recovered island monster state operations against current source evidence."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -13,7 +14,7 @@ DATA = json.loads(DATA_PATH.read_bytes())
 
 class MonsterStoryInteractionTests(unittest.TestCase):
     def test_current_source_identity_and_output(self):
-        self.assertEqual(RECEIPT['manifest'], '911_156995')
+        self.assertEqual(RECEIPT['manifest'], current_version())
         self.assertEqual(DATA['manifest'], RECEIPT['manifest'])
         self.assertEqual(hashlib.sha256(DATA_PATH.read_bytes()).hexdigest(), RECEIPT['output']['sha256'])
         self.assertEqual({row['modelPath'] for row in DATA['entries']}, {

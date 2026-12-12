@@ -1,4 +1,5 @@
 """Migrate the complete original character float target view and support."""
+from official_source import current_version
 import json
 import re
 from pathlib import Path
@@ -48,7 +49,7 @@ public sealed class UniformFloatPetReference : IUniformFloatPet
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code/client-source'
     names=('MapCharacterUniformFloatMovementTargetSupport','ECCharacterUniformFloatMovementTargetView',
         'IEntityUniformFloatMovementTarget','IMapPetManager','MapPetManagerPetUpdateInfo')

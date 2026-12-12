@@ -1,5 +1,6 @@
 """Package the current original scene hierarchy and lossless character inputs."""
 from __future__ import annotations
+from official_source import current_version
 
 import hashlib
 import json
@@ -50,7 +51,7 @@ def decoded_input(sex, workspace):
 def main():
     global apk
     apk = Apk.current()
-    if apk.version != "911_156995":
+    if apk.version != current_version():
         raise ValueError("Review the scene character source version before reproduction")
     code_base = ROOT / ".tools/source-packages/current" / apk.version
     code_receipt = code_base / "code-manifest.json"

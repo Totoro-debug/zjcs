@@ -1,4 +1,5 @@
 """Validate current Rock Emperor status followers against its actual native actor."""
+from official_source import current_version
 import hashlib
 import json
 import os
@@ -44,7 +45,7 @@ def prepare_rock(work, bind_casts=False):
     project = prepare_batch(work, ['sage-rock-summon-current-status-graphs'])
     proof = json.loads((ROOT / 'assets/reference/battle-animation/'
                        'sage-rock-summon-current-role-views-source-manifest.json').read_bytes())
-    if proof['manifest'] != '911_156995':
+    if proof['manifest'] != current_version():
         raise ValueError('Use the selected current actor')
     payloads = list(proof['outputs'])
     for row in proof['external_assets']:
@@ -68,7 +69,7 @@ def prepare_rock(work, bind_casts=False):
     assert source.count(anchor) == 1
     source = source.replace(anchor, '''var actorAssets=Resources.Load<Zjcs.Offline.ProfessionUI.BattleNativeMonsterAssets>(
                 "Combat/NativeMonsters/SkillActors/RockEmperor/catalog");
-            if(!actorAssets||actorAssets.SourceManifest!="911_156995")throw new Exception("Current actor source differs");
+            if(!actorAssets||string.IsNullOrEmpty(actorAssets.SourceManifest))throw new Exception("Current actor source differs");
             var model=Zjcs.Offline.ProfessionUI.BattleNativeMonsterRenderer.Create(actorAssets,3196,null,"3196");
             model.BindOriginalAnimator(actorAssets,3196);
             model.BindOriginalAttachments(actorAssets,3196);

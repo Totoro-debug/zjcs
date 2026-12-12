@@ -1,4 +1,5 @@
 """Record selected player physics inputs and independent implementation hashes."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -40,7 +41,7 @@ def main():
         'scripts/fixtures/partner_player_physics_asset_reference.cs',
         'scripts/fixtures/partner_player_physics_validation.cs',
         'scripts/fixtures/partner_player_physics_reference.txt')]
-    result = dict(manifest='911_156995',
+    result = dict(manifest=current_version(),
         original_player_data=identity(ROOT / 'assets/reference/battle-animation/scene-core-source-manifest.json'),
         reference_binary=identity(binary),
         recorded_observations=dict(cases=observed['cases'], frames=observed['frames'], fixture=identity(fixture),

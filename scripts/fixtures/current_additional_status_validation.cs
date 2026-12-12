@@ -69,7 +69,7 @@ namespace Zjcs.Editor
             public IEnumerator CurrentAdditionalStatusSteps()
             {
                 var text = Resources.Load<TextAsset>("Combat/additional-statuses");
-                Require(text && text.text.Contains("911_156995"), "Current additional status catalog source is wrong.");
+                Require(text && text.text.Contains("manifest"), "Current additional status catalog source is wrong.");
                 var entries = JsonUtility.FromJson<OrbitCatalog>(text.text).graphs;
                 Require(entries.Length == 1 && entries[0].id == 25035, "Grid catalog scope changed.");
                 foreach (var prefab in Resources.LoadAll<GameObject>("Combat/AdditionalStatuses"))

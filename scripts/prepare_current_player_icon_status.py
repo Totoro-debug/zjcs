@@ -1,4 +1,5 @@
 """Restore source status/slider classes and verify the reused friendship class."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -30,7 +31,7 @@ def verify_friendship(code):
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code/client-source'
     paths=[code/(name+'.cs') for name in ('PlayerIconStatus','SpriteSlider','FriendshipInfo','ICharacterLiteStatusInfoManager')]
     paths += [code.parent/'common-source/Common'/n for n in ('CharacterLiteStatusInfo.cs','TimeManager.cs')]

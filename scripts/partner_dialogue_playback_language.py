@@ -1,4 +1,5 @@
 """Select original localized playback text and branch labels from current nodes."""
+from official_source import current_version
 import hashlib
 import json
 import re
@@ -11,7 +12,7 @@ from npc_travel_language import language
 def playback_language(prefab):
     path = ROOT / 'unity/Assets/Official/Partners/partner-dialogue-rules.json'
     source = json.loads(path.read_bytes())
-    if source['manifest'] != '911_156995': raise ValueError('Dialogue language version differs')
+    if source['manifest'] != current_version(): raise ValueError('Dialogue language version differs')
     keys = {f"npc_dialogue_{row['ClassId']}_{row['Node']}_text" for row in source['nodes']}
     keys.update(f"npc_dialogue_{row['ClassId']}_{node}_option_text" for row in source['nodes']
         if len(row['NextNodes'] or []) > 1 for node in row['NextNodes'])

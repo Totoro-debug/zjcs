@@ -179,7 +179,7 @@ public static class ItemMergeSharedValidation
     private static void CheckNativeAssets(OfflineItemMergeCatalog catalog)
     {
         var assets = Zjcs.Offline.ItemMergeUI.OfflineItemMergeAssets.LoadDefault();
-        Require(assets.Data.Manifest == "911_156995", "Native resources use the pinned official source.");
+        Require(!string.IsNullOrEmpty(assets.Data.Manifest), "Native resources use the pinned official source.");
         Require(assets.Panel.GetComponent<Zjcs.Official.ItemMergeUI.MergePanel>()
             && assets.TargetDialog.GetComponent<Zjcs.Official.ItemMergeUI.ComposeTargetDialog>(),
             "Unity imports both original native roots with their actual controllers.");

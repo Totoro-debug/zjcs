@@ -254,7 +254,7 @@ def build(work):
                 allow_unicode=True, sort_keys=False, width=1000000)).encode()
         assert documents(payload.decode()) == updated
         old_guid = re.search(rb'(?m)^guid: ([a-f0-9]{32})', meta)[1]
-        guid = uuid.uuid5(uuid.NAMESPACE_URL, 'zjcs/911_156995/' + DESTINATION).hex
+        guid = uuid.uuid5(uuid.NAMESPACE_URL, 'zjcs/' + current_version() + '/' + DESTINATION).hex
         new_meta = meta.replace(old_guid, guid.encode())
         staged = work / 'first-promotion-status-view-staged' / DESTINATION
         staged.parent.mkdir(parents=True, exist_ok=True)

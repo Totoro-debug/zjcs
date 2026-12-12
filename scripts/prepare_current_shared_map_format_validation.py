@@ -1,4 +1,5 @@
 """Extract changed-schema samples only from the selected staged map resources."""
+from official_source import current_version
 import argparse
 import base64
 import json
@@ -16,7 +17,7 @@ def prepare(work):
     plan_path = work / 'complete-shared-resource-plan.json'
     plan = json.loads(plan_path.read_bytes())
     source = OfficialSource()
-    assert source.version == plan['manifest'] == '911_156995'
+    assert source.version == plan['manifest'] == current_version()
     wanted = {row['type'] for row in plan['requires_validation']}
 
     class Samples(UsedFormats):

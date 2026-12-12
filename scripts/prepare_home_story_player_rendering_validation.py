@@ -1,4 +1,5 @@
 """Snapshot shared native player code and actual asset dependencies for rendered Home tests."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -202,7 +203,7 @@ def prepare(work, additional_roots=()):
     pending = [resources[name] for name in names]
     clip_path = ROOT / 'unity/Assets/Game/Resources/Home/ActorGraphs/animation-clips.json'
     clip_proof = json.loads((ROOT / 'assets/reference/home-actor-animation-clips-source-manifest.json').read_bytes())
-    if clip_proof['manifest'] != '911_156995':
+    if clip_proof['manifest'] != current_version():
         raise ValueError('Original actor animation clip source changed')
     for relative, digest in clip_proof['outputs'].items():
         if sha(ROOT / relative) != digest:

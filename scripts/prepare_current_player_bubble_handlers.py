@@ -1,4 +1,5 @@
 """Restore complete current player bubble lifecycle and behaviour handlers."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -12,7 +13,7 @@ RECEIPT=ROOT/'assets/reference/official-map/current-player-bubble-handlers-sourc
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code'
     originals=[code/'client-source'/(name+'.cs') for name in ('PlayerBubbleHandler','PlayerBubbleHandlerBehaviour')]
     originals.extend(code/'common-source/Common'/(name+'.cs') for name in ('ChatChannelType','PlayerChatStatusData','CharacterComponent','CharacterLiteStatusInfo','PlayerBehaviourStatusInfo','ChatChannelInfo','Player','LubanParserHelper','LubanKeyCsvParser','PlayerBehaviourStatusInfoParser','ChatChannelInfoParser','TbPlayerBehaviourStatusInfo','TbChatChannelInfo'))

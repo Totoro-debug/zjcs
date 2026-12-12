@@ -1,4 +1,5 @@
 """Restore complete current PlayerIcon and PlayerIconMe in their shared modules."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -11,7 +12,7 @@ RECEIPT=ROOT/'assets/reference/official-map/current-player-icon-self-source-mani
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code/client-source'
     inputs=source.verify_code_files([code/'PlayerIcon.cs',code/'PlayerIconMe.cs'])
     outputs={}

@@ -1,5 +1,6 @@
 """Record map-region levels, access conditions, contents and gathering products."""
 from __future__ import annotations
+from official_source import current_version
 
 import argparse
 from collections import defaultdict
@@ -89,7 +90,7 @@ def render(page, map_id, regions, contents, products, access):
 
 def build(write=False):
     source = OfficialSource()
-    if source.version != "911_156995":
+    if source.version != current_version():
         raise ValueError("Review map documentation against the explicitly selected source")
     code = source.prepared_path / "official-code"
     metadata = code / "global-metadata.dat"

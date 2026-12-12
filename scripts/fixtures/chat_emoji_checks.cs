@@ -15,7 +15,7 @@ public static partial class ChatEmojiChecks
 {
     [Serializable]sealed class Row { public int Id,Index,PackageId;public string ResourcePath,SubResourcePath;public LanguagePath[] Languages; }
     [Serializable]sealed class LanguagePath { public string Language,Path; }
-    [Serializable]sealed class Data { public string Manifest="911_156995";public Row[] Rows; }
+    [Serializable]sealed class Data { public string Manifest = null;public Row[] Rows; }
     static void Need(bool condition,string message){if(!condition)throw new Exception("Original emoji: "+message);}
     static object Get(object owner,string name)
     {

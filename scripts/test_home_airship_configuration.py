@@ -1,4 +1,5 @@
 """Protect locally edited configuration outputs during a source refresh."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -27,7 +28,7 @@ class AirshipConfigurationRefreshTests(unittest.TestCase):
         self.tables = json.loads((subject.ROOT / 'unity/Assets/Game/Resources/Home/Airship/airship-config.json').read_bytes())['tables']
         self.tables['activity_airship_banner'][0]['Order'] += 1
         self.extracted = patch.object(subject, 'extract', return_value=dict(
-            tables=self.tables, official_manifest='911_156995', sources={}, source_code_sha256={}, verified_code_inputs={}))
+            tables=self.tables, official_manifest=current_version(), sources={}, source_code_sha256={}, verified_code_inputs={}))
         self.extracted.start()
 
     def tearDown(self):

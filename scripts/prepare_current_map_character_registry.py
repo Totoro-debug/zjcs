@@ -1,4 +1,5 @@
 """Restore complete current character manager and scene proxy implementations."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -33,7 +34,7 @@ def convert(name,raw):
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code';events=code/'framework-firstpass-source/Framework/GAction.cs'
     inputs=source.verify_code_files([code/'client-source'/(n+'.cs') for n in NAMES]+[events])
     # Both event arities are full existing source ports, including observer

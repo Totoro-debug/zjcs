@@ -1,4 +1,5 @@
 """Inspect the pinned original 3001 prefab and record actual unresolved bindings."""
+from official_source import current_version
 import argparse,json
 from pathlib import Path
 from official_apk import ROOT
@@ -16,7 +17,7 @@ def main(work):
     recovery=IslandNpcRecovery(bundle='defaultpackage_assets_prefabs_ecentity_map_maproot_maproot_10.bundle')
     binding=PlayerBinding(work,recovery=recovery,allow_checkpoint=True);apk=recovery.apk
     try:
-        if apk.version!='911_156995':raise ValueError('Pinned current source required')
+        if apk.version!=current_version():raise ValueError('Pinned current source required')
         index=apk.asset('config_ec','/index.g.txt');directories=json.loads(index.read().m_Script)
         directory,=[d for d,classes in directories.items() if 3001 in classes]
         path='Assets/Prefabs/EcEntity/'+directory+'/3001.prefab'

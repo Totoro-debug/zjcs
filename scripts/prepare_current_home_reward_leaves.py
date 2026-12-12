@@ -1,4 +1,5 @@
 """Stage the original leaf-model closure selected by the complete home skin config."""
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -19,7 +20,7 @@ RECEIPT = ROOT / 'assets/reference/home-random-reward-leaves-native-source-manif
 
 def stage(work):
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Use the selected original leaf resources')
     config_path = ROOT / 'assets/reference/home-skin-configuration-source-manifest.json'
     config = json.loads(config_path.read_bytes())

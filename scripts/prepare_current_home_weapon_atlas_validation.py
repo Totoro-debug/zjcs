@@ -1,4 +1,5 @@
 """Stage installed current weapon assets for the changed atlas dependency flow."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -15,7 +16,7 @@ def prepare(project):
     marker = json.loads((project.parent / '.zjcs-validation.json').read_bytes())
     assert marker['format'] == 1 and Path(marker['repository']).resolve() == ROOT
     proof = json.loads((ROOT / 'assets/reference/home-weapon-parts-source-manifest.json').read_bytes())
-    assert proof['manifest'] == '911_156995'
+    assert proof['manifest'] == current_version()
     for ordinal, (relative, digest) in enumerate(proof['outputs'].items(), 1):
         source = ROOT / relative
         raw = source.read_bytes()
@@ -45,7 +46,7 @@ def record(work):
     path = ROOT / 'assets/reference/home-weapon-parts-source-manifest.json'
     before = path.read_bytes()
     proof = json.loads(before)
-    assert proof['manifest'] == '911_156995'
+    assert proof['manifest'] == current_version()
     result = json.loads((work / 'current-home-weapon-atlas-render-result.json').read_bytes())
     assert result == dict(passed=True, cases=2)
     cases = {}

@@ -3,6 +3,7 @@
 Only game application/configuration sources are read; no animation SDK is used.
 """
 from __future__ import annotations
+from official_source import current_version
 
 import hashlib
 import json
@@ -58,7 +59,7 @@ def projection(tables):
 
 def main():
     apk = Apk.current()
-    assert apk.version == "911_156995"
+    assert apk.version == current_version()
     code = ROOT / ".tools/source-packages/current" / apk.version / "official-code"
     code_receipt = code.parent / "code-manifest.json"
     original = json.loads(code_receipt.read_bytes())

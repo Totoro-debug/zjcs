@@ -1,4 +1,5 @@
 """Extract current native tables consumed by shared tracking services."""
+from official_source import current_version
 import json
 from pathlib import Path
 from official_apk import ROOT
@@ -14,7 +15,7 @@ RECEIPT = ROOT / 'assets/reference/official-map/current-map-tracking-data-source
 
 def prepare():
     source = OfficialSource()
-    if source.version != '911_156995': raise ValueError('Pinned current source required')
+    if source.version != current_version(): raise ValueError('Pinned current source required')
     code = source.prepared_path / 'official-code'
     constructors = Constructors(code)
     inputs, tables, binary = {}, [], []

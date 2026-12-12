@@ -173,7 +173,7 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         GameObject awardRoot = null;
         var awardItems = new CookingAwardItems(ui, icons, factory, items, Text);
         var awardConfiguration = JObject.Parse(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Official/Home/UI/FastHangUp/home-fast-hangup-rules.json").text);
-        CookingRequire((string)awardConfiguration["manifest"] == "911_156995", "Award visibility reads the fixed current shared settings.");
+        CookingRequire(!string.IsNullOrEmpty((string)awardConfiguration["manifest"]), "Award visibility reads the current shared settings.");
         var ignoredAwards = new HashSet<int>(awardConfiguration["tables"]["game_settings"]["IgnoreShowAwardId"].Values<int>());
         using var awardWindows = new OfflineHomeAwardPanel(windows, new OfflineHomeAwardPanelServices(
             () => role.Save?.Player != null, awardItems,

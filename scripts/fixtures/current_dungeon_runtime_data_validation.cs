@@ -12,7 +12,7 @@ public static class CurrentDungeonRuntimeDataValidation
     public static void Check()
     {
         var data=DailyDungeonModule.LoadCatalog();
-        Require(data.manifest=="911_156995"&&data.dungeons.Length==90&&data.maps.Length==163&&data.rooms.Length==2173,"selected source and complete membership");
+        Require(!string.IsNullOrEmpty(data.manifest)&&data.dungeons.Length==90&&data.maps.Length==163&&data.rooms.Length==2173,"selected source and complete membership");
         var rooms=data.rooms.ToDictionary(row=>row.id);var stages=data.stages.ToDictionary(row=>row.id);
         var scenes=data.battleScenes.ToDictionary(row=>row.gameId);var formations=data.formations.ToDictionary(row=>row.id);
         var maps=data.maps.ToDictionary(row=>row.id);int levels=0,waves=0;

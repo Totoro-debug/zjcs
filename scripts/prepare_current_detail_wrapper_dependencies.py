@@ -1,4 +1,5 @@
 """Install missing current native dependencies required by existing detail bindings."""
+from official_source import current_version
 import argparse
 import copy
 import json
@@ -49,7 +50,7 @@ def prepare(work, selection):
     aliases = [(r['source']['guid'], r['canonical']['guid']) for r in sharing['textures']]
     guids = guid_owners(history, aliases)
     shader_proof = json.loads(read('assets/reference/current-installed-native-shaders-source-manifest.json'))
-    assert shader_proof['manifest'] == '911_156995'
+    assert shader_proof['manifest'] == current_version()
     known = {(r['source']['bundle'], r['source']['path_id']) for r in history['objects'].values()
         if r.get('type') in ('Material', 'Texture2D')}
     selected = {}
@@ -64,7 +65,7 @@ def prepare(work, selection):
     assert selected
     cache = OfficialSource().prepared_path / 'native-conversion/all-assets/windows-textures'
     inventory = json.loads(read((cache / 'source-manifest.json').relative_to(ROOT).as_posix()))
-    assert inventory['manifest'] == '911_156995' and inventory['completed']
+    assert inventory['manifest'] == current_version() and inventory['completed']
     assert sha(read((cache.parent / 'inventory.json').relative_to(ROOT).as_posix())) == inventory['inventory_sha256']
     wanted_ids = {(r['cab'].lower(), r['source']['path_id']) for r in selected.values() if r['type'] == 'Texture2D'}
     bank = {(r['source']['cab'].lower(), str(r['source']['path_id'])): r for r in inventory['textures']

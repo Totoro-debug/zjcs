@@ -1,4 +1,5 @@
 """Bind gathering reward icons to current official sprites and item-icon selection."""
+from official_source import current_version
 import argparse
 import hashlib
 import io
@@ -36,7 +37,7 @@ def guid(path):
 
 def build(write=False):
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Gathering UI requires the selected source')
     code = source.prepared_path / 'official-code'
     if shutil.which('dotnet') is None:

@@ -1,4 +1,5 @@
 """Port the full current managed radar and its shared provider contracts."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -122,7 +123,7 @@ namespace Zjcs.Official.EntityRadar
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code/client-source';inputs=source.verify_code_files([code/(name+'.cs') for name in NAMES])
     for name in NAMES:
         p=DEST/(name+'.cs');p.write_text(convert(name,(code/(name+'.cs')).read_text('utf-8-sig')),'utf8',newline='\n')

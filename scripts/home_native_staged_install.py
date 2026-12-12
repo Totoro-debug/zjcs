@@ -1,4 +1,5 @@
 """Install an owned, verified native Home resource stage and its runtime routes."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -20,7 +21,7 @@ def install_home_stage(work, *, staged_name, destination, receipt, prefix, gener
         raise ValueError('Validation workspace belongs to another repository')
     staged = json.loads((work / staged_name).read_bytes())
     source = OfficialSource()
-    if staged['manifest'] != source.version or source.version != '911_156995' or staged['apk_sha256'] != source.apk_sha256:
+    if staged['manifest'] != source.version or source.version != current_version() or staged['apk_sha256'] != source.apk_sha256:
         raise ValueError('Use the selected original Home source')
     for relative, expected in staged['inputs'].items():
         if sha((ROOT / relative).read_bytes()) != expected:

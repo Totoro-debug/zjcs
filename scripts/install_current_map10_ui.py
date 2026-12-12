@@ -1,4 +1,5 @@
 """Install the selected UI import from a completed owned Unity validation process."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -25,7 +26,7 @@ def install(work, status):
     source = ROOT / 'unity/Assets/Official/World/Map/10/UI/map10-native-ui.json'
     data = json.loads(source.read_bytes())
     staged = project / 'Assets/Game/Resources/Map10/UI'
-    if data['manifest'] != '911_156995' or data['mapClassId'] != 10 or (staged / 'catalog.json').read_bytes() != source.read_bytes():
+    if data['manifest'] != current_version() or data['mapClassId'] != 10 or (staged / 'catalog.json').read_bytes() != source.read_bytes():
         raise ValueError('The imported catalog differs from the current island source')
     if any(not (staged / (panel['key'] + '.prefab')).is_file() for panel in data['panels']):
         raise ValueError('The native importer did not restore every panel')

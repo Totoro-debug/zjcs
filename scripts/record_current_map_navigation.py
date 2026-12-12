@@ -1,4 +1,5 @@
 """Verify current original navigation code and record the shared local binding."""
+from official_source import current_version
 import json
 import argparse
 import subprocess
@@ -45,7 +46,7 @@ def snapshot_hashes(paths, index=False):
 
 def record(index=False):
     source = OfficialSource()
-    if source.version != '911_156995': raise ValueError('Pinned current source required')
+    if source.version != current_version(): raise ValueError('Pinned current source required')
     code = source.prepared_path / 'official-code'
     names = ('AStarUtils', 'FindPathArgContext', 'IAStarMovableHandler', 'IAStarMoveCustomContext', 'DefaultAStarMoveCustomContext')
     originals = [code / 'common-source/AStar' / (name + '.cs') for name in names]

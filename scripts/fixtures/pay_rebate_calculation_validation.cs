@@ -26,7 +26,7 @@ public static class PayRebateCalculationValidation
             new long[] { 3, 750000, 945000 }, new long[] { 3, 750001, 945002 }
         };
         foreach (var row in boundaries) require(TopUpRebateCalculator.GetCurrentVoucher(row[1], (ECurrencyType)row[0], settings) == row[2], "Original currency tier threshold: " + row[0] + "/" + row[1]);
-        var random = new Random(911156995);
+        var random = new Random(17391);
         foreach (ECurrencyType currency in Enum.GetValues(typeof(ECurrencyType)))
         {
             // Integral tier allocations are an exact independent decimal oracle;

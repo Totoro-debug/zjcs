@@ -6,7 +6,7 @@ using UnityEngine;
 using SpineAnimationSplitBinarySO = Zjcs.Official.ProfessionUI.SpineAnimationSplitBinarySO;
 using Animation = Spine.Animation;
 
-// Original 911 application branches. The local resource boundary supplies the
+// Original application branches. The local resource boundary supplies the
 // original timelines already repacked into the shared native skeleton asset.
 [ExecuteAlways, DisallowMultipleComponent, DefaultExecutionOrder(-300)]
 public sealed class SpineLazyAnimLoad : MonoBehaviour

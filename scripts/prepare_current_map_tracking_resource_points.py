@@ -1,4 +1,5 @@
 """Recover the current initial-map and later-map resource-point providers for shared tracking."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -47,7 +48,7 @@ def prepare(work):
     recovery = IslandNpcRecovery(bundle='defaultpackage_assets_prefabs_map_map_10_minimap.bundle')
     binding = Binding(stage, recovery=recovery, allow_checkpoint=True); apk = recovery.apk
     try:
-        if apk.version != '911_156995': raise ValueError('Pinned current source required')
+        if apk.version != current_version(): raise ValueError('Pinned current source required')
         rows = read_asset_manifest(apk.source.manifest_bytes('DefaultPackage', apk.archive)); binding.manifest_rows = rows
         constructors = Constructors(apk.source.prepared_path / 'official-code'); tables = []
         def table(name, kind):

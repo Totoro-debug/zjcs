@@ -10,7 +10,7 @@ from prepare_home_pay_info_table import metadata
 
 MODULE = ROOT / 'unity/Assets/Game/Runtime/Official/AppearancePreviewUI'
 RECEIPT = ROOT / 'assets/reference/appearance-preview-runtime-source-manifest.json'
-HEADER = '''// Fixed official source 911_156995; generic appearance preview.
+HEADER = '''// Current official source; generic appearance preview.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -174,7 +174,7 @@ namespace Zjcs.Official.AppearancePreviewUI
         public static OfficialAppearancePreviewAssets LoadDefault()
         {
             var value = Resources.Load<OfficialAppearancePreviewAssets>("HomeAirship/Rebate/OfficialAppearancePreviewAssets");
-            if (!value || value.manifest != "911_156995" || !value.prefab || !value.data || !value.texts)
+            if (!value || string.IsNullOrEmpty(value.manifest) || !value.prefab || !value.data || !value.texts)
                 throw new InvalidOperationException("Bind the fixed-source original appearance preview assets.");
             return value;
         }

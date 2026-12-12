@@ -1,4 +1,5 @@
 """Stage native island NPC effects and original removal in an owned Unity project."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -21,7 +22,7 @@ def prepare(work):
         'Zjcs.Official.StoryAttachment', 'Zjcs.Official.StoryAnimation',
         'Zjcs.Official.StoryFollowBone', 'Zjcs.Official.StorySounds'])
     receipt = json.loads((ROOT / 'assets/reference/official-map/current-island-npc-playables-source-manifest.json').read_bytes())
-    if receipt['manifest'] != '911_156995': raise ValueError('Pinned current island effects required')
+    if receipt['manifest'] != current_version(): raise ValueError('Pinned current island effects required')
     for relative, digest in receipt['outputs'].items():
         source = ROOT / relative
         if hashlib.sha256(source.read_bytes()).hexdigest() != digest:

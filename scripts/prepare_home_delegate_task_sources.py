@@ -1,4 +1,5 @@
 """Extract every source used by the fixed delegate CanGetItems conditions."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -36,7 +37,7 @@ def unique(rows, key):
 
 def read_verified(receipt_path):
     receipt = json.loads(receipt_path.read_bytes())
-    if receipt['manifest'] != '911_156995':
+    if receipt['manifest'] != current_version():
         raise ValueError('Review the fixed delegate source input: ' + str(receipt_path))
     path = ROOT / receipt['output']['path']
     raw = path.read_bytes()
@@ -166,7 +167,7 @@ def build():
     if target_types - {108, 324}:
         raise ValueError('Review newly selected delegate material types')
     with Apk.current() as apk:
-        if apk.version != '911_156995':
+        if apk.version != current_version():
             raise ValueError('Review sources before changing the fixed official input')
         code = apk.source.prepared_path / 'official-code'
         c = Constructors(code)

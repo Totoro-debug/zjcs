@@ -1,4 +1,5 @@
 """Restore the complete current PlayerIconOther through the shared TeamUI port."""
+from official_source import current_version
 import json
 import re
 from pathlib import Path
@@ -13,7 +14,7 @@ RECEIPT=ROOT/'assets/reference/official-map/current-player-icon-other-source-man
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code/client-source/PlayerIconOther.cs'
     inputs=source.verify_code_files([code])
     panel=code.parent/'PlayerInfoPanelBase.cs'

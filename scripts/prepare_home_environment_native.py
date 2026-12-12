@@ -1,4 +1,5 @@
 """Bind the selected original Day/Night scene subtrees and native animation clips."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -277,7 +278,7 @@ if __name__ == '__main__':
         recovery = PartnerNativeRecovery(native_cache=args.native_cache,
             bundle='defaultpackage_assets_scenes_main.bundle')
         try:
-            if recovery.apk.version != '911_156995': raise ValueError('Use the selected 911_156995 environment')
+            if recovery.apk.version != current_version(): raise ValueError('Use the selected current environment')
             HomeEnvironmentBinding(args.stage.absolute(), recovery=recovery,
                 allow_checkpoint=args.allow_native_checkpoint).build()
         finally:

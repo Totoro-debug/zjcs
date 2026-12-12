@@ -62,7 +62,7 @@ def build():
                 'AwardServices.AwardItemServices.InstantiateAward(mAnchor, awardData, initItemIcon, autoTransition: true, isSelf, showOutputAddition: true)')
         for forbidden in ('Parsers.','MeManager.','WindowManager.','ItemIconManager.','ItemDetailDialogUseContent','[Inject]','IItemAwardIconManager'):
             if forbidden in text:raise ValueError('Unbound original award dependency: '+forbidden)
-        header='''// Fixed official source 911_156995; shared original award presentation.
+        header='''// Current official source; shared original award presentation.
 using System;
 using System.Collections;
 using System.Collections.Generic;

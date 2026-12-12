@@ -146,3 +146,8 @@ class OfficialSource:
                 packages[package] = summary
         return dict(manifest=self.version, apk_manifest=self.apk_version,
                     resource_version=self.profile['resource_version'], packages=packages, bundles=bundles)
+
+
+def current_version():
+    """Return the active source identity from the project configuration."""
+    return OfficialSource().version

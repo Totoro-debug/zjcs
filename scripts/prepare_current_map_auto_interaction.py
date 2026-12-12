@@ -1,4 +1,5 @@
 """Port current official hosting selection, timing and confirmation controls."""
+from official_source import current_version
 import json
 import re
 from pathlib import Path
@@ -154,7 +155,7 @@ def tracker(raw):
 
 def prepare():
     source = OfficialSource()
-    if source.version != '911_156995': raise ValueError('Pinned source required')
+    if source.version != current_version(): raise ValueError('Pinned source required')
     code = source.prepared_path / 'official-code/client-source'
     inputs = source.verify_code_files([code / (n + '.cs') for n in NAMES])
     for name in NAMES:

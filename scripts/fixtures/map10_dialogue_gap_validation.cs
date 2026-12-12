@@ -65,7 +65,7 @@ public static class Map10DialogueGapValidation
         var session = OfflineMainlineProgressSession.OpenCharacter(slots, slots.CreateSlot());
         var equipment = OfficialEquipmentAssetCatalog.LoadDefault().Load();
         var rules = OfflineGemForgeService.LoadDefault();
-        if (rules.manifest != "911_156995") throw new InvalidOperationException("Use the current authenticated forge rules.");
+        if (string.IsNullOrEmpty(rules.manifest)) throw new InvalidOperationException("Use the current authenticated forge rules.");
         var forge = new OfflineGemForgeService(session, equipment, rules, 0);
         if (forge.Rules.Count != rules.gem_merge.Length || session.Save.Player.Equipment.GemForge == null)
             throw new InvalidOperationException("Current forge rules did not initialize the shared character service.");

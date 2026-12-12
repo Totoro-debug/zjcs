@@ -1,4 +1,5 @@
 """Refresh existing map dialogue portrait PNGs through current native face proxies."""
+from official_source import current_version
 import argparse
 from copy import deepcopy
 from io import BytesIO
@@ -62,7 +63,7 @@ def refresh(work, install):
         inputs[path] = sha(raw)
         return raw
 
-    assert json.loads(read('official-source.json'))['active'] == source.version == '911_156995'
+    assert json.loads(read('official-source.json'))['active'] == source.version == current_version()
     runtime_contract = read('unity/Assets/Game/Runtime/Presentation/World/OfficialMap10RuntimeData.cs')
     runtime_view = read('unity/Assets/Game/Runtime/Presentation/World/OfficialMap10DialoguePortraitView.cs')
     assert b'public string rightResource;' in runtime_contract

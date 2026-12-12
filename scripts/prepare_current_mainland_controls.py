@@ -1,4 +1,5 @@
 """Port the fixed-source mainland scrolling controls without changing their math."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -53,7 +54,7 @@ def wrap(text):
     imports = re.findall(r'^using [^\n]+;', text, re.M)
     text = re.sub(r'^using [^\n]+;\s*\n', '', text, flags=re.M)
     text = re.sub(r'^namespace FancyScrollView;\s*\n', '', text, flags=re.M)
-    return ('// Fixed source 911_156995; source math, serialized fields and update order retained.\n'
+    return ('// Current source; source math, serialized fields and update order retained.\n'
             + '\n'.join(imports) + '\nusing Object = UnityEngine.Object;\n'
             'namespace Zjcs.Official.MainlandUI\n{\n' + text.strip() + '\n}\n')
 
@@ -96,7 +97,7 @@ def scalable(text):
 def stage(work):
     work = work_directory(work)
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Review the fixed mainland control source')
     code = source.prepared_path / 'official-code'
     paths = [code / 'framework-source/FancyScrollView/Scroller.cs',

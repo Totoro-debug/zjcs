@@ -1,4 +1,5 @@
 """Recover exact animation clip objects referenced by current Home actor graphs."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -27,7 +28,7 @@ def workspace(value):
 def prepare(stage):
     stage=workspace(stage)
     with Apk.current() as apk:
-        if apk.version!='911_156995': raise ValueError('Use selected current actor animation source')
+        if apk.version!=current_version(): raise ValueError('Use selected current actor animation source')
         graph_path=ROOT/'unity/Assets/Game/Resources/Home/ActorGraphs/catalog.json'
         graph_receipt_path=ROOT/'assets/reference/home-actor-graphs-source-manifest.json'
         graph_proof=json.loads(graph_receipt_path.read_bytes())
@@ -91,7 +92,7 @@ def prepare(stage):
 
 def install(stage):
     stage=workspace(stage);proof=json.loads((stage/RECEIPT.name).read_bytes())
-    if proof['manifest']!=OfficialSource().version or proof['manifest']!='911_156995': raise ValueError('Selected clip source differs')
+    if proof['manifest']!=OfficialSource().version or proof['manifest']!=current_version(): raise ValueError('Selected clip source differs')
     prior=json.loads(RECEIPT.read_bytes())['outputs'] if RECEIPT.exists() else {}
     for name,digest in proof['inputs'].items():
         if sha((ROOT/name).read_bytes())!=digest: raise ValueError('Clip extraction input changed: '+name)

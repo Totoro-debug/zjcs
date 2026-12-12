@@ -1,4 +1,5 @@
 """Port the current official route planner and complete point-selection queries."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -25,7 +26,7 @@ def sha(raw):
 
 def prepare():
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Use the selected current official navigation source')
     code = source.prepared_path / 'official-code/client-source/Home.ActorBehaviour'
     paths = [code / (name + '.cs') for name in NAMES]

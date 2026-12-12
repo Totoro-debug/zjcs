@@ -1,4 +1,5 @@
 """Reuse the verified PNG pointer adapter for the remaining current dungeon Sprites."""
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -19,7 +20,7 @@ PNGS = 'assets/reference/current-dungeon-sprite-pngs-source-manifest.json'
 
 def collect():
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Use the selected current native Sprite source')
     destination = ROOT / SOURCE
     if destination.exists():

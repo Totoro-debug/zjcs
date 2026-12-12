@@ -8,7 +8,7 @@ import shutil
 
 from prepare_home_auto_increase_runtime import ROOT, sha, metadata
 
-CODE = ROOT / '.tools/source-packages/current/903_156948/official-code'
+CODE = ROOT / '.tools/source-packages/current/official-code'
 TEMPLATES = ROOT / 'scripts/templates/home_cart_windows'
 DEST = ROOT / 'unity/Assets/Game/Runtime/Official/HomeCartWindowsUI'
 
@@ -86,7 +86,7 @@ def build(source_root=None):
         DEST.mkdir(parents=True, exist_ok=True)
         path = DEST / (name + '.cs')
         header = (
-            '// Selected 903_156948 client controllers; explicit player/configuration/presentation ports.\n'
+            '// Selected current official client controllers; explicit player/configuration/presentation ports.\n'
             'using System;\n'
             'using System.Collections;\n'
             'using System.Collections.Generic;\n'
@@ -441,7 +441,7 @@ def build(source_root=None):
         generator_sha256=sha(Path(__file__)),
         inputs=inputs,
         outputs=outputs,
-        scope='Original 903_156948 cart-specific window, item, detail, level-up and rule/reward-preview controllers. Shared AwardPanel controllers are owned by the fixed current-source award runtime manifest referenced in inputs.',
+        scope='Original current-source cart-specific window, item, detail, level-up and rule/reward-preview controllers. Shared AwardPanel controllers are owned by the fixed current-source award runtime manifest referenced in inputs.',
     )
     receipt_path.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
     print(f'Restored Cart UI runtime: {len(outputs)} outputs')

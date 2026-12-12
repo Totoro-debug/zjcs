@@ -1,4 +1,5 @@
 """Stage the current native first-chaos encounter and its original sequel."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -15,7 +16,7 @@ def prepare(work, resume_profile=None):
     shutil.copy2(ROOT / 'scripts/fixtures/map10_chaos_story_validation.cs', folder / 'Map10ChaosStoryValidation.cs')
     proof = json.loads((ROOT / 'assets/reference/official-map/current-island-monster-story-interactions-source-manifest.json').read_bytes())
     source = ROOT / proof['output']['path']
-    if proof['manifest'] != '911_156995' or hashlib.sha256(source.read_bytes()).hexdigest() != proof['output']['sha256']:
+    if proof['manifest'] != current_version() or hashlib.sha256(source.read_bytes()).hexdigest() != proof['output']['sha256']:
         raise ValueError('Current native monster operations differ from their source receipt')
     target = project / source.relative_to(ROOT / 'unity')
     target.parent.mkdir(parents=True, exist_ok=True)

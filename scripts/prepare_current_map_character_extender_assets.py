@@ -1,4 +1,5 @@
 """Recover the exact GUID-selected sliding-arrow hierarchy used by player 3001."""
+from official_source import current_version
 import argparse,hashlib,json
 from pathlib import Path
 from official_apk import ROOT
@@ -26,7 +27,7 @@ def prepare(work):
     if work.parent!=ROOT/'output/validation' or not (work/'.zjcs-validation.json').is_file():raise ValueError('Owned validation workspace required')
     recovery=IslandNpcRecovery(bundle='defaultpackage_assets_prefabs_ecentity_map_maproot_maproot_10.bundle');binding=PlayerBinding(work,recovery=recovery,allow_checkpoint=True);apk=recovery.apk
     try:
-        if apk.version!='911_156995':raise ValueError('Pinned current source required')
+        if apk.version!=current_version():raise ValueError('Pinned current source required')
         rows=read_asset_manifest(apk.source.manifest_bytes('DefaultPackage',apk.archive));row,=[r for r in rows if r['guid']==GUID]
         selection=binding.bind_prefab(row);index,=[i for i,(_,token,_) in enumerate(binding.queue) if token==selection['pointer']['guid']]
         _,token,payload=binding.queue[index];target=Path('Resources/MapCharacterExtenders/SlideArrow.prefab');binding.queue[index]=target,token,payload

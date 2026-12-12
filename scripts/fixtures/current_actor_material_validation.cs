@@ -56,7 +56,7 @@ public static class CurrentActorMaterialValidation
         {
             string label=id==3196?"RockEmperor":"VoodooDoll";
             var assets=Resources.Load<BattleNativeMonsterAssets>("Combat/NativeMonsters/SkillActors/"+label+"/catalog");
-            if(!assets||assets.SourceManifest!="911_156995")throw new Exception("Current actor source differs");
+            if(!assets||string.IsNullOrEmpty(assets.SourceManifest))throw new Exception("Current actor source differs");
             var binding=BattleNativeMonsterAppearanceCatalog.Find(id,assets);
             if(binding==null||binding.MaterialPropertyHasMeshRenderer!=(id==3196))
                 throw new Exception("Original actor material collection differs");

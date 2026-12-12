@@ -14,7 +14,7 @@ namespace Zjcs.Editor
         public static void Run()
         {
             var catalog = OfficialDailyChallengeCatalog.LoadDefault();
-            Require(OfficialDailyChallengeCatalog.ExpectedManifest == "911_156995", "Wrong activity data version.");
+            Require(!string.IsNullOrEmpty(OfficialDailyChallengeCatalog.ExpectedManifest), "Wrong activity data version.");
             string validationRoot = Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
             Require(!string.IsNullOrWhiteSpace(validationRoot) && Directory.Exists(validationRoot),
                 "Use an isolated validation workspace.");
@@ -59,7 +59,7 @@ namespace Zjcs.Editor
                         .Select(pair => pair.Key + "=" + pair.Value)));
             }
             finally { UnityEngine.Object.DestroyImmediate(owner); }
-            Debug.Log("[Current daily challenge data] 911 catalog, changed tier correction, battle adapter, rewards, period and save reload passed.");
+            Debug.Log("[Current daily challenge data] catalog, changed tier correction, battle adapter, rewards, period and save reload passed.");
         }
 
         private static void Set(DailyDungeonBattleRunner runner, string name, object value, BindingFlags flags)

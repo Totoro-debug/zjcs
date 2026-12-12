@@ -1,4 +1,5 @@
 """Check installed shared UI provenance and its complete native reference closure."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -14,7 +15,7 @@ RUNTIME = ROOT / "unity/Assets/Game/Resources/World/Mainline/HandIn"
 class MainlineHandInUiTests(unittest.TestCase):
     def test_source_and_native_receipts_match_installed_files(self):
         receipt = json.loads((REFERENCE / "current-mainline-handin-ui-source-manifest.json").read_bytes())
-        self.assertEqual(receipt["manifest"], "911_156995")
+        self.assertEqual(receipt["manifest"], current_version())
         self.assertTrue(receipt["format_changed"])
         self.assertEqual(set(receipt["native_graphs"]), {"DialogHandInItemDialog", "ItemIconDefault"})
         for row in receipt["outputs"]:
@@ -28,7 +29,7 @@ class MainlineHandInUiTests(unittest.TestCase):
         raw = (RUNTIME / "catalog.json").read_text(encoding="utf8")
         self.assertNotIn("output/validation", raw)
         data = json.loads(raw)
-        self.assertEqual(data["manifest"], "911_156995")
+        self.assertEqual(data["manifest"], current_version())
         self.assertEqual(data["mapClassId"], 0)
         self.assertEqual([len(panel["nodes"]) for panel in data["panels"]], [43, 19])
         self.assertEqual(len(data["components"]), 100)

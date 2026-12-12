@@ -1,4 +1,5 @@
 """Port the original delegate row with formal shared widgets and explicit local service ports."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -18,7 +19,7 @@ def sha(raw):
 
 def build():
     with Apk.current() as apk:
-        if apk.version != '911_156995':
+        if apk.version != current_version():
             raise ValueError('Review delegate rows before changing the selected source')
         code = apk.source.prepared_path / 'official-code'
         path = code / 'client-source/TaskListLiteItemForDelegateTask.cs'

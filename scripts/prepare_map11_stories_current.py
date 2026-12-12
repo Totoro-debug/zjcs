@@ -1,5 +1,6 @@
-"""Upgrade Map 11 stories, subgraphs, dialogue audio, portraits, and follower textures to 911_156995."""
+"""Upgrade Map 11 stories, subgraphs, dialogue audio, portraits, and follower textures to the selected current source."""
 from __future__ import annotations
+from official_source import current_version
 
 from io import BytesIO
 import hashlib
@@ -28,7 +29,7 @@ from prepare_unity_map11_dialogue_audio import event_actions
 from prepare_unity_map10_dialog_assets import extract_portrait
 
 
-MANIFEST_VERSION = "911_156995"
+MANIFEST_VERSION = current_version()
 CODE_ROOT = ROOT / ".tools/source-packages/current/official-code"
 STORIES_JSON = ROOT / "unity/Assets/Official/World/Map/11/Resources/Map11/stories.json"
 VOICES_DIR = ROOT / "unity/Assets/Official/World/Map/11/Resources/Map11/Audio/Voices"
@@ -128,7 +129,7 @@ def read_zh_cn_language(apk: official_apk.Apk) -> dict[int, str]:
             size = struct.unpack_from("<H", raw, pos)[0]
             result[identity] = raw[pos + 2 : pos + 2 + size].decode("utf8")
     if not result:
-        raise FileNotFoundError("Could not locate zh_cn language rawfile in 911_156995 WwiseBnk")
+        raise FileNotFoundError("Could not locate zh_cn language rawfile in the selected WwiseBnk source")
     return result
 
 
@@ -585,7 +586,7 @@ def write_sprite_meta(png_path: Path, pivot: list[float], ppu: float) -> None:
     meta_path = Path(str(png_path) + ".meta")
     if meta_path.exists():
         return
-    guid = hashlib.sha256(f"zjcs-map11-portrait-911:{png_path.name}".encode()).hexdigest()[:32]
+        guid = hashlib.sha256(f"zjcs-map11-portrait-{current_version()}:{png_path.name}".encode()).hexdigest()[:32]
     meta = f"""fileFormatVersion: 2
 guid: {guid}
 TextureImporter:
@@ -769,7 +770,7 @@ def extract_follower_textures(apk: official_apk.Apk) -> None:
         buf = BytesIO()
         img.save(buf, format="PNG", optimize=False, compress_level=9)
         out_png.write_bytes(buf.getvalue())
-        guid = hashlib.sha256(f"zjcs-map11-follower-tex-911:{name}".encode()).hexdigest()[:32]
+        guid = hashlib.sha256(f"zjcs-map11-follower-tex-{current_version()}:{name}".encode()).hexdigest()[:32]
         meta_path = Path(str(out_png) + ".meta")
         if not meta_path.exists():
             meta = f"""fileFormatVersion: 2

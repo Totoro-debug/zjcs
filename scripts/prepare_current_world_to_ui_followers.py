@@ -1,4 +1,5 @@
 """Restore current original batched world-to-UI attachment and projection classes."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -26,7 +27,7 @@ def verify_pool_base(code):
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code'
     inputs=source.verify_code_files([code/'client-source'/(n+'.cs') for n in NAMES])
     inputs.update(source.verify_code_files([code/'framework-source/GameObjectPool.cs',code/'framework-source/GameObjectPoolBase.cs']))

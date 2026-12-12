@@ -1,4 +1,5 @@
 """Extract original initial/profession skin settings and record their local projection."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -11,7 +12,7 @@ from prepare_unity_profession_photographer import record
 
 def build():
     apk = Apk.current()
-    if apk.version != '911_156995': raise ValueError('Unexpected profession skin-default version')
+    if apk.version != current_version(): raise ValueError('Unexpected profession skin-default version')
     code = apk.source.prepared_path / 'official-code'
     CACHE = apk.source.prepared_path / 'profession-ui'
     code_manifest = code.parent/'code-manifest.json'

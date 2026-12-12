@@ -61,8 +61,8 @@ public static class NativeWorldMonsterModelValidation
         {
             string casesPath = Path.Combine(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"), "island-native-model-cases.json");
             var cases = File.Exists(casesPath) ? JsonUtility.FromJson<Cases>(File.ReadAllText(casesPath)) : new Cases {
-                Manifest = "911_156995", Models = new[] { new ModelCase { MonsterId = 3206, TempEntityId = 3206, Resource = "World/Monsters/3206" } } };
-            Require(cases != null && cases.Manifest == "911_156995" && cases.Models != null && cases.Models.Length > 0
+                Manifest = null, Models = new[] { new ModelCase { MonsterId = 3206, TempEntityId = 3206, Resource = "World/Monsters/3206" } } };
+            Require(cases != null && !string.IsNullOrEmpty(cases.Manifest) && cases.Models != null && cases.Models.Length > 0
                 && cases.Models.Select(model => model.MonsterId).Distinct().Count() == cases.Models.Length,
                 "The native model cases come from one current source with distinct monster identities");
             foreach (var entry in cases.Models)

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Pair staged current NPC resources with their existing Unity loading adapters."""
+from official_source import current_version
 import argparse
 from copy import deepcopy
 import json
@@ -56,7 +57,7 @@ Dumper.add_representer(dict, mapping)
 def stage(work):
     plan_raw = (work / 'npc-fighter-plan.json').read_bytes()
     plan = json.loads(plan_raw)
-    assert plan['manifest'] == json.loads((ROOT / 'official-source.json').read_bytes())['active'] == '911_156995'
+    assert plan['manifest'] == json.loads((ROOT / 'official-source.json').read_bytes())['active'] == current_version()
     assert not (ROOT / RECEIPT).exists()
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
     outputs, partial, inputs = deepcopy(plan['outputs']), [], dict(plan['inputs'])

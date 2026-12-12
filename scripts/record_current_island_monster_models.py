@@ -1,4 +1,5 @@
 """Verify current initial-island monster model coverage and stage its rendered fixture."""
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -16,7 +17,7 @@ RECEIPT = ROOT / 'assets/reference/official-map/current-island-monster-models-so
 
 def build():
     with Apk.current() as apk:
-        if apk.version != '911_156995': raise ValueError('Pinned current source required')
+        if apk.version != current_version(): raise ValueError('Pinned current source required')
         code = apk.source.prepared_path / 'official-code'
         enum = code / 'common-source/Common/MapEntityWorldStageType.cs'
         kinds = {name: int(value) for name, value in re.findall(r'\b(\w+) = (\d+)', enum.read_text('utf-8-sig'))}

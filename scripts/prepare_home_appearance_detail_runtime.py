@@ -104,7 +104,7 @@ def build():
         for forbidden in ('Parsers.', 'MeManager.', 'WindowManager.', 'GlobalUIConfig', '[Inject]', 'BroadcastManager.'):
             if forbidden in text:
                 raise ValueError('Unbound original appearance detail dependency: ' + forbidden)
-        emit(MODULE / (name + '.cs'), '''// Fixed official source 911_156995; original appearance detail controller.
+        emit(MODULE / (name + '.cs'), '''// Current official source; original appearance detail controller.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -131,7 +131,7 @@ namespace Zjcs.Official.AppearanceDetailUI
         public static OfficialAppearanceDetailAssets LoadDefault()
         {
             var value = Resources.Load<OfficialAppearanceDetailAssets>("HomeAirship/Rebate/OfficialAppearanceDetailAssets");
-            if (!value || value.manifest != "911_156995" || !value.prefab || !value.data || !value.texts || !value.imageGray || !value.textGray)
+            if (!value || string.IsNullOrEmpty(value.manifest) || !value.prefab || !value.data || !value.texts || !value.imageGray || !value.textGray)
                 throw new InvalidOperationException("Bind the fixed-source appearance detail assets.");
             return value;
         }

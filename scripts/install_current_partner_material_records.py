@@ -1,4 +1,5 @@
 """Install the staged current partner material records and validated image bindings."""
+from official_source import current_version
 import argparse
 import copy
 import json
@@ -20,7 +21,7 @@ def install(work, workspace):
     assert not (ROOT / RECEIPT).exists()
     plan_path = work / 'current-partner-material-records-plan.json'
     plan = json.loads(plan_path.read_bytes())
-    assert plan['manifest'] == '911_156995' and not plan['pending']
+    assert plan['manifest'] == current_version() and not plan['pending']
     result_path = workspace / 'texture-result.json'
     result = json.loads(result_path.read_bytes())
     terminal_path = workspace / 'texture-exit.json'

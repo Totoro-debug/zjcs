@@ -33,7 +33,7 @@ public static class CreationRandomNameValidation
 
         var actual = new RandomNameRules(officialRows);
         var byId = officialRows.ToDictionary(row=>row.Id);
-        var random = new Random(911156995);
+        var random = new Random(17391);
         foreach(int sex in new[]{0,1,2})
             for(int i=0;i<1000;i++)
             {

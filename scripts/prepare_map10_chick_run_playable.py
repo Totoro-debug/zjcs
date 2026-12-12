@@ -1,4 +1,5 @@
 """Restore the selected client's complete 8417_run prefab without replacing its logic."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -110,7 +111,7 @@ def install(work):
     folder = work / 'map10-chick-run'
     proof = json.loads((folder / RECEIPT.name).read_bytes())
     raw = (folder / DESTINATION.name).read_bytes()
-    if proof['manifest'] != '911_156995' or sha(raw) != proof['output']['sha256']:
+    if proof['manifest'] != current_version() or sha(raw) != proof['output']['sha256']:
         raise ValueError('Use the selected unchanged prefab')
     for path, digest in proof['inputs'].items():
         if sha((ROOT / path).read_bytes()) != digest:

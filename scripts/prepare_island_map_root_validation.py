@@ -1,4 +1,5 @@
 """Stage complete native map-root assets and runtime in the owned Unity project."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -15,7 +16,7 @@ def prepare(work):
         raise ValueError('Use an owned validation workspace')
     project = work / 'world-unity'
     receipt = json.loads((work / 'current-island-map-root-source-manifest.json').read_bytes())
-    if receipt['manifest'] != '911_156995': raise ValueError('Current original map root required')
+    if receipt['manifest'] != current_version(): raise ValueError('Current original map root required')
     for path, digest in receipt['inputs'].items():
         if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest: raise ValueError('Native root input changed: ' + path)
     roots = {'Zjcs.Official.MapRootViews', 'Zjcs.Official.MapPlayerTipDots', 'Zjcs.Offline.World.NativeMap14RootVisibility',

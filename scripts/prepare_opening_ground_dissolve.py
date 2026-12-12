@@ -38,7 +38,7 @@ def build(work):
     # The desktop project retains URP 2D: preserve the native pipeline/pass
     # selection tags as well as every executable variant and render state.
     write(TARGET, translated)
-    guid = hashlib.md5(b'zjcs:opening:ground-dissolve:911_156995').hexdigest()
+    guid = hashlib.md5(('zjcs:opening:ground-dissolve:' + current_version()).encode()).hexdigest()
     meta = f'fileFormatVersion: 2\nguid: {guid}\nShaderImporter:\n  externalObjects: {{}}\n  defaultTextures: []\n  nonModifiableTextures: []\n  userData:\n  assetBundleName:\n  assetBundleVariant:\n'
     write(Path(str(TARGET) + '.meta'), meta.encode())
     bindings = []

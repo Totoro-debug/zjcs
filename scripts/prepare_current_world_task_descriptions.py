@@ -1,4 +1,5 @@
 """Verify current task description rules and stage the island's real task guides."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -15,7 +16,7 @@ def sha(path):
 def record():
     apk = Apk.current()
     source = apk.source
-    if apk.version != '911_156995':
+    if apk.version != current_version():
         raise ValueError('Use the selected official source')
     code = source.prepared_path / 'official-code'
     previous_path = ROOT / 'assets/reference/home-task-condition-reader-source-manifest.json'

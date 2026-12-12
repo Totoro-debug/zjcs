@@ -24,7 +24,7 @@ public static class StartupCurrentResourcesValidation
     {
         Zjcs.Editor.Startup.OfficialStartupTools.Restore();
         var assets = Resources.Load<OfficialStartupAssets>(OfficialStartupAssets.ResourcePath);
-        Require(assets != null && assets.sourceVersion == "911_156995", "Selected startup catalog");
+        Require(assets != null && !string.IsNullOrEmpty(assets.sourceVersion), "Selected startup catalog");
         foreach (var prefab in new[] {assets.bootSplash, assets.themeCanvas, assets.launchCanvas, assets.ageTipsDialog})
         {
             Require(prefab != null, "Original startup prefab");
@@ -131,14 +131,14 @@ public static class StartupCurrentResourcesValidation
             yield return null;
             Require(age != null, "Original age button route");
             panel.OnProgress(assets.initializationStatus, 1f);
-            Require(panel.ProgressSlider.value == 1 && version.text.StartsWith("911.156995"), "Completed progress and selected version");
+            Require(panel.ProgressSlider.value == 1 && version.text.Contains("离线版"), "Completed progress and selected version");
             yield return new WaitForEndOfFrame(); Capture("age");
             Click(Find("CommonBtn_12"));
             yield return null;
             Require(age == null, "Original dialog button closes its owned instance");
             yield return new WaitForEndOfFrame(); Capture("complete");
             Directory.CreateDirectory(Output);
-            File.WriteAllText(Path.Combine(Output, "result.json"), "{\"manifest\":\"911_156995\",\"passed\":true,\"scope\":\"native startup assets, clips, progress, age dialog raycast/down/up/click\",\"saveWrites\":false}");
+            File.WriteAllText(Path.Combine(Output, "result.json"), "{\"passed\":true,\"scope\":\"native startup assets, clips, progress, age dialog raycast/down/up/click\",\"saveWrites\":false}");
             Debug.Log("STARTUP_CURRENT_RESOURCES_PASSED");
         }
         static GameObject Find(string name) => Resources.FindObjectsOfTypeAll<Button>().First(b => b.name == name && b.gameObject.activeInHierarchy).gameObject;

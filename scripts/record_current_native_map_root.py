@@ -1,4 +1,5 @@
 """Record exact platform bindings for the selected native map-root resources."""
+from official_source import current_version
 import json
 from pathlib import Path
 
@@ -11,7 +12,7 @@ RECEIPT = ROOT / 'assets/reference/official-map/current-native-map-root-presenta
 
 def record():
     source = OfficialSource()
-    if source.version != '911_156995': raise ValueError('Current original root source required')
+    if source.version != current_version(): raise ValueError('Current original root source required')
     inputs, dependencies = {}, {}
     names = ('current-island-map-root-source-manifest.json', 'current-map-root-views-source-manifest.json',
         'current-map-player-tip-nodes-source-manifest.json', 'current-native-map-npc-presentation-source-manifest.json',

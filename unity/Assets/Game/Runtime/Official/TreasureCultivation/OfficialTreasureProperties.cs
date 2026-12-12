@@ -1,4 +1,4 @@
-// Original 911 per-item properties; explicit table, player, season and diagnostic boundaries.
+// Original per-item properties; explicit table, player, season and diagnostic boundaries.
 using System;
 using System.Linq;
 using System.Collections.Generic;

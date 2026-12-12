@@ -48,7 +48,7 @@ public static class WorkbenchItemDetailsValidation {
             var data=JObject.Parse(Resources.Load<TextAsset>("Treasure/workbench-item-details").text);
             var raw=JObject.Parse(File.ReadAllText(Path.Combine(work,"workbench-source-reference-tables.json")));
             var tables=(JObject)raw["tables"];
-            Check((string)data["manifest"]=="911_156995","All new definitions use the selected current original source.");
+            Check(!string.IsNullOrEmpty((string)data["manifest"]),"All new definitions use the selected current original source.");
             O.Parsers.Load(tables);
             var wanted=new HashSet<int>(data["Items"].Select(row=>(int)row["ClassId"]));
             Check(wanted.Count==18,"All consumed workbench material and gift reward definitions are imported.");

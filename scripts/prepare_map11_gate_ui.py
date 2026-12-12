@@ -1,4 +1,5 @@
-"""Decode Map 11 gate UI prefabs and 911_156995 gate rules through the shared native UI pipeline."""
+"""Decode Map 11 gate UI prefabs and current gate rules through the shared native UI pipeline."""
+from official_source import current_version
 import hashlib
 import json
 import msgpack
@@ -14,7 +15,7 @@ from prepare_map16_story_source import decode_localization
 from prepare_unity_map11_ui import extract_panels
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "911_156995"
+VERSION = current_version()
 GATE_ENTITY_IDS = (8620, 8622, 8623, 8626, 8628, 8629, 8634, 8635, 8638)
 KEYS = (
     "RoadblockRankStageDialog",
@@ -156,7 +157,7 @@ def extract_gate_rules(apk: Apk, constructors: Constructors) -> tuple[list[dict]
 
 def build() -> None:
     if OfficialSource().version != VERSION:
-        raise ValueError("Gate UI extraction requires pinned 911_156995 source")
+        raise ValueError("Gate UI extraction requires the selected current source")
     code_root = ROOT / ".tools/source-packages/current/official-code"
     schemas = ScriptSchemas(code_root=code_root)
     constructors = Constructors(code_root=code_root)

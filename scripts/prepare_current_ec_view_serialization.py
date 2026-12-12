@@ -1,4 +1,5 @@
 """Verify the current shared view base and retain native managed-reference fields."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -11,7 +12,7 @@ RECEIPT=ROOT/'assets/reference/official-map/current-ec-view-serialization-source
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     original=source.prepared_path/'official-code/client-source/ECViewBase.cs';inputs=source.verify_code_files([original])
     expected,_=logging_adapter(original.read_text('utf-8-sig'))
     expected=re.sub(r'(?m)^\s*//IL_[^\n]*\n','',expected);expected=re.sub(r'\bEcEntity\b','ECViewEntityData',expected)

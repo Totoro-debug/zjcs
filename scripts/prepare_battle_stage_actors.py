@@ -1,4 +1,5 @@
 """Install complete original stage monsters through the shared native actor pipeline."""
+from official_source import current_version
 from pathlib import Path
 import json
 import shutil
@@ -15,7 +16,7 @@ from prepare_current_resource_inputs import prepare
 
 def main():
     source = OfficialSource()
-    assert source.version == '911_156995'
+    assert source.version == current_version()
     entities = (3281, 3282, 3283)
     locations = {}
     with Apk.current() as apk:

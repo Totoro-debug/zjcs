@@ -1,4 +1,5 @@
 """Recover the five exact native prefabs referenced by the selected Home graphs."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -24,7 +25,7 @@ def record_source():
         if sha(ROOT / relative) != expected:
             raise ValueError('Native Home playable payload changed: ' + relative)
     source = OfficialSource()
-    if source.version != '911_156995' or receipt['manifest'] != source.version:
+    if source.version != current_version() or receipt['manifest'] != source.version:
         raise ValueError('Verify shared playable code only against the selected native source')
     code = source.prepared_path / 'official-code'
     framework = code / 'game-framework-source/GameFramework'
@@ -75,7 +76,7 @@ def record_source():
 
 def build():
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Home actor playables require the selected official source')
     graph_path = ROOT / 'unity/Assets/Game/Resources/Home/ActorGraphs/catalog.json'
     graph_proof = ROOT / 'assets/reference/home-actor-graphs-source-manifest.json'

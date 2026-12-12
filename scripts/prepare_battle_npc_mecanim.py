@@ -1,4 +1,5 @@
 """Restore shared NPC Mecanim/application/material bindings from pinned official inputs."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -18,7 +19,7 @@ from prepare_unity_profession_character_resources import asset, guid, meta
 sys.path.insert(0, str(ROOT / '.tools/python-packages'))
 from UnityPy.classes import PPtr
 
-VERSION = '911_156995'
+VERSION = current_version()
 DEST = ROOT / 'unity/Assets/Official/Combat/NpcMecanim'
 RESOURCE = DEST / 'Resources/Combat/NpcMecanim'
 GUID = re.compile(r'guid: ([a-f0-9]{32})')

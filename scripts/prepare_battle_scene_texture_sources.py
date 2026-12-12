@@ -1,5 +1,6 @@
 """Restore every selected scene Low page and the exact original atlas/skin bindings."""
 from __future__ import annotations
+from official_source import current_version
 
 import copy
 import hashlib
@@ -29,7 +30,7 @@ def sha(raw):
 
 def main():
     apk = Apk.current()
-    assert apk.version == "911_156995"
+    assert apk.version == current_version()
     workspace = Path(os.environ["ZJCS_VALIDATION_DIR"]).resolve()
     assert workspace.parent == (ROOT / "output/validation").resolve()
     assert Path(json.loads((workspace / ".zjcs-validation.json").read_text(encoding="utf-8-sig"))["repository"]).resolve() == ROOT.resolve()

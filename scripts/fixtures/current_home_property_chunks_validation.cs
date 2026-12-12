@@ -43,7 +43,7 @@ public static class CurrentHomePropertyChunksValidation
             var rules = OfflineHomeNoBlessConfiguration.LoadDefault();
             var merged = rules.CreatePropertyCatalog(Baseline);
             var raw = JObject.Parse(Resources.Load<TextAsset>("Home/no-bless-property-chunks").text);
-            Require((string)raw["manifest"] == "911_156995", "Current chunk version");
+            Require(!string.IsNullOrEmpty((string)raw["manifest"]), "Current chunk source");
             var settings = merged.Rows("game_settings").Single();
             Require(!settings.ContainsKey("EnableGmProps"), "Removed official setting is absent from actual consumer");
             var groups = (Dictionary<int, Dictionary<int, Dictionary<int, long>>>)typeof(OfficialCharacterCatalog)

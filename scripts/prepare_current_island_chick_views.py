@@ -1,4 +1,5 @@
 """Restore the current rescue NPC's full root/view with original animation closure."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -202,7 +203,7 @@ def install(work):
     if work.parent != ROOT / 'output/validation' or not (work / '.zjcs-validation.json').is_file():
         raise ValueError('Use an owned validation workspace')
     proof = json.loads((work / RECEIPT.name).read_bytes())
-    if proof['manifest'] != '911_156995':
+    if proof['manifest'] != current_version():
         raise ValueError('Use the selected original source')
     for path, digest in proof['inputs'].items():
         if sha((ROOT / path).read_bytes()) != digest:

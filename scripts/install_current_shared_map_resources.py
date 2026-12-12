@@ -1,4 +1,5 @@
 """Install the coupled shared map replacements after their required format checks."""
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -21,7 +22,7 @@ def install(work):
     plan_path = work / 'complete-shared-resource-plan.json'
     plan = json.loads(plan_path.read_bytes())
     digest = sha(plan_path.read_bytes())
-    assert plan['manifest'] == '911_156995' and not plan['pending']
+    assert plan['manifest'] == current_version() and not plan['pending']
     runtime = Path((work / 'runtime-workspace.txt').read_text('utf-8-sig').strip())
     rendering = Path((work / 'render-workspace.txt').read_text('utf-8-sig').strip())
     tests = []

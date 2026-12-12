@@ -69,7 +69,7 @@ def main() -> None:
     assert skill_graph_data["skills"][0]["playables"][0]["resource"].endswith("/playable12660")
     assert "Combat/hurricane-grief-current-skill-graphs" in read(GRAPH_INDEX)["resources"]
     assert "Combat/SkillRules/10598" in read(RULE_PACK_INDEX)["resources"]
-    print("Current hurricane-grief source and native bindings passed: 903_156948, 35% wind hit, movement tear and 12660 wind damage.")
+    print("Current hurricane-grief source and native bindings passed: 35% wind hit, movement tear and 12660 wind damage.")
 
 
 if __name__ == "__main__":

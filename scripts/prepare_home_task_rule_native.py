@@ -1,4 +1,5 @@
 """Bind the original commission-rule window, ordered text and local refresh macros."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -155,7 +156,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.check:
         receipt = json.loads(RECEIPT.read_text('utf8'))
-        if receipt['manifest'] != '911_156995': raise ValueError('Unexpected original source')
+        if receipt['manifest'] != current_version(): raise ValueError('Unexpected original source')
         binary_inputs = {}
         for kind in ('inputs', 'outputs'):
             for relative, expected in receipt[kind].items():

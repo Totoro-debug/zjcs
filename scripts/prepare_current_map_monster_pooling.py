@@ -1,4 +1,5 @@
 """Migrate the original map monster pool, sharing the original TTL pool implementation."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -24,7 +25,7 @@ def meta(path, assembly=False):
 
 def build():
     source = OfficialSource()
-    if source.version != '911_156995': raise ValueError('Pinned source required')
+    if source.version != current_version(): raise ValueError('Pinned source required')
     original = source.prepared_path / 'official-code'
     path = original / 'client-source/MapMonsterLoadHandler.cs'
     inputs = source.verify_code_files([path, original / 'client-source/AppearanceSystem.Runtime/AppearanceAddressUtils.cs',

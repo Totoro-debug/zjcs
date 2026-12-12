@@ -1,4 +1,5 @@
 """Restore the current FightMainPanel's authored StoryNodeRegister bindings."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -19,7 +20,7 @@ def identity(path):
 def prepare(write=False):
     source = OfficialSource()
     proof = json.loads(PROOF.read_bytes())
-    if proof['manifest'] != source.version or source.version != '911_156995':
+    if proof['manifest'] != source.version or source.version != current_version():
         raise ValueError('Use the selected current battle HUD source')
     panel, = [row for row in proof['prefabs'] if row['name'] == 'FightMainPanel']
     # The historical selection_basis is a runtime catalog that is subsequently
@@ -33,7 +34,10 @@ def prepare(write=False):
     export = json.loads((cache / 'native-export-source-manifest.json').read_bytes())
     code_raw = (source.prepared_path / 'code-manifest.json').read_bytes()
     # Cache relocation retained the export receipt's original byte identity.
-    old_code = code_raw.replace(b'.tools/source-packages/current/', b'.tools/source-packages/current/911_156995/')
+    old_code = code_raw.replace(
+        b'.tools/source-packages/current/',
+        b'.tools/source-packages/current/' + source.version.encode() + b'/',
+    )
     if (inputs['manifest'] != source.version or export['manifest'] != source.version or not export['completed']
             or export['input_manifest_sha256'] != identity(cache / 'source-manifest.json')['sha256']
             or export['code_manifest_sha256'] not in (hashlib.sha256(code_raw).hexdigest(), hashlib.sha256(old_code).hexdigest())):

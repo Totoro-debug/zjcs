@@ -1,4 +1,5 @@
 """Stage original tip lifecycle checks using the native ChatMsgTip legacy clip."""
+from official_source import current_version
 import argparse,json,shutil
 from pathlib import Path
 from official_apk import ROOT
@@ -12,7 +13,7 @@ def prepare(work):
 def stage_tips(work):
     project=work.resolve()/'world-unity';modules=stage_runtime_modules(project,ROOT/'unity/Assets/Game/Runtime',{'Zjcs.Official.UiTips'})
     proof=json.loads((work/'current-ui-tips-source-manifest.json').read_bytes())
-    if proof['manifest']!='911_156995':raise ValueError('Pinned current tip source required')
+    if proof['manifest']!=current_version():raise ValueError('Pinned current tip source required')
     for relative,digest in proof['staged_outputs'].items():
         source=work/'ui-tips-assets'/relative
         if sha(source.read_bytes())!=digest:raise ValueError('Changed staged native tip clip')

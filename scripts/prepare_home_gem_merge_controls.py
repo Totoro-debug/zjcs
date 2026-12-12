@@ -12,7 +12,7 @@ from prepare_pet_score_chest_preview import original_method
 DEST = ROOT/'unity/Assets/Game/Runtime/Official/HomeGemMergeUI'
 RECEIPT = ROOT/'assets/reference/home-gem-merge-controls-source-manifest.json'
 NAMES = ('GemMergePanelListPanel', 'GemMergePanelListPanelItem', 'GemMergePanelCenterItem', 'GemMergePanel')
-HEADER = '''// Fixed official source 911_156995; original gem merge controls.
+HEADER = '''// Current official source; original gem merge controls.
 using System;
 using System.Collections.Generic;
 using System.Linq;

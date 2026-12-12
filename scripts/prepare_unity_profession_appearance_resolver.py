@@ -1,4 +1,5 @@
 """Port game-owned appearance resolution and package its current configuration projection."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -53,7 +54,7 @@ def build():
         return next(path for path in candidates if path.is_file())
     manifest_path = CODE.parent.parent / "code-manifest.json"
     manifest = json.loads(manifest_path.read_bytes())
-    if manifest['manifest'] != '911_156995' or apk.version != manifest['manifest']:
+    if manifest['manifest'] != current_version() or apk.version != manifest['manifest']:
         raise ValueError('Appearance resolver code version changed')
     assemblies = []
     for name in ('Assembly-CSharp.dll', 'Console.dll'):

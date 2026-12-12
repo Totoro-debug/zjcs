@@ -1,4 +1,5 @@
 """Port the original task list row, its button/status lifecycle and standard row controller."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -96,7 +97,7 @@ def migrate_base(text):
 
 def build():
     with Apk.current() as apk:
-        if apk.version != '911_156995':
+        if apk.version != current_version():
             raise ValueError('Review task row controls before changing the selected source')
         code = apk.source.prepared_path / 'official-code'
         sources = [code / 'client-source' / (name + '.cs') for name in ('BaseTaskListLiteItem', 'TaskListLiteItemForUsually')]

@@ -65,7 +65,7 @@ namespace Zjcs.Offline.NpcAdventureUI
         public OfflineNpcSelectionData(N.NpcSelectionAssets assets)
         {
             this.assets=assets ? assets : throw new ArgumentNullException(nameof(assets));
-            if(assets.Manifest!="911_156995")throw new InvalidOperationException("Use current native NPC selection data.");
+            if(string.IsNullOrEmpty(assets.Manifest))throw new InvalidOperationException("Use current native NPC selection data.");
             npcs=assets.Npcs.ToDictionary(row=>row.Id);
             professions=assets.Professions.ToDictionary(row=>row.ClassId);
             items=assets.Items.ToDictionary(row=>row.ClassId,row=>new Info(row));

@@ -1,4 +1,5 @@
 """Install fully staged current terrain closures after format and ownership checks."""
+from official_source import current_version
 import argparse
 import hashlib
 import importlib.metadata
@@ -27,7 +28,7 @@ def install(work):
         staged_receipt = work / f'map{number}-bound-source-manifest.json'
         plan = json.loads(staged_receipt.read_bytes())
         assert compatibility_path.stat().st_mtime_ns >= staged_receipt.stat().st_mtime_ns
-        assert plan['manifest'] == '911_156995' and plan['mapClassId'] == number
+        assert plan['manifest'] == current_version() and plan['mapClassId'] == number
         assert compatibility[str(number)]['same_format'] and not compatibility[str(number)]['differences']
         destination = ROOT / plan['destination']
         assert destination == ROOT / f'unity/Assets/Official/World/Map/{number}/NativeTerrain'

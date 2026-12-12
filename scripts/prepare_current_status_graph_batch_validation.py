@@ -1,4 +1,5 @@
 """Run each actual current status graph through the shared PlayMode fixture."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -38,7 +39,7 @@ def prepare_batch(work, catalogs):
     for name in catalogs:
         receipt = json.loads((ROOT / 'assets/reference/battle-animation' / (name + '-source-manifest.json')).read_bytes())
         catalog = json.loads((ROOT / 'unity/Assets/Game/Resources/Combat' / (name + '.json')).read_bytes())
-        if receipt['manifest'] != '911_156995' or catalog['manifest'] != receipt['manifest']:
+        if receipt['manifest'] != current_version() or catalog['manifest'] != receipt['manifest']:
             raise ValueError('Batch validation requires the selected current source')
         visual_ids = {row['entity_id'] for row in receipt['current_managed_views']['pointers']}
         first = catalog['graphs'][0]

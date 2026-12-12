@@ -1,4 +1,5 @@
 """Recover the original waiting icon GUID and parser-selected action sprites."""
+from official_source import current_version
 import argparse,hashlib,json
 from pathlib import Path
 from official_apk import ROOT
@@ -23,7 +24,7 @@ def prepare(work):
     if work.parent!=ROOT/'output/validation' or not (work/'.zjcs-validation.json').is_file():raise ValueError('Owned validation workspace required')
     recovery=IslandNpcRecovery(bundle='defaultpackage_assets_prefabs_ecentity_map_maproot_maproot_10.bundle');binding=WaitingBinding(work,recovery=recovery,allow_checkpoint=True);apk=recovery.apk
     try:
-        if apk.version!='911_156995':raise ValueError('Pinned current source required')
+        if apk.version!=current_version():raise ValueError('Pinned current source required')
         snapshot=work/'map-character-waiting-config.json';config=json.loads(snapshot.read_bytes())
         if config['Manifest']!=apk.version or not config['Rows']:raise ValueError('Run the original ChatActionInfoParser before recovering resources')
         binding.inputs[snapshot.relative_to(ROOT).as_posix()]=sha(snapshot.read_bytes())

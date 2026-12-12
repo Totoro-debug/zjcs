@@ -1,4 +1,5 @@
 """Refresh only installed Map12 stateful geometry from current managed-reference switches."""
+from official_source import current_version
 import argparse
 from copy import deepcopy
 import json
@@ -145,7 +146,7 @@ def stage(work):
         inputs[path] = sha(raw)
         return raw
 
-    assert json.loads(read('official-source.json'))['active'] == source.version == '911_156995'
+    assert json.loads(read('official-source.json'))['active'] == source.version == current_version()
     history = json.loads(read('assets/reference/official-map/map12-unity-source-manifest.json'))
     coordinate = json.loads(read('assets/reference/official-map/map12-coordinate-source-manifest.json'))
     static = json.loads(read(STATIC))

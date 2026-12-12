@@ -1,4 +1,5 @@
 """Refresh only installed detail skeleton/atlas bindings from current native objects."""
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -51,7 +52,7 @@ def refresh(work, *, selection=None, dependency_receipt=None, destination=RECEIP
         suffix = name + '-packets' if name != 'format-changes' else name
         path = 'assets/reference/current-partner-detail-' + suffix + '-source-manifest.json'
         proof = json.loads(read(path))
-        assert proof['manifest'] == '911_156995'
+        assert proof['manifest'] == current_version()
         for row in proof['outputs']:
             candidate = ROOT / row['path']
             if candidate.is_file() and sha(candidate.read_bytes()) == row['sha256']:
@@ -91,7 +92,7 @@ def refresh(work, *, selection=None, dependency_receipt=None, destination=RECEIP
         object_bindings[identity] = pointer
     if dependency_receipt:
         extra = json.loads(read(dependency_receipt))
-        assert extra['manifest'] == '911_156995'
+        assert extra['manifest'] == current_version()
         for row in extra['outputs']:
             assert sha(read(row['path'])) == row['sha256']
             assert sha(read(row['path'] + '.meta')) == row['meta_sha256']

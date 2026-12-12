@@ -1,4 +1,5 @@
 """Recover complete original Home action and player decision graph connections."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -57,7 +58,7 @@ def prepare(stage):
         raise ValueError('Select an existing isolated validation session')
     records, source_types, graphs, references = {}, set(), {}, {}
     with Apk.current() as apk:
-        if apk.version != '911_156995':
+        if apk.version != current_version():
             raise ValueError('Use the selected current Home graphs')
         code = apk.source.prepared_path / 'official-code'
         schemas = CurrentSchemas()
@@ -164,7 +165,7 @@ def install(stage):
     if stage == validation_root() or not stage.is_relative_to(validation_root()) or not stage.is_dir():
         raise ValueError('Select an existing isolated validation session')
     proof = json.loads((stage/RECEIPT.name).read_bytes())
-    if proof['manifest'] != OfficialSource().version or proof['manifest'] != '911_156995':
+    if proof['manifest'] != OfficialSource().version or proof['manifest'] != current_version():
         raise ValueError('Staged actor graphs differ from the selected official source')
     expected = {PAYLOAD, Path(str(PAYLOAD)+'.meta'), Path(str(PAYLOAD.parent)+'.meta')}
     if {ROOT/path for path in proof['outputs']} != expected:

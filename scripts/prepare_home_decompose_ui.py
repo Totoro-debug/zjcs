@@ -16,7 +16,7 @@ NAMES = ('DecomposePanel', 'DecomposePanelListItem', 'DecomposePreviewContent',
     'DecomposePreviewItem', 'DecomposePreviewContentSimpleController',
     'DecomposePreviewContentScrollRectController', 'IDecomposePreviewContentController',
     'EquipSplitPanelDetailPanelQuickSelectItem', 'EquipSplitPanelSelectedType')
-HEADER = """// Fixed official source 911_156995; original furnace decompose controller.
+HEADER = """// Current official source; original furnace decompose controller.
 using System;
 using System.Collections.Generic;
 using System.Linq;

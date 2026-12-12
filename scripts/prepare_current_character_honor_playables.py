@@ -1,4 +1,5 @@
 """Port the complete current honor-title provider, async machine and handler."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -42,7 +43,7 @@ def convert(name,raw):
         anchor='\tpublic override void Init('
         text=text.replace(anchor,'\tprivate IHonorTitleState State { get; set; }\n\n'+anchor)
         text=text.replace('base.Init(ecPlayableSupporterView, serviceProvider);','base.Init(ecPlayableSupporterView, serviceProvider);\n\t\tState = (IHonorTitleState)ServiceProvider.GetService(typeof(IHonorTitleState)) ?? throw new InvalidOperationException("Bind the original honor-title state.");')
-    return '''// Complete selected original 911_156995 class; explicit shared-state and resource boundaries.
+    return '''// Complete selected original class; explicit shared-state and resource boundaries.
 namespace '''+NS+'''
 {
 using Object=UnityEngine.Object;
@@ -84,7 +85,7 @@ namespace Zjcs.Official.CharacterHonorPlayables
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code'
     inputs=source.verify_code_files([code/'client-source'/(n+'.cs') for n in (*NAMES,'MyPlayableAnimation','IPlayerLiteInfoManager','ECPlayableBaseHandler','IECPlayableSupporter')]+[code/'common-source/Common'/(n+'.cs') for n in ('CharacterComponent','WorldMapCharacterComponent','PlayerLiteInfo','PlayerAppearanceDataWrap','AppearanceData','HonorType')])
     for folder in (DEST,NATIVE):folder.mkdir(parents=True,exist_ok=True);meta(folder)

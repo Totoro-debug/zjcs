@@ -1,4 +1,5 @@
 """Port the complete selected home-skin configuration and its original asset."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -43,7 +44,7 @@ def extract(source):
 
 def prepare():
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Use the selected original skin configuration')
     code = source.prepared_path / 'official-code/client-source'
     originals = [code / (name + '.cs') for name in ('HomeSkinConfig', 'RandomRewardLeavePrefabConfig')]

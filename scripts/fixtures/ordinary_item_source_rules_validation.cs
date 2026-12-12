@@ -258,7 +258,7 @@ namespace Zjcs.Validation.OrdinarySources
                     if (shape == 12) { config.Rewards[601] = Array.Empty<KeyValuePair<int, double>>(); config.Rewards[603] = new[] { new KeyValuePair<int, double>(41400, 1) }; }
                     Compare(config);
                 }
-                var random = new System.Random(911156995);
+                var random = new System.Random(17391);
                 for (int trial = 0; trial < 1200; trial++) {
                     var rows = Enumerable.Range(0, random.Next(0, 6)).Select(index => Area(11 + index, 10 + index)).ToArray();
                     var config = Map(rows);

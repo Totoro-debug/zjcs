@@ -1,4 +1,5 @@
 """Stage the current material source hash in the existing battle HUD catalog."""
+from official_source import current_version
 import argparse, copy, hashlib, json, re, subprocess
 from pathlib import Path
 from official_apk import ROOT
@@ -22,7 +23,7 @@ def stage(work):
         assert path not in dirty,('Concurrent edit',path)
         raw=(ROOT/path).read_bytes(); inputs[path]=sha(raw); return raw
     old_proof,current,png=json.loads(read(HISTORY)),json.loads(read(CURRENT)),json.loads(read(PNG))
-    assert current['manifest']==png['manifest']=='911_156995'
+    assert current['manifest']==png['manifest']==current_version()
     old_raw=subprocess.check_output(['git','show',REVISION+':'+SOURCE],cwd=ROOT)
     raw=read(SOURCE); record,=[r for r in current['outputs'] if r['path']==SOURCE]
     assert sha(old_raw)==old_proof['input_sha256'] and sha(raw)==record['sha256']
@@ -43,7 +44,7 @@ def stage(work):
     read('scripts/stage_current_hud_material_binding.py')
     for name,digest in inputs.items(): assert sha((ROOT/name).read_bytes())==digest,name
     dest.mkdir();(dest/'OfficialBattleHudMaterialAssets.asset').write_bytes(updated)
-    plan=dict(manifest='911_156995',inputs=inputs,historical_revision=REVISION,historical_source_sha256=sha(old_raw),
+    plan=dict(manifest=current_version(),inputs=inputs,historical_revision=REVISION,historical_source_sha256=sha(old_raw),
               output=dict(path=CATALOG,previous_sha256=sha(asset),sha256=sha(updated),meta_sha256=sha(meta)),
               operation='Update the existing HUD material catalog source hash after verified current shader and PNG replacements; preserve all other fields and bindings.')
     (dest/'plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')

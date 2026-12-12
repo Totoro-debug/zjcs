@@ -3,6 +3,7 @@
 This reference payload never replaces an installed runtime rule or marks a
 building as playable. The selected APK/CDN reader verifies every input.
 """
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -42,8 +43,8 @@ def recover():
     source = OfficialSource()
     apk = Apk.current()
     try:
-        if apk.version != source.version or source.version != '911_156995':
-            raise ValueError('Building reference inputs must use the selected 911_156995 source')
+        if apk.version != source.version or source.version != current_version():
+            raise ValueError('Building reference inputs must use the selected current source')
         code = source.prepared_path / 'official-code'
         code_manifest = code.parent / 'code-manifest.json'
         code_receipt = json.loads(code_manifest.read_bytes())

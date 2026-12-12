@@ -1,5 +1,6 @@
 """Bind current native skill Sprites to battle and character consumers."""
 from __future__ import annotations
+from official_source import current_version
 
 import argparse
 import hashlib
@@ -53,7 +54,7 @@ def stage(work):
             if identity(ROOT / row['path']) != row:
                 raise ValueError('Preserve a changed installed skill icon output: ' + row['path'])
     primary = json.loads(SOURCE.read_bytes())
-    if primary['manifest'] != '911_156995':
+    if primary['manifest'] != current_version():
         raise ValueError('Migrate the selected profession icon closure first')
     for row in primary['outputs']:
         if identity(ROOT / row['path']) != row:

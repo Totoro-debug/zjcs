@@ -1,4 +1,5 @@
 """Record only the actual full-source Home rebate inputs exercised by Unity."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -55,7 +56,7 @@ def record(work, run):
               'home-airship-activity-banner-native']
     shared_paths = ['assets/reference/' + name + '-source-manifest.json' for name in shared]
     tools = ['scripts/record_home_rebate_runtime.py', 'scripts/test_home_airship_runtime.ps1']
-    proof = dict(manifest='911_156995', tested_sources=inputs,
+    proof = dict(manifest=current_version(), tested_sources=inputs,
         shared_sources={path: sha(ROOT / path) for path in shared_paths},
         tools={path: sha(ROOT / path) for path in tools},
         scope='Actual full-source Home scene, native right-side activity slot, live function-menu recommendation, original Activity graph, original overview/introduction/pay-detail/take/three-second-confirmation/award chain, durable cash and incremental claim with both costumes once, native Airship banner rotation/world click, cold reload and exit with an open native page. Windows Player and other Airship activities remain pending.')

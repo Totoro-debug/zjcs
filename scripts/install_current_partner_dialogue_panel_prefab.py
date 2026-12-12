@@ -1,4 +1,5 @@
 """Install the current partner dialogue panel after isolated option-flow validation."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -42,7 +43,7 @@ def install(work):
     marker=load(work/'.zjcs-validation.json');assert marker['format']==1 and Path(marker['repository']).resolve()==ROOT
     project=work/'focused-unity';assert not (project/'Temp/UnityLockfile').exists()
     plan=load(work/'partner-dialogue-panel-plan.json');candidate=work/'partner-dialogue-panel-candidate.prefab'
-    assert plan['manifest']=='911_156995' and plan['format_changed'] and not plan['installed']
+    assert plan['manifest']==current_version() and plan['format_changed'] and not plan['installed']
     assert plan['output']['path']==TARGET and sha(candidate.read_bytes())==plan['output']['sha256'] and not (ROOT/RECEIPT).exists()
     for path,digest in plan['inputs'].items():assert sha((ROOT/path).read_bytes())==digest,path
     assert sha((ROOT/TARGET).read_bytes())==plan['output']['previous_sha256']

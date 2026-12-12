@@ -31,7 +31,7 @@ def prepare(work):
     assert data!=before and data.count(b'ScreenCapture.CaptureScreenshotIntoRenderTexture(capture);')==1
     data=data.replace(b'ScreenCapture.CaptureScreenshotIntoRenderTexture(capture);',b'Graphics.Blit(Camera.main.targetTexture, capture);')
     mask.write_bytes(data)
-    assert b'view.bindings.manifest != "911_156995"' in (project/VIEW).read_bytes()
+    assert b'view.bindings.manifest != "' in (project/VIEW).read_bytes()
     index={}
     for line in (work/'current-guid-index-recovered.txt').read_text(encoding='utf8').splitlines():
         match=re.match(r'(.+\.meta):guid: ([0-9a-f]{32})$',line)

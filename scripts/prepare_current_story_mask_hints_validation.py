@@ -1,4 +1,5 @@
 """Stage a real native claim-hint render and record the shared localizer binding."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -34,7 +35,7 @@ def prepare(work):
               ROOT / 'assets/reference/official-map/story-mask-runtime-source-manifest.json',
               fixture, Path(__file__).resolve())
     output = ROOT / 'assets/reference/official-map/current-initial-story-mask-localization-source-manifest.json'
-    output.write_text(json.dumps(dict(manifest='911_156995',
+    output.write_text(json.dumps(dict(manifest=current_version(),
         inputs={p.relative_to(ROOT).as_posix(): sha(p) for p in inputs},
         outputs={('unity/' + relative): sha(ROOT / 'unity' / relative) for relative in relatives},
         scope='Home onboarding and the initial island share the original referenced tip translations and the existing native mask localizer. Original hint parameters and full story/window integration remain separate.'),

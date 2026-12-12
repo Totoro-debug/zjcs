@@ -1,4 +1,5 @@
 """Stage the existing timeline catalog binding for its current PNG source."""
+from official_source import current_version
 import argparse
 import copy
 import hashlib
@@ -38,7 +39,7 @@ def stage(work):
 
     current, history = json.loads(read(CURRENT)), json.loads(read(HISTORY))
     png_receipt = json.loads(read(PNG_RECEIPT))
-    assert current['manifest'] == png_receipt['manifest'] == '911_156995'
+    assert current['manifest'] == png_receipt['manifest'] == current_version()
     change, = [row for row in current['outputs'] if row['path'] == SOURCE]
     assert change['changed_fields'] == ['/textures/8']
     previous = subprocess.check_output(['git', 'show', REVISION + ':' + SOURCE], cwd=ROOT)
@@ -63,7 +64,7 @@ def stage(work):
     for name, digest in inputs.items(): assert sha((ROOT / name).read_bytes()) == digest, name
     stage_dir.mkdir()
     (stage_dir / 'OfficialBattleTimelineAssets.asset').write_bytes(new_asset)
-    plan = dict(manifest='911_156995', inputs=inputs, historical_revision=REVISION,
+    plan = dict(manifest=current_version(), inputs=inputs, historical_revision=REVISION,
                 historical_source_sha256=sha(previous), texture_path=png,
                 output=dict(path=CATALOG, previous_sha256=sha(old_asset), sha256=sha(new_asset),
                             meta_sha256=sha(meta)),

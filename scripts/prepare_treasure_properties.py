@@ -92,7 +92,7 @@ def build_code(read):
     defaults='\n'.join(method('ITreasureEffect',sig) for sig in ('public virtual int GetLevelMaxHitCount(', 'public virtual int GetMaxHitCount('))
     condition=read('TreasureSuitPropCondition').split('namespace Common;\n',1)[1]
     model=read('$TreasurePropertyPorts').replace('/*INFO_LEVEL*/',info_level).replace('/*TASK_METHODS*/',task_methods).replace('/*SUIT_METHODS*/',suit+'\n'+activated).replace('/*EFFECT_DEFAULTS*/',defaults).replace('/*CONDITIONS*/',condition).replace('/*NUMBER*/',method('Formula','public static double Long2Double('))
-    return ('// Original 911 per-item properties; explicit table, player, season and diagnostic boundaries.\n'
+    return ('// Original per-item properties; explicit table, player, season and diagnostic boundaries.\n'
         'using System;\nusing System.Linq;\nusing System.Collections.Generic;\nusing PropType=System.Int32;\nusing SubRank=System.Int32;\n'
         'using Player=Zjcs.Official.TreasureProperties.ITreasurePropertyPlayer;\nusing PlayerItemParamTreasureWrap=Zjcs.Official.TreasureCultivation.TreasureState;\n'
         'namespace Zjcs.Official.TreasureProperties {\n'+model+calc+derived+formula+queries+'\n'.join(providers)+'\n}\n').replace('JsonUtils.ToJson(self.StarPropTypes)','string.Join(",",self.StarPropTypes)')

@@ -1,4 +1,5 @@
 """Migrate original player appearance lifecycle and animation-name formatting."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -37,7 +38,7 @@ def build():
     apk=Apk.current();CODE=apk.source.prepared_path/'official-code/client-source'
     work=validation_directory()
     code_manifest=CODE.parent.parent/'code-manifest.json';manifest=json.loads(code_manifest.read_bytes())
-    if manifest['manifest']!='911_156995' or apk.version!=manifest['manifest']:raise ValueError('Player appearance code source changed')
+    if manifest['manifest']!=current_version() or apk.version!=manifest['manifest']:raise ValueError('Player appearance code source changed')
     assemblies=[]
     for name in ('Assembly-CSharp.dll','Console.dll'):
         assembly=CODE.parent/'managed/decoded'/name
@@ -134,7 +135,7 @@ public static class ProfessionAppearanceAnimationNames
     from prepare_unity_profession_reward_sprites import Dumper,fields,source_header
     import yaml
     apk=Apk.current();bundle='defaultpackage_assets_scriptableconfig_modules_appearance.bundle'
-    if apk.version!='911_156995':raise ValueError('Original animation-rule bundle changed')
+    if apk.version!=current_version():raise ValueError('Original animation-rule bundle changed')
     original_asset=apk.asset(bundle,'/AppearanceAnimNameCombineRule.asset')
     schemas=CurrentSchemas()
     original=schemas.read(original_asset)

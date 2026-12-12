@@ -1,4 +1,5 @@
 """Install current daily challenge data after its isolated battle replay."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -18,7 +19,7 @@ def install(stage_work, test_work, result):
         assert marker['format'] == 1 and Path(marker['repository']).resolve() == ROOT
     stage = stage_work / 'daily-challenge-data-stage'
     plan = json.loads((stage / 'plan.json').read_bytes())
-    assert plan['manifest'] == '911_156995' and plan['format_changed'] and not plan['installed']
+    assert plan['manifest'] == current_version() and plan['format_changed'] and not plan['installed']
     assert not (ROOT / RECEIPT).exists()
     assert json.loads((result / 'native-hit-result.json').read_bytes())['passed'] is True
     assert (result / 'daily-challenge-battle.png').is_file()

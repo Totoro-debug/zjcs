@@ -1,4 +1,5 @@
 """Install current island Wwise packages for the shared Windows engine."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -28,7 +29,7 @@ def build(work):
     source_path = ROOT / 'unity/Assets/Official/World/Map/10/Source/island-stories.json'
     source_receipt = ROOT / 'assets/reference/official-map/current-map10-story-source-manifest.json'
     proof = json.loads(source_receipt.read_bytes())
-    if proof['manifest'] != '911_156995' or proof['output'] != identity(source_path):
+    if proof['manifest'] != current_version() or proof['output'] != identity(source_path):
         raise ValueError('Current island story source changed')
     story = json.loads(source_path.read_bytes())
     voice_keys = {row['VoiceEventKey'] for row in story['dialogues']
@@ -62,7 +63,7 @@ def build(work):
     keys = voice_keys | effect_keys | set(music.values()) | {'Voice_StopAll'}
     events, actions, banks = [], {}, set()
     staged = {}
-    with AudioSource(expected_version='911_156995', work_directory=work) as audio:
+    with AudioSource(expected_version=current_version(), work_directory=work) as audio:
         for key in sorted(keys):
             identifier, names = audio.load_event(key)
             if not names:
@@ -91,10 +92,10 @@ def build(work):
             staged[PACKAGES / filename] = convert_android_package_to_windows(raw)
             catalog_packages.append(dict(file=filename, bank=bank, language='zh_CN' if '_zh_cn_' in name else ''))
             package_proofs.append(dict(bank=bank, original=name, source=audio.receipts()[name]))
-        catalog = dict(manifest='911_156995', sdk_version='2022.1.18.8567', mapClassId=10, packages=catalog_packages,
+        catalog = dict(manifest=current_version(), sdk_version='2022.1.18.8567', mapClassId=10, packages=catalog_packages,
             music=music, stopVoiceEvent='Voice_StopAll', voices=sorted(voice_keys), events=events)
         staged[CATALOG] = (json.dumps(catalog, ensure_ascii=False, indent=2) + '\n').encode('utf8')
-        receipt = dict(manifest='911_156995', apk_sha256=audio.selected.apk_sha256,
+        receipt = dict(manifest=current_version(), apk_sha256=audio.selected.apk_sha256,
             inputs=[identity(source_path), identity(source_receipt), identity(legacy_mapping), identity(PACKAGES / 'Minimum.pck')],
             tables=inputs, code=code_proofs, packages=package_proofs, routing_packages=audio.receipts(),
             events=events, actions=list(actions.values()), objects=objects, edges=edges, media=media,

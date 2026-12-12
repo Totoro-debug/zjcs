@@ -1,4 +1,5 @@
 """Restore complete current low-HP visibility using the shared map UI lifecycle."""
+from official_source import current_version
 import json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -13,7 +14,7 @@ def normalized(text):return re.sub(r'\s+','',re.sub(r'//[^\n]*','',text))
 
 def prepare():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code'
     originals=[code/'client-source'/f for f in ('MapMePlayerLowHpShowHpSlider.cs','MapMeCharacterUIBase.cs')]+[code/'common-source/Common/CharacterComponent.cs']
     inputs=source.verify_code_files(originals)

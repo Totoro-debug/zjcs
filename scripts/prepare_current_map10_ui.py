@@ -1,4 +1,5 @@
 """Recover the selected client's common world UI for the initial island."""
+from official_source import current_version
 import argparse
 
 from official_apk import Apk, ROOT
@@ -10,7 +11,7 @@ from prepare_unity_map13_sources import encode, meta, sha, source_path, write
 
 def prepare_context():
     apk = Apk.current()
-    if apk.version != '911_156995':
+    if apk.version != current_version():
         raise ValueError('Initial island UI requires the selected official source')
     code = apk.source.prepared_path / 'official-code'
     schemas = ScriptSchemas(code_root=code)

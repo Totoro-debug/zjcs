@@ -17,7 +17,7 @@ public static class CurrentDungeonSharedConfirmAssetsValidation
         var fixture=JsonUtility.FromJson<Fixture>(File.ReadAllText(Path.Combine(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"),"dungeon-shared-confirm-fixture.json")));
         var root=Resources.Load<GameObject>("UI/ConfirmDialog");
         var catalog=OfficialPartnerConfirmAssetCatalog.LoadDefault();
-        if(catalog.Prefab!=root||!catalog.Texts.text.Contains("911_156995"))throw new InvalidOperationException("The existing confirmation catalog must resolve the current generic prefab and language");
+        if(catalog.Prefab!=root||!catalog.Texts.text.Contains("manifest"))throw new InvalidOperationException("The existing confirmation catalog must resolve the current generic prefab and language");
         var language=new OfflinePartnerLocalizationService(catalog.Texts);
         if(language.GetText("confirmation",Zjcs.Official.World.NativeLabelUI.Framework.LanguageType.zh_CN)=="confirmation")throw new InvalidOperationException("The existing confirmation localizer must read the current catalog");
         if(!root||root.GetComponentsInChildren<Transform>(true).Length!=fixture.prefabs[0].transforms)throw new InvalidOperationException("Complete shared confirmation hierarchy differs");

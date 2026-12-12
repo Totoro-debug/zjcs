@@ -1,4 +1,5 @@
 """Stage current shared skill assets and original managed fields for Unity import checks."""
+from official_source import current_version
 import hashlib
 import json
 import os
@@ -16,7 +17,7 @@ def prepare(work):
     project = work / 'unity-project'
     receipt = ROOT / 'assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json'
     proof = json.loads(receipt.read_bytes())
-    assert proof['manifest'] == '911_156995'
+    assert proof['manifest'] == current_version()
     assets = ROOT / 'unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs'
     native = ROOT / '.tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets'
     payloads = list(proof['outputs'])

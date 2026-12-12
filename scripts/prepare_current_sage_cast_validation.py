@@ -1,4 +1,5 @@
 """Stage selected current Sage casts using the production EC view and native leaves."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -16,7 +17,7 @@ def prepare_cast(work, name):
                       'sage-dark-blast': ('SageDarkBlastGraphs', 12120)}[name]
     receipt = json.loads((ROOT / 'assets/reference/battle-animation' /
         (name + '-current-skill-graphs-source-manifest.json')).read_bytes())
-    if receipt['manifest'] != '911_156995':
+    if receipt['manifest'] != current_version():
         raise ValueError('Cast must use the selected current source')
     payloads = list(receipt['outputs'])
     for external in receipt['external_assets']:

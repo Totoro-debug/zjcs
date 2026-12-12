@@ -1,3 +1,4 @@
+from official_source import current_version
 import hashlib
 import json
 import unittest
@@ -13,7 +14,7 @@ class BattleUnitBarRuntimeTests(unittest.TestCase):
         proof=json.loads((ROOT/'assets/reference/battle-hud/current-unit-bars-source-manifest.json').read_bytes())
         runtime=build_unit_bars_runtime(source,manifest=proof['manifest'])
         runtime['sourceSha256']=hashlib.sha256(source_path.read_bytes()).hexdigest()
-        self.assertEqual(proof['manifest'],'911_156995')
+        self.assertEqual(proof['manifest'],current_version())
         self.assertEqual(len(runtime['entities']),593)
         self.assertEqual(len(source['templates']),8)
         for row in proof['outputs']:

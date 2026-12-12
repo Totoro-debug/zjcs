@@ -1,4 +1,5 @@
 """Recover current native item icons and the original delegate item/piece closure."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -110,7 +111,7 @@ class TaskItemBinding(HomeTaskWindowBinding):
 def build(work):
     from official_source import OfficialSource
     source = OfficialSource()
-    if source.version != '911_156995': raise ValueError('Review task item source')
+    if source.version != current_version(): raise ValueError('Review task item source')
     code = source.prepared_path / 'official-code'
     port_piece(code)
     metadata(CATALOG)

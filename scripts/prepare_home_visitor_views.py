@@ -1,4 +1,5 @@
 """Lower the selected original native visitor views and their service boundaries."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -84,7 +85,7 @@ def lower_view(name, text):
 
 def prepare():
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Use the selected original visitor source')
     code = source.prepared_path / 'official-code'
     originals = [code / 'client-source' / (name + '.cs') for name in NAMES]

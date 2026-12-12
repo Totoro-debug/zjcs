@@ -1,4 +1,5 @@
 """Install the current function menu window after native interaction and lifecycle checks."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -27,7 +28,7 @@ def install(work):
     marker=load(work/'.zjcs-validation.json');assert marker['format']==1 and Path(marker['repository']).resolve()==ROOT
     project=work/'focused-unity';assert not (project/'Temp/UnityLockfile').exists()
     plan=load(work/'home-function-menu-window-plan.json');candidate=work/'home-function-menu-window-candidate.prefab'
-    assert plan['manifest']=='911_156995' and plan['format_changed'] and not plan['installed']
+    assert plan['manifest']==current_version() and plan['format_changed'] and not plan['installed']
     assert plan['output']['path']==TARGET and sha(candidate.read_bytes())==plan['output']['sha256'] and not (ROOT/RECEIPT).exists()
     for path,digest in plan['inputs'].items():assert sha((ROOT/path).read_bytes())==digest,path
     assert sha((ROOT/TARGET).read_bytes())==plan['output']['previous_sha256']
@@ -43,7 +44,7 @@ def install(work):
         'public sealed partial class HomeFunctionMenuOwnerRunner\n{\n'+services+'\n#endif\n'
     assert (project/'Assets/HomeFunctionMenuOwnerValidation/ControlledServices.cs').read_text(encoding='utf8')==expected
     bound=load(work/'home-function-menu-bound-plan.json');bound_candidate=work/'home-function-menu-bound-candidate.prefab'
-    assert bound['manifest']=='911_156995' and bound['output']['path']==BOUND
+    assert bound['manifest']==current_version() and bound['output']['path']==BOUND
     assert sha(bound_candidate.read_bytes())==bound['output']['sha256']
     for path,digest in bound['inputs'].items():assert sha((ROOT/path).read_bytes())==digest,path
     assert sha((ROOT/BOUND).read_bytes())==bound['output']['previous_sha256']

@@ -1,4 +1,5 @@
 """Install the validated current high-rank monster reward closure from a validation workspace."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -55,7 +56,7 @@ def install(work, result, reward_result):
     baselines = json.loads((work / 'high-rank-guard-baselines.json').read_bytes())
     assert set(baselines) == {SETTLEMENT, MAP_AWARD, QUERY, GENERATOR}
     assert all(sha((ROOT / path).read_bytes()) == value for path, value in baselines.items())
-    assert candidate['manifest'] == native['manifest'] == source_items['manifest'] == plan['manifest'] == '911_156995'
+    assert candidate['manifest'] == native['manifest'] == source_items['manifest'] == plan['manifest'] == current_version()
     assert candidate['apk_sha256'] == native['apk_sha256'] == source_items['apk_sha256'] == plan['apk_sha256']
     assert sha((ROOT / MONSTER).read_bytes()) == candidate['prior_sha256']
     assert sha((ROOT / BAG).read_bytes()) == plan['ui_prior_sha256']
@@ -133,7 +134,7 @@ def install(work, result, reward_result):
             entry.update(alias=alias, guid=row['guid'])
             inv_proof['aliases'].append(entry)
             resources['res://assets/official/sprites/' + alias] = dict(bundle=row['source']['bundle'],
-                path_id=row['source']['path_id'], object=name, manifest='911_156995')
+                path_id=row['source']['path_id'], object=name, manifest=current_version())
         else:
             inv_proof['textures'].append(entry)
         for suffix in ('', '.meta'):
@@ -146,7 +147,7 @@ def install(work, result, reward_result):
                for path, raw in sorted(changes.items())]
     outputs += [{'path': path, 'sha256': sha(replacements[path]),
                  'sha256_lf': sha(replacements[path].replace(b'\r\n', b'\n'))} for _, path, _ in installed_native]
-    receipt = {'manifest': '911_156995', 'apk_sha256': candidate['apk_sha256'],
+    receipt = {'manifest': current_version(), 'apk_sha256': candidate['apk_sha256'],
                'reward_tables': candidate['inputs'], 'item_table': source_items,
                'rule_ids': candidate['rule_ids'], 'added_rule_rows': candidate['added_rows'],
                'equipment_packages': candidate['random_packages'], 'resources': resources,

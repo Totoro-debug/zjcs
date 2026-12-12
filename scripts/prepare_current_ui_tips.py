@@ -1,4 +1,5 @@
 """Restore complete current animated UI tips and recover the original chat-tip clip."""
+from official_source import current_version
 import argparse,hashlib,json,re
 from pathlib import Path
 from official_apk import ROOT
@@ -19,7 +20,7 @@ ASSETS=ROOT/'unity/Assets/Official/World/Shared/UiTipsCurrent'
 
 def prepare_source():
     source=OfficialSource()
-    if source.version!='911_156995':raise ValueError('Pinned current source required')
+    if source.version!=current_version():raise ValueError('Pinned current source required')
     code=source.prepared_path/'official-code/client-source'
     inputs=source.verify_code_files([code/(name+'.cs') for name in ('ITips','AnimationFinishedEvent','AttachToObjUI')]);outputs={}
     expected=method((code/'AttachToObjUI.cs').read_text('utf-8-sig'),'public class AttachToObjUI')

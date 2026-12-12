@@ -1,4 +1,5 @@
 """Bind existing native UI audio to identical selected bank/media payloads."""
+from official_source import current_version
 import argparse
 import json
 import re
@@ -62,7 +63,7 @@ def bind(work):
         guid, = re.findall(rb'^guid: ([0-9a-f]{32})\r?$', meta.read_bytes(), re.M)
         audio.setdefault(guid.decode(), []).append(name)
     modules, outputs, packages, banks, recovered = [], {}, {}, {}, {}
-    with AudioSource(expected_version='911_156995', work_directory=work) as source:
+    with AudioSource(expected_version=current_version(), work_directory=work) as source:
         for receipt in sorted((ROOT / 'assets/reference').rglob('*source-manifest.json')):
             relative = receipt.relative_to(ROOT).as_posix()
             if relative in dirty:

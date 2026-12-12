@@ -1,4 +1,5 @@
 """Stage current Conqueror casts and verify the actual restored entity view bindings."""
+from official_source import current_version
 import hashlib
 import json
 import os
@@ -24,7 +25,7 @@ def prepare_skills(work):
     cases, modules = [], set()
     for name, skills in catalogs:
         proof = json.loads((ROOT / 'assets/reference/battle-animation' / (name + '-source-manifest.json')).read_bytes())
-        if proof['manifest'] != '911_156995':
+        if proof['manifest'] != current_version():
             raise ValueError('Select the fixed current source')
         payloads = list(proof['outputs'])
         for external in proof['external_assets']:

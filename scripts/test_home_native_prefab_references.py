@@ -1,4 +1,5 @@
 """Regression: root m_Enabled curves distinguish original Button and NoDrawingRayCast scripts."""
+from official_source import current_version
 from types import SimpleNamespace
 import zlib
 
@@ -8,7 +9,7 @@ from home_native_prefab import restore_root_animation_curve_paths
 
 def main():
     with Apk(reuse_current_cache=True) as apk:
-        assert apk.version=='911_156995'
+        assert apk.version==current_version()
         cab='cab-d6ceaa1943d569c2c6051701baec36b6'
         apk.load(canonical_bundle_name(apk.cabs[cab],apk.index));asset=apk.env.get_cab(cab)
         no_draw,button=(asset.objects[key] for key in (3342380008012313180,-4448497653027179337))

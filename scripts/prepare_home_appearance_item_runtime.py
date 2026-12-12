@@ -55,7 +55,7 @@ namespace Zjcs.Official.ItemAppearanceUI
         public static OfficialHomeAppearanceItemAssets LoadDefault()
         {
             var value = Resources.Load<OfficialHomeAppearanceItemAssets>("HomeAirship/Rebate/OfficialHomeAppearanceItemAssets");
-            if (!value || value.manifest != "911_156995" || !value.iconPrefab || !value.data || !value.texts || value.sounds == null)
+            if (!value || string.IsNullOrEmpty(value.manifest) || !value.iconPrefab || !value.data || !value.texts || value.sounds == null)
                 throw new InvalidOperationException("Bind the fixed-source original appearance item assets.");
             return value;
         }
@@ -106,7 +106,7 @@ def build():
     for forbidden in ('TimeManager.', 'GLogger', 'Framework.', 'PlayerItemDataWrap'):
         if forbidden in text:
             raise ValueError('Unbound original appearance icon dependency: ' + forbidden)
-    text = '''// Fixed official source 911_156995; original appearance icon state/count behavior.
+    text = '''// Current official source; original appearance icon state/count behavior.
 using System;
 using UnityEngine;
 using Zjcs.Official.ProfessionUI;

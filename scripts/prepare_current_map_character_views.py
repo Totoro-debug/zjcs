@@ -1,4 +1,5 @@
 """Port complete current world-map character views and their consumed boundaries."""
+from official_source import current_version
 import json
 import re
 from pathlib import Path
@@ -188,7 +189,7 @@ namespace Zjcs.Official.MapCharacterViews
 
 def prepare():
     source = OfficialSource()
-    if source.version != '911_156995': raise ValueError('Review changed official character source')
+    if source.version != current_version(): raise ValueError('Review changed official character source')
     code = source.prepared_path / 'official-code/client-source'
     common = source.prepared_path / 'official-code/common-source/Common'
     inputs = source.verify_code_files([code / (name + '.cs') for name in NAMES]

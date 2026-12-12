@@ -1,4 +1,5 @@
 """Stage current NPC source assets and real model rendering in an owned project."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -14,7 +15,7 @@ def prepare(work):
         raise ValueError('Use an owned validation workspace')
     project = work / 'world-unity'
     proof = json.loads((work / 'current-island-npc-views-source-manifest.json').read_bytes())
-    if proof['manifest'] != '911_156995': raise ValueError('Current original NPC source required')
+    if proof['manifest'] != current_version(): raise ValueError('Current original NPC source required')
     runtime = ROOT / 'unity/Assets/Game/Runtime'; roots = {'Zjcs.Offline.World.NativeMapNpcPresentation',
         'Zjcs.Offline.World.MainlinePlayerState', 'Zjcs.Offline.World.NativeMap14ClientEntities',
         'Zjcs.Offline.World.MainlineStoryPlayables', 'Zjcs.Offline.World.NativeMap14VisibilityHandlers'}

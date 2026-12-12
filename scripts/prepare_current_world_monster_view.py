@@ -1,4 +1,5 @@
 """Recover the complete current world-monster root, view driver and native hierarchy."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -90,7 +91,7 @@ class MonsterViewBinding(IslandNpcViewBinding):
             for item in (path, assembly): self.inputs[item.relative_to(ROOT).as_posix()] = sha(item.read_bytes())
         receipt = ROOT / 'assets/reference/official-map/current-map-monster-shadow-source-manifest.json'
         self.shadow = json.loads(receipt.read_bytes()); self.inputs[receipt.relative_to(ROOT).as_posix()] = sha(receipt.read_bytes())
-        if self.shadow['manifest'] != '911_156995': raise ValueError('Current original shadow required')
+        if self.shadow['manifest'] != current_version(): raise ValueError('Current original shadow required')
         self.shared_shadow = {}
         for relative, digest in self.shadow['outputs'].items():
             path = ROOT / relative
@@ -125,7 +126,7 @@ def prepare(work):
     finally: apk.close()
     recovery = MonsterRecovery(bundle=row['bundle'], export_name='native-export')
     try:
-        if recovery.apk.version != '911_156995': raise ValueError('Pinned current source required')
+        if recovery.apk.version != current_version(): raise ValueError('Pinned current source required')
         binding = MonsterViewBinding(work, recovery=recovery, allow_checkpoint=True)
         binding.rows = rows; recovery.resolve_reference = binding.resolve_prefab_reference; recovery.bind_scripts = binding.bind_required_scripts
         selected = binding.bind_prefab(row); binding.resolve_all()
@@ -146,7 +147,7 @@ def prepare(work):
             display['mMyEntity'] = dict(fileID=bridge_id); rewritten.append('MyMapDisplay.mMyEntity')
         selected['lifecycle_bridge'] = dict(source=source, adapter=bridge_id, rewritten_fields=rewritten)
         binding.queue[index] = Path('Resources') / (RESOURCE + '.prefab'), token, data
-        remap = {token: hashlib.md5(('zjcs:world-native-monster-view:911_156995:' + token).encode()).hexdigest() for _, token, _ in binding.queue}
+        remap = {token: hashlib.md5(('zjcs:world-native-monster-view:' + current_version() + ':' + token).encode()).hexdigest() for _, token, _ in binding.queue}
         def rewrite(value):
             if isinstance(value, dict): return {key: remap.get(item, item) if key == 'guid' and isinstance(item, str) else rewrite(item) for key, item in value.items()}
             if isinstance(value, list): return [rewrite(item) for item in value]
@@ -173,7 +174,7 @@ def prepare(work):
 
 
 def verify(proof):
-    assert proof['manifest'] == OfficialSource().version == '911_156995'
+    assert proof['manifest'] == OfficialSource().version == current_version()
     for path, digest in proof['inputs'].items(): assert sha((ROOT / path).read_bytes()) == digest, path
     for row in proof['native_scripts'].values():
         path = ROOT / row['path']; assert sha(path.read_bytes()) == row['sha256'] and sha(Path(str(path) + '.meta').read_bytes()) == row['meta_sha256'], path

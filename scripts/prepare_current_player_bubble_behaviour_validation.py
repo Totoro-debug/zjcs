@@ -1,4 +1,5 @@
 """Stage full status bubble state and coroutine checks on the native player project."""
+from official_source import current_version
 import argparse,json,shutil
 from pathlib import Path
 from official_apk import ROOT
@@ -13,7 +14,7 @@ def prepare(work):
     source=ROOT/'unity/Assets/StreamingAssets/Cooking/cooking.json'
     target=project/'Assets/StreamingAssets/Cooking/cooking.json';target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,target)
     proof=json.loads((work/'current-player-bubble-behaviour-assets-source-manifest.json').read_text('utf8'))
-    if proof['manifest']!='911_156995':raise ValueError('Pinned current native status assets required')
+    if proof['manifest']!=current_version():raise ValueError('Pinned current native status assets required')
     for relative,digest in proof['staged_outputs'].items():
         source=work/'player-bubble-behaviour-assets'/relative
         if sha(source.read_bytes())!=digest:raise ValueError('Changed staged original bubble asset '+relative)

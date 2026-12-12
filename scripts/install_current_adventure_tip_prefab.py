@@ -1,4 +1,5 @@
 """Install the current adventure tooltip after its native Unity validation."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -22,7 +23,7 @@ def install(work):
     work=work.resolve();assert work.parent==(ROOT/'output/validation').resolve()
     marker=load(work/'.zjcs-validation.json');assert marker['format']==1 and Path(marker['repository']).resolve()==ROOT
     plan_path=work/'adventure-tip-plan.json';plan=load(plan_path);candidate=work/'adventure-tip-candidate.prefab'
-    assert plan['manifest']=='911_156995' and plan['format_changed'] and not plan['installed']
+    assert plan['manifest']==current_version() and plan['format_changed'] and not plan['installed']
     assert plan['output']['path']==TARGET and sha(candidate)==plan['output']['sha256'] and not (ROOT/RECEIPT).exists()
     for path,digest in plan['inputs'].items():assert sha(ROOT/path)==digest,path
     assert sha(ROOT/TARGET)==plan['output']['previous_sha256'] and sha(ROOT/(TARGET+'.meta'))==plan['output']['meta_sha256']

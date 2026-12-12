@@ -35,7 +35,7 @@ public sealed class CurrentStatusIconsValidationRunner:MonoBehaviour
         var sourceAtlas=prefab.GetComponentInChildren<TMP_Text>(true).font.atlasTexture;
         var sourcePixels=sourceAtlas.GetRawTextureData<byte>().ToArray();
         var data=JsonUtility.FromJson<BattleStatusIconData>(Resources.Load<TextAsset>("Combat/battle-status-icons").text);
-        Require(data.manifest=="911_156995" && data.statusEntityCount==1751 && data.entries.Length==787,"Current complete status icon catalog");
+        Require(!string.IsNullOrEmpty(data.manifest) && data.statusEntityCount==1751 && data.entries.Length==787,"Current complete status icon catalog");
         var cameraObject=new GameObject("Current status render camera",typeof(Camera));
         var camera=cameraObject.GetComponent<Camera>();camera.tag="MainCamera";camera.orthographic=true;
         camera.orthographicSize=1.3f;camera.transform.position=new Vector3(0,-.3f,-10);

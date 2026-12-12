@@ -4,6 +4,7 @@ The current material receipt already captures every native texture reference,
 encoded payload hash and full decoded RGBA hash. This pass certifies the actual
 installed images, not just their references inside a material record.
 """
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -36,7 +37,7 @@ def bind(work):
         return raw
 
     proof = json.loads(read(MATERIALS))
-    assert proof['manifest'] == '911_156995' and not proof['pending']
+    assert proof['manifest'] == current_version() and not proof['pending']
     history = json.loads(read(HISTORY))
     historical = {r['path'] for r in history['installed'] if r['path'].endswith('.png')}
     images = {}

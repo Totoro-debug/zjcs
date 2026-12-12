@@ -1,4 +1,5 @@
 """Stage the existing battle scene bindings from the pinned current source."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -40,7 +41,7 @@ def stage(work):
     namespace['build']()
     proof_path = namespace['RECEIPT']
     proof = json.loads(proof_path.read_bytes())
-    assert proof['manifest'] == '911_156995'
+    assert proof['manifest'] == current_version()
     proof['stage_tool_sha256'] = sha(Path(__file__))
     proof['generator_sha256'] = sha(GENERATOR)
     proof_path.write_bytes((json.dumps(proof, ensure_ascii=False, indent=2) + '\n').encode('utf8'))

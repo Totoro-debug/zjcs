@@ -20,7 +20,7 @@ using Object=UnityEngine.Object;
 public static class MapCharacterWaitingChecks
 {
     [Serializable]sealed class Row {public int ActionId;public string SubResourcePath;}
-    [Serializable]sealed class Data {public string Manifest="911_156995";public Row[] Rows;}
+    [Serializable]sealed class Data {public string Manifest = null;public Row[] Rows;}
     static void Need(bool value,string reason){if(!value)throw new InvalidOperationException("Original character waiting icon: "+reason);}
     static object Get(object owner,string name)
     {for(var t=owner.GetType();t!=null;t=t.BaseType){var f=t.GetField(name,BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.DeclaredOnly);if(f!=null)return f.GetValue(owner);}return NativeMap14SharedPrefabs.Get(owner,name);}

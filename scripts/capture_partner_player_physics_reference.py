@@ -3,6 +3,7 @@
 This optional reference tool writes only to an owned validation directory. The
 game, native conversion and regression tests do not invoke it or load the binary.
 """
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -88,7 +89,7 @@ def main():
             assert stream.read(8) == b'ZJCSPROF' and struct.unpack('<I', stream.read(4))[0] == 1
             def text():
                 return stream.read(struct.unpack('<I', stream.read(4))[0]).decode('utf8')
-            assert text() == '911_156995' and text() == sex
+            assert text() == current_version() and text() == sex
             struct.unpack('<f', stream.read(4))
             size = struct.unpack('<I', stream.read(4))[0]
             digest = stream.read(32)

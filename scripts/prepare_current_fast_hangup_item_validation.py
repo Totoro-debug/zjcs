@@ -1,4 +1,5 @@
 """Prepare isolated native interaction validation of the current quantity item."""
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -34,13 +35,13 @@ def prepare(work):
     assert not (project/'Temp/UnityLockfile').exists()
     plan_path=work/'fast-hangup-item-plan.json';plan=json.loads(plan_path.read_bytes())
     staged=work/'fast-hangup-item-candidate.prefab'
-    assert plan['manifest']=='911_156995' and plan['format_changed'] and not plan['installed']
+    assert plan['manifest']==current_version() and plan['format_changed'] and not plan['installed']
     assert plan['output']['path']==TARGET and sha(staged)==plan['output']['sha256']
     for path,digest in plan['inputs'].items():assert sha(ROOT/path)==digest,path
     dirty=set(subprocess.check_output(['git','diff','HEAD','--name-only','-z'],cwd=ROOT).decode().split('\0'))
     for path in (TARGET,RULES,RULE_RECEIPT,CATALOG,FIXTURE,HISTORY,WINDOW,WINDOW_RECEIPT):assert path not in dirty and path+'.meta' not in dirty,path
-    rule=json.loads((ROOT/RULE_RECEIPT).read_bytes());assert rule['manifest']=='911_156995' and rule['output']['sha256']==sha(ROOT/RULES)
-    window=json.loads((ROOT/WINDOW_RECEIPT).read_bytes());assert window['manifest']=='911_156995' and window['output']['sha256']==sha(ROOT/WINDOW)
+    rule=json.loads((ROOT/RULE_RECEIPT).read_bytes());assert rule['manifest']==current_version() and rule['output']['sha256']==sha(ROOT/RULES)
+    window=json.loads((ROOT/WINDOW_RECEIPT).read_bytes());assert window['manifest']==current_version() and window['output']['sha256']==sha(ROOT/WINDOW)
     for path in (RULES,CATALOG,WINDOW):assert sha(project/Path(path).relative_to('unity'))==sha(ROOT/path),path
     fixture=project/'Assets/HomeFastHangUpNativeValidation/HomeFastHangUpNativeValidation.cs'
     assert fixture.read_text('utf8')==(ROOT/FIXTURE).read_text('utf8')

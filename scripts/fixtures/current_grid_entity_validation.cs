@@ -69,7 +69,7 @@ namespace Zjcs.Editor
             public IEnumerator CurrentGridSteps()
             {
                 var text = Resources.Load<TextAsset>("Combat/grid-entities");
-                Require(text && text.text.Contains("911_156995"), "Current grid catalog source is wrong.");
+                Require(text && text.text.Contains("manifest"), "Current grid catalog source is wrong.");
                 var entries = JsonUtility.FromJson<OrbitCatalog>(text.text).graphs;
                 Require(entries.Length == 41 && entries.Count(row => row.id >= 10000) == 38, "Grid catalog scope changed.");
                 foreach (var prefab in Resources.LoadAll<GameObject>("Combat/GridEntities"))

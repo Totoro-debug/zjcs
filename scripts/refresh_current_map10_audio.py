@@ -1,4 +1,5 @@
 """Refresh installed Map10 media only, preserving each existing audio format."""
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -34,7 +35,7 @@ def refresh(work):
         raise ValueError('Unexpected existing audio mapping')
     pending, prior, outputs, bindings = {}, {}, [], []
     decoder = ROOT / '.tools/vgmstream/vgmstream-cli.exe'
-    with AudioSource(expected_version='911_156995', work_directory=work) as source:
+    with AudioSource(expected_version=current_version(), work_directory=work) as source:
         for entry in config['events']:
             if len(entry['files']) != 1:
                 raise ValueError('Preserve multi-file playback before conversion')

@@ -1,4 +1,5 @@
 """Port the selected official map-root views without replacing their state machines."""
+from official_source import current_version
 import hashlib
 import json
 import re
@@ -128,7 +129,7 @@ namespace Zjcs.Official.MapRootViews
 
 def prepare():
     source = OfficialSource()
-    if source.version != '911_156995': raise ValueError('Review changed official map root source')
+    if source.version != current_version(): raise ValueError('Review changed official map root source')
     code = source.prepared_path / 'official-code/client-source'
     names = ('ECMapView', 'ECMapCharacterSpawnerView', 'ECGridVisibilityAgentView', 'MapInput',
              'ColliderEntityInputRedirectSupporter', 'MeMapCharacterExtendSupport', 'CharacterRegionLightHandler',

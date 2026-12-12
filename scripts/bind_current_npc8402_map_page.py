@@ -1,4 +1,5 @@
 """Bind the current NPC 8402 map page to existing current material/texture assets."""
+from official_source import current_version
 import argparse
 import json
 from pathlib import Path
@@ -28,7 +29,7 @@ def bind(work):
     stage_raw=(work/'current-npc-skeleton-data.json').read_bytes()
     if sha(stage_raw)!=npc['source_extraction']['staged_plan_sha256']:raise ValueError('Current NPC extraction changed')
     stage=json.loads(stage_raw)
-    if npc['manifest']!='911_156995' or window['manifest']!=npc['manifest'] or window['apk_sha256']!=npc['apk_sha256']:
+    if npc['manifest']!=current_version() or window['manifest']!=npc['manifest'] or window['apk_sha256']!=npc['apk_sha256']:
         raise ValueError('Existing dependencies belong to another selected source')
     model,=[r for r in stage['skeletons']if r['name']=='npc_middle_model_SkeletonData']
     official_material=model['atlases'][0]['materials'][0]['source']

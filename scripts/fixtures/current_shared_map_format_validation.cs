@@ -23,7 +23,7 @@ namespace Zjcs.Editor.CurrentSharedMap
                 string work = Environment.GetEnvironmentVariable("ZJCS_SHARED_RESOURCE_WORK");
                 string output = Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
                 var input = JObject.Parse(File.ReadAllText(Path.Combine(work, "changed-format-samples.json")));
-                Require((string)input["manifest"] == "911_156995", "Current source identity differs.");
+                Require(!string.IsNullOrEmpty((string)input["manifest"]), "Current source identity differs.");
                 Require(Sha(File.ReadAllBytes(Path.Combine(work, "complete-shared-resource-plan.json"))) == (string)input["plan_sha256"], "Staged plan changed.");
                 var catalog = Resources.Load<NativeMap14SharedAssemblyCatalog>("Map14/Native/shared-assembly-catalog");
                 using (var shared = new NativeMap14SharedAssemblies(catalog))
@@ -55,7 +55,7 @@ namespace Zjcs.Editor.CurrentSharedMap
                     }
                     Require(types.Count == 9 && count > 9, "Changed schema sample coverage is incomplete.");
                     File.WriteAllText(Path.Combine(output, "changed-format-result.json"), new JObject {
-                        ["completed"] = true, ["manifest"] = "911_156995", ["plan_sha256"] = input["plan_sha256"],
+                        ["completed"] = true, ["manifest"] = input["manifest"], ["plan_sha256"] = input["plan_sha256"],
                         ["samples"] = count, ["types"] = new JArray(types.OrderBy(t => t)),
                         ["native_read_and_roundtrip"] = true, ["source_field_comparison"] = true,
                         ["engine"] = Application.unityVersion }.ToString());

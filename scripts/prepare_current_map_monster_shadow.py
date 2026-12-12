@@ -1,4 +1,5 @@
 """Recover the original monster shadow referenced by the current world monster view."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -33,7 +34,7 @@ def prepare(work):
     recovery = PartnerNativeRecovery(bundle='defaultpackage_assets_prefabs_appearance_monster_0template.bundle', export_name='native-export')
     try:
         apk = recovery.apk
-        if apk.version != '911_156995': raise ValueError('Pinned current source required')
+        if apk.version != current_version(): raise ValueError('Pinned current source required')
         rows = read_asset_manifest(apk.source.manifest_bytes('DefaultPackage', apk.archive))
         row, = [row for row in rows if row['path'] == 'Assets/Prefabs/Appearance/Monster/0template/MonsterShadow.prefab']
         native = recovery.native / row['path'].removeprefix('Assets/')
@@ -45,7 +46,7 @@ def prepare(work):
         index, = [index for index, (_, token, _) in enumerate(binding.queue) if token == selected['pointer']['guid']]
         _, token, data = binding.queue[index]
         binding.queue[index] = Path('Resources') / (RESOURCE + '.prefab'), token, data
-        remap = {token: hashlib.md5(('zjcs:current-world-monster-shadow:911_156995:' + token).encode()).hexdigest()
+        remap = {token: hashlib.md5(('zjcs:current-world-monster-shadow:' + current_version() + ':' + token).encode()).hexdigest()
             for _, token, _ in binding.queue}
         def rewrite(value):
             if isinstance(value, dict): return {key: remap.get(item, item) if key == 'guid' and isinstance(item, str) else rewrite(item) for key, item in value.items()}
@@ -68,7 +69,7 @@ def prepare(work):
 
 
 def verify(proof):
-    assert proof['manifest'] == OfficialSource().version == '911_156995'
+    assert proof['manifest'] == OfficialSource().version == current_version()
     for path, digest in proof['inputs'].items():
         assert sha((ROOT / path).read_bytes()) == digest, path
     for row in proof['native_scripts'].values():

@@ -1,4 +1,5 @@
 """Stage the already installed common chest geometry from the selected official source."""
+from official_source import current_version
 import argparse
 from copy import deepcopy
 import json
@@ -32,7 +33,7 @@ def stage(work):
         inputs[path] = sha(data)
         return data
     source = OfficialSource()
-    assert source.version == '911_156995'
+    assert source.version == current_version()
     receipt = json.loads(read(SOURCE_RECEIPT))
     assert receipt['manifest'] == source.version and receipt['apk_sha256'] == source.apk_sha256
     model = next(x for x in receipt['models'] if x['model_id'] == MODEL and not x['native_coordinates'])
@@ -110,7 +111,7 @@ def install(work, map11_result):
     assert work.parent == (ROOT / 'output/validation').resolve()
     target_root = work / 'current-common-chest-install'
     plan = json.loads((target_root / 'plan.json').read_bytes())
-    assert plan['manifest'] == '911_156995' and not (ROOT / OUT_RECEIPT).exists()
+    assert plan['manifest'] == current_version() and not (ROOT / OUT_RECEIPT).exists()
     for result, screens in ((map11_result, ('map-11-common-switch.png', 'map-11-region-fog-cold.png')),):
         result = result.resolve()
         assert result.is_relative_to(work) and result.is_dir()

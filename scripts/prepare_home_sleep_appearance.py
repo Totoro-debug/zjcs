@@ -1,4 +1,5 @@
 """Share the selected official appearance override between Home actors and UI."""
+from official_source import current_version
 import hashlib
 import json
 from pathlib import Path
@@ -13,7 +14,7 @@ def sha(path):
 
 def build():
     source = OfficialSource()
-    if source.version != '911_156995':
+    if source.version != current_version():
         raise ValueError('Home sleep appearance requires the selected official source')
     code = source.prepared_path / 'official-code/client-source'
     original = code / 'AppearanceSystem/AppearanceRuntimeDataOverride.cs'

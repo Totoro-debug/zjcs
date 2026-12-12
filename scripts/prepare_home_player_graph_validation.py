@@ -1,4 +1,5 @@
 """Stage the real player graph and scene dependencies into an owned warm project."""
+from official_source import current_version
 import argparse
 import hashlib
 import json
@@ -46,7 +47,7 @@ def prepare(project, work):
                  'home-house-native', 'home-house-outside-native', 'home-bed-native',
                  'home-native-prefab-references', 'home-actor-playables-native'):
         proof = json.loads((ROOT / f'assets/reference/{name}-source-manifest.json').read_bytes())
-        if name != 'home-native-prefab-references' and proof.get('manifest') != '911_156995':
+        if name != 'home-native-prefab-references' and proof.get('manifest') != current_version():
             raise ValueError('Selected player graph source required: ' + name)
         for key in ('outputs', 'borrowed_outputs'):
             for relative, expected in proof.get(key, {}).items():
