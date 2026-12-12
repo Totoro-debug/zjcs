@@ -1375,7 +1375,12 @@ namespace Zjcs.Presentation.Home
                 RecordBuildingInteraction(type);
                 RecordBuildingFunction(type);
             }
-            else if (type == 2) OpenPartnerTab(NpcPanelTabType.NpcList);
+            else if (type == 2)
+            {
+                OpenPartnerTab(NpcPanelTabType.NpcList);
+                RecordBuildingInteraction(type);
+                RecordBuildingFunction(type);
+            }
             else if (type == 6) hud.ShowMail();
             else if (type == 7) hud.ShowStorage();
             else if (type == 9)
