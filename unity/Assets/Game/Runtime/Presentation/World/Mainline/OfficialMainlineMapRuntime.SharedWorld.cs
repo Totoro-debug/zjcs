@@ -124,6 +124,7 @@ namespace Zjcs.Presentation.World
                 finally
                 {
                     mainlineSharedWorld = null;
+                    nativeStoryComparison = null;
                     roadblockSourceValidated = false;
                     mainlineSharedState?.Dispose();
                     mainlineSharedState = null;

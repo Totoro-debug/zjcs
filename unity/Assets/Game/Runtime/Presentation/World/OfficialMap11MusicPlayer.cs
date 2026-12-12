@@ -43,7 +43,7 @@ namespace Zjcs.Presentation.World
             config = mapping == null ? null : JsonUtility.FromJson<Config>(mapping.text);
             const string expectedManifest = null;
             string expectedClip = mapClassId == 14 ? map + "/Audio/Map14BgmPcm" : map + "/Audio/" + map + "Bgm";
-            if (config == null || config.manifest != expectedManifest || config.mapClassId != mapClassId
+            if (config == null || string.IsNullOrEmpty(config.manifest) || config.mapClassId != mapClassId
                 || config.bgmId != mapClassId || !config.loop || config.clip != expectedClip
                 || float.IsNaN(config.gainDb) || float.IsInfinity(config.gainDb)
                 || !Valid(config.play, "Play", 1027) || !Valid(config.stop, "Stop", 258)

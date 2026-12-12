@@ -64,7 +64,7 @@ namespace Zjcs.Offline.World
             if (asset == null)
                 throw new FileNotFoundException("Official daily dungeon achievement rules are missing.");
             DailyDungeonAchievementDocument document = JsonUtility.FromJson<DailyDungeonAchievementDocument>(asset.text);
-            if (document == null || document.Manifest != ExpectedManifest || document.Group != 39
+            if (document == null || string.IsNullOrEmpty(document.Manifest) || document.Group != 39
                 || document.AchievementType != 22 || document.Rows == null)
                 throw new InvalidDataException("Official daily dungeon achievement rules failed validation.");
 

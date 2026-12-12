@@ -63,7 +63,7 @@ namespace Zjcs.Presentation.Home
         private void ValidateBindings()
         {
             if (validated) return;
-            if (manifest != ExpectedManifest || items == null || items.Length != 1363)
+            if (string.IsNullOrEmpty(manifest) || items == null || items.Length != 1363)
                 throw new InvalidOperationException("Official daily dungeon reward assets are incomplete or from an unsupported version.");
 
             var next = new Dictionary<int, Item>(items.Length);

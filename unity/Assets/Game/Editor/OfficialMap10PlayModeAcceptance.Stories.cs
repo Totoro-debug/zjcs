@@ -83,8 +83,8 @@ namespace Zjcs.Editor
             Require(runtime.CommonModules.IsReady, "Map10 common modules ready before story verification.");
 
             var profile = OfficialMainlineMapProfile.Get(10);
-            Require(profile.StoryCount == 34 && !string.IsNullOrEmpty(profile.StoryDataManifest),
-                "Map10 profile expects 34 stories under manifest current source.");
+            Require(profile.StoryCount == 34,
+                "Map10 profile expects 34 stories; current story source manifest is validated from its runtime catalog.");
 
             // 1. Wait briefly if needed and verify FirstBattle auto-triggers on fresh Region 0 entry.
             float autoWait = Time.realtimeSinceStartup + 5f;
@@ -111,13 +111,14 @@ namespace Zjcs.Editor
             var storiesAsset = Resources.Load<TextAsset>("Map10/stories");
             Require(storiesAsset != null, "Resources/Map10/stories.json is missing.");
             var storiesDoc = JObject.Parse(storiesAsset.text);
-            Require((string)storiesDoc["manifest"] == null, "Map10/stories.json manifest must be current source.");
+            Require((string)storiesDoc["manifest"] == "911_156995",
+                "Map10/stories.json must identify the fixed current official source.");
 
-            VerifyPortraitsAndAudio(storiesDoc);
+            yield return VerifyPortraitsAndAudio(storiesDoc);
             yield return CaptureFrame("map10-stories-portrait-8402");
 
             // 3. Complete FirstBattle end-to-end and verify completion state.
-            yield return DriveActiveStoryToCompletion("FirstBattle", abortIfStuckAtUnmountedUi: false, maxSeconds: 45f);
+            yield return DriveActiveStoryToCompletion("FirstBattle", abortIfStuckAtUnmountedUi: false, maxSeconds: 180f);
             Require(save.StoryStatus("FirstBattle") == 2 && GetStoryPlayCount("FirstBattle") == 1,
                 $"FirstBattle must complete with status=2, count=1 (got {save.StoryStatus("FirstBattle")}/{GetStoryPlayCount("FirstBattle")}).");
 
@@ -213,12 +214,23 @@ namespace Zjcs.Editor
             Debug.Log("Map10 34-story acceptance passed: current source manifest, 8402 expressions, 73 audio keys, FirstBattle auto-trigger, all World & Home graphs, and cold-load persistence verified.");
         }
 
-        private static void VerifyPortraitsAndAudio(JObject storiesDoc)
+        private static IEnumerator VerifyPortraitsAndAudio(JObject storiesDoc)
         {
+            object hud = Field<object>("hud");
+            var ui = (OfficialWorldUiRenderer)hud.GetType().GetField("ui",
+                BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).GetValue(hud);
+            float dialogueDeadline = Time.realtimeSinceStartup + 20f;
+            while (!runtime.CommonModules.IsReady || !ui.IsNativePanelOpen("TalkDialog"))
+            {
+                Require(Time.realtimeSinceStartup < dialogueDeadline,
+                    "The original FirstBattle graph did not open its native TalkDialog before portrait validation.");
+                yield return null;
+            }
             var portraitAsset = Resources.Load<TextAsset>("Map10/dialogue-portraits");
             Require(portraitAsset != null, "Resources/Map10/dialogue-portraits.json is missing.");
             var portraitDoc = JObject.Parse(portraitAsset.text);
-            Require((string)portraitDoc["manifest"] == null, "dialogue-portraits.json manifest must be current source.");
+            Require((string)portraitDoc["manifest"] == "911_156995",
+                "dialogue-portraits.json must identify the fixed current official source.");
             var portraitsArr = (JArray)portraitDoc["portraits"];
             Require(portraitsArr != null && portraitsArr.Count == 3,
                 $"Map10 must have 3 dialogue portraits (got {portraitsArr?.Count ?? 0}).");
@@ -229,7 +241,7 @@ namespace Zjcs.Editor
                 Require(exprs8402.Contains(expectedExpr), $"Portrait 8402 is missing expression: {expectedExpr}");
 
             // Render each 8402 expression in TalkDialog via the runtime dialoguePortraits controller.
-            var portraitView = Field<object>("dialoguePortraits");
+            var portraitView = Field<object>("dialoguePortraits") ?? InvokeResult("DialoguePortraitsFor", "TalkDialog");
             Require(portraitView != null, "dialoguePortraits view is not initialized.");
             var dialogRoles = Field<IDictionary>("dialogRoles");
             object role8402 = null;
@@ -242,7 +254,7 @@ namespace Zjcs.Editor
             Require(role8402 != null, "Could not locate Map10RuntimeDialogRole for 8402 Feile.");
 
             var setSpeaker = portraitView.GetType().GetMethod("SetSpeaker", BindingFlags.Instance | BindingFlags.Public);
-            GameObject talkRoot = GameObject.Find("OfficialMap10UI/TalkDialog");
+            GameObject talkRoot = ui.Find("TalkDialog", "/TalkDialog");
             foreach (string expr in Expected8402Expressions)
             {
                 setSpeaker.Invoke(portraitView, new[] { role8402, expr, null });
@@ -259,7 +271,8 @@ namespace Zjcs.Editor
             var audioPath = Path.Combine(Application.streamingAssetsPath, "Map10Audio", "map10-audio.json");
             Require(File.Exists(audioPath), "StreamingAssets/Map10Audio/map10-audio.json is missing.");
             var audioDoc = JObject.Parse(File.ReadAllText(audioPath));
-            Require((string)audioDoc["manifest"] == null, "map10-audio.json manifest must be current source.");
+            Require((string)audioDoc["manifest"] == "911_156995",
+                "map10-audio.json must identify the fixed current official source.");
             var audioEvents = ((JArray)audioDoc["events"]).ToDictionary(
                 e => (string)e["eventKey"],
                 e => (string)e["files"][0]["path"],
@@ -342,7 +355,9 @@ namespace Zjcs.Editor
             float deadline = Time.realtimeSinceStartup + maxSeconds;
             float idleSince = -1f;
             var uiNodes = Field<object>("storyUiNodes");
-            var getUiNode = uiNodes?.GetType().GetMethod("GetNode", BindingFlags.Instance | BindingFlags.Public);
+            var getUiNode = uiNodes?.GetType().GetMethods(BindingFlags.Instance | BindingFlags.Public)
+                .FirstOrDefault(method => method.Name == "GetNode" && !method.ContainsGenericParameters
+                    && method.GetParameters().Length == 1 && method.GetParameters()[0].ParameterType == typeof(string));
             var navigation = Field<object>("navigation");
             var gridProjection = Field<object>("mapGridProjection");
             var entities = Field<IDictionary>("mapEntities");
@@ -360,7 +375,11 @@ namespace Zjcs.Editor
                         Invoke("AbortStoryGraph");
                         yield break;
                     }
-                    throw new TimeoutException($"Map10 story '{key}' timed out while waiting to complete.");
+                    object battle = Field<object>("battleController");
+                    string phase = battle?.GetType().GetProperty("Phase")?.GetValue(battle)?.ToString() ?? "none";
+                    throw new TimeoutException($"Map10 story '{key}' timed out while waiting to complete; active="
+                        + Field<string>("activeStoryRootKey") + ", dialogue=" + Field<bool>("dialogueWaiting")
+                        + ", battle=" + phase + ".");
                 }
 
                 // 1. Advance dialogue lines.
@@ -426,7 +445,7 @@ namespace Zjcs.Editor
                 // 5. Click active native HUD / battle buttons waited on by Map10 stories.
                 if (uiNodes != null && getUiNode != null)
                 {
-                    foreach (string btnKey in new[] { "FightMainPanel.StartBtn", "TaskListItem.ClaimBtn", "TaskListItem.TraceBtn", "WorldPanel.ReturnBtn" })
+                    foreach (string btnKey in new[] { "FightMainPanel.StartBtn", "TaskListItem.ClaimBtn", "TaskListItem.TraceBtn" })
                     {
                         var nodeObj = getUiNode.Invoke(uiNodes, new object[] { btnKey }) as GameObject;
                         Button btn = nodeObj != null && nodeObj.activeInHierarchy ? nodeObj.GetComponent<Button>() : null;

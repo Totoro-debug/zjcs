@@ -22,7 +22,8 @@ namespace Zjcs.Editor.CharacterCreation
         {
             public string name, path; public bool active = true; public string[] scripts;
             public NativeAnimation[] animations;
-            public float[] anchor_min, anchor_max, anchored_position, size_delta, pivot, scale, safe_area;
+            public float[] anchor_min, anchor_max, anchored_position, local_position, size_delta, pivot, scale, safe_area;
+            public bool safe_area_disable_top, safe_area_disable_bottom;
             public bool has_image, has_text, has_layout_element, has_layout, has_grid, has_aspect_fitter, has_size_fitter, has_scroll, has_safe_area;
             public float rotation; public float alpha = 1; public bool has_canvas_group, button, toggle, mask, rectmask2d, show_mask_graphic;
             [NonSerialized] public Node[] children; public int[] child_ids; public ImageInfo image; public TextInfo text;
@@ -34,7 +35,7 @@ namespace Zjcs.Editor.CharacterCreation
         [Serializable] private sealed class TextInfo { public string value; public float[] color; public float font_size; public int horizontal, vertical; }
         [Serializable] private sealed class ElementInfo { public bool ignore; public float[] min, preferred, flexible; }
         [Serializable] private sealed class LayoutInfo { public int axis, alignment; public int[] padding; public float spacing; public bool[] expand, control, child_scale; public bool reverse; }
-        [Serializable] private sealed class GridInfo { public int[] padding; public int alignment, corner, axis, constraint, count; public float[] cell, spacing; }
+        [Serializable] private sealed class GridInfo { public int[] padding; public int alignment, corner, axis, constraint, count, min_count = -1, max_count = -1; public bool flexible; public float[] cell, spacing, min_spacing; }
         [Serializable] private sealed class AspectInfo { public int mode; public float ratio; }
         [Serializable] private sealed class ScrollInfo { public bool horizontal, vertical; public float sensitivity; }
         [Serializable] private sealed class NativeAnimation { public string name, owner; public bool loop; public NativeTrack[] tracks; }
@@ -220,12 +221,14 @@ namespace Zjcs.Editor.CharacterCreation
             rect.SetParent(parent, false);
             rect.anchorMin = Vec(n.anchor_min); rect.anchorMax = Vec(n.anchor_max);
             rect.pivot = Vec(n.pivot); rect.sizeDelta = Vec(n.size_delta); rect.anchoredPosition = Vec(n.anchored_position);
-            rect.localScale = new Vector3(V(n.scale, 0, 1), V(n.scale, 1, 1), 1);
+            rect.anchoredPosition3D = new Vector3(rect.anchoredPosition.x, rect.anchoredPosition.y, V(n.local_position, 2));
+            rect.localScale = new Vector3(V(n.scale, 0, 1), V(n.scale, 1, 1), V(n.scale, 2, 1));
             rect.localRotation = Quaternion.Euler(0, 0, n.rotation);
             if (n.has_safe_area)
             {
-                rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
-                rect.offsetMin = new Vector2(0, V(n.safe_area, 1)); rect.offsetMax = new Vector2(0, -V(n.safe_area, 0));
+                var safe = go.AddComponent<Zjcs.Official.HomeScreenUI.SafeArea>();
+                safe.PaddingTop = V(n.safe_area, 0); safe.PaddingBottom = V(n.safe_area, 1);
+                safe.DisableTopAdapt = n.safe_area_disable_top; safe.DisableBottomAdapt = n.safe_area_disable_bottom;
             }
             if (n.has_canvas_group) go.AddComponent<CanvasGroup>().alpha = n.alpha;
             if (n.has_image)
@@ -268,10 +271,21 @@ namespace Zjcs.Editor.CharacterCreation
             }
             if (n.has_grid)
             {
-                var l = go.AddComponent<GridLayoutGroup>(); var s = n.grid;
+                GridLayoutGroup l = Has(n, "LoopScrollGridLayoutGroup")
+                    ? go.AddComponent<LoopScrollGridLayoutGroup>() : go.AddComponent<GridLayoutGroup>();
+                var s = n.grid;
                 l.padding = Padding(s.padding); l.childAlignment = (TextAnchor)s.alignment;
                 l.startCorner = (GridLayoutGroup.Corner)s.corner; l.startAxis = (GridLayoutGroup.Axis)s.axis;
                 l.cellSize = Vec(s.cell); l.spacing = Vec(s.spacing); l.constraint = (GridLayoutGroup.Constraint)s.constraint; l.constraintCount = Mathf.Max(1, s.count);
+                if (l is LoopScrollGridLayoutGroup)
+                {
+                    var serialized = new SerializedObject(l);
+                    serialized.FindProperty("mFlexible").boolValue = s.flexible;
+                    serialized.FindProperty("mMinSpacing").vector2Value = Vec(s.min_spacing);
+                    serialized.FindProperty("mMinConstraintCount").intValue = s.min_count;
+                    serialized.FindProperty("mMaxConstraintCount").intValue = s.max_count;
+                    serialized.ApplyModifiedPropertiesWithoutUndo();
+                }
             }
             if (n.has_size_fitter)
             {

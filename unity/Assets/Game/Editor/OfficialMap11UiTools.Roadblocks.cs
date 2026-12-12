@@ -16,6 +16,9 @@ namespace Zjcs.Editor
     {
         public static void ImportMap14Roadblocks()
         {
+            var currentCatalog = AssetDatabase.LoadAssetAtPath<OfficialRoadblockDisplayCatalog>("Assets/Game/Resources/Map14/Native/roadblock-display-catalog.asset");
+            if (currentCatalog && !string.IsNullOrEmpty(currentCatalog.manifest))
+                throw new InvalidDataException("Current roadblock resources cannot be overwritten by a historical importer.");
             const string destination = "Assets/Game/Resources/Map14/UI";
             const string animations = destination + "/RoadblockAnimations";
             if (!AssetDatabase.IsValidFolder(animations)) AssetDatabase.CreateFolder(destination, "RoadblockAnimations");

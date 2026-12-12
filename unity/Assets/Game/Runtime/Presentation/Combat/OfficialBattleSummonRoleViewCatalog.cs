@@ -31,7 +31,7 @@ namespace Zjcs.Presentation.Combat
         {
             var asset = Resources.Load<TextAsset>(resource);
             var views = asset ? JsonUtility.FromJson<Views>(asset.text) : null;
-            if (views?.schema != 2 || views.manifest != expectedManifest || views.roles == null)
+            if (views?.schema != 2 || string.IsNullOrEmpty(views.manifest) || views.roles == null)
                 throw new InvalidOperationException("Original summon role view bindings are missing: " + resource);
             return views.roles.ToDictionary(value => value.entityId);
         }

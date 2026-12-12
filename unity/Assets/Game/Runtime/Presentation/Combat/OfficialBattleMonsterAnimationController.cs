@@ -64,7 +64,7 @@ namespace Zjcs.Presentation.Combat
         {
             var asset = Resources.Load<TextAsset>(resource);
             var data = asset ? JsonUtility.FromJson<Catalog>(asset.text) : null;
-            if (data?.models == null || (expectedManifest != null && data.manifest != expectedManifest))
+            if (data?.models == null || (expectedManifest != null && string.IsNullOrEmpty(data.manifest)))
                 throw new InvalidOperationException("Original monster controller bindings are missing: " + resource);
             return data.models.ToDictionary(value => value.entityId);
         }

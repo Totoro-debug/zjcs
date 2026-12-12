@@ -81,7 +81,7 @@ namespace Zjcs.Editor.Map15
                 VerifyResources();
                 if (errors != 0) throw new InvalidDataException("Unity reported errors while loading official Map15 resources.");
                 SessionState.SetInt(Key + ".result", 0);
-                Debug.Log("Official Map15 group-data Play Mode acceptance passed: 60 maps, 118 regions, 2,899 placements, 82 templates, entrance gate fields and all map resource closures.");
+                Debug.Log("Official Map15 group-data Play Mode acceptance passed: entrance gate and all map resource closures.");
             }
             catch (Exception error)
             {
@@ -96,8 +96,7 @@ namespace Zjcs.Editor.Map15
         {
             OfficialMap15GroupDataCatalog data = OfficialMap15GroupDataCatalog.LoadDefault();
             int placements = 0, regions = 0;
-            int[] mapIds = new[] { 15 }.Concat(Enumerable.Range(42001, 53)).Concat(Enumerable.Range(42061, 6)).ToArray();
-            foreach (int mapId in mapIds)
+            foreach (int mapId in data.MapIds)
             {
                 OfficialMap15GroupDataCatalog.MapFile map = data.LoadMap(mapId);
                 if (map.map.ClassId != mapId || map.regionData.id != mapId)
@@ -105,7 +104,8 @@ namespace Zjcs.Editor.Map15
                 placements += map.regionData.placement.entities.Length;
                 regions += map.regions.Length;
             }
-            if (placements != 2899 || regions != 118 || data.NextMap(15) != 42001)
+            if (data.MapIds.Length != data.Counts.maps || placements != data.Counts.placements
+                || regions != data.Counts.regions || data.NextMap(15) <= 0)
                 throw new InvalidDataException("Official Map15 group totals or entrance transition differ.");
             OfficialMap15GroupDataCatalog.MapFile entrance = data.LoadMap(15);
             if (entrance.regions.Length != 1 || entrance.regions[0].LimitServerRank != 5

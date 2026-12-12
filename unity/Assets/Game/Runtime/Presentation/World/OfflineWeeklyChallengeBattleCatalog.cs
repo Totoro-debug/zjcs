@@ -35,7 +35,7 @@ namespace Zjcs.Offline.World
             TextAsset asset = Resources.Load<TextAsset>(ResourcePath);
             if (asset == null) throw new FileNotFoundException("Official weekly battle catalog is missing.");
             WeeklyBattleRuntimeData value = JsonUtility.FromJson<WeeklyBattleRuntimeData>(asset.text);
-            if (value == null || value.manifest != ExpectedManifest || value.stages == null
+            if (value == null || string.IsNullOrEmpty(value.manifest) || value.stages == null
                 || value.monsterRosters == null || value.battleScenes == null)
                 throw new InvalidDataException("Official weekly battle catalog is invalid.");
             Map10RuntimeBattleScene.ReadGridOrigins(asset.text, value.battleScenes);

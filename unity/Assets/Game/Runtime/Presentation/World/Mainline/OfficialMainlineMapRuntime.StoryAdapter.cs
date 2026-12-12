@@ -529,6 +529,19 @@ namespace Zjcs.Presentation.World
                 case "RankBreakThroughGuideNode":
                 case "RankBreakThroughGuideInMapNode":
                 case "RepairFurnitureNode":
+                case "MapWearSkillNode":
+                case "MapSkillDragGuideNode":
+                case "MapWearEquipNode":
+                case "HomeNPCPlayActionNode":
+                case "HomePlayerPlayActionNode":
+                case "MaskHeapCartItemUnlockButtonNode":
+                case "FurnitureBedSleepNode":
+                case "GetFurnitureHangUpAwardNode":
+                case "UpgradeEquipNode":
+                case "MaskCanUpgradeSkillNode":
+                case "UpgradeSkillNode":
+                case "MaskFirstMergeFoodNode":
+                case "WaitCookingSelectItemNode":
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "WaitMapTargetRegionActiveNode":

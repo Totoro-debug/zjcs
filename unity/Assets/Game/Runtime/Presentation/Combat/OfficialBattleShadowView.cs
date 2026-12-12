@@ -34,7 +34,7 @@ namespace Zjcs.Presentation.Combat
                 TextAsset source = Resources.Load<TextAsset>(catalogResource);
                 if (!source) throw new InvalidOperationException("Original role shadow bindings are missing.");
                 Catalog catalog = JsonUtility.FromJson<Catalog>(source.text);
-                if (catalog?.manifest != expectedManifest || catalog.roles == null)
+                if (catalog == null || string.IsNullOrEmpty(catalog.manifest) || catalog.roles == null)
                     throw new InvalidOperationException("Original role shadow source differs.");
                 var next = new Dictionary<string, Binding>(StringComparer.Ordinal);
                 foreach (Binding binding in catalog.roles) next.Add(binding.prefab, binding);

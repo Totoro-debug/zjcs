@@ -34,6 +34,7 @@ namespace Zjcs.Presentation.Home
             supported |= active == 10096 && player.Wardrobe.Profession == 17 && (itemId == 10601 || itemId == 10610 || itemId == 10611 || itemId == 10570);
             supported |= active == 10091 && player.Wardrobe.Profession == 13 && itemId == 10598;
             supported |= active == 10091 && player.Wardrobe.Profession == 13 && itemId == 10597;
+            supported |= active == 10017 && player.Wardrobe.Profession == 3 && itemId == 10572;
             supported |= active == 10093 && player.Wardrobe.Profession == 13 && itemId == 10525;
             supported |= active == 10098 && player.Wardrobe.Profession == 12 && itemId == 10604;
             supported |= active == 10098 && player.Wardrobe.Profession == 12 && itemId == 10577;
@@ -174,6 +175,11 @@ namespace Zjcs.Presentation.Home
             if (itemId == 10597)
             {
                 VerifyAcquiredFireLife(step, checkpoint, output, ref fireLifeCures);
+                return;
+            }
+            if (itemId == 10572)
+            {
+                VerifyAcquiredVitalitySpring(step, checkpoint, output, ref fireLifeCures);
                 return;
             }
             if (itemId == 10579)
@@ -389,11 +395,77 @@ namespace Zjcs.Presentation.Home
             Debug.Log("[Acquired passive combat] 10597 cultivated fire life round-end Invoke, cure, HP cap and restore replay passed.");
         }
 
+        private static void VerifyAcquiredVitalitySpring(FightBattleStepEvent step,
+            FightBattleCheckpoint checkpoint, string output, ref int cures)
+        {
+            var actor = checkpoint.Units.Single(unit => unit.Id == 1);
+            var listener = actor.Statuses.Single(status => status.ClassId == 25040
+                && status.ApplyingSkillItemId == 10572 && status.SourceSkillLevel == 2);
+            Require(listener.RoundStartRulesSupported && listener.RoundStartSkills.Count == 1
+                && listener.RoundStartSkills[0].EntityId == 11560,
+                "The cultivated vitality spring listener lost its round-start self-cure binding.");
+
+            var invokes = step.StatusViewEvents.Where(view => view.OwnerId == actor.Id
+                && view.Status.ClassId == 25040 && view.Status.CreatorId == actor.Id
+                && view.Kind == FightBattleStatusViewEventKind.Invoke).ToArray();
+            var healing = step.DamageEvents.Where(hit => hit.SkillEntityId == 11560).ToArray();
+            if (healing.Length == 0 && invokes.Length == 0) return;
+            Require(step.ActorId == actor.Id && invokes.Length == healing.Length && healing.Length == 1,
+                "The vitality spring round-start status event and cure count diverged.");
+
+            var cure = healing[0];
+            var assets = OfficialCombatAssetCatalog.LoadDefault();
+            var formula = assets.LoadDamageFormula();
+            var props = assets.Load().CalculateSkillProps(11560, listener.SourceSkillRank, 2, actor.SubRank)
+                .ToDictionary(pair => pair.Key, pair => pair.Value);
+            long expected = (long)(actor.MaxHp * formula.ReadProperty(props, 210)
+                + formula.ReadProperty(props, 170));
+            Require(cure.SourceId == actor.Id && cure.TargetId == actor.Id && cure.SkillItemId == 10572
+                && cure.HitEntityId == 11561 && cure.DamageEntityId == 11562 && cure.IsCure
+                && cure.HasDamageValue && cure.DamageValue > 0 && cure.Damage == expected
+                && cure.BeforeHp < cure.MaxHp && cure.AfterHp > cure.BeforeHp
+                && cure.AfterHp <= cure.MaxHp && cure.Damage == cure.AfterHp - cure.BeforeHp
+                && listener.RoundStartTriggeredCount > 0,
+                "The cultivated vitality spring cure lost its formula, source, target or HP settlement.");
+            Require(invokes.All(view => view.Status.InstanceId == listener.InstanceId
+                && view.Status.CreatorId == actor.Id
+                && view.Status.RoundStartRemainingCount >= 0),
+                "The vitality spring Invoke receipt lost its cultivated listener state.");
+
+            string state = FightBattleCheckpointSerializer.Save(checkpoint);
+            var restoredCheckpoint = FightBattleCheckpointSerializer.Load(state);
+            var receipt = restoredCheckpoint.Receipts.LastOrDefault(value => value.Event != null
+                && value.Event.DamageEvents.Any(hit => hit.SkillEntityId == 11560 && hit.IsCure));
+            Require(receipt != null && FightBattleCheckpointSerializer.Save(restoredCheckpoint) == state,
+                "The vitality spring cure checkpoint did not survive disk serialization.");
+            var restoredExecutor = OfficialCombatAssetCatalog.LoadDefault().RestoreBattle(restoredCheckpoint);
+            var replay = restoredExecutor.Step(receipt.Sequence, receipt.Counter);
+            Require(replay.Replayed && FightBattleCheckpointSerializer.Save(restoredCheckpoint) == state,
+                "The vitality spring cure receipt was not replayed idempotently after restore.");
+            File.WriteAllText(Path.Combine(output, "companion-vitality-spring-checkpoint.json"), state);
+            File.WriteAllText(Path.Combine(output, "companion-vitality-spring-status-events.json"),
+                JsonUtility.ToJson(new VitalitySpringStatusReceipt {
+                    invokes = invokes.Length, cures = healing.Length, expected = expected,
+                    actual = cure.Damage
+                }, true));
+            cures += healing.Length;
+            Debug.Log("[Acquired passive combat] 10572 cultivated vitality spring round-start Invoke, cure, formula and restore replay passed.");
+        }
+
         [Serializable]
         private sealed class FireLifeStatusReceipt
         {
             public int invokes;
             public int cures;
+        }
+
+        [Serializable]
+        private sealed class VitalitySpringStatusReceipt
+        {
+            public int invokes;
+            public int cures;
+            public long expected;
+            public long actual;
         }
     }
 }

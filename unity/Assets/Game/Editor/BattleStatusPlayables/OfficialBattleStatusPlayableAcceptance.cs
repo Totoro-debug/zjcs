@@ -43,6 +43,7 @@ namespace Zjcs.Editor
             if (state != PlayModeStateChange.EnteredEditMode || !SessionState.GetBool(Key, false)) return;
             Application.logMessageReceived -= Observe;
             SessionState.SetBool(Key, false);
+            SessionState.SetBool(Key + ".flameSoul", false);
             EditorApplication.update -= Tick; EditorApplication.playModeStateChanged -= Mode;
             EditorApplication.Exit(SessionState.GetInt(Key + ".result", 1));
         }
@@ -64,7 +65,8 @@ namespace Zjcs.Editor
         {
             using (var scope = new Scope())
             {
-                IEnumerator steps = scope.Steps();
+                IEnumerator steps = SessionState.GetBool(Key + ".flameSoul", false)
+                    ? scope.FlameSoulSteps() : scope.Steps();
                 while (true)
                 {
                     object next;

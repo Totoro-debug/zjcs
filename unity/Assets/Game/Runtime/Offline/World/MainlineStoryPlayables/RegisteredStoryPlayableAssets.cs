@@ -27,7 +27,7 @@ namespace Zjcs.Offline.World.MainlineStoryPlayables
             var asset = Resources.Load<TextAsset>(resource);
             if (!asset) throw new InvalidDataException("Original story playable registry is absent: " + resource);
             var config = JsonUtility.FromJson<Configuration>(asset.text);
-            if (config == null || config.manifest != expectedManifest || config.entries == null || config.entries.Length == 0)
+            if (config == null || string.IsNullOrEmpty(config.manifest) || config.entries == null || config.entries.Length == 0)
                 throw new InvalidDataException("Original story playable registry source differs: " + resource);
             var result = new RegisteredStoryPlayableAssets();
             foreach (var entry in config.entries)

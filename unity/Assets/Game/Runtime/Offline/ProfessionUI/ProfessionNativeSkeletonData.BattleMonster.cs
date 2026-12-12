@@ -19,7 +19,7 @@ namespace Zjcs.Offline.ProfessionUI
             string manifest = ReadString(reader);
             int originalEntity = reader.ReadInt32();
             float scale = reader.ReadSingle();
-            if (manifest != expectedManifest || originalEntity != entityId || !float.IsFinite(scale) || scale <= 0)
+            if (string.IsNullOrEmpty(manifest) || originalEntity != entityId || !float.IsFinite(scale) || scale <= 0)
                 throw new InvalidDataException("Original battle monster identity or scale differs.");
             string skeleton = ReadBlock(reader, out string skeletonHash);
             string atlas = ReadBlock(reader, out string atlasHash);

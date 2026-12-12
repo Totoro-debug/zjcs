@@ -49,6 +49,7 @@ namespace Zjcs.Editor
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/Cast_Noise_Mask_Pro_0.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/ConquerorGraph_Noise_Mask_Pro_0.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/DarkStatus_Noise_Mask_Pro_0.shader"] = 272,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/ExtinctionBladeStatus_Noise_Mask_Pro.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/FearGraph_Noise_Mask_Pro_0.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/FirstPromotionStatus_Noise_Mask_Pro_0.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/FirstPromotionStatus_SpriteSequence.shader"] = 4,
@@ -61,9 +62,9 @@ namespace Zjcs.Editor
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/ShadowRevengeStatus_Noise_Mask_Pro.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/WarlockExplosionSkillGraph_Noise_Mask_Pro.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/QuickCastingSkillGraph_Noise_Mask_Pro.shader"] = 272,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/DivineThunderSkillGraph_Noise_Mask_Pro.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/LightScorchSkillGraph_Noise_Mask_Pro.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/LightScorchStatus_Noise_Mask_Pro.shader"] = 272,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/DivineThunderSkillGraph_Noise_Mask_Pro.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/IceGuardianSkillGraph_Noise_Mask_Pro.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/IceGuardianStatus_Noise_Mask_Pro.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/WindRoarSkillGraph_Noise_Mask_Pro.shader"] = 272,
@@ -197,12 +198,12 @@ namespace Zjcs.Editor
                 stages += selection.PassCount * selection.Programs.Count * 2;
             }
             ValidateCoverage();
-            if (stages != 152286) throw new BuildFailedException("Original shader stage domain changed: " + stages);
+            if (stages != 153374) throw new BuildFailedException("Original shader stage domain changed: " + stages);
             Debug.Log("Original sparse shader domains validated: " + originalPrograms.Count + " assets / " + stages + " GPU stages.");
         }
 
         [MenuItem("Zjcs/Assets/Validate Original Sparse Shader Programs")]
-        public static void Validate() => ValidatePrograms(originalPrograms, 152286);
+        public static void Validate() => ValidatePrograms(originalPrograms, 153374);
 
         public static void ValidateCurrentSkillShaders()
         {

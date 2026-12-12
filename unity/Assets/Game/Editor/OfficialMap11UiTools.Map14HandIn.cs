@@ -41,13 +41,13 @@ namespace Zjcs.Editor
         public static void ImportMap14HandIn()
         {
             ImportHandIn("Assets/Official/World/Map/14/UI/HandIn/handin-ui.json",
-                "Assets/Game/Resources/Map14/UI/HandIn", "871_156598", 14, 39, 94, 18);
+                "Assets/Game/Resources/Map14/UI/HandIn", null, 14, 39, 94, 18);
         }
 
         public static void ImportMainlineHandIn()
         {
             ImportHandIn("Assets/Official/World/Mainline/HandIn/handin-ui.json",
-                "Assets/Game/Resources/World/Mainline/HandIn", "911_156995", 0, 43, 100, 19);
+                "Assets/Game/Resources/World/Mainline/HandIn", null, 0, 43, 100, 19);
         }
 
         private static void ImportHandIn(string sourcePath, string destination, string manifest,

@@ -15,6 +15,9 @@ namespace Zjcs.Presentation.Home
                 && (hits.Length == delays.Length || !firstCast && hits[hits.Length - 1].AfterHp == 0),
                 "The cultivated dark blast lost one of its original hits.");
             int target = hits[0].TargetId;
+            bool preserveHp = checkpoint.StageType == 43 && checkpoint.DamageTest != null
+                && checkpoint.DamageTest.EnableMonsterUnlimitHp
+                && checkpoint.Units.Exists(unit => unit.Id == target && unit.Side == 2);
             long hp = hits[0].BeforeHp;
             for (int index = 0; index < hits.Length; index++)
             {
@@ -23,7 +26,8 @@ namespace Zjcs.Presentation.Home
                     && hit.DamageEntityId == 10004 && hit.ElementType == 104 && hit.DamageType == 1
                     && !hit.TrueDamage && !hit.IsCure && !hit.IsDamageTriggerStatus
                     && Math.Abs(hit.Delay - cast.Delay - delays[index]) < .0001f
-                    && hit.BeforeHp == hp && hit.Damage < 0 && hit.AfterHp == hp + hit.Damage,
+                    && hit.BeforeHp == hp && hit.Damage < 0
+                    && hit.AfterHp == (preserveHp ? hp : hp + hit.Damage),
                     "The cultivated dark blast changed target, timing, damage type or HP settlement.");
                 hp = hit.AfterHp;
             }

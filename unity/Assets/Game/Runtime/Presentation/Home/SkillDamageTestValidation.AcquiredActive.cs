@@ -392,6 +392,11 @@ namespace Zjcs.Presentation.Home
                 actor.Hp = Math.Max(1L, actor.MaxHp - 1L);
                 actor.Turn.Hp = actor.Hp;
             }
+            if (passiveCompanion == 10572)
+            {
+                actor.Hp = Math.Max(1L, actor.MaxHp / 2L);
+                actor.Turn.Hp = actor.Hp;
+            }
             if (passiveCompanion == 10600)
             {
                 actor.Hp = Math.Max(1L, actor.MaxHp / 2); actor.Turn.Hp = actor.Hp;
@@ -1267,6 +1272,13 @@ namespace Zjcs.Presentation.Home
                     yield return CaptureAcquiredActive(output, "passive-battle");
                     capturedPassive = true;
                 }
+                if (passiveCompanion == 10572 && !capturedPassive && fireLifeCures > 0
+                    && File.Exists(Path.Combine(output, "companion-vitality-spring-status-events.json")))
+                {
+                    yield return new WaitForSecondsRealtime(.12f);
+                    yield return CaptureAcquiredActive(output, "passive-battle");
+                    capturedPassive = true;
+                }
                 if (acquiredGuardian != null && !capturedPassive && acquiredGuardian.Ready(battle.Controller))
                 {
                     yield return CaptureAcquiredActive(output, "passive-battle");
@@ -1511,11 +1523,6 @@ namespace Zjcs.Presentation.Home
                 totem.WriteDiagnostic(checkpoint, captured);
             Require(checkpoint.Finished && casts > 0 && hits > 0 && captured,
                 "The acquired/cultivated active skill did not finish its damage battle.");
-            if (passiveCompanion == 10547) CompleteAcquiredDesperateValor(output);
-            if (passiveCompanion == 10519) CompleteAcquiredWildBladeSiphon(output);
-            if (passiveCompanion == 10574) CompleteAcquiredJudgmentBlade(output);
-            if (passiveCompanion == 10590) CompleteAcquiredSoulGuardian(output);
-            soulSplash?.Complete(capturedPassive);
             if (swiftWind) CompleteAcquiredSwiftWindDance(output);
             if (hunt) CompleteAcquiredHuntJudgment(output);
             abyssal?.Complete(captured);
@@ -1528,6 +1535,11 @@ namespace Zjcs.Presentation.Home
             doomLink?.Complete();
             if (extinction) CompleteAcquiredExtinctionBlade(output);
             if (asuraHand) CompleteAcquiredAsuraHand(output);
+            if (passiveCompanion == 10547) CompleteAcquiredDesperateValor(output);
+            if (passiveCompanion == 10519) CompleteAcquiredWildBladeSiphon(output);
+            if (passiveCompanion == 10574) CompleteAcquiredJudgmentBlade(output);
+            if (passiveCompanion == 10590) CompleteAcquiredSoulGuardian(output);
+            soulSplash?.Complete(capturedPassive);
             Require(!flowingFire || flowingFireExtras > 0, "The cultivated flowing fire never performed an extra cast.");
             Require(!overflowShield || overflowShields > 0 && capturedPassive,
                 "The cultivated overflow shield never settled and rendered its original protective effect.");
@@ -1557,8 +1569,8 @@ namespace Zjcs.Presentation.Home
             if (warlockWater) CompleteAcquiredWaterVortex(output);
             if (warlockMeteor) CompleteAcquiredMeteorFire(checkpoint, output);
             if (passiveCompanion == 10605) CompleteAcquiredIceGuardian(capturedPassive);
-            if (passiveCompanion == 10581) CompleteAcquiredPotentialRebirth(capturedPassive);
             if (passiveCompanion == 10577) CompleteAcquiredLightScorch(capturedPassive);
+            if (passiveCompanion == 10581) CompleteAcquiredPotentialRebirth(capturedPassive);
             if (passiveCompanion == 10586) CompleteAcquiredShadowRevenge(capturedPassive, output);
             if (passiveCompanion == 10566) CompleteAcquiredRepellingWind(capturedPassive);
             Require(passiveCompanion != 10604 || capturedPassive
@@ -1583,6 +1595,10 @@ namespace Zjcs.Presentation.Home
                 && File.Exists(Path.Combine(output, "companion-fire-life-checkpoint.json"))
                 && File.Exists(Path.Combine(output, "companion-fire-life-status-events.json")),
                 "The cultivated fire life did not invoke its round-end cure, persist HP and render the native status event.");
+            Require(passiveCompanion != 10572 || capturedPassive && fireLifeCures > 0
+                && File.Exists(Path.Combine(output, "companion-vitality-spring-checkpoint.json"))
+                && File.Exists(Path.Combine(output, "companion-vitality-spring-status-events.json")),
+                "The cultivated vitality spring did not invoke its round-start cure, persist HP and render the native status event.");
             acquiredGuardian?.Complete(capturedPassive);
             sageRoundSecret?.Complete();
             sageSummonSecret?.Complete();

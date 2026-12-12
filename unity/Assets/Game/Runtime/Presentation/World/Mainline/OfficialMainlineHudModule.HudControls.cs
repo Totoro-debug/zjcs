@@ -46,7 +46,10 @@ namespace Zjcs.Presentation.World
                     button.onClick.AddListener(host.MapProfile.HasNativeUi ? OpenNativeWorldFunctions : OpenCommerceShop);
                 else if (path.IndexOf("BackBtn", StringComparison.OrdinalIgnoreCase) >= 0
                     || path.EndsWith("/ReturnHomeBtn", StringComparison.Ordinal))
+                {
                     button.onClick.AddListener(host.CloseMap);
+                    host.storyUiNodes.RegisterNode("WorldPanel.ReturnBtn", node);
+                }
             }
 
             private void OpenCommerceShop()
@@ -147,6 +150,8 @@ namespace Zjcs.Presentation.World
                 RefreshWorldTopBar();
                 RefreshPinnedWorldTask();
                 ui.SetText("WorldCanvas", "/WorldCanvas/Content/Content/WorldPanel/Anim/Left/PublicPlayerInfo/NameText", host.characterName);
+                ui.SetText("WorldCanvas", "/WorldCanvas/Content/Content/WorldPanel/Anim/Left/PublicPlayerInfo/LevelBgImg/LevelTxt",
+                    host.progression.Player.Level.ToString(CultureInfo.InvariantCulture) + "级");
                 if (host.MapProfile.HasNativeUi)
                     ui.Find("WorldCanvas", "/WorldCanvas").GetComponentInChildren<WorldPlayerCombatRatingText>(true)
                         .Refresh(host.progression.EvaluateProps(DateTimeOffset.UtcNow.ToUnixTimeSeconds()).CombatRating);

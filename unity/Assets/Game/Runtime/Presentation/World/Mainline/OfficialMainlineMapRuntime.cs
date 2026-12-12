@@ -390,7 +390,7 @@ namespace Zjcs.Presentation.World
         private void InitializeMap()
         {
             var slots = new ProfileSlotCatalog(persistentDataPath);
-            progressionSave = MapProfile.HasNativeUi
+            progressionSave = mapClassId == 10 || MapProfile.HasNativeUi
                 ? OfflineMainlineProgressSession.Open(slots, slotId, OfficialMainlineTaskCatalog.LoadDefault())
                 : OfflineMainlineProgressSession.OpenCharacter(slots, slotId);
             ProgressionResult preparation = progressionSave.RefreshMap15Preparation();
@@ -527,6 +527,8 @@ namespace Zjcs.Presentation.World
                 Map10RuntimeWorldInfo info = JsonUtility.FromJson<Map10RuntimeWorldInfo>(record.Json);
                 if (info != null && info.ClassId == mapClassId) return info;
             }
+            if (mapClassId == 10 && MapProfile.DefaultEntryPlacementId > 0)
+                return new Map10RuntimeWorldInfo { ClassId = 10, DefEntryId = MapProfile.DefaultEntryPlacementId, CanExplore = false };
             throw new InvalidDataException("Official Map" + mapClassId + " default entry is missing.");
         }
 

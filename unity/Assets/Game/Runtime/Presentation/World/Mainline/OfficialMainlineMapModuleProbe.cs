@@ -129,6 +129,8 @@ namespace Zjcs.Presentation.World
                     ? "Common map modules: regions/levels/access, statues, mechanism state, mining, private/public gathering rewards/refresh, exploration UI and cold saves passed."
                 : Environment.GetCommandLineArgs().Contains("-verify-map-gathering-countries")
                     ? "Map12/13/14 native gathering: public placement creation, configured rare variant, original reward, legal refresh cell and cold restore passed."
+                : Environment.GetCommandLineArgs().Contains("-verify-map-statues-only")
+                    ? "Shared hero statue: original pointer interaction, permanent property, public visit and cold restore passed."
                 : Environment.GetCommandLineArgs().Contains("-verify-visibility-maps")
                     ? "Map10/14 original visibility/fog, pointer movement, exact disk cold restore and read-only visited-map snapshots passed."
                     : Environment.GetCommandLineArgs().Contains("-verify-exploration-only")
@@ -326,6 +328,15 @@ namespace Zjcs.Presentation.World
             if (gatheringCountries)
             {
                 yield return VerifyGatheringCountries(canvas.transform, progress);
+                Destroy(canvas);
+                yield break;
+            }
+            if (Environment.GetCommandLineArgs().Contains("-verify-map-statues-only"))
+            {
+                Open(11, canvas.transform);
+                yield return WaitForMapReady();
+                yield return VerifyHeroStatues();
+                yield return ExitMap();
                 Destroy(canvas);
                 yield break;
             }
@@ -1267,8 +1278,8 @@ namespace Zjcs.Presentation.World
             yield return Reopen();
             VerifyHeroMiniMapVisibility(true);
             var progress = Progress;
-            yield return At(new MapGridPoint(hero.Grid[0], hero.Grid[1] + 1));
-            yield return ClickEntity(1401);
+            yield return At(StatueApproach(1401));
+            Require(runtime.CommonModules.Statues.TryInteract(1401), "Shared statue entry accepts an original standable interaction cell");
             float heroDeadline = Time.realtimeSinceStartup + 15;
             while (StatueWindow == null && Time.realtimeSinceStartup < heroDeadline) yield return null;
             var window = StatueWindow;
@@ -1291,7 +1302,7 @@ namespace Zjcs.Presentation.World
             Require(progress.RecordGoddessActivated(11, 12, "probe-public-hero-region").IsApplied, "Public hero fixture");
             yield return Reopen();
             VerifyHeroMiniMapVisibility(true);
-            yield return At(new MapGridPoint(hero.Grid[0], hero.Grid[1] + 1));
+            yield return At(StatueApproach(1401));
             yield return new WaitForSecondsRealtime(1);
             yield return Capture("map-11-hero-public-marker");
             yield return ClickEntity(1401);
@@ -1796,7 +1807,12 @@ namespace Zjcs.Presentation.World
                 "Original world entity is active after map load for pointer input: " + id
                 + " (registered=" + view.EntityInfos.Any(value => value.PlacementId == id) + ")");
             worldPress = node.GetComponentsInChildren<Collider2D>().First(value => value.enabled).bounds.center;
+            int? picked = null;
+            Action<OfficialMap10EntityInfo> capturePick = value => picked = value.PlacementId;
+            view.EntitySelected += capturePick;
             yield return new WaitForSecondsRealtime(.7f);
+            view.EntitySelected -= capturePick;
+            Debug.Log("MAP_ENTITY_PICK requested=" + id + "; selected=" + picked);
             // Background rendering can advance fewer simulation frames than
             // wall-clock waits. Wait for the actual injected navigation request.
             var navigation = typeof(OfficialMainlineMapRuntime).GetField("navigation",

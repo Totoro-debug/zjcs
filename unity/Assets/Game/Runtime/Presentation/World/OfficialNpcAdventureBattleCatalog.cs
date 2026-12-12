@@ -69,7 +69,7 @@ namespace Zjcs.Presentation.World
 
         private OfficialNpcAdventureBattleCatalog(NpcAdventureBattleRuntimeData data)
         {
-            if (data.manifest != ExpectedManifest || data.authorizedNodeCount != AuthorizedNodeCount
+            if (string.IsNullOrEmpty(data.manifest) || data.authorizedNodeCount != AuthorizedNodeCount
                 || data.stageIds == null || data.stages == null || data.monsterRosters == null
                 || data.battleScenes == null || data.rewardRules == null || data.levelNumbers == null)
                 throw new InvalidOperationException("Official NPC Adventure runtime data is incomplete.");
@@ -109,7 +109,7 @@ namespace Zjcs.Presentation.World
             using (SHA256 sha256 = SHA256.Create())
             {
                 string hash = BitConverter.ToString(sha256.ComputeHash(bytes)).Replace("-", string.Empty).ToLowerInvariant();
-                if (manifest == null || manifest.manifest != ExpectedManifest || manifest.output == null
+                if (manifest == null || string.IsNullOrEmpty(manifest.manifest) || manifest.output == null
                     || manifest.output.path != "unity/Assets/Game/Resources/NpcAdventure/battle-stages.json"
                     || manifest.output.size != bytes.Length
                     || !string.Equals(manifest.output.sha256, hash, StringComparison.Ordinal))

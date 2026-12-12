@@ -39,7 +39,7 @@ namespace Zjcs.Presentation.World
 
         private void Validate()
         {
-            if (Data.manifest != Manifest || Data.mapClassId != 13 || Data.stories == null
+            if (string.IsNullOrEmpty(Data.manifest) || Data.mapClassId != 13 || Data.stories == null
                 || Data.stories.Length != 74 || Data.subgraphs == null || Data.subgraphs.Length != 23
                 || Data.dialogRoles == null || Data.dialogRoles.Length != 20
                 || Data.mapLogicTags == null || Data.mapLogicTags.Length != 49

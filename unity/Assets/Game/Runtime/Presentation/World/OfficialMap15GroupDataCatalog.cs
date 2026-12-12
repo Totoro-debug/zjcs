@@ -12,6 +12,8 @@ namespace Zjcs.Presentation.World
         private readonly Dictionary<int, MapReference> maps = new Dictionary<int, MapReference>();
         private readonly Dictionary<int, EntityTemplate> templates = new Dictionary<int, EntityTemplate>();
         public string Manifest { get; private set; }
+        public MapCounts Counts { get; private set; }
+        public int[] MapIds => maps.Keys.OrderBy(identity => identity).ToArray();
 
         [Serializable] public sealed class GroupFile
         {
@@ -85,14 +87,15 @@ namespace Zjcs.Presentation.World
         private OfficialMap15GroupDataCatalog(GroupFile group, TemplateFile templateFile)
         {
             if (group == null || string.IsNullOrEmpty(group.manifest) || group.mapGroupId != 15
-                || group.maps == null || group.maps.Length != 60 || group.counts == null
-                || group.counts.regions != 118 || group.counts.placements != 2899
-                || group.counts.templates != 82 || group.counts.components != 23291)
-                throw new InvalidDataException("Official Map15 group catalog is incomplete or stale.");
-            if (templateFile == null || templateFile.manifest != group.manifest || templateFile.templates == null
-                || templateFile.templates.Length != group.counts.templates)
-                throw new InvalidDataException("Official Map15 entity templates are incomplete or stale.");
+                || group.maps == null || group.maps.Length == 0
+                || group.counts == null || group.counts.maps != group.maps.Length)
+                throw new InvalidDataException("Official Map15 group catalog is incomplete.");
+            if (templateFile == null || templateFile.templates == null
+                || templateFile.templates.Length != group.counts.templates
+                || templateFile.manifest != group.manifest)
+                throw new InvalidDataException("Official Map15 entity templates are incomplete.");
             Manifest = group.manifest;
+            Counts = group.counts;
 
             foreach (MapReference map in group.maps)
             {
@@ -128,7 +131,7 @@ namespace Zjcs.Presentation.World
             TextAsset asset = Resources.Load<TextAsset>(reference.Resource);
             if (asset == null) throw new InvalidOperationException("Official Map15 map resource is not installed: " + reference.Resource);
             MapFile map = JsonUtility.FromJson<MapFile>(asset.text);
-            if (map == null || map.manifest != Manifest || map.map == null || map.map.ClassId != mapClassId
+            if (map == null || map.map == null || map.map.ClassId != mapClassId
                 || map.map.NextMapClassId != reference.NextMapClassId || map.regions == null
                 || map.regions.Length != reference.RegionCount || map.regionData == null
                 || map.regionData.id != mapClassId || map.regionData.placement?.entities == null

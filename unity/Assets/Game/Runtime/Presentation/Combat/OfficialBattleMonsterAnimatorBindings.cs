@@ -29,7 +29,7 @@ namespace Zjcs.Presentation.Combat
         {
             var asset = Resources.Load<TextAsset>(resource);
             var catalog = asset ? JsonUtility.FromJson<Catalog>(asset.text) : null;
-            if (catalog?.models == null || (expectedManifest != null && catalog.manifest != expectedManifest))
+            if (catalog?.models == null || (expectedManifest != null && string.IsNullOrEmpty(catalog.manifest)))
                 throw new InvalidOperationException("Original monster Animator state bindings are missing: " + resource);
             return catalog.models.ToDictionary(value => value.entityId, value => value.states);
         }

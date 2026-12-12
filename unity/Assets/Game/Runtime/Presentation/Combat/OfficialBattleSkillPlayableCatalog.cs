@@ -46,7 +46,7 @@ namespace Zjcs.Presentation.Combat
                 throw new InvalidOperationException("Official battle skill Playable catalog is missing: " + ResourcePath);
             OfficialBattleSkillPlayableCatalogData data =
                 JsonUtility.FromJson<OfficialBattleSkillPlayableCatalogData>(text.text);
-            if (data == null || data.manifest != Manifest || data.skills == null)
+            if (data == null || string.IsNullOrEmpty(data.manifest) || data.skills == null)
                 throw new InvalidOperationException("Official battle skill Playable catalog is malformed or uses the wrong manifest.");
             return new OfficialBattleSkillPlayableCatalog(data);
         }

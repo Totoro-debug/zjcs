@@ -1296,7 +1296,7 @@ namespace Zjcs.Combat.Official
                 float.PositiveInfinity, completedSourceMoves, targetPosition);
             if (!inheritedFeatherFalloff) FightDamageFalloff.EndCast(units, skill);
             if (!HasSequentialExtraSkills(skill))
-                ApplyExtraSkills(actor, skill, casts, damageEvents, movements, ref lastDelay);
+                ApplyExtraSkills(actor, skill, targets, casts, damageEvents, movements, ref lastDelay);
             if (statusCatalog != null)
             {
                 movementStartContext.StatusStartTime = Math.Max(0f, ResolveActionDuration(skill, lastDelay));
@@ -1992,18 +1992,23 @@ namespace Zjcs.Combat.Official
         /// keep their casts/damage in the current step.
         /// </summary>
         private void ApplyExtraSkills(FightBattleUnitState actor, FightBattleSkillDefinition skill,
+            List<FightBattleUnitState> originalTargets,
             List<FightBattleSkillCastEvent> casts, List<FightBattleDamageEvent> damageEvents,
             List<FightBattleMovementEvent> movements, ref float lastDelay)
         {
-            if (statusCatalog == null || skill == null || skill.ExtraSkills == null
-                || skill.ExtraSkills.Count == 0) return;
+            if (statusCatalog == null || actor == null || !actor.IsAlive || skill == null
+                || skill.ExtraSkills == null || skill.ExtraSkills.Count == 0) return;
             int rank = Math.Max(1, skill.Rank);
             int level = Math.Max(1, skill.Level);
             int subRank = Math.Max(0, skill.SubRank);
+            FightBattleUnitState primaryTarget = skill.TargetType == 1 && originalTargets != null
+                && originalTargets.Count > 0 ? originalTargets[0] : null;
             foreach (FightBattleSkillExtra extra in skill.ExtraSkills)
             {
+                if (!actor.IsAlive) break;
                 if (extra == null || extra.SkillId <= 0) continue;
-                if (extra.Rate < 1f && random.Next() > extra.Rate) continue;
+                if (primaryTarget != null && !primaryTarget.IsAlive) break;
+                if (extra.Rate < 1f && random.Next() > extra.Rate) break;
                 FightBattleSkillDefinition extraSkill;
                 try
                 {
@@ -2016,10 +2021,22 @@ namespace Zjcs.Combat.Official
                 }
                 extraSkill.StatusOrigin = FightBattleStatusOrigin.Resolve(skill, actor.Id).Copy();
                 InheritBlessingScales(extraSkill, skill.BlessPropertyScales);
-                List<FightBattleUnitState> targets = FightBattleTargeting.Select(actor, units,
-                    extraSkill.TargetType, 0, false, false, extraSkill, random);
-                if (targets.Count == 0
-                    && !FightBattleTargeting.HasCasterAreaTargets(actor, units, extraSkill)) continue;
+                List<FightBattleUnitState> targets;
+                if (primaryTarget != null && extraSkill.TargetType == 1)
+                {
+                    if (!primaryTarget.IsAlive
+                        || !FightBattleTargeting.SelectInSkillRange(actor, units, extraSkill, random: random)
+                            .Contains(primaryTarget))
+                        break;
+                    targets = new List<FightBattleUnitState> { primaryTarget };
+                }
+                else
+                {
+                    targets = FightBattleTargeting.Select(actor, units,
+                        extraSkill.TargetType, 0, false, false, extraSkill, random);
+                    if (targets.Count == 0
+                        && !FightBattleTargeting.HasCasterAreaTargets(actor, units, extraSkill)) continue;
+                }
                 checkpoint.Statistics.RecordCast(actor.Id, extraSkill.EntityId, extraSkill.ItemId);
                 var cast = new FightBattleSkillCastEvent
                 {
