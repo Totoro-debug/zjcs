@@ -48,7 +48,7 @@ def prepare():
     proof = json.loads(GRAPH_RECEIPT.read_text(encoding='utf-8'))
     export_receipt = EXPORT_ROOT.parent / 'native-export-source-manifest.json'
     exported = json.loads(export_receipt.read_text(encoding='utf-8'))
-    if selected.version != '911_156995' or proof['manifest'] != selected.version or exported['manifest'] != proof['manifest']:
+    if proof['manifest'] != selected.version or exported['manifest'] != proof['manifest']:
         raise ValueError('Review the active native animation input version.')
     if identity(export_receipt) != proof['native_export_receipt']:
         raise ValueError('Current native animation export receipt changed.')

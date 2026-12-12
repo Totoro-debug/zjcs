@@ -86,10 +86,11 @@ def activated_receipt(path, version=None):
 
 def bind_official_table_extensions():
     """Record independently added official tables without rewriting shared payloads."""
-    version = OfficialSource().version
-    table_path = ROOT / '.tools/source-packages/current' / version / 'official-data/tables.json'
+    source = OfficialSource()
+    version = source.version
+    table_path = source.prepared_path / 'official-data/tables.json'
     tables = json.loads(table_path.read_bytes())
-    proofs = ROOT / '.tools/source-packages/current' / version / 'table-proof-source-manifest.json'
+    proofs = source.prepared_path / 'table-proof-source-manifest.json'
     proof = json.loads(proofs.read_bytes())
     if proof['table_sha256'] != sha(table_path.read_bytes()) or proof['manifest'] != version:
         raise ValueError('Official table cache differs from its fully decoded source proof')

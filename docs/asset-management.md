@@ -13,6 +13,7 @@
 - 已安装的地下城 UI、旅行笔记和相关 shader 使用 `Current` 稳定目录及文件名；`assets/reference/dungeon-ui/current-runtime-resource-layout-source-manifest.json` 记录本次仅移动路径、保留 GUID 和格式不变的 911_156995 来源凭据。
 - 副本已有当前来源的原生素材使用 `Official/Dungeons/Native` 稳定目录，目录替换保留完整载荷、导入设置和 GUID；来源见[当前原生目录](../assets/reference/dungeon-ui/current-native-resource-directory-source-manifest.json)，共用引用通过资源身份关联。
 - 资源配置同步来源时，运行时加载器按资源结构、内容摘要和实际引用检查，不以版本号或代表某版资源的常量限定加载。导入工具从仓库来源配置解析输入目录，不按版本号拼接路径；当前来源凭据只记录实际当前输入和已接入输出。
+- 共用表扩展读取所选来源的已准备目录；双模式动画绑定核对所选来源、原生导出和已安装图的来源一致性，不额外限定版本常量。
 - 动画覆盖控制器的原片段键必须指向基础控制器实际使用的同一个 Unity 对象。基础控制器改用共享片段时，同步覆盖键；同名、同内容但 GUID 不同的副本不能充当该键。既有页签的替换范围见[当前覆盖控制器来源](../assets/reference/current-tab-override-controllers-source-manifest.json)。
 - 同一来源的代码、数据和模块缓存只保留一个完整目录，调用方直接引用该目录，不在外层另存副本或建立目录别名。原始输入与转换结果保持各自身份，去重前逐文件核实内容并同步引用，不能仅按目录名合并。
 - Git 忽略规则只排除明确的缓存和产物，不屏蔽应交付的代码、素材、配置或来源清单。大文件沿用现有 LFS 机制。
