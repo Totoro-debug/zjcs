@@ -1364,7 +1364,12 @@ namespace Zjcs.Presentation.Home
                 RecordBuildingFunction(type);
             }
             else if (type == 1) hud.ShowTreasure();
-            else if (type == 10) hud.ShowCart();
+            else if (type == 10)
+            {
+                hud.ShowCart();
+                RecordBuildingInteraction(type);
+                RecordBuildingFunction(type);
+            }
             else if (type == 2) OpenPartnerTab(NpcPanelTabType.NpcList);
             else if (type == 6) hud.ShowMail();
             else if (type == 7) hud.ShowStorage();

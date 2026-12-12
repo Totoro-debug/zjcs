@@ -38,6 +38,8 @@
 
 ## 单机适配实现
 
+**解锁—交互—功能验收回执：已接入公共建筑模块。** 小推车的原生修复动画完成后写入 `unlock-animation`，场景点击打开挂机窗口后依次写入 `interaction` 与 `function`；三个阶段沿主城存档幂等保存，并由主城验收覆盖场景指针、原生关闭和冷读回执。
+
 - **指针位置**：详情与加成提示复用同一输入快照；自动验证向独立测试宿主注入模拟点击位置，并检查详情背景位于实际渲染视口内。
 - **运行时扩展注册**：保持只读 `StreamingAssets/Home/rules.json` 与表格载荷不变，在 `HomeFeatureRuntime.Cart` 启动时通过 `OfficialHomeRules.Cart` 动态注册 `4266` 女仆咖啡皮肤及道具记录，并由 `HomeSceneView` 让户外 `EFurniture.Cart` 始终保持原生表现。
 - **共用挂机与红点底座**：扩展 `OfflineHomeProgression`（`initialExtraRewardSeconds` 解锁种子与最多 10 级批量升级）、`OfflineHomeBedServices`/`OfflineHomeBedAwards`（条件轮询、`HomeConditionNode` 求值、装备盒默认图标与统一领奖流）、`OfflineHomeHangUpTipSource`（支持默认解锁家具判定）及 `WorldMultiLanguageText`（`<midsize>` 富文本标签转换）。

@@ -468,6 +468,20 @@ namespace Zjcs.Presentation.Home
                 Assert(!runtime.Hud.AnyModalOpen, "native bed window closes through the home back route");
                 return "type 0 scene pointer route opens the official hang-up window and closes it";
             });
+            ok &= Check("cart-input-events", () =>
+            {
+                HomeInputController input = PrivateField<HomeInputController>(runtime, "input");
+                Vector3 screen = runtime.Scene.Camera.WorldToScreenPoint(
+                    new Vector3(-8.9f, -4.5f, 0f));
+                input.PointerDown(screen, false);
+                input.PointerUp(screen, false);
+                Assert(runtime.Hud.AnyModalOpen, "type 10 input opens the native cart window");
+                Assert(runtime.BuildingAcceptanceStage(10) == HomeBuildingAcceptanceStage.Functional,
+                    "type 10 acceptance records unlock animation, interaction and function");
+                Assert(runtime.Hud.TryHandleBack(), "native cart window handles the close input");
+                Assert(!runtime.Hud.AnyModalOpen, "native cart window closes through the home back route");
+                return "type 10 scene pointer route opens the official cart window and closes it";
+            });
             ok &= Check("persistence", () =>
             {
                 string homePath = slots.GetHomePath(slotId);
@@ -484,6 +498,10 @@ namespace Zjcs.Presentation.Home
                     && saved.AppliedReceipts.Contains("home:building-acceptance:0:interaction")
                     && saved.AppliedReceipts.Contains("home:building-acceptance:0:function"),
                     "bed acceptance receipts survive the save");
+                Assert(saved.AppliedReceipts.Contains("home:building-acceptance:10:unlock-animation")
+                    && saved.AppliedReceipts.Contains("home:building-acceptance:10:interaction")
+                    && saved.AppliedReceipts.Contains("home:building-acceptance:10:function"),
+                    "cart acceptance receipts survive the save");
                 return "save bytes " + new FileInfo(homePath).Length;
             });
             ok &= Check("tutorial-fixed-reward", () =>
