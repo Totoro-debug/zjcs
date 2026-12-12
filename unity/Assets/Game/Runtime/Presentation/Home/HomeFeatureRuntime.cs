@@ -1357,7 +1357,12 @@ namespace Zjcs.Presentation.Home
 
         private void OpenFurniture(int type)
         {
-            if (type == 0) hud.ShowBed();
+            if (type == 0)
+            {
+                hud.ShowBed();
+                RecordBuildingInteraction(type);
+                RecordBuildingFunction(type);
+            }
             else if (type == 1) hud.ShowTreasure();
             else if (type == 10) hud.ShowCart();
             else if (type == 2) OpenPartnerTab(NpcPanelTabType.NpcList);
