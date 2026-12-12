@@ -237,14 +237,19 @@ namespace Zjcs.Presentation.Home
                 Assert(runtime.TryRepair(10), "cart repair");
                 Assert(runtime.TryRepair(7), "storage box repair");
                 Assert(runtime.TryRepair(0), "bed repair");
-                Assert(runtime.Profile.ApplyCharacterMutation(player => player.Level = Math.Max(player.Level, 38),
+                Assert(runtime.Profile.ApplyCharacterMutation(player =>
+                {
+                    player.Level = Math.Max(player.Level, 40);
+                    player.Rank = Math.Max(player.Rank, 4);
+                },
                     "acceptance:workbench-level").IsApplied, "workbench level gate");
                 Assert(runtime.TryRepair(1), "workbench repair");
                 Assert(runtime.TryRepair(9), "treasure gacha repair");
                 Assert(runtime.TryRepair(5), "goddess statue repair");
                 Assert(runtime.TryRepair(2), "dining table repair");
+                Assert(runtime.TryRepair(12), "astrological destiny repair");
                 Assert(runtime.Session.OwnsFurniture(0), "bed ownership persisted");
-                return "bed/cart/storage/workbench/treasure gacha/goddess statue/dining table repaired";
+                return "bed/cart/storage/workbench/treasure gacha/goddess statue/dining table/astrological destiny repaired";
             });
             ok &= Check("income", () =>
             {
@@ -568,6 +573,23 @@ namespace Zjcs.Presentation.Home
                 Assert(!runtime.Hud.AnyModalOpen, "native partner roster closes through the home dialog route");
                 return "type 2 scene pointer route opens the official partner roster and closes it";
             });
+            ok &= Check("astrological-input-events", () =>
+            {
+                Assert(runtime.Scene.TryGetFurnitureClickBounds(12, out Rect bounds), "type 12 scene hit bounds");
+                HomeInputController input = PrivateField<HomeInputController>(runtime, "input");
+                Vector3 screen = runtime.Scene.Camera.WorldToScreenPoint(
+                    new Vector3(bounds.center.x, bounds.center.y, 0f));
+                input.PointerDown(screen, false);
+                input.PointerUp(screen, false);
+                GameObject dialog = PrivateField<GameObject>(runtime.Hud, "activeDialog");
+                Assert(dialog != null && dialog.activeInHierarchy,
+                    "type 12 input opens the native astrological window");
+                Assert(runtime.BuildingAcceptanceStage(12) == HomeBuildingAcceptanceStage.Functional,
+                    "type 12 acceptance records unlock animation, interaction and function");
+                runtime.Hud.CloseDialog();
+                Assert(!runtime.Hud.AnyModalOpen, "native astrological window closes through the home dialog route");
+                return "type 12 scene pointer route opens the official astrological window and closes it";
+            });
             ok &= Check("persistence", () =>
             {
                 string homePath = slots.GetHomePath(slotId);
@@ -608,6 +630,10 @@ namespace Zjcs.Presentation.Home
                     && saved.AppliedReceipts.Contains("home:building-acceptance:2:interaction")
                     && saved.AppliedReceipts.Contains("home:building-acceptance:2:function"),
                     "dining table acceptance receipts survive the save");
+                Assert(saved.AppliedReceipts.Contains("home:building-acceptance:12:unlock-animation")
+                    && saved.AppliedReceipts.Contains("home:building-acceptance:12:interaction")
+                    && saved.AppliedReceipts.Contains("home:building-acceptance:12:function"),
+                    "astrological acceptance receipts survive the save");
                 return "save bytes " + new FileInfo(homePath).Length;
             });
             ok &= Check("tutorial-fixed-reward", () =>

@@ -1404,7 +1404,12 @@ namespace Zjcs.Presentation.Home
                 int rank = profile.Save.Player.Rank;
                 if (service.SeasonForRank(rank) < service.MinimumSeason)
                     hud.ShowNotice("当前位阶尚未开放命运星象");
-                else hud.ShowAstrologicalDestiny();
+                else
+                {
+                    hud.ShowAstrologicalDestiny();
+                    RecordBuildingInteraction(type);
+                    RecordBuildingFunction(type);
+                }
             }
             else hud.ShowFurniturePlaceholder(type);
         }
